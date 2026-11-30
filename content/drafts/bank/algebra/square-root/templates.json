@@ -1,0 +1,1561 @@
+[
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [4, 6, 7, 9, 11, 12, 13, 15]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "n",
+          "expr": "a^2"
+        }
+      ],
+      "answer": "a",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Вычислите $\\sqrt{ {{n}} }$.",
+        "hints": [],
+        "solution": "${{a}}^2 = {{n}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [3, 5, 8]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [2, 4, 10]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "n",
+          "expr": "a^2"
+        },
+        {
+          "name": "m",
+          "expr": "b^2"
+        }
+      ],
+      "answer": "a + b",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Вычислите $\\sqrt{ {{n}} } + \\sqrt{ {{m}} }$.",
+        "hints": [],
+        "solution": "Извлекаем корни по отдельности."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [3, 7, 11, 17, 23]
+        }
+      ],
+      "constraints": [],
+      "answer": "n",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Вычислите $(\\sqrt{ {{n}} })^2$.",
+        "hints": [],
+        "solution": "$(\\sqrt{a})^2 = a$ при $a \\ge 0$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 3, 5]
+        },
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [4, 6, 9]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "n",
+          "expr": "a^2"
+        }
+      ],
+      "answer": "k * a",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Вычислите ${{k}}\\sqrt{ {{n}} }$.",
+        "hints": [],
+        "solution": "$\\sqrt{ {{n}} } = {{a}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 4, 5, 6, 7, 8, 9]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "v",
+          "expr": "a^2 / 100"
+        }
+      ],
+      "answer": "a / 10",
+      "tolerance": {},
+      "decimals": 1
+    },
+    "texts": {
+      "ru": {
+        "statement": "Вычислите $\\sqrt{ {{v}} }$.",
+        "hints": [],
+        "solution": "$({{a}}/10)^2 = {{v}}$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Чему равен $\\sqrt{81}$?",
+        "hints": [],
+        "solution": "Арифметический корень неотрицателен.",
+        "options": ["9", "−9", "±9", "40,5"]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Какое выражение не имеет смысла?",
+        "hints": [],
+        "solution": "Под корнем не может быть отрицательное число.",
+        "options": ["$\\sqrt{-4}$", "$\\sqrt{0}$", "$\\sqrt{4}$", "$-\\sqrt{4}$"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Арифметический квадратный корень из $a$ — это неотрицательное число, ___ которого равен $a$.",
+        "hints": [],
+        "solution": "Определение.",
+        "accepted": ["квадрат"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "easy",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие.",
+        "hints": [],
+        "solution": "Квадраты чисел.",
+        "options": ["$\\sqrt{49}$", "$\\sqrt{144}$", "$\\sqrt{0{,}25}$", "$\\sqrt{1}$"],
+        "matches": ["7", "12", "0,5", "1"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные равенства.",
+        "hints": [],
+        "solution": "Корень — неотрицательное число.",
+        "options": [
+          "$\\sqrt{25} = 5$",
+          "$\\sqrt{0{,}09} = 0{,}3$",
+          "$\\sqrt{100} = 10$",
+          "$\\sqrt{16} = \\pm 4$",
+          "$\\sqrt{9} = 81$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "easy",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию.",
+        "hints": [],
+        "solution": "Чем больше подкоренное, тем больше корень.",
+        "options": ["$\\sqrt{4}$", "$\\sqrt{10}$", "$\\sqrt{16}$", "$\\sqrt{30}$"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [5, 8, 10, 14]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "n",
+          "expr": "a^2"
+        }
+      ],
+      "answer": "a",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите уравнение $x^2 = {{n}}$. Укажите положительный корень.",
+        "hints": [],
+        "solution": "$x = \\pm\\sqrt{ {{n}} }$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [5, 10, 20, 30, 50, 70, 90]
+        }
+      ],
+      "constraints": [],
+      "answer": "floor(sqrt(n))",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Между какими соседними целыми числами лежит $\\sqrt{ {{n}} }$? Укажите меньшее.",
+        "hints": [],
+        "solution": "Сравните с квадратами соседних чисел."
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Число $\\sqrt{2}$ является ___ числом (не записывается обыкновенной дробью).",
+        "hints": [],
+        "solution": "Множество иррациональных чисел.",
+        "accepted": ["иррациональным", "иррациональное"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [3, 6, 9, 12, 20]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "n",
+          "expr": "a^2"
+        }
+      ],
+      "answer": "a",
+      "tolerance": {},
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите сторону квадрата площадью {{n}} см².",
+        "hints": [],
+        "solution": "$a = \\sqrt{S}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 8]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [8, 12, 18, 32]
+        }
+      ],
+      "constraints": ["sqrt(a * b) == floor(sqrt(a * b))"],
+      "answer": "sqrt(a * b)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Вычислите $\\sqrt{ {{a}} } \\cdot \\sqrt{ {{b}} }$.",
+        "hints": [],
+        "solution": "$\\sqrt{a} \\cdot \\sqrt{b} = \\sqrt{ab}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [2, 3, 4, 5]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [2, 3, 5, 7]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "a",
+          "expr": "b * m^2"
+        }
+      ],
+      "answer": "sqrt(a / b)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Вычислите $\\dfrac{\\sqrt{ {{a}} }}{\\sqrt{ {{b}} }}$.",
+        "hints": [],
+        "solution": "$\\sqrt{a}/\\sqrt{b} = \\sqrt{a/b}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [3, 4, 5]
+        },
+        {
+          "name": "q",
+          "kind": "choice",
+          "values": [6, 7, 9]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "a",
+          "expr": "p^2"
+        },
+        {
+          "name": "b",
+          "expr": "q^2"
+        }
+      ],
+      "answer": "sqrt(a) * sqrt(b)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Вычислите $\\sqrt{ {{a}} \\cdot {{b}} }$, где оба множителя — точные квадраты.",
+        "hints": [],
+        "solution": "$\\sqrt{ab} = \\sqrt{a}\\sqrt{b}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 3, 4, 5]
+        },
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [2, 3, 5]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "n",
+          "expr": "k^2 * r"
+        }
+      ],
+      "answer": "k",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Вынесите множитель из-под знака корня: $\\sqrt{ {{n}} } = k\\sqrt{ {{r}} }$. Найдите $k$.",
+        "hints": [],
+        "solution": "${{n}} = {{k}}^2 \\cdot {{r}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 3, 5]
+        },
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [2, 3, 7]
+        }
+      ],
+      "constraints": [],
+      "answer": "k^2 * r",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Внесите множитель под корень: ${{k}}\\sqrt{ {{r}} } = \\sqrt{x}$. Найдите $x$.",
+        "hints": [],
+        "solution": "${{k}}^2 \\cdot {{r}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [3, 5, 8, 12]
+        }
+      ],
+      "constraints": [],
+      "answer": "a",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Вычислите $\\sqrt{(-{{a}})^2}$.",
+        "hints": [],
+        "solution": "$\\sqrt{x^2} = |x|$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Чему равно $\\sqrt{x^2}$ при $x < 0$?",
+        "hints": [],
+        "solution": "$\\sqrt{x^2} = |x|$.",
+        "options": ["$-x$", "$x$", "$x^2$", "не определено"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные равенства.",
+        "hints": [],
+        "solution": "Корень суммы не равен сумме корней.",
+        "options": [
+          "$\\sqrt{12} = 2\\sqrt{3}$",
+          "$\\sqrt{50} = 5\\sqrt{2}$",
+          "$\\sqrt{2} \\cdot \\sqrt{8} = 4$",
+          "$\\sqrt{9 + 16} = 7$",
+          "$\\sqrt{2} + \\sqrt{3} = \\sqrt{5}$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "medium",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие.",
+        "hints": [],
+        "solution": "Вынесение множителя.",
+        "options": ["$\\sqrt{18}$", "$\\sqrt{27}$", "$\\sqrt{20}$", "$\\sqrt{75}$"],
+        "matches": ["$3\\sqrt{2}$", "$3\\sqrt{3}$", "$2\\sqrt{5}$", "$5\\sqrt{3}$"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "medium",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "$\\sqrt{ab} = \\sqrt{a} \\cdot \\sqrt{b}$ при $a \\ge 0$ и $b \\ge$ ___.",
+        "hints": [],
+        "solution": "Условие существования корней.",
+        "accepted": ["0", "нуля", "нуль"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "medium",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию.",
+        "hints": [],
+        "solution": "$\\sqrt{12} < \\sqrt{14} < \\sqrt{18} < \\sqrt{20}$.",
+        "options": ["$2\\sqrt{3}$", "$\\sqrt{14}$", "$3\\sqrt{2}$", "$2\\sqrt{5}$"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 5]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [4, -1, 7]
+        },
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [2, 3, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "a + b",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Упростите ${{a}}\\sqrt{ {{r}} } + {{b}}\\sqrt{ {{r}} }$ и укажите коэффициент при $\\sqrt{ {{r}} }$.",
+        "hints": [],
+        "solution": "Подобные корни складываются."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [2, 3]
+        },
+        {
+          "name": "q",
+          "kind": "choice",
+          "values": [4, 5]
+        },
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [2, 3]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "n",
+          "expr": "p^2 * r"
+        },
+        {
+          "name": "m",
+          "expr": "q^2 * r"
+        }
+      ],
+      "answer": "p + q",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Упростите $\\sqrt{ {{n}} } + \\sqrt{ {{m}} }$ до вида $k\\sqrt{ {{r}} }$. Найдите $k$.",
+        "hints": [],
+        "solution": "Вынесите множители."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Какое из чисел больше: $3\\sqrt{5}$ или $5\\sqrt{3}$?",
+        "hints": [],
+        "solution": "$\\sqrt{45} < \\sqrt{75}$.",
+        "options": ["$5\\sqrt{3}$", "$3\\sqrt{5}$", "равны", "нельзя сравнить"]
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "medium",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "x",
+      "variables": ["x"],
+      "range": [1, 9]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Упростите $\\sqrt{x^2}$ при $x \\ge 0$.",
+        "hints": [],
+        "solution": "$|x| = x$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [7, 11, 13, 19]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [2, 3, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "a - b",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Вычислите $(\\sqrt{ {{a}} } - \\sqrt{ {{b}} })(\\sqrt{ {{a}} } + \\sqrt{ {{b}} })$.",
+        "hints": [],
+        "solution": "Разность квадратов."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 5, 7]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        }
+      ],
+      "constraints": [],
+      "answer": "a + b^2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Вычислите $(\\sqrt{ {{a}} } + {{b}})^2 - 2 \\cdot {{b}}\\sqrt{ {{a}} }$.",
+        "hints": [],
+        "solution": "$a + 2b\\sqrt{a} + b^2 - 2b\\sqrt{a}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [2, 3, 5]
+        },
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "k",
+          "expr": "m * r"
+        }
+      ],
+      "answer": "k / r",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Освободитесь от иррациональности: $\\dfrac{ {{k}} }{\\sqrt{ {{r}} }} = m\\sqrt{ {{r}} }$. Найдите $m$.",
+        "hints": [],
+        "solution": "Домножаем на $\\sqrt{ {{r}} }$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [5, 7, 11]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [2, 3]
+        },
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "c",
+          "expr": "m * (a - b)"
+        }
+      ],
+      "answer": "c / (a - b)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Освободитесь от иррациональности в знаменателе: $\\dfrac{ {{c}} }{\\sqrt{ {{a}} } - \\sqrt{ {{b}} }} = m(\\sqrt{ {{a}} } + \\sqrt{ {{b}} })$. Найдите $m$.",
+        "hints": [],
+        "solution": "Домножаем на сопряжённое."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [3, 5, 7, 9, 12]
+        }
+      ],
+      "constraints": [],
+      "answer": "a^2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите уравнение $\\sqrt{x} = {{a}}$.",
+        "hints": [],
+        "solution": "Возводим в квадрат."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 4, 6]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [1, 5, 7]
+        }
+      ],
+      "constraints": [],
+      "answer": "a^2 + b",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите уравнение $\\sqrt{x - {{b}}} = {{a}}$.",
+        "hints": [],
+        "solution": "$x - {{b}} = {{a}}^2$."
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения.",
+        "hints": [],
+        "solution": "Свойства корня.",
+        "options": [
+          "$\\sqrt{a^2} = |a|$",
+          "$(\\sqrt{a})^2 = a$ при $a \\ge 0$",
+          "$\\sqrt{a}$ определён только при $a \\ge 0$",
+          "$\\sqrt{a + b} = \\sqrt{a} + \\sqrt{b}$",
+          "$\\sqrt{a^2} = a$ при любом $a$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько корней у уравнения $x^2 = 7$?",
+        "hints": [],
+        "solution": "Оба числа в квадрате дают 7.",
+        "options": ["Два: $\\pm\\sqrt{7}$", "Один: $\\sqrt{7}$", "Ни одного", "Бесконечно много"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: уравнение и корни.",
+        "hints": [],
+        "solution": "Уравнение $x^2 = a$.",
+        "options": ["$x^2 = 9$", "$x^2 = 0$", "$x^2 = -4$", "$x^2 = 5$"],
+        "matches": ["$\\pm 3$", "$0$", "нет корней", "$\\pm\\sqrt{5}$"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Уравнение $x^2 = a$ при $a < 0$ не имеет ___.",
+        "hints": [],
+        "solution": "Квадрат неотрицателен.",
+        "accepted": ["корней", "решений"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию.",
+        "hints": [],
+        "solution": "0,73 < 1 < 1,73 < 2,73.",
+        "options": ["$\\sqrt{3} - 1$", "$1$", "$\\sqrt{3}$", "$\\sqrt{3} + 1$"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [5, 10, 13, 25]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [3, 4, 5, 6, 7, 8, 12, 24]
+        }
+      ],
+      "constraints": ["a > b", "sqrt(a^2 - b^2) == floor(sqrt(a^2 - b^2))"],
+      "answer": "sqrt(a^2 - b^2)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите значение $\\sqrt{ {{a}}^2 - {{b}}^2 }$.",
+        "hints": [],
+        "solution": "Разность квадратов под корнем."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [3, 5, 7]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * a",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Диагональ квадрата со стороной ${{a}}\\sqrt{2}$. Найдите её длину.",
+        "hints": [],
+        "solution": "$d = a\\sqrt{2} \\cdot \\sqrt{2}$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "При каких $x$ имеет смысл $\\sqrt{x - 3}$?",
+        "hints": [],
+        "solution": "Подкоренное выражение неотрицательно.",
+        "options": ["$x \\ge 3$", "$x > 3$", "$x \\le 3$", "при любых"]
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "x - 1",
+      "variables": ["x"],
+      "range": [1, 9]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Упростите $(\\sqrt{x} + 1)(\\sqrt{x} - 1)$ при $x \\ge 0$.",
+        "hints": [],
+        "solution": "Разность квадратов."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [2, 3, 5]
+        },
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [6, 7, 10]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "a",
+          "expr": "m + n"
+        },
+        {
+          "name": "p",
+          "expr": "m * n"
+        }
+      ],
+      "answer": "n",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Представьте $\\sqrt{ {{a}} + 2\\sqrt{ {{p}} }}$ в виде $\\sqrt{m} + \\sqrt{n}$ ($m < n$, $m$ и $n$ — натуральные). Найдите $n$.",
+        "hints": [],
+        "solution": "$(\\sqrt{m} + \\sqrt{n})^2 = m + n + 2\\sqrt{mn}$: ищем $m + n = {{a}}$, $mn = {{p}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [7, 10, 11]
+        },
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [2, 3, 5]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "a",
+          "expr": "m + n"
+        },
+        {
+          "name": "p",
+          "expr": "m * n"
+        }
+      ],
+      "answer": "m",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Представьте $\\sqrt{ {{a}} - 2\\sqrt{ {{p}} }}$ в виде $\\sqrt{m} - \\sqrt{n}$ ($m > n$, $m$ и $n$ — натуральные). Найдите $m$.",
+        "hints": [],
+        "solution": "$(\\sqrt{m} - \\sqrt{n})^2 = m + n - 2\\sqrt{mn}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [5, 7, 11]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [3, 1, 2]
+        }
+      ],
+      "constraints": ["a > b"],
+      "answer": "2 / (a - b)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Упростите $\\dfrac{1}{\\sqrt{ {{a}} } + \\sqrt{ {{b}} }} + \\dfrac{1}{\\sqrt{ {{a}} } - \\sqrt{ {{b}} }}$ до вида $m\\sqrt{ {{a}} }$. Найдите $m$.",
+        "hints": [],
+        "solution": "Общий знаменатель $a - b$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [3, 4, 5, 6]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [1, 2]
+        }
+      ],
+      "constraints": ["r > b + 1"],
+      "derived": [
+        {
+          "name": "a",
+          "expr": "(r - b)^2 - r"
+        }
+      ],
+      "answer": "r",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите уравнение $\\sqrt{x + {{a}}} = x - {{b}}$. Укажите корень.",
+        "hints": [],
+        "solution": "Возводим в квадрат и делаем проверку (посторонний корень)."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 5]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [10, 13]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "c",
+          "expr": "a + 1"
+        },
+        {
+          "name": "d",
+          "expr": "b - 1"
+        }
+      ],
+      "answer": "2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Какое число больше: $\\sqrt{ {{a}} } + \\sqrt{ {{b}} }$ или $\\sqrt{ {{c}} } + \\sqrt{ {{d}} }$? Запишите 1, если первое, и 2, если второе.",
+        "hints": [],
+        "solution": "Возведите обе суммы в квадрат: сравниваются $\\sqrt{ab}$ и $\\sqrt{cd}$; ${{c}} \\cdot {{d}} > {{a}} \\cdot {{b}}$."
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения.",
+        "hints": [],
+        "solution": "Сравнение корней.",
+        "options": [
+          "$\\sqrt{2} + \\sqrt{3} > \\sqrt{5}$",
+          "$\\sqrt{10} - 3 > 0$",
+          "$\\sqrt{7} < 2{,}7$",
+          "$\\sqrt{8} = 4$",
+          "$\\sqrt{2} \\cdot \\sqrt{2} = 4$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Упростите $\\sqrt{(2 - \\sqrt{5})^2}$.",
+        "hints": [],
+        "solution": "$|2 - \\sqrt{5}| = \\sqrt{5} - 2$.",
+        "options": [
+          "$\\sqrt{5} - 2$",
+          "$2 - \\sqrt{5}$",
+          "$\\pm(2 - \\sqrt{5})$",
+          "$9 - 4\\sqrt{5}$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "hard",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие.",
+        "hints": [],
+        "solution": "$\\sqrt{a^2} = |a|$.",
+        "options": [
+          "$\\sqrt{(3 - \\pi)^2}$",
+          "$\\sqrt{(1 - \\sqrt{2})^2}$",
+          "$\\sqrt{(\\sqrt{3} - 2)^2}$",
+          "$\\sqrt{(-5)^2}$"
+        ],
+        "matches": ["$\\pi - 3$", "$\\sqrt{2} - 1$", "$2 - \\sqrt{3}$", "$5$"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "hard",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Корень, появившийся при возведении уравнения в квадрат и не удовлетворяющий исходному уравнению, называется ___.",
+        "hints": [],
+        "solution": "Обязательна проверка.",
+        "accepted": ["посторонним", "посторонний"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "hard",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию.",
+        "hints": [],
+        "solution": "$3\\sqrt{2} < 3\\sqrt{3} < 3\\sqrt{5} < 3\\sqrt{6}$.",
+        "options": [
+          "$\\sqrt{2} + \\sqrt{8}$",
+          "$\\sqrt{3} + \\sqrt{12}$",
+          "$\\sqrt{5} + \\sqrt{20}$",
+          "$\\sqrt{6} + \\sqrt{24}$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [4, 7, 12, 20]
+        }
+      ],
+      "constraints": [],
+      "answer": "a",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "При каком наибольшем целом $x$ выражение $\\sqrt{ {{a}} - x}$ имеет смысл?",
+        "hints": [],
+        "solution": "${{a}} - x \\ge 0$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        },
+        {
+          "name": "q",
+          "kind": "choice",
+          "values": [3, 5, 7]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "p",
+          "expr": "2 * h"
+        }
+      ],
+      "answer": "q - h^2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите значение $x^2 - {{p}}x$ при $x = {{h}} + \\sqrt{ {{q}} }$.",
+        "hints": [],
+        "solution": "$x^2 - {{p}}x = (x - {{h}})^2 - {{h}}^2 = {{q}} - {{h}}^2$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Какое число рациональное?",
+        "hints": [],
+        "solution": "$\\sqrt{0{,}36} = 0{,}6$.",
+        "options": ["$\\sqrt{0{,}36}$", "$\\sqrt{0{,}4}$", "$\\sqrt{2}$", "$\\pi$"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [5, 10, 17]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [8, 20, 30]
+        }
+      ],
+      "constraints": [],
+      "answer": "floor(sqrt(b)) + floor(sqrt(a)) + 1",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько целых чисел лежит между $-\\sqrt{ {{a}} }$ и $\\sqrt{ {{b}} }$?",
+        "hints": [],
+        "solution": "Считаем целые от $-\\lfloor\\sqrt{a}\\rfloor$ до $\\lfloor\\sqrt{b}\\rfloor$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "hard",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "sqrt(x) + 1",
+      "variables": ["x"],
+      "range": [2, 9]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Упростите $\\dfrac{x - 1}{\\sqrt{x} - 1}$ при $x \\ge 0$, $x \\ne 1$.",
+        "hints": [],
+        "solution": "$x - 1 = (\\sqrt{x} - 1)(\\sqrt{x} + 1)$."
+      }
+    }
+  }
+]
