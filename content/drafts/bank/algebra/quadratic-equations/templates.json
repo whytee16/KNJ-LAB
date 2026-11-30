@@ -1,0 +1,1664 @@
+[
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [3, 4, 6, 9, 11]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "n",
+          "expr": "a^2"
+        }
+      ],
+      "answer": "a",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите уравнение $x^2 = {{n}}$. Укажите больший корень.",
+        "hints": [],
+        "solution": "$x = \\pm\\sqrt{ {{n}} }$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 3, 5, 7, -4]
+        }
+      ],
+      "constraints": [],
+      "answer": "k",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите уравнение $x^2 - {{k}}x = 0$. Укажите ненулевой корень.",
+        "hints": [],
+        "solution": "$x(x - {{k}}) = 0$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [2, 4, 5, 6, -3, -7]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [1, 2, 3, -2, -5]
+        }
+      ],
+      "constraints": [],
+      "answer": "b^2 - 4 * c",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите дискриминант уравнения $x^2 + {{b}}x + {{c}} = 0$.",
+        "hints": [],
+        "solution": "$D = b^2 - 4ac$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [5, -7, 4]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [1, -2, 3]
+        }
+      ],
+      "constraints": [],
+      "answer": "b^2 - 4 * a * c",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите дискриминант уравнения ${{a}}x^2 + {{b}}x + {{c}} = 0$.",
+        "hints": [],
+        "solution": "$D = b^2 - 4ac$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, -3, 5]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [7, -4, 9]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [1, -6]
+        }
+      ],
+      "constraints": [],
+      "answer": "b",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите коэффициент $b$ уравнения ${{a}}x^2 + {{b}}x + {{c}} = 0$.",
+        "hints": [],
+        "solution": "Коэффициент при $x$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Какое уравнение квадратное?",
+        "hints": [],
+        "solution": "Вид $ax^2 + bx + c = 0$, $a \\ne 0$.",
+        "options": ["$3x^2 - 2x + 1 = 0$", "$3x - 2 = 0$", "$\\dfrac{1}{x^2} = 4$", "$x^3 = 8$"]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько корней у квадратного уравнения, если $D < 0$?",
+        "hints": [],
+        "solution": "Корня из отрицательного числа нет.",
+        "options": ["Ни одного", "Один", "Два", "Бесконечно много"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выражение $b^2 - 4ac$ называется ___ квадратного уравнения.",
+        "hints": [],
+        "solution": "Определение.",
+        "accepted": ["дискриминантом", "дискриминант"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "easy",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие между знаком дискриминанта и числом корней.",
+        "hints": [],
+        "solution": "Число корней.",
+        "options": ["$D > 0$", "$D = 0$", "$D < 0$", "$D = 25$"],
+        "matches": ["два корня", "один корень", "нет корней", "два корня, $\\sqrt{D} = 5$"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите неполные квадратные уравнения.",
+        "hints": [],
+        "solution": "Неполное: $b = 0$ или $c = 0$.",
+        "options": [
+          "$x^2 - 9 = 0$",
+          "$2x^2 + 5x = 0$",
+          "$x^2 = 0$",
+          "$x^2 + x + 1 = 0$",
+          "$3x^2 - x - 2 = 0$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "easy",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите шаги решения квадратного уравнения по порядку.",
+        "hints": [],
+        "solution": "Алгоритм.",
+        "options": [
+          "Найти $a$, $b$, $c$",
+          "Вычислить $D = b^2 - 4ac$",
+          "Определить число корней",
+          "Найти корни по формуле"
+        ]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 5]
+        },
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "n",
+          "expr": "a * r^2"
+        }
+      ],
+      "answer": "r",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите уравнение ${{a}}x^2 - {{n}} = 0$. Укажите положительный корень.",
+        "hints": [],
+        "solution": "$x^2 = {{n}} / {{a}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, -4, 7]
+        }
+      ],
+      "constraints": [],
+      "answer": "a",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите уравнение $(x - {{a}})^2 = 0$.",
+        "hints": [],
+        "solution": "Один корень."
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Квадратное уравнение, у которого старший коэффициент равен 1, называется ___.",
+        "hints": [],
+        "solution": "Например, $x^2 - 5x + 6 = 0$.",
+        "accepted": ["приведённым", "приведенным", "приведённое", "приведенное"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [1, 2, 3, -2, -4]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "p",
+          "expr": "2 * h"
+        },
+        {
+          "name": "q",
+          "expr": "h^2"
+        }
+      ],
+      "answer": "-p / 2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите корень уравнения $x^2 + {{p}}x + {{q}} = 0$, если его дискриминант равен нулю.",
+        "hints": [],
+        "solution": "$x = -\\dfrac{b}{2a}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [-5, -3, -2, -1, 1, 2]
+        },
+        {
+          "name": "s",
+          "kind": "choice",
+          "values": [3, 4, 5, 6, 7]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "p",
+          "expr": "r + s"
+        },
+        {
+          "name": "q",
+          "expr": "r * s"
+        }
+      ],
+      "answer": "s",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите уравнение $x^2 - {{p}}x + {{q}} = 0$. Укажите больший корень.",
+        "hints": [],
+        "solution": "$D = {{p}}^2 - 4 \\cdot {{q}}$, $x = \\dfrac{ {{p}} \\pm \\sqrt{D} }{2}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [-5, -3, -2, -1, 1, 2]
+        },
+        {
+          "name": "s",
+          "kind": "choice",
+          "values": [3, 4, 5, 6, 7]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "p",
+          "expr": "r + s"
+        },
+        {
+          "name": "q",
+          "expr": "r * s"
+        }
+      ],
+      "answer": "r",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите уравнение $x^2 - {{p}}x + {{q}} = 0$. Укажите меньший корень.",
+        "hints": [],
+        "solution": "Формула корней."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3]
+        },
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "s",
+          "kind": "choice",
+          "values": [3, 4, 5]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "b",
+          "expr": "a * (r + s)"
+        },
+        {
+          "name": "c",
+          "expr": "a * r * s"
+        }
+      ],
+      "answer": "s",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите уравнение ${{a}}x^2 - {{b}}x + {{c}} = 0$. Укажите больший корень.",
+        "hints": [],
+        "solution": "Формула корней через дискриминант."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [-5, -3, -2, -1, 1, 2]
+        },
+        {
+          "name": "s",
+          "kind": "choice",
+          "values": [3, 4, 5, 6, 7]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "p",
+          "expr": "r + s"
+        },
+        {
+          "name": "q",
+          "expr": "r * s"
+        }
+      ],
+      "answer": "p",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "По теореме Виета найдите сумму корней уравнения $x^2 - {{p}}x + {{q}} = 0$.",
+        "hints": [],
+        "solution": "$x_1 + x_2 = -b$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [-5, -3, -2, -1, 1, 2]
+        },
+        {
+          "name": "s",
+          "kind": "choice",
+          "values": [3, 4, 5, 6, 7]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "p",
+          "expr": "r + s"
+        },
+        {
+          "name": "q",
+          "expr": "r * s"
+        }
+      ],
+      "answer": "q",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "По теореме Виета найдите произведение корней уравнения $x^2 - {{p}}x + {{q}} = 0$.",
+        "hints": [],
+        "solution": "$x_1 x_2 = c$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [-5, -3, -2, -1, 1, 2]
+        },
+        {
+          "name": "s",
+          "kind": "choice",
+          "values": [3, 4, 5, 6, 7]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "p",
+          "expr": "r + s"
+        },
+        {
+          "name": "q",
+          "expr": "r * s"
+        }
+      ],
+      "answer": "s",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Один корень уравнения $x^2 - {{p}}x + {{q}} = 0$ равен ${{r}}$. Найдите другой.",
+        "hints": [],
+        "solution": "По Виета $x_2 = {{p}} - {{r}}$."
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите уравнения, имеющие два корня.",
+        "hints": [],
+        "solution": "Проверьте знак $D$.",
+        "options": [
+          "$x^2 - 5x + 6 = 0$",
+          "$x^2 - 4 = 0$",
+          "$2x^2 + x - 1 = 0$",
+          "$x^2 + 4 = 0$",
+          "$x^2 - 6x + 9 = 0$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Корни уравнения $x^2 - 7x + 10 = 0$:",
+        "hints": [],
+        "solution": "Сумма 7, произведение 10.",
+        "options": ["2 и 5", "−2 и −5", "1 и 10", "3 и 4"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "medium",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: уравнение и корни.",
+        "hints": [],
+        "solution": "Теорема Виета.",
+        "options": [
+          "$x^2 - 5x + 6 = 0$",
+          "$x^2 + x - 6 = 0$",
+          "$x^2 - x - 6 = 0$",
+          "$x^2 + 5x + 6 = 0$"
+        ],
+        "matches": ["2 и 3", "−3 и 2", "−2 и 3", "−3 и −2"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "medium",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сумма корней приведённого квадратного уравнения равна второму коэффициенту, взятому с ___ знаком.",
+        "hints": [],
+        "solution": "Теорема Виета.",
+        "accepted": ["противоположным"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "medium",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите уравнения по возрастанию дискриминанта.",
+        "hints": [],
+        "solution": "−3 < 0 < 1 < 9.",
+        "options": [
+          "$x^2 + x + 1 = 0$",
+          "$x^2 + 2x + 1 = 0$",
+          "$x^2 - 3x + 2 = 0$",
+          "$x^2 - 5x + 4 = 0$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [2, 4, 6, 8, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "b^2 / 4",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "При каком $c$ уравнение $x^2 - {{b}}x + c = 0$ имеет ровно один корень?",
+        "hints": [],
+        "solution": "$D = {{b}}^2 - 4c = 0$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Чему равно $x_1 + x_2$ для уравнения $2x^2 - 6x + 1 = 0$?",
+        "hints": [],
+        "solution": "$x_1 + x_2 = -b/a = 6/2$.",
+        "options": ["3", "−3", "6", "0,5"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [3, 4, 5, 6, 8]
+        },
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "q",
+          "expr": "r * (r + d)"
+        }
+      ],
+      "answer": "r",
+      "tolerance": {},
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Площадь прямоугольника {{q}} см², одна сторона на {{d}} см больше другой. Найдите меньшую сторону.",
+        "hints": [],
+        "solution": "$x(x + {{d}}) = {{q}}$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "medium",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "x^2 - 5 * x + 6",
+      "variables": ["x"],
+      "range": [1, 9]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите приведённое квадратное уравнение $x^2 + px + q$ (только левую часть), корни которого 2 и 3.",
+        "hints": [],
+        "solution": "По Виета $p = -5$, $q = 6$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [-5, -3, -2, -1, 1, 2]
+        },
+        {
+          "name": "s",
+          "kind": "choice",
+          "values": [3, 4, 5, 6, 7]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "p",
+          "expr": "r + s"
+        },
+        {
+          "name": "q",
+          "expr": "r * s"
+        }
+      ],
+      "answer": "p^2 - 2 * q",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите сумму квадратов корней уравнения $x^2 - {{p}}x + {{q}} = 0$.",
+        "hints": [],
+        "solution": "$x_1^2 + x_2^2 = (x_1 + x_2)^2 - 2x_1x_2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [-5, -3, -2, -1, 1, 2]
+        },
+        {
+          "name": "s",
+          "kind": "choice",
+          "values": [3, 4, 5, 6, 7]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "p",
+          "expr": "r + s"
+        },
+        {
+          "name": "q",
+          "expr": "r * s"
+        }
+      ],
+      "answer": "p / q",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите $\\dfrac{1}{x_1} + \\dfrac{1}{x_2}$ для уравнения $x^2 - {{p}}x + {{q}} = 0$.",
+        "hints": [],
+        "solution": "$\\dfrac{x_1 + x_2}{x_1 x_2}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [1, 2, 3, -2]
+        },
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [2, 3, 4, 6]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "q",
+          "expr": "r * m"
+        }
+      ],
+      "answer": "r + q / r",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "При каком $k$ один из корней уравнения $x^2 - kx + {{q}} = 0$ равен ${{r}}$?",
+        "hints": [],
+        "solution": "Подставьте $x = {{r}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [3, 4]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "p",
+          "expr": "a^2 + b^2"
+        },
+        {
+          "name": "q",
+          "expr": "a^2 * b^2"
+        }
+      ],
+      "answer": "b",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите уравнение $x^4 - {{p}}x^2 + {{q}} = 0$. Укажите наибольший корень.",
+        "hints": [],
+        "solution": "Замена $t = x^2$: корни $t = {{a}}^2$ и ${{b}}^2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [3, 4]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "p",
+          "expr": "a^2 + b^2"
+        },
+        {
+          "name": "q",
+          "expr": "a^2 * b^2"
+        }
+      ],
+      "answer": "4",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько корней у уравнения $x^4 - {{p}}x^2 + {{q}} = 0$?",
+        "hints": [],
+        "solution": "Оба значения $t$ положительны."
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения о уравнении $ax^2 + bx + c = 0$.",
+        "hints": [],
+        "solution": "Полезные признаки.",
+        "options": [
+          "При $ac < 0$ уравнение имеет два корня",
+          "Если $a + b + c = 0$, то $x = 1$ — корень",
+          "Если $a - b + c = 0$, то $x = -1$ — корень",
+          "При $c = 0$ корней нет",
+          "При $b = 0$ всегда два корня"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Корни уравнения $3x^2 - 5x + 2 = 0$:",
+        "hints": [],
+        "solution": "$a + b + c = 0$, значит $x_1 = 1$, $x_2 = c/a$.",
+        "options": ["1 и $\\dfrac{2}{3}$", "−1 и $-\\dfrac{2}{3}$", "2 и 3", "1 и 2"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: уравнение и число корней.",
+        "hints": [],
+        "solution": "Дискриминант и замена.",
+        "options": [
+          "$x^2 - 2x + 5 = 0$",
+          "$4x^2 - 4x + 1 = 0$",
+          "$x^2 - 3x - 10 = 0$",
+          "$x^4 - 1 = 0$"
+        ],
+        "matches": ["нет корней", "один", "два", "два (биквадратное)"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Уравнение вида $ax^4 + bx^2 + c = 0$ называется ___.",
+        "hints": [],
+        "solution": "Решается заменой $t = x^2$.",
+        "accepted": ["биквадратным", "биквадратное"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию корни уравнения $x^3 - x^2 - 6x = 0$.",
+        "hints": [],
+        "solution": "$x(x^2 - x - 6) = 0$.",
+        "options": ["$-2$", "$0$", "$3$"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [7, 9, 12, 15, 20]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "q",
+          "expr": "n * (n + 1)"
+        }
+      ],
+      "answer": "n",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Произведение двух последовательных натуральных чисел равно {{q}}. Найдите меньшее.",
+        "hints": [],
+        "solution": "$n(n + 1) = {{q}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [10, 15, 20, 25]
+        }
+      ],
+      "constraints": [],
+      "answer": "v / 5",
+      "tolerance": {},
+      "unit": "с"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Мяч брошен вверх, его высота $h = {{v}}t - 5t^2$ (м). Через сколько секунд он упадёт на землю?",
+        "hints": [],
+        "solution": "$t({{v}} - 5t) = 0$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "При каком $b$ уравнение $x^2 + bx + 9 = 0$ имеет один корень?",
+        "hints": [],
+        "solution": "$b^2 = 36$.",
+        "options": ["$\\pm 6$", "$6$", "$9$", "$\\pm 3$"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [3, 4, 5, 6, 7]
+        }
+      ],
+      "constraints": [],
+      "answer": "floor(b^2 / 4) + 1",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "При каком наименьшем целом $c$ уравнение $x^2 - {{b}}x + c = 0$ не имеет корней?",
+        "hints": [],
+        "solution": "$D < 0$: $c > {{b}}^2 / 4$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "(x - 3) * (x - 4)",
+      "variables": ["x"],
+      "range": [1, 9]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Разложите на множители $x^2 - 7x + 12$ (запишите произведение).",
+        "hints": [],
+        "solution": "Корни 3 и 4."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [4, 5, 6]
+        },
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "s",
+          "expr": "p^2 - 2 * a"
+        }
+      ],
+      "answer": "(p^2 - s) / 2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "При каком $a$ сумма квадратов корней уравнения $x^2 - {{p}}x + a = 0$ равна {{s}}?",
+        "hints": [],
+        "solution": "$p^2 - 2a = {{s}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [-5, -3, -2, -1, 1, 2]
+        },
+        {
+          "name": "s",
+          "kind": "choice",
+          "values": [3, 4, 5, 6, 7]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "p",
+          "expr": "r + s"
+        },
+        {
+          "name": "q",
+          "expr": "r * s"
+        }
+      ],
+      "answer": "p^3 - 3 * p * q",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите $x_1^3 + x_2^3$ для уравнения $x^2 - {{p}}x + {{q}} = 0$.",
+        "hints": [],
+        "solution": "$(x_1 + x_2)^3 - 3x_1x_2(x_1 + x_2)$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [-5, -3, -2, -1, 1, 2]
+        },
+        {
+          "name": "s",
+          "kind": "choice",
+          "values": [3, 4, 5, 6, 7]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "p",
+          "expr": "r + s"
+        },
+        {
+          "name": "q",
+          "expr": "r * s"
+        }
+      ],
+      "answer": "s - r",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите $|x_1 - x_2|$ для уравнения $x^2 - {{p}}x + {{q}} = 0$.",
+        "hints": [],
+        "solution": "$(x_1 - x_2)^2 = (x_1 + x_2)^2 - 4x_1x_2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 4]
+        },
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [3, 5]
+        },
+        {
+          "name": "w",
+          "kind": "choice",
+          "values": [-1, 0]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "m",
+          "expr": "u + w"
+        },
+        {
+          "name": "n",
+          "expr": "u * w"
+        },
+        {
+          "name": "cnt",
+          "expr": "(k^2 + 4 * u > 0 ? 2 : 0) + (k^2 + 4 * w > 0 ? 2 : (k^2 + 4 * w == 0 ? 1 : 0))"
+        }
+      ],
+      "answer": "cnt",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите уравнение $(x^2 - {{k}}x)^2 - {{m}}(x^2 - {{k}}x) + {{n}} = 0$. Сколько у него различных корней?",
+        "hints": [],
+        "solution": "Замена $t = x^2 - {{k}}x$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [12, 15, 18]
+        },
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [2, 3]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "d",
+          "expr": "(v^2 - u^2) / 2"
+        },
+        {
+          "name": "t",
+          "expr": "v"
+        }
+      ],
+      "answer": "v",
+      "tolerance": {},
+      "unit": "км/ч"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Катер прошёл {{d}} км по течению и столько же обратно за {{t}} ч. Скорость течения {{u}} км/ч. Найдите собственную скорость катера.",
+        "hints": [],
+        "solution": "$\\dfrac{d}{v + u} + \\dfrac{d}{v - u} = t$ сводится к квадратному уравнению."
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения.",
+        "hints": [],
+        "solution": "Знаки корней по Виета.",
+        "options": [
+          "Если $c < 0$ в приведённом уравнении, корни разных знаков",
+          "Если $D > 0$, $q > 0$, $p < 0$ в $x^2 + px + q = 0$, оба корня положительны",
+          "Корни $x^2 + px + q = 0$ противоположны, если $p = 0$ и $q < 0$",
+          "При $D = 0$ корней два",
+          "Если $q > 0$, корни всегда положительны"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "При каких $a$ уравнение $x^2 - 2ax + a^2 - 1 = 0$ имеет оба корня положительными?",
+        "hints": [],
+        "solution": "Корни $a \\pm 1$.",
+        "options": ["$a > 1$", "$a > 0$", "$a > -1$", "при любых"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "hard",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: уравнение и сумма корней.",
+        "hints": [],
+        "solution": "Теорема Виета: $-b/a$.",
+        "options": [
+          "$x^2 - 8x + 7 = 0$",
+          "$2x^2 + 6x - 1 = 0$",
+          "$x^2 - 9 = 0$",
+          "$3x^2 - 12x = 0$"
+        ],
+        "matches": ["8", "−3", "0", "4"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "hard",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Многочлен $ax^2 + bx + c$ называется квадратным ___.",
+        "hints": [],
+        "solution": "Его можно разложить: $a(x - x_1)(x - x_2)$.",
+        "accepted": ["трёхчленом", "трехчленом", "трёхчлен", "трехчлен"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "hard",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию корни уравнения $x^4 - 10x^2 + 9 = 0$.",
+        "hints": [],
+        "solution": "Замена $t = x^2$: $t = 1$, $t = 9$.",
+        "options": ["$-3$", "$-1$", "$1$", "$3$"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [4, 6, 12]
+        },
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [6, 12]
+        }
+      ],
+      "constraints": ["a * (a + d) / (2 * a + d) == round(a * (a + d) / (2 * a + d) * 10) / 10"],
+      "derived": [
+        {
+          "name": "t",
+          "expr": "a * (a + d) / (2 * a + d)"
+        }
+      ],
+      "answer": "a",
+      "tolerance": {},
+      "unit": "ч"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Два рабочих вместе выполняют работу за {{t}} ч. Первый один делает её на {{d}} ч быстрее второго. За сколько часов работу выполнит первый?",
+        "hints": [],
+        "solution": "$\\dfrac{1}{x} + \\dfrac{1}{x + {{d}}} = \\dfrac{1}{ {{t}} }$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [2, 4, 6, 8]
+        },
+        {
+          "name": "q",
+          "kind": "choice",
+          "values": [1, 5, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "q - p^2 / 4",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите наименьшее значение $x^2 - {{p}}x + {{q}}$.",
+        "hints": [],
+        "solution": "Вершина: $x = {{p}}/2$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько корней у уравнения $|x|^2 - 5|x| + 6 = 0$?",
+        "hints": [],
+        "solution": "$|x| = 2$ или $|x| = 3$.",
+        "options": ["4", "2", "3", "0"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 3]
+        },
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "p",
+          "expr": "m * (k + 1)"
+        }
+      ],
+      "answer": "k * (p / (k + 1))^2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "При каком $q$ один корень уравнения $x^2 - {{p}}x + q = 0$ в {{k}} раза больше другого?",
+        "hints": [],
+        "solution": "Корни $x$ и ${{k}}x$: $(k + 1)x = {{p}}$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "hard",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "x^2 - 2 * x - 1",
+      "variables": ["x"],
+      "range": [1, 9]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите приведённое квадратное уравнение (левую часть), корни которого $1 + \\sqrt{2}$ и $1 - \\sqrt{2}$.",
+        "hints": [],
+        "solution": "Сумма 2, произведение $-1$."
+      }
+    }
+  }
+]

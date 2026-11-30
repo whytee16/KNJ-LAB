@@ -1,0 +1,1519 @@
+[
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [1, 2, 5]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [1, 3]
+        },
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [5, 7, 9]
+        }
+      ],
+      "constraints": [],
+      "answer": "(x + a) / (x - b)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите значение дроби $\\dfrac{x + {{a}}}{x - {{b}}}$ при $x = {{x}}$.",
+        "hints": [],
+        "solution": "Подставляем."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [1, 2, 5]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [3, -4, 6, 7]
+        }
+      ],
+      "constraints": [],
+      "answer": "b",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "При каком $x$ дробь $\\dfrac{x + {{a}}}{x - {{b}}}$ не имеет смысла?",
+        "hints": [],
+        "solution": "Знаменатель не равен нулю."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 5, -3, 8]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [1, 4]
+        }
+      ],
+      "constraints": ["a != -b"],
+      "answer": "a",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "При каком $x$ дробь $\\dfrac{x - {{a}}}{x + {{b}}}$ равна нулю?",
+        "hints": [],
+        "solution": "Числитель равен нулю, знаменатель — нет."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [6, 8, 12]
+        },
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [3, 4, 2]
+        }
+      ],
+      "constraints": [],
+      "answer": "k / m",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сократите дробь $\\dfrac{ {{k}}x}{ {{m}}x}$ и найдите её значение.",
+        "hints": [],
+        "solution": "Сокращаем на $x$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 7]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [5, -1, 4]
+        }
+      ],
+      "constraints": [],
+      "answer": "a + b",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сложите $\\dfrac{ {{a}} }{x} + \\dfrac{ {{b}} }{x}$ и найдите числитель результата.",
+        "hints": [],
+        "solution": "Знаменатели одинаковые."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Какая дробь сократима?",
+        "hints": [],
+        "solution": "Общий множитель $2x$.",
+        "options": [
+          "$\\dfrac{2x}{4x}$",
+          "$\\dfrac{x + 1}{x}$",
+          "$\\dfrac{x}{x + 2}$",
+          "$\\dfrac{3}{x - 1}$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Чему равно $\\dfrac{x^2}{x}$ при $x \\ne 0$?",
+        "hints": [],
+        "solution": "Сокращаем.",
+        "options": ["$x$", "$x^2$", "$1$", "$x^3$"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Значения переменной, при которых дробь имеет смысл, называются ___ значениями.",
+        "hints": [],
+        "solution": "ОДЗ.",
+        "accepted": ["допустимыми", "допустимые"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "easy",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: дробь и значение $x$, при котором она не определена.",
+        "hints": [],
+        "solution": "Знаменатель равен нулю.",
+        "options": [
+          "$\\dfrac{1}{x - 2}$",
+          "$\\dfrac{x}{x + 3}$",
+          "$\\dfrac{5}{x}$",
+          "$\\dfrac{2}{2x - 8}$"
+        ],
+        "matches": ["2", "−3", "0", "4"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные равенства.",
+        "hints": [],
+        "solution": "Нельзя сокращать слагаемые.",
+        "options": [
+          "$\\dfrac{3a}{6} = \\dfrac{a}{2}$",
+          "$\\dfrac{x}{2} + \\dfrac{x}{2} = x$",
+          "$\\dfrac{a}{b} \\cdot \\dfrac{b}{a} = 1$",
+          "$\\dfrac{a + 1}{a} = 1$",
+          "$\\dfrac{x + 2}{2} = x + 1$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "easy",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию значения дроби $\\dfrac{12}{x}$ при:",
+        "hints": [],
+        "solution": "1 < 2 < 3 < 6.",
+        "options": ["$x = 12$", "$x = 6$", "$x = 4$", "$x = 2$"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [4, 6, 10]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [2, 3, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "a / b",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Умножьте $\\dfrac{ {{a}} }{x} \\cdot \\dfrac{x}{ {{b}} }$ и найдите значение.",
+        "hints": [],
+        "solution": "Сокращаем $x$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [3, -5, 7, 12]
+        }
+      ],
+      "constraints": [],
+      "answer": "a",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите значение $\\dfrac{a^2}{a}$ при $a = {{a}}$.",
+        "hints": [],
+        "solution": "Сокращаем на $a$."
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Чтобы сложить дроби с одинаковыми знаменателями, складывают ___, а знаменатель оставляют тем же.",
+        "hints": [],
+        "solution": "Правило.",
+        "accepted": ["числители"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [6, 9, 12]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        }
+      ],
+      "constraints": [],
+      "answer": "a / b",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Разделите $\\dfrac{ {{a}} }{x} : \\dfrac{ {{b}} }{x}$.",
+        "hints": [],
+        "solution": "Умножаем на обратную дробь."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 5]
+        },
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [4, 7, 10]
+        }
+      ],
+      "constraints": ["x != a"],
+      "derived": [
+        {
+          "name": "n",
+          "expr": "a^2"
+        }
+      ],
+      "answer": "x + a",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сократите $\\dfrac{x^2 - {{n}}}{x - {{a}}}$ и найдите значение при $x = {{x}}$.",
+        "hints": [],
+        "solution": "$\\dfrac{(x - {{a}})(x + {{a}})}{x - {{a}}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [2, 3, -4]
+        },
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [5, 8, 11]
+        }
+      ],
+      "constraints": [],
+      "answer": "x + p",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сократите $\\dfrac{x^2 + {{p}}x}{x}$ и найдите значение при $x = {{x}}$.",
+        "hints": [],
+        "solution": "Выносим $x$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        },
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [1, 2, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "(a + 1) / (a * x)",
+      "tolerance": {},
+      "decimals": 3
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите значение $\\dfrac{1}{x} + \\dfrac{1}{ {{a}}x}$ при $x = {{x}}$.",
+        "hints": [],
+        "solution": "Общий знаменатель ${{a}}x$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 7]
+        }
+      ],
+      "constraints": [],
+      "answer": "1",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Упростите $\\dfrac{x}{x - {{a}}} - \\dfrac{ {{a}} }{x - {{a}}}$.",
+        "hints": [],
+        "solution": "$\\dfrac{x - {{a}}}{x - {{a}}} = 1$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 5]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "n",
+          "expr": "a^2"
+        }
+      ],
+      "answer": "1",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Упростите $\\dfrac{x^2 - {{n}}}{x + {{a}}} \\cdot \\dfrac{1}{x - {{a}}}$.",
+        "hints": [],
+        "solution": "Разность квадратов сокращается целиком."
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные сокращения.",
+        "hints": [],
+        "solution": "Сокращаем только множители.",
+        "options": [
+          "$\\dfrac{x^2 - 1}{x - 1} = x + 1$",
+          "$\\dfrac{x^2 + 2x}{x} = x + 2$",
+          "$\\dfrac{a^2 - 2a + 1}{a - 1} = a - 1$",
+          "$\\dfrac{x + 3}{3} = x + 1$",
+          "$\\dfrac{x^2 + 4}{x + 2} = x + 2$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Общий знаменатель дробей $\\dfrac{1}{x - 2}$ и $\\dfrac{1}{x + 2}$:",
+        "hints": [],
+        "solution": "Произведение знаменателей.",
+        "options": ["$x^2 - 4$", "$x^2 + 4$", "$2x$", "$(x - 2)^2$"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "medium",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие.",
+        "hints": [],
+        "solution": "Действия с дробями.",
+        "options": [
+          "$\\dfrac{a}{b} + \\dfrac{c}{b}$",
+          "$\\dfrac{a}{b} \\cdot \\dfrac{c}{d}$",
+          "$\\dfrac{a}{b} : \\dfrac{c}{d}$",
+          "$\\dfrac{a}{b} - \\dfrac{c}{b}$"
+        ],
+        "matches": [
+          "$\\dfrac{a + c}{b}$",
+          "$\\dfrac{ac}{bd}$",
+          "$\\dfrac{ad}{bc}$",
+          "$\\dfrac{a - c}{b}$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "medium",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "При делении на дробь умножают на дробь, ___ делителю.",
+        "hints": [],
+        "solution": "Правило деления.",
+        "accepted": ["обратную"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "medium",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите шаги сложения дробей с разными знаменателями.",
+        "hints": [],
+        "solution": "Алгоритм.",
+        "options": [
+          "Разложить знаменатели на множители",
+          "Найти общий знаменатель",
+          "Найти дополнительные множители",
+          "Сложить числители и упростить"
+        ]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [15, 27, 46]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [5, 13, 24]
+        }
+      ],
+      "constraints": [],
+      "answer": "a + b",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите значение $\\dfrac{a^2 - b^2}{a - b}$ при $a = {{a}}$, $b = {{b}}$.",
+        "hints": [],
+        "solution": "Сокращаем."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 3, 5, 7]
+        },
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [1, 4]
+        }
+      ],
+      "constraints": [],
+      "answer": "k",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Упростите $\\dfrac{ {{k}}x - {{k}} \\cdot {{a}}}{x - {{a}}}$.",
+        "hints": [],
+        "solution": "Выносим ${{k}}$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "При каких $x$ определена дробь $\\dfrac{3}{x^2 - 9}$?",
+        "hints": [],
+        "solution": "$x^2 - 9 \\ne 0$.",
+        "options": ["$x \\ne \\pm 3$", "$x \\ne 3$", "$x \\ne 9$", "при любых"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [2, 5]
+        },
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [3, 7, 10]
+        }
+      ],
+      "constraints": ["x != p"],
+      "answer": "x",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите значение $\\dfrac{x^2 - {{p}}x}{x - {{p}}}$ при $x = {{x}}$.",
+        "hints": [],
+        "solution": "Выносим $x$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "medium",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "x - 3",
+      "variables": ["x"],
+      "range": [1, 9]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сократите дробь $\\dfrac{x^2 - 9}{x + 3}$.",
+        "hints": [],
+        "solution": "Разность квадратов."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [3, 4, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * a / (x^2 - a^2)",
+      "tolerance": {},
+      "decimals": 3
+    },
+    "texts": {
+      "ru": {
+        "statement": "Упростите $\\dfrac{1}{x - {{a}}} - \\dfrac{1}{x + {{a}}}$ и найдите значение при $x = {{x}}$.",
+        "hints": [],
+        "solution": "$\\dfrac{2{{a}}}{x^2 - {{a}}^2}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        },
+        {
+          "name": "s",
+          "kind": "choice",
+          "values": [4, 5]
+        },
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [7, 10]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "p",
+          "expr": "r + s"
+        },
+        {
+          "name": "q",
+          "expr": "r * s"
+        }
+      ],
+      "answer": "x - s",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Упростите $\\dfrac{x^2 - {{p}}x + {{q}}}{x - {{r}}}$ и найдите значение при $x = {{x}}$.",
+        "hints": [],
+        "solution": "$\\dfrac{(x - {{r}})(x - s)}{x - {{r}}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "1",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите значение $\\left(\\dfrac{1}{a} + \\dfrac{1}{b}\\right) : \\dfrac{a + b}{ab}$.",
+        "hints": [],
+        "solution": "$\\dfrac{a + b}{ab} \\cdot \\dfrac{ab}{a + b} = 1$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        },
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [5, 7, 9]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "n",
+          "expr": "a^2"
+        }
+      ],
+      "answer": "(x - a) / (x + a)",
+      "tolerance": {},
+      "decimals": 3
+    },
+    "texts": {
+      "ru": {
+        "statement": "Упростите $\\dfrac{x^2 - 2 \\cdot {{a}}x + {{n}}}{x^2 - {{n}}}$ и найдите значение при $x = {{x}}$.",
+        "hints": [],
+        "solution": "$\\dfrac{(x - a)^2}{(x - a)(x + a)}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 4, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "k + 1 / k",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите значение $\\dfrac{x}{y} + \\dfrac{y}{x}$, если $\\dfrac{x}{y} = {{k}}$.",
+        "hints": [],
+        "solution": "$\\dfrac{y}{x} = 1/{{k}}$."
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные тождества.",
+        "hints": [],
+        "solution": "Проверяйте приведением к общему знаменателю.",
+        "options": [
+          "$\\dfrac{1}{x} - \\dfrac{1}{x + 1} = \\dfrac{1}{x(x + 1)}$",
+          "$\\dfrac{a}{a - b} + \\dfrac{b}{b - a} = 1$",
+          "$\\dfrac{x^2 - 1}{x^2 + x} = \\dfrac{x - 1}{x}$",
+          "$\\dfrac{1}{a} + \\dfrac{1}{b} = \\dfrac{2}{a + b}$",
+          "$\\dfrac{a + b}{a} = b$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Чему равно $\\dfrac{a - b}{b - a}$ при $a \\ne b$?",
+        "hints": [],
+        "solution": "$b - a = -(a - b)$.",
+        "options": ["−1", "1", "0", "$a - b$"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие.",
+        "hints": [],
+        "solution": "Сокращение.",
+        "options": [
+          "$\\dfrac{x^2 - 4}{x - 2}$",
+          "$\\dfrac{x^2 - 4x + 4}{x - 2}$",
+          "$\\dfrac{x - 2}{2 - x}$",
+          "$\\dfrac{2x - 4}{x - 2}$"
+        ],
+        "matches": ["$x + 2$", "$x - 2$", "$-1$", "$2$"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Дробь не меняется, если числитель и знаменатель умножить на одно и то же ___ выражение.",
+        "hints": [],
+        "solution": "Основное свойство дроби.",
+        "accepted": ["ненулевое", "не равное нулю"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию значения $\\dfrac{x + 1}{x}$ при:",
+        "hints": [],
+        "solution": "1,1 < 1,25 < 1,5 < 2.",
+        "options": ["$x = 10$", "$x = 4$", "$x = 2$", "$x = 1$"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [1, 2]
+        }
+      ],
+      "constraints": ["a != b"],
+      "answer": "a^2 + a * b + b^2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Упростите $\\dfrac{a^3 - b^3}{a - b}$ и найдите значение при $a = {{a}}$, $b = {{b}}$.",
+        "hints": [],
+        "solution": "Разность кубов."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3]
+        },
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [5, 8]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "n",
+          "expr": "a^2"
+        }
+      ],
+      "answer": "1",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите значение $\\dfrac{x - {{a}}}{x^2 - {{n}}} \\cdot (x + {{a}})$ при $x = {{x}}$.",
+        "hints": [],
+        "solution": "Всё сокращается."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Как изменится дробь $\\dfrac{a}{b}$ ($a, b > 0$), если к числителю и знаменателю прибавить 1, при $a < b$?",
+        "hints": [],
+        "solution": "Правильная дробь приближается к 1.",
+        "options": ["Увеличится", "Уменьшится", "Не изменится", "Станет равна 1"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "s",
+          "kind": "choice",
+          "values": [3, 5, 7]
+        }
+      ],
+      "constraints": [],
+      "answer": "s",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите значение выражения $\\dfrac{a^2 + b^2}{ab}$, если $\\dfrac{a}{b} + \\dfrac{b}{a} = {{s}}$.",
+        "hints": [],
+        "solution": "Это то же самое выражение."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "(2 * x + 1) / (x * (x + 1))",
+      "variables": ["x"],
+      "range": [1, 9]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Упростите $\\dfrac{1}{x} + \\dfrac{1}{x + 1}$ (одной дробью).",
+        "hints": [],
+        "solution": "Общий знаменатель $x(x + 1)$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [4, 9, 19, 99]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "m",
+          "expr": "n + 1"
+        }
+      ],
+      "answer": "n / m",
+      "tolerance": {},
+      "decimals": 3
+    },
+    "texts": {
+      "ru": {
+        "statement": "Упростите $\\dfrac{1}{1 \\cdot 2} + \\dfrac{1}{2 \\cdot 3} + \\ldots + \\dfrac{1}{ {{n}} \\cdot {{m}} }$.",
+        "hints": [],
+        "solution": "$\\dfrac{1}{k(k + 1)} = \\dfrac{1}{k} - \\dfrac{1}{k + 1}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "s",
+          "kind": "choice",
+          "values": [2, 7, 14, 23]
+        }
+      ],
+      "constraints": [],
+      "answer": "sqrt(s + 2)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите значение $x + \\dfrac{1}{x}$, если $x^2 + \\dfrac{1}{x^2} = {{s}}$ и $x > 0$.",
+        "hints": [],
+        "solution": "$(x + 1/x)^2 = x^2 + 1/x^2 + 2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 3, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "(k + 1) / (k - 1)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите значение $\\dfrac{a + b}{a - b}$, если $\\dfrac{a}{b} = {{k}}$.",
+        "hints": [],
+        "solution": "Делим числитель и знаменатель на $b$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [6, 8, 12, 18]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "cnt",
+          "expr": "a == 6 ? 4 : (a == 8 ? 4 : 6)"
+        }
+      ],
+      "answer": "cnt",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "При каких натуральных $n$ дробь $\\dfrac{n + {{a}}}{n}$ — целое число? Укажите их количество.",
+        "hints": [],
+        "solution": "$1 + \\dfrac{ {{a}} }{n}$: $n$ — делитель ${{a}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "s",
+          "kind": "choice",
+          "values": [3, 4]
+        },
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [5, 6]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "p",
+          "expr": "r + s"
+        },
+        {
+          "name": "q",
+          "expr": "r * s"
+        },
+        {
+          "name": "n",
+          "expr": "r^2"
+        }
+      ],
+      "answer": "(x - s) / (x + r)",
+      "tolerance": {},
+      "decimals": 3
+    },
+    "texts": {
+      "ru": {
+        "statement": "Упростите $\\dfrac{x^2 - {{p}}x + {{q}}}{x^2 - {{n}}}$ и найдите значение при $x = {{x}}$.",
+        "hints": [],
+        "solution": "Числитель $(x - {{r}})(x - s)$, знаменатель $(x - {{r}})(x + {{r}})$."
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения о дроби $\\dfrac{x^2 - 1}{x - 1}$.",
+        "hints": [],
+        "solution": "Выколотая точка.",
+        "options": [
+          "Не определена при $x = 1$",
+          "При $x \\ne 1$ равна $x + 1$",
+          "Её график — прямая без точки",
+          "Определена при всех $x$",
+          "Равна $x - 1$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Чему равно $\\left(1 - \\dfrac{1}{2}\\right)\\left(1 - \\dfrac{1}{3}\\right) \\cdots \\left(1 - \\dfrac{1}{10}\\right)$?",
+        "hints": [],
+        "solution": "Телескопическое произведение.",
+        "options": ["$\\dfrac{1}{10}$", "$\\dfrac{1}{2}$", "$\\dfrac{9}{10}$", "$\\dfrac{1}{9}$"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "hard",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие.",
+        "hints": [],
+        "solution": "Формулы сокращённого умножения.",
+        "options": [
+          "$\\dfrac{x^3 - 1}{x - 1}$",
+          "$\\dfrac{x^3 + 1}{x + 1}$",
+          "$\\dfrac{x^4 - 1}{x^2 + 1}$",
+          "$\\dfrac{x^2 - 1}{x + 1}$"
+        ],
+        "matches": ["$x^2 + x + 1$", "$x^2 - x + 1$", "$x^2 - 1$", "$x - 1$"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "hard",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Дробь, у которой числитель и знаменатель — многочлены, называется ___ дробью.",
+        "hints": [],
+        "solution": "Определение.",
+        "accepted": ["рациональной", "алгебраической"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "hard",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию.",
+        "hints": [],
+        "solution": "$\\dfrac{2}{3} < \\dfrac{3}{4} < \\dfrac{9}{10} < 1$.",
+        "options": [
+          "$\\dfrac{1}{1 \\cdot 2} + \\dfrac{1}{2 \\cdot 3}$",
+          "$\\dfrac{3}{4}$",
+          "$\\dfrac{1}{1 \\cdot 2} + \\ldots + \\dfrac{1}{9 \\cdot 10}$",
+          "$1$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        },
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [2, 4, 8]
+        }
+      ],
+      "constraints": [],
+      "answer": "(d^2 + 2 * p) / p",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите $\\dfrac{a^2 + b^2}{ab}$, если $a - b = {{d}}$, $ab = {{p}}$.",
+        "hints": [],
+        "solution": "$a^2 + b^2 = (a - b)^2 + 2ab$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "n",
+          "expr": "a^2"
+        }
+      ],
+      "answer": "0",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Упростите $\\dfrac{x}{x - {{a}}} + \\dfrac{x}{x + {{a}}} - \\dfrac{2x^2}{x^2 - {{n}}}$.",
+        "hints": [],
+        "solution": "Общий знаменатель $x^2 - {{n}}$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Известно, что $\\dfrac{a}{b} = \\dfrac{2}{3}$. Чему равно $\\dfrac{a + b}{b}$?",
+        "hints": [],
+        "solution": "$\\dfrac{a}{b} + 1$.",
+        "options": ["$\\dfrac{5}{3}$", "$\\dfrac{2}{5}$", "$\\dfrac{3}{2}$", "$\\dfrac{5}{2}$"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [6, 10, 15, 24]
+        }
+      ],
+      "constraints": [],
+      "answer": "a + 1",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите наибольшее натуральное $n$, при котором $\\dfrac{ {{a}} }{n - 1}$ — натуральное число.",
+        "hints": [],
+        "solution": "$n - 1$ — делитель ${{a}}$, наибольший — сам ${{a}}$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "hard",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "x * (x + 1)",
+      "variables": ["x"],
+      "range": [2, 9]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Упростите $\\dfrac{x^2 - 1}{x} : \\dfrac{x - 1}{x^2}$.",
+        "hints": [],
+        "solution": "Умножаем на обратную."
+      }
+    }
+  }
+]
