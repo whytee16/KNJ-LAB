@@ -201,3 +201,42 @@ export async function resetDraftLabsAndImport(labs: { code: string; topic: strin
     },
   );
 }
+
+/**
+ * Unpublished topic (draft text only) placed in the default curriculum, with one draft number
+ * template: what a staff preview must show and a visitor must not.
+ */
+export async function createDraftTopicWithTask(
+  slug: string,
+  title: string,
+  statement: string,
+  answer: string,
+): Promise<string> {
+  const sql = postgres(DB, { max: 1, onnotice: () => undefined });
+  try {
+    const [t] = await sql<
+      { id: string }[]
+    >`insert into public.topics (slug, subject_code) values (${slug}, 'algebra') returning id`;
+    await sql`insert into public.topic_drafts (topic_id, locale, title, theory) values (${t!.id}, 'ru', ${title}, 'Черновая теория')`;
+    let [sec] = await sql<{ id: string }[]>`
+      select s.id from public.curriculum_sections s join public.curricula c on c.id = s.curriculum_id
+      where c.is_default and s.subject_code = 'algebra' and s.grade = 7 order by s.quarter, s.sort limit 1`;
+    if (!sec) {
+      [sec] = await sql<{ id: string }[]>`
+        insert into public.curriculum_sections (curriculum_id, subject_code, grade, quarter)
+        select id, 'algebra', 7, 1 from public.curricula where is_default returning id`;
+      await sql`insert into public.curriculum_section_translations (section_id, locale, title)
+                values (${sec!.id}, 'ru', 'Раздел для проверки')`;
+    }
+    await sql`insert into public.curriculum_topics (section_id, topic_id, sort) values (${sec!.id}, ${t!.id}, 99)`;
+    const spec = { type: 'number', params: [], constraints: [], answer, tolerance: {} };
+    const [tpl] = await sql<{ id: string }[]>`
+      insert into public.task_templates (topic_id, type, difficulty, spec)
+      values (${t!.id}, 'number', 'easy', ${sql.json(spec)}) returning id`;
+    await sql`insert into public.task_template_texts (template_id, locale, texts)
+              values (${tpl!.id}, 'ru', ${sql.json({ statement, solution: `Ответ ${answer}.` })})`;
+    return t!.id;
+  } finally {
+    await sql.end();
+  }
+}

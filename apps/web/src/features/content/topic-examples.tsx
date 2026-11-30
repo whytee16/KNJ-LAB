@@ -28,16 +28,26 @@ function seedOf(id: string): number {
  * (easy, medium, sufficient; templates with a figure first), each with its answer and solution.
  * The trainer draws the same templates with random numbers, so this shows the method, not its answers.
  */
-export async function TopicExamples({ topicId, locale }: { topicId: string; locale: Locale }) {
+export async function TopicExamples({
+  topicId,
+  locale,
+  includeDrafts = false,
+}: {
+  topicId: string;
+  locale: Locale;
+  /** Staff preview only (checked by the caller on the server). */
+  includeDrafts?: boolean;
+}) {
   const admin = createAdminClient();
-  const { data } = await admin
+  let query = admin
     .from('task_templates')
     .select('id, difficulty, type, spec, task_template_texts(locale, texts)')
     .eq('topic_id', topicId)
-    .eq('status', 'published')
     .eq('type', 'number')
     .in('difficulty', LEVELS)
     .order('id');
+  if (!includeDrafts) query = query.eq('status', 'published');
+  const { data } = await query;
   if (!data?.length) return null;
 
   const hasFigure = (spec: unknown) => Boolean((spec as Partial<TaskSpec>)?.figure);

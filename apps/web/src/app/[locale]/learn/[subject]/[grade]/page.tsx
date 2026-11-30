@@ -1,10 +1,11 @@
-import { Container } from '@knj/ui';
+import { Alert, Badge, Container } from '@knj/ui';
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { getCurriculum, GRADES, isSubject } from '@/features/content/queries';
 import { PublicShell } from '@/features/shell/public-shell';
 import { pageLocale } from '@/features/shell/page-locale';
+import { isStaffPreview } from '@/features/preview/server';
 import { Link } from '@/i18n/navigation';
 
 async function parse(params: Promise<{ locale: string; subject: string; grade: string }>) {
@@ -31,10 +32,13 @@ export default async function SubjectGradePage({
   const { subject, grade } = await parse(params);
   const t = await getTranslations('learn');
   const s = await getTranslations('studio.subjects');
-  const quarters = (await getCurriculum(subject, grade, locale)).map((q) => ({
+  // Staff previewing the site also see topics that are not published yet (marked as drafts).
+  const staff = await isStaffPreview();
+  const pv = await getTranslations('preview');
+  const quarters = (await getCurriculum(subject, grade, locale, { staff })).map((q) => ({
     ...q,
     sections: q.sections
-      .map((sec) => ({ ...sec, topics: sec.topics.filter((tp) => tp.published) }))
+      .map((sec) => ({ ...sec, topics: sec.topics.filter((tp) => staff || tp.published) }))
       .filter((sec) => sec.topics.length),
   }));
   const empty = quarters.every((q) => q.sections.length === 0);
@@ -50,6 +54,11 @@ export default async function SubjectGradePage({
         <h1 className="mt-2 type-h1">
           {s(subject)} · {t('grade', { grade })}
         </h1>
+        {staff ? (
+          <Alert tone="info" className="mt-4 max-w-3xl">
+            {pv('banner')}
+          </Alert>
+        ) : null}
         {empty ? (
           <p className="mt-6 max-w-2xl text-text-muted">{t('empty')}</p>
         ) : (
@@ -77,6 +86,11 @@ export default async function SubjectGradePage({
                             >
                               {tp.title}
                             </Link>
+                            {!tp.published ? (
+                              <Badge tone="accent" className="ms-2">
+                                {pv('draft')}
+                              </Badge>
+                            ) : null}
                           </li>
                         ))}
                       </ul>

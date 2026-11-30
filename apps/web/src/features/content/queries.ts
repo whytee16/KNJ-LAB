@@ -1,7 +1,10 @@
 import 'server-only';
 import type { Locale } from '@knj/i18n';
 import { cache } from 'react';
+import type { Tables } from '@/lib/supabase/database.types';
 import { createUserClient } from '@/lib/supabase/server';
+
+type TopicContentRow = Tables<'topic_contents'>;
 
 export const SUBJECTS = ['algebra', 'geometry', 'physics'] as const;
 export type SubjectCode = (typeof SUBJECTS)[number];
@@ -111,11 +114,21 @@ export interface TopicPageData {
   theory: string;
   mistakes: string[];
   version: number;
-  publishedAt: string;
+  publishedAt: string | null;
+  /** True when a staff member previews a topic that has no published text yet. */
+  draft: boolean;
   placement: { grade: number; quarter: number; section: string } | null;
 }
 
-export async function getTopicPage(slug: string, locale: Locale): Promise<TopicPageData | null> {
+/**
+ * Topic page data. Public callers get the published text only; staff previewing the site
+ * (`staff: true`) fall back to the draft text of a topic that is not published yet.
+ */
+export async function getTopicPage(
+  slug: string,
+  locale: Locale,
+  { staff = false }: { staff?: boolean } = {},
+): Promise<TopicPageData | null> {
   const supabase = await createUserClient();
   const { data: topic } = await supabase
     .from('topics')
@@ -124,8 +137,24 @@ export async function getTopicPage(slug: string, locale: Locale): Promise<TopicP
     )
     .eq('slug', slug)
     .maybeSingle();
-  const content = pickLocale(topic?.topic_contents, locale);
-  if (!topic || !content || !isSubject(topic.subject_code)) return null;
+  if (!topic || !isSubject(topic.subject_code)) return null;
+  let content:
+    (Omit<TopicContentRow, 'published_at'> & { published_at: string | null }) | undefined =
+    pickLocale(topic.topic_contents, locale);
+  let draft = false;
+  if (!content && staff) {
+    // Drafts are readable by staff only (RLS); public pages never ask for them.
+    const { data: drafts } = await supabase
+      .from('topic_drafts')
+      .select('locale, title, summary, objectives, theory, mistakes')
+      .eq('topic_id', topic.id);
+    const d = pickLocale(drafts ?? [], locale);
+    if (d) {
+      content = { ...d, topic_id: topic.id, version: 0, published_at: null, published_by: null };
+      draft = true;
+    }
+  }
+  if (!content) return null;
   const section = topic.curriculum_topics[0]?.curriculum_sections;
   return {
     id: topic.id,
@@ -139,6 +168,7 @@ export async function getTopicPage(slug: string, locale: Locale): Promise<TopicP
     mistakes: content.mistakes,
     version: content.version,
     publishedAt: content.published_at,
+    draft,
     placement: section
       ? {
           grade: section.grade,

@@ -9,6 +9,8 @@ import { TopicExamples } from '@/features/content/topic-examples';
 import { TopicLabs } from '@/features/labs/topic-labs';
 import { PracticeBlock } from '@/features/practice/practice-block';
 import { TopicTests } from '@/features/tests/topic-tests';
+import { isStaffPreview } from '@/features/preview/server';
+import { TopicTasksPreview } from '@/features/preview/topic-tasks-preview';
 import { PublicShell } from '@/features/shell/public-shell';
 import { pageLocale } from '@/features/shell/page-locale';
 import { Link } from '@/i18n/navigation';
@@ -32,9 +34,11 @@ export default async function TopicPage({
   const level = (DIFFICULTIES as readonly string[]).includes(levelParam)
     ? (levelParam as Difficulty)
     : undefined;
-  const topic = await getTopicPage(slug, locale);
+  const staff = await isStaffPreview();
+  const topic = await getTopicPage(slug, locale, { staff });
   if (!topic) notFound();
   const t = await getTranslations('topic');
+  const pv = await getTranslations('preview');
   const learn = await getTranslations('learn');
   const s = await getTranslations('studio.subjects');
   const { html } = await renderMarkdown(topic.theory);
@@ -67,6 +71,11 @@ export default async function TopicPage({
             <span>{s(topic.subject)}</span>
           )}
         </nav>
+        {topic.draft ? (
+          <Alert tone="warning" className="mb-6 max-w-3xl">
+            {pv('draftTopic')}
+          </Alert>
+        ) : null}
         {topic.locale !== locale ? (
           <Alert tone="info" className="mb-6 max-w-3xl">
             {t('fallback')}
@@ -81,9 +90,13 @@ export default async function TopicPage({
           mistakes={topic.mistakes}
           headingLevel={1}
         />
-        <TopicExamples topicId={topic.id} locale={locale} />
+        <TopicExamples topicId={topic.id} locale={locale} includeDrafts={staff} />
         <TopicLabs topicId={topic.id} locale={locale} />
-        <PracticeBlock topicId={topic.id} slug={topic.slug} locale={locale} level={level} />
+        {staff ? (
+          <TopicTasksPreview topicId={topic.id} slug={topic.slug} locale={locale} level={level} />
+        ) : (
+          <PracticeBlock topicId={topic.id} slug={topic.slug} locale={locale} level={level} />
+        )}
         <TopicTests topicId={topic.id} locale={locale} />
       </Container>
     </PublicShell>
