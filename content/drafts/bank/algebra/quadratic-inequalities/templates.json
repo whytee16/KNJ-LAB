@@ -1,0 +1,1676 @@
+[
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 4, 5]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "n",
+          "expr": "a^2"
+        }
+      ],
+      "answer": "2 * a - 1",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите неравенство $x^2 < {{n}}$. Сколько целых решений?",
+        "hints": [],
+        "solution": "$-{{a}} < x < {{a}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 5, 7]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "n",
+          "expr": "a^2"
+        }
+      ],
+      "answer": "a",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите неравенство $x^2 \\le {{n}}$. Укажите наибольшее решение.",
+        "hints": [],
+        "solution": "$-{{a}} \\le x \\le {{a}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [3, 5, 6, 8]
+        }
+      ],
+      "constraints": [],
+      "answer": "k - 1",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите неравенство $x(x - {{k}}) < 0$. Сколько целых решений?",
+        "hints": [],
+        "solution": "$0 < x < {{k}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [-3, -2, -1, 0]
+        },
+        {
+          "name": "s",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "plot",
+        "x": [-5, 6],
+        "y": [-10, 10],
+        "functions": [
+          {
+            "expr": "(x - r) * (x - s)"
+          }
+        ],
+        "points": [
+          {
+            "x": "r",
+            "y": 0
+          },
+          {
+            "x": "s",
+            "y": 0
+          }
+        ],
+        "axes": {
+          "x": "x",
+          "y": "y"
+        }
+      },
+      "answer": "s - r - 1",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "По графику $y = (x - r)(x - s)$ найдите, сколько целых $x$ удовлетворяют $y < 0$.",
+        "hints": [],
+        "solution": "Между нулями парабола ниже оси."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [-3, -2, -1, 0]
+        },
+        {
+          "name": "s",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "p",
+          "expr": "r + s"
+        },
+        {
+          "name": "q",
+          "expr": "r * s"
+        }
+      ],
+      "answer": "r",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите нули функции $y = x^2 - {{p}}x + {{q}}$. Укажите меньший.",
+        "hints": [],
+        "solution": "Решите квадратное уравнение."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решение неравенства $x^2 > 0$:",
+        "hints": [],
+        "solution": "$x^2 = 0$ только при $x = 0$.",
+        "options": ["все числа, кроме 0", "все числа", "$x > 0$", "нет решений"]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решение неравенства $x^2 + 1 < 0$:",
+        "hints": [],
+        "solution": "$x^2 + 1 > 0$ всегда.",
+        "options": ["нет решений", "все числа", "$x < -1$", "$x > 1$"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Если ветви параболы направлены вверх, то $ax^2 + bx + c < 0$ выполняется ___ корнями.",
+        "hints": [],
+        "solution": "Метод параболы.",
+        "accepted": ["между"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "easy",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие.",
+        "hints": [],
+        "solution": "Метод параболы.",
+        "options": ["$x^2 \\le 4$", "$x^2 > 4$", "$x^2 \\ge 0$", "$x^2 < -4$"],
+        "matches": [
+          "$[-2;\\ 2]$",
+          "$(-\\infty;\\ -2) \\cup (2;\\ +\\infty)$",
+          "все числа",
+          "нет решений"
+        ]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите решения неравенства $x^2 - 9 < 0$.",
+        "hints": [],
+        "solution": "$-3 < x < 3$.",
+        "options": ["0", "2", "−2", "3", "−4"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "easy",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите шаги решения квадратного неравенства методом параболы.",
+        "hints": [],
+        "solution": "Алгоритм.",
+        "options": [
+          "Найти корни квадратного трёхчлена",
+          "Определить направление ветвей",
+          "Схематично нарисовать параболу",
+          "Выписать промежутки нужного знака"
+        ]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, -3, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "a",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите неравенство $(x - {{a}})^2 \\le 0$.",
+        "hints": [],
+        "solution": "Только $x = {{a}}$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Что является решением $(x - 1)(x - 4) < 0$?",
+        "hints": [],
+        "solution": "Между корнями.",
+        "options": [
+          "$(1;\\ 4)$",
+          "$(-\\infty;\\ 1) \\cup (4;\\ +\\infty)$",
+          "$[1;\\ 4]$",
+          "$x < 1$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Неравенство вида $ax^2 + bx + c > 0$, $a \\ne 0$, называется ___ неравенством.",
+        "hints": [],
+        "solution": "Определение.",
+        "accepted": ["квадратным", "квадратное"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [-3, -2, -1, 0]
+        },
+        {
+          "name": "s",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "plot",
+        "x": [-5, 6],
+        "y": [-10, 10],
+        "functions": [
+          {
+            "expr": "(x - r) * (x - s)"
+          }
+        ],
+        "points": [
+          {
+            "x": "r",
+            "y": 0
+          },
+          {
+            "x": "s",
+            "y": 0
+          }
+        ],
+        "axes": {
+          "x": "x",
+          "y": "y"
+        }
+      },
+      "answer": "s",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "По графику найдите больший нуль функции.",
+        "hints": [],
+        "solution": "Точки пересечения с осью $Ox$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [-3, -2, -1, 0]
+        },
+        {
+          "name": "s",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "p",
+          "expr": "r + s"
+        },
+        {
+          "name": "q",
+          "expr": "r * s"
+        }
+      ],
+      "answer": "s - r - 1",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите неравенство $x^2 - {{p}}x + {{q}} < 0$. Сколько целых решений?",
+        "hints": [],
+        "solution": "Между корнями ${{r}}$ и $s$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [-3, -2, -1, 0]
+        },
+        {
+          "name": "s",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "p",
+          "expr": "r + s"
+        },
+        {
+          "name": "q",
+          "expr": "r * s"
+        }
+      ],
+      "answer": "s - r + 1",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите неравенство $x^2 - {{p}}x + {{q}} \\le 0$. Сколько целых решений?",
+        "hints": [],
+        "solution": "Корни включены."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [-3, -2, -1]
+        },
+        {
+          "name": "s",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "p",
+          "expr": "r + s"
+        },
+        {
+          "name": "q",
+          "expr": "r * s"
+        }
+      ],
+      "answer": "s + 1",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите неравенство $x^2 - {{p}}x + {{q}} > 0$. Укажите наименьшее натуральное решение.",
+        "hints": [],
+        "solution": "Вне отрезка между корнями."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [-3, -2, -1, 0]
+        },
+        {
+          "name": "s",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "plot",
+        "x": [-5, 6],
+        "y": [-10, 10],
+        "functions": [
+          {
+            "expr": "(x - r) * (x - s)"
+          }
+        ],
+        "points": [
+          {
+            "x": "r",
+            "y": 0
+          },
+          {
+            "x": "s",
+            "y": 0
+          }
+        ],
+        "axes": {
+          "x": "x",
+          "y": "y"
+        }
+      },
+      "answer": "(r + 5) + (5 - s)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "По графику найдите, при скольких целых $x$ из отрезка $[-5;\\ 5]$ выполняется $y > 0$.",
+        "hints": [],
+        "solution": "Вне промежутка между нулями."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 4, 5, 7]
+        }
+      ],
+      "constraints": [],
+      "answer": "k",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите неравенство $-x^2 + {{k}}x \\ge 0$. Укажите наибольшее решение.",
+        "hints": [],
+        "solution": "$x(x - {{k}}) \\le 0$: $0 \\le x \\le {{k}}$."
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите неравенства, у которых решение — промежуток $(-2;\\ 3)$.",
+        "hints": [],
+        "solution": "Корни $-2$ и $3$.",
+        "options": [
+          "$(x + 2)(x - 3) < 0$",
+          "$x^2 - x - 6 < 0$",
+          "$-x^2 + x + 6 > 0$",
+          "$x^2 - x - 6 > 0$",
+          "$(x - 2)(x + 3) < 0$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решение $x^2 - 6x + 9 > 0$:",
+        "hints": [],
+        "solution": "$(x - 3)^2 > 0$.",
+        "options": ["все числа, кроме 3", "все числа", "$x > 3$", "нет решений"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "medium",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие.",
+        "hints": [],
+        "solution": "Метод параболы.",
+        "options": [
+          "$x^2 - 4x < 0$",
+          "$x^2 - 4x > 0$",
+          "$x^2 - 4x + 4 \\le 0$",
+          "$x^2 - 4x + 5 > 0$"
+        ],
+        "matches": ["$(0;\\ 4)$", "$(-\\infty;\\ 0) \\cup (4;\\ +\\infty)$", "$x = 2$", "все числа"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "medium",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Если $D < 0$ и $a > 0$, то неравенство $ax^2 + bx + c > 0$ выполняется при ___ $x$.",
+        "hints": [],
+        "solution": "Парабола выше оси.",
+        "accepted": ["всех", "любых"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "medium",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию количество целых решений.",
+        "hints": [],
+        "solution": "1 < 5 < 7 < 11.",
+        "options": ["$x^2 < 1$", "$x^2 < 5$", "$x^2 \\le 9$", "$x^2 < 26$"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "n",
+          "expr": "a^2"
+        }
+      ],
+      "answer": "2 * a + 1",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите область определения $\\sqrt{ {{n}} - x^2}$: сколько целых чисел в неё входит?",
+        "hints": [],
+        "solution": "$x^2 \\le {{n}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "t1",
+          "kind": "choice",
+          "values": [1]
+        },
+        {
+          "name": "t2",
+          "kind": "choice",
+          "values": [2, 3]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "v",
+          "expr": "5 * (t1 + t2)"
+        },
+        {
+          "name": "h",
+          "expr": "5 * t1 * t2"
+        }
+      ],
+      "answer": "t2 - t1",
+      "tolerance": {},
+      "unit": "с"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Мяч на высоте $h = {{v}}t - 5t^2$. Сколько секунд он находится выше {{h}} м?",
+        "hints": [],
+        "solution": "Решите ${{v}}t - 5t^2 > {{h}}$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "При каких $x$ трёхчлен $x^2 - 5x + 6$ отрицателен?",
+        "hints": [],
+        "solution": "Между корнями.",
+        "options": ["$2 < x < 3$", "$x < 2$ или $x > 3$", "$x < 2$", "$x > 3$"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 4, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "-1",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите наибольшее целое решение неравенства $x^2 + {{k}}x < 0$.",
+        "hints": [],
+        "solution": "$-{{k}} < x < 0$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "medium",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "(x - 1) * (x - 5)",
+      "variables": ["x"],
+      "range": [1, 9]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите квадратный трёхчлен (вида $x^2 + bx + c$), отрицательный ровно на $(1;\\ 5)$.",
+        "hints": [],
+        "solution": "Корни 1 и 5, ветви вверх."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3]
+        },
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "s",
+          "kind": "choice",
+          "values": [4, 5, 6]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "b",
+          "expr": "a * (r + s)"
+        },
+        {
+          "name": "c",
+          "expr": "a * r * s"
+        }
+      ],
+      "answer": "s - r + 1",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите неравенство ${{a}}x^2 - {{b}}x + {{c}} \\le 0$. Сколько целых решений?",
+        "hints": [],
+        "solution": "Корни ${{r}}$ и $s$, ветви вверх."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [-3, -2]
+        },
+        {
+          "name": "s",
+          "kind": "choice",
+          "values": [4, 5]
+        },
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [0, 1]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "p",
+          "expr": "r + s"
+        },
+        {
+          "name": "q",
+          "expr": "r * s"
+        }
+      ],
+      "answer": "s - max(r, m) - 1",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите систему $\\begin{cases} x^2 - {{p}}x + {{q}} < 0 \\\\ x > {{m}} \\end{cases}$. Сколько целых решений?",
+        "hints": [],
+        "solution": "Пересечение $({{r}};\\ s)$ и $({{m}};\\ +\\infty)$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [2, 3, 4, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "floor(b^2 / 4) + 1",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "При каких $c$ неравенство $x^2 - {{b}}x + c > 0$ верно при всех $x$? Укажите наименьшее целое $c$.",
+        "hints": [],
+        "solution": "$D < 0$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [1, 4, 9, 16]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "cnt",
+          "expr": "2 * ceil(2 * sqrt(c)) - 1"
+        }
+      ],
+      "answer": "cnt",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "При каких $k$ уравнение $x^2 + kx + {{c}} = 0$ не имеет корней? Сколько целых $k$?",
+        "hints": [],
+        "solution": "$k^2 < 4 \\cdot {{c}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [-2, 0, 1]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [4, 5, 7]
+        }
+      ],
+      "constraints": [],
+      "answer": "b - a - 1",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите неравенство $\\dfrac{x - {{a}}}{x - {{b}}} < 0$. Сколько целых решений?",
+        "hints": [],
+        "solution": "Знаки разные: ${{a}} < x < {{b}}$."
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения.",
+        "hints": [],
+        "solution": "Знак $a$ и $D$.",
+        "options": [
+          "$x^2 + 2x + 3 > 0$ при всех $x$",
+          "$-x^2 + 4x - 5 < 0$ при всех $x$",
+          "$x^2 - 2x + 1 \\ge 0$ при всех $x$",
+          "$x^2 - 3 > 0$ при всех $x$",
+          "$-x^2 > 0$ при $x \\ne 0$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решение $x^2(x - 3) \\le 0$:",
+        "hints": [],
+        "solution": "$x^2 \\ge 0$, остаётся $x - 3 \\le 0$.",
+        "options": ["$x \\le 3$", "$0 \\le x \\le 3$", "$x \\ge 3$", "$x = 0$ или $x = 3$"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: неравенство методом интервалов.",
+        "hints": [],
+        "solution": "Метод интервалов.",
+        "options": [
+          "$(x - 1)(x - 3) > 0$",
+          "$(x - 1)(x - 3)(x - 5) < 0$",
+          "$\\dfrac{x - 1}{x - 3} \\le 0$",
+          "$(x - 1)^2(x - 3) > 0$"
+        ],
+        "matches": [
+          "$(-\\infty;\\ 1) \\cup (3;\\ +\\infty)$",
+          "$(-\\infty;\\ 1) \\cup (3;\\ 5)$",
+          "$[1;\\ 3)$",
+          "$(3;\\ +\\infty)$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "При решении методом интервалов в точке корня чётной кратности знак выражения ___.",
+        "hints": [],
+        "solution": "Кратные корни.",
+        "accepted": ["не меняется", "сохраняется"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию длины промежутков-решений.",
+        "hints": [],
+        "solution": "Длины 2, 4, 6, 8.",
+        "options": ["$x^2 - 1 < 0$", "$x^2 - 4x < 0$", "$x^2 - 2x - 8 < 0$", "$x^2 - 16 < 0$"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [-2, -1]
+        },
+        {
+          "name": "s",
+          "kind": "choice",
+          "values": [3, 4]
+        },
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [0, 1, 2]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "p",
+          "expr": "r + s"
+        },
+        {
+          "name": "q",
+          "expr": "r * s"
+        }
+      ],
+      "answer": "max(s, m + 1)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите наименьшее целое решение $x^2 - {{p}}x + {{q}} \\ge 0$, превышающее ${{m}}$.",
+        "hints": [],
+        "solution": "Решение: $x \\le {{r}}$ или $x \\ge s$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "s",
+          "kind": "choice",
+          "values": [6, 8]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "p",
+          "expr": "r + s"
+        },
+        {
+          "name": "q",
+          "expr": "r * s"
+        }
+      ],
+      "answer": "s - r - 1",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Прямоугольник со сторонами $x$ и ${{p}} - x$ должен иметь площадь больше {{q}}. Сколько целых $x$ подходит?",
+        "hints": [],
+        "solution": "$x({{p}} - x) > {{q}}$: $x^2 - {{p}}x + {{q}} < 0$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько решений у неравенства $x^2 - 4x + 4 \\le 0$?",
+        "hints": [],
+        "solution": "$(x - 2)^2 \\le 0$ только при $x = 2$.",
+        "options": ["Одно", "Ни одного", "Два", "Бесконечно много"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [-3, -2, -1, 0]
+        },
+        {
+          "name": "s",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "p",
+          "expr": "r + s"
+        },
+        {
+          "name": "q",
+          "expr": "r * s"
+        }
+      ],
+      "answer": "s - r",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите длину промежутка-решения неравенства $x^2 - {{p}}x + {{q}} < 0$.",
+        "hints": [],
+        "solution": "Разность корней."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "2 * sqrt(a)",
+      "variables": ["a"],
+      "range": [1, 9]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите длину промежутка-решения неравенства $x^2 < a$ при $a > 0$ (буква a).",
+        "hints": [],
+        "solution": "$(-\\sqrt{a};\\ \\sqrt{a})$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [4, 9, 10, 17]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * floor(sqrt(c)) + 1",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "При каких $a$ неравенство $x^2 - 2ax + {{c}} \\ge 0$ верно при всех $x$? Сколько целых $a$?",
+        "hints": [],
+        "solution": "$D/4 = a^2 - {{c}} \\le 0$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [-3, -2]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [0, 1]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [3, 4]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "cnt",
+          "expr": "(a + 10 + 1) + (b - c)"
+        }
+      ],
+      "answer": "cnt",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите неравенство $\\dfrac{(x - {{a}})(x - {{b}})}{x - {{c}}} \\le 0$. Сколько целых решений на отрезке $[-10;\\ 10]$?",
+        "hints": [],
+        "solution": "Метод интервалов: знаки чередуются."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [4, 5]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "p",
+          "expr": "a^2 + b^2"
+        },
+        {
+          "name": "q",
+          "expr": "a^2 * b^2"
+        }
+      ],
+      "answer": "2 * (b - a - 1)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите неравенство $x^4 - {{p}}x^2 + {{q}} < 0$. Сколько целых решений?",
+        "hints": [],
+        "solution": "Замена $t = x^2$: ${{a}}^2 < x^2 < {{b}}^2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [3, 5, 10]
+        },
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [10, 20, 50]
+        }
+      ],
+      "constraints": [],
+      "answer": "floor((k + sqrt(k^2 + 4 * m)) / 2) + 1",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "При каком наименьшем натуральном $n$ выполняется $n^2 - {{k}}n > {{m}}$?",
+        "hints": [],
+        "solution": "Больший корень $n^2 - {{k}}n - {{m}} = 0$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [2, 5, 8]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "cnt",
+          "expr": "2 * floor(sqrt(2 * n - 0.5))"
+        }
+      ],
+      "answer": "cnt",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите неравенство $|x^2 - {{n}}| < {{n}}$. Сколько целых решений?",
+        "hints": [],
+        "solution": "$0 < x^2 < 2 \\cdot {{n}}$, $x \\ne 0$."
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения о неравенстве $ax^2 + bx + c > 0$.",
+        "hints": [],
+        "solution": "Все случаи.",
+        "options": [
+          "Если $a > 0$ и $D < 0$ — решение все числа",
+          "Если $a < 0$ и $D < 0$ — решений нет",
+          "Если $a > 0$, $D = 0$ — все числа, кроме одного",
+          "Если $D > 0$ — решение всегда промежуток между корнями",
+          "Если $a < 0$ — решений нет"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "При каких $m$ неравенство $mx^2 - 2x + 1 > 0$ верно при всех $x$?",
+        "hints": [],
+        "solution": "$m > 0$ и $D = 4 - 4m < 0$.",
+        "options": ["$m > 1$", "$m > 0$", "$m \\ge 1$", "$m < 1$"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "hard",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие.",
+        "hints": [],
+        "solution": "Метод интервалов.",
+        "options": [
+          "$\\dfrac{x^2 - 1}{x} > 0$",
+          "$\\dfrac{x}{x^2 - 1} < 0$",
+          "$x^3 - x \\ge 0$",
+          "$\\dfrac{x^2 + 1}{x - 1} \\ge 0$"
+        ],
+        "matches": [
+          "$(-1;\\ 0) \\cup (1;\\ +\\infty)$",
+          "$(-\\infty;\\ -1) \\cup (0;\\ 1)$",
+          "$[-1;\\ 0] \\cup [1;\\ +\\infty)$",
+          "$(1;\\ +\\infty)$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "hard",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Метод решения неравенств, при котором отмечают нули и находят знаки на промежутках, называется методом ___.",
+        "hints": [],
+        "solution": "Название метода.",
+        "accepted": ["интервалов"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "hard",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию количества целых решений.",
+        "hints": [],
+        "solution": "3 < 4 < 9 < 11.",
+        "options": ["$x^2 - 4 < 0$", "$x(x - 5) < 0$", "$x^2 - 2x - 15 \\le 0$", "$x^2 < 30$"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [3, 4, 6]
+        }
+      ],
+      "constraints": ["a < b"],
+      "answer": "b - 1 == a ? a - 1 : b - 1",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите неравенство $(x - {{a}})^2(x - {{b}}) < 0$. Укажите наибольшее целое решение.",
+        "hints": [],
+        "solution": "Корень ${{a}}$ чётной кратности исключается."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [40, 60, 80]
+        },
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [100, 200]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "s",
+          "expr": "u^2 / k + u"
+        }
+      ],
+      "answer": "u",
+      "tolerance": {},
+      "unit": "км/ч"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Скорость $v$ автомобиля должна удовлетворять $\\dfrac{v^2}{ {{k}} } + v \\le {{s}}$ (тормозной путь). Найдите наибольшую допустимую скорость.",
+        "hints": [],
+        "solution": "$v^2 + {{k}}v - {{k}} \\cdot {{s}} \\le 0$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решение неравенства $x^2 \\ge x$:",
+        "hints": [],
+        "solution": "$x(x - 1) \\ge 0$.",
+        "options": ["$x \\le 0$ или $x \\ge 1$", "$x \\ge 1$", "$0 \\le x \\le 1$", "все числа"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [-3, -2, -1, 0]
+        },
+        {
+          "name": "s",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "p",
+          "expr": "r + s"
+        },
+        {
+          "name": "q",
+          "expr": "r * s"
+        }
+      ],
+      "answer": "(r + s) * (s - r + 1) / 2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сумма целых решений неравенства $x^2 - {{p}}x + {{q}} \\le 0$.",
+        "hints": [],
+        "solution": "Арифметическая прогрессия от ${{r}}$ до $s$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "hard",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "(x - 1) * (x - 3)",
+      "variables": ["x"],
+      "range": [1, 9]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите выражение, положительное ровно при $x < 1$ и $x > 3$ (квадратный трёхчлен со старшим коэффициентом 1).",
+        "hints": [],
+        "solution": "Корни 1 и 3, ветви вверх."
+      }
+    }
+  }
+]

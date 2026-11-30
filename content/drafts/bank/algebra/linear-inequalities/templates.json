@@ -1,0 +1,1517 @@
+[
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 5, -3]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [7, 10, 1]
+        }
+      ],
+      "constraints": [],
+      "answer": "b - a + 1",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите неравенство $x + {{a}} > {{b}}$. Укажите наименьшее целое решение.",
+        "hints": [],
+        "solution": "$x > {{b}} - {{a}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [7, 12, 15, 9]
+        }
+      ],
+      "constraints": [],
+      "answer": "floor(c / k)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите неравенство ${{k}}x \\le {{c}}$. Укажите наибольшее целое решение.",
+        "hints": [],
+        "solution": "Делим на положительное ${{k}}$, знак сохраняется."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 3, 5]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [6, 7, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "floor(-c / k) + 1",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите неравенство $-{{k}}x < {{c}}$. Укажите наименьшее целое решение.",
+        "hints": [],
+        "solution": "Делим на $-{{k}}$: знак меняется, $x > -{{c}}/{{k}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [5, 8, 12]
+        }
+      ],
+      "constraints": [],
+      "answer": "n - 1",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько натуральных чисел удовлетворяют неравенству $x < {{n}}$?",
+        "hints": [],
+        "solution": "$1, 2, \\ldots, {{n}} - 1$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [-3, -1, 2]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [4, 6, 9]
+        }
+      ],
+      "constraints": [],
+      "answer": "b - a - 1",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько целых чисел удовлетворяют двойному неравенству ${{a}} < x < {{b}}$?",
+        "hints": [],
+        "solution": "Целые строго между ${{a}}$ и ${{b}}$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Как изменится знак неравенства при умножении обеих частей на $-2$?",
+        "hints": [],
+        "solution": "Умножение на отрицательное число.",
+        "options": [
+          "Изменится на противоположный",
+          "Не изменится",
+          "Станет равенством",
+          "Станет $\\ge$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Какое число является решением неравенства $3x - 1 > 5$?",
+        "hints": [],
+        "solution": "$x > 2$.",
+        "options": ["3", "2", "0", "−1"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Промежуток $[2;\\ 5)$ включает число 2 и не включает число ___.",
+        "hints": [],
+        "solution": "Скобки: квадратная — включено, круглая — нет.",
+        "accepted": ["5"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "easy",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: неравенство и промежуток.",
+        "hints": [],
+        "solution": "Обозначение промежутков.",
+        "options": ["$x > 3$", "$x \\le 3$", "$x \\ge 3$", "$x < 3$"],
+        "matches": [
+          "$(3;\\ +\\infty)$",
+          "$(-\\infty;\\ 3]$",
+          "$[3;\\ +\\infty)$",
+          "$(-\\infty;\\ 3)$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите решения неравенства $2x + 1 \\le 7$.",
+        "hints": [],
+        "solution": "$x \\le 3$.",
+        "options": ["3", "0", "−5", "4", "3,5"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "easy",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите шаги решения $5 - 2x > 1$ по порядку.",
+        "hints": [],
+        "solution": "Алгоритм.",
+        "options": [
+          "Перенести 5 вправо: $-2x > -4$",
+          "Разделить на $-2$",
+          "Сменить знак неравенства",
+          "Ответ: $x < 2$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [3, -2, 7]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [1, 4, -5]
+        }
+      ],
+      "constraints": [],
+      "answer": "a + b",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите неравенство $x - {{a}} \\ge {{b}}$. Укажите наименьшее решение.",
+        "hints": [],
+        "solution": "$x \\ge {{a}} + {{b}}$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Какое неравенство нестрогое?",
+        "hints": [],
+        "solution": "Знаки $\\le$ и $\\ge$.",
+        "options": ["$x \\le 4$", "$x < 4$", "$x > 4$", "$x \\ne 4$"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решения неравенства $x > 2$ изображают на числовой прямой открытым лучом, а точку 2 рисуют ___.",
+        "hints": [],
+        "solution": "Строгое неравенство.",
+        "accepted": ["выколотой", "пустой"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [4, -2, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "a - 1",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите наибольшее целое $x$, при котором $x < {{a}}$.",
+        "hints": [],
+        "solution": "Строгое неравенство."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [5, 7]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [2, 3]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [1, 4]
+        },
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [5, 8]
+        }
+      ],
+      "constraints": [],
+      "answer": "floor((b + d) / (a - c)) + 1",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите неравенство ${{a}}x - {{b}} > {{c}}x + {{d}}$. Укажите наименьшее целое решение.",
+        "hints": [],
+        "solution": "$({{a}} - {{c}})x > {{b}} + {{d}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [1, 4]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [5, 7, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "floor(b + c / a)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите неравенство ${{a}}(x - {{b}}) \\le {{c}}$. Укажите наибольшее целое решение.",
+        "hints": [],
+        "solution": "Делим на ${{a}}$ и прибавляем ${{b}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [-2, 0, 3]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [4, 6, 8]
+        }
+      ],
+      "constraints": [],
+      "answer": "b - a",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите систему $\\begin{cases} x > {{a}} \\\\ x \\le {{b}} \\end{cases}$. Сколько целых решений?",
+        "hints": [],
+        "solution": "Целые $x$ от ${{a}} + 1$ до ${{b}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 3]
+        },
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [5, 7, 9]
+        }
+      ],
+      "constraints": [],
+      "answer": "b - 1",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите систему $\\begin{cases} {{k}}x - {{a}} > 0 \\\\ x - {{b}} < 0 \\end{cases}$. Укажите наибольшее целое решение.",
+        "hints": [],
+        "solution": "$x > {{a}}/{{k}}$ и $x < {{b}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [1, 3]
+        },
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [-3, 1]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [9, 11]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "cnt",
+          "expr": "ceil((b - c) / k) - ceil((a - c) / k)"
+        }
+      ],
+      "answer": "cnt",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите двойное неравенство ${{a}} \\le {{k}}x + {{c}} < {{b}}$. Сколько целых решений?",
+        "hints": [],
+        "solution": "Вычитаем ${{c}}$ и делим на ${{k}}$."
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите неравенства, решение которых $x > 2$.",
+        "hints": [],
+        "solution": "Аккуратно со знаком.",
+        "options": ["$3x > 6$", "$-x < -2$", "$x + 1 > 3$", "$-2x > -4$", "$x - 2 < 0$"]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решение системы $\\begin{cases} x > 1 \\\\ x > 4 \\end{cases}$:",
+        "hints": [],
+        "solution": "Пересечение промежутков.",
+        "options": ["$x > 4$", "$x > 1$", "$1 < x < 4$", "нет решений"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "medium",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: система и решение.",
+        "hints": [],
+        "solution": "Пересечение.",
+        "options": [
+          "$x > 1$, $x < 5$",
+          "$x > 5$, $x < 1$",
+          "$x \\ge 2$, $x \\le 2$",
+          "$x < 3$, $x < 7$"
+        ],
+        "matches": ["$(1;\\ 5)$", "нет решений", "$x = 2$", "$x < 3$"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "medium",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решение системы неравенств — это ___ решений всех неравенств системы.",
+        "hints": [],
+        "solution": "Определение.",
+        "accepted": ["пересечение", "общая часть"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "medium",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию наименьшие целые решения неравенств.",
+        "hints": [],
+        "solution": "−2 < 0 < 4 < 7.",
+        "options": ["$x > -3$", "$2x \\ge 0$", "$x - 3 > 0$", "$3x > 18$"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 4, 5]
+        },
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "c",
+          "expr": "k * m"
+        }
+      ],
+      "answer": "c / k",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "При каких значениях $x$ выражение $\\sqrt{ {{k}}x - {{c}} }$ имеет смысл? Укажите наименьшее.",
+        "hints": [],
+        "solution": "${{k}}x - {{c}} \\ge 0$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [3, 4, 7]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [2, 5]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [30, 50, 61]
+        }
+      ],
+      "constraints": [],
+      "answer": "ceil((c - b) / a) - 1",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите наибольшее натуральное $n$, при котором ${{a}}n + {{b}} < {{c}}$.",
+        "hints": [],
+        "solution": "$n < ({{c}} - {{b}})/{{a}}$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решение неравенства $0 \\cdot x > -3$:",
+        "hints": [],
+        "solution": "$0 > -3$ верно при всех $x$.",
+        "options": ["любое число", "нет решений", "$x > 0$", "$x = 0$"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [70, 75, 80]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [65, 80, 90]
+        },
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [70, 75]
+        }
+      ],
+      "constraints": [],
+      "answer": "max(0, 3 * m - a - b)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Ученик набрал ${{a}}$ и ${{b}}$ баллов за две работы. Сколько баллов (наименьшее целое) нужно за третью, чтобы средний балл был не меньше ${{m}}$?",
+        "hints": [],
+        "solution": "$\\dfrac{ {{a}} + {{b}} + x}{3} \\ge {{m}}$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "medium",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "b / a",
+      "variables": ["a", "b"],
+      "range": [1, 9]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите правую часть неравенства $x > \\ldots$, равносильного $ax > b$ при $a > 0$ (буквы a, b).",
+        "hints": [],
+        "solution": "Делим на положительное $a$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [2]
+        },
+        {
+          "name": "q",
+          "kind": "choice",
+          "values": [3]
+        },
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [1, 4]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [1, 2]
+        }
+      ],
+      "constraints": [],
+      "answer": "floor((p * q * c + q * a) / (q - p)) + 1",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите неравенство $\\dfrac{x - {{a}}}{ {{p}} } - \\dfrac{x}{ {{q}} } > {{c}}$. Укажите наименьшее целое решение.",
+        "hints": [],
+        "solution": "Умножаем на ${{p}} \\cdot {{q}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [5, 6]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [2, 4]
+        }
+      ],
+      "constraints": [],
+      "answer": "max(0, b + c - a - 2)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите систему $\\begin{cases} 2x - {{a}} > x + 1 \\\\ 3x - {{b}} < 2x + {{c}} \\end{cases}$. Сколько целых решений?",
+        "hints": [],
+        "solution": "$x > {{a}} + 1$, $x < {{b}} + {{c}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "0",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "При каких $a$ уравнение $x^2 - 2x + a = 0$ имеет два корня? Укажите наибольшее целое $a$.",
+        "hints": [],
+        "solution": "$D = 4 - 4a > 0$: $a < 1$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 4, 5]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [1, 3]
+        }
+      ],
+      "constraints": [],
+      "answer": "a + b + 1",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите область определения $\\sqrt{ {{a}} - x} + \\sqrt{x + {{b}}}$: сколько целых чисел в неё входит?",
+        "hints": [],
+        "solution": "$-{{b}} \\le x \\le {{a}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [0, 2, -3]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [2, 3, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * b - 1",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите неравенство $|x - {{a}}| < {{b}}$. Сколько целых решений?",
+        "hints": [],
+        "solution": "${{a}} - {{b}} < x < {{a}} + {{b}}$."
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения.",
+        "hints": [],
+        "solution": "Свойства неравенств.",
+        "options": [
+          "Если $a > b$, то $a + c > b + c$",
+          "Если $a > b$ и $c < 0$, то $ac < bc$",
+          "Если $a > b > 0$, то $\\dfrac{1}{a} < \\dfrac{1}{b}$",
+          "Если $a > b$, то $a^2 > b^2$",
+          "Если $a > b$, то $-a > -b$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите неравенство $|x| \\ge 3$.",
+        "hints": [],
+        "solution": "Модуль больше 3 — вне отрезка.",
+        "options": ["$x \\le -3$ или $x \\ge 3$", "$-3 \\le x \\le 3$", "$x \\ge 3$", "$x \\ge -3$"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие.",
+        "hints": [],
+        "solution": "Неравенства с модулем.",
+        "options": ["$|x| < 2$", "$|x| > 2$", "$|x - 1| \\le 2$", "$|x| < -1$"],
+        "matches": [
+          "$(-2;\\ 2)$",
+          "$(-\\infty;\\ -2) \\cup (2;\\ +\\infty)$",
+          "$[-1;\\ 3]$",
+          "нет решений"
+        ]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Если обе части неравенства разделить на отрицательное число, знак неравенства нужно ___.",
+        "hints": [],
+        "solution": "Свойство неравенств.",
+        "accepted": ["изменить", "поменять", "сменить"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию длины промежутков-решений.",
+        "hints": [],
+        "solution": "Длины 2, 4, 6, 8.",
+        "options": ["$|x| < 1$", "$|x - 3| \\le 2$", "$-1 < x < 5$", "$|2x| < 8$"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [300, 500]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [120, 150]
+        },
+        {
+          "name": "s",
+          "kind": "choice",
+          "values": [2000, 3000]
+        }
+      ],
+      "constraints": [],
+      "answer": "floor((s - a) / c)",
+      "tolerance": {},
+      "unit": "км"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Такси: посадка {{a}} тг и {{c}} тг за км. Сколько километров (наибольшее целое) можно проехать на {{s}} тг?",
+        "hints": [],
+        "solution": "${{a}} + {{c}}x \\le {{s}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [3, 7, -2]
+        },
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "a + 1",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "При каком наименьшем целом $x$ значение $\\dfrac{ {{a}} - x}{ {{k}} }$ отрицательно?",
+        "hints": [],
+        "solution": "${{a}} - x < 0$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько решений у системы $\\begin{cases} x \\ge 2 \\\\ x \\le 2 \\end{cases}$?",
+        "hints": [],
+        "solution": "$x = 2$.",
+        "options": ["Одно", "Ни одного", "Два", "Бесконечно много"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [3, 4, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "0",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите сумму целых решений системы $\\begin{cases} x > -{{a}} \\\\ x < {{a}} \\end{cases}$.",
+        "hints": [],
+        "solution": "Решения симметричны относительно 0."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "b / a",
+      "variables": ["a", "b"],
+      "range": [1, 9]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите правую часть ответа $x < \\ldots$ неравенства $ax > b$ при $a < 0$ (буквы a, b).",
+        "hints": [],
+        "solution": "Делим на отрицательное — знак меняется."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [0, 2, -3]
+        },
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [2, 3, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "p + n + 1",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "При каких $a$ система $\\begin{cases} x > {{p}} \\\\ x < a \\end{cases}$ имеет ровно {{n}} целых решений? Укажите наибольшее такое $a$.",
+        "hints": [],
+        "solution": "Целые $x = {{p}} + 1, \\ldots, {{p}} + {{n}}$; $a \\le {{p}} + {{n}} + 1$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [0, 1]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [4, 5]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [6, 8]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "cnt",
+          "expr": "floor((a + b + c) / 2) - ceil((a + b - c) / 2) + 1"
+        }
+      ],
+      "answer": "cnt",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите неравенство $|x - {{a}}| + |x - {{b}}| \\le {{c}}$. Сколько целых решений?",
+        "hints": [],
+        "solution": "Сумма расстояний до точек ${{a}}$ и ${{b}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 3]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [1, 4]
+        },
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [2, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "k * r - c + 1",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "При каких $m$ корень уравнения ${{k}}x - m = {{c}}$ больше ${{r}}$? Укажите наименьшее целое $m$.",
+        "hints": [],
+        "solution": "$x = ({{c}} + m)/{{k}} > {{r}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2]
+        },
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [3, 5]
+        },
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [1, 3]
+        }
+      ],
+      "constraints": [],
+      "answer": "ceil((m * a + k * b) / (m - k))",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите неравенство $\\dfrac{x - {{a}}}{ {{k}} } \\ge \\dfrac{x + {{b}}}{ {{m}} }$, где ${{m}} > {{k}}$. Укажите наименьшее целое решение.",
+        "hints": [],
+        "solution": "Умножаем на ${{k}} \\cdot {{m}} > 0$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [3, 5, 8]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [15, 20, 25]
+        }
+      ],
+      "constraints": [],
+      "answer": "floor((b - 1) / 2) - max(1, ceil((a - 1) / 2)) + 1",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько натуральных $n$ удовлетворяют неравенству ${{a}} \\le 2n + 1 \\le {{b}}$?",
+        "hints": [],
+        "solution": "Нечётные числа на отрезке."
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения для $a > 0$, $b > 0$.",
+        "hints": [],
+        "solution": "Неравенство Коши.",
+        "options": [
+          "$\\dfrac{a + b}{2} \\ge \\sqrt{ab}$",
+          "$a + \\dfrac{1}{a} \\ge 2$",
+          "$a^2 + b^2 \\ge 2ab$",
+          "$a + b < 2\\sqrt{ab}$",
+          "$\\dfrac{1}{a} > a$ всегда"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "При каких $a$ неравенство $ax > 1$ не имеет решений?",
+        "hints": [],
+        "solution": "$0 > 1$ неверно.",
+        "options": ["$a = 0$", "$a > 0$", "$a < 0$", "ни при каких"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "hard",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: неравенство и множество решений.",
+        "hints": [],
+        "solution": "Модуль неотрицателен.",
+        "options": ["$|x - 2| < 0$", "$|x - 2| \\le 0$", "$|x - 2| \\ge 0$", "$|x - 2| > 0$"],
+        "matches": ["нет решений", "$x = 2$", "все числа", "все числа, кроме 2"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "hard",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Среднее арифметическое двух положительных чисел не меньше их среднего ___.",
+        "hints": [],
+        "solution": "Неравенство Коши.",
+        "accepted": ["геометрического"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "hard",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию для $a = 4$, $b = 9$.",
+        "hints": [],
+        "solution": "Гармоническое ≤ геометрическое ≤ арифметическое ≤ квадратичное.",
+        "options": [
+          "$\\dfrac{2ab}{a + b}$",
+          "$\\sqrt{ab}$",
+          "$\\dfrac{a + b}{2}$",
+          "$\\sqrt{\\dfrac{a^2 + b^2}{2}}$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [1, 4, 9, 16, 25]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * sqrt(k)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите наименьшее значение $x + \\dfrac{ {{k}} }{x}$ при $x > 0$.",
+        "hints": [],
+        "solution": "По неравенству Коши, при $x = \\sqrt{ {{k}} }$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [12, 20, 28]
+        }
+      ],
+      "constraints": [],
+      "answer": "(p / 4)^2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Периметр прямоугольника {{p}}. Какая наибольшая площадь возможна (по неравенству Коши)?",
+        "hints": [],
+        "solution": "Квадрат даёт наибольшую площадь."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решение неравенства $(x - 1)^2 \\le 0$:",
+        "hints": [],
+        "solution": "Квадрат не бывает отрицательным.",
+        "options": ["$x = 1$", "нет решений", "все $x$", "$x \\ge 1$"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [3, -2, 7]
+        }
+      ],
+      "constraints": [],
+      "answer": "b",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "При каком наибольшем целом $a$ система $\\begin{cases} x \\ge a \\\\ x \\le {{b}} \\end{cases}$ имеет решения?",
+        "hints": [],
+        "solution": "Нужно $a \\le {{b}}$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "hard",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "a",
+      "variables": ["a", "b"],
+      "range": [1, 9]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите выражение для середины отрезка решений неравенства $|x - a| \\le b$ (буквы a, b).",
+        "hints": [],
+        "solution": "Решение $[a - b;\\ a + b]$."
+      }
+    }
+  }
+]
