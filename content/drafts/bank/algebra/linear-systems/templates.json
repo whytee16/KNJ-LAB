@@ -1,0 +1,1963 @@
+[
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [-3, -1, 1, 2, 4]
+        },
+        {
+          "name": "y",
+          "kind": "choice",
+          "values": [-2, 1, 3, 5]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "s",
+          "expr": "x + y"
+        },
+        {
+          "name": "d",
+          "expr": "x - y"
+        }
+      ],
+      "answer": "x",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите систему $\\begin{cases} x + y = {{s}} \\\\ x - y = {{d}} \\end{cases}$. Найдите $x$.",
+        "hints": [],
+        "solution": "Сложим уравнения: $2x = {{s}} + {{d}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [-3, -1, 1, 2, 4]
+        },
+        {
+          "name": "y",
+          "kind": "choice",
+          "values": [-2, 1, 3, 5]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "s",
+          "expr": "x + y"
+        },
+        {
+          "name": "d",
+          "expr": "x - y"
+        }
+      ],
+      "answer": "y",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите систему $\\begin{cases} x + y = {{s}} \\\\ x - y = {{d}} \\end{cases}$. Найдите $y$.",
+        "hints": [],
+        "solution": "Вычтем: $2y = {{s}} - {{d}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        },
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [1, 2, 3, -2]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "s",
+          "expr": "(a + 1) * x"
+        }
+      ],
+      "answer": "x",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите систему $\\begin{cases} y = {{a}}x \\\\ x + y = {{s}} \\end{cases}$. Найдите $x$.",
+        "hints": [],
+        "solution": "Подстановка: $x + {{a}}x = {{s}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [-2, 0, 2]
+        },
+        {
+          "name": "w",
+          "kind": "choice",
+          "values": [-4, -2, 2, 4]
+        },
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [-2, -1]
+        },
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [1, 2]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "plot",
+        "x": [-4, 4],
+        "y": [-6, 6],
+        "functions": [
+          {
+            "expr": "k * (x - u) + w",
+            "label": "(1)"
+          },
+          {
+            "expr": "m * (x - u) + w",
+            "label": "(2)"
+          }
+        ],
+        "axes": {
+          "x": "x",
+          "y": "y"
+        }
+      },
+      "answer": "u",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "По рисунку найдите абсциссу точки пересечения прямых — решение системы.",
+        "hints": [],
+        "solution": "Точка пересечения — решение системы."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [-2, 0, 2]
+        },
+        {
+          "name": "w",
+          "kind": "choice",
+          "values": [-4, -2, 2, 4]
+        },
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [-2, -1]
+        },
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [1, 2]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "plot",
+        "x": [-4, 4],
+        "y": [-6, 6],
+        "functions": [
+          {
+            "expr": "k * (x - u) + w",
+            "label": "(1)"
+          },
+          {
+            "expr": "m * (x - u) + w",
+            "label": "(2)"
+          }
+        ],
+        "axes": {
+          "x": "x",
+          "y": "y"
+        }
+      },
+      "answer": "w",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "По рисунку найдите ординату точки пересечения прямых.",
+        "hints": [],
+        "solution": "Точка пересечения — решение системы."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Какая пара чисел — решение системы $\\begin{cases} x + y = 5 \\\\ x - y = 1 \\end{cases}$?",
+        "hints": [],
+        "solution": "Проверьте оба уравнения.",
+        "options": ["$(3;\\ 2)$", "$(2;\\ 3)$", "$(4;\\ 1)$", "$(5;\\ 0)$"]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько решений у системы, если прямые пересекаются?",
+        "hints": [],
+        "solution": "Одна общая точка.",
+        "options": ["Одно", "Ни одного", "Бесконечно много", "Два"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решение системы двух уравнений с двумя переменными — это пара чисел, обращающая в верное равенство ___ уравнение системы.",
+        "hints": [],
+        "solution": "Определение.",
+        "accepted": ["каждое"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "easy",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие между системой и решением.",
+        "hints": [],
+        "solution": "Сложение уравнений.",
+        "options": [
+          "$x + y = 4,\\ x - y = 2$",
+          "$x + y = 6,\\ x - y = 0$",
+          "$x + y = 1,\\ x - y = 5$",
+          "$x + y = 0,\\ x - y = 4$"
+        ],
+        "matches": ["$(3;\\ 1)$", "$(3;\\ 3)$", "$(3;\\ -2)$", "$(2;\\ -2)$"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите пары, являющиеся решениями уравнения $x + 2y = 6$.",
+        "hints": [],
+        "solution": "Подстановка.",
+        "options": ["$(0;\\ 3)$", "$(2;\\ 2)$", "$(6;\\ 0)$", "$(1;\\ 3)$", "$(3;\\ 3)$"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "easy",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите шаги способа подстановки.",
+        "hints": [],
+        "solution": "Алгоритм.",
+        "options": [
+          "Выразить одну переменную из уравнения",
+          "Подставить в другое уравнение",
+          "Решить уравнение с одной переменной",
+          "Найти вторую переменную"
+        ]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3]
+        },
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [1, 2, -1]
+        },
+        {
+          "name": "y",
+          "kind": "choice",
+          "values": [4, -3, 5]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "c",
+          "expr": "a * x + y"
+        }
+      ],
+      "answer": "y",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите систему $\\begin{cases} x = {{x}} \\\\ {{a}}x + y = {{c}} \\end{cases}$. Найдите $y$.",
+        "hints": [],
+        "solution": "Подставим $x = {{x}}$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Пара $(1;\\ 2)$ — решение уравнения…",
+        "hints": [],
+        "solution": "$3 + 2 = 5$.",
+        "options": ["$3x + y = 5$", "$x + y = 2$", "$x - y = 1$", "$2x + y = 3$"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Способ, при котором одну переменную выражают и подставляют в другое уравнение, называется способом ___.",
+        "hints": [],
+        "solution": "Способы решения.",
+        "accepted": ["подстановки"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 3, 5]
+        },
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "a",
+          "expr": "(k - 1) * x"
+        }
+      ],
+      "answer": "x",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите систему $\\begin{cases} y = x + {{a}} \\\\ y = {{k}}x \\end{cases}$. Найдите $x$.",
+        "hints": [],
+        "solution": "${{k}}x = x + {{a}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [-3, -1, 1, 2, 4]
+        },
+        {
+          "name": "y",
+          "kind": "choice",
+          "values": [-2, 1, 3, 5]
+        },
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "p",
+          "expr": "a * x + y"
+        },
+        {
+          "name": "q",
+          "expr": "x - y"
+        }
+      ],
+      "answer": "x + y",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите систему $\\begin{cases} {{a}}x + y = {{p}} \\\\ x - y = {{q}} \\end{cases}$. Найдите $x + y$.",
+        "hints": [],
+        "solution": "Сложение: $({{a}} + 1)x = {{p}} + {{q}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [-3, -1, 1, 2, 4]
+        },
+        {
+          "name": "y",
+          "kind": "choice",
+          "values": [-2, 1, 3, 5]
+        },
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [2, 3]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [1, 3]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "p",
+          "expr": "a * x + b * y"
+        },
+        {
+          "name": "q",
+          "expr": "c * x - b * y"
+        }
+      ],
+      "answer": "x",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите систему $\\begin{cases} {{a}}x + {{b}}y = {{p}} \\\\ {{c}}x - {{b}}y = {{q}} \\end{cases}$. Найдите $x$.",
+        "hints": [],
+        "solution": "Сложим: коэффициенты при $y$ противоположны."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [-3, -1, 1, 2, 4]
+        },
+        {
+          "name": "y",
+          "kind": "choice",
+          "values": [-2, 1, 3, 5]
+        },
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [2, 3]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [1, 3]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "p",
+          "expr": "a * x + b * y"
+        },
+        {
+          "name": "q",
+          "expr": "c * x - b * y"
+        }
+      ],
+      "answer": "y",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите систему $\\begin{cases} {{a}}x + {{b}}y = {{p}} \\\\ {{c}}x - {{b}}y = {{q}} \\end{cases}$. Найдите $y$.",
+        "hints": [],
+        "solution": "Найдите $x$, затем подставьте."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3]
+        },
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "b",
+          "expr": "a * x - 1"
+        },
+        {
+          "name": "c",
+          "expr": "x + 1"
+        },
+        {
+          "name": "y",
+          "expr": "1"
+        }
+      ],
+      "answer": "y",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите систему $\\begin{cases} y = {{a}}x - {{b}} \\\\ y = {{c}} - x \\end{cases}$. Найдите $y$.",
+        "hints": [],
+        "solution": "${{a}}x - {{b}} = {{c}} - x$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [-2, 0, 2]
+        },
+        {
+          "name": "w",
+          "kind": "choice",
+          "values": [-4, -2, 2, 4]
+        },
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [-2, -1]
+        },
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [1, 2]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "plot",
+        "x": [-4, 4],
+        "y": [-6, 6],
+        "functions": [
+          {
+            "expr": "k * (x - u) + w",
+            "label": "(1)"
+          },
+          {
+            "expr": "m * (x - u) + w",
+            "label": "(2)"
+          }
+        ],
+        "axes": {
+          "x": "x",
+          "y": "y"
+        }
+      },
+      "answer": "u + w",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "По рисунку найдите сумму координат точки пересечения прямых.",
+        "hints": [],
+        "solution": "Найдите точку пересечения."
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите системы, имеющие ровно одно решение.",
+        "hints": [],
+        "solution": "Разные угловые коэффициенты.",
+        "options": [
+          "$y = 2x,\\ y = -x + 3$",
+          "$x + y = 1,\\ x - y = 1$",
+          "$y = 3x - 1,\\ y = x + 1$",
+          "$y = 2x + 1,\\ y = 2x - 1$",
+          "$x + y = 2,\\ 2x + 2y = 4$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько решений у системы $\\begin{cases} y = 2x + 1 \\\\ y = 2x + 5 \\end{cases}$?",
+        "hints": [],
+        "solution": "Прямые параллельны.",
+        "options": ["Ни одного", "Одно", "Два", "Бесконечно много"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "medium",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: расположение прямых и число решений.",
+        "hints": [],
+        "solution": "Графический смысл.",
+        "options": ["Пересекаются", "Параллельны", "Совпадают", "Пересекаются в начале координат"],
+        "matches": ["одно", "нет решений", "бесконечно много", "одно, $(0;\\ 0)$"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "medium",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Если прямые системы параллельны, то система не имеет ___.",
+        "hints": [],
+        "solution": "Нет общих точек.",
+        "accepted": ["решений"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "medium",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите шаги способа сложения.",
+        "hints": [],
+        "solution": "Алгоритм.",
+        "options": [
+          "Уравнять модули коэффициентов при одной переменной",
+          "Сложить или вычесть уравнения",
+          "Решить уравнение с одной переменной",
+          "Подставить и найти вторую переменную"
+        ]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [15, 23, 40]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [7, 11, 18]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "s",
+          "expr": "a + b"
+        },
+        {
+          "name": "d",
+          "expr": "a - b"
+        }
+      ],
+      "answer": "(s + d) / 2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сумма двух чисел {{s}}, разность {{d}}. Найдите большее число.",
+        "hints": [],
+        "solution": "Система $x + y = {{s}}$, $x - y = {{d}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [60, 80]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [100, 150]
+        },
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [3, 5, 6]
+        },
+        {
+          "name": "y",
+          "kind": "choice",
+          "values": [2, 4, 7]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "n",
+          "expr": "x + y"
+        },
+        {
+          "name": "t",
+          "expr": "a * x + b * y"
+        }
+      ],
+      "answer": "y",
+      "tolerance": {},
+      "unit": "шт."
+    },
+    "texts": {
+      "ru": {
+        "statement": "{{n}} тетрадей и ручек стоят вместе {{t}} тг; тетрадь {{a}} тг, ручка {{b}} тг. Сколько купили ручек?",
+        "hints": [],
+        "solution": "Система $x + y = {{n}}$, ${{a}}x + {{b}}y = {{t}}$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Какую систему решает пара $(2;\\ -1)$?",
+        "hints": [],
+        "solution": "Проверка.",
+        "options": [
+          "$x + y = 1,\\ x - y = 3$",
+          "$x + y = 3,\\ x - y = 1$",
+          "$x + y = -1,\\ x - y = 2$",
+          "$2x + y = 5,\\ x + y = 1$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [2, 4, 6]
+        },
+        {
+          "name": "y",
+          "kind": "choice",
+          "values": [1, 3, -1]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "p",
+          "expr": "x / 2 + y"
+        },
+        {
+          "name": "q",
+          "expr": "x - y"
+        }
+      ],
+      "answer": "x",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите систему $\\begin{cases} \\dfrac{x}{2} + y = {{p}} \\\\ x - y = {{q}} \\end{cases}$. Найдите $x$.",
+        "hints": [],
+        "solution": "Сложим: $1{,}5x = {{p}} + {{q}}$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "medium",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "7 - 2 * x",
+      "variables": ["x"],
+      "range": [1, 9]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Из уравнения $2x + y = 7$ выразите $y$ через $x$.",
+        "hints": [],
+        "solution": "$y = 7 - 2x$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [-3, -1, 1, 2, 4]
+        },
+        {
+          "name": "y",
+          "kind": "choice",
+          "values": [-2, 1, 3, 5]
+        },
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [3, 5]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [1, 4]
+        },
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [2, -1]
+        }
+      ],
+      "constraints": ["a * d - b * c != 0"],
+      "derived": [
+        {
+          "name": "p",
+          "expr": "a * x + b * y"
+        },
+        {
+          "name": "q",
+          "expr": "c * x + d * y"
+        }
+      ],
+      "answer": "x",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите систему $\\begin{cases} {{a}}x + {{b}}y = {{p}} \\\\ {{c}}x + {{d}}y = {{q}} \\end{cases}$. Найдите $x$.",
+        "hints": [],
+        "solution": "Способ сложения: уравняйте коэффициенты."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [-3, -1, 1, 2, 4]
+        },
+        {
+          "name": "y",
+          "kind": "choice",
+          "values": [-2, 1, 3, 5]
+        },
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [3, 5]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [1, 4]
+        },
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [2, -1]
+        }
+      ],
+      "constraints": ["a * d - b * c != 0"],
+      "derived": [
+        {
+          "name": "p",
+          "expr": "a * x + b * y"
+        },
+        {
+          "name": "q",
+          "expr": "c * x + d * y"
+        }
+      ],
+      "answer": "y",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите систему $\\begin{cases} {{a}}x + {{b}}y = {{p}} \\\\ {{c}}x + {{d}}y = {{q}} \\end{cases}$. Найдите $y$.",
+        "hints": [],
+        "solution": "Способ сложения."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, -3, 4, 0.5]
+        }
+      ],
+      "constraints": [],
+      "answer": "k",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "При каком $a$ система $\\begin{cases} y = {{k}}x + 1 \\\\ y = ax + 3 \\end{cases}$ не имеет решений?",
+        "hints": [],
+        "solution": "Параллельные прямые: $a = {{k}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, -1, 3]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [1, -2]
+        },
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [1, -1]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [3, 4]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "p",
+          "expr": "k * a + b"
+        },
+        {
+          "name": "q",
+          "expr": "k * c + b"
+        }
+      ],
+      "answer": "k",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Прямая $y = kx + b$ проходит через точки $({{a}};\\ {{p}})$ и $({{c}};\\ {{q}})$. Найдите $k$, решив систему.",
+        "hints": [],
+        "solution": "Вычтем уравнения $p = ka + b$ и $q = kc + b$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [300, 400, 500]
+        },
+        {
+          "name": "y",
+          "kind": "choice",
+          "values": [600, 700]
+        },
+        {
+          "name": "x1",
+          "kind": "choice",
+          "values": [2, 3]
+        },
+        {
+          "name": "y1",
+          "kind": "choice",
+          "values": [1]
+        },
+        {
+          "name": "x2",
+          "kind": "choice",
+          "values": [1]
+        },
+        {
+          "name": "y2",
+          "kind": "choice",
+          "values": [2, 3]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "p",
+          "expr": "x1 * x + y1 * y"
+        },
+        {
+          "name": "q",
+          "expr": "x2 * x + y2 * y"
+        }
+      ],
+      "answer": "x",
+      "tolerance": {},
+      "unit": "тг"
+    },
+    "texts": {
+      "ru": {
+        "statement": "За {{x1}} кг яблок и {{y1}} кг груш заплатили {{p}} тг, а за {{x2}} кг яблок и {{y2}} кг груш — {{q}} тг. Сколько стоит 1 кг яблок?",
+        "hints": [],
+        "solution": "Система двух уравнений."
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите системы, имеющие бесконечно много решений.",
+        "hints": [],
+        "solution": "Уравнения равносильны.",
+        "options": [
+          "$x + y = 2,\\ 2x + 2y = 4$",
+          "$y = 3x - 1,\\ 3x - y = 1$",
+          "$x - y = 0,\\ y = x$",
+          "$x + y = 2,\\ x + y = 3$",
+          "$y = x,\\ y = -x$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "При каком $c$ система $\\begin{cases} x + 2y = 3 \\\\ 2x + 4y = c \\end{cases}$ имеет бесконечно много решений?",
+        "hints": [],
+        "solution": "Второе уравнение — удвоенное первое.",
+        "options": ["6", "3", "0", "12"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: система и её решение.",
+        "hints": [],
+        "solution": "Подстановка.",
+        "options": [
+          "$y = 2x,\\ x + y = 6$",
+          "$y = x - 1,\\ x + y = 5$",
+          "$y = -x,\\ x - y = 4$",
+          "$x = 2y,\\ x - y = 3$"
+        ],
+        "matches": ["$(2;\\ 4)$", "$(3;\\ 2)$", "$(2;\\ -2)$", "$(6;\\ 3)$"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Если $\\dfrac{a_1}{a_2} = \\dfrac{b_1}{b_2} \\ne \\dfrac{c_1}{c_2}$, система не имеет ___.",
+        "hints": [],
+        "solution": "Параллельные прямые.",
+        "accepted": ["решений"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию значение $x$ в решении систем.",
+        "hints": [],
+        "solution": "−3 < 1 < 3 < 7.",
+        "options": [
+          "$x + y = 0,\\ x - y = -6$",
+          "$x + y = 2,\\ x - y = 0$",
+          "$x + y = 5,\\ x - y = 1$",
+          "$x + y = 10,\\ x - y = 4$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [12, 15, 20]
+        },
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [2, 3]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "s1",
+          "expr": "(v + u) * (v - u)"
+        },
+        {
+          "name": "t",
+          "expr": "v - u"
+        },
+        {
+          "name": "r",
+          "expr": "v + u"
+        }
+      ],
+      "answer": "u",
+      "tolerance": {},
+      "unit": "км/ч"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Катер проходит {{s1}} км по течению за {{t}} ч, а против течения то же расстояние за {{r}} ч. Найдите скорость течения.",
+        "hints": [],
+        "solution": "Система $v + u = s/t$, $v - u = s/r$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [8, 10, 12]
+        },
+        {
+          "name": "y",
+          "kind": "choice",
+          "values": [3, 5, 6]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "p",
+          "expr": "2 * (x + y)"
+        },
+        {
+          "name": "d",
+          "expr": "x - y"
+        }
+      ],
+      "answer": "x",
+      "tolerance": {},
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Периметр прямоугольника {{p}} см, длина на {{d}} см больше ширины. Найдите длину.",
+        "hints": [],
+        "solution": "Система $2(x + y) = {{p}}$, $x - y = {{d}}$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Какой способ удобнее для системы $\\begin{cases} 3x + 2y = 7 \\\\ 5x - 2y = 1 \\end{cases}$?",
+        "hints": [],
+        "solution": "Коэффициенты при $y$ противоположны.",
+        "options": ["Сложение", "Подстановка $x$ из первого", "Графический", "Перебор"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [-2, 0, 2]
+        },
+        {
+          "name": "w",
+          "kind": "choice",
+          "values": [-4, -2, 2, 4]
+        },
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [-2, -1]
+        },
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [1, 2]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "plot",
+        "x": [-4, 4],
+        "y": [-6, 6],
+        "functions": [
+          {
+            "expr": "k * (x - u) + w",
+            "label": "(1)"
+          },
+          {
+            "expr": "m * (x - u) + w",
+            "label": "(2)"
+          }
+        ],
+        "axes": {
+          "x": "x",
+          "y": "y"
+        }
+      },
+      "answer": "u * w",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "По рисунку найдите произведение координат точки пересечения прямых.",
+        "hints": [],
+        "solution": "Найдите точку пересечения."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "(s + d) / 2",
+      "variables": ["s", "d"],
+      "range": [1, 9]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите систему $x + y = s$, $x - y = d$ относительно $x$ (буквы s, d).",
+        "hints": [],
+        "solution": "Сложение."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [1, 3, 5, -2]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * k",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "При каком $a$ система $\\begin{cases} {{k}}x + 2y = 4 \\\\ ax + 4y = 8 \\end{cases}$ имеет бесконечно много решений?",
+        "hints": [],
+        "solution": "Второе уравнение — удвоенное первое."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [1, 3, 5, -2]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * k",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "При каком $a$ система $\\begin{cases} {{k}}x + 2y = 4 \\\\ ax + 4y = 5 \\end{cases}$ не имеет решений?",
+        "hints": [],
+        "solution": "Коэффициенты пропорциональны, свободные члены нет."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [5, 7, 8]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "s",
+          "expr": "a + b"
+        },
+        {
+          "name": "d",
+          "expr": "9 * (b - a)"
+        }
+      ],
+      "answer": "10 * a + b",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сумма цифр двузначного числа {{s}}. Число, записанное в обратном порядке, больше исходного на {{d}}. Найдите число.",
+        "hints": [],
+        "solution": "Система $a + b = {{s}}$, $9(b - a) = {{d}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [10, 20]
+        },
+        {
+          "name": "q",
+          "kind": "choice",
+          "values": [40, 50]
+        },
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [2, 3, 6]
+        },
+        {
+          "name": "y",
+          "kind": "choice",
+          "values": [2, 4, 6]
+        }
+      ],
+      "constraints": ["mod(p * x + q * y, x + y) == 0"],
+      "derived": [
+        {
+          "name": "m",
+          "expr": "x + y"
+        },
+        {
+          "name": "r",
+          "expr": "(p * x + q * y) / (x + y)"
+        }
+      ],
+      "answer": "x",
+      "tolerance": {},
+      "unit": "кг"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Смешали {{p}} %-й и {{q}} %-й растворы и получили {{m}} кг {{r}} %-го раствора. Сколько килограммов {{p}} %-го раствора взяли?",
+        "hints": [],
+        "solution": "Система $x + y = {{m}}$, ${{p}}x + {{q}}y = {{r}} \\cdot {{m}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 4, 5]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [1, 3]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "s",
+          "expr": "a + b"
+        },
+        {
+          "name": "d",
+          "expr": "a - b"
+        }
+      ],
+      "answer": "1 / a",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите систему $\\begin{cases} \\dfrac{1}{x} + \\dfrac{1}{y} = {{s}} \\\\ \\dfrac{1}{x} - \\dfrac{1}{y} = {{d}} \\end{cases}$ (замена $u = 1/x$). Найдите $x$.",
+        "hints": [],
+        "solution": "$u = ({{s}} + {{d}})/2$."
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения о системе $\\begin{cases} a_1x + b_1y = c_1 \\\\ a_2x + b_2y = c_2 \\end{cases}$.",
+        "hints": [],
+        "solution": "Две прямые не могут иметь ровно две общие точки.",
+        "options": [
+          "Если $a_1b_2 - a_2b_1 \\ne 0$, решение единственно",
+          "Графически — две прямые",
+          "Может не иметь решений",
+          "Всегда имеет ровно одно решение",
+          "Может иметь ровно два решения"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько решений у системы $\\begin{cases} |x| = 2 \\\\ x + y = 3 \\end{cases}$?",
+        "hints": [],
+        "solution": "$x = \\pm 2$, каждому соответствует один $y$.",
+        "options": ["Два", "Одно", "Ни одного", "Четыре"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "hard",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: система и число её решений.",
+        "hints": [],
+        "solution": "Расположение графиков.",
+        "options": [
+          "$y = 2x + 1,\\ y = 2x - 3$",
+          "$y = x,\\ y = -x$",
+          "$x + y = 1,\\ 3x + 3y = 3$",
+          "$|x| = 1,\\ y = x$"
+        ],
+        "matches": ["нет решений", "одно", "бесконечно много", "два"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "hard",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Способ решения, при котором строят графики обоих уравнений и находят общую точку, называется ___.",
+        "hints": [],
+        "solution": "Способы решения.",
+        "accepted": ["графическим", "графический"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "hard",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию $y$ в решении систем.",
+        "hints": [],
+        "solution": "−2 < 0 < 2 < 6.",
+        "options": [
+          "$y = 2x,\\ x + y = -3$",
+          "$y = x,\\ x + y = 0$",
+          "$y = x + 1,\\ x + y = 3$",
+          "$y = 3x,\\ x + y = 8$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "q",
+          "kind": "choice",
+          "values": [6, 15, 30]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "p",
+          "expr": "2 * q"
+        },
+        {
+          "name": "t",
+          "expr": "2 * q / 3"
+        }
+      ],
+      "answer": "q",
+      "tolerance": {},
+      "unit": "мин"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Первый кран наполняет бак за {{p}} мин, а оба крана вместе — за {{t}} мин. За сколько минут наполнит бак один второй кран?",
+        "hints": [],
+        "solution": "Производительности: $1/{{p}} + 1/x = 1/{{t}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [2, 4, -1]
+        },
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "y",
+          "kind": "choice",
+          "values": [3, 1]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "p",
+          "expr": "a * x + b * y"
+        },
+        {
+          "name": "q",
+          "expr": "b * x + a * y"
+        }
+      ],
+      "answer": "a + b",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите $a + b$, если пара $({{x}};\\ {{y}})$ является решением системы $\\begin{cases} ax + by = {{p}} \\\\ bx + ay = {{q}} \\end{cases}$.",
+        "hints": [],
+        "solution": "Сложим: $(a + b)(x + y) = p + q$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Прямые $y = ax + 1$ и $y = 3x + b$ совпадают. Найдите $a + b$.",
+        "hints": [],
+        "solution": "$a = 3$, $b = 1$.",
+        "options": ["4", "3", "1", "2"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [5, 7, 9]
+        },
+        {
+          "name": "y",
+          "kind": "choice",
+          "values": [3, 4]
+        },
+        {
+          "name": "z",
+          "kind": "choice",
+          "values": [1, 2]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "s",
+          "expr": "x + y + z"
+        },
+        {
+          "name": "d",
+          "expr": "x - y"
+        },
+        {
+          "name": "e",
+          "expr": "y - z"
+        }
+      ],
+      "answer": "x",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите систему $\\begin{cases} x + y + z = {{s}} \\\\ x - y = {{d}} \\\\ y - z = {{e}} \\end{cases}$. Найдите $x$.",
+        "hints": [],
+        "solution": "Выразите $x$ и $z$ через $y$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "hard",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "1 / (a + 1)",
+      "variables": ["a"],
+      "range": [1, 9]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите систему $ax + y = 1$, $x - y = 0$ относительно $x$ (буква a).",
+        "hints": [],
+        "solution": "$x = y$, $(a + 1)x = 1$."
+      }
+    }
+  }
+]

@@ -1,0 +1,1755 @@
+[
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 3, -2, -4]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [1, -3, 5]
+        },
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [-2, 3, 4]
+        }
+      ],
+      "constraints": [],
+      "answer": "k * x + b",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Функция задана формулой $y = {{k}}x + {{b}}$. Найдите $y$ при $x = {{x}}$.",
+        "hints": [],
+        "solution": "Подставляем."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 3, -2]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [1, -3, 5]
+        },
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [-2, 1, 3, 4]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "y",
+          "expr": "k * x + b"
+        }
+      ],
+      "answer": "x",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Функция $y = {{k}}x + {{b}}$. При каком $x$ значение функции равно ${{y}}$?",
+        "hints": [],
+        "solution": "${{k}}x + {{b}} = {{y}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, -3, 5, -1]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [4, -7]
+        }
+      ],
+      "constraints": [],
+      "answer": "k",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите угловой коэффициент прямой $y = {{k}}x + {{b}}$.",
+        "hints": [],
+        "solution": "Коэффициент при $x$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, -3, 5]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [4, -7, 3]
+        }
+      ],
+      "constraints": [],
+      "answer": "b",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "В какой точке график $y = {{k}}x + {{b}}$ пересекает ось $Oy$? Укажите ординату.",
+        "hints": [],
+        "solution": "При $x = 0$: $y = {{b}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [-2, -1, 1, 2]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [-4, -2, 2, 4]
+        }
+      ],
+      "constraints": ["abs(2 * k + b) <= 6"],
+      "figure": {
+        "kind": "plot",
+        "x": [-4, 4],
+        "y": [-6, 6],
+        "functions": [
+          {
+            "expr": "k * x + b"
+          }
+        ],
+        "points": [
+          {
+            "x": 0,
+            "y": "b"
+          },
+          {
+            "x": 2,
+            "y": "2 * k + b"
+          }
+        ],
+        "axes": {
+          "x": "x",
+          "y": "y"
+        }
+      },
+      "answer": "b",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "По графику линейной функции найдите $b$ (ординату точки пересечения с осью $Oy$).",
+        "hints": [],
+        "solution": "Точка графика при $x = 0$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Какая функция линейная?",
+        "hints": [],
+        "solution": "Вид $y = kx + b$.",
+        "options": ["$y = 3x - 2$", "$y = x^2 + 1$", "$y = \\dfrac{2}{x}$", "$y = \\sqrt{x}$"]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Какая функция возрастает?",
+        "hints": [],
+        "solution": "Возрастает при $k > 0$.",
+        "options": ["$y = 2x - 5$", "$y = -3x + 1$", "$y = -x$", "$y = 4$"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "График линейной функции — ___.",
+        "hints": [],
+        "solution": "Строим по двум точкам.",
+        "accepted": ["прямая", "прямая линия"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "easy",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие между функцией и точкой пересечения с осью $Oy$.",
+        "hints": [],
+        "solution": "$x = 0$.",
+        "options": ["$y = 2x + 3$", "$y = -x - 1$", "$y = 5x$", "$y = 4 - x$"],
+        "matches": ["$(0;\\ 3)$", "$(0;\\ -1)$", "$(0;\\ 0)$", "$(0;\\ 4)$"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите точки, лежащие на графике $y = 2x - 1$.",
+        "hints": [],
+        "solution": "Подставьте координаты.",
+        "options": ["$(0;\\ -1)$", "$(1;\\ 1)$", "$(3;\\ 5)$", "$(2;\\ 2)$", "$(-1;\\ 1)$"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "easy",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию значения функции $y = -2x + 1$ при:",
+        "hints": [],
+        "solution": "−5 < −1 < 1 < 5.",
+        "options": ["$x = 3$", "$x = 1$", "$x = 0$", "$x = -2$"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 3, 5]
+        },
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [2, 3, 4, -1]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "c",
+          "expr": "k * x"
+        }
+      ],
+      "answer": "x",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите нуль функции $y = {{k}}x - {{c}}$ (значение $x$, при котором $y = 0$).",
+        "hints": [],
+        "solution": "${{k}}x = {{c}}$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Какой из графиков параллелен прямой $y = 3x + 1$?",
+        "hints": [],
+        "solution": "Равные угловые коэффициенты.",
+        "options": ["$y = 3x - 5$", "$y = -3x + 1$", "$y = x + 3$", "$y = \\dfrac{1}{3}x$"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Функция $y = kx$ называется прямой ___.",
+        "hints": [],
+        "solution": "Частный случай при $b = 0$.",
+        "accepted": ["пропорциональностью"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 3, -2, 4]
+        },
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [2, 3, 5]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "y",
+          "expr": "k * x"
+        }
+      ],
+      "answer": "k",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Прямая пропорциональность $y = kx$ проходит через точку $({{x}};\\ {{y}})$. Найдите $k$.",
+        "hints": [],
+        "solution": "$k = y / x$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [-2, -1, 1, 2]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [-4, -2, 2, 4]
+        }
+      ],
+      "constraints": ["abs(2 * k + b) <= 6"],
+      "figure": {
+        "kind": "plot",
+        "x": [-4, 4],
+        "y": [-6, 6],
+        "functions": [
+          {
+            "expr": "k * x + b"
+          }
+        ],
+        "points": [
+          {
+            "x": 0,
+            "y": "b"
+          },
+          {
+            "x": 2,
+            "y": "2 * k + b"
+          }
+        ],
+        "axes": {
+          "x": "x",
+          "y": "y"
+        }
+      },
+      "answer": "k",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "По графику линейной функции $y = kx + b$ найдите $k$.",
+        "hints": [],
+        "solution": "$k = \\dfrac{y_2 - y_1}{x_2 - x_1}$ по отмеченным точкам."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [-2, -1, 1, 2]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [-4, -2, 2, 4]
+        }
+      ],
+      "constraints": ["abs(2 * k + b) <= 6"],
+      "figure": {
+        "kind": "plot",
+        "x": [-4, 4],
+        "y": [-6, 6],
+        "functions": [
+          {
+            "expr": "k * x + b"
+          }
+        ],
+        "points": [
+          {
+            "x": 0,
+            "y": "b"
+          },
+          {
+            "x": 2,
+            "y": "2 * k + b"
+          }
+        ],
+        "axes": {
+          "x": "x",
+          "y": "y"
+        }
+      },
+      "answer": "k + b",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "По графику линейной функции найдите значение $y$ при $x = 1$.",
+        "hints": [],
+        "solution": "Сначала найдите $k$ и $b$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 3, -1, -2]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [1, -2, 4]
+        },
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [2, 3]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "y",
+          "expr": "k * x + b"
+        }
+      ],
+      "answer": "k",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите $k$, если прямая $y = kx + b$ проходит через точки $(0;\\ {{b}})$ и $({{x}};\\ {{y}})$.",
+        "hints": [],
+        "solution": "$k = \\dfrac{ {{y}} - {{b}} }{ {{x}} }$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, -3, 4]
+        },
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [2, -1, 3]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "c",
+          "expr": "-k * x"
+        }
+      ],
+      "answer": "x",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите абсциссу точки пересечения графика $y = {{k}}x + {{c}}$ с осью $Ox$.",
+        "hints": [],
+        "solution": "$y = 0$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, -1, 3, -2]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [1, -3]
+        },
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [4, 5]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "p",
+          "expr": "k * a + b"
+        },
+        {
+          "name": "q",
+          "expr": "k * c + b"
+        }
+      ],
+      "answer": "k",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Прямая проходит через точки $({{a}};\\ {{p}})$ и $({{c}};\\ {{q}})$. Найдите угловой коэффициент.",
+        "hints": [],
+        "solution": "$k = \\dfrac{\\Delta y}{\\Delta x}$."
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите функции, графики которых проходят через начало координат.",
+        "hints": [],
+        "solution": "$b = 0$.",
+        "options": ["$y = 5x$", "$y = -x$", "$y = 0{,}5x$", "$y = x + 1$", "$y = 2 - 3x$"]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "При каком $k$ функция $y = kx + 3$ убывает?",
+        "hints": [],
+        "solution": "Убывает при $k < 0$.",
+        "options": ["$k = -2$", "$k = 0$", "$k = 1$", "$k = 4$"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "medium",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие между функцией и её свойством.",
+        "hints": [],
+        "solution": "Знак $k$ и значение $b$.",
+        "options": ["$y = 2x + 1$", "$y = -x + 2$", "$y = 3$", "$y = 4x$"],
+        "matches": ["возрастает, $b = 1$", "убывает", "постоянна", "прямая пропорциональность"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "medium",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Если $k > 0$, то линейная функция ___.",
+        "hints": [],
+        "solution": "Угловой коэффициент.",
+        "accepted": ["возрастает"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "medium",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите прямые по возрастанию углового коэффициента.",
+        "hints": [],
+        "solution": "−3 < −1 < 0 < 2.",
+        "options": ["$y = -3x + 1$", "$y = -x$", "$y = 5$", "$y = 2x - 4$"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [3, 4]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [1, -1]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [2, -1]
+        },
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [1, 2, -2]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "d",
+          "expr": "(a - c) * x + b"
+        }
+      ],
+      "answer": "x",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "При каком $x$ функции $y = {{a}}x + {{b}}$ и $y = {{c}}x + {{d}}$ принимают равные значения?",
+        "hints": [],
+        "solution": "Приравниваем."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, -3, 4]
+        },
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [1, 2, -1]
+        },
+        {
+          "name": "y",
+          "kind": "choice",
+          "values": [5, -2, 7]
+        }
+      ],
+      "constraints": [],
+      "answer": "y - k * x",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите значение $b$, если график $y = {{k}}x + b$ проходит через точку $({{x}};\\ {{y}})$.",
+        "hints": [],
+        "solution": "$b = y - kx$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Как расположены прямые $y = 2x + 1$ и $y = 2x - 3$?",
+        "hints": [],
+        "solution": "Одинаковый $k$, разные $b$.",
+        "options": ["Параллельны", "Пересекаются", "Совпадают", "Перпендикулярны"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [-2, 3, 0.5]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [4, -1]
+        },
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [-4, 2, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "k * x + b",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Точка $A({{x}};\\ y)$ лежит на графике $y = {{k}}x + {{b}}$. Найдите $y$.",
+        "hints": [],
+        "solution": "Подставляем."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "medium",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "3 * x + 2",
+      "variables": ["x"],
+      "range": [1, 9]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите формулу линейной функции, график которой проходит через $(0;\\ 2)$ и параллелен $y = 3x$.",
+        "hints": [],
+        "solution": "$k = 3$, $b = 2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, -1, 3]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [1, -3, 4]
+        },
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [3, 5]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "p",
+          "expr": "k * a + b"
+        },
+        {
+          "name": "q",
+          "expr": "k * c + b"
+        }
+      ],
+      "answer": "b",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Прямая $y = kx + b$ проходит через точки $({{a}};\\ {{p}})$ и $({{c}};\\ {{q}})$. Найдите $b$.",
+        "hints": [],
+        "solution": "Сначала $k$, затем $b = y - kx$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [1, 2, -2]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [2, 4, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "b^2 / (2 * abs(k))",
+      "tolerance": {},
+      "decimals": 1
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите площадь треугольника, отсечённого прямой $y = {{k}}x + {{b}}$ от осей координат.",
+        "hints": [],
+        "solution": "Катеты $|b|$ и $|b/k|$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [-2, -1, 1, 2]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [-4, -2, 2, 4]
+        }
+      ],
+      "constraints": ["abs(2 * k + b) <= 6"],
+      "figure": {
+        "kind": "plot",
+        "x": [-4, 4],
+        "y": [-6, 6],
+        "functions": [
+          {
+            "expr": "k * x + b"
+          }
+        ],
+        "points": [
+          {
+            "x": 0,
+            "y": "b"
+          },
+          {
+            "x": 2,
+            "y": "2 * k + b"
+          }
+        ],
+        "axes": {
+          "x": "x",
+          "y": "y"
+        }
+      },
+      "answer": "-b / k",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "По графику найдите нуль функции (абсциссу точки пересечения с осью $Ox$).",
+        "hints": [],
+        "solution": "Найдите $k$ и $b$, решите $kx + b = 0$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, -3]
+        },
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [3, -2]
+        },
+        {
+          "name": "y",
+          "kind": "choice",
+          "values": [1, 4, -5]
+        }
+      ],
+      "constraints": [],
+      "answer": "y - k * x",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "При каком $b$ прямая $y = {{k}}x + b$ проходит через точку $({{x}};\\ {{y}})$?",
+        "hints": [],
+        "solution": "$b = {{y}} - {{k}} \\cdot {{x}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, -3, 4]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [1, -2]
+        },
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [-2, -1]
+        },
+        {
+          "name": "q",
+          "kind": "choice",
+          "values": [2, 3]
+        }
+      ],
+      "constraints": [],
+      "answer": "max(k * p + b, k * q + b)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Функция $y = {{k}}x + {{b}}$ на отрезке $[{{p}};\\ {{q}}]$. Найдите наибольшее значение.",
+        "hints": [],
+        "solution": "Линейная функция монотонна: смотрим концы отрезка."
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения о функции $y = -2x + 4$.",
+        "hints": [],
+        "solution": "Свойства.",
+        "options": [
+          "Убывает",
+          "Пересекает $Oy$ в точке $(0;\\ 4)$",
+          "Нуль функции $x = 2$",
+          "Проходит через начало координат",
+          "Возрастает"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "В каких координатных четвертях лежит график $y = -x - 2$?",
+        "hints": [],
+        "solution": "$k < 0$, $b < 0$.",
+        "options": ["II, III, IV", "I, II, III", "I, III", "I, II, IV"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: знаки $k$ и $b$ и четверти, через которые проходит график.",
+        "hints": [],
+        "solution": "Наклон и сдвиг.",
+        "options": ["$k > 0$, $b > 0$", "$k > 0$, $b < 0$", "$k < 0$, $b > 0$", "$k < 0$, $b < 0$"],
+        "matches": ["I, II, III", "I, III, IV", "I, II, IV", "II, III, IV"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Прямые $y = k_1x + b_1$ и $y = k_2x + b_2$ параллельны, если $k_1 = k_2$, а $b_1$ и $b_2$ ___.",
+        "hints": [],
+        "solution": "Иначе совпадают.",
+        "accepted": ["различны", "не равны", "разные"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию ординаты точек пересечения с $Oy$.",
+        "hints": [],
+        "solution": "−5 < −1 < 0 < 7.",
+        "options": ["$y = 3x - 5$", "$y = -x - 1$", "$y = 2x$", "$y = 7 - x$"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [300, 400, 500]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [100, 120, 150]
+        },
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [5, 8, 12]
+        }
+      ],
+      "constraints": [],
+      "answer": "a + c * x",
+      "tolerance": {},
+      "unit": "тг"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Такси: посадка {{a}} тг и {{c}} тг за километр. Стоимость $y$ — линейная функция пути $x$. Сколько стоит поездка на {{x}} км?",
+        "hints": [],
+        "solution": "$y = {{c}}x + {{a}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [300, 400]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [100, 150]
+        },
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [6, 10, 14]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "s",
+          "expr": "a + c * x"
+        }
+      ],
+      "answer": "x",
+      "tolerance": {},
+      "unit": "км"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Такси: посадка {{a}} тг и {{c}} тг за километр. На сколько километров хватит {{s}} тг?",
+        "hints": [],
+        "solution": "${{a}} + {{c}}x = {{s}}$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Какой знак у $k$ на графике, если прямая идёт вниз слева направо?",
+        "hints": [],
+        "solution": "Убывающая функция.",
+        "options": ["$k < 0$", "$k > 0$", "$k = 0$", "Нельзя определить"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, -3, 5, -0.5]
+        }
+      ],
+      "constraints": [],
+      "answer": "k",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите $k$ для прямой, параллельной $y = {{k}}x - 7$ и проходящей через начало координат.",
+        "hints": [],
+        "solution": "Параллельные прямые имеют равные $k$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "2 * x - 1",
+      "variables": ["x"],
+      "range": [1, 9]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите формулу прямой, проходящей через точки $(0;\\ -1)$ и $(2;\\ 3)$.",
+        "hints": [],
+        "solution": "$k = (3 - (-1)) / 2 = 2$, $b = -1$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        },
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, -1, 4]
+        }
+      ],
+      "constraints": [],
+      "answer": "k + c",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "При каком $a$ прямые $y = (a - {{c}})x + 1$ и $y = {{k}}x - 4$ параллельны?",
+        "hints": [],
+        "solution": "$a - {{c}} = {{k}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [2, 4, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "h^2 / k",
+      "tolerance": {},
+      "decimals": 1
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите площадь треугольника, образованного прямыми $y = {{k}}x$, $y = -{{k}}x$ и $y = {{h}}$.",
+        "hints": [],
+        "solution": "Вершины $(0;0)$, $(\\pm {{h}}/{{k}};\\ {{h}})$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [-2, -1, 1, 2]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [-4, -2, 2, 4]
+        },
+        {
+          "name": "y",
+          "kind": "choice",
+          "values": [0, 4, -4]
+        }
+      ],
+      "constraints": ["abs(2 * k + b) <= 6"],
+      "figure": {
+        "kind": "plot",
+        "x": [-4, 4],
+        "y": [-6, 6],
+        "functions": [
+          {
+            "expr": "k * x + b"
+          }
+        ],
+        "points": [
+          {
+            "x": 0,
+            "y": "b"
+          },
+          {
+            "x": 2,
+            "y": "2 * k + b"
+          }
+        ],
+        "axes": {
+          "x": "x",
+          "y": "y"
+        }
+      },
+      "answer": "(y - b) / k",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "По графику линейной функции найдите $x$, при котором $y = {{y}}$.",
+        "hints": [],
+        "solution": "Найдите $k$, $b$ и решите $kx + b = {{y}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 4, -5]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [4, 8, -10]
+        }
+      ],
+      "constraints": [],
+      "answer": "abs(b / k)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите расстояние от начала координат до точки пересечения прямой $y = {{k}}x + {{b}}$ с осью $Ox$.",
+        "hints": [],
+        "solution": "Нуль функции $-{{b}}/{{k}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, -1, 3]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [1, -2]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "p",
+          "expr": "k + b"
+        },
+        {
+          "name": "q",
+          "expr": "2 * k + b"
+        }
+      ],
+      "answer": "4 * k + b",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "При каком $m$ точки $(1;\\ {{p}})$, $(2;\\ {{q}})$ и $(4;\\ m)$ лежат на одной прямой?",
+        "hints": [],
+        "solution": "Найдите прямую по двум точкам."
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения.",
+        "hints": [],
+        "solution": "Вертикальная прямая — не функция от $x$.",
+        "options": [
+          "$y = |x|$ не является линейной функцией",
+          "График $y = 0x + 3$ параллелен оси $Ox$",
+          "Прямая $x = 2$ не является графиком функции $y = kx + b$",
+          "Любая прямая — график линейной функции",
+          "График $y = kx$ всегда возрастает"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "При каких $k$ функция $y = (k^2 + 1)x - 3$ возрастает?",
+        "hints": [],
+        "solution": "$k^2 + 1 > 0$.",
+        "options": ["При любых $k$", "При $k > 0$", "При $k > 1$", "Ни при каких"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "hard",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: прямая и точка пересечения с прямой $y = x$.",
+        "hints": [],
+        "solution": "Решите $kx + b = x$.",
+        "options": ["$y = 2x - 3$", "$y = -x + 4$", "$y = 3x + 2$", "$y = 0{,}5x + 2$"],
+        "matches": ["$(3;\\ 3)$", "$(2;\\ 2)$", "$(-1;\\ -1)$", "$(4;\\ 4)$"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "hard",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Угловой коэффициент $k$ равен тангенсу угла наклона прямой к положительному направлению оси ___.",
+        "hints": [],
+        "solution": "Геометрический смысл.",
+        "accepted": ["Ox", "абсцисс", "x"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "hard",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию значения $y = 1 - 3x$ на отрезке $[-1;\\ 2]$ в точках:",
+        "hints": [],
+        "solution": "Функция убывает: −5 < −2 < 1 < 4.",
+        "options": ["$x = 2$", "$x = 1$", "$x = 0$", "$x = -1$"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, -3, 0.5]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [1, 4]
+        },
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [0, 2]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [4, 6]
+        },
+        {
+          "name": "z",
+          "kind": "choice",
+          "values": [10, -2]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "p",
+          "expr": "k * a + b"
+        },
+        {
+          "name": "q",
+          "expr": "k * c + b"
+        }
+      ],
+      "answer": "k * z + b",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Функция $y = kx + b$: $y({{a}}) = {{p}}$, $y({{c}}) = {{q}}$. Найдите $y({{z}})$.",
+        "hints": [],
+        "solution": "Найдите $k$, затем $b$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [2, 4, 6]
+        },
+        {
+          "name": "s",
+          "kind": "choice",
+          "values": [1, 2, 4]
+        }
+      ],
+      "constraints": [],
+      "answer": "b^2 / (2 * s)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Прямая отсекает от осей треугольник площадью {{s}} и проходит через $(0;\\ {{b}})$, $k > 0$. Найдите $k$.",
+        "hints": [],
+        "solution": "$S = \\dfrac{b^2}{2k}$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько общих точек у прямых $y = 2x + 1$ и $y = 2x + 1{,}5$?",
+        "hints": [],
+        "solution": "Параллельны.",
+        "options": ["Ни одной", "Одна", "Две", "Бесконечно много"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [10, 15, 20]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [50, 100]
+        },
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 5]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [10, 12]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "p",
+          "expr": "k * a + b"
+        },
+        {
+          "name": "q",
+          "expr": "k * c + b"
+        }
+      ],
+      "answer": "k",
+      "tolerance": {},
+      "unit": "тг"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Стоимость $y$ (тг) звонка — линейная функция длительности $x$ (мин): за {{a}} мин — {{p}} тг, за {{c}} мин — {{q}} тг. Сколько стоит минута?",
+        "hints": [],
+        "solution": "$k = \\dfrac{ {{q}} - {{p}} }{ {{c}} - {{a}} }$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "hard",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "-2 * x + 3",
+      "variables": ["x"],
+      "range": [1, 9]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите формулу прямой, проходящей через $(1;\\ 1)$ и $(3;\\ -3)$.",
+        "hints": [],
+        "solution": "$k = -2$, $b = 3$."
+      }
+    }
+  }
+]

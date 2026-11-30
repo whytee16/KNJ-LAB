@@ -1,0 +1,1715 @@
+[
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 4, 5]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [3, 7, 10]
+        },
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [4, 6, 9, 12]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "c",
+          "expr": "a * x + b"
+        }
+      ],
+      "answer": "x",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Задумали число, умножили его на {{a}} и прибавили {{b}}, получили {{c}}. Какое число задумали?",
+        "hints": [],
+        "solution": "Уравнение ${{a}}x + {{b}} = {{c}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [4, 6, 10]
+        },
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [11, 15, 23]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "s",
+          "expr": "2 * m + d"
+        }
+      ],
+      "answer": "(s - d) / 2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сумма двух чисел {{s}}, одно больше другого на {{d}}. Найдите меньшее число.",
+        "hints": [],
+        "solution": "$x + (x + {{d}}) = {{s}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        },
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [8, 12, 15]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "s",
+          "expr": "m * (k + 1)"
+        }
+      ],
+      "answer": "s / (k + 1)",
+      "tolerance": {},
+      "unit": "шт."
+    },
+    "texts": {
+      "ru": {
+        "statement": "В двух корзинах {{s}} яблок, в первой в {{k}} раза больше, чем во второй. Сколько яблок во второй корзине?",
+        "hints": [],
+        "solution": "$kx + x = {{s}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [2, 4, 6]
+        },
+        {
+          "name": "w",
+          "kind": "choice",
+          "values": [5, 7, 9]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "p",
+          "expr": "2 * (2 * w + d)"
+        }
+      ],
+      "answer": "(p / 2 - d) / 2",
+      "tolerance": {},
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Периметр прямоугольника {{p}} см, длина на {{d}} см больше ширины. Найдите ширину.",
+        "hints": [],
+        "solution": "$2(x + x + {{d}}) = {{p}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [50, 100, 150]
+        },
+        {
+          "name": "w",
+          "kind": "choice",
+          "values": [120, 150, 200]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "s",
+          "expr": "2 * w + d"
+        }
+      ],
+      "answer": "(s - d) / 2",
+      "tolerance": {},
+      "unit": "тг"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Тетрадь стоит $x$ тг, ручка на {{d}} тг дороже. За тетрадь и ручку заплатили {{s}} тг. Сколько стоит тетрадь?",
+        "hints": [],
+        "solution": "$x + x + {{d}} = {{s}}$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сумма трёх последовательных натуральных чисел равна 48. Какое уравнение подходит?",
+        "hints": [],
+        "solution": "Последовательные числа отличаются на 1.",
+        "options": [
+          "$x + (x + 1) + (x + 2) = 48$",
+          "$3x = 48 + 3$",
+          "$x + 2x + 3x = 48$",
+          "$x(x + 1)(x + 2) = 48$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Отец старше сына на 25 лет, вместе им 49 лет. Сколько лет сыну?",
+        "hints": [],
+        "solution": "$x + x + 25 = 49$.",
+        "options": ["12", "24", "25", "37"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Буквой обычно обозначают ___ величину, которую нужно найти.",
+        "hints": [],
+        "solution": "Составление уравнения.",
+        "accepted": ["неизвестную"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "easy",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие между условием и уравнением.",
+        "hints": [],
+        "solution": "Перевод на язык уравнений.",
+        "options": [
+          "Число увеличили на 5, получили 12",
+          "Число уменьшили в 3 раза, получили 4",
+          "Удвоенное число равно 18",
+          "Число уменьшили на 7, получили 2"
+        ],
+        "matches": ["$x + 5 = 12$", "$x / 3 = 4$", "$2x = 18$", "$x - 7 = 2$"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Брат старше сестры на 3 года, вместе им 21 год. Выберите верные утверждения.",
+        "hints": [],
+        "solution": "$2x + 3 = 21$.",
+        "options": [
+          "Сестре 9 лет",
+          "Брату 12 лет",
+          "Подходит уравнение $x + (x + 3) = 21$",
+          "Сестре 12 лет",
+          "Подходит уравнение $3x = 21$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "easy",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите этапы решения текстовой задачи по порядку.",
+        "hints": [],
+        "solution": "Алгоритм.",
+        "options": [
+          "Обозначить неизвестное буквой",
+          "Выразить другие величины через неё",
+          "Составить и решить уравнение",
+          "Проверить ответ по условию"
+        ]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [2, 4]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [11, 12, 13]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "n",
+          "expr": "2 * b + d"
+        }
+      ],
+      "answer": "(n - d) / 2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "В классе {{n}} учеников, девочек на {{d}} больше, чем мальчиков. Сколько мальчиков?",
+        "hints": [],
+        "solution": "$x + x + {{d}} = {{n}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        },
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [12, 15, 18]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "s",
+          "expr": "v * t"
+        }
+      ],
+      "answer": "s / t",
+      "tolerance": {},
+      "unit": "км/ч"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Велосипедист проехал {{s}} км за {{t}} ч. С какой скоростью он ехал?",
+        "hints": [],
+        "solution": "$vt = s$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 3, 5]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [7, 12, 16]
+        }
+      ],
+      "constraints": [],
+      "answer": "k * c",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Задуманное число уменьшили в {{k}} раза и получили {{c}}. Найдите число.",
+        "hints": [],
+        "solution": "$x / {{k}} = {{c}}$."
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Если число $x$ на 4 меньше числа $y$, то $y$ равно $x$ плюс ___ (впишите число).",
+        "hints": [],
+        "solution": "Больше на 4.",
+        "accepted": ["4", "четыре"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [60, 70, 80]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [50, 60, 90]
+        },
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [2, 3]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "s",
+          "expr": "(a + b) * t"
+        }
+      ],
+      "answer": "s / (a + b)",
+      "tolerance": {},
+      "unit": "ч"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Из двух городов, расстояние между которыми {{s}} км, одновременно навстречу выехали два автомобиля со скоростями {{a}} и {{b}} км/ч. Через сколько часов они встретятся?",
+        "hints": [],
+        "solution": "Скорость сближения ${{a}} + {{b}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        },
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [2, 3]
+        },
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [12, 15, 18]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "s",
+          "expr": "(v + u) * t"
+        }
+      ],
+      "answer": "s / t - u",
+      "tolerance": {},
+      "unit": "км/ч"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Лодка за {{t}} ч по течению прошла {{s}} км. Скорость течения {{u}} км/ч. Найдите собственную скорость лодки.",
+        "hints": [],
+        "solution": "$(x + {{u}}) \\cdot {{t}} = {{s}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 3, 5]
+        },
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [5, 10, 20]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "a",
+          "expr": "m * (k - 1) / 2"
+        }
+      ],
+      "answer": "2 * a / (k - 1)",
+      "tolerance": {},
+      "unit": "кг"
+    },
+    "texts": {
+      "ru": {
+        "statement": "В первом мешке в {{k}} раза больше муки, чем во втором. Когда из первого взяли {{a}} кг, а во второй добавили {{a}} кг, муки стало поровну. Сколько муки было во втором мешке?",
+        "hints": [],
+        "solution": "$kx - {{a}} = x + {{a}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [6, 10, 14, 20]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "s",
+          "expr": "3 * m + 6"
+        }
+      ],
+      "answer": "(s - 6) / 3",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сумма трёх последовательных чётных чисел равна {{s}}. Найдите наименьшее.",
+        "hints": [],
+        "solution": "$x + (x + 2) + (x + 4) = {{s}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [80, 100]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [120, 150]
+        },
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [10, 12]
+        },
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [3, 4, 7]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "s",
+          "expr": "a * x + b * (n - x)"
+        }
+      ],
+      "answer": "x",
+      "tolerance": {},
+      "unit": "шт."
+    },
+    "texts": {
+      "ru": {
+        "statement": "Купили {{n}} тетрадей по {{a}} тг и по {{b}} тг, всего заплатили {{s}} тг. Сколько купили тетрадей по {{a}} тг?",
+        "hints": [],
+        "solution": "${{a}}x + {{b}}({{n}} - x) = {{s}}$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Скорость катера $v$, течения 3 км/ч. Какая скорость против течения?",
+        "hints": [],
+        "solution": "Течение мешает.",
+        "options": ["$v - 3$", "$v + 3$", "$3v$", "$v / 3$"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Мать в 3 раза старше дочери; через 12 лет будет в 2 раза старше. Выберите верное.",
+        "hints": [],
+        "solution": "$3x + 12 = 2x + 24$.",
+        "options": [
+          "Дочери 12 лет",
+          "Матери 36 лет",
+          "Уравнение: $3x + 12 = 2(x + 12)$",
+          "Дочери 24 года",
+          "Уравнение: $3x = 2x + 12$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "medium",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: движение и скорость.",
+        "hints": [],
+        "solution": "Задачи на движение.",
+        "options": [
+          "По течению",
+          "Против течения",
+          "Навстречу (скорость сближения)",
+          "Вдогонку (скорость сближения)"
+        ],
+        "matches": ["$v + u$", "$v - u$", "$v_1 + v_2$", "$v_1 - v_2$"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "medium",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "При движении навстречу скорости движущихся тел ___.",
+        "hints": [],
+        "solution": "Скорость сближения.",
+        "accepted": ["складывают", "складываются"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "medium",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию время в пути на 120 км.",
+        "hints": [],
+        "solution": "1,5 ч < 2 ч < 3 ч < 4 ч.",
+        "options": ["80 км/ч", "60 км/ч", "40 км/ч", "30 км/ч"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [12, 15]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [8, 10, 13]
+        },
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [3, 4, 5]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "n",
+          "expr": "(a + b) * t"
+        }
+      ],
+      "answer": "n / (a + b)",
+      "tolerance": {},
+      "unit": "ч"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Один рабочий делает {{a}} деталей в час, другой {{b}}. За сколько часов вместе они сделают {{n}} деталей?",
+        "hints": [],
+        "solution": "Совместная производительность ${{a}} + {{b}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [3, 4, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "3 * k",
+      "tolerance": {},
+      "unit": "лет"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Через {{k}} лет брату будет вдвое больше лет, чем {{k}} лет назад. Сколько ему лет сейчас?",
+        "hints": [],
+        "solution": "$x + {{k}} = 2(x - {{k}})$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Товар подешевел на 20 % и стоит 400 тг. Какое уравнение подходит?",
+        "hints": [],
+        "solution": "Осталось 80 % цены.",
+        "options": ["$0{,}8x = 400$", "$x - 20 = 400$", "$1{,}2x = 400$", "$0{,}2x = 400$"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [10, 20, 25, 50]
+        },
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [4, 8, 12]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "c",
+          "expr": "m * (100 - p) * 10"
+        }
+      ],
+      "answer": "c / (1 - p / 100)",
+      "tolerance": {},
+      "unit": "тг"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Товар подешевел на {{p}} % и стал стоить {{c}} тг. Какой была цена?",
+        "hints": [],
+        "solution": "$(1 - {{p}}/100)x = {{c}}$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "medium",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "s / (v + u)",
+      "variables": ["v", "u", "s"],
+      "range": [1, 9]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Скорость лодки $v$, течения $u$. Запишите время $t$, за которое лодка пройдёт расстояние $s$ по течению (буквы v, u, s).",
+        "hints": [],
+        "solution": "$t = \\dfrac{s}{v + u}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [10, 12, 15]
+        },
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 3]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "b",
+          "expr": "a * (k + 1)"
+        }
+      ],
+      "answer": "a * d / (b - a)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "ч"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Из пункта А выехал велосипедист со скоростью {{a}} км/ч. Через {{d}} ч за ним выехал мотоциклист со скоростью {{b}} км/ч. Через сколько часов после выезда мотоциклист догонит велосипедиста?",
+        "hints": [],
+        "solution": "${{b}}t = {{a}}(t + {{d}})$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [2, 3]
+        },
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [3, 4, 5]
+        },
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [2, 3]
+        }
+      ],
+      "constraints": ["r > t"],
+      "answer": "u * (r + t) / (r - t)",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "км/ч"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Моторная лодка прошла по течению за {{t}} ч столько же, сколько против течения за {{r}} ч. Скорость течения {{u}} км/ч. Найдите собственную скорость.",
+        "hints": [],
+        "solution": "$(x + {{u}}){{t}} = (x - {{u}}){{r}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [3, 4, 6, 12]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [6, 12]
+        }
+      ],
+      "constraints": ["a != b"],
+      "answer": "a * b / (a + b)",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "ч"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Бассейн наполняется первой трубой за {{a}} ч, второй — за {{b}} ч. За сколько часов его наполнят обе трубы?",
+        "hints": [],
+        "solution": "Производительности $1/{{a}}$ и $1/{{b}}$ складываются."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [2, 4, 6]
+        },
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [20, 30]
+        },
+        {
+          "name": "q",
+          "kind": "choice",
+          "values": [10, 15]
+        }
+      ],
+      "constraints": ["p > q"],
+      "answer": "m * p / q - m",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "кг"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Смешали {{m}} кг раствора с концентрацией соли {{p}} % и воду. Получили раствор {{q}} %. Сколько килограммов воды добавили?",
+        "hints": [],
+        "solution": "Соль не меняется: ${{m}} \\cdot {{p}}\\% = (m + x) \\cdot {{q}}\\%$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [40, 60]
+        },
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [25, 30, 35]
+        }
+      ],
+      "constraints": [],
+      "answer": "n * (100 - p) / 100",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "В классе {{n}} учеников, мальчики составляют {{p}} %. Сколько в классе девочек?",
+        "hints": [],
+        "solution": "Девочки — $(100 - {{p}})\\%$ класса."
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Поезд прошёл 240 км. Если бы скорость была на 20 км/ч больше, он затратил бы на 1 ч меньше. Выберите уравнения, которые можно использовать.",
+        "hints": [],
+        "solution": "Сравнение времени.",
+        "options": [
+          "$\\dfrac{240}{v} - \\dfrac{240}{v + 20} = 1$",
+          "$\\dfrac{240}{v} = \\dfrac{240}{v + 20} + 1$",
+          "$240 = v t$, $240 = (v + 20)(t - 1)$",
+          "$240v = 1$",
+          "$v + 20 = 240$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Цена выросла на 10 %, затем снизилась на 10 %. Как изменилась цена?",
+        "hints": [],
+        "solution": "$1{,}1 \\cdot 0{,}9 = 0{,}99$.",
+        "options": ["Уменьшилась на 1 %", "Не изменилась", "Выросла на 1 %", "Уменьшилась на 10 %"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: величины в задачах.",
+        "hints": [],
+        "solution": "Однотипные модели.",
+        "options": ["Работа", "Путь", "Стоимость", "Масса вещества в растворе"],
+        "matches": [
+          "производительность × время",
+          "скорость × время",
+          "цена × количество",
+          "масса раствора × концентрация"
+        ]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Если работу выполняют за $t$ часов, то за один час выполняют ___ часть работы (запишите как 1/t).",
+        "hints": [],
+        "solution": "Производительность.",
+        "accepted": ["1/t"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию время совместной работы двух труб (время каждой трубы).",
+        "hints": [],
+        "solution": "$t = ab/(a + b)$: 1 ч < 2 ч < 3 ч < 4 ч.",
+        "options": ["2 ч и 2 ч", "3 ч и 6 ч", "4 ч и 12 ч", "6 ч и 12 ч"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [7, 8, 9]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "s",
+          "expr": "a + b"
+        },
+        {
+          "name": "d",
+          "expr": "9 * (a - b)"
+        }
+      ],
+      "answer": "10 * a + b",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сумма цифр двузначного числа {{s}}. Если цифры переставить, число уменьшится на {{d}}. Найдите число.",
+        "hints": [],
+        "solution": "$(10a + b) - (10b + a) = 9(a - b)$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 3]
+        },
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [4, 5]
+        },
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [3, 6]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [1, 3]
+        }
+      ],
+      "constraints": [],
+      "answer": "(k * a + m * b) / (m - k)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Задумали число. Если к нему прибавить {{a}}, а сумму умножить на {{k}}, получится столько же, сколько если от числа отнять {{b}} и умножить на {{m}}. Найдите число.",
+        "hints": [],
+        "solution": "${{k}}(x + {{a}}) = {{m}}(x - {{b}})$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сплав массой 10 кг содержит 30 % меди. Сколько меди в сплаве?",
+        "hints": [],
+        "solution": "$10 \\cdot 0{,}3$.",
+        "options": ["3 кг", "0,3 кг", "30 кг", "7 кг"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [10000, 50000, 200000]
+        },
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [8, 10, 12]
+        }
+      ],
+      "constraints": [],
+      "answer": "c * (1 + p / 100)",
+      "tolerance": {},
+      "unit": "тг"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Вкладчик положил {{c}} тг под {{p}} % годовых. Сколько денег будет через год?",
+        "hints": [],
+        "solution": "$c(1 + p/100)$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "a * b / (a + b)",
+      "variables": ["a", "b"],
+      "range": [1, 9]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Первая труба наполняет бассейн за $a$ ч, вторая за $b$ ч. Запишите время совместного наполнения (буквы a, b).",
+        "hints": [],
+        "solution": "$t = \\dfrac{1}{1/a + 1/b}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [10, 20]
+        },
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [2, 3]
+        },
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [50, 60, 70]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "s",
+          "expr": "(2 * v + d) * t"
+        }
+      ],
+      "answer": "(s / t - d) / 2",
+      "tolerance": {},
+      "unit": "км/ч"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Два поезда вышли навстречу из городов, расстояние между которыми {{s}} км. Скорость первого на {{d}} км/ч больше. Встретились через {{t}} ч. Найдите скорость второго поезда.",
+        "hints": [],
+        "solution": "$(x + x + {{d}}){{t}} = {{s}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [10, 12, 15]
+        },
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [2, 3]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "s",
+          "expr": "(v + u) * (v - u)"
+        },
+        {
+          "name": "p",
+          "expr": "v - u"
+        },
+        {
+          "name": "r",
+          "expr": "v + u"
+        }
+      ],
+      "answer": "(s / p - s / r) / 2",
+      "tolerance": {},
+      "unit": "км/ч"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Лодка прошла {{s}} км по течению за {{p}} ч, а обратно — за {{r}} ч. Найдите скорость течения.",
+        "hints": [],
+        "solution": "По течению $v + u = s/{{p}}$, против $v - u = s/{{r}}$; вычитаем и делим на 2."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [200, 400, 600]
+        },
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [10, 15]
+        },
+        {
+          "name": "q",
+          "kind": "choice",
+          "values": [20, 30]
+        }
+      ],
+      "constraints": [],
+      "answer": "m - m * p / q",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "г"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько граммов воды нужно выпарить из {{m}} г раствора с концентрацией {{p}} %, чтобы получить {{q}} %?",
+        "hints": [],
+        "solution": "Масса соли не меняется."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [12, 15]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [6, 10]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [2, 3]
+        }
+      ],
+      "constraints": [],
+      "answer": "(1 - c / a) * a * b / (a + b)",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "дн"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Первая бригада выполняет работу за {{a}} дн, вторая — за {{b}} дн. Первая работала {{c}} дн, затем к ней присоединилась вторая. За сколько дней они закончили оставшуюся работу?",
+        "hints": [],
+        "solution": "Остаток $1 - {{c}}/{{a}}$ делим на $1/{{a}} + 1/{{b}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [21, 42, 63, 84]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "k",
+          "expr": "n / (floor(n / 10) + mod(n, 10))"
+        },
+        {
+          "name": "d",
+          "expr": "floor(n / 10) - mod(n, 10)"
+        }
+      ],
+      "answer": "n",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Двузначное число в {{k}} раза больше суммы своих цифр, а цифра десятков на {{d}} больше цифры единиц. Найдите число.",
+        "hints": [],
+        "solution": "Перебор по условию."
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения о задачах на совместную работу.",
+        "hints": [],
+        "solution": "Модель работы.",
+        "options": [
+          "Производительности складываются",
+          "Время совместной работы меньше времени каждого",
+          "Всю работу удобно принять за 1",
+          "Времена работы складываются",
+          "Время совместной работы равно среднему"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Цену подняли на 25 %. На сколько процентов надо снизить новую цену, чтобы вернуть прежнюю?",
+        "hints": [],
+        "solution": "$1{,}25 \\cdot (1 - x) = 1 \\Rightarrow x = 0{,}2$.",
+        "options": ["20 %", "25 %", "15 %", "30 %"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "hard",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: задача и ответ.",
+        "hints": [],
+        "solution": "Решите каждую.",
+        "options": [
+          "Сумма двух чисел 20, разность 4. Большее?",
+          "Число на 30 % больше 50",
+          "Две трубы по 6 ч, вместе?",
+          "1/3 числа равна 7. Число?"
+        ],
+        "matches": ["12", "65", "3 ч", "21"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "hard",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Средняя скорость на всём пути равна всему пути, делённому на всё ___.",
+        "hints": [],
+        "solution": "Не среднее арифметическое скоростей.",
+        "accepted": ["время"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "hard",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Автомобиль проехал половину пути со скоростью 60, другую — со скоростью $v$. Расположите по возрастанию среднюю скорость при $v$:",
+        "hints": [],
+        "solution": "Средняя $2 \\cdot 60v / (60 + v)$ растёт с $v$.",
+        "options": ["30 км/ч", "40 км/ч", "60 км/ч", "90 км/ч"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [40, 60]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [60, 90, 120]
+        }
+      ],
+      "constraints": ["a != b"],
+      "answer": "2 * a * b / (a + b)",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "км/ч"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Половину пути автомобиль ехал со скоростью {{a}} км/ч, половину — {{b}} км/ч. Найдите среднюю скорость.",
+        "hints": [],
+        "solution": "$v = \\dfrac{2ab}{a + b}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [10, 20, 30]
+        },
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [20, 40]
+        },
+        {
+          "name": "q",
+          "kind": "choice",
+          "values": [50, 60]
+        }
+      ],
+      "constraints": [],
+      "answer": "m * (q - p) / (100 - q)",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "кг"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сплав {{m}} кг содержит {{p}} % олова. Сколько килограммов олова надо добавить, чтобы его стало {{q}} %?",
+        "hints": [],
+        "solution": "${{m}} \\cdot {{p}}\\% + x = (m + x) \\cdot {{q}}\\%$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Часы показывают 3:00. Через сколько минут стрелки впервые совпадут?",
+        "hints": [],
+        "solution": "Минутная догоняет: $6t = 90 + 0{,}5t$.",
+        "options": ["$16\\frac{4}{11}$ мин", "15 мин", "16 мин", "$15\\frac{5}{11}$ мин"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 3]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [5, 8, 10]
+        },
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [2, 4, 6]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "a",
+          "expr": "k * (b + x) - x"
+        }
+      ],
+      "answer": "(a - k * b) / (k - 1)",
+      "tolerance": {},
+      "unit": "лет"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Отцу {{a}} лет, сыну {{b}} лет. Через сколько лет отец будет в {{k}} раза старше сына?",
+        "hints": [],
+        "solution": "${{a}} + x = {{k}}({{b}} + x)$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "hard",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "2 * a * b / (a + b)",
+      "variables": ["a", "b"],
+      "range": [1, 9]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Половина пути — со скоростью $a$, половина — $b$. Запишите среднюю скорость (буквы a, b).",
+        "hints": [],
+        "solution": "Средняя гармоническая."
+      }
+    }
+  }
+]

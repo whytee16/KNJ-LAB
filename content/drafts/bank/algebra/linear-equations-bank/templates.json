@@ -1,0 +1,1589 @@
+[
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [3, 7, 12, -4]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [10, 20, -5]
+        }
+      ],
+      "constraints": [],
+      "answer": "b - a",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите уравнение $x + {{a}} = {{b}}$.",
+        "hints": [],
+        "solution": "Переносим ${{a}}$ вправо."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 4, 5, -6]
+        },
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [-3, 2, 4, 7]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "c",
+          "expr": "a * x"
+        }
+      ],
+      "answer": "x",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите уравнение ${{a}}x = {{c}}$.",
+        "hints": [],
+        "solution": "Делим обе части на ${{a}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 5]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [1, 4, 7]
+        },
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [2, 3, -1, 6]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "c",
+          "expr": "a * x - b"
+        }
+      ],
+      "answer": "x",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите уравнение ${{a}}x - {{b}} = {{c}}$.",
+        "hints": [],
+        "solution": "${{a}}x = {{c}} + {{b}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 4, 5]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [3, -2, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "a * b",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите уравнение $\\dfrac{x}{ {{a}} } = {{b}}$.",
+        "hints": [],
+        "solution": "Умножаем на ${{a}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [10, 15, 4]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [3, 18, -2]
+        }
+      ],
+      "constraints": [],
+      "answer": "a - b",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите уравнение ${{a}} - x = {{b}}$.",
+        "hints": [],
+        "solution": "$x = {{a}} - {{b}}$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Какое число является корнем уравнения $3x - 6 = 0$?",
+        "hints": [],
+        "solution": "$3x = 6$.",
+        "options": ["2", "3", "−2", "6"]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько корней у уравнения $0 \\cdot x = 5$?",
+        "hints": [],
+        "solution": "Ни при каком $x$ равенство не выполнено.",
+        "options": ["Нет корней", "Один", "Два", "Бесконечно много"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Число, при подстановке которого уравнение обращается в верное равенство, называется ___ уравнения.",
+        "hints": [],
+        "solution": "Определение.",
+        "accepted": ["корнем", "корень"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "easy",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие между уравнением и корнем.",
+        "hints": [],
+        "solution": "Решаем каждое.",
+        "options": ["$2x = 10$", "$x - 4 = 0$", "$x + 3 = 0$", "$5x = 0$"],
+        "matches": ["5", "4", "−3", "0"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите уравнения с корнем $x = 2$.",
+        "hints": [],
+        "solution": "Подставьте $x = 2$.",
+        "options": ["$3x - 6 = 0$", "$x + 5 = 7$", "$4x = 8$", "$x - 2 = 2$", "$2x = 1$"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "easy",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите шаги решения $3x + 5 = 11$ по порядку.",
+        "hints": [],
+        "solution": "Перенос, затем деление.",
+        "options": ["Переносим 5 вправо", "Получаем $3x = 6$", "Делим на 3", "Ответ $x = 2$"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 5, 7]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [3, 8]
+        }
+      ],
+      "constraints": [],
+      "answer": "0",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите уравнение ${{a}}x + {{b}} = {{b}}$.",
+        "hints": [],
+        "solution": "${{a}}x = 0$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько корней у уравнения $0 \\cdot x = 0$?",
+        "hints": [],
+        "solution": "Подходит любое $x$.",
+        "options": ["Бесконечно много", "Нет корней", "Один", "Два"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "При переносе слагаемого из одной части уравнения в другую его знак меняется на ___.",
+        "hints": [],
+        "solution": "Свойство уравнений.",
+        "accepted": ["противоположный"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [5, 7, 9]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [2, 3]
+        },
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "c",
+          "expr": "(a - b) * x"
+        }
+      ],
+      "answer": "x",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите уравнение ${{a}}x = {{b}}x + {{c}}$.",
+        "hints": [],
+        "solution": "$({{a}} - {{b}})x = {{c}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [1, 5, -2]
+        },
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [3, 7, 10]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "c",
+          "expr": "a * (x - b)"
+        }
+      ],
+      "answer": "x",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите уравнение ${{a}}(x - {{b}}) = {{c}}$.",
+        "hints": [],
+        "solution": "Раскрываем скобки или делим на ${{a}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [5, 7, 8]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [2, 3]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [1, -4, 6]
+        },
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [2, -1, 3]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "d",
+          "expr": "(a - c) * x + b"
+        }
+      ],
+      "answer": "x",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите уравнение ${{a}}x + {{b}} = {{c}}x + {{d}}$.",
+        "hints": [],
+        "solution": "Переносим $x$ влево, числа вправо."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [6]
+        },
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "x",
+          "expr": "m * 6"
+        },
+        {
+          "name": "c",
+          "expr": "x / a + x / b"
+        }
+      ],
+      "answer": "x",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите уравнение $\\dfrac{x}{ {{a}} } + \\dfrac{x}{ {{b}} } = {{c}}$.",
+        "hints": [],
+        "solution": "Умножаем на ${{a}} \\cdot {{b}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [5, 7]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [2, 3]
+        },
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [1, 2, 4]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "c",
+          "expr": "a * (x + 1) - b * (x - 1)"
+        }
+      ],
+      "answer": "x",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите уравнение ${{a}}(x + 1) - {{b}}(x - 1) = {{c}}$.",
+        "hints": [],
+        "solution": "Раскрываем скобки."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [4, 8]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [3, 5]
+        },
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [7, 11]
+        }
+      ],
+      "constraints": [],
+      "answer": "(d + b) / a",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите уравнение ${{a}}x - {{b}} = {{d}}$.",
+        "hints": [],
+        "solution": "$x = ({{d}} + {{b}}) / {{a}}$."
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите уравнения, равносильные $2x - 4 = 6$.",
+        "hints": [],
+        "solution": "Корень $x = 5$.",
+        "options": ["$2x = 10$", "$x = 5$", "$x - 2 = 3$", "$2x = 2$", "$x = 1$"]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "При каком значении $a$ уравнение $ax = 5$ не имеет корней?",
+        "hints": [],
+        "solution": "$0 \\cdot x = 5$.",
+        "options": ["$a = 0$", "$a = 5$", "$a = 1$", "$a = -5$"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "medium",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие между уравнением и числом корней.",
+        "hints": [],
+        "solution": "Анализ линейного уравнения.",
+        "options": ["$2x = 4$", "$0 \\cdot x = 3$", "$0 \\cdot x = 0$", "$3x = 0$"],
+        "matches": ["один, $x = 2$", "нет корней", "бесконечно много", "один, $x = 0$"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "medium",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Уравнения, имеющие одни и те же корни, называются ___.",
+        "hints": [],
+        "solution": "Равносильность.",
+        "accepted": ["равносильными", "равносильные"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "medium",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите уравнения по возрастанию корня.",
+        "hints": [],
+        "solution": "−5 < −1 < 1 < 4.",
+        "options": ["$x + 5 = 0$", "$2x + 2 = 0$", "$3x = 3$", "$x - 4 = 0$"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [1, 3, 4]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [5, 6, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * (b - a)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите уравнение $0{,}5x + {{a}} = {{b}}$.",
+        "hints": [],
+        "solution": "$0{,}5x = {{b}} - {{a}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [10, 12, 20]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [2, 4]
+        },
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [2, 3, 5]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "c",
+          "expr": "a - b * (x - 1)"
+        }
+      ],
+      "answer": "x",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите уравнение ${{a}} - {{b}}(x - 1) = {{c}}$.",
+        "hints": [],
+        "solution": "Раскрываем скобки со знаком минус."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Ученик решал $3 - (x - 2) = 7$ и получил $3 - x - 2 = 7$. Какая ошибка?",
+        "hints": [],
+        "solution": "$-(x - 2) = -x + 2$.",
+        "options": ["Не сменил знак у $-2$", "Ошибся в сложении", "Ошибки нет", "Не перенёс 3"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [5, 6]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [2, 3]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [4, 7]
+        },
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [3, 4, 5]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "d",
+          "expr": "(a - c) * x - b"
+        }
+      ],
+      "answer": "x",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "При каком $x$ значения выражений ${{a}}x - {{b}}$ и ${{c}}x + {{d}}$ равны?",
+        "hints": [],
+        "solution": "Приравниваем выражения."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [1, 2, 5]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [3, 4]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [2, -1, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "b * c + a",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите корень уравнения $\\dfrac{x - {{a}}}{ {{b}} } = {{c}}$.",
+        "hints": [],
+        "solution": "$x - {{a}} = {{b}} \\cdot {{c}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [2]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [3]
+        },
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [1, 4]
+        },
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "x",
+          "expr": "6 * m"
+        },
+        {
+          "name": "d",
+          "expr": "(x + a) / b - x / c"
+        }
+      ],
+      "answer": "x",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите уравнение $\\dfrac{x + {{a}}}{ {{b}} } - \\dfrac{x}{ {{c}} } = {{d}}$.",
+        "hints": [],
+        "solution": "Умножаем на общий знаменатель ${{b}} \\cdot {{c}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 3, 5]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [1, 4, 7]
+        }
+      ],
+      "constraints": [],
+      "answer": "k",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "При каком $a$ уравнение $a x = {{k}}x + {{b}}$ не имеет корней?",
+        "hints": [],
+        "solution": "$(a - {{k}})x = {{b}}$; нет корней при $a = {{k}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 3, 5]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [1, 4]
+        },
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [2, 3, -1]
+        }
+      ],
+      "constraints": [],
+      "answer": "k * r - b",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "При каком $a$ корень уравнения ${{k}}x - a = {{b}}$ равен ${{r}}$?",
+        "hints": [],
+        "solution": "Подставляем $x = {{r}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [1, 3, -2]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [2, 5, 7]
+        }
+      ],
+      "constraints": [],
+      "answer": "a + b",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите уравнение $|x - {{a}}| = {{b}}$. Укажите больший корень.",
+        "hints": [],
+        "solution": "$x - {{a}} = \\pm{{b}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [1, 3, -2]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [2, 5, 7]
+        }
+      ],
+      "constraints": [],
+      "answer": "a - b",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите уравнение $|x - {{a}}| = {{b}}$. Укажите меньший корень.",
+        "hints": [],
+        "solution": "$x - {{a}} = \\pm{{b}}$."
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите уравнения, имеющие бесконечно много корней.",
+        "hints": [],
+        "solution": "Тождество.",
+        "options": [
+          "$2(x + 1) = 2x + 2$",
+          "$3x - x = 2x$",
+          "$x + 5 - x = 5$",
+          "$2x + 1 = 2x + 3$",
+          "$x = 2x$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько корней у уравнения $2(x - 3) = 2x - 5$?",
+        "hints": [],
+        "solution": "$-6 = -5$ — неверно.",
+        "options": ["Нет корней", "Один", "Бесконечно много", "Два"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие.",
+        "hints": [],
+        "solution": "Модуль неотрицателен.",
+        "options": ["$|x| = 3$", "$|x| = 0$", "$|x| = -1$", "$|x - 1| = 2$"],
+        "matches": ["$\\pm 3$", "$0$", "нет корней", "$-1$ и $3$"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Уравнение $|x| = a$ при $a < 0$ не имеет ___.",
+        "hints": [],
+        "solution": "Модуль не бывает отрицательным.",
+        "accepted": ["корней", "решений"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию корни уравнений.",
+        "hints": [],
+        "solution": "−6 < −1 < 1 < 5.",
+        "options": [
+          "$\\dfrac{x}{2} = -3$",
+          "$2x + 3 = 1$",
+          "$3(x - 1) = 0$",
+          "$\\dfrac{x - 1}{4} = 1$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [5, 10, 15]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 + c / (a + b)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите уравнение ${{a}}(x - 2) - {{b}}(2 - x) = {{c}}$.",
+        "hints": [],
+        "solution": "$({{a}} + {{b}})(x - 2) = {{c}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [1, 5, 10]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        }
+      ],
+      "constraints": [],
+      "answer": "10 * b - 2 * a",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите уравнение $0{,}2(x - {{a}}) = 0{,}3x - {{b}}$.",
+        "hints": [],
+        "solution": "Умножаем на 10: $2x - 2{{a}} = 3x - 10 \\cdot {{b}}$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "При каком $a$ уравнения $2x = 6$ и $x + a = 5$ равносильны?",
+        "hints": [],
+        "solution": "Корень первого — 3; $3 + a = 5$.",
+        "options": ["$a = 2$", "$a = 3$", "$a = 5$", "$a = 8$"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [3, 5]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [1, 2]
+        }
+      ],
+      "constraints": ["2 * a - b != 0"],
+      "answer": "(2 + b * c) / (2 * a - b)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите уравнение $\\dfrac{ {{a}}x - 1 }{ {{b}} } = \\dfrac{x + {{c}}}{2}$.",
+        "hints": [],
+        "solution": "Перекрёстное умножение."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "(c - b) / a",
+      "variables": ["a", "b", "c"],
+      "range": [1, 9]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выразите $x$ из уравнения $ax + b = c$ (используйте буквы a, b, c).",
+        "hints": [],
+        "solution": "$x = \\dfrac{c - b}{a}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 3, 4, 5]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "n",
+          "expr": "k^2"
+        }
+      ],
+      "answer": "k",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "При каком $a$ уравнение $(a - {{k}})x = a^2 - {{n}}$ имеет бесконечно много корней?",
+        "hints": [],
+        "solution": "Нужно $a - {{k}} = 0$ и $a^2 - {{n}} = 0$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 3, 4, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "k",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "При каком $a$ уравнение $(a - {{k}})x = a + {{k}}$ не имеет корней?",
+        "hints": [],
+        "solution": "$a = {{k}}$: $0 \\cdot x = 2 \\cdot {{k}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [1, 3, 5, 6]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [3, 7, 9]
+        }
+      ],
+      "constraints": [],
+      "answer": "a",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите уравнение $|2x - {{a}}| = {{b}}$. Найдите сумму корней.",
+        "hints": [],
+        "solution": "Корни $({{a}} \\pm {{b}})/2$, сумма ${{a}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [1, 2, -3]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [5, 8, 7]
+        }
+      ],
+      "constraints": [],
+      "answer": "(a + b) / 2",
+      "tolerance": {},
+      "decimals": 1
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите уравнение $|x - {{a}}| = |x - {{b}}|$.",
+        "hints": [],
+        "solution": "Точка, равноудалённая от ${{a}}$ и ${{b}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [4, 7, 12, 15]
+        }
+      ],
+      "constraints": [],
+      "answer": "c",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите уравнение $\\dfrac{x}{2} + \\dfrac{x}{3} + \\dfrac{x}{6} = {{c}}$.",
+        "hints": [],
+        "solution": "$\\dfrac{1}{2} + \\dfrac{1}{3} + \\dfrac{1}{6} = 1$."
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения о уравнении $ax = b$.",
+        "hints": [],
+        "solution": "Исследование линейного уравнения.",
+        "options": [
+          "При $a \\ne 0$ ровно один корень",
+          "При $a = 0$, $b \\ne 0$ корней нет",
+          "При $a = b = 0$ корней бесконечно много",
+          "При $a = 0$ всегда бесконечно много корней",
+          "При $b = 0$ корней нет"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "При каком $a$ уравнение $a(x - 1) = x + 2$ не имеет корней?",
+        "hints": [],
+        "solution": "$(a - 1)x = a + 2$; при $a = 1$: $0 = 3$.",
+        "options": ["$a = 1$", "$a = 0$", "$a = -2$", "$a = 2$"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "hard",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: значение $a$ и корни уравнения $(a - 1)x = a^2 - 1$.",
+        "hints": [],
+        "solution": "При $a \\ne 1$ корень $x = a + 1$.",
+        "options": ["$a = 1$", "$a = 2$", "$a = 0$", "$a = -3$"],
+        "matches": ["любое число", "$x = 3$", "$x = 1$", "$x = -2$"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "hard",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Буква в уравнении, значение которой задаётся, но не ищется как неизвестное, называется ___.",
+        "hints": [],
+        "solution": "Уравнения с параметром.",
+        "accepted": ["параметром", "параметр"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "hard",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию корни уравнения $|x - 2| = 5$ и число 0.",
+        "hints": [],
+        "solution": "Корни −3 и 7.",
+        "options": ["$-3$", "$0$", "$7$"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [8, 12, 24]
+        }
+      ],
+      "constraints": [],
+      "answer": "b / (1 + a)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите уравнение $|x| + {{a}}x = {{b}}$ при $x > 0$.",
+        "hints": [],
+        "solution": "При $x > 0$: $(1 + {{a}})x = {{b}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [1, 2, 7]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        }
+      ],
+      "constraints": [],
+      "answer": "(12 * c + 4 + 3 * a) / 5",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите уравнение $\\dfrac{2x - 1}{3} - \\dfrac{x + {{a}}}{4} = {{c}}$.",
+        "hints": [],
+        "solution": "Умножаем на 12: $8x - 4 - 3x - 3{{a}} = 12 \\cdot {{c}}$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Число 3 — корень уравнения $ax + 2 = 2x + a$. Найдите $a$.",
+        "hints": [],
+        "solution": "$3a + 2 = 6 + a \\Rightarrow a = 2$.",
+        "options": ["2", "3", "1", "−2"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [3, 5, 8, -2]
+        }
+      ],
+      "constraints": [],
+      "answer": "k - 1",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите все $a$, при которых корень уравнения $x + a = {{k}}$ положителен. Укажите наибольшее целое $a$.",
+        "hints": [],
+        "solution": "$x = {{k}} - a > 0 \\Rightarrow a < {{k}}$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "hard",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "b + c / a",
+      "variables": ["a", "b", "c"],
+      "range": [1, 9]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выразите $x$ из уравнения $a(x - b) = c$ (буквы a, b, c).",
+        "hints": [],
+        "solution": "$x - b = c / a$."
+      }
+    }
+  }
+]
