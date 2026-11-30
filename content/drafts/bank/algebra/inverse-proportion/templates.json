@@ -1,0 +1,1620 @@
+[
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [6, 12, -8, 24]
+        },
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [2, 3, 4, -2]
+        }
+      ],
+      "constraints": [],
+      "answer": "k / x",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите значение функции $y = \\dfrac{ {{k}} }{x}$ при $x = {{x}}$.",
+        "hints": [],
+        "solution": "Подставляем."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "y",
+          "kind": "choice",
+          "values": [2, 3, -4, 6]
+        },
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [2, 3]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "k",
+          "expr": "y * m"
+        }
+      ],
+      "answer": "k / y",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "При каком $x$ функция $y = \\dfrac{ {{k}} }{x}$ равна ${{y}}$?",
+        "hints": [],
+        "solution": "$x = {{k}} / {{y}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [2, 3, -1, 4]
+        },
+        {
+          "name": "y",
+          "kind": "choice",
+          "values": [3, -2, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "x * y",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите $k$, если график $y = \\dfrac{k}{x}$ проходит через точку $({{x}};\\ {{y}})$.",
+        "hints": [],
+        "solution": "$k = xy$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [-6, -4, 4, 6]
+        },
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [1, 2]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "plot",
+        "x": [-6, 6],
+        "y": [-6, 6],
+        "functions": [
+          {
+            "expr": "k / x"
+          }
+        ],
+        "points": [
+          {
+            "x": "p",
+            "y": "k / p"
+          }
+        ],
+        "axes": {
+          "x": "x",
+          "y": "y"
+        }
+      },
+      "answer": "k",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "По графику найдите коэффициент $k$ функции $y = \\dfrac{k}{x}$.",
+        "hints": [],
+        "solution": "$k = x \\cdot y$ для отмеченной точки."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [40, 60, 80]
+        },
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [2, 3]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "s",
+          "expr": "v * t"
+        }
+      ],
+      "answer": "s / v",
+      "tolerance": {},
+      "unit": "ч"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Время в пути $t = \\dfrac{ {{s}} }{v}$ (ч). Найдите $t$ при $v = {{v}}$ км/ч.",
+        "hints": [],
+        "solution": "Обратная пропорциональность."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Как называется график функции $y = \\dfrac{k}{x}$?",
+        "hints": [],
+        "solution": "Определение.",
+        "options": ["Гипербола", "Парабола", "Прямая", "Окружность"]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "В каких четвертях лежит график $y = \\dfrac{5}{x}$?",
+        "hints": [],
+        "solution": "При $k > 0$ — I и III.",
+        "options": ["I и III", "II и IV", "I и II", "III и IV"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Функция $y = \\dfrac{k}{x}$ описывает обратную ___.",
+        "hints": [],
+        "solution": "Определение.",
+        "accepted": ["пропорциональность"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "easy",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: функция и значение при $x = 2$.",
+        "hints": [],
+        "solution": "Подстановка.",
+        "options": [
+          "$y = \\dfrac{8}{x}$",
+          "$y = \\dfrac{-6}{x}$",
+          "$y = \\dfrac{1}{x}$",
+          "$y = \\dfrac{10}{x}$"
+        ],
+        "matches": ["4", "−3", "0,5", "5"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите точки на графике $y = \\dfrac{12}{x}$.",
+        "hints": [],
+        "solution": "$xy = 12$.",
+        "options": ["$(3;\\ 4)$", "$(-2;\\ -6)$", "$(12;\\ 1)$", "$(4;\\ 4)$", "$(-3;\\ 4)$"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "easy",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию значения $y = \\dfrac{6}{x}$ при:",
+        "hints": [],
+        "solution": "1 < 2 < 3 < 6.",
+        "options": ["$x = 6$", "$x = 3$", "$x = 2$", "$x = 1$"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [3, -5, 7]
+        }
+      ],
+      "constraints": [],
+      "answer": "0",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "При каком $x$ функция $y = \\dfrac{ {{k}} }{x}$ не определена?",
+        "hints": [],
+        "solution": "Делить на ноль нельзя."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Пересекает ли гипербола $y = \\dfrac{2}{x}$ оси координат?",
+        "hints": [],
+        "solution": "Оси — асимптоты.",
+        "options": ["Нет", "Только $Ox$", "Только $Oy$", "Да, в начале координат"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Если величины обратно пропорциональны, то при увеличении одной в 2 раза другая ___ в 2 раза.",
+        "hints": [],
+        "solution": "Обратная пропорциональность.",
+        "accepted": ["уменьшается", "уменьшится"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [-6, -4, 4, 6]
+        },
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [1, 2]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "plot",
+        "x": [-6, 6],
+        "y": [-6, 6],
+        "functions": [
+          {
+            "expr": "k / x"
+          }
+        ],
+        "points": [
+          {
+            "x": "p",
+            "y": "k / p"
+          }
+        ],
+        "axes": {
+          "x": "x",
+          "y": "y"
+        }
+      },
+      "answer": "k / p",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "По графику найдите значение $y$ в отмеченной точке.",
+        "hints": [],
+        "solution": "Ордината точки."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "k",
+          "expr": "a^2"
+        }
+      ],
+      "answer": "a",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите абсциссы точек пересечения $y = \\dfrac{ {{k}} }{x}$ и $y = x$. Укажите положительную.",
+        "hints": [],
+        "solution": "$x^2 = {{k}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [2, -3, 4]
+        },
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "k",
+          "expr": "c * m"
+        }
+      ],
+      "answer": "k / c",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите точку пересечения $y = \\dfrac{ {{k}} }{x}$ и $y = {{c}}$. Укажите её абсциссу.",
+        "hints": [],
+        "solution": "$x = {{k}} / {{c}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [12, 24]
+        },
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [4, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "k / a",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите наибольшее значение $y = \\dfrac{ {{k}} }{x}$ на отрезке $[{{a}};\\ {{b}}]$.",
+        "hints": [],
+        "solution": "При $k > 0$ функция убывает на $(0;\\ +\\infty)$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [3, 4, 6, 8]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [2, 5, 9]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "s",
+          "expr": "a * b"
+        }
+      ],
+      "answer": "s / a",
+      "tolerance": {},
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Площадь прямоугольника {{s}} см². Одна сторона {{a}} см. Найдите другую.",
+        "hints": [],
+        "solution": "$b = S / a$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [3, 6, -8, 12]
+        }
+      ],
+      "constraints": [],
+      "answer": "abs(k)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите площадь прямоугольника со сторонами на осях и вершиной на гиперболе $y = \\dfrac{ {{k}} }{x}$.",
+        "hints": [],
+        "solution": "$S = |x| \\cdot |y| = |k|$."
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения о функции $y = -\\dfrac{4}{x}$.",
+        "hints": [],
+        "solution": "При $k < 0$ возрастает на каждом промежутке.",
+        "options": [
+          "График во II и IV четвертях",
+          "При $x > 0$ возрастает",
+          "Проходит через $(2;\\ -2)$",
+          "Проходит через начало координат",
+          "При $x > 0$ убывает"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Какая зависимость — обратная пропорциональность?",
+        "hints": [],
+        "solution": "$t = s / v$.",
+        "options": [
+          "Время пути при постоянном расстоянии от скорости",
+          "Стоимость от количества товара",
+          "Путь от времени при постоянной скорости",
+          "Периметр квадрата от стороны"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "medium",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: зависимость и формула.",
+        "hints": [],
+        "solution": "Виды функций.",
+        "options": [
+          "Прямая пропорциональность",
+          "Обратная пропорциональность",
+          "Линейная функция",
+          "Квадратичная функция"
+        ],
+        "matches": ["$y = kx$", "$y = \\dfrac{k}{x}$", "$y = kx + b$", "$y = ax^2$"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "medium",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Ось $Ox$ и ось $Oy$ — ___ гиперболы $y = \\dfrac{k}{x}$: график к ним приближается, но не пересекает.",
+        "hints": [],
+        "solution": "Асимптоты.",
+        "accepted": ["асимптоты", "асимптотами"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "medium",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию значения $y = -\\dfrac{8}{x}$ при:",
+        "hints": [],
+        "solution": "−8 < −4 < −2 < −1.",
+        "options": ["$x = 1$", "$x = 2$", "$x = 4$", "$x = 8$"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        },
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [1, 2]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "k",
+          "expr": "m * a^2"
+        }
+      ],
+      "answer": "a",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите точку пересечения графиков $y = \\dfrac{ {{k}} }{x}$ и $y = {{m}}x$ в I четверти. Укажите абсциссу.",
+        "hints": [],
+        "solution": "${{m}}x^2 = {{k}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [6, 8, 12]
+        },
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [4, 6]
+        },
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        }
+      ],
+      "constraints": [],
+      "answer": "n * t / m",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "дн"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Бригада из {{n}} рабочих выполняет работу за {{t}} дн. За сколько дней выполнят ту же работу {{m}} рабочих?",
+        "hints": [],
+        "solution": "Обратная пропорциональность: $n \\cdot t$ = const."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Чему равно $k$, если гипербола $y = \\dfrac{k}{x}$ проходит через $(-2;\\ 3)$?",
+        "hints": [],
+        "solution": "$k = xy$.",
+        "options": ["−6", "6", "−1,5", "1,5"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [-6, -4, 4, 6]
+        },
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [3, -3, -2]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "plot",
+        "x": [-6, 6],
+        "y": [-6, 6],
+        "functions": [
+          {
+            "expr": "k / x"
+          }
+        ],
+        "points": [
+          {
+            "x": "p",
+            "y": "k / p"
+          }
+        ],
+        "axes": {
+          "x": "x",
+          "y": "y"
+        }
+      },
+      "answer": "k / x",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "По графику найдите значение функции при $x = {{x}}$.",
+        "hints": [],
+        "solution": "Найдите $k$ по отмеченной точке, затем $y = k / x$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "medium",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "10 / x",
+      "variables": ["x"],
+      "range": [1, 9]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите формулу обратной пропорциональности, график которой проходит через $(2;\\ 5)$.",
+        "hints": [],
+        "solution": "$k = 10$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [1, 4, 6]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [2, 4, 5]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "cnt",
+          "expr": "b^2 - 4 * k > 0 ? 2 : (b^2 - 4 * k == 0 ? 1 : 0)"
+        }
+      ],
+      "answer": "cnt",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите количество точек пересечения $y = \\dfrac{ {{k}} }{x}$ и $y = {{b}} - x$.",
+        "hints": [],
+        "solution": "$x^2 - {{b}}x + {{k}} = 0$, сравните $D$ с нулём."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 8, 18]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * sqrt(2 * k)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите расстояние между точками пересечения $y = \\dfrac{ {{k}} }{x}$ и $y = x$.",
+        "hints": [],
+        "solution": "Точки $(\\pm\\sqrt{ {{k}} };\\ \\pm\\sqrt{ {{k}} })$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [6, 12]
+        },
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [4, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "-k / a",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите наименьшее значение $y = \\dfrac{ {{k}} }{x}$ на отрезке $[-{{b}};\\ -{{a}}]$ при $k > 0$.",
+        "hints": [],
+        "solution": "На $(-\\infty;\\ 0)$ функция убывает."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [1, 2, -1]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [1, 3]
+        },
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [1, 2, -1]
+        }
+      ],
+      "constraints": [],
+      "answer": "x * (m * x + c)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Гипербола $y = \\dfrac{k}{x}$ и прямая $y = {{m}}x + {{c}}$ пересекаются в точке с абсциссой ${{x}}$. Найдите $k$.",
+        "hints": [],
+        "solution": "$k = x \\cdot y$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [100, 120]
+        },
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [6, 9, 12]
+        },
+        {
+          "name": "q",
+          "kind": "choice",
+          "values": [150, 200, 300]
+        }
+      ],
+      "constraints": [],
+      "answer": "p * v / q",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "л"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Объём газа обратно пропорционален давлению. При давлении {{p}} кПа объём {{v}} л. Найдите объём при давлении {{q}} кПа.",
+        "hints": [],
+        "solution": "$pV$ = const."
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения о гиперболе $y = \\dfrac{k}{x}$.",
+        "hints": [],
+        "solution": "Свойства гиперболы.",
+        "options": [
+          "Она симметрична относительно начала координат",
+          "Прямые $y = x$ и $y = -x$ — её оси симметрии",
+          "Функция нечётная",
+          "Она пересекает ось $Oy$",
+          "При $k > 0$ функция возрастает"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "При каких $k$ гипербола $y = \\dfrac{k}{x}$ пересекает прямую $y = -x$?",
+        "hints": [],
+        "solution": "$-x^2 = k$.",
+        "options": ["$k < 0$", "$k > 0$", "$k = 0$", "при любых"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: функция и область значений.",
+        "hints": [],
+        "solution": "Область значений.",
+        "options": ["$y = \\dfrac{1}{x}$", "$y = x^2$", "$y = 2x + 1$", "$y = -x^2$"],
+        "matches": ["все числа, кроме 0", "$y \\ge 0$", "все числа", "$y \\le 0$"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Функция, для которой $f(-x) = -f(x)$, называется ___.",
+        "hints": [],
+        "solution": "Например, $y = k/x$.",
+        "accepted": ["нечётной", "нечетной"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию значения $y = \\dfrac{4}{x}$ при:",
+        "hints": [],
+        "solution": "−4 < −1 < 1 < 4.",
+        "options": ["$x = -1$", "$x = -4$", "$x = 4$", "$x = 1$"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [6, 12, 15]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [2, 4]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [3, 8, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "a * b / c",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите $y$, если $x$ и $y$ обратно пропорциональны, $y = {{a}}$ при $x = {{b}}$, а нужное $x = {{c}}$.",
+        "hints": [],
+        "solution": "$xy$ = const."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [-6, -4, 4, 6]
+        },
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [1, 2]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "plot",
+        "x": [-6, 6],
+        "y": [-6, 6],
+        "functions": [
+          {
+            "expr": "k / x"
+          }
+        ],
+        "points": [
+          {
+            "x": "p",
+            "y": "k / p"
+          }
+        ],
+        "axes": {
+          "x": "x",
+          "y": "y"
+        }
+      },
+      "answer": "abs(k)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "По графику найдите площадь прямоугольника со сторонами на осях и противоположной вершиной в отмеченной точке.",
+        "hints": [],
+        "solution": "$S = |xy| = |k|$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Как получить график $y = \\dfrac{1}{x - 2}$ из $y = \\dfrac{1}{x}$?",
+        "hints": [],
+        "solution": "$x \\to x - 2$.",
+        "options": ["Сдвиг на 2 вправо", "Сдвиг на 2 влево", "Сдвиг на 2 вверх", "Сдвиг на 2 вниз"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [1, -2, 3]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [2, -1]
+        }
+      ],
+      "constraints": [],
+      "answer": "a",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите вертикальную асимптоту графика $y = \\dfrac{1}{x - {{a}}} + {{b}}$ (абсциссу).",
+        "hints": [],
+        "solution": "$x - {{a}} \\ne 0$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "c / p",
+      "variables": ["p", "c"],
+      "range": [1, 9]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выразите $V$ из закона $pV = c$ (буквы p, c).",
+        "hints": [],
+        "solution": "$V = c / p$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [1, 2, -3]
+        },
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [1, -2]
+        },
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [3, -1, 2]
+        }
+      ],
+      "constraints": [],
+      "answer": "n",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите горизонтальную асимптоту графика $y = \\dfrac{ {{a}} }{x - {{m}}} + {{n}}$ (значение $y$).",
+        "hints": [],
+        "solution": "При больших $|x|$ первое слагаемое стремится к 0."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [6, 8, 12]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "cnt",
+          "expr": "k == 6 ? 8 : (k == 8 ? 8 : 12)"
+        }
+      ],
+      "answer": "cnt",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько целых точек (с целыми координатами) лежит на графике $y = \\dfrac{ {{k}} }{x}$?",
+        "hints": [],
+        "solution": "Делители ${{k}}$ со знаками $\\pm$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [-1, -2]
+        },
+        {
+          "name": "s",
+          "kind": "choice",
+          "values": [3, 4, 6]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "b",
+          "expr": "r + s"
+        },
+        {
+          "name": "k",
+          "expr": "-r * s"
+        }
+      ],
+      "answer": "s",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите уравнение $\\dfrac{ {{k}} }{x} = x - {{b}}$ графически. Укажите больший корень.",
+        "hints": [],
+        "solution": "$x^2 - {{b}}x - {{k}} = 0$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "k",
+          "expr": "a^2"
+        },
+        {
+          "name": "c",
+          "expr": "2 * a"
+        }
+      ],
+      "answer": "c^2 / 2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Прямая $y = -x + {{c}}$ касается гиперболы $y = \\dfrac{ {{k}} }{x}$. Найдите площадь треугольника, который прямая отсекает от осей координат.",
+        "hints": [],
+        "solution": "Прямая пересекает оси в точках $({{c}};\\ 0)$ и $(0;\\ {{c}})$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [1, 4, 9, 16]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * sqrt(k)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "При каком $b$ прямая $y = -x + b$ ($b > 0$) касается гиперболы $y = \\dfrac{ {{k}} }{x}$?",
+        "hints": [],
+        "solution": "$x^2 - bx + {{k}} = 0$, $D = 0$."
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения о функции $y = \\dfrac{1}{x - 1} + 2$.",
+        "hints": [],
+        "solution": "Сдвиг гиперболы.",
+        "options": [
+          "Асимптоты $x = 1$ и $y = 2$",
+          "Центр симметрии $(1;\\ 2)$",
+          "Не принимает значение 2",
+          "Проходит через $(1;\\ 2)$",
+          "Определена при всех $x$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Какое множество значений у функции $y = \\dfrac{2}{x}$ при $x \\ge 1$?",
+        "hints": [],
+        "solution": "Функция убывает, стремится к 0.",
+        "options": ["$(0;\\ 2]$", "$[2;\\ +\\infty)$", "$(0;\\ +\\infty)$", "$[0;\\ 2]$"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "hard",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: функция и асимптоты.",
+        "hints": [],
+        "solution": "Сдвиги.",
+        "options": [
+          "$y = \\dfrac{1}{x}$",
+          "$y = \\dfrac{1}{x - 3}$",
+          "$y = \\dfrac{1}{x} + 3$",
+          "$y = \\dfrac{1}{x + 3} - 3$"
+        ],
+        "matches": [
+          "$x = 0$, $y = 0$",
+          "$x = 3$, $y = 0$",
+          "$x = 0$, $y = 3$",
+          "$x = -3$, $y = -3$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "hard",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Прямая, к которой график неограниченно приближается, называется ___.",
+        "hints": [],
+        "solution": "Определение.",
+        "accepted": ["асимптотой", "асимптота"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "hard",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию значения $y = \\dfrac{1}{x - 2}$ при:",
+        "hints": [],
+        "solution": "−1 < −0,5 < 0,5 < 1.",
+        "options": ["$x = 1$", "$x = 0$", "$x = 4$", "$x = 3$"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [1, 8, 27]
+        }
+      ],
+      "constraints": [],
+      "answer": "1",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько корней у уравнения $\\dfrac{ {{k}} }{x} = x^2$?",
+        "hints": [],
+        "solution": "Графики $y = k/x$ ($k > 0$) и параболы пересекаются в одной точке в I четверти."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "k",
+          "expr": "a^3"
+        }
+      ],
+      "answer": "a",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите уравнение $\\dfrac{ {{k}} }{x} = x^2$.",
+        "hints": [],
+        "solution": "$x^3 = {{k}}$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Какой вид имеет график $y = \\dfrac{x + 1}{x}$?",
+        "hints": [],
+        "solution": "$\\dfrac{x + 1}{x} = 1 + \\dfrac{1}{x}$.",
+        "options": [
+          "Гипербола $y = \\dfrac{1}{x}$, поднятая на 1",
+          "Прямая",
+          "Парабола",
+          "Гипербола, сдвинутая на 1 влево"
+        ]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [2, 3, -4, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "c",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Представьте $y = \\dfrac{x + {{c}}}{x}$ в виде $1 + \\dfrac{k}{x}$. Найдите $k$.",
+        "hints": [],
+        "solution": "Делим почленно."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "hard",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "2 + 3 / x",
+      "variables": ["x"],
+      "range": [1, 9]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Представьте $\\dfrac{2x + 3}{x}$ в виде суммы (одной формулой от $x$).",
+        "hints": [],
+        "solution": "Делим почленно."
+      }
+    }
+  }
+]

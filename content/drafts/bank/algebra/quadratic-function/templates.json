@@ -1,0 +1,1633 @@
+[
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [1, -5]
+        },
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [-2, 3, 4]
+        }
+      ],
+      "constraints": [],
+      "answer": "x^2 - b * x + c",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите значение функции $y = x^2 - {{b}}x + {{c}}$ при $x = {{x}}$.",
+        "hints": [],
+        "solution": "Подставляем."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [2, 4, 6, 8, -4]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [1, 3, -2]
+        }
+      ],
+      "constraints": [],
+      "answer": "p / 2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите абсциссу вершины параболы $y = x^2 - {{p}}x + {{c}}$.",
+        "hints": [],
+        "solution": "$x_0 = -\\dfrac{b}{2a}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, -1, 3]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [4, -5]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [3, -7, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "c",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите ординату точки пересечения параболы $y = {{a}}x^2 + {{b}}x + {{c}}$ с осью $Oy$.",
+        "hints": [],
+        "solution": "При $x = 0$: $y = c$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [-1, 1]
+        },
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [-2, -1, 1, 2]
+        },
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [-3, -2, 1, 2, 3]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "plot",
+        "x": [-5, 5],
+        "y": [-6, 6],
+        "functions": [
+          {
+            "expr": "a * (x - m)^2 + n"
+          }
+        ],
+        "axes": {
+          "x": "x",
+          "y": "y"
+        },
+        "points": [
+          {
+            "x": "m",
+            "y": "n"
+          }
+        ]
+      },
+      "answer": "m",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "По графику найдите абсциссу вершины параболы.",
+        "hints": [],
+        "solution": "Вершина отмечена точкой."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [-1, 1]
+        },
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [-2, -1, 1, 2]
+        },
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [-3, -2, 1, 2, 3]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "plot",
+        "x": [-5, 5],
+        "y": [-6, 6],
+        "functions": [
+          {
+            "expr": "a * (x - m)^2 + n"
+          }
+        ],
+        "axes": {
+          "x": "x",
+          "y": "y"
+        },
+        "points": [
+          {
+            "x": "m",
+            "y": "n"
+          }
+        ]
+      },
+      "answer": "n",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "По графику найдите ординату вершины параболы.",
+        "hints": [],
+        "solution": "Вершина отмечена точкой."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Куда направлены ветви параболы $y = -2x^2 + 3$?",
+        "hints": [],
+        "solution": "$a < 0$.",
+        "options": ["Вниз", "Вверх", "Вправо", "Влево"]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Какая функция квадратичная?",
+        "hints": [],
+        "solution": "Вид $y = ax^2 + bx + c$, $a \\ne 0$.",
+        "options": ["$y = 3x^2 - x$", "$y = 3x - 1$", "$y = \\dfrac{3}{x}$", "$y = \\sqrt{x}$"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "График квадратичной функции называется ___.",
+        "hints": [],
+        "solution": "Определение.",
+        "accepted": ["параболой", "парабола"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "easy",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: функция и вершина параболы.",
+        "hints": [],
+        "solution": "Вид $y = a(x - m)^2 + n$.",
+        "options": ["$y = x^2$", "$y = (x - 2)^2$", "$y = x^2 + 3$", "$y = (x + 1)^2 - 4$"],
+        "matches": ["$(0;\\ 0)$", "$(2;\\ 0)$", "$(0;\\ 3)$", "$(-1;\\ -4)$"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите функции с ветвями вверх.",
+        "hints": [],
+        "solution": "Знак $a$.",
+        "options": [
+          "$y = x^2 - 4$",
+          "$y = 2x^2 + x$",
+          "$y = 0{,}5x^2$",
+          "$y = -x^2$",
+          "$y = 3 - x^2$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "easy",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию значения $y = x^2$ при:",
+        "hints": [],
+        "solution": "0 < 1 < 4 < 9.",
+        "options": ["$x = 0$", "$x = -1$", "$x = 2$", "$x = -3$"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 4, 5]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "n",
+          "expr": "a^2"
+        }
+      ],
+      "answer": "a",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите нули функции $y = x^2 - {{n}}$. Укажите положительный.",
+        "hints": [],
+        "solution": "$x^2 = {{n}}$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Какая прямая — ось симметрии параболы $y = (x - 3)^2$?",
+        "hints": [],
+        "solution": "Ось проходит через вершину.",
+        "options": ["$x = 3$", "$x = -3$", "$y = 3$", "$y = 0$"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Точка параболы, в которой функция принимает наименьшее или наибольшее значение, называется ___.",
+        "hints": [],
+        "solution": "Вершина параболы.",
+        "accepted": ["вершиной", "вершина"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [4, 9, 10]
+        },
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [-3, 2, 1]
+        }
+      ],
+      "constraints": [],
+      "answer": "-x^2 + c",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите значение $y = -x^2 + {{c}}$ при $x = {{x}}$.",
+        "hints": [],
+        "solution": "Подставляем."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [2, 4, 6, -2]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [1, 5, -3]
+        }
+      ],
+      "constraints": [],
+      "answer": "c - p^2 / 4",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите ординату вершины параболы $y = x^2 - {{p}}x + {{c}}$.",
+        "hints": [],
+        "solution": "Подставьте $x_0 = {{p}}/2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [1, -2, 4]
+        },
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [-5, 2, 7]
+        }
+      ],
+      "constraints": [],
+      "answer": "n",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите наименьшее значение функции $y = (x - {{m}})^2 + {{n}}$.",
+        "hints": [],
+        "solution": "Квадрат неотрицателен."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [-2, -1, 1]
+        },
+        {
+          "name": "s",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "p",
+          "expr": "r + s"
+        },
+        {
+          "name": "q",
+          "expr": "r * s"
+        }
+      ],
+      "answer": "s",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите нули функции $y = x^2 - {{p}}x + {{q}}$. Укажите больший.",
+        "hints": [],
+        "solution": "Решите $x^2 - {{p}}x + {{q}} = 0$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [-1, 1]
+        },
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [-2, -1, 1, 2]
+        },
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [-3, -2, 1, 2, 3]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "plot",
+        "x": [-5, 5],
+        "y": [-6, 6],
+        "functions": [
+          {
+            "expr": "a * (x - m)^2 + n"
+          }
+        ],
+        "axes": {
+          "x": "x",
+          "y": "y"
+        },
+        "points": [
+          {
+            "x": "m",
+            "y": "n"
+          }
+        ]
+      },
+      "answer": "n",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "По графику найдите наибольшее или наименьшее значение функции (ординату вершины).",
+        "hints": [],
+        "solution": "Значение в вершине."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [-1, 1]
+        },
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [-2, -1, 1, 2]
+        },
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [-3, -2, 1, 2, 3]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "plot",
+        "x": [-5, 5],
+        "y": [-6, 6],
+        "functions": [
+          {
+            "expr": "a * (x - m)^2 + n"
+          }
+        ],
+        "axes": {
+          "x": "x",
+          "y": "y"
+        },
+        "points": [
+          {
+            "x": "m",
+            "y": "n"
+          }
+        ]
+      },
+      "answer": "a",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "По графику функции $y = a(x - m)^2 + n$ найдите $a$ (ветви: $|a| = 1$).",
+        "hints": [],
+        "solution": "Ветви вверх — $a = 1$, вниз — $a = -1$."
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения о функции $y = (x - 1)^2 - 4$.",
+        "hints": [],
+        "solution": "Вид $a(x - m)^2 + n$.",
+        "options": [
+          "Вершина $(1;\\ -4)$",
+          "Нули $x = -1$ и $x = 3$",
+          "Наименьшее значение $-4$",
+          "Ветви вниз",
+          "Ось симметрии $x = -1$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Как получить график $y = (x + 2)^2$ из $y = x^2$?",
+        "hints": [],
+        "solution": "$x \\to x + 2$ — сдвиг влево.",
+        "options": [
+          "Сдвинуть на 2 влево",
+          "Сдвинуть на 2 вправо",
+          "Сдвинуть на 2 вверх",
+          "Сдвинуть на 2 вниз"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "medium",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: преобразование графика $y = x^2$.",
+        "hints": [],
+        "solution": "Преобразования.",
+        "options": ["$y = x^2 + 3$", "$y = (x - 3)^2$", "$y = -x^2$", "$y = 3x^2$"],
+        "matches": [
+          "вверх на 3",
+          "вправо на 3",
+          "отражение относительно $Ox$",
+          "растяжение от $Ox$ в 3 раза"
+        ]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "medium",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "При $a < 0$ функция $y = ax^2 + bx + c$ имеет наибольшее значение в ___ параболы.",
+        "hints": [],
+        "solution": "Ветви вниз.",
+        "accepted": ["вершине"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "medium",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите параболы по возрастанию ординаты вершины.",
+        "hints": [],
+        "solution": "−5 < −2 < 0 < 3.",
+        "options": ["$y = x^2 - 5$", "$y = (x - 1)^2 - 2$", "$y = x^2$", "$y = (x + 4)^2 + 3$"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, -1, 4]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [8, -4, 12]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [1, 3]
+        }
+      ],
+      "constraints": [],
+      "answer": "-b / (2 * a)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите абсциссу вершины параболы $y = {{a}}x^2 + {{b}}x + {{c}}$.",
+        "hints": [],
+        "solution": "$x_0 = -b/(2a)$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [2, 4, 6, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "p / 2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "При каком $x$ функция $y = -x^2 + {{p}}x$ принимает наибольшее значение?",
+        "hints": [],
+        "solution": "Абсцисса вершины."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько общих точек у параболы $y = x^2 + 1$ с осью $Ox$?",
+        "hints": [],
+        "solution": "$x^2 + 1 > 0$.",
+        "options": ["Ни одной", "Одна", "Две", "Бесконечно много"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [2, -3, 1]
+        },
+        {
+          "name": "y",
+          "kind": "choice",
+          "values": [5, 0, -2]
+        }
+      ],
+      "constraints": [],
+      "answer": "y - x^2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите значение $c$, если парабола $y = x^2 + c$ проходит через точку $({{x}};\\ {{y}})$.",
+        "hints": [],
+        "solution": "$c = y - x^2$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "medium",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "(x - 2)^2 + 1",
+      "variables": ["x"],
+      "range": [1, 9]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите формулу параболы $y = x^2$, сдвинутой на 2 вправо и на 1 вверх.",
+        "hints": [],
+        "solution": "$y = (x - 2)^2 + 1$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [2, 4, 6]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [3, 10, 12]
+        }
+      ],
+      "constraints": [],
+      "answer": "c - p^2 / 4",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите область значений функции $y = x^2 - {{p}}x + {{c}}$: укажите её наименьшее значение.",
+        "hints": [],
+        "solution": "$y \\ge y_0$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [2, 4, 6]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [1, -3, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "c + p^2 / 4",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите наибольшее значение функции $y = -x^2 + {{p}}x + {{c}}$.",
+        "hints": [],
+        "solution": "Значение в вершине."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [-3, -2, -1]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [1, 2, 4]
+        }
+      ],
+      "constraints": [],
+      "answer": "max(a^2, b^2)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите наибольшее значение $y = x^2$ на отрезке $[{{a}};\\ {{b}}]$.",
+        "hints": [],
+        "solution": "На отрезке — в одном из концов."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [16, 20, 24, 40]
+        }
+      ],
+      "constraints": [],
+      "answer": "(p / 4)^2",
+      "tolerance": {},
+      "unit": "см²"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Прямоугольник с периметром {{p}} см имеет наибольшую площадь. Найдите эту площадь.",
+        "hints": [],
+        "solution": "$S = x(\\dfrac{p}{2} - x)$, максимум при $x = p/4$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [10, 20, 30]
+        }
+      ],
+      "constraints": [],
+      "answer": "v^2 / 20",
+      "tolerance": {},
+      "unit": "м"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Мяч брошен вверх: $h(t) = {{v}}t - 5t^2$. Найдите наибольшую высоту.",
+        "hints": [],
+        "solution": "Вершина при $t = {{v}}/10$."
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения о функции $y = -x^2 + 4x$.",
+        "hints": [],
+        "solution": "Вершина $(2;\\ 4)$.",
+        "options": [
+          "Наибольшее значение 4",
+          "Нули 0 и 4",
+          "Возрастает при $x < 2$",
+          "Наименьшее значение 4",
+          "Убывает при $x < 2$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько точек пересечения у параболы $y = x^2 - 4x + 4$ с осью $Ox$?",
+        "hints": [],
+        "solution": "$(x - 2)^2$, $D = 0$.",
+        "options": ["Одна", "Две", "Ни одной", "Три"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: знаки $a$ и $D$ и вид графика относительно $Ox$.",
+        "hints": [],
+        "solution": "Расположение параболы.",
+        "options": ["$a > 0$, $D < 0$", "$a < 0$, $D < 0$", "$a > 0$, $D > 0$", "$a > 0$, $D = 0$"],
+        "matches": [
+          "выше оси $Ox$",
+          "ниже оси $Ox$",
+          "пересекает $Ox$ в двух точках",
+          "касается $Ox$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Функция $y = x^2$ убывает на промежутке $(-\\infty;\\ 0]$ и ___ на $[0;\\ +\\infty)$.",
+        "hints": [],
+        "solution": "Монотонность.",
+        "accepted": ["возрастает"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию наибольшие значения функций.",
+        "hints": [],
+        "solution": "−3 < 0 < 2 < 4.",
+        "options": ["$y = -x^2 - 3$", "$y = -x^2$", "$y = -(x - 1)^2 + 2$", "$y = -x^2 + 4x$"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [1]
+        },
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [-1, 1, 2]
+        },
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [-4, -1]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "plot",
+        "x": [-5, 5],
+        "y": [-6, 6],
+        "functions": [
+          {
+            "expr": "a * (x - m)^2 + n"
+          }
+        ],
+        "axes": {
+          "x": "x",
+          "y": "y"
+        },
+        "points": [
+          {
+            "x": "m",
+            "y": "n"
+          }
+        ]
+      },
+      "answer": "m + sqrt(-n / a)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "По графику найдите нули функции (укажите больший), если они есть; ветви: $|a| = 1$.",
+        "hints": [],
+        "solution": "$a(x - m)^2 + n = 0$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [1, -2, 3]
+        },
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [2, -5, 4]
+        }
+      ],
+      "constraints": [],
+      "answer": "m^2 + n",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Парабола $y = x^2 + bx + c$ имеет вершину $({{m}};\\ {{n}})$. Найдите $c$.",
+        "hints": [],
+        "solution": "$y = (x - {{m}})^2 + {{n}}$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "При каком $c$ парабола $y = x^2 - 6x + c$ касается оси $Ox$?",
+        "hints": [],
+        "solution": "$D = 36 - 4c = 0$.",
+        "options": ["9", "6", "3", "36"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [1, -3, 2, 4]
+        }
+      ],
+      "constraints": [],
+      "answer": "-2 * m",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите $b$, если ось симметрии параболы $y = x^2 + bx + 5$ — прямая $x = {{m}}$.",
+        "hints": [],
+        "solution": "$-b/2 = {{m}}$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "(x - 3)^2 + 2",
+      "variables": ["x"],
+      "range": [1, 9]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выделите полный квадрат: $x^2 - 6x + 11$ (запишите в виде $(x - m)^2 + n$).",
+        "hints": [],
+        "solution": "$x^2 - 6x + 9 + 2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [-1, 1]
+        },
+        {
+          "name": "s",
+          "kind": "choice",
+          "values": [3, 5]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "p",
+          "expr": "r + s"
+        },
+        {
+          "name": "q",
+          "expr": "r * s"
+        }
+      ],
+      "answer": "(s - r) * abs(q - p^2 / 4) / 2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите площадь треугольника с вершинами в нулях функции $y = x^2 - {{p}}x + {{q}}$ и вершине параболы.",
+        "hints": [],
+        "solution": "Основание $|x_1 - x_2|$, высота $|y_0|$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [2, 4, 6]
+        },
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [-1, 3, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "n + p^2 / 4",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "При каком $c$ наименьшее значение $y = x^2 - {{p}}x + c$ равно ${{n}}$?",
+        "hints": [],
+        "solution": "$c - {{p}}^2/4 = {{n}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [2, 4, 6]
+        },
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [0, 1, 4]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [5, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "p / 2 >= a and p / 2 <= b ? -p^2 / 4 : min(a^2 - p * a, b^2 - p * b)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите наименьшее значение $y = x^2 - {{p}}x$ на отрезке $[{{a}};\\ {{b}}]$.",
+        "hints": [],
+        "solution": "Сравните значение в вершине и на концах."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [4, 6, 8]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [6, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "a * b / 4",
+      "tolerance": {},
+      "decimals": 1
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите наибольшую площадь прямоугольника, вписанного в прямоугольный треугольник с катетами {{a}} и {{b}} (стороны прямоугольника лежат на катетах).",
+        "hints": [],
+        "solution": "$S(x) = x \\cdot b(1 - x/a)$, максимум при $x = a/2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [2, 4]
+        },
+        {
+          "name": "q",
+          "kind": "choice",
+          "values": [3, 5]
+        },
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [1, 2, 4]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "cnt",
+          "expr": "k > q - p^2 / 4 ? 2 : (k == q - p^2 / 4 ? 1 : 0)"
+        }
+      ],
+      "answer": "cnt",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько общих точек у параболы $y = x^2 - {{p}}x + {{q}}$ и прямой $y = {{k}}$?",
+        "hints": [],
+        "solution": "$y_0 = {{q}} - {{p}}^2/4$ сравниваем с ${{k}}$."
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения о параболе $y = ax^2 + bx + c$.",
+        "hints": [],
+        "solution": "Свойства.",
+        "options": [
+          "Если $a > 0$ и $c < 0$, она пересекает $Ox$ в двух точках",
+          "Если $b = 0$, ось симметрии — ось $Oy$",
+          "Сумма абсцисс точек пересечения с $Ox$ равна $-b/a$",
+          "Если $c > 0$, нулей нет",
+          "Вершина всегда на оси $Oy$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "При каких $c$ парабола $y = x^2 + 2x + c$ целиком выше оси $Ox$?",
+        "hints": [],
+        "solution": "$D = 4 - 4c < 0$.",
+        "options": ["$c > 1$", "$c > 0$", "$c \\ge 1$", "$c < 1$"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "hard",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: функция и её наименьшее значение на $[0;\\ 3]$.",
+        "hints": [],
+        "solution": "Вершина внутри отрезка или на конце.",
+        "options": ["$y = x^2 - 2x$", "$y = x^2$", "$y = x^2 - 6x$", "$y = (x + 1)^2$"],
+        "matches": ["$-1$", "$0$", "$-9$", "$1$"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "hard",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Если $f(-x) = f(x)$, то функция называется ___ (как $y = x^2$).",
+        "hints": [],
+        "solution": "Симметрия относительно $Oy$.",
+        "accepted": ["чётной", "четной"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "hard",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию значения $y = x^2 - 4x + 1$ при:",
+        "hints": [],
+        "solution": "−3 < −2 < 1 < 6.",
+        "options": ["$x = 2$", "$x = 1$", "$x = 0$", "$x = 5$"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "s",
+          "kind": "choice",
+          "values": [10, 12, 20, 30]
+        }
+      ],
+      "constraints": [],
+      "answer": "s^2 / 4",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сумма двух чисел равна {{s}}. При каком значении одного из них их произведение наибольшее? Укажите это наибольшее произведение.",
+        "hints": [],
+        "solution": "$x(s - x)$, максимум при $x = s/2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [1, 2, -1, 3]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [2, -1, 4]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [1, -2, 3]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "p",
+          "expr": "a + b + c"
+        },
+        {
+          "name": "q",
+          "expr": "a - b + c"
+        }
+      ],
+      "answer": "a",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Парабола $y = ax^2 + bx + c$ проходит через $(0;\\ {{c}})$, $(1;\\ {{p}})$, $(-1;\\ {{q}})$. Найдите $a$.",
+        "hints": [],
+        "solution": "$a + b + c$ и $a - b + c$: складываем."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Какой график у функции $y = |x^2 - 4|$?",
+        "hints": [],
+        "solution": "Отрицательные значения отражаются.",
+        "options": [
+          "Парабола, у которой часть между $-2$ и $2$ отражена вверх",
+          "Обычная парабола $x^2 - 4$",
+          "Прямая",
+          "Парабола ветвями вниз"
+        ]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [-1, 1, 2]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [3, 5, 7]
+        }
+      ],
+      "constraints": [],
+      "answer": "-(b - a)^2 / 4",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите наименьшее значение $y = (x - {{a}})(x - {{b}})$.",
+        "hints": [],
+        "solution": "Вершина посередине между нулями."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "hard",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "2 * (x - 1)^2 - 2",
+      "variables": ["x"],
+      "range": [1, 9]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите формулу параболы с вершиной $(1;\\ -2)$, проходящей через $(0;\\ 0)$ (в виде $a(x - 1)^2 - 2$).",
+        "hints": [],
+        "solution": "$a - 2 = 0$, $a = 2$."
+      }
+    }
+  }
+]
