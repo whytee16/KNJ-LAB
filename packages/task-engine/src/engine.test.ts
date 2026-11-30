@@ -85,6 +85,17 @@ describe('formatting', () => {
     expect(substitute('$$ {{a}} $$ и {{a}}', { a: 0.1 }, 'kk')).toBe('$$ 0{,}1 $$ и 0,1');
   });
 
+  it('writes negative values and unit coefficients naturally inside math', () => {
+    const p = { k: 2, b: -3, m: -1, u: 1 };
+    expect(substitute('$y = {{k}}x + {{b}}$', p, 'ru')).toBe('$y = 2x - 3$');
+    expect(substitute('$x - {{b}}$', p, 'ru')).toBe('$x + 3$');
+    expect(substitute('$2 \\cdot {{b}}$', p, 'ru')).toBe('$2 \\cdot (-3)$');
+    expect(substitute('$y = {{m}}x + {{u}}$', p, 'ru')).toBe('$y = -x + 1$');
+    expect(substitute('$y = {{u}}x - {{m}}$', p, 'ru')).toBe('$y = x + 1$');
+    expect(substitute('$-{{b}}x$', p, 'ru')).toBe('$3x$');
+    expect(substitute('$x = {{b}}$, b = {{b}}', p, 'ru')).toBe('$x = -3$, b = −3');
+  });
+
   it('prints expected formulas as LaTeX', () => {
     expect(expressionToTex('2*(x+1)').replace(/\s/g, '')).toBe('2\\cdot\\left(x+1\\right)');
   });

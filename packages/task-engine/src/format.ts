@@ -46,7 +46,8 @@ export function substitute(
       if (end > 0) {
         const key = text.slice(i + 2, end).trim();
         if (key in params) {
-          out += inMath ? formatNumberLatex(params[key]!) : formatNumber(params[key]!, locale);
+          const v = params[key]!;
+          out = inMath ? withMathValue(out, v, text[end + 2]) : out + formatNumber(v, locale);
           i = end + 1;
           continue;
         }
@@ -55,6 +56,30 @@ export function substitute(
     out += ch;
   }
   return out;
+}
+
+/**
+ * Appends a value inside math so that the expression reads naturally:
+ * `x + {{b}}` with b = −3 gives `x - 3`, `x - {{b}}` gives `x + 3`, `2 \\cdot {{b}}` gives
+ * `2 \\cdot (-3)`, and a coefficient ±1 before a letter or a bracket is written as `x` / `-x`.
+ */
+function withMathValue(out: string, v: number, next: string | undefined): string {
+  let s = formatNumberLatex(v);
+  const trimmed = out.trimEnd();
+  const gap = out.slice(trimmed.length);
+  if (v < 0 && /\\(cdot|times)$/.test(trimmed)) return `${out}(${s})`;
+  if (Math.abs(v) === 1 && next !== undefined && /[a-zA-Z(]/.test(next)) s = v < 0 ? '-' : '';
+  if (v < 0) {
+    const last = trimmed[trimmed.length - 1];
+    const head = trimmed.slice(0, -1).trimEnd();
+    const prev = head[head.length - 1];
+    if ((last === '+' || last === '-') && prev !== '+' && prev !== '-') {
+      // A unary minus (at the start, after `=`, an opening bracket…) simply cancels.
+      if (last === '-' && (prev === undefined || /[=(\[{,;:<>$]/.test(prev))) return head + (head.length < trimmed.length - 1 ? ' ' : '') + s.slice(1);
+      return `${trimmed.slice(0, -1)}${last === '+' ? '-' : '+'}${gap}${s.slice(1)}`;
+    }
+  }
+  return out + s;
 }
 
 /** Names used as `{{name}}` in a text (for validation). */
