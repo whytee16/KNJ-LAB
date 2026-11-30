@@ -12,7 +12,7 @@ import { getTopicForEditor } from '@/features/studio/queries';
 import { pageLocale } from '@/features/shell/page-locale';
 import { requireStaff } from '@/server/authz';
 import { Link } from '@/i18n/navigation';
-import { renderMarkdown } from '@/lib/content/markdown';
+import { renderMarkdown, renderTopicParts } from '@/lib/content/markdown';
 import { getCurrentUser } from '@/server/authz';
 import { REVIEW_ROLES } from '@/server/redirects';
 
@@ -35,6 +35,7 @@ export default async function TopicEditorPage({
   const published = topic.topic_contents.find((c) => c.locale === lang);
   const ruTitle = topic.topic_drafts.find((d) => d.locale === 'ru')?.title ?? topic.slug;
   const preview = draft ? await renderMarkdown(draft.theory) : null;
+  const parts = draft ? await renderTopicParts(draft) : null;
   const canReview = user ? REVIEW_ROLES.includes(user.role) : false;
   const { data: templates } = await (
     await createUserClient()
@@ -157,14 +158,7 @@ export default async function TopicEditorPage({
               {t('mathErrors')}: {preview.mathErrors.join('; ')}
             </Alert>
           ) : null}
-          <TopicContent
-            lang={lang}
-            title={draft.title}
-            summary={draft.summary}
-            objectives={draft.objectives}
-            theoryHtml={preview.html}
-            mistakes={draft.mistakes}
-          />
+          <TopicContent lang={lang} title={draft.title} {...parts!} theoryHtml={preview.html} />
         </section>
       ) : null}
     </Container>

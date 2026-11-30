@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { renderMarkdown } from './markdown';
+import { renderInline, renderMarkdown } from './markdown';
 
 describe('renderMarkdown', () => {
   it('renders inline and display formulas with KaTeX', async () => {
@@ -49,5 +49,14 @@ describe('KaTeX version', () => {
     const ours = require('katex/package.json').version;
     const viaRehype = createRequire(require.resolve('rehype-katex'))('katex/package.json').version;
     expect(viaRehype).toBe(ours);
+  });
+});
+
+describe('renderInline', () => {
+  it('renders formulas in one line without a wrapping paragraph', async () => {
+    const html = await renderInline('Функция $y = kx + b$ и её график');
+    expect(html.startsWith('<p>')).toBe(false);
+    expect(html).toContain('class="katex"');
+    expect(html).not.toContain('$');
   });
 });

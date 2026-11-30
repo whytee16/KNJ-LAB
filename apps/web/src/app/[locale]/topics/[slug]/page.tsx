@@ -14,7 +14,7 @@ import { TopicTasksPreview } from '@/features/preview/topic-tasks-preview';
 import { PublicShell } from '@/features/shell/public-shell';
 import { pageLocale } from '@/features/shell/page-locale';
 import { Link } from '@/i18n/navigation';
-import { renderMarkdown } from '@/lib/content/markdown';
+import { renderMarkdown, renderTopicParts } from '@/lib/content/markdown';
 
 export async function generateMetadata({
   params,
@@ -42,6 +42,7 @@ export default async function TopicPage({
   const learn = await getTranslations('learn');
   const s = await getTranslations('studio.subjects');
   const { html } = await renderMarkdown(topic.theory);
+  const parts = await renderTopicParts(topic);
 
   return (
     <PublicShell>
@@ -84,10 +85,8 @@ export default async function TopicPage({
         <TopicContent
           lang={topic.locale}
           title={topic.title}
-          summary={topic.summary}
-          objectives={topic.objectives}
+          {...parts}
           theoryHtml={html}
-          mistakes={topic.mistakes}
           headingLevel={1}
         />
         <TopicExamples topicId={topic.id} locale={locale} includeDrafts={staff} />

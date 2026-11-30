@@ -53,3 +53,23 @@ export async function renderMarkdown(source: string): Promise<RenderedMarkdown> 
   );
   return { html, mathErrors };
 }
+
+/** One line of Markdown (summary, list item) without the wrapping paragraph. */
+export async function renderInline(source: string): Promise<string> {
+  const { html } = await renderMarkdown(source);
+  const m = /^<p>([\s\S]*)<\/p>\s*$/.exec(html.trim());
+  return m && !m[1]!.includes('<p>') ? m[1]! : html;
+}
+
+/** Summary, objectives and typical mistakes of a topic, rendered (formulas included). */
+export async function renderTopicParts(t: {
+  summary: string;
+  objectives: string[];
+  mistakes: string[];
+}): Promise<{ summaryHtml: string; objectivesHtml: string[]; mistakesHtml: string[] }> {
+  return {
+    summaryHtml: t.summary ? await renderInline(t.summary) : '',
+    objectivesHtml: await Promise.all(t.objectives.map(renderInline)),
+    mistakesHtml: await Promise.all(t.mistakes.map(renderInline)),
+  };
+}
