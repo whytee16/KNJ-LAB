@@ -1,0 +1,1497 @@
+[
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 4, 5, 10]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "n",
+          "expr": "a^3"
+        }
+      ],
+      "answer": "a",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Вычислите $\\sqrt[3]{ {{n}} }$.",
+        "hints": [],
+        "solution": "${{a}}^3 = {{n}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 4, 6]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "n",
+          "expr": "a^3"
+        }
+      ],
+      "answer": "-a",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Вычислите $\\sqrt[3]{-{{n}}}$.",
+        "hints": [],
+        "solution": "Корень нечётной степени из отрицательного числа."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 5]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "n",
+          "expr": "a^4"
+        }
+      ],
+      "answer": "a",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Вычислите $\\sqrt[4]{ {{n}} }$.",
+        "hints": [],
+        "solution": "${{a}}^4 = {{n}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "n",
+          "expr": "a^5"
+        }
+      ],
+      "answer": "a",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Вычислите $\\sqrt[5]{ {{n}} }$.",
+        "hints": [],
+        "solution": "${{a}}^5 = {{n}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [3, 5, 7, 9, 11]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "n",
+          "expr": "a^2"
+        }
+      ],
+      "answer": "a",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Вычислите ${{n}}^{\\frac{1}{2}}$.",
+        "hints": [],
+        "solution": "$a^{1/2} = \\sqrt{a}$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Чему равен $\\sqrt[3]{-8}$?",
+        "hints": [],
+        "solution": "$(-2)^3 = -8$.",
+        "options": ["−2", "2", "не существует", "±2"]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Какое выражение не имеет смысла?",
+        "hints": [],
+        "solution": "Корень чётной степени из отрицательного числа не существует.",
+        "options": ["$\\sqrt[4]{-16}$", "$\\sqrt[3]{-27}$", "$\\sqrt[5]{-1}$", "$\\sqrt[4]{16}$"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "В записи $\\sqrt[n]{a}$ число $n$ называется показателем ___.",
+        "hints": [],
+        "solution": "Терминология.",
+        "accepted": ["корня"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "easy",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие.",
+        "hints": [],
+        "solution": "Определение корня.",
+        "options": ["$\\sqrt[3]{27}$", "$\\sqrt[4]{256}$", "$\\sqrt[3]{-125}$", "$\\sqrt[5]{32}$"],
+        "matches": ["3", "4", "−5", "2"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные равенства.",
+        "hints": [],
+        "solution": "Арифметический корень.",
+        "options": [
+          "$\\sqrt[3]{64} = 4$",
+          "$\\sqrt[4]{1} = 1$",
+          "$\\sqrt[3]{0} = 0$",
+          "$\\sqrt[4]{16} = \\pm 2$",
+          "$\\sqrt[3]{9} = 3$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "easy",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию.",
+        "hints": [],
+        "solution": "−2 < 1 < 2 < 3.",
+        "options": ["$\\sqrt[3]{-8}$", "$\\sqrt[3]{1}$", "$\\sqrt[4]{16}$", "$\\sqrt[3]{27}$"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 4, 5]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "n",
+          "expr": "a^3"
+        }
+      ],
+      "answer": "a",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Вычислите ${{n}}^{\\frac{1}{3}}$.",
+        "hints": [],
+        "solution": "$a^{1/3} = \\sqrt[3]{a}$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Чему равно $a^{\\frac{1}{n}}$ при $a > 0$?",
+        "hints": [],
+        "solution": "Определение.",
+        "options": ["$\\sqrt[n]{a}$", "$\\dfrac{a}{n}$", "$a^n$", "$\\dfrac{1}{a^n}$"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Корень нечётной степени из отрицательного числа — число ___.",
+        "hints": [],
+        "solution": "$\\sqrt[3]{-8} = -2$.",
+        "accepted": ["отрицательное"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, -2, 5]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "n",
+          "expr": "a^3"
+        }
+      ],
+      "answer": "a",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите уравнение $x^3 = {{n}}$.",
+        "hints": [],
+        "solution": "$x = \\sqrt[3]{ {{n}} }$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 4, 5]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "n",
+          "expr": "a^3"
+        }
+      ],
+      "answer": "a^2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Вычислите ${{n}}^{\\frac{2}{3}}$.",
+        "hints": [],
+        "solution": "$(\\sqrt[3]{ {{n}} })^2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "n",
+          "expr": "a^2"
+        }
+      ],
+      "answer": "a^3",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Вычислите ${{n}}^{\\frac{3}{2}}$.",
+        "hints": [],
+        "solution": "$(\\sqrt{ {{n}} })^3$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 4, 5, 10]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "n",
+          "expr": "a^2"
+        }
+      ],
+      "answer": "1 / a",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Вычислите ${{n}}^{-\\frac{1}{2}}$.",
+        "hints": [],
+        "solution": "$\\dfrac{1}{\\sqrt{ {{n}} }}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 4, 9]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [4, 16, 3]
+        }
+      ],
+      "constraints": ["cbrt(a * b) == round(cbrt(a * b))"],
+      "answer": "cbrt(a * b)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Вычислите $\\sqrt[3]{ {{a}} } \\cdot \\sqrt[3]{ {{b}} }$.",
+        "hints": [],
+        "solution": "$\\sqrt[3]{ab}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [2, 3]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [2, 3, 5]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "a",
+          "expr": "b * m^4"
+        }
+      ],
+      "answer": "m",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Вычислите $\\dfrac{\\sqrt[4]{ {{a}} }}{\\sqrt[4]{ {{b}} }}$.",
+        "hints": [],
+        "solution": "$\\sqrt[4]{a/b}$."
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные равенства.",
+        "hints": [],
+        "solution": "Степень с дробным показателем.",
+        "options": [
+          "$8^{\\frac{2}{3}} = 4$",
+          "$16^{\\frac{3}{4}} = 8$",
+          "$27^{-\\frac{1}{3}} = \\dfrac{1}{3}$",
+          "$4^{\\frac{3}{2}} = 6$",
+          "$9^{-\\frac{1}{2}} = -3$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Чему равно $\\sqrt[4]{x^4}$ при $x < 0$?",
+        "hints": [],
+        "solution": "$\\sqrt[2k]{x^{2k}} = |x|$.",
+        "options": ["$-x$", "$x$", "$x^4$", "не существует"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "medium",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: корень и степень.",
+        "hints": [],
+        "solution": "$\\sqrt[n]{a^m} = a^{m/n}$.",
+        "options": [
+          "$\\sqrt{a}$",
+          "$\\sqrt[3]{a^2}$",
+          "$\\dfrac{1}{\\sqrt[4]{a}}$",
+          "$\\sqrt[5]{a^3}$"
+        ],
+        "matches": ["$a^{1/2}$", "$a^{2/3}$", "$a^{-1/4}$", "$a^{3/5}$"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "medium",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "При умножении степеней с одинаковым основанием дробные показатели ___.",
+        "hints": [],
+        "solution": "Свойство степеней.",
+        "accepted": ["складывают", "складываются"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "medium",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию.",
+        "hints": [],
+        "solution": "0,5 < 2 < 3 < 8.",
+        "options": [
+          "$4^{-\\frac{1}{2}}$",
+          "$8^{\\frac{1}{3}}$",
+          "$9^{\\frac{1}{2}}$",
+          "$16^{\\frac{3}{4}}$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [2, 3]
+        },
+        {
+          "name": "q",
+          "kind": "choice",
+          "values": [4, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "1 / p + 1 / q",
+      "tolerance": {},
+      "decimals": 3
+    },
+    "texts": {
+      "ru": {
+        "statement": "Упростите $a^{\\frac{1}{ {{p}} }} \\cdot a^{\\frac{1}{ {{q}} }}$ и найдите показатель степени.",
+        "hints": [],
+        "solution": "Показатели складываются."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [8, 27, 64]
+        },
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        }
+      ],
+      "constraints": [],
+      "answer": "a^(k / 3)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Вычислите $(\\sqrt[3]{ {{a}} })^{ {{k}} }$.",
+        "hints": [],
+        "solution": "$a^{k/3}$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "При каких $x$ определено $\\sqrt[4]{x - 2}$?",
+        "hints": [],
+        "solution": "Подкоренное выражение чётной степени неотрицательно.",
+        "options": ["$x \\ge 2$", "$x > 2$", "при любых", "$x \\le 2$"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 5]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "n",
+          "expr": "a^4"
+        }
+      ],
+      "answer": "a",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите уравнение $x^4 = {{n}}$. Укажите положительный корень.",
+        "hints": [],
+        "solution": "$x = \\pm\\sqrt[4]{ {{n}} }$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "medium",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "x",
+      "variables": ["x"],
+      "range": [1, 9]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Упростите $x^{\\frac{1}{2}} \\cdot x^{\\frac{1}{2}}$ при $x > 0$.",
+        "hints": [],
+        "solution": "Показатели складываются: $1/2 + 1/2 = 1$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [5, 7, 12, 20]
+        }
+      ],
+      "constraints": [],
+      "answer": "a",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Вычислите $\\left({{a}}^{\\frac{1}{3}} \\cdot {{a}}^{\\frac{1}{6}}\\right)^2$.",
+        "hints": [],
+        "solution": "$a^{(1/3 + 1/6) \\cdot 2} = a^1$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [4, 9, 16, 25]
+        }
+      ],
+      "constraints": [],
+      "answer": "sqrt(a)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Вычислите $\\sqrt[3]{ {{a}} \\sqrt{ {{a}} } }$, где $a = {{a}}$.",
+        "hints": [],
+        "solution": "$\\left(a^{3/2}\\right)^{1/3} = a^{1/2}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, -1, -2]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [1, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "a^3 + b",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите уравнение $\\sqrt[3]{x - {{b}}} = {{a}}$.",
+        "hints": [],
+        "solution": "Возводим в куб."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "n",
+          "expr": "a^2"
+        }
+      ],
+      "answer": "a^3",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите уравнение $x^{\\frac{2}{3}} = {{n}}$ при $x > 0$.",
+        "hints": [],
+        "solution": "$x = {{n}}^{3/2}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [3, 5, 10]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        }
+      ],
+      "constraints": ["a^2 != b^3"],
+      "answer": "a^2 > b^3 ? 1 : 2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сравните $\\sqrt[3]{ {{a}} }$ и $\\sqrt{ {{b}} }$: запишите 1, если первое больше, 2 — если второе.",
+        "hints": [],
+        "solution": "Приводим к корню шестой степени: $\\sqrt[6]{a^2}$ и $\\sqrt[6]{b^3}$."
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения.",
+        "hints": [],
+        "solution": "Свойства корней.",
+        "options": [
+          "$\\sqrt[n]{ab} = \\sqrt[n]{a}\\sqrt[n]{b}$ при $a, b \\ge 0$",
+          "$\\sqrt[n]{\\sqrt[m]{a}} = \\sqrt[nm]{a}$",
+          "$\\sqrt[n]{a^m} = (\\sqrt[n]{a})^m$ при $a \\ge 0$",
+          "$\\sqrt[n]{a + b} = \\sqrt[n]{a} + \\sqrt[n]{b}$",
+          "$\\sqrt[n]{a} \\cdot \\sqrt[m]{a} = \\sqrt[nm]{a}$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Что больше: $\\sqrt[3]{3}$ или $\\sqrt{2}$?",
+        "hints": [],
+        "solution": "$\\sqrt[6]{9} > \\sqrt[6]{8}$.",
+        "options": ["$\\sqrt[3]{3}$", "$\\sqrt{2}$", "равны", "нельзя сравнить"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие.",
+        "hints": [],
+        "solution": "Перевод в степени.",
+        "options": [
+          "$\\sqrt{\\sqrt{a}}$",
+          "$\\sqrt[3]{\\sqrt{a}}$",
+          "$\\sqrt{a\\sqrt{a}}$",
+          "$\\sqrt[3]{a^2} \\cdot \\sqrt[3]{a}$"
+        ],
+        "matches": ["$a^{1/4}$", "$a^{1/6}$", "$a^{3/4}$", "$a$"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выражение $\\sqrt[n]{a^m}$ можно записать как степень $a$ с показателем ___ (через дробь m/n).",
+        "hints": [],
+        "solution": "Определение степени с рациональным показателем.",
+        "accepted": ["m/n"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию.",
+        "hints": [],
+        "solution": "$\\sqrt{2} \\approx 1{,}414 < \\sqrt[3]{3} \\approx 1{,}442 < \\sqrt[4]{5} \\approx 1{,}495 < \\sqrt[3]{4} \\approx 1{,}587$.",
+        "options": ["$\\sqrt{2}$", "$\\sqrt[3]{3}$", "$\\sqrt[4]{5}$", "$\\sqrt[3]{4}$"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [7, 11, 15]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [2, 3, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "a - b",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Вычислите $\\left({{a}}^{\\frac{1}{2}} - {{b}}^{\\frac{1}{2}}\\right)\\left({{a}}^{\\frac{1}{2}} + {{b}}^{\\frac{1}{2}}\\right)$.",
+        "hints": [],
+        "solution": "Разность квадратов."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 5, 10]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "v",
+          "expr": "a^3"
+        }
+      ],
+      "answer": "a",
+      "tolerance": {},
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Объём куба {{v}} см³. Найдите ребро.",
+        "hints": [],
+        "solution": "$a = \\sqrt[3]{V}$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько корней у уравнения $x^5 = -32$?",
+        "hints": [],
+        "solution": "Нечётная степень — один корень.",
+        "options": ["Один: $-2$", "Два: $\\pm 2$", "Ни одного", "Пять"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [3, 4, 5]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [5, 10, 7]
+        }
+      ],
+      "constraints": [],
+      "answer": "n == 4 ? 2 : 1",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько корней у уравнения $x^{ {{n}} } = {{c}}$?",
+        "hints": [],
+        "solution": "Чётная степень и $c > 0$ — два корня, нечётная — один."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "sqrt(x) + 1",
+      "variables": ["x"],
+      "range": [2, 9]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Упростите $\\dfrac{x - 1}{x^{\\frac{1}{2}} - 1}$ при $x \\ge 0$, $x \\ne 1$.",
+        "hints": [],
+        "solution": "$x - 1 = (x^{1/2} - 1)(x^{1/2} + 1)$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        },
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [3, 4, 5]
+        }
+      ],
+      "constraints": ["p^2 - m^3 > 0"],
+      "derived": [
+        {
+          "name": "q",
+          "expr": "p^2 - m^3"
+        }
+      ],
+      "answer": "cbrt(p^2 - q)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Вычислите $\\sqrt[3]{ {{p}} + \\sqrt{ {{q}} }} \\cdot \\sqrt[3]{ {{p}} - \\sqrt{ {{q}} }}$.",
+        "hints": [],
+        "solution": "$\\sqrt[3]{p^2 - q}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [3, 4]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "k",
+          "expr": "a + b"
+        },
+        {
+          "name": "c",
+          "expr": "a * b"
+        }
+      ],
+      "answer": "b^4",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите уравнение $x^{\\frac{1}{2}} - {{k}}x^{\\frac{1}{4}} + {{c}} = 0$. Укажите больший корень.",
+        "hints": [],
+        "solution": "Замена $t = x^{1/4} \\ge 0$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [4, 9, 16]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [1, 25, 36]
+        }
+      ],
+      "constraints": [],
+      "answer": "sqrt(a) + sqrt(b)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите значение $\\dfrac{a^{\\frac{3}{2}} + b^{\\frac{3}{2}}}{a + b - \\sqrt{ab}}$ при $a = {{a}}$, $b = {{b}}$.",
+        "hints": [],
+        "solution": "Сумма кубов $\\sqrt{a}$ и $\\sqrt{b}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 3, 5]
+        },
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [1, 4]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [3, 7]
+        }
+      ],
+      "constraints": [],
+      "answer": "(a + b) / (k - 1)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите уравнение $\\sqrt[3]{x + {{a}}} = \\sqrt[3]{ {{k}}x - {{b}}}$.",
+        "hints": [],
+        "solution": "Подкоренные выражения равны."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "k",
+          "expr": "a^2 + a"
+        }
+      ],
+      "answer": "a^4",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите уравнение $\\sqrt[4]{x} = {{k}} - \\sqrt{x}$, $x \\ge 0$.",
+        "hints": [],
+        "solution": "Замена $t = \\sqrt[4]{x}$: $t^2 + t - {{k}} = 0$."
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения.",
+        "hints": [],
+        "solution": "$2^4 = 16 < 27 = 3^3$; степень с дробным показателем — только для $a > 0$.",
+        "options": [
+          "$\\sqrt[3]{2} < \\sqrt[4]{3}$",
+          "$2^{\\frac{1}{2}} < 3^{\\frac{1}{3}}$",
+          "$\\sqrt[6]{27} = \\sqrt{3}$",
+          "$\\sqrt[3]{-a^3} = a$",
+          "$(-8)^{\\frac{1}{3}}$ определено по правилам степени"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Упростите $\\sqrt[4]{(1 - \\sqrt{3})^4}$.",
+        "hints": [],
+        "solution": "Модуль.",
+        "options": [
+          "$\\sqrt{3} - 1$",
+          "$1 - \\sqrt{3}$",
+          "$4 - 2\\sqrt{3}$",
+          "$\\pm(1 - \\sqrt{3})$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "hard",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие.",
+        "hints": [],
+        "solution": "Корень чётной степени даёт модуль, нечётной — само число.",
+        "options": [
+          "$\\sqrt[3]{(-2)^3}$",
+          "$\\sqrt[4]{(-2)^4}$",
+          "$\\sqrt[4]{(-3)^4}$",
+          "$\\sqrt[3]{(-3)^3}$"
+        ],
+        "matches": ["−2", "2", "3", "−3"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "hard",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Степень $a^r$ с рациональным показателем определяют только для $a$ ___ нуля (кроме $r > 0$, где $0^r = 0$).",
+        "hints": [],
+        "solution": "Определение.",
+        "accepted": ["больше"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "hard",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию.",
+        "hints": [],
+        "solution": "Приблизительно 1,414 < 1,442 < 1,495 < 1,587.",
+        "options": [
+          "$2^{\\frac{1}{2}}$",
+          "$3^{\\frac{1}{3}}$",
+          "$5^{\\frac{1}{4}}$",
+          "$2^{\\frac{2}{3}}$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 5, 7, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "a + 1",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Вычислите $\\left(\\sqrt[3]{ {{a}} } + 1\\right)\\left(\\sqrt[3]{ {{a}}^2 } - \\sqrt[3]{ {{a}} } + 1\\right)$.",
+        "hints": [],
+        "solution": "Сумма кубов."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [10, 50, 100, 1000]
+        }
+      ],
+      "constraints": [],
+      "answer": "floor(log2(a)) + 1",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "При каком наименьшем натуральном $n$ число $\\sqrt[n]{ {{a}} }$ меньше 2?",
+        "hints": [],
+        "solution": "${{a}} < 2^n$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько корней у уравнения $x^6 = -1$?",
+        "hints": [],
+        "solution": "Чётная степень неотрицательна.",
+        "options": ["Ни одного", "Один", "Два", "Шесть"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "n",
+          "expr": "a^3"
+        }
+      ],
+      "answer": "a^4",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите $x$, если $x^{\\frac{3}{4}} = {{n}}$ и $x > 0$.",
+        "hints": [],
+        "solution": "$x = {{n}}^{4/3}$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "hard",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "x + sqrt(x) + 1",
+      "variables": ["x"],
+      "range": [2, 9]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Упростите $\\dfrac{x^{\\frac{3}{2}} - 1}{x^{\\frac{1}{2}} - 1}$ при $x > 0$, $x \\ne 1$.",
+        "hints": [],
+        "solution": "Разность кубов $\\sqrt{x}$ и 1."
+      }
+    }
+  }
+]

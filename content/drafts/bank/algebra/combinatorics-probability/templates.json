@@ -1,0 +1,1409 @@
+[
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [3, 4, 5]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [2, 3, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "a * b",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколькими способами можно выбрать одну из {{a}} рубашек и одни из {{b}} брюк?",
+        "hints": [],
+        "solution": "Правило произведения."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [3, 4, 5, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "n == 3 ? 6 : (n == 4 ? 24 : (n == 5 ? 120 : 720))",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Вычислите ${{n}}!$.",
+        "hints": [],
+        "solution": "$n! = 1 \\cdot 2 \\cdots n$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [3, 4, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "n == 3 ? 6 : (n == 4 ? 24 : 120)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколькими способами можно рассадить {{n}} человек на {{n}} стульев?",
+        "hints": [],
+        "solution": "Перестановки: $n!$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [1, 3, 4, 5]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [3, 5, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "a / (a + b)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "В коробке {{a}} красных и {{b}} синих шаров. Какова вероятность вытащить красный?",
+        "hints": [],
+        "solution": "$P = \\dfrac{m}{n}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        }
+      ],
+      "constraints": [],
+      "answer": "(6 - k) / 6",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Бросают игральный кубик. Какова вероятность, что выпадет число больше {{k}}?",
+        "hints": [],
+        "solution": "Благоприятных исходов $6 - {{k}}$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Какова вероятность выпадения орла при бросании монеты?",
+        "hints": [],
+        "solution": "Два равновозможных исхода.",
+        "options": ["0,5", "1", "0", "0,25"]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Какое событие невозможно при бросании кубика?",
+        "hints": [],
+        "solution": "На кубике нет 7.",
+        "options": ["Выпало 7", "Выпало чётное число", "Выпало 1", "Выпало число меньше 7"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Произведение $1 \\cdot 2 \\cdot 3 \\cdots n$ называется $n$-___.",
+        "hints": [],
+        "solution": "Обозначение $n!$.",
+        "accepted": ["факториал", "факториалом"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "easy",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: событие и вероятность (кубик).",
+        "hints": [],
+        "solution": "Классическая вероятность.",
+        "options": ["Выпало 6", "Выпало чётное", "Выпало число от 1 до 6", "Выпало 0"],
+        "matches": ["$\\dfrac{1}{6}$", "$\\dfrac{1}{2}$", "1", "0"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения.",
+        "hints": [],
+        "solution": "Свойства вероятности.",
+        "options": [
+          "Вероятность достоверного события равна 1",
+          "Вероятность невозможного события равна 0",
+          "Вероятность любого события от 0 до 1",
+          "Вероятность может быть больше 1",
+          "Вероятность может быть отрицательной"
+        ]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "easy",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию вероятность события при бросании кубика.",
+        "hints": [],
+        "solution": "0 < 1/6 < 1/2 < 1.",
+        "options": ["выпало 7", "выпало 6", "выпало чётное", "выпало меньше 7"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [1]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [2, 3]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [5, 7]
+        }
+      ],
+      "constraints": [],
+      "answer": "9",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько двузначных чисел можно составить из цифр {{a}}, {{b}}, {{c}} (цифры могут повторяться)?",
+        "hints": [],
+        "solution": "$3 \\cdot 3$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [20, 25, 30]
+        }
+      ],
+      "constraints": [],
+      "answer": "n",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "В классе {{n}} учеников. Сколькими способами можно выбрать старосту?",
+        "hints": [],
+        "solution": "Каждый может быть выбран."
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Отношение числа благоприятных исходов к числу всех равновозможных исходов называется ___ события.",
+        "hints": [],
+        "solution": "Классическое определение.",
+        "accepted": ["вероятностью", "вероятность"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [20, 50, 100]
+        },
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [1, 2, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "k / n",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Из {{n}} билетов {{k}} выигрышных. Какова вероятность выиграть, взяв один билет?",
+        "hints": [],
+        "solution": "$P = {{k}} / {{n}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [10, 20, 25]
+        }
+      ],
+      "constraints": [],
+      "answer": "n * (n - 1)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколькими способами можно выбрать старосту и его заместителя из {{n}} учеников?",
+        "hints": [],
+        "solution": "Размещения: $A_n^2 = n(n - 1)$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [10, 20, 25]
+        }
+      ],
+      "constraints": [],
+      "answer": "n * (n - 1) / 2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколькими способами можно выбрать 2 дежурных из {{n}} учеников?",
+        "hints": [],
+        "solution": "Сочетания: $C_n^2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [5, 6, 8, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "n * (n - 1) * (n - 2) / 6",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Вычислите $C_{ {{n}} }^{3}$.",
+        "hints": [],
+        "solution": "$C_n^3 = \\dfrac{n(n - 1)(n - 2)}{6}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "s",
+          "kind": "choice",
+          "values": [2, 5, 7, 8, 11]
+        }
+      ],
+      "constraints": [],
+      "answer": "(s <= 7 ? s - 1 : 13 - s) / 36",
+      "tolerance": {},
+      "decimals": 3
+    },
+    "texts": {
+      "ru": {
+        "statement": "Бросают два кубика. Какова вероятность, что сумма очков равна {{s}}?",
+        "hints": [],
+        "solution": "Всего 36 исходов."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [4, 5, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "k * (k - 1) * (k - 2)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько трёхзначных чисел можно составить из цифр 1–{{k}} без повторений?",
+        "hints": [],
+        "solution": "$A_k^3$."
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите задачи, где порядок важен (размещения).",
+        "hints": [],
+        "solution": "Сочетания — без учёта порядка.",
+        "options": [
+          "Выбрать председателя и секретаря",
+          "Составить трёхзначный код из разных цифр",
+          "Распределить три призовых места",
+          "Выбрать 3 книги в подарок",
+          "Выбрать двух дежурных"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько диагоналей у пятиугольника?",
+        "hints": [],
+        "solution": "$C_5^2 - 5 = 5$.",
+        "options": ["5", "10", "3", "8"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "medium",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: формула и значение.",
+        "hints": [],
+        "solution": "Комбинаторика.",
+        "options": ["$P_4$", "$A_5^2$", "$C_5^2$", "$C_6^0$"],
+        "matches": ["24", "20", "10", "1"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "medium",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выбор $k$ элементов из $n$ без учёта порядка называется ___.",
+        "hints": [],
+        "solution": "Терминология.",
+        "accepted": ["сочетанием", "сочетания", "сочетание"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "medium",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию.",
+        "hints": [],
+        "solution": "10 < 20 < 24 < 30.",
+        "options": ["$C_5^2$", "$A_5^2$", "$P_4$", "$A_6^2$"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        }
+      ],
+      "constraints": [],
+      "answer": "1 / 2^n",
+      "tolerance": {},
+      "decimals": 4
+    },
+    "texts": {
+      "ru": {
+        "statement": "Монету бросают {{n}} раза. Какова вероятность, что орёл выпадет каждый раз?",
+        "hints": [],
+        "solution": "$\\left(\\dfrac{1}{2}\\right)^{ {{n}} }$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [6, 8, 10, 16]
+        }
+      ],
+      "constraints": [],
+      "answer": "n * (n - 1) / 2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "В турнире {{n}} команд, каждая играет с каждой один раз. Сколько матчей?",
+        "hints": [],
+        "solution": "$C_n^2$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Вероятность того, что событие $A$ не произойдёт, если $P(A) = 0{,}3$:",
+        "hints": [],
+        "solution": "$P(\\bar A) = 1 - P(A)$.",
+        "options": ["0,7", "0,3", "1,3", "0"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [5, 7, 12]
+        }
+      ],
+      "constraints": [],
+      "answer": "n * (n - 1) / 2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько рукопожатий будет, если {{n}} человек пожмут руку каждому?",
+        "hints": [],
+        "solution": "$C_n^2$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "medium",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "n * (n - 1) / 2",
+      "variables": ["n"],
+      "range": [2, 9]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите формулу числа сочетаний $C_n^2$ (переменная n).",
+        "hints": [],
+        "solution": "$C_n^2 = \\dfrac{n(n - 1)}{2}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [4, 5, 6]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [3, 4, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "b * (b - 1) / ((a + b) * (a + b - 1))",
+      "tolerance": {},
+      "decimals": 3
+    },
+    "texts": {
+      "ru": {
+        "statement": "Из {{a}} мальчиков и {{b}} девочек выбирают 2 человек. Какова вероятность, что оба — девочки?",
+        "hints": [],
+        "solution": "$\\dfrac{C_b^2}{C_{a+b}^2}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [5, 6, 8, 9]
+        }
+      ],
+      "constraints": [],
+      "answer": "(p / 10)^2",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Стрелок попадает с вероятностью $0{,}{{p}}$. Какова вероятность двух попаданий при двух выстрелах?",
+        "hints": [],
+        "solution": "Независимые события: перемножаем."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [5, 6, 8]
+        }
+      ],
+      "constraints": [],
+      "answer": "1 - (1 - p / 10)^2",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Стрелок попадает с вероятностью $0{,}{{p}}$. Какова вероятность хотя бы одного попадания при двух выстрелах?",
+        "hints": [],
+        "solution": "$1 - P(\\text{ни одного})$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [6, 8, 10]
+        },
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 3]
+        }
+      ],
+      "constraints": [],
+      "answer": "k == 2 ? n * (n - 1) / 2 : n * (n - 1) * (n - 2) / 6",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколькими способами можно выбрать комиссию из {{k}} человек из {{n}}?",
+        "hints": [],
+        "solution": "$C_n^k$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [4, 5, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "n == 4 ? 24 : (n == 5 ? 120 : 720)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько «слов» можно составить, переставляя буквы слова из {{n}} различных букв?",
+        "hints": [],
+        "solution": "$n!$."
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные равенства.",
+        "hints": [],
+        "solution": "Свойства.",
+        "options": [
+          "$C_n^k = C_n^{n-k}$",
+          "$C_n^0 = 1$",
+          "$A_n^k = C_n^k \\cdot k!$",
+          "$C_n^k = A_n^k \\cdot k!$",
+          "$P_n = n$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколькими способами можно рассадить 4 человек за круглым столом (повороты не различаются)?",
+        "hints": [],
+        "solution": "$(n - 1)! = 3!$.",
+        "options": ["6", "24", "4", "12"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: задача и ответ.",
+        "hints": [],
+        "solution": "Тип комбинаторной задачи.",
+        "options": [
+          "Код из 3 цифр (повторы можно)",
+          "Код из 3 разных цифр",
+          "Выбрать 3 цифры из 10",
+          "Переставить 3 предмета"
+        ],
+        "matches": ["1000", "720", "120", "6"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Если события независимы, вероятность их совместного наступления равна ___ их вероятностей.",
+        "hints": [],
+        "solution": "Правило умножения.",
+        "accepted": ["произведению"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию вероятность (два кубика).",
+        "hints": [],
+        "solution": "1/36 < 3/36 < 5/36 < 6/36.",
+        "options": ["сумма 2", "сумма 4", "сумма 6", "сумма 7"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [10, 12, 20]
+        }
+      ],
+      "constraints": [],
+      "answer": "1000 * k^2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Номер автомобиля: 3 цифры и 2 буквы из {{k}}. Сколько номеров можно составить?",
+        "hints": [],
+        "solution": "$10^3 \\cdot {{k}}^2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        },
+        {
+          "name": "q",
+          "kind": "choice",
+          "values": [5, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "(1 - p / 10) * (1 - q / 10)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Вероятность дождя в понедельник $0{,}{{p}}$, во вторник $0{,}{{q}}$ (независимо). Какова вероятность, что дождя не будет оба дня?",
+        "hints": [],
+        "solution": "Перемножаем вероятности противоположных событий."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "В классе 30 учеников. Какова вероятность, что случайно выбранный родился 1 января (год 365 дней)?",
+        "hints": [],
+        "solution": "Для одного человека.",
+        "options": [
+          "$\\dfrac{1}{365}$",
+          "$\\dfrac{30}{365}$",
+          "$\\dfrac{1}{30}$",
+          "$\\dfrac{1}{12}$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 5]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [7, 3]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [8, 10]
+        },
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [3, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "(a + b + c + d) / 4",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Среднее арифметическое чисел ${{a}}$, ${{b}}$, ${{c}}$, ${{d}}$.",
+        "hints": [],
+        "solution": "Сумма, делённая на количество."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "1 - p",
+      "variables": ["p"],
+      "range": [1, 9]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите формулу вероятности противоположного события через $p = P(A)$ (буква p).",
+        "hints": [],
+        "solution": "$P(\\bar A) = 1 - P(A)$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "1 / 105",
+      "tolerance": {},
+      "decimals": 4
+    },
+    "texts": {
+      "ru": {
+        "statement": "Из колоды 36 карт берут 2. Какова вероятность, что обе — тузы (4 туза)?",
+        "hints": [],
+        "solution": "$\\dfrac{C_4^2}{C_{36}^2} = \\dfrac{6}{630}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [0]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [3, 4]
+        },
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [5, 7]
+        }
+      ],
+      "constraints": [],
+      "answer": "18",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько можно составить различных чисел из цифр {{a}}, {{b}}, {{c}}, {{d}} (все цифры использовать, без повторов), начинающихся не с нуля?",
+        "hints": [],
+        "solution": "$4! - 3! = 24 - 6$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [3, 4]
+        },
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [1, 2]
+        }
+      ],
+      "constraints": [],
+      "answer": "n == 3 ? (k == 1 ? 3 : 3) / 8 : (k == 1 ? 4 : 6) / 16",
+      "tolerance": {},
+      "decimals": 4
+    },
+    "texts": {
+      "ru": {
+        "statement": "Монету бросают {{n}} раза. Какова вероятность ровно {{k}} орлов?",
+        "hints": [],
+        "solution": "$\\dfrac{C_n^k}{2^n}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [4, 6, 8]
+        }
+      ],
+      "constraints": [],
+      "answer": "n == 4 ? 3 : (n == 6 ? 15 : 105)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколькими способами можно разбить {{n}} человек на пары?",
+        "hints": [],
+        "solution": "$(n - 1)(n - 3) \\cdots 1$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [7, 10, 15]
+        }
+      ],
+      "constraints": [],
+      "answer": "n * (n - 1) / 2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько отрезков соединяют {{n}} точек, никакие три из которых не лежат на одной прямой?",
+        "hints": [],
+        "solution": "$C_n^2$."
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения.",
+        "hints": [],
+        "solution": "Треугольник Паскаля.",
+        "options": [
+          "$C_n^0 + C_n^1 + \\ldots + C_n^n = 2^n$",
+          "$C_{n}^{k} + C_{n}^{k+1} = C_{n+1}^{k+1}$",
+          "Число подмножеств множества из $n$ элементов равно $2^n$",
+          "$P_n = 2^n$",
+          "$C_n^k > C_n^{k+1}$ всегда"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "В лотерее 1000 билетов: 1 приз по 1000 тг и 10 призов по 100 тг. Чему равен средний выигрыш на билет?",
+        "hints": [],
+        "solution": "$(1000 + 1000) / 1000$.",
+        "options": ["2 тг", "1 тг", "11 тг", "1,1 тг"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "hard",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: строка треугольника Паскаля.",
+        "hints": [],
+        "solution": "Биномиальные коэффициенты.",
+        "options": ["$n = 2$", "$n = 3$", "$n = 4$", "$n = 1$"],
+        "matches": ["1 2 1", "1 3 3 1", "1 4 6 4 1", "1 1"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "hard",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Числа $C_n^k$ образуют треугольник ___.",
+        "hints": [],
+        "solution": "Треугольник Паскаля.",
+        "accepted": ["Паскаля"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "hard",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию.",
+        "hints": [],
+        "solution": "10 < 45 < 120 < 252.",
+        "options": ["$C_{10}^{1}$", "$C_{10}^{2}$", "$C_{10}^{3}$", "$C_{10}^{5}$"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [4, 5, 6, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "n * (n - 1) / 2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите коэффициент при $x^2$ в разложении $(1 + x)^{ {{n}} }$.",
+        "hints": [],
+        "solution": "$C_n^2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [6, 7, 8]
+        },
+        {
+          "name": "q",
+          "kind": "choice",
+          "values": [4, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "0.5 * (1 - p / 10) * (1 - q / 10)",
+      "tolerance": {},
+      "decimals": 3
+    },
+    "texts": {
+      "ru": {
+        "statement": "Три стрелка попадают с вероятностями $0{,}5$, $0{,}{{p}}$ и $0{,}{{q}}$. Какова вероятность, что промахнутся все?",
+        "hints": [],
+        "solution": "Произведение вероятностей промахов."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Медиана набора 3, 7, 1, 9, 4:",
+        "hints": [],
+        "solution": "Упорядочим: 1, 3, 4, 7, 9.",
+        "options": ["4", "7", "4,8", "1"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [3, 12]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [7, -2]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [15, 5]
+        },
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [1, 9]
+        },
+        {
+          "name": "e",
+          "kind": "choice",
+          "values": [8, 20]
+        }
+      ],
+      "constraints": [],
+      "answer": "max(a, b, c, d, e) - min(a, b, c, d, e)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите размах набора ${{a}}$, ${{b}}$, ${{c}}$, ${{d}}$, ${{e}}$.",
+        "hints": [],
+        "solution": "Наибольшее минус наименьшее."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "hard",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "2^n",
+      "variables": ["n"],
+      "range": [1, 8]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите число подмножеств множества из $n$ элементов (переменная n).",
+        "hints": [],
+        "solution": "Каждый элемент входит или нет."
+      }
+    }
+  }
+]
