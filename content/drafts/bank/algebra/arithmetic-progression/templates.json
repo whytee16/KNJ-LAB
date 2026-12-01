@@ -1,0 +1,1683 @@
+[
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [-5, -2, 1, 3, 4, 7]
+        },
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [-3, -2, 2, 3, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "a + d",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Арифметическая прогрессия: $a_1 = {{a}}$, $d = {{d}}$. Найдите $a_2$.",
+        "hints": [],
+        "solution": "$a_2 = a_1 + d$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [-5, -2, 1, 3, 4, 7]
+        },
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [-3, -2, 2, 3, 5]
+        },
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [5, 8, 10, 12]
+        }
+      ],
+      "constraints": [],
+      "answer": "a + (n - 1) * d",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Арифметическая прогрессия: $a_1 = {{a}}$, $d = {{d}}$. Найдите $a_{ {{n}} }$.",
+        "hints": [],
+        "solution": "$a_n = a_1 + (n - 1)d$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [3, 10, -4, 7]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [8, 6, 2, 1]
+        }
+      ],
+      "constraints": [],
+      "answer": "b - a",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите разность арифметической прогрессии ${{a}};\\ {{b}};\\ \\ldots$",
+        "hints": [],
+        "solution": "$d = a_2 - a_1$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 15, -7]
+        },
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [3, -4, 5]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "b",
+          "expr": "a + d"
+        },
+        {
+          "name": "c",
+          "expr": "a + 2 * d"
+        }
+      ],
+      "answer": "c + (b - a)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите следующий член прогрессии ${{a}};\\ {{b}};\\ {{c}};\\ \\ldots$",
+        "hints": [],
+        "solution": "Прибавляем разность."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [1, 2, 5]
+        },
+        {
+          "name": "l",
+          "kind": "choice",
+          "values": [19, 21, 29]
+        },
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [10, 20]
+        }
+      ],
+      "constraints": [],
+      "answer": "(a + l) * n / 2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите сумму первых {{n}} членов прогрессии с $a_1 = {{a}}$ и $a_{ {{n}} } = {{l}}$.",
+        "hints": [],
+        "solution": "$S_n = \\dfrac{(a_1 + a_n)n}{2}$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Какая последовательность — арифметическая прогрессия?",
+        "hints": [],
+        "solution": "Разность постоянна: 4.",
+        "options": [
+          "$3;\\ 7;\\ 11;\\ 15$",
+          "$2;\\ 4;\\ 8;\\ 16$",
+          "$1;\\ 4;\\ 9;\\ 16$",
+          "$1;\\ 1;\\ 2;\\ 3$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Прогрессия $10;\\ 7;\\ 4;\\ \\ldots$ — какая у неё разность?",
+        "hints": [],
+        "solution": "$7 - 10$.",
+        "options": ["−3", "3", "−7", "0,7"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Число $d$, которое прибавляют к каждому члену арифметической прогрессии, называется её ___.",
+        "hints": [],
+        "solution": "Определение.",
+        "accepted": ["разностью", "разность"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "easy",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: прогрессия и разность.",
+        "hints": [],
+        "solution": "$d = a_2 - a_1$.",
+        "options": ["$2;\\ 5;\\ 8$", "$9;\\ 7;\\ 5$", "$0;\\ 0{,}5;\\ 1$", "$4;\\ 4;\\ 4$"],
+        "matches": ["3", "−2", "0,5", "0"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите арифметические прогрессии.",
+        "hints": [],
+        "solution": "Постоянная разность.",
+        "options": [
+          "$1;\\ 3;\\ 5;\\ 7$",
+          "$20;\\ 15;\\ 10;\\ 5$",
+          "$-2;\\ -2;\\ -2$",
+          "$1;\\ 2;\\ 4;\\ 8$",
+          "$1;\\ 3;\\ 6;\\ 10$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "easy",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите члены прогрессии $a_n = 3n - 10$ по возрастанию.",
+        "hints": [],
+        "solution": "$d = 3 > 0$ — прогрессия возрастает.",
+        "options": ["$a_1$", "$a_2$", "$a_4$", "$a_7$"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [10, 20, 50, 100]
+        }
+      ],
+      "constraints": [],
+      "answer": "n * (n + 1) / 2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите сумму $1 + 2 + 3 + \\ldots + {{n}}$.",
+        "hints": [],
+        "solution": "Формула суммы."
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Каждый член арифметической прогрессии, начиная со второго, равен среднему ___ соседних членов.",
+        "hints": [],
+        "solution": "Характеристическое свойство.",
+        "accepted": ["арифметическому"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 5, 10]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [8, 11, 20]
+        }
+      ],
+      "constraints": [],
+      "answer": "(a + c) / 2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите $a_2$, если $a_1 = {{a}}$ и $a_3 = {{c}}$ — члены арифметической прогрессии.",
+        "hints": [],
+        "solution": "Среднее арифметическое."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [10, 15, 20]
+        },
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [2, 3]
+        },
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [8, 10, 15]
+        }
+      ],
+      "constraints": [],
+      "answer": "a + (n - 1) * d",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "В амфитеатре в первом ряду {{a}} мест, в каждом следующем на {{d}} больше. Сколько мест в {{n}}-м ряду?",
+        "hints": [],
+        "solution": "$a_n = a_1 + (n - 1)d$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [-5, -2, 1, 3, 4, 7]
+        },
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [-3, -2, 2, 3, 5]
+        },
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [6, 10, 15]
+        }
+      ],
+      "constraints": [],
+      "answer": "(2 * a + (n - 1) * d) * n / 2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Арифметическая прогрессия: $a_1 = {{a}}$, $d = {{d}}$. Найдите $S_{ {{n}} }$.",
+        "hints": [],
+        "solution": "$S_n = \\dfrac{2a_1 + (n - 1)d}{2} \\cdot n$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [-5, -2, 1, 3, 4, 7]
+        },
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [-3, -2, 2, 3, 5]
+        },
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [5, 7, 11]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "l",
+          "expr": "a + (n - 1) * d"
+        }
+      ],
+      "answer": "d",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите $d$, если $a_1 = {{a}}$ и $a_{ {{n}} } = {{l}}$.",
+        "hints": [],
+        "solution": "$d = \\dfrac{a_n - a_1}{n - 1}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [-5, -2, 1, 3, 4, 7]
+        },
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [-3, -2, 2, 3, 5]
+        },
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [6, 9]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "l",
+          "expr": "a + (n - 1) * d"
+        }
+      ],
+      "answer": "a",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите $a_1$, если $a_{ {{n}} } = {{l}}$ и $d = {{d}}$.",
+        "hints": [],
+        "solution": "$a_1 = a_n - (n - 1)d$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 5, 7]
+        },
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [3, 4]
+        },
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [10, 15, 21]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "b",
+          "expr": "a + d"
+        },
+        {
+          "name": "l",
+          "expr": "a + (n - 1) * d"
+        }
+      ],
+      "answer": "n",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Каким по номеру членом прогрессии ${{a}};\\ {{b}};\\ \\ldots$ является число {{l}}?",
+        "hints": [],
+        "solution": "$n = \\dfrac{a_n - a_1}{d} + 1$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [-5, -2, 1, 3, 4, 7]
+        },
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [-3, -2, 2, 3, 5]
+        },
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [2, 3]
+        },
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [6, 7]
+        },
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [10, 12]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "p",
+          "expr": "a + (m - 1) * d"
+        },
+        {
+          "name": "q",
+          "expr": "a + (n - 1) * d"
+        }
+      ],
+      "answer": "a + (k - 1) * d",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите $a_{ {{k}} }$, если $a_{ {{m}} } = {{p}}$ и $a_{ {{n}} } = {{q}}$.",
+        "hints": [],
+        "solution": "Сначала $d$, затем $a_1$."
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения о прогрессии $a_n = 5 - 2n$.",
+        "hints": [],
+        "solution": "Подставьте $n$.",
+        "options": [
+          "$a_1 = 3$",
+          "$d = -2$",
+          "Прогрессия убывает",
+          "$a_3 = 1$",
+          "Все члены положительны"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сумма первых 10 нечётных чисел равна…",
+        "hints": [],
+        "solution": "$1 + 3 + \\ldots + 19 = 10^2$.",
+        "options": ["100", "50", "110", "55"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "medium",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: формула $n$-го члена и $a_1$.",
+        "hints": [],
+        "solution": "Подставьте $n = 1$.",
+        "options": ["$a_n = 2n + 1$", "$a_n = 10 - 3n$", "$a_n = 4n$", "$a_n = n - 5$"],
+        "matches": ["3", "7", "4", "−4"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "medium",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Если разность арифметической прогрессии отрицательна, то прогрессия ___.",
+        "hints": [],
+        "solution": "Монотонность.",
+        "accepted": ["убывает", "убывающая"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "medium",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию суммы первых пяти членов.",
+        "hints": [],
+        "solution": "15 < 25 < 30 < 45.",
+        "options": [
+          "$1;\\ 2;\\ 3;\\ldots$",
+          "$2;\\ 4;\\ 6;\\ldots$",
+          "$5;\\ 5;\\ 5;\\ldots$",
+          "$3;\\ 6;\\ 9;\\ldots$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [20, 25, 31]
+        },
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [3, 4]
+        }
+      ],
+      "constraints": [],
+      "answer": "ceil(a / d)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько отрицательных членов в прогрессии с $a_1 = -{{a}}$ и $d = {{d}}$?",
+        "hints": [],
+        "solution": "$-{{a}} + (n - 1){{d}} < 0$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [3, 5, 9]
+        }
+      ],
+      "constraints": [],
+      "answer": "k * (ceil(10 / k) + floor(99 / k)) * (floor(99 / k) - ceil(10 / k) + 1) / 2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите сумму всех двузначных чисел, кратных {{k}}.",
+        "hints": [],
+        "solution": "Арифметическая прогрессия с разностью ${{k}}$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Числа $x - 1$, $5$, $x + 5$ образуют арифметическую прогрессию. Чему равно $x$?",
+        "hints": [],
+        "solution": "$2 \\cdot 5 = (x - 1) + (x + 5)$.",
+        "options": ["3", "5", "2", "6"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [5]
+        },
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [10]
+        },
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [3, 4, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "(2 * a + (n - 1) * d) * n / 2",
+      "tolerance": {},
+      "unit": "м"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Тело падает: за первую секунду {{a}} м, за каждую следующую на {{d}} м больше. Какой путь за {{n}} с?",
+        "hints": [],
+        "solution": "Сумма прогрессии."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "medium",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "4 * n - 1",
+      "variables": ["n"],
+      "range": [1, 9]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите формулу $n$-го члена прогрессии $3;\\ 7;\\ 11;\\ \\ldots$ (переменная n).",
+        "hints": [],
+        "solution": "$a_n = 3 + 4(n - 1)$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [-5, -2, 1, 3, 4, 7]
+        },
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [-3, -2, 2, 3, 5]
+        },
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [3, 5]
+        },
+        {
+          "name": "q",
+          "kind": "choice",
+          "values": [10, 12]
+        }
+      ],
+      "constraints": [],
+      "answer": "(2 * a + (p + q - 2) * d) * (q - p + 1) / 2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите сумму членов прогрессии с ${{p}}$-го по ${{q}}$-й, если $a_1 = {{a}}$, $d = {{d}}$.",
+        "hints": [],
+        "solution": "Сумма от $a_{ {{p}} }$ до $a_{ {{q}} }$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [-5, -2, 1, 3, 4, 7]
+        },
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [-3, -2, 2, 3, 5]
+        },
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [5, 10]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "s",
+          "expr": "(2 * a + (n - 1) * d) * n / 2"
+        }
+      ],
+      "answer": "d",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сумма первых {{n}} членов прогрессии равна {{s}}, $a_1 = {{a}}$. Найдите $d$.",
+        "hints": [],
+        "solution": "Из формулы суммы."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [2, 3]
+        },
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [8, 9]
+        },
+        {
+          "name": "i",
+          "kind": "choice",
+          "values": [4, 5]
+        },
+        {
+          "name": "s",
+          "kind": "choice",
+          "values": [20, 34]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "j",
+          "expr": "m + k - i"
+        }
+      ],
+      "answer": "s",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "В арифметической прогрессии $a_{ {{m}} } + a_{ {{k}} } = {{s}}$. Найдите $a_{ {{i}} } + a_{ {{j}} }$, если ${{m}} + {{k}} = {{i}} + {{j}}$.",
+        "hints": [],
+        "solution": "Суммы членов с равной суммой номеров равны."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [20, 25, 31]
+        },
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [3, 4]
+        }
+      ],
+      "constraints": ["mod(a, d) != 0"],
+      "answer": "floor(a / d) + 1",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "При каком наибольшем $n$ сумма $S_n$ прогрессии $a_1 = {{a}}$, $d = -{{d}}$ максимальна?",
+        "hints": [],
+        "solution": "Складываем все неотрицательные члены."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        },
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [2, 4]
+        },
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [6, 8, 10]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "s",
+          "expr": "(2 * a + (n - 1) * d) * n / 2"
+        }
+      ],
+      "answer": "n",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите количество членов прогрессии $a_1 = {{a}}$, $d = {{d}}$, если $S_n = {{s}}$.",
+        "hints": [],
+        "solution": "Квадратное уравнение относительно $n$."
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения об арифметической прогрессии.",
+        "hints": [],
+        "solution": "Свойства.",
+        "options": [
+          "$a_n = \\dfrac{a_{n-1} + a_{n+1}}{2}$",
+          "$a_1 + a_n = a_2 + a_{n-1}$",
+          "$S_n$ — квадратичная функция от $n$ при $d \\ne 0$",
+          "$a_n = a_1 \\cdot d^{n-1}$",
+          "Разность может зависеть от $n$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сумма $S_n = n^2 + 2n$. Чему равен $a_5$?",
+        "hints": [],
+        "solution": "$a_5 = S_5 - S_4 = 35 - 24$.",
+        "options": ["11", "35", "9", "13"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: $S_n$ и $a_1$.",
+        "hints": [],
+        "solution": "$a_1 = S_1$.",
+        "options": ["$S_n = n^2$", "$S_n = 2n^2 + n$", "$S_n = 5n$", "$S_n = n^2 - n$"],
+        "matches": ["1", "3", "5", "0"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сумма первых $n$ нечётных натуральных чисел равна $n$ в ___.",
+        "hints": [],
+        "solution": "$1 + 3 + \\ldots + (2n - 1) = n^2$.",
+        "accepted": ["квадрате"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию $S_{10}$ для прогрессий.",
+        "hints": [],
+        "solution": "−5 < 45 < 55 < 100.",
+        "options": [
+          "$a_1 = -5,\\ d = 1$",
+          "$a_1 = 0,\\ d = 1$",
+          "$a_1 = 1,\\ d = 1$",
+          "$a_1 = 1,\\ d = 2$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [30, 60, 100]
+        },
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [3, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "n * (n + 1) / 2 - k * floor(n / k) * (floor(n / k) + 1) / 2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите сумму всех натуральных чисел от 1 до {{n}}, не кратных {{k}}.",
+        "hints": [],
+        "solution": "Вычтите сумму кратных."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [10, 12, 15]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [1, 3, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "(a + b) * (a - b + 1) / 2",
+      "tolerance": {},
+      "unit": "шт."
+    },
+    "texts": {
+      "ru": {
+        "statement": "Бревна сложены рядами: в нижнем {{a}}, в каждом следующем на одно меньше, в верхнем {{b}}. Сколько всего брёвен?",
+        "hints": [],
+        "solution": "Сумма прогрессии."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Углы треугольника образуют арифметическую прогрессию. Чему равен средний угол?",
+        "hints": [],
+        "solution": "$3 \\cdot a_2 = 180°$.",
+        "options": ["60°", "90°", "45°", "Зависит от треугольника"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [1, 2, 3, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "5 * d",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Стороны прямоугольного треугольника образуют арифметическую прогрессию с разностью {{d}}. Найдите гипотенузу.",
+        "hints": [],
+        "solution": "$(3d)^2 + (4d)^2 = (5d)^2$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "n * (n + 1)",
+      "variables": ["n"],
+      "range": [1, 9]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите сумму первых $n$ членов прогрессии $2;\\ 4;\\ 6;\\ \\ldots$ (переменная n).",
+        "hints": [],
+        "solution": "$S_n = \\dfrac{(2 + 2n)n}{2}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [-5, -2, 1, 3, 4, 7]
+        },
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [-3, -2, 2, 3, 5]
+        },
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [4, 5]
+        },
+        {
+          "name": "q",
+          "kind": "choice",
+          "values": [8, 10]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "s",
+          "expr": "(2 * a + (p - 1) * d) * p / 2"
+        },
+        {
+          "name": "t",
+          "expr": "(2 * a + (q - 1) * d) * q / 2"
+        }
+      ],
+      "answer": "a",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сумма первых {{p}} членов прогрессии равна {{s}}, сумма первых {{q}} — {{t}}. Найдите $a_1$.",
+        "hints": [],
+        "solution": "Система двух уравнений для $a_1$ и $d$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [-9, -7]
+        },
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [2]
+        },
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [12, 15, 20]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "b",
+          "expr": "a + d"
+        },
+        {
+          "name": "s",
+          "expr": "(2 * a + (n - 1) * d) * n / 2"
+        }
+      ],
+      "answer": "n",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько членов прогрессии ${{a}};\\ {{b}};\\ \\ldots$ нужно сложить, чтобы получить {{s}}?",
+        "hints": [],
+        "solution": "Решите $S_n = {{s}}$ (берём натуральный корень)."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [20, 23, 29]
+        },
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [3, 4]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "m",
+          "expr": "floor(a / d)"
+        }
+      ],
+      "answer": "min(m * (-2 * a + (m - 1) * d) / 2, (m + 1) * (-2 * a + m * d) / 2)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите наименьшее значение суммы $S_n$ прогрессии $a_1 = -{{a}}$, $d = {{d}}$.",
+        "hints": [],
+        "solution": "Сумма наименьшая, когда сложены все отрицательные члены."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [4, 5, 6]
+        },
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "s",
+          "expr": "3 * m"
+        },
+        {
+          "name": "p",
+          "expr": "m * (m^2 - d^2)"
+        }
+      ],
+      "answer": "m + d",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Три числа образуют арифметическую прогрессию, их сумма {{s}}, произведение {{p}}. Найдите наибольшее из них.",
+        "hints": [],
+        "solution": "Обозначьте $m - d,\\ m,\\ m + d$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [21, 51, 99, 101]
+        }
+      ],
+      "constraints": [],
+      "answer": "(n + 1) / 2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите сумму $1 - 2 + 3 - 4 + \\ldots + {{n}}$ (последний член положителен).",
+        "hints": [],
+        "solution": "Попарно по $-1$ и последний член."
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения.",
+        "hints": [],
+        "solution": "Признаки.",
+        "options": [
+          "Последовательность $a_n = kn + b$ — арифметическая прогрессия",
+          "Если $S_n = An^2 + Bn$, то последовательность — арифметическая прогрессия",
+          "Квадраты членов прогрессии с $d \\ne 0$ не образуют арифметическую прогрессию",
+          "Если $a_n$ — прогрессия, то $a_n^2$ — тоже",
+          "Сумма $S_n$ любой прогрессии растёт"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Числа $a$, $b$, $c$ образуют арифметическую прогрессию. Что верно?",
+        "hints": [],
+        "solution": "Характеристическое свойство.",
+        "options": ["$a + c = 2b$", "$ac = b^2$", "$a - c = b$", "$a + b = c$"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "hard",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: задача и ответ.",
+        "hints": [],
+        "solution": "Формулы прогрессии.",
+        "options": [
+          "Сумма 1 + 2 + … + 100",
+          "Сумма нечётных до 99",
+          "Сумма чётных до 100",
+          "Число членов $5,\\ 8,\\ \\ldots,\\ 50$"
+        ],
+        "matches": ["5050", "2500", "2550", "16"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "hard",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Учёный, в детстве быстро сложивший числа от 1 до 100 попарно, — Карл Фридрих ___.",
+        "hints": [],
+        "solution": "Легенда о Гауссе.",
+        "accepted": ["Гаусс"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "hard",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию.",
+        "hints": [],
+        "solution": "55 < 100 < 110 < 210.",
+        "options": [
+          "$1 + 2 + \\ldots + 10$",
+          "$1 + 3 + \\ldots + 19$",
+          "$2 + 4 + \\ldots + 20$",
+          "$1 + 2 + \\ldots + 20$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [10, 20]
+        },
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [2, 5]
+        },
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [5, 8, 10]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "s",
+          "expr": "(2 * a + (n - 1) * d) * n / 2"
+        }
+      ],
+      "answer": "n",
+      "tolerance": {},
+      "unit": "дн"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Рабочий изготовил в первый день {{a}} деталей и каждый день на {{d}} больше. За сколько дней он изготовит {{s}} деталей?",
+        "hints": [],
+        "solution": "Решите $S_n = {{s}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 5]
+        },
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        },
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [2, 3]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "b",
+          "expr": "a + (k + 1) * m"
+        }
+      ],
+      "answer": "(b - a) / (k + 1)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Между числами {{a}} и {{b}} вставьте {{k}} чисел так, чтобы получилась арифметическая прогрессия. Найдите её разность.",
+        "hints": [],
+        "solution": "Всего $k + 2$ членов."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Может ли сумма первых $n$ членов арифметической прогрессии быть равна $n^3$ при всех $n$?",
+        "hints": [],
+        "solution": "$S_n = \\dfrac{d}{2}n^2 + \\left(a_1 - \\dfrac{d}{2}\\right)n$.",
+        "options": [
+          "Нет, $S_n$ квадратична по $n$",
+          "Да",
+          "Только при $d = 1$",
+          "Только при $a_1 = 1$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        },
+        {
+          "name": "q",
+          "kind": "choice",
+          "values": [-1, 2, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "p + q",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите $a_1$, если $S_n = {{p}}n^2 + {{q}}n$.",
+        "hints": [],
+        "solution": "$a_1 = S_1$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "hard",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "2 * n + 1",
+      "variables": ["n"],
+      "range": [1, 9]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите $a_n$ прогрессии, у которой $S_n = n^2 + 2n$ (переменная n).",
+        "hints": [],
+        "solution": "$a_n = S_n - S_{n-1}$."
+      }
+    }
+  }
+]

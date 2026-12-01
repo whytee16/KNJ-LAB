@@ -1,0 +1,1600 @@
+[
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [1, 2, 3, 5]
+        },
+        {
+          "name": "q",
+          "kind": "choice",
+          "values": [2, 3, -2]
+        }
+      ],
+      "constraints": [],
+      "answer": "b * q",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Геометрическая прогрессия: $b_1 = {{b}}$, $q = {{q}}$. Найдите $b_2$.",
+        "hints": [],
+        "solution": "$b_2 = b_1 q$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [1, 2, 3, 5]
+        },
+        {
+          "name": "q",
+          "kind": "choice",
+          "values": [2, 3, -2]
+        },
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [3, 4, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "b * q^(n - 1)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Геометрическая прогрессия: $b_1 = {{b}}$, $q = {{q}}$. Найдите $b_{ {{n}} }$.",
+        "hints": [],
+        "solution": "$b_n = b_1 q^{n-1}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 5, -4]
+        },
+        {
+          "name": "q",
+          "kind": "choice",
+          "values": [2, 3, -2, 4]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "c",
+          "expr": "a * q"
+        }
+      ],
+      "answer": "q",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите знаменатель прогрессии ${{a}};\\ {{c}};\\ \\ldots$",
+        "hints": [],
+        "solution": "$q = b_2 / b_1$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        },
+        {
+          "name": "q",
+          "kind": "choice",
+          "values": [2, 3, -2]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "c",
+          "expr": "a * q"
+        },
+        {
+          "name": "e",
+          "expr": "a * q^2"
+        }
+      ],
+      "answer": "e * q",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите следующий член прогрессии ${{a}};\\ {{c}};\\ {{e}};\\ \\ldots$",
+        "hints": [],
+        "solution": "Умножаем на знаменатель."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [1, 2, 3, 4]
+        },
+        {
+          "name": "q",
+          "kind": "choice",
+          "values": [2, 3, 5]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "c",
+          "expr": "a * q^2"
+        }
+      ],
+      "answer": "a * q",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите $b_2$, если $b_1 = {{a}}$ и $b_3 = {{c}}$ — положительные члены геометрической прогрессии.",
+        "hints": [],
+        "solution": "$b_2 = \\sqrt{b_1 b_3}$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Какая последовательность — геометрическая прогрессия?",
+        "hints": [],
+        "solution": "Отношение постоянно: 2.",
+        "options": [
+          "$3;\\ 6;\\ 12;\\ 24$",
+          "$3;\\ 6;\\ 9;\\ 12$",
+          "$1;\\ 4;\\ 9;\\ 16$",
+          "$1;\\ 2;\\ 3;\\ 5$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Знаменатель прогрессии $81;\\ 27;\\ 9;\\ \\ldots$:",
+        "hints": [],
+        "solution": "$27 / 81$.",
+        "options": ["$\\dfrac{1}{3}$", "3", "−54", "−3"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Число $q$, на которое умножают каждый член геометрической прогрессии, называется её ___.",
+        "hints": [],
+        "solution": "Определение.",
+        "accepted": ["знаменателем", "знаменатель"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "easy",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: прогрессия и знаменатель.",
+        "hints": [],
+        "solution": "$q = b_2 / b_1$.",
+        "options": ["$2;\\ 6;\\ 18$", "$16;\\ 8;\\ 4$", "$1;\\ -1;\\ 1$", "$5;\\ 5;\\ 5$"],
+        "matches": ["3", "0,5", "−1", "1"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите геометрические прогрессии.",
+        "hints": [],
+        "solution": "Постоянное отношение.",
+        "options": [
+          "$1;\\ 2;\\ 4;\\ 8$",
+          "$100;\\ 10;\\ 1;\\ 0{,}1$",
+          "$2;\\ -6;\\ 18;\\ -54$",
+          "$1;\\ 3;\\ 5;\\ 7$",
+          "$1;\\ 4;\\ 9;\\ 16$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "easy",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию члены прогрессии $b_n = 2^n$.",
+        "hints": [],
+        "solution": "$q = 2 > 1$.",
+        "options": ["$b_1$", "$b_3$", "$b_5$", "$b_8$"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [3, 5, 8, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "2^n",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Бактерия делится пополам каждый час. Сколько бактерий будет через {{n}} ч из одной?",
+        "hints": [],
+        "solution": "$b_{n+1} = 2^n$."
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Квадрат каждого члена геометрической прогрессии (кроме первого) равен ___ соседних членов.",
+        "hints": [],
+        "solution": "$b_n^2 = b_{n-1} b_{n+1}$.",
+        "accepted": ["произведению"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [3, 4, 5, 9]
+        }
+      ],
+      "constraints": [],
+      "answer": "2^(k + 1) - 1",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите сумму $1 + 2 + 4 + \\ldots + 2^{ {{k}} }$.",
+        "hints": [],
+        "solution": "$S = 2^{k+1} - 1$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Может ли знаменатель геометрической прогрессии быть равен 0?",
+        "hints": [],
+        "solution": "По определению $q \\ne 0$.",
+        "options": ["Нет", "Да", "Только если $b_1 = 0$", "Только при $n > 2$"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [1, 2, 3, 5]
+        },
+        {
+          "name": "q",
+          "kind": "choice",
+          "values": [2, 3, -2]
+        },
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [3, 4, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "b * (q^n - 1) / (q - 1)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Геометрическая прогрессия: $b_1 = {{b}}$, $q = {{q}}$. Найдите $S_{ {{n}} }$.",
+        "hints": [],
+        "solution": "$S_n = \\dfrac{b_1(q^n - 1)}{q - 1}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        },
+        {
+          "name": "q",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "c",
+          "expr": "b * q^2"
+        }
+      ],
+      "answer": "q",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите $q$, если $b_1 = {{b}}$ и $b_3 = {{c}}$ и $q > 0$.",
+        "hints": [],
+        "solution": "$q^2 = b_3 / b_1$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [1, 2, 3, 5]
+        },
+        {
+          "name": "q",
+          "kind": "choice",
+          "values": [2, 3, -2]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "c",
+          "expr": "b * q^3"
+        }
+      ],
+      "answer": "b",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите $b_1$, если $b_4 = {{c}}$ и $q = {{q}}$.",
+        "hints": [],
+        "solution": "$b_1 = b_4 / q^3$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        },
+        {
+          "name": "q",
+          "kind": "choice",
+          "values": [2, 3]
+        },
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [5, 6, 7]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "c",
+          "expr": "b * q"
+        },
+        {
+          "name": "l",
+          "expr": "b * q^(n - 1)"
+        }
+      ],
+      "answer": "n",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Каким по номеру членом прогрессии ${{b}};\\ {{c}};\\ \\ldots$ является число {{l}}?",
+        "hints": [],
+        "solution": "$q^{n-1} = {{l}} / {{b}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [1, 2, 3, 5]
+        },
+        {
+          "name": "q",
+          "kind": "choice",
+          "values": [2, 3, -2]
+        },
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [5, 6]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "p",
+          "expr": "b * q"
+        },
+        {
+          "name": "r",
+          "expr": "b * q^2"
+        }
+      ],
+      "answer": "b * q^(k - 1)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите $b_{ {{k}} }$, если $b_2 = {{p}}$ и $b_3 = {{r}}$.",
+        "hints": [],
+        "solution": "Сначала $q = b_3 / b_2$."
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения о прогрессии $b_n = 3 \\cdot 2^{n-1}$.",
+        "hints": [],
+        "solution": "Подставьте $n$.",
+        "options": ["$b_1 = 3$", "$q = 2$", "$b_4 = 24$", "$b_3 = 18$", "Прогрессия убывает"]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Как ведёт себя прогрессия с $b_1 > 0$ и $q = -2$?",
+        "hints": [],
+        "solution": "Знаки меняются.",
+        "options": ["Знакочередующаяся", "Возрастает", "Убывает", "Постоянна"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "medium",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: формула и $b_3$.",
+        "hints": [],
+        "solution": "Подставьте $n = 3$.",
+        "options": [
+          "$b_n = 2^n$",
+          "$b_n = 3^{n-1}$",
+          "$b_n = 5 \\cdot (-1)^n$",
+          "$b_n = 100 \\cdot 0{,}1^{n}$"
+        ],
+        "matches": ["8", "9", "−5", "0,1"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "medium",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "При $0 < q < 1$ и $b_1 > 0$ геометрическая прогрессия ___.",
+        "hints": [],
+        "solution": "Монотонность.",
+        "accepted": ["убывает", "убывающая"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "medium",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию суммы первых четырёх членов.",
+        "hints": [],
+        "solution": "4 < 15 < 40 < 80.",
+        "options": [
+          "$1;\\ 1;\\ 1;\\ldots$",
+          "$1;\\ 2;\\ 4;\\ldots$",
+          "$1;\\ 3;\\ 9;\\ldots$",
+          "$2;\\ 6;\\ 18;\\ldots$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [10000, 100000]
+        },
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [10, 20]
+        }
+      ],
+      "constraints": [],
+      "answer": "c * (1 + p / 100)^2",
+      "tolerance": {},
+      "unit": "тг"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Вклад {{c}} тг под {{p}} % годовых (сложные проценты). Сколько будет через 2 года?",
+        "hints": [],
+        "solution": "$C(1 + p/100)^2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [3, 4, 5, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 - 2 / 2^n",
+      "tolerance": {},
+      "decimals": 4
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите сумму первых {{n}} членов прогрессии $1;\\ \\dfrac{1}{2};\\ \\dfrac{1}{4};\\ \\ldots$",
+        "hints": [],
+        "solution": "$S_n = 2(1 - 2^{-n})$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Числа $x$, 6, 18 образуют геометрическую прогрессию. Найдите $x$.",
+        "hints": [],
+        "solution": "$36 = 18x$.",
+        "options": ["2", "3", "−2", "12"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [100, 200, 500]
+        },
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [10, 20]
+        }
+      ],
+      "constraints": [],
+      "answer": "c * (1 + p / 100)^2",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "тыс."
+    },
+    "texts": {
+      "ru": {
+        "statement": "Население города {{c}} тыс., ежегодно растёт на {{p}} %. Сколько будет через 2 года (тыс.)?",
+        "hints": [],
+        "solution": "Геометрическая прогрессия с $q = 1 + p/100$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "medium",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "3 * 2^(n - 1)",
+      "variables": ["n"],
+      "range": [1, 6]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите формулу $n$-го члена прогрессии $3;\\ 6;\\ 12;\\ \\ldots$ (переменная n).",
+        "hints": [],
+        "solution": "$b_n = 3 \\cdot 2^{n-1}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [1, 2, 3, 6]
+        },
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        }
+      ],
+      "constraints": [],
+      "answer": "b * k / (k - 1)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите сумму бесконечно убывающей прогрессии с $b_1 = {{b}}$ и $q = \\dfrac{1}{ {{k}} }$.",
+        "hints": [],
+        "solution": "$S = \\dfrac{b_1}{1 - q}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        },
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [2, 4, 6]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "s",
+          "expr": "m * k"
+        }
+      ],
+      "answer": "s * (k - 1) / k",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сумма бесконечно убывающей прогрессии {{s}}, $q = \\dfrac{1}{ {{k}} }$. Найдите $b_1$.",
+        "hints": [],
+        "solution": "$b_1 = S(1 - q)$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [1, 2, 4, 5, 7]
+        }
+      ],
+      "constraints": [],
+      "answer": "d",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите $0{,}({{d}})$ в виде обыкновенной дроби $\\dfrac{m}{9}$. Найдите $m$.",
+        "hints": [],
+        "solution": "$0{,}(d) = \\dfrac{d}{10} + \\dfrac{d}{100} + \\ldots = \\dfrac{d}{9}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [6, 8]
+        },
+        {
+          "name": "i",
+          "kind": "choice",
+          "values": [3, 4]
+        },
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [36, 64, 100]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "j",
+          "expr": "2 + m - i"
+        }
+      ],
+      "answer": "p",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "В геометрической прогрессии $b_2 \\cdot b_{ {{m}} } = {{p}}$. Найдите $b_{ {{i}} } \\cdot b_{ {{j}} }$, если $2 + {{m}} = {{i}} + {{j}}$.",
+        "hints": [],
+        "solution": "Произведения членов с равной суммой номеров равны."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [1, 2, 3, 5]
+        },
+        {
+          "name": "q",
+          "kind": "choice",
+          "values": [2, 3, -2]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "s",
+          "expr": "b * (1 + q + q^2)"
+        }
+      ],
+      "answer": "b",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сумма первых трёх членов геометрической прогрессии {{s}}, $q = {{q}}$. Найдите $b_1$.",
+        "hints": [],
+        "solution": "$b_1(1 + q + q^2) = {{s}}$."
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения.",
+        "hints": [],
+        "solution": "Свойства.",
+        "options": [
+          "$b_n^2 = b_{n-1} b_{n+1}$",
+          "Если $|q| < 1$, сумма бесконечной прогрессии конечна",
+          "$S_n = n b_1$ при $q = 1$",
+          "Сумма бесконечной прогрессии с $q = 2$ равна $-b_1$",
+          "Знаменатель может быть равен 0"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Чему равна сумма $1 + \\dfrac{1}{3} + \\dfrac{1}{9} + \\ldots$?",
+        "hints": [],
+        "solution": "$\\dfrac{1}{1 - 1/3}$.",
+        "options": ["$\\dfrac{3}{2}$", "$\\dfrac{4}{3}$", "2", "$\\infty$"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: периодическая дробь и обыкновенная.",
+        "hints": [],
+        "solution": "Сумма бесконечной прогрессии.",
+        "options": ["$0{,}(3)$", "$0{,}(1)$", "$0{,}(6)$", "$0{,}(9)$"],
+        "matches": ["$\\dfrac{1}{3}$", "$\\dfrac{1}{9}$", "$\\dfrac{2}{3}$", "$1$"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Геометрическую прогрессию, у которой $|q| < 1$, называют бесконечно ___.",
+        "hints": [],
+        "solution": "Определение.",
+        "accepted": ["убывающей"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию суммы бесконечных прогрессий.",
+        "hints": [],
+        "solution": "1,5 < 2 < 4 < 4,5.",
+        "options": [
+          "$1;\\ \\dfrac{1}{3};\\ldots$",
+          "$1;\\ \\dfrac{1}{2};\\ldots$",
+          "$2;\\ 1;\\ldots$",
+          "$3;\\ 1;\\ldots$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [8, 16, 27]
+        },
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 3]
+        },
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [2, 3]
+        }
+      ],
+      "constraints": [],
+      "answer": "h / k^n",
+      "tolerance": {},
+      "decimals": 3,
+      "unit": "м"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Мяч падает с высоты {{h}} м и каждый раз отскакивает на $\\dfrac{1}{ {{k}} }$ предыдущей высоты. На какую высоту он поднимется после {{n}}-го удара?",
+        "hints": [],
+        "solution": "$h q^n$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [1, 2, 3, 5]
+        },
+        {
+          "name": "q",
+          "kind": "choice",
+          "values": [2, 3, -2]
+        }
+      ],
+      "constraints": ["q != -1"],
+      "derived": [
+        {
+          "name": "s",
+          "expr": "b * (1 + q)"
+        },
+        {
+          "name": "t",
+          "expr": "b * q * (1 + q)"
+        }
+      ],
+      "answer": "q",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите $q$ прогрессии, если $b_1 + b_2 = {{s}}$ и $b_2 + b_3 = {{t}}$.",
+        "hints": [],
+        "solution": "$q(b_1 + b_2) = b_2 + b_3$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Стороны квадратов: каждый следующий построен на середине сторон предыдущего. Как относятся площади соседних квадратов?",
+        "hints": [],
+        "solution": "Сторона уменьшается в $\\sqrt{2}$ раз.",
+        "options": ["$\\dfrac{1}{2}$", "$\\dfrac{1}{4}$", "$\\dfrac{\\sqrt{2}}{2}$", "1"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "s",
+          "kind": "choice",
+          "values": [4, 6, 10]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        }
+      ],
+      "constraints": ["b < s"],
+      "answer": "1 - b / s",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сумма бесконечно убывающей прогрессии {{s}}, первый член {{b}}. Найдите $q$.",
+        "hints": [],
+        "solution": "$q = 1 - b_1 / S$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "b / (1 - q)",
+      "variables": ["b", "q"],
+      "range": [2, 9]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите сумму бесконечно убывающей прогрессии с первым членом $b$ и знаменателем $q$ (буквы b, q).",
+        "hints": [],
+        "solution": "$S = \\dfrac{b}{1 - q}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [6, 12, 18]
+        },
+        {
+          "name": "q",
+          "kind": "choice",
+          "values": [2, 3]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "p",
+          "expr": "m^3"
+        },
+        {
+          "name": "s",
+          "expr": "m / q + m + m * q"
+        }
+      ],
+      "answer": "m * q",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Три числа образуют геометрическую прогрессию, их произведение {{p}}, сумма {{s}}. Найдите наибольшее из них ($q > 1$).",
+        "hints": [],
+        "solution": "Обозначьте $m/q,\\ m,\\ mq$: $m^3 = {{p}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [12, 27, 45, 81]
+        }
+      ],
+      "constraints": [],
+      "answer": "d",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите $0{,}({{d}})$ двузначным периодом как $\\dfrac{m}{99}$. Найдите $m$.",
+        "hints": [],
+        "solution": "$\\dfrac{d}{100} + \\dfrac{d}{100^2} + \\ldots = \\dfrac{d}{99}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [6, 10, 12]
+        },
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 3]
+        }
+      ],
+      "constraints": [],
+      "answer": "h + 2 * h / (k - 1)",
+      "tolerance": {},
+      "unit": "м"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Мяч падает с высоты {{h}} м, каждый раз отскакивая на $\\dfrac{1}{ {{k}} }$ высоты. Какой путь он пройдёт до остановки?",
+        "hints": [],
+        "solution": "$h + 2(h/k + h/k^2 + \\ldots)$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        },
+        {
+          "name": "q",
+          "kind": "choice",
+          "values": [2, 3]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "c",
+          "expr": "a * q^3"
+        }
+      ],
+      "answer": "a * q^2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Между числами {{a}} и {{c}} вставьте два числа так, чтобы получилась геометрическая прогрессия. Найдите больший из вставленных.",
+        "hints": [],
+        "solution": "$b_4 = b_1 q^3$: $q^3 = {{c}} / {{a}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [1, 3, 5]
+        },
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [4, 5, 6, 8]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "s",
+          "expr": "b * (2^n - 1)"
+        }
+      ],
+      "answer": "n",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите количество членов геометрической прогрессии $b_1 = {{b}}$, $q = 2$, если их сумма {{s}}.",
+        "hints": [],
+        "solution": "${{b}}(2^n - 1) = {{s}}$."
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения.",
+        "hints": [],
+        "solution": "Связь прогрессий.",
+        "options": [
+          "Если $a_n$ — арифметическая прогрессия, то $2^{a_n}$ — геометрическая",
+          "Если $b_n > 0$ — геометрическая, то $\\log b_n$ — арифметическая",
+          "Постоянная последовательность $c \\ne 0$ — и арифметическая, и геометрическая",
+          "Сумма двух геометрических прогрессий — геометрическая",
+          "Последовательность $n^2$ — геометрическая"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Длины сторон треугольника образуют геометрическую прогрессию со знаменателем $q > 1$. Какое ограничение на $q$?",
+        "hints": [],
+        "solution": "Неравенство треугольника $1 + q > q^2$.",
+        "options": [
+          "$q < \\dfrac{1 + \\sqrt{5}}{2}$",
+          "$q < 2$",
+          "$q < \\sqrt{2}$",
+          "любое $q > 1$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "hard",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: величина и тип роста.",
+        "hints": [],
+        "solution": "Модели роста.",
+        "options": [
+          "Сложные проценты по вкладу",
+          "Простые проценты по вкладу",
+          "Деление клеток",
+          "Равномерное движение: путь за каждую секунду"
+        ],
+        "matches": [
+          "геометрическая прогрессия",
+          "арифметическая прогрессия",
+          "геометрическая прогрессия, $q = 2$",
+          "постоянная последовательность"
+        ]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "hard",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Произведение первых $n$ членов положительной геометрической прогрессии равно $(b_1 b_n)$ в степени ___ (запишите как n/2).",
+        "hints": [],
+        "solution": "$P_n = (b_1 b_n)^{n/2}$.",
+        "accepted": ["n/2"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "hard",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию.",
+        "hints": [],
+        "solution": "2 < 3 < 15 < 26.",
+        "options": [
+          "$1 + \\dfrac{1}{2} + \\dfrac{1}{4} + \\ldots$",
+          "$0{,}(9) + 2$",
+          "$1 + 2 + 4 + 8$",
+          "$2 + 6 + 18$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [100000]
+        },
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [10, 20]
+        },
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [3, 4, 5]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "t",
+          "expr": "floor(c * (1 + p / 100)^(n - 1) * 1.01)"
+        }
+      ],
+      "answer": "n",
+      "tolerance": {},
+      "unit": "лет"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Вклад {{c}} тг, {{p}} % годовых с капитализацией. Через сколько лет сумма впервые превысит {{t}} тг?",
+        "hints": [],
+        "solution": "Ищем наименьшее $n$: $c(1 + p/100)^n > t$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "q",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        },
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [4, 5, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "(q^n - 1) / (q - 1)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сумма первых {{n}} членов прогрессии $b_1 = 1$, $q = {{q}}$ — чему она равна?",
+        "hints": [],
+        "solution": "Формула суммы."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Может ли сумма первых $n$ членов геометрической прогрессии равняться $3^n - 1$?",
+        "hints": [],
+        "solution": "$\\dfrac{2(3^n - 1)}{3 - 1} = 3^n - 1$.",
+        "options": ["Да: $b_1 = 2$, $q = 3$", "Нет", "Только при $n = 1$", "Да: $b_1 = 1$, $q = 3$"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 3, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "k - 1",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите $b_1$, если сумма прогрессии $S_n = {{k}}^n - 1$ для всех $n$.",
+        "hints": [],
+        "solution": "$b_1 = S_1$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "hard",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "(3^n - 1) / 2",
+      "variables": ["n"],
+      "range": [1, 6]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите $S_n$ прогрессии $1;\\ 3;\\ 9;\\ \\ldots$ (переменная n).",
+        "hints": [],
+        "solution": "$S_n = \\dfrac{3^n - 1}{2}$."
+      }
+    }
+  }
+]
