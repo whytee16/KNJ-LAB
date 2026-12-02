@@ -1,0 +1,1636 @@
+[
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "n",
+          "expr": "a^2"
+        }
+      ],
+      "answer": "a",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите систему $\\begin{cases} y = x^2 \\\\ y = {{n}} \\end{cases}$. Укажите положительное значение $x$.",
+        "hints": [],
+        "solution": "$x^2 = {{n}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [4, 5, 6]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "s",
+          "expr": "a + b"
+        },
+        {
+          "name": "p",
+          "expr": "a * b"
+        }
+      ],
+      "answer": "max(a, b)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите систему $\\begin{cases} x + y = {{s}} \\\\ xy = {{p}} \\end{cases}$. Укажите наибольшее значение $x$.",
+        "hints": [],
+        "solution": "По Виета $x$ и $y$ — корни $t^2 - {{s}}t + {{p}} = 0$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [-2, 0, 1]
+        },
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [-3, 0, 3, 5]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "plot",
+        "x": [-4, 4],
+        "y": [-4, 8],
+        "functions": [
+          {
+            "expr": "x^2 + m"
+          },
+          {
+            "expr": "k"
+          }
+        ],
+        "axes": {
+          "x": "x",
+          "y": "y"
+        }
+      },
+      "answer": "k > m ? 2 : (k == m ? 1 : 0)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько решений у системы $\\begin{cases} y = x^2 + {{m}} \\\\ y = {{k}} \\end{cases}$? (см. рисунок)",
+        "hints": [],
+        "solution": "Сравните ${{k}}$ с вершиной параболы."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        },
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "c",
+          "expr": "a^2 + k * a"
+        }
+      ],
+      "answer": "a",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите систему $\\begin{cases} y = {{k}}x \\\\ x^2 + y = {{c}} \\end{cases}$ при $x > 0$. Укажите $x$.",
+        "hints": [],
+        "solution": "$x^2 + {{k}}x = {{c}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [2, 4, -1]
+        }
+      ],
+      "constraints": [],
+      "answer": "a^2 + b^2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите $x^2 + y^2$, если $x = {{a}}$, $y = {{b}}$ — решение системы.",
+        "hints": [],
+        "solution": "Подставляем."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Какая пара — решение системы $\\begin{cases} x^2 + y^2 = 25 \\\\ x = 3 \\end{cases}$?",
+        "hints": [],
+        "solution": "$9 + y^2 = 25$, $y = \\pm 4$.",
+        "options": ["$(3;\\ 4)$", "$(4;\\ 3)$", "$(3;\\ 5)$", "$(5;\\ 0)$"]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Что является графиком уравнения $x^2 + y^2 = 9$?",
+        "hints": [],
+        "solution": "Окружность с центром в начале координат.",
+        "options": ["Окружность радиуса 3", "Парабола", "Прямая", "Окружность радиуса 9"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Графиком уравнения $x^2 + y^2 = r^2$ является ___ с центром в начале координат.",
+        "hints": [],
+        "solution": "Уравнение окружности.",
+        "accepted": ["окружность"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "easy",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: уравнение и график.",
+        "hints": [],
+        "solution": "Виды графиков.",
+        "options": ["$y = x^2$", "$x^2 + y^2 = 4$", "$y = 2x + 1$", "$xy = 6$"],
+        "matches": ["парабола", "окружность", "прямая", "гипербола"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите пары, являющиеся решениями уравнения $x^2 + y^2 = 25$.",
+        "hints": [],
+        "solution": "Подстановка.",
+        "options": ["$(3;\\ 4)$", "$(0;\\ -5)$", "$(-4;\\ 3)$", "$(2;\\ 5)$", "$(5;\\ 5)$"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "easy",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите шаги решения системы подстановкой.",
+        "hints": [],
+        "solution": "Алгоритм.",
+        "options": [
+          "Выразить одну переменную из простого уравнения",
+          "Подставить во второе уравнение",
+          "Решить уравнение с одной переменной",
+          "Найти вторую переменную"
+        ]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        },
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [2, 3, 5]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "p",
+          "expr": "a * m"
+        }
+      ],
+      "answer": "p / a",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите систему $\\begin{cases} xy = {{p}} \\\\ x = {{a}} \\end{cases}$. Найдите $y$.",
+        "hints": [],
+        "solution": "Подстановка."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько общих точек может быть у прямой и окружности?",
+        "hints": [],
+        "solution": "Секущая, касательная или нет пересечения.",
+        "options": ["0, 1 или 2", "только 2", "только 1", "до 4"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Если прямая имеет с окружностью ровно одну общую точку, она называется ___.",
+        "hints": [],
+        "solution": "Касательная.",
+        "accepted": ["касательной", "касательная"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [0, 1, 6]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "plot",
+        "x": [-6, 6],
+        "y": [-6, 6],
+        "functions": [
+          {
+            "expr": "sqrt(r^2 - x^2)"
+          },
+          {
+            "expr": "-sqrt(r^2 - x^2)"
+          },
+          {
+            "expr": "x + c"
+          }
+        ],
+        "axes": {
+          "x": "x",
+          "y": "y"
+        }
+      },
+      "answer": "abs(c) / sqrt(2) < r ? 2 : (abs(c) / sqrt(2) == r ? 1 : 0)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "По рисунку найдите число решений системы $\\begin{cases} x^2 + y^2 = r^2 \\\\ y = x + c \\end{cases}$ ($r = {{r}}$, $c = {{c}}$).",
+        "hints": [],
+        "solution": "Сравните расстояние от центра до прямой с радиусом."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [3, 4, 5, 6]
+        },
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [1, 2]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "p",
+          "expr": "a * (a - d)"
+        }
+      ],
+      "answer": "a",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите систему $\\begin{cases} x - y = {{d}} \\\\ xy = {{p}} \\end{cases}$. Укажите положительное значение $x$.",
+        "hints": [],
+        "solution": "$x = y + {{d}}$, $(y + {{d}})y = {{p}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [3, 4, 5]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "n",
+          "expr": "a^2 + b^2"
+        },
+        {
+          "name": "s",
+          "expr": "a + b"
+        }
+      ],
+      "answer": "max(a, b)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите систему $\\begin{cases} x^2 + y^2 = {{n}} \\\\ x + y = {{s}} \\end{cases}$. Укажите наибольшее значение $x$.",
+        "hints": [],
+        "solution": "$xy = \\dfrac{s^2 - n}{2}$, затем по Виета."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [-2, -1]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [2, 3]
+        }
+      ],
+      "constraints": ["a + b == 1"],
+      "derived": [
+        {
+          "name": "k",
+          "expr": "-a * b"
+        }
+      ],
+      "answer": "b",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите систему $\\begin{cases} y = x^2 - {{k}} \\\\ y = x \\end{cases}$. Укажите наибольшее значение $x$.",
+        "hints": [],
+        "solution": "$x^2 - x - {{k}} = 0$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [4, 9, 16]
+        },
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [1, 3, 4, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "k^2 < n ? 2 : (k^2 == n ? 1 : 0)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите количество решений системы $\\begin{cases} x^2 + y^2 = {{n}} \\\\ y = {{k}} \\end{cases}$.",
+        "hints": [],
+        "solution": "Прямая $y = {{k}}$ и окружность радиуса $\\sqrt{ {{n}} }$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 5]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [7, 8, 9]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "s",
+          "expr": "a + b"
+        },
+        {
+          "name": "p",
+          "expr": "a * b"
+        }
+      ],
+      "answer": "max(a, b)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сумма двух чисел {{s}}, произведение {{p}}. Найдите большее.",
+        "hints": [],
+        "solution": "Корни $t^2 - {{s}}t + {{p}} = 0$."
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите решения системы $\\begin{cases} x^2 + y^2 = 10 \\\\ xy = 3 \\end{cases}$.",
+        "hints": [],
+        "solution": "Проверьте оба уравнения.",
+        "options": ["$(1;\\ 3)$", "$(3;\\ 1)$", "$(-1;\\ -3)$", "$(1;\\ -3)$", "$(2;\\ 3)$"]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько решений у системы $\\begin{cases} x^2 + y^2 = 4 \\\\ y = 5 \\end{cases}$?",
+        "hints": [],
+        "solution": "Прямая выше окружности.",
+        "options": ["Ни одного", "Одно", "Два", "Четыре"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "medium",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: система и число решений.",
+        "hints": [],
+        "solution": "Взаимное расположение.",
+        "options": [
+          "$x^2 + y^2 = 1$, $y = 0$",
+          "$x^2 + y^2 = 1$, $y = 1$",
+          "$x^2 + y^2 = 1$, $y = 2$",
+          "$y = x^2$, $y = -1$"
+        ],
+        "matches": ["2", "1", "0", "0 (парабола выше)"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "medium",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Для системы $x + y = s$, $xy = p$ числа $x$ и $y$ — корни уравнения $t^2 - st + p = 0$ по теореме ___.",
+        "hints": [],
+        "solution": "Обратная теорема Виета.",
+        "accepted": ["Виета"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "medium",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию число решений систем.",
+        "hints": [],
+        "solution": "0 < 1 < 2 < 3.",
+        "options": [
+          "$x^2 + y^2 = 4,\\ y = 3$",
+          "$y = x^2,\\ y = 0$",
+          "$x^2 + y^2 = 4,\\ y = x$",
+          "$x^2 + y^2 = 4,\\ y = x^2 - 2$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [5, 6, 8]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "p",
+          "expr": "2 * (a + b)"
+        },
+        {
+          "name": "s",
+          "expr": "a * b"
+        }
+      ],
+      "answer": "max(a, b)",
+      "tolerance": {},
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Периметр прямоугольника {{p}} см, площадь {{s}} см². Найдите большую сторону.",
+        "hints": [],
+        "solution": "Система $a + b = p/2$, $ab = S$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "a",
+          "expr": "3 * k"
+        },
+        {
+          "name": "b",
+          "expr": "4 * k"
+        },
+        {
+          "name": "c",
+          "expr": "5 * k"
+        },
+        {
+          "name": "s",
+          "expr": "7 * k"
+        }
+      ],
+      "answer": "max(a, b)",
+      "tolerance": {},
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Гипотенуза прямоугольного треугольника {{c}} см, сумма катетов {{s}} см. Найдите больший катет.",
+        "hints": [],
+        "solution": "Система $a + b = s$, $a^2 + b^2 = c^2$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите систему $\\begin{cases} x^2 = 9 \\\\ y = 2x \\end{cases}$:",
+        "hints": [],
+        "solution": "$x = \\pm 3$.",
+        "options": ["$(3;\\ 6)$ и $(-3;\\ -6)$", "$(3;\\ 6)$", "$(9;\\ 18)$", "$(-3;\\ 6)$"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [4, 5, 7]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "n",
+          "expr": "a^2 - b^2"
+        },
+        {
+          "name": "d",
+          "expr": "a - b"
+        }
+      ],
+      "answer": "(n / d + d) / 2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите систему $\\begin{cases} x^2 - y^2 = {{n}} \\\\ x - y = {{d}} \\end{cases}$. Найдите $x$.",
+        "hints": [],
+        "solution": "$x + y = {{n}}/{{d}}$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "medium",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "x * (5 - x)",
+      "variables": ["x"],
+      "range": [1, 9]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Из уравнения $x + y = 5$ выразите $y$ и подставьте в $xy$: запишите получившееся выражение от $x$.",
+        "hints": [],
+        "solution": "$y = 5 - x$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [3, 4]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "n",
+          "expr": "a^2 + b^2"
+        },
+        {
+          "name": "p",
+          "expr": "a * b"
+        }
+      ],
+      "answer": "4",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите систему $\\begin{cases} x^2 + y^2 = {{n}} \\\\ xy = {{p}} \\end{cases}$. Сколько решений?",
+        "hints": [],
+        "solution": "$(x + y)^2$ и $(x - y)^2$ дают по два значения."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [5, 10, 13]
+        },
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [3, 4, 5, 6, 8, 12]
+        }
+      ],
+      "constraints": ["k < r", "sqrt(r^2 - k^2) == floor(sqrt(r^2 - k^2))"],
+      "derived": [
+        {
+          "name": "n",
+          "expr": "r^2"
+        }
+      ],
+      "answer": "2 * sqrt(n - k^2)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите расстояние между точками пересечения окружности $x^2 + y^2 = {{n}}$ и прямой $y = {{k}}$.",
+        "hints": [],
+        "solution": "Хорда длиной $2\\sqrt{r^2 - k^2}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [2, 4, 6]
+        },
+        {
+          "name": "q",
+          "kind": "choice",
+          "values": [1, 5, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "q - p^2 / 4",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "При каком $c$ прямая $y = c$ касается параболы $y = x^2 - {{p}}x + {{q}}$?",
+        "hints": [],
+        "solution": "Ордината вершины."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [2, 8, 18]
+        }
+      ],
+      "constraints": [],
+      "answer": "sqrt(2 * n)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "При каком положительном $c$ прямая $y = x + c$ касается окружности $x^2 + y^2 = {{n}}$? Ответ округлите до сотых.",
+        "hints": [],
+        "solution": "Расстояние от центра до прямой $\\dfrac{c}{\\sqrt{2}} = r$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [5, 7, 9]
+        },
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "n",
+          "expr": "a^2 + (a - d)^2"
+        }
+      ],
+      "answer": "a",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сумма квадратов двух натуральных чисел {{n}}, разность чисел {{d}}. Найдите большее число.",
+        "hints": [],
+        "solution": "Подстановка $x = y + {{d}}$."
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите системы, имеющие ровно два решения.",
+        "hints": [],
+        "solution": "Графический способ.",
+        "options": [
+          "$x^2 + y^2 = 4,\\ y = 0$",
+          "$y = x^2,\\ y = 4$",
+          "$xy = 1,\\ y = x$",
+          "$x^2 + y^2 = 4,\\ y = 2$",
+          "$y = x^2,\\ y = x - 1$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько решений у системы $\\begin{cases} y = x^2 \\\\ y = 2x - 1 \\end{cases}$?",
+        "hints": [],
+        "solution": "$x^2 - 2x + 1 = 0$, $D = 0$.",
+        "options": ["Одно (касание)", "Два", "Ни одного", "Три"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: система и решение.",
+        "hints": [],
+        "solution": "Решите каждую.",
+        "options": [
+          "$x + y = 5,\\ xy = 6$",
+          "$x + y = 7,\\ xy = 12$",
+          "$x - y = 1,\\ xy = 2$ ($x > 0$)",
+          "$x^2 = 4,\\ x + y = 0$ ($x > 0$)"
+        ],
+        "matches": ["$\\{2;\\ 3\\}$", "$\\{3;\\ 4\\}$", "$(2;\\ 1)$", "$(2;\\ -2)$"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Системы, не меняющиеся при замене $x$ на $y$ и $y$ на $x$, называются ___.",
+        "hints": [],
+        "solution": "Решаются заменой $u = x + y$, $v = xy$.",
+        "accepted": ["симметричными", "симметричные"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию длину хорды окружности $x^2 + y^2 = 25$ на прямой.",
+        "hints": [],
+        "solution": "0 < 6 < 8 < 10.",
+        "options": ["$y = 5$", "$y = 4$", "$y = 3$", "$y = 0$"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [1, 2]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "a",
+          "expr": "3 * k"
+        },
+        {
+          "name": "b",
+          "expr": "4 * k"
+        },
+        {
+          "name": "s",
+          "expr": "12 * k^2"
+        },
+        {
+          "name": "c",
+          "expr": "5 * k"
+        }
+      ],
+      "answer": "2 * (a + b)",
+      "tolerance": {},
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Площадь прямоугольника {{s}} см², диагональ {{c}} см. Найдите периметр.",
+        "hints": [],
+        "solution": "$(a + b)^2 = c^2 + 2S$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [4, 6, 7]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "s",
+          "expr": "a + b"
+        },
+        {
+          "name": "n",
+          "expr": "a^2 + b^2"
+        }
+      ],
+      "answer": "(s^2 - n) / 2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Два числа: их сумма {{s}}, сумма их квадратов {{n}}. Найдите произведение.",
+        "hints": [],
+        "solution": "$(x + y)^2 = x^2 + y^2 + 2xy$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "При каких $k$ прямая $y = kx$ пересекает гиперболу $y = \\dfrac{1}{x}$?",
+        "hints": [],
+        "solution": "$kx^2 = 1$.",
+        "options": ["$k > 0$", "$k < 0$", "$k = 0$", "при любых"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 3, -2, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "k^2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите систему $\\begin{cases} y = x^2 \\\\ y = {{k}}x \\end{cases}$. Найдите ненулевое значение $y$.",
+        "hints": [],
+        "solution": "$x^2 = {{k}}x$: $x = {{k}}$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "s^2 - 2 * p",
+      "variables": ["s", "p"],
+      "range": [1, 9]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Для системы $x + y = s$, $xy = p$ запишите $x^2 + y^2$ через $s$ и $p$.",
+        "hints": [],
+        "solution": "$(x + y)^2 - 2xy$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [2, 4, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "c / sqrt(2)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "При каком $r$ окружность $x^2 + y^2 = r^2$ касается прямой $x + y = {{c}}$? Ответ округлите до сотых.",
+        "hints": [],
+        "solution": "Расстояние от начала координат до прямой."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [2, 3]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "t",
+          "expr": "a^3 + b^3"
+        },
+        {
+          "name": "s",
+          "expr": "a + b"
+        }
+      ],
+      "answer": "a * b",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите систему $\\begin{cases} x^3 + y^3 = {{t}} \\\\ x + y = {{s}} \\end{cases}$. Найдите $xy$.",
+        "hints": [],
+        "solution": "$x^3 + y^3 = s^3 - 3xys$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [4, 9]
+        },
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [2, 3]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "cnt",
+          "expr": "m^2 == n ? 3 : (m^2 < n ? 2 : 4)"
+        }
+      ],
+      "answer": "cnt",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько решений у системы $\\begin{cases} x^2 + y^2 = {{n}} \\\\ y = x^2 - {{m}} \\end{cases}$?",
+        "hints": [],
+        "solution": "Подстановка $x^2 = y + {{m}}$: $y^2 + y + {{m}} - {{n}} = 0$, отбираем $y \\ge -{{m}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [4, 6]
+        },
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [12]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "t",
+          "expr": "a * (a + d) / (2 * a + d)"
+        }
+      ],
+      "answer": "a",
+      "tolerance": {},
+      "unit": "ч"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Две трубы наполняют бассейн за {{t}} ч, причём первая одна наполняет на {{d}} ч быстрее второй. За сколько часов наполнит первая?",
+        "hints": [],
+        "solution": "Система для производительностей."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [3, 4, 5]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [1, 2]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "p",
+          "expr": "a^2 - a * b"
+        },
+        {
+          "name": "q",
+          "expr": "b^2 - a * b"
+        }
+      ],
+      "answer": "a",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите систему $\\begin{cases} x^2 - xy = {{p}} \\\\ y^2 - xy = {{q}} \\end{cases}$, $x > y$, $x > 0$. Найдите $x$.",
+        "hints": [],
+        "solution": "Сложите: $(x - y)^2 = {{p}} + {{q}}$."
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения о системе $\\begin{cases} x^2 + y^2 = r^2 \\\\ y = kx + b \\end{cases}$.",
+        "hints": [],
+        "solution": "Прямая и окружность.",
+        "options": [
+          "Решений не больше двух",
+          "Если $|b| < r$, решения есть при любом $k$",
+          "Если $b = 0$, решений ровно два",
+          "Решений может быть три",
+          "При $|b| > r$ решений нет при любом $k$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько решений у системы $\\begin{cases} |x| + |y| = 2 \\\\ x^2 + y^2 = 4 \\end{cases}$?",
+        "hints": [],
+        "solution": "Квадрат вписан в окружность: общие точки — вершины.",
+        "options": ["4", "8", "2", "0"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "hard",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: параметр $a$ и число решений $\\begin{cases} x^2 + y^2 = 1 \\\\ y = a \\end{cases}$.",
+        "hints": [],
+        "solution": "Горизонтальная прямая и окружность.",
+        "options": ["$a = 0$", "$a = 1$", "$a = 2$", "$a = -1$"],
+        "matches": ["2", "1 (касание сверху)", "0", "1 (касание снизу)"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "hard",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Уравнение $(x - a)^2 + (y - b)^2 = r^2$ задаёт окружность с центром в точке $(a;\\ b)$ и радиусом ___.",
+        "hints": [],
+        "solution": "Уравнение окружности.",
+        "accepted": ["r"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "hard",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию число решений систем.",
+        "hints": [],
+        "solution": "0 < 1 < 2 < 3.",
+        "options": [
+          "$y = x^2 + 1,\\ y = 0$",
+          "$y = x^2,\\ y = 2x - 1$",
+          "$x^2 + y^2 = 1,\\ y = 0$",
+          "$x^2 + y^2 = 4,\\ y = x^2 - 2$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "s",
+          "kind": "choice",
+          "values": [2, 4, 6, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "s^2 / 2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите наименьшее значение $x^2 + y^2$ при условии $x + y = {{s}}$.",
+        "hints": [],
+        "solution": "Минимум при $x = y$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [2, 8, 10, 18]
+        }
+      ],
+      "constraints": [],
+      "answer": "n / 2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите наибольшее значение $xy$ при $x^2 + y^2 = {{n}}$.",
+        "hints": [],
+        "solution": "$2xy \\le x^2 + y^2$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "При каких $a$ система $\\begin{cases} x^2 + y^2 = 9 \\\\ (x - a)^2 + y^2 = 9 \\end{cases}$ имеет ровно одно решение?",
+        "hints": [],
+        "solution": "Окружности касаются, когда центры на расстоянии 6.",
+        "options": ["$a = \\pm 6$", "$a = 0$", "$a = \\pm 3$", "ни при каких"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [2, 3, 5]
+        },
+        {
+          "name": "q",
+          "kind": "choice",
+          "values": [1, 4, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "r + q",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Две окружности радиусов {{r}} и {{q}} касаются внешним образом. Найдите расстояние между центрами.",
+        "hints": [],
+        "solution": "Сумма радиусов."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "hard",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "d^2 + 4 * p",
+      "variables": ["d", "p"],
+      "range": [1, 9]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Для системы $x - y = d$, $xy = p$ запишите $(x + y)^2$ через $d$ и $p$.",
+        "hints": [],
+        "solution": "$(x + y)^2 = (x - y)^2 + 4xy$."
+      }
+    }
+  }
+]
