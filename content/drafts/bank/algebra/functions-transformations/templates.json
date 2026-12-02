@@ -1,0 +1,1565 @@
+[
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [1, 4, 5]
+        },
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [-2, 2, 3]
+        }
+      ],
+      "constraints": [],
+      "answer": "a * x^2 - b",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите $f({{x}})$, если $f(x) = {{a}}x^2 - {{b}}$.",
+        "hints": [],
+        "solution": "Подставляем."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        },
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [1, 2, 5]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "c",
+          "expr": "k * m"
+        }
+      ],
+      "answer": "c / k",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите нуль функции $f(x) = {{k}}x - {{c}}$.",
+        "hints": [],
+        "solution": "$f(x) = 0$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [-2, -1, 1, 2]
+        },
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [-2, -1, 1, 2]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "plot",
+        "x": [-5, 5],
+        "y": [-4, 8],
+        "functions": [
+          {
+            "expr": "x^2",
+            "label": "y = x²"
+          },
+          {
+            "expr": "(x - m)^2 + n"
+          }
+        ],
+        "axes": {
+          "x": "x",
+          "y": "y"
+        }
+      },
+      "answer": "m",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "По рисунку: график $y = x^2$ сдвинули. На сколько единиц вправо (отрицательное — влево)?",
+        "hints": [],
+        "solution": "Абсцисса вершины."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [-2, -1, 1, 2]
+        },
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [-2, -1, 1, 2]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "plot",
+        "x": [-5, 5],
+        "y": [-4, 8],
+        "functions": [
+          {
+            "expr": "x^2",
+            "label": "y = x²"
+          },
+          {
+            "expr": "(x - m)^2 + n"
+          }
+        ],
+        "axes": {
+          "x": "x",
+          "y": "y"
+        }
+      },
+      "answer": "n",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "По рисунку: график $y = x^2$ сдвинули. На сколько единиц вверх (отрицательное — вниз)?",
+        "hints": [],
+        "solution": "Ордината вершины."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [-2, -1, 1, 2]
+        },
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [-2, -1, 1, 2]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "plot",
+        "x": [-5, 5],
+        "y": [-4, 6],
+        "functions": [
+          {
+            "expr": "abs(x - m) + n"
+          }
+        ],
+        "points": [
+          {
+            "x": "m",
+            "y": "n"
+          }
+        ],
+        "axes": {
+          "x": "x",
+          "y": "y"
+        }
+      },
+      "answer": "n",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите наименьшее значение функции $y = |x - {{m}}| + {{n}}$ (см. рисунок).",
+        "hints": [],
+        "solution": "Модуль не меньше нуля."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Какая функция чётная?",
+        "hints": [],
+        "solution": "$f(-x) = f(x)$.",
+        "options": ["$y = x^2$", "$y = x^3$", "$y = x + 1$", "$y = \\dfrac{1}{x}$"]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Как получить график $y = x^2 - 3$ из $y = x^2$?",
+        "hints": [],
+        "solution": "Вычитание константы — сдвиг вниз.",
+        "options": ["Сдвиг на 3 вниз", "Сдвиг на 3 вверх", "Сдвиг на 3 вправо", "Сдвиг на 3 влево"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Множество всех значений аргумента, при которых функция определена, называется областью ___.",
+        "hints": [],
+        "solution": "Определение.",
+        "accepted": ["определения"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "easy",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: функция и область определения.",
+        "hints": [],
+        "solution": "Ограничения.",
+        "options": ["$y = \\sqrt{x}$", "$y = \\dfrac{1}{x}$", "$y = x^2$", "$y = \\sqrt{x - 2}$"],
+        "matches": ["$x \\ge 0$", "$x \\ne 0$", "все числа", "$x \\ge 2$"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите возрастающие функции.",
+        "hints": [],
+        "solution": "Большему $x$ — большее $y$.",
+        "options": [
+          "$y = 2x + 1$",
+          "$y = x^3$",
+          "$y = \\sqrt{x}$",
+          "$y = -x$",
+          "$y = \\dfrac{1}{x}$ при $x > 0$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "easy",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию значения $f(x) = x^3$ при:",
+        "hints": [],
+        "solution": "−8 < −1 < 0 < 8.",
+        "options": ["$x = -2$", "$x = -1$", "$x = 0$", "$x = 2$"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [2, 3, 5]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [1, -4]
+        }
+      ],
+      "constraints": [],
+      "answer": "x^2 + c",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите значение $f(-{{x}})$, если $f(x) = x^2 + {{c}}$.",
+        "hints": [],
+        "solution": "Функция чётная."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Что является областью значений функции $y = x^2$?",
+        "hints": [],
+        "solution": "Квадрат неотрицателен.",
+        "options": ["$y \\ge 0$", "все числа", "$y > 0$", "$y \\le 0$"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Функция, для которой $f(-x) = -f(x)$, называется ___.",
+        "hints": [],
+        "solution": "Определение.",
+        "accepted": ["нечётной", "нечетной"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, -1]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [3, 5]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [4, -7, 9]
+        }
+      ],
+      "constraints": [],
+      "answer": "c",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите $f(0)$, если $f(x) = {{a}}x^2 + {{b}}x + {{c}}$.",
+        "hints": [],
+        "solution": "Подставляем $x = 0$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [3, 5, 8]
+        }
+      ],
+      "constraints": [],
+      "answer": "k",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите область определения $y = \\sqrt{ {{k}} - x}$: укажите наибольшее $x$.",
+        "hints": [],
+        "solution": "${{k}} - x \\ge 0$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [-3, 2, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "c",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите область значений $y = x^2 + {{c}}$: укажите наименьшее значение.",
+        "hints": [],
+        "solution": "$x^2 \\ge 0$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 5]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [4, -7, 9]
+        }
+      ],
+      "constraints": [],
+      "answer": "-b",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Функция $f$ нечётная, $f({{a}}) = {{b}}$. Найдите $f(-{{a}})$.",
+        "hints": [],
+        "solution": "$f(-x) = -f(x)$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 5]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [4, -7, 9]
+        }
+      ],
+      "constraints": [],
+      "answer": "b",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Функция $f$ чётная, $f({{a}}) = {{b}}$. Найдите $f(-{{a}})$.",
+        "hints": [],
+        "solution": "$f(-x) = f(x)$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [-2, -1, 1, 2]
+        },
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [-2, -1, 1, 2]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "plot",
+        "x": [-5, 5],
+        "y": [-4, 6],
+        "functions": [
+          {
+            "expr": "abs(x - m) + n"
+          }
+        ],
+        "points": [
+          {
+            "x": "m",
+            "y": "n"
+          }
+        ],
+        "axes": {
+          "x": "x",
+          "y": "y"
+        }
+      },
+      "answer": "m",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "По графику $y = |x - m| + n$ найдите абсциссу вершины «уголка».",
+        "hints": [],
+        "solution": "Точка излома."
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите нечётные функции.",
+        "hints": [],
+        "solution": "$f(-x) = -f(x)$.",
+        "options": ["$y = x^3$", "$y = \\dfrac{1}{x}$", "$y = 5x$", "$y = x^2 + 1$", "$y = |x|$"]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Как получить $y = (x - 1)^2 + 2$ из $y = x^2$?",
+        "hints": [],
+        "solution": "Сдвиги по осям.",
+        "options": [
+          "Вправо на 1 и вверх на 2",
+          "Влево на 1 и вверх на 2",
+          "Вправо на 2 и вверх на 1",
+          "Влево на 1 и вниз на 2"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "medium",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: преобразование графика $y = f(x)$.",
+        "hints": [],
+        "solution": "Преобразования.",
+        "options": ["$y = f(x) + 2$", "$y = f(x + 2)$", "$y = -f(x)$", "$y = f(-x)$"],
+        "matches": [
+          "вверх на 2",
+          "влево на 2",
+          "отражение относительно $Ox$",
+          "отражение относительно $Oy$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "medium",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "График чётной функции симметричен относительно оси ___.",
+        "hints": [],
+        "solution": "Свойство.",
+        "accepted": ["Oy", "ординат", "y"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "medium",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию значения $y = \\sqrt{x}$ при:",
+        "hints": [],
+        "solution": "0 < 1 < 2 < 4.",
+        "options": ["$x = 0$", "$x = 1$", "$x = 4$", "$x = 16$"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [4, 9, 16]
+        }
+      ],
+      "constraints": [],
+      "answer": "2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите область определения $y = \\dfrac{1}{x^2 - {{n}}}$: сколько чисел исключено?",
+        "hints": [],
+        "solution": "$x \\ne \\pm\\sqrt{ {{n}} }$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [-2, 1, 3]
+        }
+      ],
+      "constraints": [],
+      "answer": "m",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "На каком промежутке функция $y = (x - {{m}})^2$ убывает? Укажите правую границу.",
+        "hints": [],
+        "solution": "Убывает при $x \\le {{m}}$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "График какой функции симметричен относительно начала координат?",
+        "hints": [],
+        "solution": "Нечётная функция.",
+        "options": ["$y = x^3$", "$y = x^2$", "$y = |x|$", "$y = x + 1$"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, -1, 3]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [1, -2]
+        },
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [0, 1, 2]
+        }
+      ],
+      "constraints": [],
+      "answer": "k * (k * x + b) + b",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите $f(f({{x}}))$, если $f(x) = {{k}}x + {{b}}$.",
+        "hints": [],
+        "solution": "Сначала $f({{x}})$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "medium",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "sqrt(x) + 3",
+      "variables": ["x"],
+      "range": [1, 9]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите формулу графика $y = \\sqrt{x}$, сдвинутого на 3 вверх.",
+        "hints": [],
+        "solution": "$y = \\sqrt{x} + 3$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 5]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [1, 4]
+        }
+      ],
+      "constraints": [],
+      "answer": "a + b + 1",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите область определения $y = \\sqrt{ {{a}} - x} + \\sqrt{x + {{b}}}$: сколько целых чисел в неё входит?",
+        "hints": [],
+        "solution": "$-{{b}} \\le x \\le {{a}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [-2, -1, 1, 2]
+        },
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [-2, -1, 1, 2]
+        }
+      ],
+      "constraints": [],
+      "answer": "n",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите наибольшее значение $y = -|x - {{m}}| + {{n}}$.",
+        "hints": [],
+        "solution": "Вершина «перевёрнутого уголка»."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [-2, -1, 1, 2]
+        },
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [-2, -1, 1, 2]
+        },
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [-1, 1, 3]
+        }
+      ],
+      "constraints": [],
+      "answer": "k > n ? 2 : (k == n ? 1 : 0)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько корней у уравнения $|x - {{m}}| + {{n}} = {{k}}$?",
+        "hints": [],
+        "solution": "Сравните ${{k}}$ с наименьшим значением ${{n}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [2, 3, 5]
+        },
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 3]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [4, -3]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "c",
+          "expr": "a + k * t"
+        }
+      ],
+      "answer": "b",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Функция $f$ периодическая с периодом {{t}}, $f({{a}}) = {{b}}$. Найдите $f({{c}})$.",
+        "hints": [],
+        "solution": "${{c}} = {{a}} + k \\cdot {{t}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [1, 4, 7]
+        }
+      ],
+      "constraints": [],
+      "answer": "c",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите область значений $y = {{c}} - x^2$: укажите наибольшее значение.",
+        "hints": [],
+        "solution": "$-x^2 \\le 0$."
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения о функции $y = |x|$.",
+        "hints": [],
+        "solution": "График «уголок».",
+        "options": [
+          "Чётная",
+          "Наименьшее значение 0",
+          "Убывает при $x \\le 0$",
+          "Нечётная",
+          "Возрастает на всей прямой"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Как получить график $y = |x| - 2$?",
+        "hints": [],
+        "solution": "Сдвиг по оси $Oy$.",
+        "options": [
+          "Сдвинуть $y = |x|$ на 2 вниз",
+          "Сдвинуть $y = |x|$ на 2 вправо",
+          "Отразить $y = x - 2$",
+          "Сдвинуть на 2 влево"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: функция и вершина графика.",
+        "hints": [],
+        "solution": "Сдвиги «уголка».",
+        "options": ["$y = |x - 3|$", "$y = |x| + 3$", "$y = |x + 1| - 2$", "$y = -|x| + 4$"],
+        "matches": ["$(3;\\ 0)$", "$(0;\\ 3)$", "$(-1;\\ -2)$", "$(0;\\ 4)$"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Функция, значения которой повторяются через одинаковый промежуток $T$, называется ___.",
+        "hints": [],
+        "solution": "Определение.",
+        "accepted": ["периодической", "периодическая"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию наименьшие значения функций.",
+        "hints": [],
+        "solution": "−4 < −1 < 0 < 2.",
+        "options": ["$y = x^2 - 4$", "$y = |x| - 1$", "$y = \\sqrt{x}$", "$y = (x - 5)^2 + 2$"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 3]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [1, 5]
+        },
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [-2, 2, 3]
+        }
+      ],
+      "constraints": [],
+      "answer": "k * x^2 - b",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите $g(f({{x}}))$, если $f(x) = x^2$, $g(x) = {{k}}x - {{b}}$.",
+        "hints": [],
+        "solution": "Сначала $f$, затем $g$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "y",
+          "kind": "choice",
+          "values": [4, 5, 7]
+        }
+      ],
+      "constraints": [],
+      "answer": "(y - c)^2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите $x$, при котором $f(x) = {{y}}$, если $f(x) = \\sqrt{x} + {{c}}$.",
+        "hints": [],
+        "solution": "$\\sqrt{x} = {{y}} - {{c}}$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Какая функция ни чётная, ни нечётная?",
+        "hints": [],
+        "solution": "$f(-x) = x^2 - x$.",
+        "options": ["$y = x^2 + x$", "$y = x^2$", "$y = x^3$", "$y = |x|$"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [1, 2, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько точек пересечения у графиков $y = x^2$ и $y = |x| + {{c}}$?",
+        "hints": [],
+        "solution": "Симметричная картина, по одной точке справа и слева при $c > 0$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "abs(x - 2) - 1",
+      "variables": ["x"],
+      "range": [1, 9]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите формулу графика $y = |x|$, сдвинутого на 2 вправо и на 1 вниз.",
+        "hints": [],
+        "solution": "$y = |x - 2| - 1$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [4, 9]
+        },
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [1, 4, 9, 12]
+        }
+      ],
+      "constraints": [],
+      "answer": "k < n ? 4 : (k == n ? 3 : 2)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько корней у уравнения $|x^2 - {{n}}| = {{k}}$?",
+        "hints": [],
+        "solution": "Отражённая парабола и горизонтальная прямая."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [2, 4, 6]
+        },
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [3, 5]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [1, -2, 7]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "c",
+          "expr": "t * k"
+        }
+      ],
+      "answer": "b",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Функция $f$ периодическая с периодом {{t}}, $f(0) = {{b}}$. Найдите $f({{c}})$.",
+        "hints": [],
+        "solution": "${{c}} = {{k}} \\cdot {{t}}$ — целое число периодов."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [-3, -1, 0]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [2, 4, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "b - a",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите наименьшее значение $y = |x - {{a}}| + |x - {{b}}|$.",
+        "hints": [],
+        "solution": "Сумма расстояний до двух точек: минимум на отрезке между ними."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 4, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "k",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите область значений $y = \\dfrac{ {{k}} }{x^2 + 1}$: укажите наибольшее значение.",
+        "hints": [],
+        "solution": "Знаменатель наименьший при $x = 0$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [2, 6, 12]
+        }
+      ],
+      "constraints": [],
+      "answer": "2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько корней у уравнения $|x| = {{c}} - x^2$?",
+        "hints": [],
+        "solution": "При $x \\ge 0$: $x^2 + x - {{c}} = 0$ — один положительный корень; по симметрии ещё один отрицательный."
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения.",
+        "hints": [],
+        "solution": "Свойства чётности.",
+        "options": [
+          "Сумма двух чётных функций — чётная",
+          "Произведение двух нечётных функций — чётное",
+          "Произведение чётной и нечётной — нечётное",
+          "Сумма чётной и нечётной всегда чётная",
+          "Любая функция либо чётная, либо нечётная"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Какой график у $y = |x^2 - 1|$?",
+        "hints": [],
+        "solution": "Отрицательная часть отражается.",
+        "options": [
+          "Парабола, у которой часть между $-1$ и $1$ отражена вверх",
+          "Парабола $y = x^2 - 1$",
+          "Две прямые",
+          "Окружность"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "hard",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: функция и число нулей.",
+        "hints": [],
+        "solution": "Решите $y = 0$.",
+        "options": ["$y = |x| - 2$", "$y = |x - 2|$", "$y = |x| + 2$", "$y = x^2 - |x|$"],
+        "matches": ["2", "1", "0", "3"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "hard",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "График $y = f(|x|)$ получают, оставляя часть графика при $x \\ge 0$ и отражая её относительно оси ___.",
+        "hints": [],
+        "solution": "Преобразование с модулем.",
+        "accepted": ["Oy", "ординат", "y"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "hard",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию наименьшие значения функций.",
+        "hints": [],
+        "solution": "−9 < −3 < 2 < 5.",
+        "options": [
+          "$y = x^2 - 6x$",
+          "$y = |x - 1| - 3$",
+          "$y = |x| + |x - 2|$",
+          "$y = (x - 1)^2 + 5$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [-2, 0, 1]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [3, 4, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "b - a + 1",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите количество целых $x$, при которых $|x - {{a}}| + |x - {{b}}| = {{b}} - {{a}}$.",
+        "hints": [],
+        "solution": "Все точки отрезка $[{{a}};\\ {{b}}]$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        },
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3]
+        }
+      ],
+      "constraints": [],
+      "answer": "-k * a + a^2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Функция задана: $f(x) = x^2$ при $x \\ge 0$ и $f(x) = {{k}}x$ при $x < 0$. Найдите $f(-{{a}}) + f({{a}})$.",
+        "hints": [],
+        "solution": "Кусочная функция."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Обратная функция к $y = 2x + 1$:",
+        "hints": [],
+        "solution": "Выразите $x$ через $y$.",
+        "options": [
+          "$y = \\dfrac{x - 1}{2}$",
+          "$y = \\dfrac{1}{2x + 1}$",
+          "$y = 2x - 1$",
+          "$y = \\dfrac{x + 1}{2}$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 4, 5]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [1, 3]
+        },
+        {
+          "name": "y",
+          "kind": "choice",
+          "values": [11, 21]
+        }
+      ],
+      "constraints": [],
+      "answer": "(y - b) / k",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите значение обратной функции к $f(x) = {{k}}x + {{b}}$ в точке ${{y}}$.",
+        "hints": [],
+        "solution": "$f^{-1}(y) = (y - b)/k$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "hard",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "(x + 6) / 3",
+      "variables": ["x"],
+      "range": [1, 9]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите обратную функцию к $y = 3x - 6$ (переменная x).",
+        "hints": [],
+        "solution": "$x = (y + 6)/3$."
+      }
+    }
+  }
+]
