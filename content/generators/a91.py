@@ -4,7 +4,7 @@ E, M, S, H = 'easy', 'medium', 'sufficient', 'hard'
 
 def circle_line():
     """x^2 + y^2 = r^2 (two halves) and the line y = x + c."""
-    return {"kind": "plot", "x": [-6, 6], "y": [-6, 6],
+    return {"kind": "plot", "x": [-8.4, 8.4], "y": [-5.88, 5.88],
             "functions": [{"expr": 'sqrt(r^2 - x^2)'}, {"expr": '-sqrt(r^2 - x^2)'}, {"expr": 'x + c'}],
             "axes": {"x": 'x', "y": 'y'}}
 

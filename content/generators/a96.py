@@ -5,7 +5,7 @@ E, M, S, H = 'easy', 'medium', 'sufficient', 'hard'
 def unit(angle='a'):
     """Unit circle with the radius at the given angle (degrees) and its end point."""
     c, s = f'cos({angle} * pi / 180)', f'sin({angle} * pi / 180)'
-    return {"kind": "plot", "x": [-1.5, 1.5], "y": [-1.5, 1.5],
+    return {"kind": "plot", "x": [-2.1, 2.1], "y": [-1.47, 1.47],
             "functions": [{"expr": 'sqrt(1 - x^2)'}, {"expr": '-sqrt(1 - x^2)'}],
             "lines": [{"points": [[0, 0], [c, s]]}],
             "points": [{"x": c, "y": s, "label": 'P'}], "axes": {"x": 'x', "y": 'y'}}
