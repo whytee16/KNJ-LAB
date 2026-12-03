@@ -1,0 +1,1512 @@
+[
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        },
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 3]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [1, -4, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "k * a + b",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите $\\lim\\limits_{x \\to {{a}}} ({{k}}x + {{b}})$.",
+        "hints": [],
+        "solution": "Линейная функция непрерывна: подставьте $x = {{a}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, -4, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "a^2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите $\\lim\\limits_{x \\to {{a}}} x^2$.",
+        "hints": [],
+        "solution": "Подстановка."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [1, 2, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "c + 1",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите $\\lim\\limits_{x \\to 0} ({{c}} + \\cos x)$.",
+        "hints": [],
+        "solution": "$\\cos 0 = 1$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [1, 5, 7]
+        }
+      ],
+      "constraints": [],
+      "answer": "0",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите $\\lim\\limits_{x \\to \\infty} \\dfrac{ {{c}} }{x}$.",
+        "hints": [],
+        "solution": "Дробь с растущим знаменателем стремится к 0."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [2, 3, -1]
+        }
+      ],
+      "constraints": [],
+      "answer": "c",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите $\\lim\\limits_{x \\to \\infty} \\left({{c}} + \\dfrac{1}{x}\\right)$.",
+        "hints": [],
+        "solution": "$\\dfrac{1}{x} \\to 0$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Функция непрерывна в точке $a$, если:",
+        "hints": [],
+        "solution": "Определение.",
+        "options": [
+          "$\\lim\\limits_{x \\to a} f(x) = f(a)$",
+          "$f(a) = 0$",
+          "функция определена в $a$",
+          "функция возрастает"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        }
+      ],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "В какой точке функция $y = \\dfrac{1}{x - {{p}}}$ имеет разрыв?",
+        "hints": [],
+        "solution": "Знаменатель равен нулю.",
+        "options": ["$x = {{p}}$", "$x = 0$", "$x = -{{p}}$", "разрывов нет"]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Какая функция непрерывна на всей числовой прямой?",
+        "hints": [],
+        "solution": "Многочлен непрерывен везде.",
+        "options": [
+          "$y = x^2 + 1$",
+          "$y = \\dfrac{1}{x}$",
+          "$y = \\operatorname{tg} x$",
+          "$y = \\dfrac{1}{x^2 - 1}$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Если $\\lim\\limits_{x \\to a} f(x) = f(a)$, то функция называется ___ в точке $a$.",
+        "hints": [],
+        "solution": "Определение.",
+        "accepted": ["непрерывной", "непрерывная"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "easy",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: предел и значение.",
+        "hints": [],
+        "solution": "Подстановка.",
+        "options": [
+          "$\\lim\\limits_{x \\to 2} (x + 3)$",
+          "$\\lim\\limits_{x \\to 0} \\cos x$",
+          "$\\lim\\limits_{x \\to \\infty} \\dfrac{1}{x}$",
+          "$\\lim\\limits_{x \\to 2} x^3$"
+        ],
+        "matches": ["5", "1", "0", "8"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите функции, непрерывные в точке $x = 0$.",
+        "hints": [],
+        "solution": "В нуле не определены только две последние.",
+        "options": [
+          "$y = x^3$",
+          "$y = \\cos x$",
+          "$y = |x|$",
+          "$y = \\dfrac{1}{x}$",
+          "$y = \\dfrac{1}{\\sin x}$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "easy",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию значения пределов при $x \\to 2$.",
+        "hints": [],
+        "solution": "−3 < 2 < 4 < 8.",
+        "options": ["$x - 5$", "$x$", "$x^2$", "$x^3$"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [-1, 0, 1]
+        },
+        {
+          "name": "q",
+          "kind": "choice",
+          "values": [0, 1]
+        },
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [-2, 2, 3]
+        }
+      ],
+      "constraints": ["(a - p)^2 + q <= 8"],
+      "figure": {
+        "kind": "plot",
+        "x": [-4, 4],
+        "y": [-2, 8],
+        "functions": [
+          {
+            "expr": "(x - p)^2 + q"
+          }
+        ],
+        "points": [
+          {
+            "x": "a",
+            "y": "(a - p)^2 + q",
+            "label": "A"
+          }
+        ],
+        "axes": {
+          "x": "x",
+          "y": "y"
+        }
+      },
+      "answer": "(a - p)^2 + q",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "По рисунку найдите $\\lim\\limits_{x \\to a} f(x)$, где $a$ — абсцисса точки $A$.",
+        "hints": [],
+        "solution": "Функция непрерывна, предел равен значению в точке."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [-2, -1, 1, 2, 3]
+        },
+        {
+          "name": "q",
+          "kind": "choice",
+          "values": [-1, 0, 1]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "plot",
+        "x": [-6, 6],
+        "y": [-4.2, 4.2],
+        "functions": [
+          {
+            "expr": "1 / (x - p) + q"
+          }
+        ],
+        "axes": {
+          "x": "x",
+          "y": "y"
+        }
+      },
+      "answer": "p",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "По рисунку найдите абсциссу точки разрыва функции.",
+        "hints": [],
+        "solution": "Вертикальная асимптота."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [1, 3, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "(3 + b) / 2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите $\\lim\\limits_{x \\to 3} \\dfrac{x + {{b}}}{2}$.",
+        "hints": [],
+        "solution": "Подстановка."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * a",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите $\\lim\\limits_{x \\to {{a}}} \\dfrac{x^2 - {{a}}^2}{x - {{a}}}$.",
+        "hints": [],
+        "solution": "Сократите: $x + {{a}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [1, 2, 4]
+        }
+      ],
+      "constraints": [],
+      "answer": "k + 2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите $\\lim\\limits_{x \\to 1} \\dfrac{x^2 + {{k}}x - ({{k}} + 1)}{x - 1}$.",
+        "hints": [],
+        "solution": "$(x - 1)(x + {{k}} + 1)$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 6]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [4, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "a / b",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите $\\lim\\limits_{x \\to \\infty} \\dfrac{ {{a}}x + 1}{ {{b}}x - 3}$.",
+        "hints": [],
+        "solution": "Делим на $x$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 7]
+        }
+      ],
+      "constraints": [],
+      "answer": "a",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите $\\lim\\limits_{x \\to \\infty} \\dfrac{ {{a}}x^2 - x}{x^2 + 5}$.",
+        "hints": [],
+        "solution": "Старшие коэффициенты."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "0",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите $\\lim\\limits_{x \\to \\infty} \\dfrac{x + 4}{x^2 + 1}$.",
+        "hints": [],
+        "solution": "Степень знаменателя больше."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [2, 3, 5]
+        }
+      ],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "При каком $a$ функция $f(x) = \\begin{cases} x + {{b}}, & x < 1 \\\\ a, & x \\ge 1 \\end{cases}$ непрерывна?",
+        "hints": [],
+        "solution": "Предел слева должен равняться $f(1)$.",
+        "options": ["$a = 1 + {{b}}$", "$a = {{b}}$", "$a = 1$", "ни при каком"]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Какие асимптоты у $y = \\dfrac{1}{x - 2} + 3$?",
+        "hints": [],
+        "solution": "Сдвиг гиперболы.",
+        "options": [
+          "$x = 2$ и $y = 3$",
+          "$x = -2$ и $y = 3$",
+          "$x = 3$ и $y = 2$",
+          "только $x = 2$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные равенства.",
+        "hints": [],
+        "solution": "Замечательный предел и подстановка.",
+        "options": [
+          "$\\lim\\limits_{x \\to 0} \\dfrac{\\sin x}{x} = 1$",
+          "$\\lim\\limits_{x \\to \\infty} \\dfrac{1}{x^2} = 0$",
+          "$\\lim\\limits_{x \\to 2} (x^2 - 1) = 3$",
+          "$\\lim\\limits_{x \\to 0} \\dfrac{\\sin x}{x} = 0$",
+          "$\\lim\\limits_{x \\to \\infty} x = 0$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "medium",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие.",
+        "hints": [],
+        "solution": "Сокращение и замечательный предел.",
+        "options": [
+          "$\\lim\\limits_{x \\to 3} \\dfrac{x^2 - 9}{x - 3}$",
+          "$\\lim\\limits_{x \\to \\infty} \\dfrac{2x}{x + 1}$",
+          "$\\lim\\limits_{x \\to 0} \\dfrac{\\sin 4x}{x}$",
+          "$\\lim\\limits_{x \\to 1} \\dfrac{x - 1}{x^2 - 1}$"
+        ],
+        "matches": ["6", "2", "4", "0,5"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "medium",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите пределы по возрастанию.",
+        "hints": [],
+        "solution": "0 < 1 < 3 < 4.",
+        "options": [
+          "$\\lim\\limits_{x \\to \\infty} \\dfrac{1}{x}$",
+          "$\\lim\\limits_{x \\to 0} \\dfrac{\\sin x}{x}$",
+          "$\\lim\\limits_{x \\to \\infty} \\dfrac{3x}{x + 1}$",
+          "$\\lim\\limits_{x \\to 2} \\dfrac{x^2 - 4}{x - 2}$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "medium",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Прямая $x = a$, вблизи которой значения функции неограниченно растут, называется вертикальной ___.",
+        "hints": [],
+        "solution": "Термин.",
+        "accepted": ["асимптотой", "асимптота"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 3, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "k",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите $\\lim\\limits_{x \\to 0} \\dfrac{\\sin {{k}}x}{x}$.",
+        "hints": [],
+        "solution": "$\\dfrac{\\sin kx}{kx} \\cdot k$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [-2, 1, 2]
+        },
+        {
+          "name": "q",
+          "kind": "choice",
+          "values": [-2, -1, 1, 2]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "plot",
+        "x": [-6, 6],
+        "y": [-4.2, 4.2],
+        "functions": [
+          {
+            "expr": "1 / (x - p) + q"
+          }
+        ],
+        "axes": {
+          "x": "x",
+          "y": "y"
+        }
+      },
+      "answer": "q",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "По рисунку найдите уравнение горизонтальной асимптоты $y = c$; запишите $c$.",
+        "hints": [],
+        "solution": "К этой прямой график приближается при $x \\to \\pm\\infty$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 4, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "1 / (2 * a)",
+      "tolerance": {},
+      "decimals": 3
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите $\\lim\\limits_{x \\to {{a}}} \\dfrac{x - {{a}}}{x^2 - {{a}}^2}$ (до сотых).",
+        "hints": [],
+        "solution": "$\\dfrac{1}{x + {{a}}}$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "medium",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "x + 3",
+      "variables": ["x"],
+      "range": [4, 9]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Упростите $\\dfrac{x^2 - 9}{x - 3}$ при $x \\ne 3$.",
+        "hints": [],
+        "solution": "Разность квадратов."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [3, 5, 6]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [1, 2]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "s",
+          "expr": "a + b"
+        },
+        {
+          "name": "m",
+          "expr": "a * b"
+        }
+      ],
+      "answer": "a - b",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите $\\lim\\limits_{x \\to {{a}}} \\dfrac{x^2 - {{s}}x + {{m}}}{x - {{a}}}$.",
+        "hints": [],
+        "solution": "$(x - {{a}})(x - {{b}})$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [1, 2, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "1 / (2 * c)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите $\\lim\\limits_{x \\to 0} \\dfrac{\\sqrt{x + {{c}}^2} - {{c}}}{x}$ (до сотых).",
+        "hints": [],
+        "solution": "Умножьте на сопряжённое: $\\dfrac{1}{\\sqrt{x + {{c}}^2} + {{c}}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [3, 6]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [2, 4]
+        }
+      ],
+      "constraints": [],
+      "answer": "a / b",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите $\\lim\\limits_{x \\to \\infty} \\dfrac{ {{a}}x^3 + x}{ {{b}}x^3 - 2x^2}$.",
+        "hints": [],
+        "solution": "Старшие степени."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 3, 7]
+        }
+      ],
+      "constraints": [],
+      "answer": "k",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите $\\lim\\limits_{x \\to 0} \\dfrac{\\operatorname{tg} {{k}}x}{x}$.",
+        "hints": [],
+        "solution": "$\\operatorname{tg} kx \\sim kx$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * p",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "При каком $a$ функция $f(x) = \\dfrac{x^2 - {{p}}^2}{x - {{p}}}$ при $x \\ne {{p}}$ и $f({{p}}) = a$ непрерывна?",
+        "hints": [],
+        "solution": "Нужно $a = \\lim\\limits_{x \\to {{p}}} (x + {{p}})$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Функция $y = \\dfrac{x - 2}{x^2 - 4}$ в точке $x = 2$ имеет:",
+        "hints": [],
+        "solution": "После сокращения $\\dfrac{1}{x + 2}$ — конечный предел.",
+        "options": ["устранимый разрыв", "вертикальную асимптоту", "непрерывность", "скачок"]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [1, 4, 9]
+        }
+      ],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько вертикальных асимптот у $y = \\dfrac{1}{x^2 - {{c}}}$?",
+        "hints": [],
+        "solution": "$x = \\pm\\sqrt{ {{c}} }$.",
+        "options": ["2", "1", "0", "3"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения.",
+        "hints": [],
+        "solution": "Свойства непрерывных функций.",
+        "options": [
+          "Сумма непрерывных функций непрерывна",
+          "Многочлен непрерывен на всей прямой",
+          "Непрерывная на отрезке функция достигает наибольшего значения",
+          "Любая функция, определённая в точке, непрерывна в ней",
+          "Частное непрерывных функций всегда непрерывно"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие.",
+        "hints": [],
+        "solution": "Сокращения и замечательный предел.",
+        "options": [
+          "$\\lim\\limits_{x \\to 0} \\dfrac{\\sin 3x}{2x}$",
+          "$\\lim\\limits_{x \\to \\infty} \\dfrac{5x^2}{2x^2 + 1}$",
+          "$\\lim\\limits_{x \\to 4} \\dfrac{\\sqrt{x} - 2}{x - 4}$",
+          "$\\lim\\limits_{x \\to 1} \\dfrac{x^3 - 1}{x - 1}$"
+        ],
+        "matches": ["1,5", "2,5", "0,25", "3"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите шаги вычисления $\\lim\\limits_{x \\to a} \\dfrac{P(x)}{Q(x)}$, если получилось $\\dfrac{0}{0}$.",
+        "hints": [],
+        "solution": "Раскрытие неопределённости.",
+        "options": [
+          "подставить $x = a$ и получить $\\dfrac{0}{0}$",
+          "разложить числитель и знаменатель на множители",
+          "сократить на $(x - a)$",
+          "подставить $x = a$ снова"
+        ]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выражение вида $\\dfrac{0}{0}$ при вычислении предела называется ___.",
+        "hints": [],
+        "solution": "Термин.",
+        "accepted": [
+          "неопределённостью",
+          "неопределенностью",
+          "неопределённость",
+          "неопределенность"
+        ]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 4, 6, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "k / 2",
+      "tolerance": {},
+      "decimals": 1
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите $\\lim\\limits_{x \\to \\infty} \\left(\\sqrt{x^2 + {{k}}x} - x\\right)$.",
+        "hints": [],
+        "solution": "Сопряжённое: $\\dfrac{ {{k}}x}{\\sqrt{x^2 + {{k}}x} + x}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [-2, 1, 2]
+        },
+        {
+          "name": "q",
+          "kind": "choice",
+          "values": [-1, 1, 2]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "plot",
+        "x": [-6, 6],
+        "y": [-4.2, 4.2],
+        "functions": [
+          {
+            "expr": "1 / (x - p) + q"
+          }
+        ],
+        "axes": {
+          "x": "x",
+          "y": "y"
+        }
+      },
+      "answer": "p + q",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "По рисунку функции $y = \\dfrac{1}{x - p} + q$ найдите $p + q$.",
+        "hints": [],
+        "solution": "$x = p$ — вертикальная, $y = q$ — горизонтальная асимптота."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 4, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "k^2 / 2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите $\\lim\\limits_{x \\to 0} \\dfrac{1 - \\cos {{k}}x}{x^2}$.",
+        "hints": [],
+        "solution": "$1 - \\cos kx = 2\\sin^2\\dfrac{kx}{2}$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "x^2 + 2 * x + 4",
+      "variables": ["x"],
+      "range": [3, 9]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Упростите $\\dfrac{x^3 - 8}{x - 2}$ при $x \\ne 2$.",
+        "hints": [],
+        "solution": "Разность кубов."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [3, 5, 7, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "n",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите $\\lim\\limits_{x \\to 1} \\dfrac{x^{ {{n}} } - 1}{x - 1}$.",
+        "hints": [],
+        "solution": "$1 + x + \\dots + x^{n-1}$ при $x = 1$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 3, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "k",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите $\\lim\\limits_{x \\to 0} \\dfrac{e^{ {{k}}x} - 1}{x}$.",
+        "hints": [],
+        "solution": "$e^t - 1 \\sim t$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        }
+      ],
+      "constraints": [],
+      "answer": "e^k",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите $\\lim\\limits_{x \\to \\infty} \\left(1 + \\dfrac{1}{x}\\right)^{ {{k}}x}$ (до сотых).",
+        "hints": [],
+        "solution": "Второй замечательный предел: $e^{ {{k}} }$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 4, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "k",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите $\\lim\\limits_{x \\to 0} \\dfrac{\\ln(1 + {{k}}x)}{x}$.",
+        "hints": [],
+        "solution": "$\\ln(1 + t) \\sim t$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [1, 4, 9, 16]
+        }
+      ],
+      "constraints": [],
+      "answer": "1 / (2 * sqrt(a))",
+      "tolerance": {},
+      "decimals": 3
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите $\\lim\\limits_{x \\to {{a}}} \\dfrac{\\sqrt{x} - \\sqrt{ {{a}} }}{x - {{a}}}$ (до сотых).",
+        "hints": [],
+        "solution": "$\\dfrac{1}{\\sqrt{x} + \\sqrt{ {{a}} }}$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 3, 5]
+        }
+      ],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "При каком $a$ функция $f(x) = \\begin{cases} \\dfrac{\\sin {{k}}x}{x}, & x \\ne 0 \\\\ a, & x = 0 \\end{cases}$ непрерывна?",
+        "hints": [],
+        "solution": "Предел в нуле равен {{k}}.",
+        "options": ["$a = {{k}}$", "$a = 0$", "$a = 1$", "ни при каком"]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Функция $y = \\operatorname{sign} x$ в нуле имеет:",
+        "hints": [],
+        "solution": "Пределы слева и справа $-1$ и $1$.",
+        "options": [
+          "разрыв первого рода (скачок)",
+          "устранимый разрыв",
+          "разрыв второго рода",
+          "непрерывность"
+        ]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения.",
+        "hints": [],
+        "solution": "Теоремы о непрерывных функциях.",
+        "options": [
+          "Если $f$ непрерывна на $[a; b]$ и $f(a)f(b) < 0$, то у $f$ есть корень на $(a; b)$",
+          "Функция $y = x\\sin\\dfrac{1}{x}$ при $f(0) = 0$ непрерывна в нуле",
+          "Дифференцируемая функция непрерывна",
+          "Непрерывная функция дифференцируема",
+          "Функция $\\dfrac{1}{x}$ непрерывна на $[-1; 1]$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "hard",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие.",
+        "hints": [],
+        "solution": "Замечательные пределы.",
+        "options": [
+          "$\\lim\\limits_{x \\to 0} \\dfrac{e^x - 1}{x}$",
+          "$\\lim\\limits_{x \\to 0} \\dfrac{\\ln(1 + 3x)}{x}$",
+          "$\\lim\\limits_{x \\to 0} (1 + x)^{1/x}$",
+          "$\\lim\\limits_{x \\to 0} \\dfrac{1 - \\cos 2x}{x^2}$"
+        ],
+        "matches": ["1", "3", "$e$", "2"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "hard",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите пределы по возрастанию.",
+        "hints": [],
+        "solution": "0,5 < 1 < $e$ < 4.",
+        "options": [
+          "$\\lim\\limits_{x \\to 0} \\dfrac{\\sin x}{2x}$",
+          "$\\lim\\limits_{x \\to 0} \\dfrac{e^x - 1}{x}$",
+          "$\\lim\\limits_{x \\to \\infty} \\left(1 + \\dfrac{1}{x}\\right)^x$",
+          "$\\lim\\limits_{x \\to 1} \\dfrac{x^4 - 1}{x - 1}$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "hard",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Если $f$ непрерывна на $[a; b]$ и принимает на концах значения разных знаков, то на интервале $(a; b)$ у неё есть хотя бы один ___.",
+        "hints": [],
+        "solution": "Теорема Больцано — Коши.",
+        "accepted": ["корень", "нуль", "ноль"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [5, 7]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [1, 4, 9]
+        }
+      ],
+      "constraints": [],
+      "answer": "3",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько точек разрыва у функции $y = \\dfrac{x - {{a}}}{(x - {{a}})(x^2 - {{c}})}$?",
+        "hints": [],
+        "solution": "Знаменатель обращается в 0 при $x = {{a}}$ и $x = \\pm\\sqrt{ {{c}} }$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 3, 7]
+        }
+      ],
+      "constraints": [],
+      "answer": "k",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите $\\lim\\limits_{x \\to \\infty} x\\sin\\dfrac{ {{k}} }{x}$.",
+        "hints": [],
+        "solution": "Замена $t = \\dfrac{1}{x}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 5]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [4, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "a / b",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите $\\lim\\limits_{x \\to 0} \\dfrac{\\sin {{a}}x}{\\sin {{b}}x}$ (до сотых).",
+        "hints": [],
+        "solution": "$\\dfrac{ax}{bx}$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "hard",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "1 / (sqrt(x) + 2)",
+      "variables": ["x"],
+      "range": [0.5, 9]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Упростите $\\dfrac{\\sqrt{x} - 2}{x - 4}$ при $x \\ne 4$, $x \\ge 0$.",
+        "hints": [],
+        "solution": "Разность квадратов в знаменателе."
+      }
+    }
+  }
+]
