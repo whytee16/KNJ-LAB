@@ -1,0 +1,1356 @@
+[
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [30, 45, 70, 110, 125, 140]
+        }
+      ],
+      "constraints": [],
+      "answer": "180 - u",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Смежные углы: один равен {{u}}°. Найдите другой.",
+        "hints": [],
+        "solution": "Сумма смежных углов 180°."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [35, 50, 72, 118]
+        }
+      ],
+      "constraints": [],
+      "answer": "u",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Вертикальные углы: один равен {{u}}°. Найдите другой.",
+        "hints": [],
+        "solution": "Вертикальные углы равны."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [3, 5, 7]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [4, 6, 9]
+        }
+      ],
+      "constraints": [],
+      "answer": "a + b",
+      "tolerance": {},
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Точка $C$ лежит на отрезке $AB$, $AC = {{a}}$ см, $CB = {{b}}$ см. Найдите $AB$.",
+        "hints": [],
+        "solution": "$AB = AC + CB$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "l",
+          "kind": "choice",
+          "values": [12, 15, 20]
+        },
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [4, 5, 7]
+        }
+      ],
+      "constraints": [],
+      "answer": "l - a",
+      "tolerance": {},
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Точка $C$ лежит на отрезке $AB = {{l}}$ см, $AC = {{a}}$ см. Найдите $CB$.",
+        "hints": [],
+        "solution": "$CB = AB - AC$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [40, 65, 100]
+        }
+      ],
+      "constraints": [],
+      "answer": "180 - u",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Луч делит развёрнутый угол на два угла, один из которых {{u}}°. Найдите другой.",
+        "hints": [],
+        "solution": "Развёрнутый угол 180°."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Какой угол называется прямым?",
+        "hints": [],
+        "solution": "Определение.",
+        "options": ["90°", "180°", "меньше 90°", "больше 90°"]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Угол 135° является…",
+        "hints": [],
+        "solution": "$90° < 135° < 180°$.",
+        "options": ["тупым", "острым", "прямым", "развёрнутым"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Два угла, у которых одна сторона общая, а две другие образуют прямую, называются ___.",
+        "hints": [],
+        "solution": "Определение.",
+        "accepted": ["смежными", "смежные"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "easy",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: угол и вид.",
+        "hints": [],
+        "solution": "Классификация углов.",
+        "options": ["30°", "90°", "120°", "180°"],
+        "matches": ["острый", "прямой", "тупой", "развёрнутый"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения.",
+        "hints": [],
+        "solution": "Свойства углов.",
+        "options": [
+          "Вертикальные углы равны",
+          "Сумма смежных углов 180°",
+          "Развёрнутый угол равен 180°",
+          "Смежные углы всегда равны",
+          "Острый угол больше 90°"
+        ]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "easy",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите углы по возрастанию.",
+        "hints": [],
+        "solution": "40° < 90° < 150° < 180°.",
+        "options": ["острый 40°", "прямой", "тупой 150°", "развёрнутый"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [40, 55, 70, 120]
+        }
+      ],
+      "constraints": [],
+      "answer": "180 - u",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Две прямые пересекаются, один из углов равен {{u}}°. Найдите соседний с ним угол.",
+        "hints": [],
+        "solution": "Соседние углы смежные."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [3, 4.5, 7, 12]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * a",
+      "tolerance": {},
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Середина отрезка $AB$ — точка $M$, $AM = {{a}}$ см. Найдите $AB$.",
+        "hints": [],
+        "solution": "Середина делит отрезок пополам."
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Луч, делящий угол пополам, называется ___ угла.",
+        "hints": [],
+        "solution": "Определение.",
+        "accepted": ["биссектрисой", "биссектриса"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [40, 70, 90, 130]
+        }
+      ],
+      "constraints": [],
+      "answer": "u / 2",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Биссектриса делит угол {{u}}° на два угла. Найдите каждый.",
+        "hints": [],
+        "solution": "Пополам."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [20, 40, 50, 80]
+        }
+      ],
+      "constraints": [],
+      "answer": "(180 + d) / 2",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Один из смежных углов на {{d}}° больше другого. Найдите больший.",
+        "hints": [],
+        "solution": "$x + (x + {{d}}) = 180$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 3, 5, 8]
+        }
+      ],
+      "constraints": [],
+      "answer": "180 / (k + 1)",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Один из смежных углов в {{k}} раза больше другого. Найдите меньший.",
+        "hints": [],
+        "solution": "$x + {{k}}x = 180$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "s",
+          "kind": "choice",
+          "values": [80, 120, 150, 200]
+        }
+      ],
+      "constraints": [],
+      "answer": "s / 2",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сумма двух вертикальных углов {{s}}°. Найдите каждый.",
+        "hints": [],
+        "solution": "Вертикальные углы равны."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [35, 60, 110, 140]
+        }
+      ],
+      "constraints": [],
+      "answer": "max(u, 180 - u)",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "При пересечении двух прямых один из углов {{u}}°. Найдите наибольший из четырёх углов.",
+        "hints": [],
+        "solution": "Два угла по ${{u}}°$ и два по $180° - {{u}}°$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [4, 6, 10]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [8, 12, 14]
+        }
+      ],
+      "constraints": [],
+      "answer": "(a + b) / 2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Точки $A$, $B$, $C$ на прямой, $AB = {{a}}$, $BC = {{b}}$, точка $B$ между $A$ и $C$. Найдите расстояние между серединами $AB$ и $BC$.",
+        "hints": [],
+        "solution": "Половины отрезков складываются."
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения о двух пересекающихся прямых.",
+        "hints": [],
+        "solution": "Свойства.",
+        "options": [
+          "Образуется 4 угла",
+          "Противоположные углы равны",
+          "Соседние углы в сумме дают 180°",
+          "Все четыре угла всегда равны",
+          "Сумма всех углов 180°"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Угол между биссектрисами смежных углов равен…",
+        "hints": [],
+        "solution": "Половина от 180°.",
+        "options": ["90°", "180°", "45°", "зависит от углов"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "medium",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: угол и смежный с ним.",
+        "hints": [],
+        "solution": "Дополнение до 180°.",
+        "options": ["30°", "75°", "90°", "160°"],
+        "matches": ["150°", "105°", "90° (смежный)", "20°"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "medium",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Если два угла равны, то смежные с ними углы тоже ___.",
+        "hints": [],
+        "solution": "Следствие.",
+        "accepted": ["равны"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "medium",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию углы, смежные с данными.",
+        "hints": [],
+        "solution": "10° < 60° < 90° < 140°.",
+        "options": ["170°", "120°", "90°", "40°"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [55, 80, 125]
+        }
+      ],
+      "constraints": [],
+      "answer": "180 - u",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Угол между лучом и продолжением другой стороны угла {{u}}° — найдите его.",
+        "hints": [],
+        "solution": "Это смежный угол."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [40, 60, 70]
+        }
+      ],
+      "constraints": [],
+      "answer": "180",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Две прямые пересекаются, углы 1 и 2 — соседние, угол 1 равен {{u}}°. Найдите сумму угла 1 и угла, вертикального углу 2.",
+        "hints": [],
+        "solution": "Вертикальный углу 2 равен углу 2, а угол 1 + угол 2 = 180°."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько углов, меньших развёрнутого, образуют три луча с общим началом?",
+        "hints": [],
+        "solution": "Пары лучей: $C_3^2 = 3$.",
+        "options": ["3", "2", "6", "4"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [30, 45, 50]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [60, 70, 80]
+        }
+      ],
+      "constraints": [],
+      "answer": "180 - a - b",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Из точки на прямой проведены лучи, образующие углы {{a}}° и {{b}}° (по одну сторону, рядом). Найдите оставшийся угол до развёрнутого.",
+        "hints": [],
+        "solution": "Сумма всех углов 180°."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "medium",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "180 - x",
+      "variables": ["x"],
+      "range": [1, 179]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите угол, смежный с углом $x$ (в градусах, переменная x).",
+        "hints": [],
+        "solution": "Сумма смежных углов 180°."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [20, 40, 60]
+        }
+      ],
+      "constraints": [],
+      "answer": "(180 + d) / 4",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Разность двух смежных углов {{d}}°. Найдите угол между биссектрисой большего угла и общей стороной.",
+        "hints": [],
+        "solution": "Больший угол $(180 + {{d}})/2$, половина — $(180 + {{d}})/4$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [3, 5, 8]
+        }
+      ],
+      "constraints": [],
+      "answer": "360 / (k + 1)",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Один из углов, образованных при пересечении прямых, в {{k}} раза меньше суммы трёх остальных. Найдите его.",
+        "hints": [],
+        "solution": "$x + {{k}}x = 360$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "s",
+          "kind": "choice",
+          "values": [250, 280, 300]
+        }
+      ],
+      "constraints": [],
+      "answer": "360 - s",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сумма трёх углов из четырёх, образованных пересечением двух прямых, равна {{s}}°. Найдите четвёртый.",
+        "hints": [],
+        "solution": "Сумма всех четырёх 360°."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [12, 15, 20]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [5, 7, 9]
+        }
+      ],
+      "constraints": [],
+      "answer": "a - c",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Точки $A$, $B$, $C$ на прямой: $AB = {{a}}$, $AC = {{c}}$. Найдите $BC$, если $C$ лежит между $A$ и $B$.",
+        "hints": [],
+        "solution": "$BC = AB - AC$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [80, 100, 120]
+        },
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [20, 30, 40]
+        }
+      ],
+      "constraints": [],
+      "answer": "(u + d) / 2",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Угол $AOB = {{u}}°$, луч $OC$ внутри него, $\\angle AOC$ на {{d}}° больше $\\angle COB$. Найдите $\\angle AOC$.",
+        "hints": [],
+        "solution": "$x + (x - {{d}}) = {{u}}$."
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения.",
+        "hints": [],
+        "solution": "Свойства.",
+        "options": [
+          "Биссектрисы вертикальных углов лежат на одной прямой",
+          "Биссектрисы смежных углов перпендикулярны",
+          "Если угол прямой, смежный с ним тоже прямой",
+          "Вертикальные углы всегда смежные",
+          "Сумма трёх углов при пересечении двух прямых 180°"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько пар вертикальных углов образуют две пересекающиеся прямые?",
+        "hints": [],
+        "solution": "Две пары.",
+        "options": ["2", "1", "4", "6"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: условие и найденный угол.",
+        "hints": [],
+        "solution": "Составьте уравнения.",
+        "options": [
+          "Смежные: один в 2 раза больше",
+          "Смежные: разность 40°",
+          "Вертикальные: сумма 100°",
+          "Смежные: равны"
+        ],
+        "matches": ["60° (меньший)", "110° (больший)", "50°", "90°"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Две прямые, при пересечении образующие прямые углы, называются ___.",
+        "hints": [],
+        "solution": "Определение.",
+        "accepted": ["перпендикулярными", "перпендикулярные"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию меньший угол при пересечении прямых, если один из углов:",
+        "hints": [],
+        "solution": "10° < 30° < 50° < 80°.",
+        "options": ["170°", "30°", "130°", "80°"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [4, 5, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "n * (n - 1) / 2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько углов (меньших 180°) образуют {{n}} лучей с общим началом, никакие два из которых не лежат на одной прямой, если все углы между соседними лучами меньше 180°? Ответ — число пар лучей.",
+        "hints": [],
+        "solution": "Каждая пара лучей задаёт угол."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "l",
+          "kind": "choice",
+          "values": [12, 18, 30, 36]
+        }
+      ],
+      "constraints": [],
+      "answer": "l / 3",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Отрезок $AB = {{l}}$ разделён точками $C$ и $D$ в отношении $AC : CD : DB = 1 : 2 : 3$. Найдите $CD$.",
+        "hints": [],
+        "solution": "Всего 6 частей, $CD$ — 2 части."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Луч $OC$ — биссектриса угла $AOB = 100°$. Чему равен угол, смежный с $\\angle AOC$?",
+        "hints": [],
+        "solution": "$180° - 50°$.",
+        "options": ["130°", "50°", "80°", "100°"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [80, 120, 160]
+        }
+      ],
+      "constraints": [],
+      "answer": "3 * u / 4",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Угол $AOB = {{u}}°$, $OC$ — биссектриса, $OD$ — биссектриса $\\angle AOC$. Найдите $\\angle DOB$.",
+        "hints": [],
+        "solution": "$\\angle DOB = \\dfrac{u}{4} + \\dfrac{u}{2}$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "180 / (k + 1)",
+      "variables": ["k"],
+      "range": [1, 9]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Один из смежных углов в $k$ раз больше другого. Запишите меньший угол через $k$ (в градусах).",
+        "hints": [],
+        "solution": "$x + kx = 180$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [2, 3, 4, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "n * (n - 1)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько пар вертикальных углов образуют {{n}} прямых, пересекающихся в одной точке?",
+        "hints": [],
+        "solution": "Каждая пара прямых даёт 2 пары вертикальных углов."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [3, 4, 5, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "n * (n - 1) / 2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько точек пересечения могут иметь {{n}} прямых наибольшее число?",
+        "hints": [],
+        "solution": "Каждая пара прямых пересекается в одной точке."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [4, 5, 7, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "n * (n - 1) / 2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "На прямой отмечено {{n}} точек. Сколько отрезков с концами в этих точках?",
+        "hints": [],
+        "solution": "$C_n^2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [1, 2, 3, 4, 5, 7, 8]
+        }
+      ],
+      "constraints": [],
+      "answer": "min(30 * h, 360 - 30 * h)",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Угол между часовой и минутной стрелками в {{h}} ч 00 мин.",
+        "hints": [],
+        "solution": "Каждый час — 30°."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [1, 2, 3, 4, 9]
+        }
+      ],
+      "constraints": [],
+      "answer": "abs(30 * h + 15 - 180) <= 180 ? abs(30 * h + 15 - 180) : 360 - abs(30 * h + 15 - 180)",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Угол между стрелками часов в {{h}} ч 30 мин.",
+        "hints": [],
+        "solution": "Часовая стрелка сдвинулась на 15° за полчаса."
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения о $n$ прямых, проходящих через одну точку.",
+        "hints": [],
+        "solution": "Комбинаторика углов.",
+        "options": [
+          "Они образуют $2n$ углов (меньше развёрнутого, соседних)",
+          "Сумма этих соседних углов 360°",
+          "Пар вертикальных углов $n(n - 1)$",
+          "Все углы равны",
+          "Углов всегда 4"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Три прямые пересекаются в одной точке. Сколько образуется соседних углов?",
+        "hints": [],
+        "solution": "$2 \\cdot 3$.",
+        "options": ["6", "3", "4", "9"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "hard",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: время и угол между стрелками.",
+        "hints": [],
+        "solution": "По 30° за час.",
+        "options": ["3:00", "6:00", "1:00", "5:00"],
+        "matches": ["90°", "180°", "30°", "150°"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "hard",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Утверждение, принимаемое без доказательства, называется ___.",
+        "hints": [],
+        "solution": "Основы геометрии.",
+        "accepted": ["аксиомой", "аксиома"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "hard",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию угол между стрелками.",
+        "hints": [],
+        "solution": "0° < 30° < 60° < 120°.",
+        "options": ["12:00", "1:00", "2:00", "4:00"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "l",
+          "kind": "choice",
+          "values": [12, 20, 30]
+        },
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [3, 4, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "l - l / k",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Отрезок длиной {{l}} разделён на {{k}} равных частей. Найдите расстояние между серединами первой и последней части.",
+        "hints": [],
+        "solution": "От середины первой до середины последней — $l - \\dfrac{l}{k}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [90, 120, 150]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * u / 3",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Угол $AOB = {{u}}°$. Внутри проведены лучи $OC$ и $OD$, делящие его на три равных угла. Найдите угол между биссектрисами крайних углов.",
+        "hints": [],
+        "solution": "Каждый угол $u/3$; между биссектрисами $u/6 + u/3 + u/6$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько точек пересечения у трёх прямых, если две из них параллельны, а третья их пересекает?",
+        "hints": [],
+        "solution": "Параллельные не пересекаются; третья пересекает каждую.",
+        "options": ["2", "3", "1", "0"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "s",
+          "kind": "choice",
+          "values": [80, 100, 140, 200]
+        }
+      ],
+      "constraints": [],
+      "answer": "s / 2 <= 90 ? s / 2 : 180 - s / 2",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сумма двух углов, образованных при пересечении двух прямых, равна {{s}}°. Найдите меньший из четырёх углов (углы в сумме не смежные).",
+        "hints": [],
+        "solution": "Несмежные углы — вертикальные, они равны."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "hard",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "n * (n - 1) / 2",
+      "variables": ["n"],
+      "range": [2, 9]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите число отрезков с концами в $n$ точках на прямой (переменная n).",
+        "hints": [],
+        "solution": "$C_n^2$."
+      }
+    }
+  }
+]
