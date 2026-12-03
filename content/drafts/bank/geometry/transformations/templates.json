@@ -1,0 +1,1558 @@
+[
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [-4, -2, 1, 3, 5]
+        },
+        {
+          "name": "y",
+          "kind": "choice",
+          "values": [-3, -1, 2, 4]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "plot",
+        "x": [-7, 7],
+        "y": [-4.9, 4.9],
+        "points": [
+          {
+            "x": "x",
+            "y": "y",
+            "label": "A"
+          }
+        ],
+        "axes": {
+          "x": "x",
+          "y": "y"
+        }
+      },
+      "answer": "-y",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Точку $A({{x}};\\ {{y}})$ (см. рисунок) отразили относительно оси $Ox$. Найдите ординату образа.",
+        "hints": [],
+        "solution": "При симметрии относительно $Ox$ меняется знак $y$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [-4, -2, 1, 3, 5]
+        },
+        {
+          "name": "y",
+          "kind": "choice",
+          "values": [-3, -1, 2, 4]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "plot",
+        "x": [-7, 7],
+        "y": [-4.9, 4.9],
+        "points": [
+          {
+            "x": "x",
+            "y": "y",
+            "label": "A"
+          }
+        ],
+        "axes": {
+          "x": "x",
+          "y": "y"
+        }
+      },
+      "answer": "-x",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Точку $A({{x}};\\ {{y}})$ отразили относительно оси $Oy$. Найдите абсциссу образа.",
+        "hints": [],
+        "solution": "Меняется знак $x$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [-4, -2, 1, 3, 5]
+        },
+        {
+          "name": "y",
+          "kind": "choice",
+          "values": [-3, -1, 2, 4]
+        }
+      ],
+      "constraints": [],
+      "answer": "-x - y",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Точку $A({{x}};\\ {{y}})$ отразили относительно начала координат. Найдите сумму координат образа.",
+        "hints": [],
+        "solution": "Обе координаты меняют знак."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [-4, -2, 1, 3, 5]
+        },
+        {
+          "name": "y",
+          "kind": "choice",
+          "values": [-3, -1, 2, 4]
+        },
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [2, -3, 5]
+        },
+        {
+          "name": "q",
+          "kind": "choice",
+          "values": [1, 4]
+        }
+      ],
+      "constraints": [],
+      "answer": "x + p",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Точку $A({{x}};\\ {{y}})$ перенесли на вектор $({{p}};\\ {{q}})$. Найдите абсциссу образа.",
+        "hints": [],
+        "solution": "Прибавляем координаты вектора."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "4",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько осей симметрии у квадрата?",
+        "hints": [],
+        "solution": "Две диагонали и две средние линии."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Какое преобразование сохраняет расстояния между точками?",
+        "hints": [],
+        "solution": "Определение движения.",
+        "options": ["движение", "подобие с $k = 2$", "растяжение", "проекция"]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Какая фигура имеет центр симметрии?",
+        "hints": [],
+        "solution": "Точка пересечения диагоналей.",
+        "options": ["параллелограмм", "равнобедренный треугольник", "трапеция", "угол"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Преобразование плоскости, сохраняющее расстояния, называется ___.",
+        "hints": [],
+        "solution": "Определение.",
+        "accepted": ["движением", "движение"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "easy",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: фигура и число осей симметрии.",
+        "hints": [],
+        "solution": "Оси симметрии.",
+        "options": [
+          "квадрат",
+          "прямоугольник (не квадрат)",
+          "равносторонний треугольник",
+          "окружность"
+        ],
+        "matches": ["4", "2", "3", "бесконечно много"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите движения.",
+        "hints": [],
+        "solution": "Сохраняют расстояния.",
+        "options": [
+          "параллельный перенос",
+          "поворот",
+          "осевая симметрия",
+          "гомотетия с $k = 2$",
+          "растяжение вдоль оси"
+        ]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "easy",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию число осей симметрии.",
+        "hints": [],
+        "solution": "0 < 1 < 2 < 4.",
+        "options": [
+          "параллелограмм (общий)",
+          "равнобедренный треугольник",
+          "прямоугольник",
+          "квадрат"
+        ]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "1",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Поворот точки $(1;\\ 0)$ вокруг начала координат на 90° против часовой стрелки. Найдите ординату образа.",
+        "hints": [],
+        "solution": "Образ $(0;\\ 1)$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Какая буква имеет горизонтальную ось симметрии?",
+        "hints": [],
+        "solution": "Буква В симметрична относительно горизонтали.",
+        "options": ["В", "А", "Г", "Л"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Симметрия относительно точки называется ___ симметрией.",
+        "hints": [],
+        "solution": "Термин.",
+        "accepted": ["центральной"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [-4, -2, 1, 3, 5]
+        },
+        {
+          "name": "y",
+          "kind": "choice",
+          "values": [-3, -1, 2, 4]
+        }
+      ],
+      "constraints": [],
+      "answer": "y",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Точку $A({{x}};\\ {{y}})$ отразили относительно прямой $y = x$. Найдите абсциссу образа.",
+        "hints": [],
+        "solution": "Координаты меняются местами."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [-4, -2, 1, 3, 5]
+        },
+        {
+          "name": "y",
+          "kind": "choice",
+          "values": [-3, -1, 2, 4]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "plot",
+        "x": [-7, 7],
+        "y": [-4.9, 4.9],
+        "points": [
+          {
+            "x": "x",
+            "y": "y",
+            "label": "A"
+          }
+        ],
+        "axes": {
+          "x": "x",
+          "y": "y"
+        }
+      },
+      "answer": "-y",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Точку $A({{x}};\\ {{y}})$ повернули на 180° вокруг начала координат. Найдите ординату образа.",
+        "hints": [],
+        "solution": "Поворот на 180° — центральная симметрия."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [-4, -2, 1, 3, 5]
+        },
+        {
+          "name": "y",
+          "kind": "choice",
+          "values": [-3, -1, 2, 4]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "plot",
+        "x": [-7, 7],
+        "y": [-4.9, 4.9],
+        "points": [
+          {
+            "x": "x",
+            "y": "y",
+            "label": "A"
+          }
+        ],
+        "axes": {
+          "x": "x",
+          "y": "y"
+        }
+      },
+      "answer": "-y",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Точку $A({{x}};\\ {{y}})$ повернули на 90° против часовой стрелки вокруг начала координат. Найдите абсциссу образа.",
+        "hints": [],
+        "solution": "$(x;\\ y) \\to (-y;\\ x)$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [-4, -2, 1, 3, 5]
+        },
+        {
+          "name": "y",
+          "kind": "choice",
+          "values": [-3, -1, 2, 4]
+        }
+      ],
+      "constraints": [],
+      "answer": "y",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Точку $A({{x}};\\ {{y}})$ повернули на 90° по часовой стрелке. Найдите абсциссу образа.",
+        "hints": [],
+        "solution": "$(x;\\ y) \\to (y;\\ -x)$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [-4, -2, 1, 3, 5]
+        },
+        {
+          "name": "y",
+          "kind": "choice",
+          "values": [-3, -1, 2, 4]
+        },
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [1, 2, -1]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [0, 3]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * a - x",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Точку $A({{x}};\\ {{y}})$ отразили относительно точки $M({{a}};\\ {{b}})$. Найдите абсциссу образа.",
+        "hints": [],
+        "solution": "$M$ — середина $AA'$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [-4, -2, 1, 3, 5]
+        },
+        {
+          "name": "y",
+          "kind": "choice",
+          "values": [-3, -1, 2, 4]
+        },
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [1, 2, -2]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * a - x",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Точку $A({{x}};\\ {{y}})$ отразили относительно прямой $x = {{a}}$. Найдите абсциссу образа.",
+        "hints": [],
+        "solution": "Прямая — серединный перпендикуляр."
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения о движениях.",
+        "hints": [],
+        "solution": "Свойства.",
+        "options": [
+          "Движение переводит прямую в прямую",
+          "Движение сохраняет углы",
+          "Композиция двух движений — движение",
+          "Движение может изменить площадь",
+          "Движение переводит окружность в эллипс"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Какое движение задаётся формулами $x' = x + 3$, $y' = y - 2$?",
+        "hints": [],
+        "solution": "Сдвиг на вектор $(3;\\ -2)$.",
+        "options": ["параллельный перенос", "поворот", "осевая симметрия", "центральная симметрия"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "medium",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: преобразование и образ точки $(2;\\ 3)$.",
+        "hints": [],
+        "solution": "Формулы.",
+        "options": [
+          "симметрия относительно $Ox$",
+          "симметрия относительно $Oy$",
+          "центральная симметрия относительно $O$",
+          "симметрия относительно $y = x$"
+        ],
+        "matches": ["$(2;\\ -3)$", "$(-2;\\ 3)$", "$(-2;\\ -3)$", "$(3;\\ 2)$"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "medium",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Две фигуры, которые можно совместить движением, называются ___.",
+        "hints": [],
+        "solution": "Равенство фигур.",
+        "accepted": ["равными", "равные"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "medium",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию наименьший угол поворота, совмещающий фигуру с собой.",
+        "hints": [],
+        "solution": "60° < 90° < 120° < 180°.",
+        "options": ["правильный шестиугольник", "квадрат", "правильный треугольник", "отрезок"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [3, 4, 5, 6, 8]
+        }
+      ],
+      "constraints": [],
+      "answer": "360 / n",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Наименьший угол поворота, совмещающего правильный {{n}}-угольник с собой.",
+        "hints": [],
+        "solution": "$360° / n$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [-4, -2, 1, 3, 5]
+        },
+        {
+          "name": "y",
+          "kind": "choice",
+          "values": [-3, -1, 2, 4]
+        },
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [0, 2, 6]
+        },
+        {
+          "name": "q",
+          "kind": "choice",
+          "values": [-2, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "p - x",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Параллельный перенос переводит $A({{x}};\\ {{y}})$ в $B({{p}};\\ {{q}})$. Найдите абсциссу вектора переноса.",
+        "hints": [],
+        "solution": "$B - A$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Центральная симметрия — это поворот на…",
+        "hints": [],
+        "solution": "Каждая точка переходит в противоположную.",
+        "options": ["180°", "90°", "360°", "45°"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [5, 6, 8, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "n",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько осей симметрии у правильного {{n}}-угольника?",
+        "hints": [],
+        "solution": "У правильного $n$-угольника $n$ осей."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "medium",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "-y",
+      "variables": ["x", "y"],
+      "range": [1, 9]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите абсциссу образа точки $(x;\\ y)$ при повороте на 90° против часовой стрелки вокруг начала координат.",
+        "hints": [],
+        "solution": "$(x;\\ y) \\to (-y;\\ x)$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [-4, -2, 1, 3, 5]
+        },
+        {
+          "name": "y",
+          "kind": "choice",
+          "values": [-3, -1, 2, 4]
+        }
+      ],
+      "constraints": [],
+      "answer": "-x - y",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Точку $A({{x}};\\ {{y}})$ отразили относительно $Ox$, затем относительно $Oy$. Найдите сумму координат образа.",
+        "hints": [],
+        "solution": "Композиция двух симметрий — центральная симметрия."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [1, 2, 3, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * a",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Две последовательные симметрии относительно параллельных прямых $x = 0$ и $x = {{a}}$. На какое расстояние сдвинется точка?",
+        "hints": [],
+        "solution": "Композиция — перенос на удвоенное расстояние между прямыми."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [30, 45, 60]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * u",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Две симметрии относительно прямых, пересекающихся под углом {{u}}°. На какой угол поворачивается фигура?",
+        "hints": [],
+        "solution": "Композиция — поворот на удвоенный угол."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [1, 2, -3]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [3, -2, 4]
+        }
+      ],
+      "constraints": [],
+      "answer": "-b",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Окружность $(x - {{a}})^2 + (y - {{b}})^2 = 4$ отразили относительно $Ox$. Найдите ординату центра образа.",
+        "hints": [],
+        "solution": "Центр отражается."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, -1]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [1, 3]
+        },
+        {
+          "name": "q",
+          "kind": "choice",
+          "values": [2, -4, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "b + q",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Прямую $y = {{k}}x + {{b}}$ сдвинули на вектор $(0;\\ {{q}})$. Найдите свободный член новой прямой.",
+        "hints": [],
+        "solution": "Сдвиг вверх на ${{q}}$."
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения.",
+        "hints": [],
+        "solution": "Композиции движений.",
+        "options": [
+          "Композиция двух центральных симметрий — параллельный перенос",
+          "Композиция двух осевых симметрий с пересекающимися осями — поворот",
+          "Поворот на 360° — тождественное преобразование",
+          "Композиция двух переносов — поворот",
+          "Осевая симметрия сохраняет ориентацию"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Какое движение меняет ориентацию (обход вершин)?",
+        "hints": [],
+        "solution": "Зеркальное отражение.",
+        "options": ["осевая симметрия", "поворот", "параллельный перенос", "центральная симметрия"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: композиция и результат.",
+        "hints": [],
+        "solution": "Композиции.",
+        "options": [
+          "две симметрии относительно параллельных прямых",
+          "две симметрии относительно пересекающихся прямых",
+          "две центральные симметрии",
+          "два поворота вокруг одной точки"
+        ],
+        "matches": [
+          "параллельный перенос",
+          "поворот",
+          "параллельный перенос (две центральные)",
+          "поворот на сумму углов"
+        ]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Если фигура переходит в себя при повороте на угол $\\alpha$ вокруг точки, у неё есть ___ симметрия порядка $360°/\\alpha$.",
+        "hints": [],
+        "solution": "Термин.",
+        "accepted": ["поворотная"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию угол поворота — композиции симметрий с углом между осями:",
+        "hints": [],
+        "solution": "30° < 60° < 90° < 180°.",
+        "options": ["15°", "30°", "45°", "90°"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [-4, -2, 1, 3, 5]
+        },
+        {
+          "name": "y",
+          "kind": "choice",
+          "values": [-3, -1, 2, 4]
+        },
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [0, 2, 6]
+        },
+        {
+          "name": "q",
+          "kind": "choice",
+          "values": [-2, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "(x + p) / 2",
+      "tolerance": {},
+      "decimals": 1
+    },
+    "texts": {
+      "ru": {
+        "statement": "Точка $A({{x}};\\ {{y}})$, её образ при центральной симметрии $B({{p}};\\ {{q}})$. Найдите абсциссу центра (до десятых).",
+        "hints": [],
+        "solution": "Центр — середина $AB$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [-4, -2, 1, 3, 5]
+        },
+        {
+          "name": "y",
+          "kind": "choice",
+          "values": [-3, -1, 2, 4]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * abs(y)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите расстояние между точкой $A({{x}};\\ {{y}})$ и её образом при симметрии относительно $Ox$.",
+        "hints": [],
+        "solution": "Удвоенное расстояние до оси."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько центров симметрии может быть у ограниченной фигуры?",
+        "hints": [],
+        "solution": "Иначе фигура неограниченна.",
+        "options": ["не больше одного", "ровно два", "любое число", "всегда один"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [-4, -2, 1, 3, 5]
+        },
+        {
+          "name": "y",
+          "kind": "choice",
+          "values": [-3, -1, 2, 4]
+        },
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [1, 2]
+        }
+      ],
+      "constraints": [],
+      "answer": "a - y",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Точку $A({{x}};\\ {{y}})$ повернули на 90° против часовой стрелки вокруг $({{a}};\\ 0)$. Найдите абсциссу образа.",
+        "hints": [],
+        "solution": "Сдвигаем центр в начало координат, поворачиваем, возвращаем."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "6 - x",
+      "variables": ["x", "y"],
+      "range": [1, 9]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите абсциссу образа точки $(x;\\ y)$ при симметрии относительно прямой $x = 3$.",
+        "hints": [],
+        "solution": "$x' = 2 \\cdot 3 - x$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [-4, -2, 1, 3, 5]
+        },
+        {
+          "name": "y",
+          "kind": "choice",
+          "values": [-3, -1, 2, 4]
+        }
+      ],
+      "constraints": [],
+      "answer": "-y",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Точку $A({{x}};\\ {{y}})$ отразили относительно прямой $y = -x$. Найдите абсциссу образа.",
+        "hints": [],
+        "solution": "$(x;\\ y) \\to (-y;\\ -x)$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [2, 4]
+        },
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [4, 6, 8]
+        }
+      ],
+      "constraints": [],
+      "answer": "sqrt(d^2 + (a + b)^2)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите наименьшую сумму расстояний от точки на оси $Ox$ до $A(0;\\ {{a}})$ и $B({{d}};\\ {{b}})$ ($a, b > 0$) (до сотых).",
+        "hints": [],
+        "solution": "Отразите $A$ относительно $Ox$ (задача Герона)."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "sqrt(3)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Поворот на 60° вокруг начала координат переводит $(2;\\ 0)$ в точку. Найдите её ординату (до сотых).",
+        "hints": [],
+        "solution": "$(2\\cos 60°;\\ 2\\sin 60°)$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [90, 120, 200]
+        },
+        {
+          "name": "w",
+          "kind": "choice",
+          "values": [150, 180, 270]
+        }
+      ],
+      "constraints": [],
+      "answer": "mod(u + w, 360)",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Композиция поворотов на {{u}}° и {{w}}° вокруг одной точки. Найдите итоговый угол (от 0 до 360).",
+        "hints": [],
+        "solution": "Углы складываются."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько осей симметрии у фигуры, состоящей из двух равных непересекающихся окружностей?",
+        "hints": [],
+        "solution": "Линия центров и серединный перпендикуляр к ней."
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения.",
+        "hints": [],
+        "solution": "Теория движений.",
+        "options": [
+          "Любое движение плоскости — композиция не более трёх осевых симметрий",
+          "Движение, сохраняющее три неколлинеарные точки, тождественно",
+          "Поворот определяется центром и углом",
+          "Любые две равные фигуры совмещаются переносом",
+          "Гомотетия — движение"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Скользящая симметрия — это композиция…",
+        "hints": [],
+        "solution": "Определение.",
+        "options": [
+          "осевой симметрии и переноса вдоль оси",
+          "двух поворотов",
+          "двух переносов",
+          "поворота и гомотетии"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "hard",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: фигура и поворотная симметрия (наименьший угол).",
+        "hints": [],
+        "solution": "$360°/n$.",
+        "options": [
+          "правильный пятиугольник",
+          "квадрат",
+          "ромб (не квадрат)",
+          "правильный восьмиугольник"
+        ],
+        "matches": ["72°", "90°", "180°", "45°"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "hard",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Задача о кратчайшем пути через прямую, решаемая отражением точки, связана с именем ___.",
+        "hints": [],
+        "solution": "Задача Герона.",
+        "accepted": ["Герона"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "hard",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию число осей симметрии.",
+        "hints": [],
+        "solution": "2 < 3 < 5 < 6.",
+        "options": [
+          "ромб (не квадрат)",
+          "правильный треугольник",
+          "правильный пятиугольник",
+          "правильный шестиугольник"
+        ]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [-4, -2, 1, 3, 5]
+        },
+        {
+          "name": "y",
+          "kind": "choice",
+          "values": [-3, -1, 2, 4]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [1, 2, -1]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * b - y",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Точку $A({{x}};\\ {{y}})$ отразили относительно прямой $y = {{b}}$. Найдите ординату образа.",
+        "hints": [],
+        "solution": "Прямая — серединный перпендикуляр."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [40, 72, 90, 150]
+        }
+      ],
+      "constraints": [],
+      "answer": "360 / gcd(u, 360)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Точку поворачивают вокруг центра на {{u}}° снова и снова. После какого наименьшего числа поворотов она впервые вернётся на место?",
+        "hints": [],
+        "solution": "Нужно $k \\cdot {{u}}$ кратно 360°."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Какое движение не имеет неподвижных точек?",
+        "hints": [],
+        "solution": "Все точки сдвигаются.",
+        "options": [
+          "параллельный перенос на ненулевой вектор",
+          "поворот",
+          "осевая симметрия",
+          "центральная симметрия"
+        ]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [3, 4]
+        },
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [5, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "sqrt(d^2 + (a + b)^2)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите длину пути луча от $A(0;\\ {{a}})$ до $B({{d}};\\ {{b}})$ с отражением от оси $Ox$ (кратчайший; до сотых).",
+        "hints": [],
+        "solution": "Отражаем $B$ относительно $Ox$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "hard",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "2 * b - y",
+      "variables": ["x", "y", "b"],
+      "range": [1, 9]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите ординату образа точки $(x;\\ y)$ при симметрии относительно прямой $y = b$.",
+        "hints": [],
+        "solution": "Серединный перпендикуляр."
+      }
+    }
+  }
+]
