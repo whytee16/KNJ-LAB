@@ -1,0 +1,1563 @@
+[
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, -3, 5]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [1, -4, 7]
+        }
+      ],
+      "constraints": [],
+      "answer": "k",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Касательная к графику в точке $x_0$ имеет уравнение $y = {{k}}x + {{b}}$. Найдите $f'(x_0)$.",
+        "hints": [],
+        "solution": "Угловой коэффициент касательной равен $f'(x_0)$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [1, 2, -3, 4]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * x",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите угловой коэффициент касательной к $y = x^2$ в точке $x_0 = {{x}}$.",
+        "hints": [],
+        "solution": "$y' = 2x$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [1, 2, -1]
+        }
+      ],
+      "constraints": [],
+      "answer": "3 * x^2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите угловой коэффициент касательной к $y = x^3$ в точке $x_0 = {{x}}$.",
+        "hints": [],
+        "solution": "$y' = 3x^2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [3, 5, 8]
+        },
+        {
+          "name": "x0",
+          "kind": "choice",
+          "values": [2, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "v",
+      "tolerance": {},
+      "unit": "м/с"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Точка движется по закону $x(t) = {{v}}t + {{x0}}$ (м). Найдите скорость.",
+        "hints": [],
+        "solution": "$v = x'(t)$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [2, 3, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * t",
+      "tolerance": {},
+      "unit": "м/с"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Точка движется по закону $x(t) = t^2$ (м). Найдите скорость при $t = {{t}}$ с.",
+        "hints": [],
+        "solution": "$v = 2t$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Уравнение касательной к графику $f$ в точке $x_0$:",
+        "hints": [],
+        "solution": "Формула касательной.",
+        "options": [
+          "$y = f(x_0) + f'(x_0)(x - x_0)$",
+          "$y = f'(x_0)x$",
+          "$y = f(x_0)(x - x_0)$",
+          "$y = f(x) + x_0$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Производная скорости по времени — это:",
+        "hints": [],
+        "solution": "$a = v'(t)$.",
+        "options": ["ускорение", "путь", "координата", "импульс"]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Касательная горизонтальна, если:",
+        "hints": [],
+        "solution": "Угловой коэффициент 0.",
+        "options": ["$f'(x_0) = 0$", "$f(x_0) = 0$", "$f'(x_0) = 1$", "$x_0 = 0$"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Угловой коэффициент касательной к графику функции равен значению ___ в точке касания.",
+        "hints": [],
+        "solution": "Геометрический смысл.",
+        "accepted": ["производной"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "easy",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: величина и производная.",
+        "hints": [],
+        "solution": "Скорость изменения величины.",
+        "options": ["координата $x(t)$", "скорость $v(t)$", "заряд $q(t)$", "работа $A(t)$"],
+        "matches": ["скорость", "ускорение", "сила тока", "мощность"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения.",
+        "hints": [],
+        "solution": "Физический смысл.",
+        "options": [
+          "$v(t) = x'(t)$",
+          "$a(t) = v'(t)$",
+          "$I(t) = q'(t)$",
+          "$x(t) = v'(t)$",
+          "$a(t) = x'(t)$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "easy",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите шаги составления уравнения касательной.",
+        "hints": [],
+        "solution": "Алгоритм.",
+        "options": [
+          "найти $f(x_0)$",
+          "найти $f'(x)$",
+          "вычислить $f'(x_0)$",
+          "подставить в $y = f(x_0) + f'(x_0)(x - x_0)$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [-2, -1, 1, 2]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [-1, 0, 1]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "plot",
+        "x": [-4, 4],
+        "y": [-4, 12],
+        "functions": [
+          {
+            "expr": "x^2 + c"
+          },
+          {
+            "expr": "2 * p * (x - p) + p^2 + c"
+          }
+        ],
+        "points": [
+          {
+            "x": "p",
+            "y": "p^2 + c",
+            "label": "A"
+          }
+        ],
+        "axes": {
+          "x": "x",
+          "y": "y"
+        }
+      },
+      "answer": "p",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "По рисунку найдите абсциссу точки касания $A$.",
+        "hints": [],
+        "solution": "Отмеченная точка."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [-2, -1, 1, 2]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [-1, 0, 1]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "plot",
+        "x": [-4, 4],
+        "y": [-4, 12],
+        "functions": [
+          {
+            "expr": "x^2 + c"
+          },
+          {
+            "expr": "2 * p * (x - p) + p^2 + c"
+          }
+        ],
+        "points": [
+          {
+            "x": "p",
+            "y": "p^2 + c",
+            "label": "A"
+          }
+        ],
+        "axes": {
+          "x": "x",
+          "y": "y"
+        }
+      },
+      "answer": "2 * p",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "По рисунку найдите угловой коэффициент касательной к параболе $y = x^2 + c$ в точке $A$.",
+        "hints": [],
+        "solution": "$y' = 2x$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [1, 3]
+        },
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [2, 3]
+        }
+      ],
+      "constraints": [],
+      "answer": "x^2 + c",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите значение $f(x_0)$ для $f(x) = x^2 + {{c}}$, $x_0 = {{x}}$ — ординату точки касания.",
+        "hints": [],
+        "solution": "Подстановка."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [1, 2, 3, -2]
+        }
+      ],
+      "constraints": [],
+      "answer": "-p^2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Касательная к $y = x^2$ в точке $x_0 = {{p}}$ имеет вид $y = kx + b$. Найдите $b$.",
+        "hints": [],
+        "solution": "$y = {{p}}^2 + 2 \\cdot {{p}}(x - {{p}})$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [1, 4, -2]
+        }
+      ],
+      "constraints": [],
+      "answer": "c - p^2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Касательная к $y = x^2 + {{c}}$ в точке $x_0 = {{p}}$ имеет вид $y = kx + b$. Найдите $b$.",
+        "hints": [],
+        "solution": "$b = f(x_0) - f'(x_0)x_0$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [1, 2, -1]
+        }
+      ],
+      "constraints": [],
+      "answer": "-2 * p^3",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Касательная к $y = x^3$ в точке $x_0 = {{p}}$ имеет вид $y = kx + b$. Найдите $b$.",
+        "hints": [],
+        "solution": "$b = p^3 - 3p^2 \\cdot p$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [1, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * a",
+      "tolerance": {},
+      "unit": "м/с²"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Точка движется по закону $x(t) = {{a}}t^2 + {{b}}t$ (м). Найдите ускорение.",
+        "hints": [],
+        "solution": "$a = x''(t)$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        }
+      ],
+      "constraints": [],
+      "answer": "3 * t^2 - 2 * a * t",
+      "tolerance": {},
+      "unit": "м/с"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Точка движется по закону $x(t) = t^3 - {{a}}t^2$ (м). Найдите скорость при $t = {{t}}$ с.",
+        "hints": [],
+        "solution": "$v = 3t^2 - 2{{a}}t$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [1, 2, 5]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [4, 8, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "b / (2 * a)",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "с"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Тело движется по закону $x(t) = {{a}}t^2 - {{b}}t$. В какой момент оно остановится?",
+        "hints": [],
+        "solution": "$v = 2{{a}}t - {{b}} = 0$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Касательная к $y = x^2 - 4x$ горизонтальна в точке:",
+        "hints": [],
+        "solution": "$2x - 4 = 0$.",
+        "options": ["$x = 2$", "$x = 4$", "$x = 0$", "$x = -2$"]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Уравнение касательной к $y = x^2$ в точке $x_0 = 1$:",
+        "hints": [],
+        "solution": "$y = 1 + 2(x - 1)$.",
+        "options": ["$y = 2x - 1$", "$y = 2x + 1$", "$y = x + 1$", "$y = 2x$"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите прямые, параллельные касательной к $y = x^2$ в точке $x_0 = 2$.",
+        "hints": [],
+        "solution": "Угловой коэффициент 4.",
+        "options": ["$y = 4x$", "$y = 4x - 7$", "$y = 4x + 1$", "$y = 2x$", "$y = -4x$"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "medium",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: функция и угловой коэффициент касательной в точке $x_0 = 1$.",
+        "hints": [],
+        "solution": "$f'(1)$.",
+        "options": ["$x^2$", "$x^3$", "$\\sqrt{x}$", "$\\dfrac{1}{x}$"],
+        "matches": ["2", "3", "0,5", "−1"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "medium",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию угловые коэффициенты касательных к $y = x^2$ в точках:",
+        "hints": [],
+        "solution": "−6 < −2 < 0 < 4.",
+        "options": ["$x_0 = -3$", "$x_0 = -1$", "$x_0 = 0$", "$x_0 = 2$"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "medium",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Если $x(t)$ — координата, то $x''(t)$ — это ___.",
+        "hints": [],
+        "solution": "Вторая производная.",
+        "accepted": ["ускорение"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [-2, -1, 1, 2]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [-1, 0, 1]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "plot",
+        "x": [-4, 4],
+        "y": [-4, 12],
+        "functions": [
+          {
+            "expr": "x^2 + c"
+          },
+          {
+            "expr": "2 * p * (x - p) + p^2 + c"
+          }
+        ],
+        "points": [
+          {
+            "x": "p",
+            "y": "p^2 + c",
+            "label": "A"
+          }
+        ],
+        "axes": {
+          "x": "x",
+          "y": "y"
+        }
+      },
+      "answer": "c - p^2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "По рисунку касательной к параболе $y = x^2 + c$ найдите свободный член $b$ уравнения касательной $y = kx + b$.",
+        "hints": [],
+        "solution": "$b = f(p) - f'(p)p$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "plot",
+        "x": [0, 5],
+        "y": [0, 40],
+        "functions": [
+          {
+            "expr": "a * x^2 + b * x"
+          }
+        ],
+        "axes": {
+          "x": "t, с",
+          "y": "x, м"
+        }
+      },
+      "answer": "4 * a + b",
+      "tolerance": {},
+      "unit": "м/с"
+    },
+    "texts": {
+      "ru": {
+        "statement": "По графику закона движения $x(t) = a t^2 + b t$ найдите скорость в момент $t = 2$ с, если $a = {{a}}$, $b = {{b}}$.",
+        "hints": [],
+        "solution": "$v = 2at + b$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "medium",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "6 * x - 9",
+      "variables": ["x"],
+      "range": [1, 9]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите уравнение касательной к $y = x^2$ в точке $x_0 = 3$ (правую часть).",
+        "hints": [],
+        "solution": "$y = 9 + 6(x - 3)$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 4]
+        },
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 6, 8]
+        }
+      ],
+      "constraints": [],
+      "answer": "(k + a) / 2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите абсциссу точки, в которой касательная к $y = x^2 - {{a}}x$ параллельна прямой $y = {{k}}x$.",
+        "hints": [],
+        "solution": "$2x - {{a}} = {{k}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [2, 3, -4]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [5, 7]
+        }
+      ],
+      "constraints": [],
+      "answer": "c - 1",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Касательная к $y = x^2 + {{b}}x + {{c}}$ в точке $x_0 = 1$ имеет вид $y = kx + m$. Найдите $m$.",
+        "hints": [],
+        "solution": "$m = f(1) - f'(1) = 1 + b + c - (2 + b)$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "45",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите угол (в градусах) между касательной к $y = \\dfrac{x^2}{2}$ в точке $x_0 = 1$ и осью $Ox$.",
+        "hints": [],
+        "solution": "$\\operatorname{tg}\\alpha = f'(1) = 1$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [2, 3, 4, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "p / 2",
+      "tolerance": {},
+      "decimals": 1
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите точку пересечения касательной к $y = x^2$ в точке $x_0 = {{p}}$ с осью $Ox$.",
+        "hints": [],
+        "solution": "$y = 2{{p}}x - {{p}}^2 = 0$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        }
+      ],
+      "constraints": [],
+      "answer": "a",
+      "tolerance": {},
+      "unit": "с"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Точка движется по закону $x(t) = \\dfrac{t^3}{3} - {{a}}t^2 + 5t$. В какой момент ускорение равно нулю?",
+        "hints": [],
+        "solution": "$a(t) = 2t - 2{{a}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "a",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Тело движется по закону $x(t) = {{a}}\\sin t$. Найдите скорость при $t = 0$.",
+        "hints": [],
+        "solution": "$v = {{a}}\\cos t$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Касательная к $y = \\sqrt{x}$ в точке $x_0 = 4$:",
+        "hints": [],
+        "solution": "$y = 2 + \\dfrac{1}{4}(x - 4)$.",
+        "options": [
+          "$y = \\dfrac{x}{4} + 1$",
+          "$y = \\dfrac{x}{2} + 1$",
+          "$y = \\dfrac{x}{4} + 2$",
+          "$y = 4x - 14$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько касательных к $y = x^3 - 3x$ горизонтальны?",
+        "hints": [],
+        "solution": "$3x^2 - 3 = 0$.",
+        "options": ["2", "1", "0", "3"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения о касательной к $y = x^2$ в точке $x_0 = -1$.",
+        "hints": [],
+        "solution": "$y = 1 - 2(x + 1)$.",
+        "options": [
+          "угловой коэффициент равен $-2$",
+          "проходит через точку $(-1; 1)$",
+          "уравнение $y = -2x - 1$",
+          "горизонтальна",
+          "проходит через начало координат"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: закон движения и скорость при $t = 1$.",
+        "hints": [],
+        "solution": "$v = x'(1)$.",
+        "options": ["$x = t^2$", "$x = 3t^3$", "$x = 5t - t^2$", "$x = \\sqrt{t}$"],
+        "matches": ["2", "9", "3", "0,5"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию моменты остановки тела $x(t) = at^2 - bt$.",
+        "hints": [],
+        "solution": "$t = \\dfrac{b}{2a}$: 0,5 < 1,5 < 2 < 3.",
+        "options": ["$a = 2$, $b = 2$", "$a = 1$, $b = 3$", "$a = 1$, $b = 4$", "$a = 1$, $b = 6$"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Скорость изменения величины в момент времени — это её ___ по времени.",
+        "hints": [],
+        "solution": "Физический смысл.",
+        "accepted": ["производная"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [-2, -1, 1, 2]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [0, 1, 2]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "plot",
+        "x": [-4, 4],
+        "y": [-4, 12],
+        "functions": [
+          {
+            "expr": "x^2 + c"
+          },
+          {
+            "expr": "2 * p * (x - p) + p^2 + c"
+          }
+        ],
+        "points": [
+          {
+            "x": "p",
+            "y": "p^2 + c",
+            "label": "A"
+          }
+        ],
+        "axes": {
+          "x": "x",
+          "y": "y"
+        }
+      },
+      "answer": "c - p^2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "По рисунку найдите ординату точки пересечения касательной с осью $Oy$ (касательная к $y = x^2 + c$ в точке $A$).",
+        "hints": [],
+        "solution": "Свободный член уравнения касательной."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [9, 13]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "plot",
+        "x": [0, 5],
+        "y": [0, 40],
+        "functions": [
+          {
+            "expr": "a * x^2 + b * x"
+          }
+        ],
+        "axes": {
+          "x": "t, с",
+          "y": "x, м"
+        }
+      },
+      "answer": "(v - b) / (2 * a)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "с"
+    },
+    "texts": {
+      "ru": {
+        "statement": "По графику закона движения $x(t) = at^2 + bt$ при $a = {{a}}$, $b = {{b}}$ найдите момент, когда скорость равна {{v}} м/с.",
+        "hints": [],
+        "solution": "$2at + b = v$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "3 * x - 2",
+      "variables": ["x"],
+      "range": [1, 9]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите уравнение касательной к $y = x^3$ в точке $x_0 = 1$ (правую часть).",
+        "hints": [],
+        "solution": "$y = 1 + 3(x - 1)$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "q",
+          "kind": "choice",
+          "values": [1, 4, 9]
+        }
+      ],
+      "constraints": [],
+      "answer": "sqrt(q)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Из точки $(0; -{{q}})$ к параболе $y = x^2$ проведены касательные. Найдите положительную абсциссу точки касания.",
+        "hints": [],
+        "solution": "$-{{q}} = x_0^2 - 2x_0^2$, $x_0^2 = {{q}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 4, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "-k^2 / 4",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "При каком $b$ прямая $y = {{k}}x + b$ касается параболы $y = x^2$?",
+        "hints": [],
+        "solution": "$2x_0 = {{k}}$, $b = x_0^2 - {{k}}x_0$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        }
+      ],
+      "constraints": [],
+      "answer": "2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите площадь треугольника, образованного касательной к $y = \\dfrac{1}{x}$ в точке $x_0 = {{p}}$ и осями координат.",
+        "hints": [],
+        "solution": "Площадь всегда равна 2."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "2 - 2 * log(2)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "При каком $a$ прямая $y = 2x + a$ касается графика $y = e^x$? Ответ до сотых.",
+        "hints": [],
+        "solution": "$e^{x_0} = 2$, $x_0 = \\ln 2$, $a = 2 - 2\\ln 2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [5, 9]
+        }
+      ],
+      "constraints": [],
+      "answer": "(b - a) / 2",
+      "tolerance": {},
+      "unit": "с"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Две материальные точки движутся по законам $x_1 = t^2 + {{a}}t$ и $x_2 = {{b}}t$. В какой момент их скорости равны?",
+        "hints": [],
+        "solution": "$2t + {{a}} = {{b}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [2, 3]
+        },
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [1, 2]
+        }
+      ],
+      "constraints": [],
+      "answer": "m * 6 * t",
+      "tolerance": {},
+      "unit": "Н"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Тело массой {{m}} кг движется по закону $x(t) = t^3 - t$ (м). Найдите силу при $t = {{t}}$ с.",
+        "hints": [],
+        "solution": "$F = ma = m \\cdot 6t$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Касательная к $y = \\ln x$ проходит через начало координат в точке:",
+        "hints": [],
+        "solution": "$0 = \\ln x_0 - 1$.",
+        "options": ["$x_0 = e$", "$x_0 = 1$", "$x_0 = \\dfrac{1}{e}$", "$x_0 = e^2$"]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Под каким углом к оси $Ox$ касательная к $y = \\sin x$ в точке $x_0 = 0$?",
+        "hints": [],
+        "solution": "$\\operatorname{tg}\\alpha = \\cos 0 = 1$.",
+        "options": ["45°", "30°", "60°", "0°"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите прямые, касающиеся параболы $y = x^2$.",
+        "hints": [],
+        "solution": "Уравнение $x^2 = kx + b$ должно иметь один корень.",
+        "options": ["$y = 2x - 1$", "$y = -4x - 4$", "$y = 0$", "$y = 2x$", "$y = x + 1$"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "hard",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: функция и уравнение касательной в $x_0 = 0$.",
+        "hints": [],
+        "solution": "Табличные производные в нуле.",
+        "options": ["$e^x$", "$\\sin x$", "$\\cos x$", "$\\operatorname{tg} x + 2$"],
+        "matches": ["$y = x + 1$", "$y = x$", "$y = 1$", "$y = x + 2$"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "hard",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию углы наклона касательных к $y = x^3$ в точках:",
+        "hints": [],
+        "solution": "Угловые коэффициенты 0 < 1 < 3 < 12.",
+        "options": ["$x_0 = 0$", "$x_0 = \\dfrac{1}{\\sqrt{3}}$", "$x_0 = 1$", "$x_0 = 2$"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "hard",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Мгновенная скорость — это предел средней скорости при $\\Delta t \\to ___$ (впишите число).",
+        "hints": [],
+        "solution": "Определение.",
+        "accepted": ["0"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [-2, 2, 1]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [-1, 0, 1]
+        }
+      ],
+      "constraints": ["p != 0"],
+      "figure": {
+        "kind": "plot",
+        "x": [-4, 4],
+        "y": [-4, 12],
+        "functions": [
+          {
+            "expr": "x^2 + c"
+          },
+          {
+            "expr": "2 * p * (x - p) + p^2 + c"
+          }
+        ],
+        "points": [
+          {
+            "x": "p",
+            "y": "p^2 + c",
+            "label": "A"
+          }
+        ],
+        "axes": {
+          "x": "x",
+          "y": "y"
+        }
+      },
+      "answer": "(p^2 - c) / (2 * p)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "По рисунку найдите абсциссу точки пересечения касательной с осью $Ox$ (касательная к $y = x^2 + c$ в точке $A$, $p \\ne 0$).",
+        "hints": [],
+        "solution": "$0 = 2px + c - p^2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [1, 2]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "plot",
+        "x": [0, 5],
+        "y": [0, 40],
+        "functions": [
+          {
+            "expr": "a * x^2 + b * x"
+          }
+        ],
+        "axes": {
+          "x": "t, с",
+          "y": "x, м"
+        }
+      },
+      "answer": "4 * a + b",
+      "tolerance": {},
+      "unit": "м/с"
+    },
+    "texts": {
+      "ru": {
+        "statement": "По графику закона движения $x(t) = at^2 + bt$ при $a = {{a}}$, $b = {{b}}$ найдите среднюю скорость за первые 4 с.",
+        "hints": [],
+        "solution": "$\\dfrac{x(4) - x(0)}{4} = 4a + b$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "hard",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "x + 1",
+      "variables": ["x"],
+      "range": [1, 9]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите уравнение касательной к $y = e^x$ в точке $x_0 = 0$ (правую часть).",
+        "hints": [],
+        "solution": "$y = 1 + 1 \\cdot (x - 0)$."
+      }
+    }
+  }
+]
