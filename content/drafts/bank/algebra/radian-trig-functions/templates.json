@@ -1,0 +1,1348 @@
+[
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [30, 45, 60, 90, 120, 135, 150, 180, 210, 270, 300]
+        }
+      ],
+      "constraints": [],
+      "answer": "a / 180",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Переведите {{a}}° в радианы. Запишите коэффициент при $\\pi$ (до сотых).",
+        "hints": [],
+        "solution": "$\\alpha = \\dfrac{\\pi a}{180}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [1, 2, 3, 5]
+        },
+        {
+          "name": "q",
+          "kind": "choice",
+          "values": [3, 4, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "180 * p / q",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Переведите $\\dfrac{ {{p}}\\pi}{ {{q}} }$ в градусы.",
+        "hints": [],
+        "solution": "$\\pi = 180°$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 3, 4, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "sin(pi / k)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Вычислите $\\sin\\dfrac{\\pi}{ {{k}} }$ (до сотых).",
+        "hints": [],
+        "solution": "Табличное значение."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 3, 4, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "cos(pi / k)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Вычислите $\\cos\\dfrac{\\pi}{ {{k}} }$ (до сотых).",
+        "hints": [],
+        "solution": "Табличное значение."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [30, 45, 60, 90, 120, 135, 150, 180, 210, 270, 300]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "plot",
+        "x": [-2.1, 2.1],
+        "y": [-1.47, 1.47],
+        "functions": [
+          {
+            "expr": "sqrt(1 - x^2)"
+          },
+          {
+            "expr": "-sqrt(1 - x^2)"
+          }
+        ],
+        "lines": [
+          {
+            "points": [
+              [0, 0],
+              ["cos(a * pi / 180)", "sin(a * pi / 180)"]
+            ]
+          }
+        ],
+        "points": [
+          {
+            "x": "cos(a * pi / 180)",
+            "y": "sin(a * pi / 180)",
+            "label": "P"
+          }
+        ],
+        "axes": {
+          "x": "x",
+          "y": "y"
+        }
+      },
+      "answer": "sin(a * pi / 180)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "По рисунку угол $\\alpha = {{a}}°$. Найдите ординату точки $P$ (до сотых).",
+        "hints": [],
+        "solution": "Ордината — синус."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Чему равен $\\pi$ радиан в градусах?",
+        "hints": [],
+        "solution": "Определение.",
+        "options": ["180°", "360°", "90°", "57°"]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "В какой четверти угол $\\dfrac{5\\pi}{6}$?",
+        "hints": [],
+        "solution": "150°.",
+        "options": ["II", "I", "III", "IV"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Угол, опирающийся на дугу, равную радиусу, называется ___.",
+        "hints": [],
+        "solution": "Определение.",
+        "accepted": ["радианом", "радиан"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "easy",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: радианы и градусы.",
+        "hints": [],
+        "solution": "Перевод.",
+        "options": ["$\\dfrac{\\pi}{6}$", "$\\dfrac{\\pi}{2}$", "$\\pi$", "$\\dfrac{3\\pi}{2}$"],
+        "matches": ["30°", "90°", "180°", "270°"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные равенства.",
+        "hints": [],
+        "solution": "Значения.",
+        "options": [
+          "$\\sin\\dfrac{\\pi}{2} = 1$",
+          "$\\cos\\pi = -1$",
+          "$\\operatorname{tg}\\dfrac{\\pi}{4} = 1$",
+          "$\\sin\\pi = 1$",
+          "$\\cos 0 = 0$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "easy",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию углы.",
+        "hints": [],
+        "solution": "0,52 < 1 < 1,57 < 2.",
+        "options": ["$\\dfrac{\\pi}{6}$", "1 рад", "$\\dfrac{\\pi}{2}$", "2 рад"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "57",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько градусов в 1 радиане (до целых)?",
+        "hints": [],
+        "solution": "$180/\\pi \\approx 57{,}3$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Знак $\\cos\\dfrac{4\\pi}{3}$:",
+        "hints": [],
+        "solution": "III четверть.",
+        "options": ["−", "+", "0", "не определён"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Длина дуги единичной окружности равна величине центрального угла в ___.",
+        "hints": [],
+        "solution": "Связь.",
+        "accepted": ["радианах"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [30, 45, 60, 90, 120, 135, 150, 180, 210, 270, 300]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "plot",
+        "x": [-2.1, 2.1],
+        "y": [-1.47, 1.47],
+        "functions": [
+          {
+            "expr": "sqrt(1 - x^2)"
+          },
+          {
+            "expr": "-sqrt(1 - x^2)"
+          }
+        ],
+        "lines": [
+          {
+            "points": [
+              [0, 0],
+              ["cos(a * pi / 180)", "sin(a * pi / 180)"]
+            ]
+          }
+        ],
+        "points": [
+          {
+            "x": "cos(a * pi / 180)",
+            "y": "sin(a * pi / 180)",
+            "label": "P"
+          }
+        ],
+        "axes": {
+          "x": "x",
+          "y": "y"
+        }
+      },
+      "answer": "cos(a * pi / 180)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "По рисунку угол $\\alpha = {{a}}°$. Найдите абсциссу точки $P$ (до сотых).",
+        "hints": [],
+        "solution": "Абсцисса — косинус."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "-0.5",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Вычислите $\\sin\\dfrac{7\\pi}{6}$.",
+        "hints": [],
+        "solution": "$\\sin(\\pi + \\pi/6) = -\\sin\\dfrac{\\pi}{6}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "0.5",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Вычислите $\\cos\\dfrac{5\\pi}{3}$.",
+        "hints": [],
+        "solution": "$\\cos(2\\pi - \\pi/3)$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "-1",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Вычислите $\\operatorname{tg}\\dfrac{3\\pi}{4}$.",
+        "hints": [],
+        "solution": "II четверть."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 3, 4, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "-sin(pi / k)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Вычислите $\\sin\\left(-\\dfrac{\\pi}{ {{k}} }\\right)$ (до сотых).",
+        "hints": [],
+        "solution": "Синус нечётный."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [2, 3, 5]
+        },
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [0.5, 1, 2, 3]
+        }
+      ],
+      "constraints": [],
+      "answer": "r * t",
+      "tolerance": {},
+      "decimals": 1
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите длину дуги окружности радиуса {{r}} с центральным углом {{t}} рад.",
+        "hints": [],
+        "solution": "$l = r\\alpha$."
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения.",
+        "hints": [],
+        "solution": "Свойства.",
+        "options": [
+          "$\\sin(-x) = -\\sin x$",
+          "$\\cos(-x) = \\cos x$",
+          "$\\sin(x + 2\\pi) = \\sin x$",
+          "$\\cos(x + \\pi) = \\cos x$",
+          "$\\operatorname{tg}(x + \\pi) = -\\operatorname{tg} x$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Наименьший положительный период $\\operatorname{tg} x$:",
+        "hints": [],
+        "solution": "Свойство.",
+        "options": ["$\\pi$", "$2\\pi$", "$\\dfrac{\\pi}{2}$", "$4\\pi$"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "medium",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие.",
+        "hints": [],
+        "solution": "Значения.",
+        "options": [
+          "$\\sin\\dfrac{3\\pi}{2}$",
+          "$\\cos\\dfrac{2\\pi}{3}$",
+          "$\\operatorname{tg}\\dfrac{\\pi}{3}$",
+          "$\\cos 2\\pi$"
+        ],
+        "matches": ["−1", "−0,5", "$\\sqrt3$", "1"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "medium",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Функция $\\cos x$ — ___ функция (симметрична относительно оси $Oy$).",
+        "hints": [],
+        "solution": "Свойство.",
+        "accepted": ["чётная"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "medium",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию.",
+        "hints": [],
+        "solution": "−1 < −0,5 < 0,5 < 1.",
+        "options": [
+          "$\\sin\\dfrac{3\\pi}{2}$",
+          "$\\cos\\dfrac{2\\pi}{3}$",
+          "$\\sin\\dfrac{\\pi}{6}$",
+          "$\\cos 0$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [2, 4, 6]
+        },
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [0.5, 1, 2]
+        }
+      ],
+      "constraints": [],
+      "answer": "r^2 * t / 2",
+      "tolerance": {},
+      "decimals": 1
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите площадь сектора радиуса {{r}} с углом {{t}} рад.",
+        "hints": [],
+        "solution": "$S = \\dfrac{r^2\\alpha}{2}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "1",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Вычислите $\\sin^2\\dfrac{\\pi}{8} + \\cos^2\\dfrac{\\pi}{8}$.",
+        "hints": [],
+        "solution": "Основное тождество."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Какой знак у $\\sin 2$ (2 радиана)?",
+        "hints": [],
+        "solution": "$2 \\in (\\pi/2;\\ \\pi)$ — II четверть.",
+        "options": ["+", "−", "0", "не определён"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "s",
+          "kind": "choice",
+          "values": [0.6, 0.8, 0.28]
+        }
+      ],
+      "constraints": [],
+      "answer": "-sqrt(1 - s^2)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите $\\cos\\alpha$, если $\\sin\\alpha = {{s}}$, $\\alpha \\in \\left(\\dfrac{\\pi}{2};\\ \\pi\\right)$.",
+        "hints": [],
+        "solution": "II четверть."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "medium",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "pi * x / 180",
+      "variables": ["x"],
+      "range": [1, 9]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите перевод $x$ градусов в радианы (через pi).",
+        "hints": [],
+        "solution": "Формула."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "0.5",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Вычислите $\\sin\\dfrac{25\\pi}{6}$.",
+        "hints": [],
+        "solution": "$\\dfrac{25\\pi}{6} = 4\\pi + \\dfrac{\\pi}{6}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "0.5",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Вычислите $\\cos\\left(-\\dfrac{17\\pi}{3}\\right)$.",
+        "hints": [],
+        "solution": "$-\\dfrac{17\\pi}{3} + 6\\pi = \\dfrac{\\pi}{3}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "1",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Вычислите $\\operatorname{tg}\\dfrac{13\\pi}{4}$.",
+        "hints": [],
+        "solution": "Период $\\pi$: $\\dfrac{13\\pi}{4} - 3\\pi = \\dfrac{\\pi}{4}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [-0.6, -0.8]
+        }
+      ],
+      "constraints": [],
+      "answer": "sqrt(1 - c^2) / abs(c)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите $\\operatorname{tg}\\alpha$, если $\\cos\\alpha = {{c}}$, $\\alpha \\in \\left(\\pi;\\ \\dfrac{3\\pi}{2}\\right)$.",
+        "hints": [],
+        "solution": "В III четверти тангенс положителен."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, -3, 4]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [1, -2]
+        }
+      ],
+      "constraints": [],
+      "answer": "abs(a) + b",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите наибольшее значение $ {{a}}\\cos x + {{b}}$.",
+        "hints": [],
+        "solution": "$|\\cos x| \\le 1$."
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения о функции $y = \\sin x$.",
+        "hints": [],
+        "solution": "Свойства.",
+        "options": [
+          "Область значений $[-1;\\ 1]$",
+          "Нечётная",
+          "Период $2\\pi$",
+          "Возрастает на $[0;\\ \\pi]$",
+          "Чётная"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сравните $\\sin 1$ и $\\sin 2$.",
+        "hints": [],
+        "solution": "$\\sin 2 = \\sin(\\pi - 2) \\approx \\sin 1{,}14 > \\sin 1$.",
+        "options": ["$\\sin 2 > \\sin 1$", "$\\sin 1 > \\sin 2$", "равны", "нельзя сравнить"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: функция и область значений.",
+        "hints": [],
+        "solution": "Ограниченность.",
+        "options": ["$2\\sin x$", "$\\sin x + 3$", "$-\\cos x$", "$\\sin^2 x$"],
+        "matches": ["$[-2;\\ 2]$", "$[2;\\ 4]$", "$[-1;\\ 1]$", "$[0;\\ 1]$"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Число $T$, для которого $f(x + T) = f(x)$ при всех $x$, называют ___ функции.",
+        "hints": [],
+        "solution": "Определение.",
+        "accepted": ["периодом"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию.",
+        "hints": [],
+        "solution": "Косинус убывает на $[0;\\ \\pi]$.",
+        "options": ["$\\cos 3$", "$\\cos 2$", "$\\cos 1$", "$\\cos 0$"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 3, 4, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 / k",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите наименьший положительный период функции $y = \\sin({{k}}x)$ (коэффициент при $\\pi$, до сотых).",
+        "hints": [],
+        "solution": "$T = \\dfrac{2\\pi}{k}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "0.25",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Вычислите $\\sin\\dfrac{\\pi}{12}\\cos\\dfrac{\\pi}{12}$.",
+        "hints": [],
+        "solution": "$\\dfrac{1}{2}\\sin\\dfrac{\\pi}{6}$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Какая функция нечётная?",
+        "hints": [],
+        "solution": "$\\operatorname{tg}(-x) = -\\operatorname{tg} x$.",
+        "options": ["$\\operatorname{tg} x$", "$\\cos x$", "$\\cos x + 1$", "$\\sin^2 x$"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        }
+      ],
+      "constraints": [],
+      "answer": "1 - a",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите наименьшее значение $\\sin^2 x - {{a}}\\sin x$, если $ {{a}} \\ge 2$.",
+        "hints": [],
+        "solution": "При $\\sin x = 1$ (вершина параболы правее отрезка)."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "2 * pi / k",
+      "variables": ["k"],
+      "range": [1, 9]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите период функции $\\sin(kx)$ (переменная k, через pi).",
+        "hints": [],
+        "solution": "$T = 2\\pi/k$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "s",
+          "kind": "choice",
+          "values": [0.3, 0.5, 0.7]
+        },
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [2, 4, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "n * 2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько корней у уравнения $\\sin x = {{s}}$ на отрезке $[0;\\ {{n}}\\pi]$?",
+        "hints": [],
+        "solution": "На каждом периоде по два корня."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [0, 1]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "a",
+          "expr": "t == 0 ? 3 : 5"
+        },
+        {
+          "name": "b",
+          "expr": "t == 0 ? 4 : 12"
+        }
+      ],
+      "answer": "sqrt(a^2 + b^2)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите область значений $y = {{a}}\\sin x + {{b}}\\cos x$: укажите наибольшее значение.",
+        "hints": [],
+        "solution": "Вспомогательный угол."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите период функции $y = \\sin 2x + \\cos 3x$ (коэффициент при $\\pi$).",
+        "hints": [],
+        "solution": "НОК периодов $\\pi$ и $\\dfrac{2\\pi}{3}$ равно $2\\pi$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "5 / 16",
+      "tolerance": {},
+      "decimals": 3
+    },
+    "texts": {
+      "ru": {
+        "statement": "Вычислите $\\sin\\dfrac{\\pi}{5}\\sin\\dfrac{2\\pi}{5}\\sin\\dfrac{3\\pi}{5}\\sin\\dfrac{4\\pi}{5}$ (до тысячных).",
+        "hints": [],
+        "solution": "Известное произведение: $\\dfrac{5}{16}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "sqrt(3)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите наибольшее значение $\\sin x + \\sin\\left(x + \\dfrac{\\pi}{3}\\right)$ (до сотых).",
+        "hints": [],
+        "solution": "Сумма в произведение: $2\\sin\\left(x + \\dfrac{\\pi}{6}\\right)\\cos\\dfrac{\\pi}{6}$."
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения.",
+        "hints": [],
+        "solution": "Неравенства.",
+        "options": [
+          "$\\sin x < x$ при $x > 0$",
+          "$\\operatorname{tg} x > x$ при $0 < x < \\dfrac{\\pi}{2}$",
+          "$\\cos x \\ge 1 - \\dfrac{x^2}{2}$",
+          "$\\sin x > x$ при $x > 0$",
+          "$\\cos x > 1$ при некоторых $x$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Является ли функция $y = \\sin x^2$ периодической?",
+        "hints": [],
+        "solution": "Расстояние между нулями уменьшается.",
+        "options": [
+          "Нет",
+          "Да, с периодом $2\\pi$",
+          "Да, с периодом $\\pi$",
+          "Да, с периодом $\\sqrt{2\\pi}$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "hard",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: функция и наименьший положительный период.",
+        "hints": [],
+        "solution": "Периоды.",
+        "options": [
+          "$\\cos 3x$",
+          "$|\\sin x|$",
+          "$\\operatorname{tg}\\dfrac{x}{2}$",
+          "$\\cos^2 2x$"
+        ],
+        "matches": ["$\\dfrac{2\\pi}{3}$", "$\\pi$", "$2\\pi$", "$\\dfrac{\\pi}{2}$"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "hard",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Функции, у которых $f(-x) = f(x)$, называют чётными, а у которых $f(-x) = -f(x)$ — ___.",
+        "hints": [],
+        "solution": "Определение.",
+        "accepted": ["нечётными", "нечетными"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "hard",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию.",
+        "hints": [],
+        "solution": "−0,76 < 0,14 < 0,84 < 1.",
+        "options": ["$\\sin 4$", "$\\sin 3$", "$\\sin 1$", "$\\sin\\dfrac{\\pi}{2}$"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "-3",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите наименьшее значение $\\cos 2x + 2\\sin x$ (до сотых).",
+        "hints": [],
+        "solution": "$1 - 2t^2 + 2t$ на $[-1;\\ 1]$: при $t = -1$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "1.5",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите наибольшее значение $\\cos 2x + 2\\sin x$ (до сотых).",
+        "hints": [],
+        "solution": "Вершина параболы при $t = \\dfrac{1}{2}$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сравните $\\operatorname{tg} 1$ и $1$.",
+        "hints": [],
+        "solution": "$1 > \\dfrac{\\pi}{4}$.",
+        "options": [
+          "$\\operatorname{tg} 1 > 1$",
+          "$\\operatorname{tg} 1 < 1$",
+          "равны",
+          "нельзя сравнить"
+        ]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [0.2, -0.5, 0.8]
+        },
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [3, 5, 8]
+        }
+      ],
+      "constraints": [],
+      "answer": "n",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько корней у уравнения $\\cos x = {{c}}$ на интервале $(0;\\ {{n}}\\pi)$?",
+        "hints": [],
+        "solution": "На каждом отрезке длины $\\pi$ по одному корню (при $|c| < 1$)."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "hard",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "sqrt(a^2 + b^2)",
+      "variables": ["a", "b"],
+      "range": [1, 9]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите наибольшее значение $a\\sin x + b\\cos x$ (буквы a, b).",
+        "hints": [],
+        "solution": "Вспомогательный угол."
+      }
+    }
+  }
+]
