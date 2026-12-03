@@ -1,0 +1,1414 @@
+[
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [40, 50, 60, 70]
+        },
+        {
+          "name": "w",
+          "kind": "choice",
+          "values": [30, 45, 55, 75]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "triangle",
+        "a": "10 * sin(u * pi / 180)",
+        "b": "10 * sin(w * pi / 180)",
+        "c": "10 * sin((180 - u - w) * pi / 180)",
+        "labels": {
+          "A": "{{u}}°",
+          "B": "{{w}}°",
+          "C": "?"
+        },
+        "vertices": ["A", "B", "C"]
+      },
+      "answer": "180 - u - w",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "В треугольнике $ABC$ $\\angle A = {{u}}°$, $\\angle B = {{w}}°$. Найдите $\\angle C$.",
+        "hints": [],
+        "solution": "Сумма углов 180°."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [40, 50, 60, 70]
+        },
+        {
+          "name": "w",
+          "kind": "choice",
+          "values": [30, 45, 55, 75]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "triangle",
+        "a": "10 * sin(u * pi / 180)",
+        "b": "10 * sin(w * pi / 180)",
+        "c": "10 * sin((180 - u - w) * pi / 180)",
+        "labels": {
+          "A": "{{u}}°",
+          "B": "{{w}}°",
+          "C": "?"
+        },
+        "vertices": ["A", "B", "C"]
+      },
+      "answer": "180 - u - w",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите угол $C$ по рисунку.",
+        "hints": [],
+        "solution": "$180° - {{u}}° - {{w}}°$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [40, 50, 60, 70]
+        },
+        {
+          "name": "w",
+          "kind": "choice",
+          "values": [30, 45, 55, 75]
+        }
+      ],
+      "constraints": [],
+      "answer": "u + w",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Внешний угол треугольника при вершине $C$, если $\\angle A = {{u}}°$, $\\angle B = {{w}}°$.",
+        "hints": [],
+        "solution": "Внешний угол равен сумме двух несмежных."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [20, 35, 48, 60]
+        }
+      ],
+      "constraints": [],
+      "answer": "90 - u",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Острый угол прямоугольного треугольника {{u}}°. Найдите другой острый угол.",
+        "hints": [],
+        "solution": "Сумма острых углов 90°."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [100, 120, 135, 150]
+        }
+      ],
+      "constraints": [],
+      "answer": "180 - v",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Внешний угол треугольника {{v}}°. Найдите смежный с ним внутренний угол.",
+        "hints": [],
+        "solution": "Смежные углы."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Чему равна сумма углов треугольника?",
+        "hints": [],
+        "solution": "Теорема о сумме углов.",
+        "options": ["180°", "360°", "90°", "270°"]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Может ли треугольник иметь два тупых угла?",
+        "hints": [],
+        "solution": "Их сумма уже больше 180°.",
+        "options": ["Нет", "Да", "Только равнобедренный", "Только прямоугольный"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Угол, смежный с углом треугольника, называется ___ углом треугольника.",
+        "hints": [],
+        "solution": "Определение.",
+        "accepted": ["внешним"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "easy",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: два угла и третий.",
+        "hints": [],
+        "solution": "$180° - $ сумма.",
+        "options": ["50° и 60°", "90° и 30°", "45° и 45°", "100° и 40°"],
+        "matches": ["70°", "60°", "90°", "40°"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите возможные наборы углов треугольника.",
+        "hints": [],
+        "solution": "Сумма 180°, все углы положительны.",
+        "options": [
+          "60°, 60°, 60°",
+          "90°, 45°, 45°",
+          "120°, 30°, 30°",
+          "90°, 90°, 0°",
+          "100°, 50°, 40°"
+        ]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "easy",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию третий угол треугольника, если два других:",
+        "hints": [],
+        "solution": "30° < 50° < 90° < 130°.",
+        "options": ["80° и 70°", "60° и 70°", "40° и 50°", "20° и 30°"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "60",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Все углы треугольника равны. Найдите каждый.",
+        "hints": [],
+        "solution": "$180° / 3$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Каким может быть треугольник с углами 30°, 60°, 90°?",
+        "hints": [],
+        "solution": "Есть угол 90°.",
+        "options": ["прямоугольным", "тупоугольным", "остроугольным", "равносторонним"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Треугольник, у которого все углы острые, называется ___.",
+        "hints": [],
+        "solution": "Классификация.",
+        "accepted": ["остроугольным", "остроугольный"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "360",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите сумму внешних углов треугольника, взятых по одному при каждой вершине.",
+        "hints": [],
+        "solution": "$3 \\cdot 180° - 180°$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [3, 6, 7]
+        }
+      ],
+      "constraints": [],
+      "answer": "180 * k / (3 + k)",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Углы треугольника относятся как $1 : 2 : {{k}}$. Найдите наибольший.",
+        "hints": [],
+        "solution": "Всего $3 + {{k}}$ частей."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "40",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Углы треугольника относятся как $2 : 3 : 4$. Найдите наименьший.",
+        "hints": [],
+        "solution": "9 частей по 20°."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [10, 20, 30]
+        },
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [40, 60, 70]
+        }
+      ],
+      "constraints": [],
+      "answer": "(180 - t + d) / 2",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Один угол треугольника на {{d}}° больше другого, а третий равен {{t}}°. Найдите больший из первых двух.",
+        "hints": [],
+        "solution": "$x + (x + {{d}}) + {{t}} = 180$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [110, 130, 150]
+        },
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [40, 50, 60]
+        }
+      ],
+      "constraints": [],
+      "answer": "v - u",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Внешний угол треугольника {{v}}°, один из несмежных с ним внутренних {{u}}°. Найдите другой несмежный.",
+        "hints": [],
+        "solution": "Внешний угол равен сумме двух несмежных."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "30",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Углы треугольника $x$, $2x$, $3x$. Найдите $x$.",
+        "hints": [],
+        "solution": "$6x = 180°$."
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения.",
+        "hints": [],
+        "solution": "Свойства.",
+        "options": [
+          "Внешний угол больше любого несмежного с ним внутреннего",
+          "В треугольнике не больше одного прямого угла",
+          "Сумма острых углов прямоугольного треугольника 90°",
+          "Внешний угол меньше смежного внутреннего",
+          "В треугольнике может быть два прямых угла"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Углы треугольника 45° и 45°. Какой это треугольник?",
+        "hints": [],
+        "solution": "Третий угол 90°.",
+        "options": [
+          "прямоугольный равнобедренный",
+          "остроугольный",
+          "тупоугольный",
+          "равносторонний"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "medium",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: углы и вид треугольника.",
+        "hints": [],
+        "solution": "Классификация.",
+        "options": ["50°, 60°, 70°", "30°, 60°, 90°", "20°, 30°, 130°", "60°, 60°, 60°"],
+        "matches": ["остроугольный", "прямоугольный", "тупоугольный", "равносторонний"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "medium",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Внешний угол треугольника равен ___ двух внутренних углов, не смежных с ним.",
+        "hints": [],
+        "solution": "Теорема о внешнем угле.",
+        "accepted": ["сумме"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "medium",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию наибольший угол треугольника с отношением углов:",
+        "hints": [],
+        "solution": "60° < 90° < 120° < 140°.",
+        "options": ["1 : 1 : 1", "1 : 2 : 3", "1 : 1 : 4", "1 : 1 : 7"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [40, 60, 80, 100]
+        }
+      ],
+      "constraints": [],
+      "answer": "90 + u / 2",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите угол между биссектрисами углов $A$ и $B$ треугольника, если $\\angle C = {{u}}°$.",
+        "hints": [],
+        "solution": "$180° - (\\angle A + \\angle B)/2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [40, 50, 60, 70]
+        },
+        {
+          "name": "w",
+          "kind": "choice",
+          "values": [30, 45, 55, 75]
+        }
+      ],
+      "constraints": [],
+      "answer": "90 - u",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Углы $A$ и $B$ треугольника {{u}}° и {{w}}°. Найдите угол между высотой из $C$ и стороной $CA$.",
+        "hints": [],
+        "solution": "Прямоугольный треугольник с углом ${{u}}°$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "В треугольнике два угла по 70°. Каков третий?",
+        "hints": [],
+        "solution": "$180° - 140°$.",
+        "options": ["40°", "70°", "20°", "110°"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [40, 50, 60, 70]
+        },
+        {
+          "name": "w",
+          "kind": "choice",
+          "values": [30, 45, 55, 75]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "triangle",
+        "a": "10 * sin(u * pi / 180)",
+        "b": "10 * sin(w * pi / 180)",
+        "c": "10 * sin((180 - u - w) * pi / 180)",
+        "labels": {
+          "A": "{{u}}°",
+          "B": "{{w}}°"
+        },
+        "vertices": ["A", "B", "C"]
+      },
+      "answer": "u + w",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "По рисунку найдите внешний угол при вершине $C$.",
+        "hints": [],
+        "solution": "Сумма двух несмежных углов."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "medium",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "180 - x - y",
+      "variables": ["x", "y"],
+      "range": [1, 80]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите третий угол треугольника через два угла $x$ и $y$.",
+        "hints": [],
+        "solution": "Сумма 180°."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [40, 50, 70]
+        },
+        {
+          "name": "w",
+          "kind": "choice",
+          "values": [60, 80]
+        }
+      ],
+      "constraints": [],
+      "answer": "abs(u - w) / 2",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите угол между биссектрисой угла $C$ и высотой из $C$ в треугольнике с $\\angle A = {{u}}°$, $\\angle B = {{w}}°$.",
+        "hints": [],
+        "solution": "Классическая формула: $|\\angle A - \\angle B|/2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [110, 120, 130]
+        },
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [140, 150]
+        }
+      ],
+      "constraints": [],
+      "answer": "v + x - 180",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Внешние углы треугольника при двух вершинах {{v}}° и {{x}}°. Найдите третий внутренний угол.",
+        "hints": [],
+        "solution": "Внутренние $180 - v$ и $180 - x$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [120, 132, 150]
+        },
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 3, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "v / (k + 1)",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Один из внешних углов треугольника {{v}}°, а внутренние несмежные с ним относятся как $1 : {{k}}$. Найдите меньший из них.",
+        "hints": [],
+        "solution": "Сумма несмежных равна внешнему."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [110, 120, 130, 135]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * (v - 90)",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "В треугольнике $ABC$ биссектрисы углов $A$ и $B$ пересекаются под углом {{v}}°. Найдите $\\angle C$.",
+        "hints": [],
+        "solution": "$\\angle AOB = 90° + \\angle C/2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [30, 60, 90]
+        }
+      ],
+      "constraints": [],
+      "answer": "(180 - d) / 3",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Угол при вершине равнобедренного треугольника на {{d}}° больше угла при основании. Найдите угол при основании.",
+        "hints": [],
+        "solution": "$x + x + (x + {{d}}) = 180$."
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения.",
+        "hints": [],
+        "solution": "Свойства.",
+        "options": [
+          "Сумма внешних углов (по одному при вершине) 360°",
+          "Внешний угол может быть острым",
+          "Наибольший угол треугольника не меньше 60°",
+          "Внешний угол всегда тупой",
+          "Наименьший угол может быть больше 60°"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько тупых внешних углов (по одному при каждой вершине) может иметь остроугольный треугольник?",
+        "hints": [],
+        "solution": "Каждый внешний угол смежен с острым — он тупой.",
+        "options": ["3", "2", "1", "0"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: угол $C$ и угол между биссектрисами $A$ и $B$.",
+        "hints": [],
+        "solution": "$90° + C/2$.",
+        "options": ["20°", "60°", "90°", "120°"],
+        "matches": ["100°", "120°", "135°", "150°"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Наибольший угол треугольника лежит против ___ стороны.",
+        "hints": [],
+        "solution": "Соотношение сторон и углов.",
+        "accepted": ["большей", "наибольшей"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию угол между биссектрисами $A$ и $B$ при $\\angle C$ равном:",
+        "hints": [],
+        "solution": "100° < 115° < 130° < 160°.",
+        "options": ["20°", "50°", "80°", "140°"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [25, 35, 52]
+        }
+      ],
+      "constraints": [],
+      "answer": "u",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "В треугольнике $ABC$ $\\angle A = {{u}}°$, $\\angle C = 90°$, $CH$ — высота. Найдите $\\angle BCH$.",
+        "hints": [],
+        "solution": "Углы с взаимно перпендикулярными сторонами."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [25, 35, 50]
+        }
+      ],
+      "constraints": [],
+      "answer": "u",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Медиана прямоугольного треугольника к гипотенузе образует с катетом угол {{u}}°. Найдите острый угол треугольника при этом катете.",
+        "hints": [],
+        "solution": "Медиана к гипотенузе равна её половине — равнобедренный треугольник."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Может ли внешний угол треугольника быть равен сумме двух других внешних углов (взятых при других вершинах)?",
+        "hints": [],
+        "solution": "Сумма двух внешних $(180° - A) + (180° - B) = 180° + C$, а третий внешний $180° - C$ — меньше.",
+        "options": ["Нет", "Да, в прямоугольном", "Да, в равностороннем", "Да, всегда"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [3, 4]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [5, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "180 * max(a, b, c) / (a + b + c)",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите больший угол треугольника, если углы пропорциональны числам {{a}}, {{b}}, {{c}}.",
+        "hints": [],
+        "solution": "Части."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "2 * x - 180",
+      "variables": ["x"],
+      "range": [91, 179]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите угол $C$ через угол $x$ между биссектрисами углов $A$ и $B$.",
+        "hints": [],
+        "solution": "$x = 90 + C/2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [40, 50, 60, 70]
+        },
+        {
+          "name": "w",
+          "kind": "choice",
+          "values": [30, 45, 55, 75]
+        }
+      ],
+      "constraints": [],
+      "answer": "min(u + w, 180 - u - w)",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "В треугольнике $\\angle A = {{u}}°$, $\\angle B = {{w}}°$. Найдите угол между высотами из $A$ и $B$ (острый).",
+        "hints": [],
+        "solution": "Угол между высотами равен $\\angle C$ или $180° - \\angle C$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [40, 60, 80, 100]
+        }
+      ],
+      "constraints": [],
+      "answer": "90 - u / 2",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Угол между биссектрисами внешних углов при вершинах $A$ и $B$ треугольника, если $\\angle C = {{u}}°$.",
+        "hints": [],
+        "solution": "$90° - C/2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [20, 30, 40]
+        }
+      ],
+      "constraints": [],
+      "answer": "90 - u",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сумма двух углов треугольника равна третьему, наименьший угол {{u}}°. Найдите средний угол.",
+        "hints": [],
+        "solution": "Третий угол 90°."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "w",
+          "kind": "choice",
+          "values": [40, 50]
+        },
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [70, 80, 85]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * (v - w)",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "В $\\triangle ABC$ $\\angle B = {{w}}°$, $AD$ — биссектриса, $\\angle ADC = {{v}}°$. Найдите $\\angle A$.",
+        "hints": [],
+        "solution": "$\\angle ADC$ — внешний для $\\triangle ABD$: $v = w + A/2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [30, 36, 45]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "n",
+          "expr": "180 / k"
+        },
+        {
+          "name": "cnt",
+          "expr": "k == 30 ? 3 : (k == 36 ? 2 : 1)"
+        }
+      ],
+      "answer": "cnt",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько треугольников с углами — целыми кратными {{k}}° — существует (с точностью до порядка углов)?",
+        "hints": [],
+        "solution": "Разбиения $180/{{k}}$ на три положительных слагаемых без учёта порядка."
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения.",
+        "hints": [],
+        "solution": "Классические факты.",
+        "options": [
+          "Угол между высотами из двух вершин равен третьему углу или дополняет его до 180°",
+          "Угол между биссектрисами двух углов всегда тупой",
+          "Угол между биссектрисами внешних углов всегда острый",
+          "Угол между медианами всегда 90°",
+          "Угол между высотами всегда 90°"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Углы треугольника образуют арифметическую прогрессию. Чему равен средний угол?",
+        "hints": [],
+        "solution": "$3 \\cdot a_2 = 180°$.",
+        "options": ["60°", "90°", "45°", "зависит от треугольника"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "hard",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: $\\angle C$ и угол между биссектрисами внешних углов при $A$ и $B$.",
+        "hints": [],
+        "solution": "$90° - C/2$.",
+        "options": ["20°", "60°", "100°", "140°"],
+        "matches": ["80°", "60°", "40°", "20°"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "hard",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Точка пересечения биссектрис треугольника — центр ___ окружности.",
+        "hints": [],
+        "solution": "Замечательные точки.",
+        "accepted": ["вписанной"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "hard",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию острый угол между высотами из $A$ и $B$, если $\\angle C$ равен:",
+        "hints": [],
+        "solution": "10° < 20° < 50° < 80°.",
+        "options": ["10°", "160°", "50°", "100°"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [10, 20, 30, 45]
+        }
+      ],
+      "constraints": [],
+      "answer": "60 + d",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Углы треугольника — последовательные члены арифметической прогрессии с разностью {{d}}°. Найдите наибольший.",
+        "hints": [],
+        "solution": "Средний угол 60°."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "30",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Углы треугольника относятся как $1 : 2 : 3$. Найдите угол между высотой и медианой, проведёнными из вершины наибольшего угла.",
+        "hints": [],
+        "solution": "Треугольник 30°–60°–90°; медиана к гипотенузе делит её на равные части."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Может ли биссектриса внешнего угла треугольника быть параллельна противолежащей стороне?",
+        "hints": [],
+        "solution": "Тогда углы при основании равны.",
+        "options": [
+          "Да, если треугольник равнобедренный",
+          "Нет, никогда",
+          "Только в прямоугольном",
+          "Только в тупоугольном"
+        ]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [30, 50, 80]
+        }
+      ],
+      "constraints": [],
+      "answer": "90 - u / 2",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "В треугольнике $\\angle A = {{u}}°$. Найдите угол между биссектрисами внешних углов при вершинах $B$ и $C$.",
+        "hints": [],
+        "solution": "Формула $90° - A/2$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "hard",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "90 - x / 2",
+      "variables": ["x"],
+      "range": [1, 179]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите угол между биссектрисами внешних углов при $A$ и $B$ через угол $C = x$.",
+        "hints": [],
+        "solution": "Формула."
+      }
+    }
+  }
+]
