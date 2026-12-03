@@ -1,0 +1,1285 @@
+[
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите неравенство $\\sin x > 0$.",
+        "hints": [],
+        "solution": "Синус положителен в I и II четвертях.",
+        "options": [
+          "$2\\pi n < x < \\pi + 2\\pi n$",
+          "$-\\pi + 2\\pi n < x < 2\\pi n$",
+          "$-\\dfrac{\\pi}{2} + 2\\pi n < x < \\dfrac{\\pi}{2} + 2\\pi n$",
+          "$x \\ne \\pi n$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите неравенство $\\cos x > 0$.",
+        "hints": [],
+        "solution": "Косинус положителен в I и IV четвертях.",
+        "options": [
+          "$-\\dfrac{\\pi}{2} + 2\\pi n < x < \\dfrac{\\pi}{2} + 2\\pi n$",
+          "$2\\pi n < x < \\pi + 2\\pi n$",
+          "$\\dfrac{\\pi}{2} + 2\\pi n < x < \\dfrac{3\\pi}{2} + 2\\pi n$",
+          "все $x$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Неравенство $\\sin x > 2$:",
+        "hints": [],
+        "solution": "$\\sin x \\le 1$.",
+        "options": [
+          "не имеет решений",
+          "верно при всех $x$",
+          "верно при $x = \\dfrac{\\pi}{2}$",
+          "верно при $x > 0$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Неравенство $\\cos x \\ge -1$:",
+        "hints": [],
+        "solution": "$\\cos x \\ge -1$ всегда.",
+        "options": [
+          "верно при всех $x$",
+          "не имеет решений",
+          "верно только при $x = \\pi$",
+          "верно при $x \\ge 0$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "В каких четвертях $\\operatorname{tg} x > 0$?",
+        "hints": [],
+        "solution": "Знаки синуса и косинуса совпадают.",
+        "options": ["I и III", "I и II", "II и IV", "III и IV"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [3, 6, 9]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "sum_sin",
+          "expr": "n == 3 ? 3 : (n == 6 ? 3 : 6)"
+        }
+      ],
+      "answer": "sum_sin",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько целых $x$ из отрезка $[0; {{n}}]$ удовлетворяют неравенству $\\sin x > 0$?",
+        "hints": [],
+        "solution": "Синус положителен на $(0; \\pi) \\approx (0; 3{,}14)$ и $(2\\pi; 3\\pi) \\approx (6{,}28; 9{,}42)$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "0",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько решений имеет неравенство $\\cos x > 1$?",
+        "hints": [],
+        "solution": "$\\cos x \\le 1$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "1",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите наибольшее целое $x$ из отрезка $[0; 3]$, при котором $\\cos x > 0$.",
+        "hints": [],
+        "solution": "$\\cos x > 0$ при $x < \\dfrac{\\pi}{2} \\approx 1{,}57$."
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "При решении неравенства $\\sin x > a$ удобно использовать единичную ___.",
+        "hints": [],
+        "solution": "Отмечаем дугу.",
+        "accepted": ["окружность"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "easy",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: неравенство и множество решений.",
+        "hints": [],
+        "solution": "Знаки по четвертям.",
+        "options": ["$\\sin x \\le 1$", "$\\cos x < -1$", "$\\sin x \\ge 0$", "$\\cos x \\le 0$"],
+        "matches": [
+          "все числа",
+          "нет решений",
+          "$[2\\pi n; \\pi + 2\\pi n]$",
+          "$\\left[\\dfrac{\\pi}{2} + 2\\pi n; \\dfrac{3\\pi}{2} + 2\\pi n\\right]$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите значения $x$, удовлетворяющие неравенству $\\sin x > 0$.",
+        "hints": [],
+        "solution": "I и II четверти.",
+        "options": [
+          "$\\dfrac{\\pi}{6}$",
+          "$\\dfrac{\\pi}{2}$",
+          "$\\dfrac{5\\pi}{6}$",
+          "$\\dfrac{3\\pi}{2}$",
+          "$-\\dfrac{\\pi}{4}$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите значения $x$, при которых $\\cos x < 0$.",
+        "hints": [],
+        "solution": "II и III четверти.",
+        "options": [
+          "$\\pi$",
+          "$\\dfrac{2\\pi}{3}$",
+          "$\\dfrac{5\\pi}{4}$",
+          "$0$",
+          "$\\dfrac{\\pi}{3}$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "easy",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите шаги решения $\\sin x > a$ по единичной окружности.",
+        "hints": [],
+        "solution": "Алгоритм.",
+        "options": [
+          "провести прямую $y = a$",
+          "отметить точки пересечения с окружностью",
+          "выделить дугу выше прямой",
+          "записать промежуток с периодом $2\\pi n$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Знак $\\sin\\dfrac{4\\pi}{3}$:",
+        "hints": [],
+        "solution": "III четверть.",
+        "options": ["минус", "плюс", "ноль", "не определён"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "1",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Длина промежутка решений неравенства $\\sin x \\ge 0$ на $[0; 2\\pi]$ равна $a\\pi$. Найдите $a$.",
+        "hints": [],
+        "solution": "$[0; \\pi]$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите $\\sin x \\ge \\dfrac{1}{2}$.",
+        "hints": [],
+        "solution": "Дуга над прямой $y = \\dfrac{1}{2}$.",
+        "options": [
+          "$\\dfrac{\\pi}{6} + 2\\pi n \\le x \\le \\dfrac{5\\pi}{6} + 2\\pi n$",
+          "$-\\dfrac{\\pi}{6} + 2\\pi n \\le x \\le \\dfrac{\\pi}{6} + 2\\pi n$",
+          "$\\dfrac{\\pi}{3} + 2\\pi n \\le x \\le \\dfrac{2\\pi}{3} + 2\\pi n$",
+          "$x \\ge \\dfrac{\\pi}{6}$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите $\\cos x < \\dfrac{1}{2}$.",
+        "hints": [],
+        "solution": "Дуга левее прямой $x = \\dfrac{1}{2}$.",
+        "options": [
+          "$\\dfrac{\\pi}{3} + 2\\pi n < x < \\dfrac{5\\pi}{3} + 2\\pi n$",
+          "$-\\dfrac{\\pi}{3} + 2\\pi n < x < \\dfrac{\\pi}{3} + 2\\pi n$",
+          "$\\dfrac{\\pi}{6} + 2\\pi n < x < \\dfrac{11\\pi}{6} + 2\\pi n$",
+          "$x < \\dfrac{\\pi}{3}$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите $\\operatorname{tg} x > 1$.",
+        "hints": [],
+        "solution": "Тангенс возрастает, период $\\pi$.",
+        "options": [
+          "$\\dfrac{\\pi}{4} + \\pi n < x < \\dfrac{\\pi}{2} + \\pi n$",
+          "$\\dfrac{\\pi}{4} + 2\\pi n < x < \\dfrac{\\pi}{2} + 2\\pi n$",
+          "$-\\dfrac{\\pi}{2} + \\pi n < x < \\dfrac{\\pi}{4} + \\pi n$",
+          "$x > \\dfrac{\\pi}{4}$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите $\\sin x < -\\dfrac{\\sqrt{2}}{2}$.",
+        "hints": [],
+        "solution": "Нижняя дуга.",
+        "options": [
+          "$-\\dfrac{3\\pi}{4} + 2\\pi n < x < -\\dfrac{\\pi}{4} + 2\\pi n$",
+          "$\\dfrac{\\pi}{4} + 2\\pi n < x < \\dfrac{3\\pi}{4} + 2\\pi n$",
+          "$-\\dfrac{\\pi}{4} + 2\\pi n < x < \\dfrac{\\pi}{4} + 2\\pi n$",
+          "$x < -\\dfrac{\\pi}{4}$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "2 / 3",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Длина промежутка решений неравенства $\\sin x \\ge \\dfrac{1}{2}$ на $[0; 2\\pi]$ равна $a\\pi$. Найдите $a$ (до сотых).",
+        "hints": [],
+        "solution": "$\\dfrac{5\\pi}{6} - \\dfrac{\\pi}{6} = \\dfrac{2\\pi}{3}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "0.5",
+      "tolerance": {},
+      "decimals": 1
+    },
+    "texts": {
+      "ru": {
+        "statement": "Длина промежутка решений неравенства $\\cos x \\ge \\dfrac{\\sqrt{2}}{2}$ на $[-\\pi; \\pi]$ равна $a\\pi$. Найдите $a$.",
+        "hints": [],
+        "solution": "$\\left[-\\dfrac{\\pi}{4}; \\dfrac{\\pi}{4}\\right]$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "3",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько целых чисел на отрезке $[0; 6]$ удовлетворяют неравенству $\\cos x < 0$?",
+        "hints": [],
+        "solution": "$\\dfrac{\\pi}{2} < x < \\dfrac{3\\pi}{2}$, то есть $1{,}57 < x < 4{,}71$: числа 2, 3, 4."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "4",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите наименьшее натуральное $x$, при котором $\\sin x < 0$.",
+        "hints": [],
+        "solution": "$\\pi \\approx 3{,}14 < 4 < 2\\pi$."
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите значения $x$, удовлетворяющие неравенству $\\cos x \\ge \\dfrac{1}{2}$.",
+        "hints": [],
+        "solution": "$\\cos x \\ge \\dfrac{1}{2}$ при $|x| \\le \\dfrac{\\pi}{3}$.",
+        "options": [
+          "$0$",
+          "$\\dfrac{\\pi}{3}$",
+          "$-\\dfrac{\\pi}{4}$",
+          "$\\dfrac{\\pi}{2}$",
+          "$\\pi$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "medium",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: неравенство и решение на $[0; 2\\pi]$.",
+        "hints": [],
+        "solution": "Знаки по четвертям.",
+        "options": ["$\\sin x > 0$", "$\\cos x > 0$", "$\\sin x < 0$", "$\\cos x < 0$"],
+        "matches": [
+          "$(0; \\pi)$",
+          "$\\left[0; \\dfrac{\\pi}{2}\\right) \\cup \\left(\\dfrac{3\\pi}{2}; 2\\pi\\right]$",
+          "$(\\pi; 2\\pi)$",
+          "$\\left(\\dfrac{\\pi}{2}; \\dfrac{3\\pi}{2}\\right)$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "medium",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию длины промежутков решений на $[0; 2\\pi]$.",
+        "hints": [],
+        "solution": "$\\dfrac{\\pi}{3} < \\dfrac{2\\pi}{3} < \\pi < \\dfrac{4\\pi}{3}$.",
+        "options": [
+          "$\\sin x \\ge \\dfrac{\\sqrt{3}}{2}$",
+          "$\\sin x \\ge \\dfrac{1}{2}$",
+          "$\\sin x \\ge 0$",
+          "$\\sin x \\ge -\\dfrac{1}{2}$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "medium",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решения неравенства $\\operatorname{tg} x > a$ повторяются с периодом $___$ (впишите: pi или 2pi).",
+        "hints": [],
+        "solution": "Период тангенса.",
+        "accepted": ["pi", "π"]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Неравенство $\\cos x \\le 1$ выполняется:",
+        "hints": [],
+        "solution": "Косинус не больше 1.",
+        "options": [
+          "при всех $x$",
+          "ни при каких $x$",
+          "только при $x = 2\\pi n$",
+          "при $x \\ge 0$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [2, 4, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "n / 2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите $\\sin x \\ge 1$: сколько решений на отрезке $[0; {{n}}\\pi]$?",
+        "hints": [],
+        "solution": "Только $x = \\dfrac{\\pi}{2} + 2\\pi k$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "medium",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "cos(2 * x)",
+      "variables": ["x"],
+      "range": [0.1, 3]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Неравенство $1 - 2\\sin^2 x > 0$ запишите в виде $f(x) > 0$, где $f$ — одна тригонометрическая функция. Введите $f(x)$.",
+        "hints": [],
+        "solution": "$1 - 2\\sin^2 x = \\cos 2x$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите $2\\cos x + \\sqrt{3} > 0$.",
+        "hints": [],
+        "solution": "$\\cos x > -\\dfrac{\\sqrt{3}}{2}$.",
+        "options": [
+          "$-\\dfrac{5\\pi}{6} + 2\\pi n < x < \\dfrac{5\\pi}{6} + 2\\pi n$",
+          "$-\\dfrac{\\pi}{6} + 2\\pi n < x < \\dfrac{\\pi}{6} + 2\\pi n$",
+          "$\\dfrac{5\\pi}{6} + 2\\pi n < x < \\dfrac{7\\pi}{6} + 2\\pi n$",
+          "$x > -\\dfrac{5\\pi}{6}$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите $\\sin 2x > 0$.",
+        "hints": [],
+        "solution": "$2\\pi n < 2x < \\pi + 2\\pi n$.",
+        "options": [
+          "$\\pi n < x < \\dfrac{\\pi}{2} + \\pi n$",
+          "$2\\pi n < x < \\pi + 2\\pi n$",
+          "$\\dfrac{\\pi}{2}n < x < \\dfrac{\\pi}{2} + \\dfrac{\\pi}{2}n$",
+          "$\\pi n < x < \\pi + \\pi n$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите $\\operatorname{tg} x \\le -\\sqrt{3}$.",
+        "hints": [],
+        "solution": "Левая часть периода тангенса.",
+        "options": [
+          "$-\\dfrac{\\pi}{2} + \\pi n < x \\le -\\dfrac{\\pi}{3} + \\pi n$",
+          "$-\\dfrac{\\pi}{3} + \\pi n \\le x < \\dfrac{\\pi}{2} + \\pi n$",
+          "$-\\dfrac{\\pi}{2} + 2\\pi n < x \\le -\\dfrac{\\pi}{3} + 2\\pi n$",
+          "$x \\le -\\dfrac{\\pi}{3}$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [3, 5, 7]
+        }
+      ],
+      "constraints": [],
+      "answer": "m == 3 ? 3 : (m == 5 ? 5 : 9)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько целых чисел на отрезке $[-{{m}}; {{m}}]$ удовлетворяют неравенству $\\cos x > 0$?",
+        "hints": [],
+        "solution": "Нужно $|x| < \\dfrac{\\pi}{2}$ или $\\dfrac{3\\pi}{2} < |x| < \\dfrac{5\\pi}{2}$; $\\dfrac{3\\pi}{2} \\approx 4{,}71$, $\\dfrac{5\\pi}{2} \\approx 7{,}85$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "2 / 3",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Длина промежутка решений $\\sin x \\le -\\dfrac{1}{2}$ на $[0; 2\\pi]$ равна $a\\pi$. Найдите $a$ (до сотых).",
+        "hints": [],
+        "solution": "$\\left[\\dfrac{7\\pi}{6}; \\dfrac{11\\pi}{6}\\right]$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "0.5",
+      "tolerance": {},
+      "decimals": 1
+    },
+    "texts": {
+      "ru": {
+        "statement": "Длина промежутка решений $\\cos 2x \\ge 0$ на $[0; \\pi]$ равна $a\\pi$. Найдите $a$.",
+        "hints": [],
+        "solution": "$\\left[0; \\dfrac{\\pi}{4}\\right] \\cup \\left[\\dfrac{3\\pi}{4}; \\pi\\right]$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [3, 6, 9, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "n <= 6 ? 3 : 9",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите наибольшее целое решение неравенства $\\sin x > 0$ на отрезке $[0; {{n}}]$.",
+        "hints": [],
+        "solution": "Синус положителен на $(0; 3{,}14)$ и $(6{,}28; 9{,}42)$, а на $(3{,}14; 6{,}28)$ и $(9{,}42; 12{,}57)$ отрицателен."
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения.",
+        "hints": [],
+        "solution": "Свойства.",
+        "options": [
+          "$\\sin x \\le 1$ при всех $x$",
+          "Решения $\\cos x > a$ при $|a| < 1$ — дуга, симметричная относительно оси $Ox$",
+          "Решения $\\operatorname{tg} x > a$ — промежутки длины меньше $\\pi$",
+          "$\\sin x > -2$ не имеет решений",
+          "Решения $\\sin x > a$ всегда симметричны относительно 0"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: неравенство и длина решения на одном периоде.",
+        "hints": [],
+        "solution": "Длины дуг.",
+        "options": [
+          "$\\sin x > \\dfrac{1}{2}$",
+          "$\\cos x > 0$",
+          "$\\operatorname{tg} x > 0$",
+          "$\\cos x > -\\dfrac{1}{2}$"
+        ],
+        "matches": ["$\\dfrac{2\\pi}{3}$", "$\\pi$", "$\\dfrac{\\pi}{2}$", "$\\dfrac{4\\pi}{3}$"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию длины решений на $[0; 2\\pi]$.",
+        "hints": [],
+        "solution": "$\\dfrac{\\pi}{2} < \\pi < \\dfrac{3\\pi}{2} < 2\\pi$.",
+        "options": [
+          "$\\cos x > \\dfrac{\\sqrt{2}}{2}$",
+          "$\\cos x > 0$",
+          "$\\cos x > -\\dfrac{\\sqrt{2}}{2}$",
+          "$\\cos x \\ge -1$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Неравенство $\\sin x \\cos x > 0$ равносильно неравенству $\\sin ___x > 0$ (впишите число).",
+        "hints": [],
+        "solution": "$\\sin 2x = 2\\sin x\\cos x$.",
+        "accepted": ["2"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [2, 4, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "n / 2 + 1",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько решений неравенства $\\cos x \\ge 1$ на отрезке $[0; {{n}}\\pi]$?",
+        "hints": [],
+        "solution": "Только $x = 2\\pi k$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите $\\sin x + \\cos x > 0$.",
+        "hints": [],
+        "solution": "$\\sqrt{2}\\sin\\left(x + \\dfrac{\\pi}{4}\\right) > 0$.",
+        "options": [
+          "$-\\dfrac{\\pi}{4} + 2\\pi n < x < \\dfrac{3\\pi}{4} + 2\\pi n$",
+          "$\\dfrac{\\pi}{4} + 2\\pi n < x < \\dfrac{5\\pi}{4} + 2\\pi n$",
+          "$2\\pi n < x < \\pi + 2\\pi n$",
+          "$-\\dfrac{\\pi}{2} + 2\\pi n < x < \\dfrac{\\pi}{2} + 2\\pi n$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько целых $x$ на отрезке $[0; 6]$ удовлетворяют неравенству $\\operatorname{tg} x > 0$?",
+        "hints": [],
+        "solution": "$\\operatorname{tg} x > 0$ на $(0; 1{,}57)$ и $(3{,}14; 4{,}71)$: подходят 1 и 4."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "-cos(2 * x)",
+      "variables": ["x"],
+      "range": [0.1, 3]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Упростите левую часть неравенства $\\sin^2 x - \\cos^2 x < 0$ до одной функции.",
+        "hints": [],
+        "solution": "$\\sin^2 x - \\cos^2 x = -\\cos 2x$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите $2\\sin^2 x - \\sin x - 1 < 0$.",
+        "hints": [],
+        "solution": "$-\\dfrac{1}{2} < \\sin x < 1$.",
+        "options": [
+          "$-\\dfrac{\\pi}{6} + 2\\pi n < x < \\dfrac{7\\pi}{6} + 2\\pi n$, $x \\ne \\dfrac{\\pi}{2} + 2\\pi n$",
+          "$-\\dfrac{\\pi}{6} + 2\\pi n < x < \\dfrac{7\\pi}{6} + 2\\pi n$",
+          "$\\dfrac{\\pi}{6} + 2\\pi n < x < \\dfrac{5\\pi}{6} + 2\\pi n$",
+          "нет решений"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите $\\cos^2 x > \\dfrac{1}{4}$.",
+        "hints": [],
+        "solution": "$|\\cos x| > \\dfrac{1}{2}$.",
+        "options": [
+          "$-\\dfrac{\\pi}{3} + \\pi n < x < \\dfrac{\\pi}{3} + \\pi n$",
+          "$-\\dfrac{\\pi}{3} + 2\\pi n < x < \\dfrac{\\pi}{3} + 2\\pi n$",
+          "$\\dfrac{\\pi}{3} + \\pi n < x < \\dfrac{2\\pi}{3} + \\pi n$",
+          "$-\\dfrac{\\pi}{6} + \\pi n < x < \\dfrac{\\pi}{6} + \\pi n$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите $\\sin x > \\cos x$ на $[0; 2\\pi]$.",
+        "hints": [],
+        "solution": "$\\sin\\left(x - \\dfrac{\\pi}{4}\\right) > 0$.",
+        "options": [
+          "$\\left(\\dfrac{\\pi}{4}; \\dfrac{5\\pi}{4}\\right)$",
+          "$\\left(0; \\dfrac{\\pi}{4}\\right)$",
+          "$\\left(\\dfrac{\\pi}{2}; \\pi\\right)$",
+          "$\\left(\\dfrac{5\\pi}{4}; 2\\pi\\right)$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "4 / 3",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Длина множества решений $|\\sin x| \\ge \\dfrac{1}{2}$ на $[0; 2\\pi]$ равна $a\\pi$. Найдите $a$ (до сотых).",
+        "hints": [],
+        "solution": "Две дуги по $\\dfrac{2\\pi}{3}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        }
+      ],
+      "constraints": [],
+      "answer": "1",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Длина множества решений $\\sin {{k}}x > 0$ на $[0; 2\\pi]$ равна $a\\pi$. Найдите $a$.",
+        "hints": [],
+        "solution": "Ровно половина каждого периода."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "11",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько целых чисел на отрезке $[-10; 10]$ удовлетворяют неравенству $\\sin x \\ge 0$?",
+        "hints": [],
+        "solution": "Подходят $0, 1, 2, 3, 7, 8, 9$ и $-4, -5, -6, -10$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "0.25",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Длина множества решений $\\operatorname{tg} x \\ge 1$ на $\\left(-\\dfrac{\\pi}{2}; \\dfrac{\\pi}{2}\\right)$ равна $a\\pi$. Найдите $a$.",
+        "hints": [],
+        "solution": "$\\left[\\dfrac{\\pi}{4}; \\dfrac{\\pi}{2}\\right)$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "-2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "При каком наибольшем целом $a$ неравенство $\\sin x + \\cos x > a$ верно при всех $x$?",
+        "hints": [],
+        "solution": "Наименьшее значение $-\\sqrt{2} \\approx -1{,}41$, нужно $a < -\\sqrt{2}$."
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите неравенства, верные при всех $x$.",
+        "hints": [],
+        "solution": "Оценки.",
+        "options": [
+          "$\\sin^2 x + \\cos^2 x \\ge 1$",
+          "$\\sin x + \\cos x \\le \\sqrt{2}$",
+          "$\\cos 2x \\le 1$",
+          "$\\sin x \\cos x \\ge 0$",
+          "$\\sin x > -1$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "hard",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: неравенство и множество решений.",
+        "hints": [],
+        "solution": "Дуги на окружности.",
+        "options": [
+          "$\\sin x > \\dfrac{\\sqrt{3}}{2}$",
+          "$\\cos x < -\\dfrac{\\sqrt{3}}{2}$",
+          "$\\operatorname{tg} x < \\dfrac{\\sqrt{3}}{3}$",
+          "$\\sin x < -\\dfrac{\\sqrt{3}}{2}$"
+        ],
+        "matches": [
+          "$\\left(\\dfrac{\\pi}{3} + 2\\pi n; \\dfrac{2\\pi}{3} + 2\\pi n\\right)$",
+          "$\\left(\\dfrac{5\\pi}{6} + 2\\pi n; \\dfrac{7\\pi}{6} + 2\\pi n\\right)$",
+          "$\\left(-\\dfrac{\\pi}{2} + \\pi n; \\dfrac{\\pi}{6} + \\pi n\\right)$",
+          "$\\left(-\\dfrac{2\\pi}{3} + 2\\pi n; -\\dfrac{\\pi}{3} + 2\\pi n\\right)$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "hard",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию длины решений на $[0; 2\\pi]$.",
+        "hints": [],
+        "solution": "$\\dfrac{2\\pi}{3} < \\dfrac{4\\pi}{3} < \\dfrac{5\\pi}{3} < 2\\pi$.",
+        "options": [
+          "$|\\sin x| > \\dfrac{\\sqrt{3}}{2}$",
+          "$|\\sin x| > \\dfrac{1}{2}$",
+          "$\\sin x > -\\dfrac{\\sqrt{3}}{2}$",
+          "$\\sin x \\le 1$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "hard",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Неравенство $\\cos^2 x < \\dfrac{1}{2}$ равносильно $\\cos ___x < 0$ (впишите число).",
+        "hints": [],
+        "solution": "$\\cos 2x = 2\\cos^2 x - 1$.",
+        "accepted": ["2"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "4",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько целых решений неравенства $\\cos x \\le -\\dfrac{1}{2}$ на отрезке $[0; 10]$?",
+        "hints": [],
+        "solution": "$\\dfrac{2\\pi}{3} \\le x \\le \\dfrac{4\\pi}{3}$: $2{,}09 \\le x \\le 4{,}19$ — числа 3 и 4; $\\dfrac{8\\pi}{3} \\le x \\le \\dfrac{10\\pi}{3}$: $8{,}38 \\le x \\le 10{,}47$ — числа 9 и 10."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите $\\sin x \\ge \\sin\\dfrac{\\pi}{5}$ на $[0; \\pi]$.",
+        "hints": [],
+        "solution": "Симметрия относительно $\\dfrac{\\pi}{2}$.",
+        "options": [
+          "$\\left[\\dfrac{\\pi}{5}; \\dfrac{4\\pi}{5}\\right]$",
+          "$\\left[\\dfrac{\\pi}{5}; \\pi\\right]$",
+          "$\\left[0; \\dfrac{\\pi}{5}\\right]$",
+          "$\\left[\\dfrac{\\pi}{5}; \\dfrac{\\pi}{2}\\right]$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "hard",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "2 * sin(x + pi / 6)",
+      "variables": ["x"],
+      "range": [0.1, 3]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Упростите левую часть неравенства $\\sqrt{3}\\sin x + \\cos x > 1$, записав её как $2\\sin(x + c)$.",
+        "hints": [],
+        "solution": "$2\\left(\\dfrac{\\sqrt{3}}{2}\\sin x + \\dfrac{1}{2}\\cos x\\right)$."
+      }
+    }
+  }
+]
