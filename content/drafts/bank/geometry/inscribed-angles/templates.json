@@ -1,0 +1,1382 @@
+[
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [60, 80, 100, 120, 140]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "circle",
+        "r": 5,
+        "chord": "u",
+        "labels": {
+          "central": "{{u}}°",
+          "inscribed": "?"
+        },
+        "central": true,
+        "inscribed": true
+      },
+      "answer": "u / 2",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Центральный угол {{u}}° (см. рисунок). Найдите вписанный угол, опирающийся на ту же дугу.",
+        "hints": [],
+        "solution": "Вписанный угол равен половине центрального."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [30, 40, 50, 60]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "u",
+          "expr": "2 * v"
+        }
+      ],
+      "figure": {
+        "kind": "circle",
+        "r": 5,
+        "chord": "u",
+        "labels": {
+          "central": "?",
+          "inscribed": "{{v}}°"
+        },
+        "central": true,
+        "inscribed": true
+      },
+      "answer": "2 * v",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Вписанный угол {{v}}° (см. рисунок). Найдите центральный угол, опирающийся на ту же дугу.",
+        "hints": [],
+        "solution": "Центральный вдвое больше."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [60, 80, 100, 120, 140]
+        }
+      ],
+      "constraints": [],
+      "answer": "u",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Дуга окружности {{u}}°. Найдите центральный угол, опирающийся на неё.",
+        "hints": [],
+        "solution": "Центральный угол равен дуге."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [60, 80, 100, 120, 140]
+        }
+      ],
+      "constraints": [],
+      "answer": "u / 2",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Вписанный угол опирается на дугу {{u}}°. Найдите его.",
+        "hints": [],
+        "solution": "Половина дуги."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "90",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Вписанный угол опирается на диаметр. Найдите его.",
+        "hints": [],
+        "solution": "Половина 180°."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Вершина центрального угла находится…",
+        "hints": [],
+        "solution": "Определение.",
+        "options": ["в центре окружности", "на окружности", "вне окружности", "на хорде"]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Вершина вписанного угла лежит…",
+        "hints": [],
+        "solution": "Определение.",
+        "options": ["на окружности", "в центре", "внутри круга", "вне окружности"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Вписанный угол равен ___ дуги, на которую он опирается.",
+        "hints": [],
+        "solution": "Теорема о вписанном угле.",
+        "accepted": ["половине"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "easy",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: дуга и вписанный угол.",
+        "hints": [],
+        "solution": "Половина дуги.",
+        "options": ["60°", "100°", "180°", "240°"],
+        "matches": ["30°", "50°", "90°", "120°"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения.",
+        "hints": [],
+        "solution": "Свойства.",
+        "options": [
+          "Вписанные углы, опирающиеся на одну дугу, равны",
+          "Вписанный угол, опирающийся на диаметр, прямой",
+          "Центральный угол равен дуге",
+          "Вписанный угол равен дуге",
+          "Центральный угол вдвое меньше вписанного"
+        ]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "easy",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию вписанные углы, опирающиеся на дуги:",
+        "hints": [],
+        "solution": "20° < 45° < 75° < 100°.",
+        "options": ["40°", "90°", "150°", "200°"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [3, 4, 6, 8, 12]
+        }
+      ],
+      "constraints": [],
+      "answer": "360 / n",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Окружность разделена на {{n}} равных дуг. Найдите каждую дугу.",
+        "hints": [],
+        "solution": "Полная окружность 360°."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сумма всех дуг окружности равна…",
+        "hints": [],
+        "solution": "Полный оборот.",
+        "options": ["360°", "180°", "90°", "720°"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Угол с вершиной в центре окружности называется ___.",
+        "hints": [],
+        "solution": "Определение.",
+        "accepted": ["центральным", "центральный"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [60, 80, 100, 120, 140]
+        }
+      ],
+      "constraints": [],
+      "answer": "u / 2",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Касательная и хорда, проведённая из точки касания, стягивающая дугу {{u}}°. Найдите угол между ними.",
+        "hints": [],
+        "solution": "Угол между касательной и хордой равен половине дуги."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [60, 80, 100, 120, 140]
+        }
+      ],
+      "constraints": [],
+      "answer": "180 - u / 2",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Хорда стягивает дугу {{u}}°. Найдите вписанные углы, опирающиеся на эту хорду с разных сторон: укажите больший.",
+        "hints": [],
+        "solution": "Углы $u/2$ и $180° - u/2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [25, 35, 50, 70]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * d",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Вписанный угол на {{d}}° меньше центрального, опирающегося на ту же дугу. Найдите центральный.",
+        "hints": [],
+        "solution": "$2x - x = {{d}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "90",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Точки делят окружность на дуги в отношении $1 : 2 : 3$. Найдите наибольший угол треугольника с вершинами в этих точках.",
+        "hints": [],
+        "solution": "Дуги 60°, 120°, 180°; углы — половины."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [65, 80, 110, 125]
+        }
+      ],
+      "constraints": [],
+      "answer": "180 - u",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "В четырёхугольник, вписанный в окружность, один угол {{u}}°. Найдите противолежащий.",
+        "hints": [],
+        "solution": "Сумма противоположных углов 180°."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [40, 60, 80, 100]
+        }
+      ],
+      "constraints": [],
+      "answer": "180 - u",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Отрезки касательных из точки $A$ к окружности образуют угол {{u}}°. Найдите меньшую дугу между точками касания.",
+        "hints": [],
+        "solution": "Центральный угол $180° - {{u}}°$."
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения о вписанном четырёхугольнике.",
+        "hints": [],
+        "solution": "Признак вписанного четырёхугольника.",
+        "options": [
+          "Сумма противоположных углов 180°",
+          "Прямоугольник можно вписать в окружность",
+          "Равнобедренную трапецию можно вписать в окружность",
+          "Любой ромб можно вписать в окружность",
+          "Любой параллелограмм можно вписать"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Можно ли вписать в окружность четырёхугольник с углами 70°, 90°, 110°, 90°?",
+        "hints": [],
+        "solution": "$70 + 110 = 90 + 90 = 180$.",
+        "options": ["Да", "Нет", "Только если это ромб", "Нельзя определить"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "medium",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: угол вписанного четырёхугольника и противолежащий.",
+        "hints": [],
+        "solution": "$180° - x$.",
+        "options": ["60°", "90°", "115°", "150°"],
+        "matches": ["120°", "90°", "65°", "30°"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "medium",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Центр окружности, описанной около прямоугольного треугольника, — середина ___.",
+        "hints": [],
+        "solution": "Вписанный угол на диаметре.",
+        "accepted": ["гипотенузы"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "medium",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию угол между касательными из точки, если меньшая дуга между точками касания:",
+        "hints": [],
+        "solution": "30° < 60° < 90° < 120°.",
+        "options": ["150°", "120°", "90°", "60°"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [20, 35, 45, 70]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * v",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Угол $ACB$ вписанный, $\\angle ACB = {{v}}°$. Найдите угол $AOB$ ($O$ — центр), если $C$ лежит на большей дуге.",
+        "hints": [],
+        "solution": "Центральный угол вдвое больше."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "30",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Хорда равна радиусу. Найдите вписанный угол, опирающийся на неё (острый).",
+        "hints": [],
+        "solution": "Центральный угол 60°."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Угол между касательной и хордой 50°. Чему равна дуга, заключённая внутри угла?",
+        "hints": [],
+        "solution": "Дуга вдвое больше угла.",
+        "options": ["100°", "50°", "25°", "130°"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [30, 45, 60]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "u",
+          "expr": "2 * v"
+        }
+      ],
+      "figure": {
+        "kind": "circle",
+        "r": 5,
+        "chord": "u",
+        "labels": {
+          "inscribed": "{{v}}°"
+        },
+        "inscribed": true
+      },
+      "answer": "2 * v",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "По рисунку найдите угол между радиусами, проведёнными к концам хорды, если вписанный угол {{v}}°.",
+        "hints": [],
+        "solution": "Центральный угол."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "medium",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "x / 2",
+      "variables": ["x"],
+      "range": [1, 359]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите вписанный угол через дугу $x$, на которую он опирается.",
+        "hints": [],
+        "solution": "Половина дуги."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [40, 60, 80]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [100, 120]
+        }
+      ],
+      "constraints": [],
+      "answer": "(a + b) / 2",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Угол между двумя хордами, пересекающимися внутри окружности, если дуги, заключённые между ними, {{a}}° и {{b}}°.",
+        "hints": [],
+        "solution": "Полусумма дуг."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [120, 140, 160]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [40, 60]
+        }
+      ],
+      "constraints": [],
+      "answer": "(a - b) / 2",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Угол между двумя секущими, пересекающимися вне окружности, если дуги между ними {{a}}° и {{b}}° (большая и меньшая).",
+        "hints": [],
+        "solution": "Полуразность дуг."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [4, 6, 9]
+        }
+      ],
+      "constraints": [],
+      "answer": "r",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Треугольник вписан в окружность радиуса {{r}}, один его угол 30°. Найдите сторону против этого угла.",
+        "hints": [],
+        "solution": "Центральный угол 60°, треугольник из двух радиусов и стороны — равносторонний."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [3, 5, 8]
+        }
+      ],
+      "constraints": [],
+      "answer": "r",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Треугольник вписан в окружность радиуса {{r}}, одна сторона — диаметр. Сторона против угла 30° равна?",
+        "hints": [],
+        "solution": "Гипотенуза $2r$, катет против 30° — $r$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [3, 4, 5, 6, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "180 / n",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "В окружность вписан правильный {{n}}-угольник. Найдите вписанный угол, опирающийся на одну его сторону.",
+        "hints": [],
+        "solution": "Дуга $360/n$, половина."
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения.",
+        "hints": [],
+        "solution": "Углы, связанные с окружностью.",
+        "options": [
+          "Угол между хордами равен полусумме дуг",
+          "Угол между секущими равен полуразности дуг",
+          "Угол между касательной и хордой равен половине дуги",
+          "Угол между хордами равен полуразности дуг",
+          "Вписанный угол равен дуге"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Два вписанных угла опираются на одну хорду с разных сторон. Чему равна их сумма?",
+        "hints": [],
+        "solution": "Вместе они опираются на всю окружность.",
+        "options": ["180°", "90°", "360°", "зависит от хорды"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: расположение вершины угла и формула.",
+        "hints": [],
+        "solution": "Углы и дуги.",
+        "options": ["центр окружности", "на окружности", "внутри круга", "вне круга"],
+        "matches": ["дуга", "полудуга", "полусумма дуг", "полуразность дуг"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Четырёхугольник можно вписать в окружность тогда и только тогда, когда сумма противоположных углов равна ___°.",
+        "hints": [],
+        "solution": "Критерий.",
+        "accepted": ["180"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию угол между хордами при дугах (сумма):",
+        "hints": [],
+        "solution": "50° < 70° < 90° < 130°.",
+        "options": ["40° и 60°", "50° и 90°", "80° и 100°", "120° и 140°"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "q",
+          "kind": "choice",
+          "values": [3, 4]
+        },
+        {
+          "name": "s",
+          "kind": "choice",
+          "values": [5, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "180 * max(p, q, s) / (p + q + s)",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Треугольник $ABC$ вписан в окружность, дуги $AB : BC : CA = {{p}} : {{q}} : {{s}}$. Найдите наибольший угол треугольника.",
+        "hints": [],
+        "solution": "Угол — половина противолежащей дуги."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [3, 7, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * r",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Вписанный угол 90° в окружности радиуса {{r}}. Найдите хорду, на которую он опирается.",
+        "hints": [],
+        "solution": "Он опирается на диаметр."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Около какого параллелограмма можно описать окружность?",
+        "hints": [],
+        "solution": "Противоположные углы должны давать 180°.",
+        "options": ["прямоугольника", "ромба", "любого", "никакого"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [6, 8]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [3, 4]
+        }
+      ],
+      "constraints": [],
+      "answer": "a * b / c",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Две хорды $AB$ и $CD$ пересекаются в $E$, $AE = {{a}}$, $EB = {{b}}$, $CE = {{c}}$. Найдите $ED$.",
+        "hints": [],
+        "solution": "$AE \\cdot EB = CE \\cdot ED$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "(a + b) / 2",
+      "variables": ["a", "b"],
+      "range": [1, 179]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите угол между хордами через дуги $a$ и $b$.",
+        "hints": [],
+        "solution": "Полусумма."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [3, 5, 8]
+        }
+      ],
+      "constraints": [],
+      "answer": "a",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Радиус окружности, описанной около треугольника со стороной {{a}} и противолежащим углом 30°.",
+        "hints": [],
+        "solution": "$2R = \\dfrac{a}{\\sin 30°}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [3, 6, 9]
+        }
+      ],
+      "constraints": [],
+      "answer": "a / sqrt(3)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Радиус окружности, описанной около правильного треугольника со стороной {{a}} (до сотых).",
+        "hints": [],
+        "solution": "$R = \\dfrac{a}{\\sqrt{3}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [3, 6, 9]
+        }
+      ],
+      "constraints": [],
+      "answer": "a / (2 * sqrt(3))",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Радиус окружности, вписанной в правильный треугольник со стороной {{a}} (до сотых).",
+        "hints": [],
+        "solution": "$r = R/2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [2, 3, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "r * sqrt(3)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Отрезки касательных из точки $A$ к окружности радиуса {{r}} образуют угол 60°. Найдите отрезок касательной (до сотых).",
+        "hints": [],
+        "solution": "Половина угла 30°: $\\operatorname{tg} 30° = r/t$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [5, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * (6 * r / 5 + 8 * r / 5)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "В окружность радиуса {{r}} вписан прямоугольник со сторонами в отношении $3 : 4$. Найдите периметр.",
+        "hints": [],
+        "solution": "Диагональ $2r$: стороны $\\dfrac{6r}{5}$ и $\\dfrac{8r}{5}$."
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения.",
+        "hints": [],
+        "solution": "Описанные и вписанные окружности.",
+        "options": [
+          "Около любого треугольника можно описать окружность",
+          "В любой треугольник можно вписать окружность",
+          "Центр описанной окружности — пересечение серединных перпендикуляров",
+          "Центр вписанной окружности — пересечение высот",
+          "Около любого четырёхугольника можно описать окружность"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Где лежит центр окружности, описанной около тупоугольного треугольника?",
+        "hints": [],
+        "solution": "Свойство.",
+        "options": ["вне треугольника", "внутри", "на большей стороне", "в вершине тупого угла"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "hard",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: замечательная точка и её построение.",
+        "hints": [],
+        "solution": "Замечательные точки.",
+        "options": [
+          "центр описанной окружности",
+          "центр вписанной окружности",
+          "центроид",
+          "ортоцентр"
+        ],
+        "matches": ["серединные перпендикуляры", "биссектрисы", "медианы", "высоты"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "hard",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "В четырёхугольник можно вписать окружность, если суммы его противоположных ___ равны.",
+        "hints": [],
+        "solution": "Критерий описанного четырёхугольника.",
+        "accepted": ["сторон"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "hard",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию радиус описанной окружности правильного треугольника со стороной:",
+        "hints": [],
+        "solution": "R растёт пропорционально стороне.",
+        "options": ["3", "6", "9", "12"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [5, 7]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [4, 6]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [6, 8]
+        }
+      ],
+      "constraints": [],
+      "answer": "a + c - b",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "В описанном четырёхугольнике три стороны по порядку {{a}}, {{b}}, {{c}}. Найдите четвёртую.",
+        "hints": [],
+        "solution": "$a + c = b + d$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [2, 4, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "r * sqrt(2)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сторона квадрата, вписанного в окружность радиуса {{r}} (до сотых).",
+        "hints": [],
+        "solution": "Диагональ квадрата — диаметр."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Касательная и секущая из одной точки: касательная 6, внешняя часть секущей 4. Чему равна вся секущая?",
+        "hints": [],
+        "solution": "$36 = 4 \\cdot x$.",
+        "options": ["9", "10", "12", "6"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [20, 30, 40, 50]
+        }
+      ],
+      "constraints": [],
+      "answer": "90 - u",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Угол между касательной и секущей, проходящей через центр, равен {{u}}°. Найдите меньшую дугу между точкой касания и ближней точкой пересечения секущей.",
+        "hints": [],
+        "solution": "В треугольнике с вершинами в точке касания, центре и данной точке угол при точке касания 90°, поэтому центральный угол $90° - {{u}}°$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "hard",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "a / (2 * s)",
+      "variables": ["a", "s"],
+      "range": [1, 9]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите радиус описанной окружности через сторону $a$ и противолежащий угол с синусом $s$.",
+        "hints": [],
+        "solution": "Теорема синусов."
+      }
+    }
+  }
+]

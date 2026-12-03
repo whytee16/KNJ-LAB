@@ -1,0 +1,1475 @@
+[
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [0, 1, 2]
+        },
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [1, 2]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "a",
+          "expr": "k * (t == 0 ? 3 : (t == 1 ? 5 : 8))"
+        },
+        {
+          "name": "b",
+          "expr": "k * (t == 0 ? 4 : (t == 1 ? 12 : 15))"
+        },
+        {
+          "name": "c",
+          "expr": "k * (t == 0 ? 5 : (t == 1 ? 13 : 17))"
+        }
+      ],
+      "figure": {
+        "kind": "right_triangle",
+        "a": "a",
+        "b": "b",
+        "labels": {
+          "a": "{{a}}",
+          "c": "{{c}}"
+        },
+        "vertices": ["A", "B", "C"]
+      },
+      "answer": "a / c",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "В треугольнике $ABC$ ($\\angle C = 90°$) $BC = {{a}}$, $AB = {{c}}$. Найдите $\\sin A$ (до сотых).",
+        "hints": [],
+        "solution": "$\\sin A = \\dfrac{BC}{AB}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [0, 1, 2]
+        },
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [1, 2]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "a",
+          "expr": "k * (t == 0 ? 3 : (t == 1 ? 5 : 8))"
+        },
+        {
+          "name": "b",
+          "expr": "k * (t == 0 ? 4 : (t == 1 ? 12 : 15))"
+        },
+        {
+          "name": "c",
+          "expr": "k * (t == 0 ? 5 : (t == 1 ? 13 : 17))"
+        }
+      ],
+      "figure": {
+        "kind": "right_triangle",
+        "a": "a",
+        "b": "b",
+        "labels": {
+          "b": "{{b}}",
+          "c": "{{c}}"
+        },
+        "vertices": ["A", "B", "C"]
+      },
+      "answer": "b / c",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "$AC = {{b}}$, $AB = {{c}}$ ($\\angle C = 90°$). Найдите $\\cos A$ (до сотых).",
+        "hints": [],
+        "solution": "$\\cos A = \\dfrac{AC}{AB}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [0, 1, 2]
+        },
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [1, 2]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "a",
+          "expr": "k * (t == 0 ? 3 : (t == 1 ? 5 : 8))"
+        },
+        {
+          "name": "b",
+          "expr": "k * (t == 0 ? 4 : (t == 1 ? 12 : 15))"
+        },
+        {
+          "name": "c",
+          "expr": "k * (t == 0 ? 5 : (t == 1 ? 13 : 17))"
+        }
+      ],
+      "figure": {
+        "kind": "right_triangle",
+        "a": "a",
+        "b": "b",
+        "labels": {
+          "a": "{{a}}",
+          "b": "{{b}}"
+        },
+        "vertices": ["A", "B", "C"]
+      },
+      "answer": "a / b",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "$BC = {{a}}$, $AC = {{b}}$ ($\\angle C = 90°$). Найдите $\\operatorname{tg} A$ (до сотых).",
+        "hints": [],
+        "solution": "$\\operatorname{tg} A = \\dfrac{BC}{AC}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [4, 8, 10, 14]
+        }
+      ],
+      "constraints": [],
+      "answer": "h / 2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Гипотенуза {{h}}, $\\angle A = 30°$. Найдите катет $BC$ (против угла $A$).",
+        "hints": [],
+        "solution": "$BC = AB \\sin 30°$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [3, 5, 7]
+        }
+      ],
+      "constraints": [],
+      "answer": "b",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Катет {{b}}, прилежащий к углу 45°. Найдите другой катет.",
+        "hints": [],
+        "solution": "$\\operatorname{tg} 45° = 1$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Синус острого угла прямоугольного треугольника — это отношение…",
+        "hints": [],
+        "solution": "Определение.",
+        "options": [
+          "противолежащего катета к гипотенузе",
+          "прилежащего катета к гипотенузе",
+          "противолежащего катета к прилежащему",
+          "гипотенузы к катету"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Чему равен $\\cos 60°$?",
+        "hints": [],
+        "solution": "Табличное значение.",
+        "options": ["$\\dfrac{1}{2}$", "$\\dfrac{\\sqrt{3}}{2}$", "$\\dfrac{\\sqrt{2}}{2}$", "1"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Отношение противолежащего катета к прилежащему называется ___ угла.",
+        "hints": [],
+        "solution": "Определение.",
+        "accepted": ["тангенсом", "тангенс"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "easy",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: функция и отношение сторон.",
+        "hints": [],
+        "solution": "Определения.",
+        "options": ["$\\sin A$", "$\\cos A$", "$\\operatorname{tg} A$", "$\\operatorname{ctg} A$"],
+        "matches": ["$BC / AB$", "$AC / AB$", "$BC / AC$", "$AC / BC$"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные равенства.",
+        "hints": [],
+        "solution": "Табличные значения.",
+        "options": [
+          "$\\sin 30° = \\dfrac{1}{2}$",
+          "$\\operatorname{tg} 45° = 1$",
+          "$\\cos 30° = \\dfrac{\\sqrt{3}}{2}$",
+          "$\\sin 60° = \\dfrac{1}{2}$",
+          "$\\operatorname{tg} 30° = \\sqrt{3}$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "easy",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию.",
+        "hints": [],
+        "solution": "0,5 < 0,71 < 0,87 < 1.",
+        "options": ["$\\sin 30°$", "$\\sin 45°$", "$\\sin 60°$", "$\\sin 90°$"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "1",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите $\\sin^2 A + \\cos^2 A$.",
+        "hints": [],
+        "solution": "Основное тождество."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Может ли синус острого угла быть больше 1?",
+        "hints": [],
+        "solution": "Катет меньше гипотенузы.",
+        "options": ["Нет", "Да", "При угле больше 45°", "Только у тупого угла"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Косинус острого угла равен отношению прилежащего катета к ___.",
+        "hints": [],
+        "solution": "Определение.",
+        "accepted": ["гипотенузе"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [10, 20, 30]
+        },
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [3, 6, 8]
+        }
+      ],
+      "constraints": [],
+      "answer": "h * p / 10",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Гипотенуза {{h}}, $\\sin A = 0{,}{{p}}$. Найдите противолежащий катет.",
+        "hints": [],
+        "solution": "$a = c \\sin A$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "s",
+          "kind": "choice",
+          "values": [0.6, 0.8, 0.28, 0.96]
+        }
+      ],
+      "constraints": [],
+      "answer": "sqrt(1 - s^2)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "$\\sin A = {{s}}$ (острый угол). Найдите $\\cos A$.",
+        "hints": [],
+        "solution": "Основное тождество."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [0.6, 0.8, 0.96]
+        }
+      ],
+      "constraints": [],
+      "answer": "sqrt(1 - c^2) / c",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "$\\cos A = {{c}}$. Найдите $\\operatorname{tg} A$ (до сотых).",
+        "hints": [],
+        "solution": "$\\sin A = \\sqrt{1 - c^2}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [4, 6, 10]
+        },
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [30, 45, 60]
+        }
+      ],
+      "constraints": [],
+      "answer": "b / cos(u * pi / 180)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Катет {{b}}, прилежащий острый угол {{u}}°. Найдите гипотенузу (до сотых).",
+        "hints": [],
+        "solution": "$c = \\dfrac{b}{\\cos A}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [6, 10, 12]
+        },
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [30, 45, 60]
+        }
+      ],
+      "constraints": [],
+      "answer": "h * cos(u * pi / 180)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Гипотенуза {{h}}, угол {{u}}°. Найдите прилежащий катет (до сотых).",
+        "hints": [],
+        "solution": "$b = c \\cos A$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [3, 5, 10]
+        },
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [30, 45, 60]
+        }
+      ],
+      "constraints": [],
+      "answer": "b * tan(u * pi / 180)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Катет {{b}}, прилежащий угол {{u}}°. Найдите противолежащий катет (до сотых).",
+        "hints": [],
+        "solution": "$a = b \\operatorname{tg} A$."
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения для острого угла $A$.",
+        "hints": [],
+        "solution": "Тождества.",
+        "options": [
+          "$\\sin A = \\cos(90° - A)$",
+          "$\\operatorname{tg} A = \\dfrac{\\sin A}{\\cos A}$",
+          "$\\operatorname{tg} A \\cdot \\operatorname{ctg} A = 1$",
+          "$\\sin A + \\cos A = 1$",
+          "$\\sin A > 1$ при $A > 45°$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Как изменяется синус острого угла при увеличении угла?",
+        "hints": [],
+        "solution": "Противолежащий катет растёт.",
+        "options": ["возрастает", "убывает", "не меняется", "сначала растёт, потом убывает"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "medium",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: угол и тангенс.",
+        "hints": [],
+        "solution": "Табличные значения.",
+        "options": ["30°", "45°", "60°", "$A$ при катетах 3 и 4 (3 — противолежащий)"],
+        "matches": ["$\\dfrac{\\sqrt{3}}{3}$", "1", "$\\sqrt{3}$", "0,75"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "medium",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Синус одного острого угла прямоугольного треугольника равен ___ другого острого угла.",
+        "hints": [],
+        "solution": "Дополнительные углы.",
+        "accepted": ["косинусу"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "medium",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию.",
+        "hints": [],
+        "solution": "0,5 < 0,71 < 0,87 < 1.",
+        "options": ["$\\cos 60°$", "$\\cos 45°$", "$\\cos 30°$", "$\\cos 0°$"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [0, 1, 2]
+        },
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [1, 2]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "a",
+          "expr": "k * (t == 0 ? 3 : (t == 1 ? 5 : 8))"
+        },
+        {
+          "name": "b",
+          "expr": "k * (t == 0 ? 4 : (t == 1 ? 12 : 15))"
+        },
+        {
+          "name": "c",
+          "expr": "k * (t == 0 ? 5 : (t == 1 ? 13 : 17))"
+        }
+      ],
+      "figure": {
+        "kind": "right_triangle",
+        "a": "a",
+        "b": "b",
+        "labels": {
+          "a": "{{a}}",
+          "b": "{{b}}",
+          "c": "{{c}}"
+        },
+        "vertices": ["A", "B", "C"]
+      },
+      "answer": "a / c",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "По рисунку найдите $\\cos B$ (до сотых).",
+        "hints": [],
+        "solution": "$\\cos B = \\dfrac{BC}{AB}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [2, 3, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * h * sqrt(3)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Высота равнобедренного треугольника {{h}}, угол при основании 30°. Найдите основание (до сотых).",
+        "hints": [],
+        "solution": "Половина основания $= h / \\operatorname{tg} 30°$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "В прямоугольном треугольнике $\\operatorname{tg} A = 1$. Чему равен угол $A$?",
+        "hints": [],
+        "solution": "Катеты равны.",
+        "options": ["45°", "30°", "60°", "90°"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "l",
+          "kind": "choice",
+          "values": [4, 6, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "l * sin(pi / 3)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "м"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Лестница длиной {{l}} м образует с землёй угол 60°. На какой высоте её верхний конец (до сотых)?",
+        "hints": [],
+        "solution": "$h = l \\sin 60°$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "medium",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "c * s",
+      "variables": ["c", "s"],
+      "range": [1, 9]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите противолежащий катет через гипотенузу $c$ и синус угла $s$.",
+        "hints": [],
+        "solution": "$a = c \\sin A$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [0.75, 1, 2, 2.4]
+        }
+      ],
+      "constraints": [],
+      "answer": "t / sqrt(1 + t^2)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите $\\sin A$, если $\\operatorname{tg} A = {{t}}$ (до сотых).",
+        "hints": [],
+        "solution": "$1 + \\operatorname{tg}^2 A = \\dfrac{1}{\\cos^2 A}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [3, 5, 7]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * h",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Высота ромба {{h}}, острый угол 30°. Найдите сторону.",
+        "hints": [],
+        "solution": "$h = a \\sin 30°$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [10, 12, 14]
+        },
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [4, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "a - t",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Основания равнобедренной трапеции {{a}} и {{t}}, угол при большем основании 60°. Найдите боковую сторону.",
+        "hints": [],
+        "solution": "Проекция $(a - t)/2 = c \\cos 60°$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [4, 6, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "d^2 * sqrt(3) / 4",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Диагональ прямоугольника {{d}} образует со стороной угол 30°. Найдите площадь (до сотых).",
+        "hints": [],
+        "solution": "Стороны $d/2$ и $d\\sqrt{3}/2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [20, 35, 50]
+        }
+      ],
+      "constraints": [],
+      "answer": "d",
+      "tolerance": {},
+      "unit": "м"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Наблюдатель видит вершину башни под углом 45° с расстояния {{d}} м (уровень глаз — земля). Найдите высоту башни.",
+        "hints": [],
+        "solution": "$h = d \\operatorname{tg} 45°$."
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения.",
+        "hints": [],
+        "solution": "Таблица.",
+        "options": [
+          "$\\sin 45° = \\cos 45°$",
+          "$\\operatorname{tg} 60° = \\sqrt{3}$",
+          "$\\sin 30° = \\cos 60°$",
+          "$\\operatorname{tg} 30° = \\operatorname{tg} 60°$",
+          "$\\cos 30° = \\dfrac{1}{2}$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Синус угла 0,6. Чему равен тангенс этого острого угла?",
+        "hints": [],
+        "solution": "$\\cos = 0{,}8$, $\\operatorname{tg} = 0{,}6/0{,}8$.",
+        "options": ["0,75", "0,8", "1,33", "0,6"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: $\\sin A$ и $\\cos A$.",
+        "hints": [],
+        "solution": "$\\cos A = \\sqrt{1 - \\sin^2 A}$.",
+        "options": ["0,6", "0,8", "0,28", "0,96"],
+        "matches": ["0,8", "0,6", "0,96", "0,28"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Угол между лучом зрения и горизонталью, когда наблюдатель смотрит вверх, называют углом ___.",
+        "hints": [],
+        "solution": "Задачи на измерение высот.",
+        "accepted": ["подъёма", "подъема", "возвышения"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию высоту предмета при расстоянии 10 м и угле подъёма:",
+        "hints": [],
+        "solution": "Тангенс растёт: 5,8 < 10 < 17,3 < 37,3.",
+        "options": ["30°", "45°", "60°", "75°"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 4, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "a^2 * sqrt(3) / 2",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сторона ромба {{a}}, острый угол 60°. Найдите площадь (до сотых).",
+        "hints": [],
+        "solution": "$S = a^2 \\sin 60°$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [0.5, 0.6, 0.8]
+        }
+      ],
+      "constraints": [],
+      "answer": "1 / c^2",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите $\\operatorname{tg}^2 A + 1$, если $\\cos A = {{c}}$ (до сотых).",
+        "hints": [],
+        "solution": "$1 + \\operatorname{tg}^2 A = 1/\\cos^2 A$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Как изменяется косинус острого угла при увеличении угла?",
+        "hints": [],
+        "solution": "Прилежащий катет уменьшается.",
+        "options": ["убывает", "возрастает", "не меняется", "сначала убывает, потом растёт"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "l",
+          "kind": "choice",
+          "values": [2, 4, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "l / 2",
+      "tolerance": {},
+      "unit": "км"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Самолёт снижается под углом 30° к горизонту, пролетая {{l}} км по траектории. На сколько км он снизился?",
+        "hints": [],
+        "solution": "$h = l \\sin 30°$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "sqrt(1 - s^2)",
+      "variables": ["s"],
+      "range": [0.1, 0.9]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите $\\cos A$ через $\\sin A = s$ (острый угол).",
+        "hints": [],
+        "solution": "Основное тождество."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [4, 6, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "b / 2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "В треугольнике $ABC$ $AC = {{b}}$, $\\angle A = 30°$, $\\angle C = 90°$. Найдите высоту $CH$ (до сотых).",
+        "hints": [],
+        "solution": "В $\\triangle ACH$: $CH = AC \\sin 30°$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 4, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "a^2 * sqrt(3) / 4",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите площадь равнобедренного треугольника с боковой стороной {{a}} и углом при вершине 120° (до сотых).",
+        "hints": [],
+        "solution": "$S = \\dfrac{1}{2}a^2 \\sin 120°$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [10, 20, 30]
+        }
+      ],
+      "constraints": [],
+      "answer": "h * sqrt(3)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "м"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Из точки на высоте {{h}} м над землёй видна лодка под углом снижения 30°. Найдите горизонтальное расстояние до лодки (до сотых).",
+        "hints": [],
+        "solution": "$d = h / \\operatorname{tg} 30°$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [3, 5, 8]
+        },
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [4, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "t + h",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "В прямоугольной трапеции острый угол 45°, меньшее основание {{t}}, высота {{h}}. Найдите большее основание.",
+        "hints": [],
+        "solution": "Проекция наклонной боковой равна высоте."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [0.5, 2, 3]
+        }
+      ],
+      "constraints": [],
+      "answer": "t / (1 + t^2)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите $\\sin A \\cdot \\cos A$, если $\\operatorname{tg} A = {{t}}$ (до сотых).",
+        "hints": [],
+        "solution": "Делим на $\\sin^2 + \\cos^2$."
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения.",
+        "hints": [],
+        "solution": "Свойства.",
+        "options": [
+          "$\\sin 2 \\cdot 30° \\ne 2\\sin 30°$",
+          "$\\operatorname{tg} A > \\sin A$ для острого $A$",
+          "$\\cos A < 1$ для острого $A$",
+          "$\\sin A > \\operatorname{tg} A$ для острого $A$",
+          "$\\sin(A + B) = \\sin A + \\sin B$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Две стороны треугольника 4 и 6, угол между ними 30°. Чему равна площадь?",
+        "hints": [],
+        "solution": "$\\dfrac{1}{2} \\cdot 4 \\cdot 6 \\cdot \\dfrac{1}{2}$.",
+        "options": ["6", "12", "24", "3"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "hard",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: угол между сторонами 4 и 6 — площадь.",
+        "hints": [],
+        "solution": "$S = \\dfrac{1}{2}ab\\sin C$.",
+        "options": ["30°", "90°", "45°", "60°"],
+        "matches": ["6", "12", "$6\\sqrt{2}$", "$6\\sqrt{3}$"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "hard",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Площадь треугольника равна половине произведения двух сторон на ___ угла между ними.",
+        "hints": [],
+        "solution": "Формула.",
+        "accepted": ["синус"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "hard",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию площадь треугольника со сторонами 2 и 2 при угле между ними:",
+        "hints": [],
+        "solution": "Синус растёт до 90°.",
+        "options": ["10°", "30°", "60°", "90°"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [4, 6, 8]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [5, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "a * b / 4",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Две стороны треугольника {{a}} и {{b}}, угол между ними 30°. Найдите площадь.",
+        "hints": [],
+        "solution": "$S = \\dfrac{1}{2}ab\\sin 30°$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [3]
+        },
+        {
+          "name": "q",
+          "kind": "choice",
+          "values": [4]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [10, 15, 20]
+        }
+      ],
+      "constraints": [],
+      "answer": "c * min(p, q) / sqrt(p^2 + q^2)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "В прямоугольном треугольнике $\\operatorname{tg} A = \\dfrac{ {{p}} }{ {{q}} }$, гипотенуза {{c}}. Найдите меньший катет.",
+        "hints": [],
+        "solution": "Катеты пропорциональны $p$ и $q$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Чему равно $\\sin^2 15° + \\sin^2 75°$?",
+        "hints": [],
+        "solution": "$\\sin 75° = \\cos 15°$.",
+        "options": ["1", "0,5", "$\\sqrt{3}/2$", "2"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [10, 25, 37]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "w",
+          "expr": "90 - u"
+        }
+      ],
+      "answer": "1",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Вычислите $\\sin^2 {{u}}° + \\sin^2 {{w}}°$, где $u + w = 90$.",
+        "hints": [],
+        "solution": "$\\sin w = \\cos u$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "hard",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "a * b * s / 2",
+      "variables": ["a", "b", "s"],
+      "range": [1, 9]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите площадь треугольника через стороны $a$, $b$ и синус угла между ними $s$.",
+        "hints": [],
+        "solution": "Формула."
+      }
+    }
+  }
+]
