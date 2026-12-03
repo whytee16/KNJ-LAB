@@ -1,0 +1,1385 @@
+[
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 5]
+        },
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [1, 2, -3]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * a * x",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите производную $f(x) = {{a}}x^2$ в точке $x = {{x}}$.",
+        "hints": [],
+        "solution": "$f'(x) = 2{{a}}x$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [3, 4, 5, 7]
+        }
+      ],
+      "constraints": [],
+      "answer": "n",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите $f'(x)$ для $f(x) = x^{ {{n}} }$ при $x = 1$.",
+        "hints": [],
+        "solution": "$(x^n)' = nx^{n-1}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, -3, 5]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [1, 7]
+        }
+      ],
+      "constraints": [],
+      "answer": "k",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите производную $f(x) = {{k}}x + {{b}}$.",
+        "hints": [],
+        "solution": "Производная линейной функции — угловой коэффициент."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [3, 7, -2]
+        }
+      ],
+      "constraints": [],
+      "answer": "0",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите производную константы $f(x) = {{c}}$.",
+        "hints": [],
+        "solution": "$(c)' = 0$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [1, 2, -2, 3]
+        }
+      ],
+      "constraints": [],
+      "answer": "3 * x^2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите $f'({{x}})$, если $f(x) = x^3$.",
+        "hints": [],
+        "solution": "$3x^2$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Чему равна производная $\\sin x$?",
+        "hints": [],
+        "solution": "Таблица.",
+        "options": ["$\\cos x$", "$-\\cos x$", "$\\sin x$", "$-\\sin x$"]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Геометрический смысл производной в точке:",
+        "hints": [],
+        "solution": "Определение.",
+        "options": [
+          "угловой коэффициент касательной",
+          "площадь под графиком",
+          "значение функции",
+          "длина графика"
+        ]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Производная $x^n$ равна $n x^{n - ___}$ (впишите число).",
+        "hints": [],
+        "solution": "Степенная функция.",
+        "accepted": ["1"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "easy",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: функция и производная.",
+        "hints": [],
+        "solution": "Таблица производных.",
+        "options": ["$x^2$", "$\\sin x$", "$\\cos x$", "$e^x$"],
+        "matches": ["$2x$", "$\\cos x$", "$-\\sin x$", "$e^x$"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные правила.",
+        "hints": [],
+        "solution": "Правила дифференцирования.",
+        "options": [
+          "$(u + v)' = u' + v'$",
+          "$(cu)' = cu'$",
+          "$(uv)' = u'v + uv'$",
+          "$(uv)' = u'v'$",
+          "$(u/v)' = u'/v'$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "easy",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию значения производной $f(x) = x^2$ в точках:",
+        "hints": [],
+        "solution": "−4 < 0 < 2 < 6.",
+        "options": ["$x = -2$", "$x = 0$", "$x = 1$", "$x = 3$"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [3, -4, 5]
+        },
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [0, 1, 2]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * x + k",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите производную $f(x) = x^2 + {{k}}x$ в точке $x = {{x}}$.",
+        "hints": [],
+        "solution": "$2x + {{k}}$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Физический смысл производной координаты по времени:",
+        "hints": [],
+        "solution": "$v = x'(t)$.",
+        "options": ["скорость", "ускорение", "путь", "масса"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Процесс нахождения производной называется ___.",
+        "hints": [],
+        "solution": "Термин.",
+        "accepted": ["дифференцированием", "дифференцирование"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [-2, -1, 1, 2]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [-1, 0, 1]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "plot",
+        "x": [-4, 4],
+        "y": [-4, 12],
+        "functions": [
+          {
+            "expr": "x^2 + c"
+          },
+          {
+            "expr": "2 * p * (x - p) + p^2 + c"
+          }
+        ],
+        "points": [
+          {
+            "x": "p",
+            "y": "p^2 + c"
+          }
+        ],
+        "axes": {
+          "x": "x",
+          "y": "y"
+        }
+      },
+      "answer": "2 * p",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "По рисунку найдите угловой коэффициент касательной к параболе $y = x^2 + c$ в отмеченной точке.",
+        "hints": [],
+        "solution": "$f'(x) = 2x$ при $x = p$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [2, 3]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [1, 5]
+        },
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [1, 2, -1]
+        }
+      ],
+      "constraints": [],
+      "answer": "3 * a * x^2 - 2 * b * x + c",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите $f'({{x}})$, если $f(x) = {{a}}x^3 - {{b}}x^2 + {{c}}x$.",
+        "hints": [],
+        "solution": "Почленно."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "0.5",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите $f'(1)$, если $f(x) = \\sqrt{x}$.",
+        "hints": [],
+        "solution": "$(\\sqrt x)' = \\dfrac{1}{2\\sqrt x}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [1, 2, -2, 4]
+        }
+      ],
+      "constraints": [],
+      "answer": "-1 / x^2",
+      "tolerance": {},
+      "decimals": 3
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите $f'({{x}})$, если $f(x) = \\dfrac{1}{x}$.",
+        "hints": [],
+        "solution": "$(x^{-1})' = -x^{-2}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [1, 3]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [2, 5]
+        },
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [0, 1, 3]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * x + a - b",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите $f'({{x}})$, если $f(x) = (x + {{a}})(x - {{b}})$.",
+        "hints": [],
+        "solution": "Раскройте скобки или правило произведения."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [2, 3, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * n",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите $f'(0)$, если $f(x) = (2x + 1)^{ {{n}} }$.",
+        "hints": [],
+        "solution": "Сложная функция: $n(2x + 1)^{n-1} \\cdot 2$."
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные равенства.",
+        "hints": [],
+        "solution": "Таблица.",
+        "options": [
+          "$(x^3)' = 3x^2$",
+          "$(\\cos x)' = -\\sin x$",
+          "$(\\ln x)' = \\dfrac{1}{x}$",
+          "$(e^{2x})' = e^{2x}$",
+          "$(\\operatorname{tg} x)' = -\\dfrac{1}{\\cos^2 x}$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Производная $(x^2 + 1)^3$:",
+        "hints": [],
+        "solution": "Сложная функция.",
+        "options": ["$6x(x^2 + 1)^2$", "$3(x^2 + 1)^2$", "$6x^2$", "$3(2x)^2$"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "medium",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие.",
+        "hints": [],
+        "solution": "Вычисления.",
+        "options": [
+          "$(x^4)'$ при $x = 1$",
+          "$(\\sin x)'$ при $x = 0$",
+          "$(\\sqrt x)'$ при $x = 4$",
+          "$(\\ln x)'$ при $x = 2$"
+        ],
+        "matches": ["4", "1", "0,25", "0,5"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "medium",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Производная сложной функции $f(g(x))$ равна $f'(g(x)) \\cdot ___$.",
+        "hints": [],
+        "solution": "Правило цепочки.",
+        "accepted": ["g'(x)", "g'(x)"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "medium",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию $f'(1)$ для функций:",
+        "hints": [],
+        "solution": "1 < 2 < 3 < 5.",
+        "options": ["$x$", "$x^2$", "$x^3$", "$x^5$"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 5]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [1, 4]
+        },
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [2, 3]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * a * t + b",
+      "tolerance": {},
+      "unit": "м/с"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Точка движется по закону $s(t) = {{a}}t^2 + {{b}}t$ (м). Найдите скорость при $t = {{t}}$ с.",
+        "hints": [],
+        "solution": "$v = s'(t)$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 5]
+        },
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        }
+      ],
+      "constraints": [],
+      "answer": "6 * t",
+      "tolerance": {},
+      "unit": "м/с²"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Точка движется по закону $s(t) = t^3 - {{a}}t$. Найдите ускорение при $t = {{t}}$.",
+        "hints": [],
+        "solution": "$a = s''(t) = 6t$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Чему равна производная $\\ln(3x)$?",
+        "hints": [],
+        "solution": "$\\dfrac{3}{3x}$.",
+        "options": ["$\\dfrac{1}{x}$", "$\\dfrac{3}{x}$", "$\\dfrac{1}{3x}$", "$3\\ln x$"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [-2, -1, 1, 2]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [-1, 0, 1]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "plot",
+        "x": [-4, 4],
+        "y": [-4, 12],
+        "functions": [
+          {
+            "expr": "x^2 + c"
+          },
+          {
+            "expr": "2 * p * (x - p) + p^2 + c"
+          }
+        ],
+        "points": [
+          {
+            "x": "p",
+            "y": "p^2 + c"
+          }
+        ],
+        "axes": {
+          "x": "x",
+          "y": "y"
+        }
+      },
+      "answer": "2 * p",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "По рисунку найдите значение производной функции $y = x^2 + c$ в отмеченной точке.",
+        "hints": [],
+        "solution": "Наклон касательной."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "medium",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "3 * x^2 + 2",
+      "variables": ["x"],
+      "range": [1, 9]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите производную $x^3 + 2x$.",
+        "hints": [],
+        "solution": "Почленно."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "1",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите $f'(\\pi/2)$, если $f(x) = x\\sin x$ (до сотых).",
+        "hints": [],
+        "solution": "$f' = \\sin x + x\\cos x$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [1, 4, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "(b - a) / b^2",
+      "tolerance": {},
+      "decimals": 3
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите $f'(0)$, если $f(x) = \\dfrac{x + {{a}}}{x + {{b}}}$.",
+        "hints": [],
+        "solution": "Правило частного."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 3, -1, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "k",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите $f'(0)$, если $f(x) = e^{ {{k}}x}$.",
+        "hints": [],
+        "solution": "$(e^{kx})' = ke^{kx}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [1, 3, 4]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 / (1 + c)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите $f'(1)$, если $f(x) = \\ln(x^2 + {{c}})$.",
+        "hints": [],
+        "solution": "$\\dfrac{2x}{x^2 + c}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        }
+      ],
+      "constraints": [],
+      "answer": "k",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите $f'(0)$, если $f(x) = \\sin({{k}}x)$.",
+        "hints": [],
+        "solution": "$k\\cos(kx)$."
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения.",
+        "hints": [],
+        "solution": "Теория.",
+        "options": [
+          "Функция, дифференцируемая в точке, непрерывна в ней",
+          "$|x|$ не дифференцируема в нуле",
+          "Производная чётной функции — нечётная",
+          "Непрерывная функция всегда дифференцируема",
+          "Производная нечётной функции — нечётная"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "В какой точке касательная к $y = x^2$ параллельна прямой $y = 4x$?",
+        "hints": [],
+        "solution": "$2x = 4$.",
+        "options": ["$x = 2$", "$x = 4$", "$x = 1$", "$x = 0$"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: функция и $f'(0)$.",
+        "hints": [],
+        "solution": "Вычисления.",
+        "options": ["$e^{3x}$", "$\\sin 5x$", "$\\cos x$", "$\\ln(1 + x)$"],
+        "matches": ["3", "5", "0", "1"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Вторая производная координаты по времени — это ___.",
+        "hints": [],
+        "solution": "Физический смысл.",
+        "accepted": ["ускорение"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию $f'(0)$.",
+        "hints": [],
+        "solution": "0 < 1 < 2 < 4.",
+        "options": ["$\\cos 2x$", "$\\ln(1 + x)$", "$e^{2x}$", "$\\sin 4x$"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [2, 4, 6, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "p / 2",
+      "tolerance": {},
+      "decimals": 1
+    },
+    "texts": {
+      "ru": {
+        "statement": "В какой точке касательная к параболе $y = x^2 - {{p}}x$ горизонтальна? Укажите абсциссу.",
+        "hints": [],
+        "solution": "$f'(x) = 0$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "3 * e",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите $f'(1)$, если $f(x) = x^2 e^x$ (до сотых).",
+        "hints": [],
+        "solution": "$(2x + x^2)e^x$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Производная $\\sqrt{1 + x^2}$ при $x = 0$:",
+        "hints": [],
+        "solution": "$\\dfrac{x}{\\sqrt{1 + x^2}}$.",
+        "options": ["0", "1", "0,5", "2"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "a",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Тело движется по закону $x(t) = {{a}}\\sin t$. Найдите наибольшую скорость.",
+        "hints": [],
+        "solution": "$v = a\\cos t$, $|v| \\le a$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "cos(2 * x)",
+      "variables": ["x"],
+      "range": [0.1, 1.5]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите производную $\\sin x \\cos x$.",
+        "hints": [],
+        "solution": "$\\dfrac{1}{2}\\sin 2x$, производная $\\cos 2x$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "1",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите $f'(1)$, если $f(x) = x^x$ (до сотых).",
+        "hints": [],
+        "solution": "$(x^x)' = x^x(\\ln x + 1)$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "1",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите $f'(0)$ для $f(x) = \\dfrac{\\sin x}{1 + x}$.",
+        "hints": [],
+        "solution": "Правило частного."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 3, -2]
+        }
+      ],
+      "constraints": [],
+      "answer": "k^2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите $f''(0)$, если $f(x) = e^{ {{k}}x}$.",
+        "hints": [],
+        "solution": "$k^2 e^{kx}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [3, 4, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "2^n",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите $f^{(n)}(0)$ — $n$-ю производную $e^{2x}$ при $n = {{n}}$.",
+        "hints": [],
+        "solution": "$2^n e^{2x}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [1, 3, 4]
+        }
+      ],
+      "constraints": [],
+      "answer": "1 / (1 + c)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите $f'(1)$, если $f(x) = \\ln\\sqrt{x^2 + {{c}}}$.",
+        "hints": [],
+        "solution": "$\\dfrac{1}{2}\\cdot\\dfrac{2x}{x^2 + c}$."
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения.",
+        "hints": [],
+        "solution": "Таблица.",
+        "options": [
+          "$(a^x)' = a^x\\ln a$",
+          "$(\\log_a x)' = \\dfrac{1}{x\\ln a}$",
+          "$(\\arcsin x)' = \\dfrac{1}{\\sqrt{1 - x^2}}$",
+          "$(a^x)' = xa^{x-1}$",
+          "$(\\log_a x)' = \\dfrac{\\ln a}{x}$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Производная $f(x) = |x - 2|$ при $x = 2$:",
+        "hints": [],
+        "solution": "Излом графика.",
+        "options": ["не существует", "0", "1", "−1"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "hard",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: функция и производная.",
+        "hints": [],
+        "solution": "Таблица.",
+        "options": ["$2^x$", "$\\log_2 x$", "$\\operatorname{tg} x$", "$\\operatorname{ctg} x$"],
+        "matches": [
+          "$2^x\\ln 2$",
+          "$\\dfrac{1}{x\\ln 2}$",
+          "$\\dfrac{1}{\\cos^2 x}$",
+          "$-\\dfrac{1}{\\sin^2 x}$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "hard",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Предел отношения приращения функции к приращению аргумента при стремлении приращения аргумента к нулю — это ___.",
+        "hints": [],
+        "solution": "Определение.",
+        "accepted": ["производная"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "hard",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию $f'(1)$.",
+        "hints": [],
+        "solution": "1 < 2 < 2,72 < 3.",
+        "options": ["$\\ln x$", "$x^2$", "$e^x$", "$x^3$"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "log(a)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите значение производной $f(x) = {{a}}^x$ в точке 0 (до сотых).",
+        "hints": [],
+        "solution": "$a^x\\ln a$ при $x = 0$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "4",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "По определению найдите $\\lim\\limits_{h \\to 0}\\dfrac{(2 + h)^2 - 4}{h}$.",
+        "hints": [],
+        "solution": "Это $f'(2)$ для $x^2$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько касательных к $y = x^3$ параллельны прямой $y = 3x$?",
+        "hints": [],
+        "solution": "$3x^2 = 3$, $x = \\pm 1$.",
+        "options": ["2", "1", "0", "3"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "1",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите $f'(x_0)$, если касательная к графику в точке $x_0$ образует с осью $Ox$ угол 45°.",
+        "hints": [],
+        "solution": "$\\operatorname{tg} 45° = 1$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "hard",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "log(x) + 1",
+      "variables": ["x"],
+      "range": [1, 9]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите производную $x \\ln x$.",
+        "hints": [],
+        "solution": "Правило произведения."
+      }
+    }
+  }
+]
