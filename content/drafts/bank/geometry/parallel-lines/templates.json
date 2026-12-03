@@ -1,0 +1,1352 @@
+[
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [35, 48, 60, 72, 110, 125]
+        }
+      ],
+      "constraints": [],
+      "answer": "u",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Параллельные прямые пересечены секущей. Один из накрест лежащих углов {{u}}°. Найдите другой.",
+        "hints": [],
+        "solution": "Накрест лежащие углы при параллельных прямых равны."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [35, 48, 60, 72, 110, 125]
+        }
+      ],
+      "constraints": [],
+      "answer": "u",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Параллельные прямые пересечены секущей. Один из соответственных углов {{u}}°. Найдите другой.",
+        "hints": [],
+        "solution": "Соответственные углы равны."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [35, 48, 60, 72, 110, 125]
+        }
+      ],
+      "constraints": [],
+      "answer": "180 - u",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Параллельные прямые пересечены секущей. Один из односторонних углов {{u}}°. Найдите другой.",
+        "hints": [],
+        "solution": "Сумма односторонних углов 180°."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [40, 65, 70]
+        }
+      ],
+      "constraints": [],
+      "answer": "4",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "При пересечении двух параллельных прямых секущей образовалось 8 углов, один из них {{u}}°. Сколько из этих углов равны {{u}}°?",
+        "hints": [],
+        "solution": "Четыре угла равны данному, четыре — смежному с ним."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "0",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Две различные прямые перпендикулярны третьей. Сколько у них общих точек?",
+        "hints": [],
+        "solution": "Две прямые, перпендикулярные третьей, параллельны."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Какие прямые называются параллельными?",
+        "hints": [],
+        "solution": "Определение (на плоскости).",
+        "options": [
+          "Лежащие в одной плоскости и не пересекающиеся",
+          "Не пересекающиеся",
+          "Перпендикулярные",
+          "Пересекающиеся под острым углом"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Если накрест лежащие углы равны, то прямые…",
+        "hints": [],
+        "solution": "Признак параллельности.",
+        "options": ["параллельны", "перпендикулярны", "пересекаются", "совпадают"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Через точку, не лежащую на прямой, проходит только одна прямая, ___ данной.",
+        "hints": [],
+        "solution": "Аксиома параллельных.",
+        "accepted": ["параллельная"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "easy",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: пара углов и их свойство при параллельных прямых.",
+        "hints": [],
+        "solution": "Свойства углов.",
+        "options": ["накрест лежащие", "соответственные", "односторонние", "вертикальные"],
+        "matches": ["равны", "равны (соответственные)", "в сумме 180°", "равны всегда"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите признаки параллельности прямых.",
+        "hints": [],
+        "solution": "Признаки.",
+        "options": [
+          "накрест лежащие углы равны",
+          "соответственные углы равны",
+          "сумма односторонних углов 180°",
+          "односторонние углы равны",
+          "вертикальные углы равны"
+        ]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "easy",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите шаги доказательства параллельности.",
+        "hints": [],
+        "solution": "Схема.",
+        "options": [
+          "Найти пару углов при секущей",
+          "Доказать их равенство (или сумму 180°)",
+          "Назвать признак",
+          "Сделать вывод: прямые параллельны"
+        ]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [20, 40, 60]
+        }
+      ],
+      "constraints": [],
+      "answer": "(180 - d) / 2",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Односторонние углы при параллельных прямых: один на {{d}}° больше другого. Найдите меньший.",
+        "hints": [],
+        "solution": "$x + (x + {{d}}) = 180$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Две прямые, параллельные третьей,…",
+        "hints": [],
+        "solution": "Свойство параллельных.",
+        "options": ["параллельны", "пересекаются", "перпендикулярны", "могут быть любыми"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Прямая, пересекающая две другие прямые, называется ___.",
+        "hints": [],
+        "solution": "Определение.",
+        "accepted": ["секущей", "секущая"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "180",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сумма двух односторонних углов при параллельных прямых и секущей?",
+        "hints": [],
+        "solution": "Свойство."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 3, 5, 8]
+        }
+      ],
+      "constraints": [],
+      "answer": "180 * k / (k + 1)",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Один из односторонних углов в {{k}} раза больше другого. Найдите больший.",
+        "hints": [],
+        "solution": "$x + {{k}}x = 180$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "s",
+          "kind": "choice",
+          "values": [80, 110, 150]
+        }
+      ],
+      "constraints": [],
+      "answer": "s / 2",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сумма двух накрест лежащих углов при параллельных прямых {{s}}°. Найдите каждый.",
+        "hints": [],
+        "solution": "Накрест лежащие углы равны."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [35, 48, 60, 72, 110, 125]
+        }
+      ],
+      "constraints": [],
+      "answer": "720",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Один из восьми углов при параллельных прямых и секущей {{u}}°. Найдите сумму всех восьми углов.",
+        "hints": [],
+        "solution": "По две развёрнутых пары в каждой точке: $2 \\cdot 360°$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [35, 48, 60, 72, 110, 125]
+        }
+      ],
+      "constraints": [],
+      "answer": "max(u, 180 - u)",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Прямые $a \\parallel b$, секущая $c$. Угол между $a$ и $c$ равен {{u}}°. Найдите тупой угол между $b$ и $c$.",
+        "hints": [],
+        "solution": "Углы при $b$ такие же, как при $a$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [35, 48, 60, 72, 110, 125]
+        }
+      ],
+      "constraints": [],
+      "answer": "min(u, 180 - u)",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Прямые $a \\parallel b$. Секущая образует с $a$ угол {{u}}°. Найдите острый угол между секущей и $b$.",
+        "hints": [],
+        "solution": "Соответственные углы."
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения.",
+        "hints": [],
+        "solution": "Свойства параллельных.",
+        "options": [
+          "Если $a \\parallel b$ и $b \\parallel c$, то $a \\parallel c$",
+          "Если $a \\perp c$ и $b \\perp c$, то $a \\parallel b$",
+          "Если прямая пересекает одну из параллельных, то пересекает и другую",
+          "Две прямые, перпендикулярные третьей, пересекаются",
+          "Через точку можно провести две прямые, параллельные данной"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "При пересечении параллельных прямых секущей один угол 50°. Чему равен односторонний с ним?",
+        "hints": [],
+        "solution": "$180° - 50°$.",
+        "options": ["130°", "50°", "40°", "90°"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "medium",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: данный угол и односторонний с ним.",
+        "hints": [],
+        "solution": "$180° - x$.",
+        "options": ["30°", "75°", "90°", "140°"],
+        "matches": ["150°", "105°", "90°", "40°"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "medium",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Если сумма односторонних углов не равна 180°, то прямые ___.",
+        "hints": [],
+        "solution": "Следствие.",
+        "accepted": ["пересекаются", "не параллельны"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "medium",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию углы, односторонние с данными.",
+        "hints": [],
+        "solution": "30° < 80° < 120° < 160°.",
+        "options": ["150°", "100°", "60°", "20°"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [40, 55, 70]
+        },
+        {
+          "name": "w",
+          "kind": "choice",
+          "values": [40, 55, 72]
+        }
+      ],
+      "constraints": [],
+      "answer": "u == w ? 1 : 0",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Прямые $a$ и $b$ пересечены секущей. Накрест лежащие углы {{u}}° и {{w}}°. Параллельны ли прямые? Запишите 1 — да, 0 — нет.",
+        "hints": [],
+        "solution": "Признак: накрест лежащие углы равны."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [60, 100, 110]
+        },
+        {
+          "name": "w",
+          "kind": "choice",
+          "values": [80, 120, 70]
+        }
+      ],
+      "constraints": [],
+      "answer": "u + w == 180 ? 1 : 0",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Прямые $a$ и $b$ пересечены секущей. Односторонние углы {{u}}° и {{w}}°. Параллельны ли прямые? 1 — да, 0 — нет.",
+        "hints": [],
+        "solution": "Признак: сумма 180°."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Угол между биссектрисами двух односторонних углов при параллельных прямых равен…",
+        "hints": [],
+        "solution": "Половина от 180°.",
+        "options": ["90°", "180°", "45°", "зависит от углов"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [30, 50, 70]
+        }
+      ],
+      "constraints": [],
+      "answer": "(180 + d) / 2",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Разность двух односторонних углов {{d}}°. Найдите больший.",
+        "hints": [],
+        "solution": "$x + (x - {{d}}) = 180$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "medium",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "180 - x",
+      "variables": ["x"],
+      "range": [1, 179]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите угол, односторонний с углом $x$ при параллельных прямых.",
+        "hints": [],
+        "solution": "Сумма 180°."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [30, 40, 50]
+        },
+        {
+          "name": "w",
+          "kind": "choice",
+          "values": [25, 35, 60]
+        }
+      ],
+      "constraints": [],
+      "answer": "u + w",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Прямые $a \\parallel b$, точка $M$ между ними. Отрезки от $M$ к прямым образуют с $a$ угол {{u}}° и с $b$ угол {{w}}° (углы «смотрят» внутрь полосы). Найдите угол при вершине $M$.",
+        "hints": [],
+        "solution": "Проведите через $M$ прямую, параллельную $a$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 3, 4, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "180 / (k + 1)",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Отношение двух односторонних углов $1 : {{k}}$. Найдите меньший.",
+        "hints": [],
+        "solution": "$x + {{k}}x = 180$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [20, 40, 80]
+        }
+      ],
+      "constraints": [],
+      "answer": "(180 - d) / 2",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Параллельные прямые пересечены секущей, один из восьми углов на {{d}}° больше другого (они не равны). Найдите меньший.",
+        "hints": [],
+        "solution": "Неравные углы в сумме 180°."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "s",
+          "kind": "choice",
+          "values": [120, 150, 330, 390]
+        }
+      ],
+      "constraints": [],
+      "answer": "s / 3 < 90 ? s / 3 : 180 - s / 3",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сумма трёх из восьми углов при параллельных прямых и секущей {{s}}°, все три равны. Найдите острый угол.",
+        "hints": [],
+        "solution": "Три равных угла по $s/3$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [40, 50, 60]
+        },
+        {
+          "name": "w",
+          "kind": "choice",
+          "values": [55, 70]
+        }
+      ],
+      "constraints": [],
+      "answer": "180 - u - w",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Прямые $a \\parallel b$ пересечены двумя секущими, которые пересекаются на прямой $a$, образуя углы с $b$: {{u}}° и {{w}}°. Найдите угол между секущими.",
+        "hints": [],
+        "solution": "Треугольник с вершиной на $a$: сумма углов 180°."
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения.",
+        "hints": [],
+        "solution": "Свойства.",
+        "options": [
+          "Биссектрисы накрест лежащих углов при параллельных прямых параллельны",
+          "Биссектрисы односторонних углов перпендикулярны",
+          "Если соответственные углы равны, прямые параллельны",
+          "Биссектрисы соответственных углов перпендикулярны",
+          "Накрест лежащие углы в сумме 180°"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Прямая $c$ перпендикулярна прямой $a$, $a \\parallel b$. Какой угол между $c$ и $b$?",
+        "hints": [],
+        "solution": "Соответственные углы равны.",
+        "options": ["90°", "0°", "45°", "зависит"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: отношение односторонних углов и меньший угол.",
+        "hints": [],
+        "solution": "$180° / (k + 1)$.",
+        "options": ["1 : 1", "1 : 2", "1 : 3", "1 : 5"],
+        "matches": ["90°", "60°", "45°", "30°"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Утверждение, обратное свойству, если оно доказано, называют ___ теоремой.",
+        "hints": [],
+        "solution": "Признаки — обратные теоремы.",
+        "accepted": ["обратной"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию меньший из односторонних углов при отношении:",
+        "hints": [],
+        "solution": "20° < 30° < 45° < 72°.",
+        "options": ["1 : 8", "1 : 5", "1 : 3", "2 : 3"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [35, 48, 60, 72, 110, 125]
+        }
+      ],
+      "constraints": [],
+      "answer": "90",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Угол между секущей и одной из параллельных прямых {{u}}°. Найдите угол между биссектрисами односторонних углов.",
+        "hints": [],
+        "solution": "Всегда 90°."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "s",
+          "kind": "choice",
+          "values": [120, 160, 200, 240]
+        }
+      ],
+      "constraints": [],
+      "answer": "s / 4",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Две параллельные прямые пересечены секущей. Сумма всех острых углов из восьми равна {{s}}°. Найдите острый угол.",
+        "hints": [],
+        "solution": "Острых углов четыре."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько прямых, параллельных данной, можно провести через точку вне её?",
+        "hints": [],
+        "solution": "Аксиома параллельных.",
+        "options": ["Одну", "Две", "Ни одной", "Бесконечно много"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [50, 60]
+        },
+        {
+          "name": "w",
+          "kind": "choice",
+          "values": [80, 90, 100]
+        }
+      ],
+      "constraints": [],
+      "answer": "180 - u - w",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Угол {{u}}° и угол {{w}}° — односторонние при прямых $a$, $b$ и секущей. На сколько градусов нужно увеличить меньший, чтобы прямые стали параллельными?",
+        "hints": [],
+        "solution": "Нужна сумма 180°."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "180 * k / (k + 1)",
+      "variables": ["k"],
+      "range": [1, 9]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Отношение односторонних углов $1 : k$. Запишите больший угол через $k$.",
+        "hints": [],
+        "solution": "$x = 180/(k + 1)$, больший $kx$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [80, 100, 120]
+        },
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [30, 40]
+        }
+      ],
+      "constraints": [],
+      "answer": "v - u",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Точка $M$ между параллельными прямыми $a$ и $b$. $\\angle AMB = {{v}}°$, где $A \\in a$, $B \\in b$; угол между $MA$ и $a$ равен {{u}}°. Найдите угол между $MB$ и $b$.",
+        "hints": [],
+        "solution": "$\\angle AMB$ равен сумме двух углов."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [2, 3, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * n",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Две параллельные прямые и {{n}} секущих (никакие две не параллельны, все пересекаются вне полосы). Сколько точек пересечения секущих с параллельными?",
+        "hints": [],
+        "solution": "Каждая секущая пересекает обе прямые."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [3, 5, 7]
+        }
+      ],
+      "constraints": [],
+      "answer": "a",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Отрезок $AB$ соединяет две параллельные прямые; через середину $O$ отрезка проведена прямая, пересекающая прямые в $C$ и $D$. $OC = {{a}}$. Найдите $OD$.",
+        "hints": [],
+        "solution": "$\\triangle AOC = \\triangle BOD$ (сторона и два угла)."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [35, 48, 60, 72, 110, 125]
+        }
+      ],
+      "constraints": [],
+      "answer": "u",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Два угла с соответственно параллельными сторонами: один {{u}}°. Найдите другой, если оба острые или оба тупые.",
+        "hints": [],
+        "solution": "Углы с параллельными сторонами равны или в сумме 180°."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [35, 48, 60, 72]
+        }
+      ],
+      "constraints": [],
+      "answer": "180 - u",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Два угла с соответственно параллельными сторонами, один острый {{u}}°, другой тупой. Найдите тупой.",
+        "hints": [],
+        "solution": "В сумме 180°."
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения про углы с соответственно параллельными сторонами.",
+        "hints": [],
+        "solution": "Свойство.",
+        "options": [
+          "Они равны или дополняют друг друга до 180°",
+          "Если оба острые — они равны",
+          "Если один острый, другой тупой — сумма 180°",
+          "Они всегда равны",
+          "Они всегда в сумме 180°"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Угол $ABC = 70°$. Через точку на стороне $BA$ проведена прямая, параллельная $BC$. Какой угол она образует с $BA$ (острый)?",
+        "hints": [],
+        "solution": "Соответственные углы.",
+        "options": ["70°", "110°", "20°", "90°"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "hard",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: углы $\\alpha$ и $\\beta$ с параллельными сторонами.",
+        "hints": [],
+        "solution": "Свойство углов с параллельными сторонами.",
+        "options": [
+          "оба острые, $\\alpha = 40°$",
+          "один острый 40°, другой тупой",
+          "оба прямые",
+          "оба тупые, $\\alpha = 130°$"
+        ],
+        "matches": ["$\\beta = 40°$", "$\\beta = 140°$", "$\\beta = 90°$", "$\\beta = 130°$"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "hard",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Пятый постулат Евклида утверждает единственность прямой, ___ данной и проходящей через данную точку.",
+        "hints": [],
+        "solution": "История геометрии.",
+        "accepted": ["параллельной"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "hard",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию угол $AMB$ (точка $M$ между параллельными), если углы при прямых:",
+        "hints": [],
+        "solution": "30° < 55° < 90° < 130°.",
+        "options": ["10° и 20°", "30° и 25°", "40° и 50°", "60° и 70°"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [3, 4, 5]
+        },
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [2, 4, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "m * n",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "На прямой $a$ отмечено {{m}} точек, на параллельной ей прямой $b$ — {{n}} точек. Сколько отрезков соединяют точки разных прямых?",
+        "hints": [],
+        "solution": "Правило произведения."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [3, 4]
+        },
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [2, 3, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "m * n * (m + n - 2) / 2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "На прямой $a$ — {{m}} точек, на параллельной $b$ — {{n}}. Сколько треугольников с вершинами в этих точках?",
+        "hints": [],
+        "solution": "$C_m^2 n + C_n^2 m$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "В трапеции сумма углов, прилежащих к боковой стороне, равна…",
+        "hints": [],
+        "solution": "Это односторонние углы при параллельных основаниях.",
+        "options": ["180°", "360°", "90°", "зависит от трапеции"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [40, 65, 75]
+        }
+      ],
+      "constraints": [],
+      "answer": "180 - u",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "В трапеции $ABCD$ ($AD \\parallel BC$) $\\angle A = {{u}}°$. Найдите $\\angle B$.",
+        "hints": [],
+        "solution": "Односторонние углы."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "hard",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "x + y",
+      "variables": ["x", "y"],
+      "range": [1, 89]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Точка $M$ между параллельными прямыми, отрезки к ним образуют углы $x$ и $y$. Запишите угол при $M$.",
+        "hints": [],
+        "solution": "Через $M$ проводим параллельную прямую."
+      }
+    }
+  }
+]
