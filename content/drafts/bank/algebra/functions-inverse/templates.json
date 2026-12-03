@@ -1,0 +1,1619 @@
+[
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 5]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [1, 4]
+        },
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [2, 3, -1]
+        }
+      ],
+      "constraints": [],
+      "answer": "a * x - b",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите значение функции $f(x) = {{a}}x - {{b}}$ при $x = {{x}}$.",
+        "hints": [],
+        "solution": "Подставьте $x$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [2, 3, -4]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [1, 5, 7]
+        }
+      ],
+      "constraints": [],
+      "answer": "x^2 - c",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите $f({{x}})$, если $f(x) = x^2 - {{c}}$.",
+        "hints": [],
+        "solution": "Подстановка."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 4, 5]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [6, 8, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "b / k",
+      "tolerance": {},
+      "decimals": 1
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите нуль функции $f(x) = {{k}}x - {{b}}$.",
+        "hints": [],
+        "solution": "$f(x) = 0$, $x = \\dfrac{ {{b}} }{ {{k}} }$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Какая функция чётная?",
+        "hints": [],
+        "solution": "$f(-x) = f(x)$.",
+        "options": ["$y = x^2$", "$y = x^3$", "$y = x + 1$", "$y = 2x$"]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Какая функция нечётная?",
+        "hints": [],
+        "solution": "$f(-x) = -f(x)$.",
+        "options": ["$y = x^3$", "$y = x^2 + 1$", "$y = |x|$", "$y = x - 1$"]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Область определения функции $y = \\sqrt{x}$:",
+        "hints": [],
+        "solution": "Под корнем неотрицательное число.",
+        "options": [
+          "$[0; +\\infty)$",
+          "$(0; +\\infty)$",
+          "$(-\\infty; +\\infty)$",
+          "$(-\\infty; 0]$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Графики функции и обратной к ней симметричны относительно прямой:",
+        "hints": [],
+        "solution": "Свойство обратной функции.",
+        "options": ["$y = x$", "$y = -x$", "оси $Ox$", "оси $Oy$"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [2, 5, 7]
+        },
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [10, 12]
+        }
+      ],
+      "constraints": [],
+      "answer": "x - b",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите функцию, обратную к $y = x + {{b}}$, и вычислите её значение при $x = {{x}}$.",
+        "hints": [],
+        "solution": "$x = y - {{b}}$."
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Функция, для которой $f(-x) = f(x)$ при всех $x$ из области определения, называется ___.",
+        "hints": [],
+        "solution": "Определение.",
+        "accepted": ["чётной", "чётная", "четной", "четная"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "easy",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: функция и область определения.",
+        "hints": [],
+        "solution": "Ограничения: корень и знаменатель.",
+        "options": ["$y = \\sqrt{x}$", "$y = \\dfrac{1}{x}$", "$y = x^2$", "$y = \\sqrt{x - 2}$"],
+        "matches": ["$x \\ge 0$", "$x \\ne 0$", "все числа", "$x \\ge 2$"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите возрастающие на всей числовой прямой функции.",
+        "hints": [],
+        "solution": "Возрастает: большему $x$ — большее $y$.",
+        "options": ["$y = 2x + 1$", "$y = x^3$", "$y = 3x$", "$y = x^2$", "$y = -x$"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "easy",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию значения $f(x) = x^2$:",
+        "hints": [],
+        "solution": "0 < 1 < 4 < 9.",
+        "options": ["$f(0)$", "$f(-1)$", "$f(2)$", "$f(-3)$"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [-2, -1, 1, 2]
+        },
+        {
+          "name": "q",
+          "kind": "choice",
+          "values": [-2, 0, 1]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "plot",
+        "x": [-5, 5],
+        "y": [-3, 9],
+        "functions": [
+          {
+            "expr": "(x - p)^2 + q"
+          }
+        ],
+        "points": [
+          {
+            "x": "p",
+            "y": "q"
+          }
+        ],
+        "axes": {
+          "x": "x",
+          "y": "y"
+        }
+      },
+      "answer": "p",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "По рисунку найдите абсциссу вершины параболы.",
+        "hints": [],
+        "solution": "Вершина — отмеченная точка."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [-2, -1, 1, 2]
+        },
+        {
+          "name": "q",
+          "kind": "choice",
+          "values": [-2, 0, 1, 2]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "plot",
+        "x": [-5, 5],
+        "y": [-3, 9],
+        "functions": [
+          {
+            "expr": "(x - p)^2 + q"
+          }
+        ],
+        "points": [
+          {
+            "x": "p",
+            "y": "q"
+          }
+        ],
+        "axes": {
+          "x": "x",
+          "y": "y"
+        }
+      },
+      "answer": "q",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "По рисунку найдите наименьшее значение функции.",
+        "hints": [],
+        "solution": "Ордината вершины."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "y",
+          "kind": "choice",
+          "values": [4, 10, 14]
+        }
+      ],
+      "constraints": [],
+      "answer": "y / 2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите $f^{-1}({{y}})$, если $f(x) = 2x$.",
+        "hints": [],
+        "solution": "$f^{-1}(x) = \\dfrac{x}{2}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 4, 5]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [1, 3]
+        },
+        {
+          "name": "y",
+          "kind": "choice",
+          "values": [11, 21]
+        }
+      ],
+      "constraints": [],
+      "answer": "(y - b) / k",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите значение обратной функции к $f(x) = {{k}}x + {{b}}$ в точке $x = {{y}}$.",
+        "hints": [],
+        "solution": "$f^{-1}(x) = \\dfrac{x - {{b}}}{ {{k}} }$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p2",
+          "kind": "choice",
+          "values": [2, 4, 6]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [5, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "c - p2^2 / 4",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите наименьшее значение функции $y = x^2 - {{p2}}x + {{c}}$.",
+        "hints": [],
+        "solution": "Значение в вершине $x = \\dfrac{ {{p2}} }{2}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 5]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [1, 4]
+        }
+      ],
+      "constraints": [],
+      "answer": "a + b + 1",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько целых чисел входит в область определения функции $y = \\sqrt{ {{a}} - x} + \\sqrt{x + {{b}}}$?",
+        "hints": [],
+        "solution": "$-{{b}} \\le x \\le {{a}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [4, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "a + b",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите длину промежутка, на котором определена функция $y = \\sqrt{(x + {{a}})({{b}} - x)}$.",
+        "hints": [],
+        "solution": "$-{{a}} \\le x \\le {{b}}$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Функция, обратная к $y = \\dfrac{1}{x}$:",
+        "hints": [],
+        "solution": "Выразите $x$: $x = \\dfrac{1}{y}$.",
+        "options": ["$y = \\dfrac{1}{x}$", "$y = x$", "$y = -\\dfrac{1}{x}$", "$y = x^2$"]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "При каком условии у функции существует обратная?",
+        "hints": [],
+        "solution": "Взаимно однозначное соответствие.",
+        "options": [
+          "функция обратима (каждое значение принимает один раз)",
+          "функция чётная",
+          "функция периодическая",
+          "функция ограничена"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Какая функция ни чётная, ни нечётная?",
+        "hints": [],
+        "solution": "$f(-x) = x^2 - x$.",
+        "options": ["$y = x^2 + x$", "$y = x^4$", "$y = x^5$", "$y = |x|$"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите функции, имеющие обратную на всей области определения.",
+        "hints": [],
+        "solution": "Монотонные функции обратимы.",
+        "options": ["$y = x^3$", "$y = 2x - 1$", "$y = \\sqrt{x}$", "$y = x^2$", "$y = |x|$"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "medium",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: функция и обратная.",
+        "hints": [],
+        "solution": "Выразите $x$ через $y$.",
+        "options": ["$y = 3x$", "$y = x - 4$", "$y = x^3$", "$y = 2x + 2$"],
+        "matches": [
+          "$y = \\dfrac{x}{3}$",
+          "$y = x + 4$",
+          "$y = \\sqrt[3]{x}$",
+          "$y = \\dfrac{x - 2}{2}$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "medium",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите шаги нахождения обратной функции.",
+        "hints": [],
+        "solution": "Стандартный алгоритм.",
+        "options": [
+          "проверить, что функция обратима",
+          "выразить $x$ через $y$",
+          "поменять местами $x$ и $y$",
+          "указать область определения"
+        ]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "medium",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Область значений обратной функции совпадает с областью ___ исходной функции.",
+        "hints": [],
+        "solution": "Области меняются местами.",
+        "accepted": ["определения"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 3]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [-1, 1]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "plot",
+        "x": [-6, 6],
+        "y": [-4.2, 4.2],
+        "functions": [
+          {
+            "expr": "k * x + b",
+            "label": "$f$"
+          },
+          {
+            "expr": "(x - b) / k",
+            "label": "$f^{-1}$"
+          },
+          {
+            "expr": "x",
+            "label": "$y = x$"
+          }
+        ],
+        "axes": {
+          "x": "x",
+          "y": "y"
+        }
+      },
+      "answer": "k",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "На рисунке — график линейной функции $f$, обратной к ней функции и прямой $y = x$. По графику $f$ найдите её угловой коэффициент.",
+        "hints": [],
+        "solution": "Прямая $f$: $y = {{k}}x + {{b}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 3]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [-2, 2]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "plot",
+        "x": [-6, 6],
+        "y": [-4.2, 4.2],
+        "functions": [
+          {
+            "expr": "k * x + b",
+            "label": "$f$"
+          },
+          {
+            "expr": "(x - b) / k",
+            "label": "$f^{-1}$"
+          },
+          {
+            "expr": "x",
+            "label": "$y = x$"
+          }
+        ],
+        "axes": {
+          "x": "x",
+          "y": "y"
+        }
+      },
+      "answer": "b / (1 - k)",
+      "tolerance": {},
+      "decimals": 1
+    },
+    "texts": {
+      "ru": {
+        "statement": "По рисунку найдите абсциссу точки пересечения графиков $f$ и $f^{-1}$.",
+        "hints": [],
+        "solution": "Точка лежит на прямой $y = x$: $x = kx + b$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [1, 3, 4]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [1, 3]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * (2 * x - b) - b",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите $f(f({{x}}))$, если $f(x) = 2x - {{b}}$.",
+        "hints": [],
+        "solution": "Сначала $f({{x}})$, затем ещё раз."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "medium",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "(x - 6) / 2",
+      "variables": ["x"],
+      "range": [1, 9]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите функцию, обратную к $y = 2x + 6$.",
+        "hints": [],
+        "solution": "$x = \\dfrac{y - 6}{2}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [1, 2, 5]
+        },
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "y",
+          "expr": "r^3 + b"
+        }
+      ],
+      "answer": "r",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите $f^{-1}({{y}})$, если $f(x) = x^3 + {{b}}$.",
+        "hints": [],
+        "solution": "$x = \\sqrt[3]{y - {{b}}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        },
+        {
+          "name": "y",
+          "kind": "choice",
+          "values": [2, 3, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "(y + a) / (y - 1)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите $f^{-1}({{y}})$, если $f(x) = \\dfrac{x + {{a}}}{x - 1}$.",
+        "hints": [],
+        "solution": "$y(x - 1) = x + {{a}}$, откуда $x(y - 1) = y + {{a}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [4, 7, 9]
+        },
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [1, 2]
+        }
+      ],
+      "constraints": [],
+      "answer": "c",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите наибольшее значение функции $y = {{c}} - (x - {{p}})^2$.",
+        "hints": [],
+        "solution": "Квадрат неотрицателен."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        }
+      ],
+      "constraints": [],
+      "answer": "b^2 + c",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите область значений функции $y = x^2 + {{c}}$ на отрезке $[-1; {{b}}]$: укажите наибольшее значение.",
+        "hints": [],
+        "solution": "Наибольшее — на правом конце."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 5]
+        },
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [4, 7, -3]
+        }
+      ],
+      "constraints": [],
+      "answer": "-v",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Функция $y = f(x)$ нечётная, $f({{a}}) = {{v}}$. Найдите $f(-{{a}})$.",
+        "hints": [],
+        "solution": "$f(-x) = -f(x)$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [1, 3]
+        },
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [2, 4, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "x^2 - k * x",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Функция $f$ чётная и при $x \\ge 0$ равна $x^2 - {{k}}x$. Найдите $f(-{{x}})$.",
+        "hints": [],
+        "solution": "$f(-{{x}}) = f({{x}})$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "figure": {
+        "kind": "plot",
+        "x": [0, 5],
+        "y": [0, 3.5],
+        "functions": [
+          {
+            "expr": "x^2",
+            "label": "$y = x^2$"
+          },
+          {
+            "expr": "sqrt(x)",
+            "label": "$y = \\sqrt{x}$"
+          },
+          {
+            "expr": "x",
+            "label": "$y = x$"
+          }
+        ],
+        "axes": {
+          "x": "x",
+          "y": "y"
+        }
+      },
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Обратная к $y = x^2$ при $x \\ge 0$:",
+        "hints": [],
+        "solution": "Сужение на $x \\ge 0$ делает функцию обратимой.",
+        "options": ["$y = \\sqrt{x}$", "$y = -\\sqrt{x}$", "$y = \\dfrac{1}{x^2}$", "$y = x^2$"]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Функция $y = \\dfrac{2x + 1}{x - 3}$ не определена при:",
+        "hints": [],
+        "solution": "Знаменатель $\\ne 0$.",
+        "options": ["$x = 3$", "$x = -\\dfrac{1}{2}$", "$x = 0$", "$x = 2$"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения.",
+        "hints": [],
+        "solution": "Свойства функций.",
+        "options": [
+          "График чётной функции симметричен относительно оси $Oy$",
+          "График нечётной функции симметричен относительно начала координат",
+          "Строго монотонная функция обратима",
+          "Сумма двух чётных функций нечётна",
+          "Любая функция обратима"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: функция и множество значений.",
+        "hints": [],
+        "solution": "Сдвиги графиков.",
+        "options": ["$y = x^2 + 1$", "$y = \\sqrt{x} - 2$", "$y = -x^2$", "$y = |x| + 3$"],
+        "matches": ["$[1; +\\infty)$", "$[-2; +\\infty)$", "$(-\\infty; 0]$", "$[3; +\\infty)$"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию значения $f^{-1}(5)$ для функций:",
+        "hints": [],
+        "solution": "1 < 3 < 6 < 10.",
+        "options": ["$f(x) = x + 4$", "$f(x) = 2x - 1$", "$f(x) = x - 1$", "$f(x) = \\dfrac{x}{2}$"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Если функция $f$ возрастает, то обратная к ней функция тоже ___.",
+        "hints": [],
+        "solution": "Монотонность сохраняется.",
+        "accepted": ["возрастает"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 3]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [-3, 2]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "plot",
+        "x": [-6, 6],
+        "y": [-4.2, 4.2],
+        "functions": [
+          {
+            "expr": "k * x + b",
+            "label": "$f$"
+          },
+          {
+            "expr": "(x - b) / k",
+            "label": "$f^{-1}$"
+          },
+          {
+            "expr": "x",
+            "label": "$y = x$"
+          }
+        ],
+        "axes": {
+          "x": "x",
+          "y": "y"
+        }
+      },
+      "answer": "b / (1 - k)",
+      "tolerance": {},
+      "decimals": 1
+    },
+    "texts": {
+      "ru": {
+        "statement": "По рисунку найдите, при каком $x$ значения функции $f$ и обратной функции совпадают.",
+        "hints": [],
+        "solution": "Пересечение лежит на $y = x$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 5]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [1, -4]
+        }
+      ],
+      "constraints": [],
+      "answer": "3 * k + b",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите $g(f(2))$, если $f(x) = x^2 - 1$, $g(x) = {{k}}x + {{b}}$.",
+        "hints": [],
+        "solution": "$f(2) = 3$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "x / (1 - x)",
+      "variables": ["x"],
+      "range": [0.1, 0.9]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите функцию, обратную к $y = \\dfrac{x}{x + 1}$.",
+        "hints": [],
+        "solution": "$y(x + 1) = x$, $x = \\dfrac{y}{1 - y}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3]
+        },
+        {
+          "name": "y",
+          "kind": "choice",
+          "values": [1, 4, 5]
+        }
+      ],
+      "constraints": ["y != a"],
+      "answer": "(1 - a * y) / (y - a)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите $f^{-1}({{y}})$, если $f(x) = \\dfrac{ {{a}}x + 1}{x + {{a}}}$.",
+        "hints": [],
+        "solution": "$x = \\dfrac{1 - {{a}}y}{y - {{a}}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [4, 9, 10, 16]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * floor(sqrt(a))",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько целых чисел в области определения $y = \\dfrac{\\sqrt{ {{a}} - x^2}}{x - 1}$?",
+        "hints": [],
+        "solution": "$|x| \\le \\sqrt{ {{a}} }$, $x \\ne 1$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [-2, 1]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [3, 5, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "b - a",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите наименьшее значение функции $y = |x - {{a}}| + |x - {{b}}|$.",
+        "hints": [],
+        "solution": "Сумма расстояний до точек {{a}} и {{b}}."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [3, 4, 0]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [1, 2]
+        }
+      ],
+      "constraints": [],
+      "answer": "(x - 1)^2 + c",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите $f(x)$ при $x = {{x}}$, если $f(x + 1) = x^2 + {{c}}$.",
+        "hints": [],
+        "solution": "Замена $t = x + 1$: $f(t) = (t - 1)^2 + {{c}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [2, 5, -3]
+        }
+      ],
+      "constraints": [],
+      "answer": "-v",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Функция $f$ нечётная и периодическая с периодом 4, $f(1) = {{v}}$. Найдите $f(7)$.",
+        "hints": [],
+        "solution": "$f(7) = f(-1) = -f(1)$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [3, 5]
+        },
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [2, 7]
+        },
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [4, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "v",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Функция $f$ имеет период {{t}}, $f(1) = {{v}}$. Найдите $f(1 + {{n}} \\cdot {{t}})$.",
+        "hints": [],
+        "solution": "Значение повторяется через период."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Функция $y = x^2 - 4x$ обратима на промежутке:",
+        "hints": [],
+        "solution": "Монотонна от вершины $x = 2$.",
+        "options": ["$[2; +\\infty)$", "$[0; +\\infty)$", "$(-\\infty; 3]$", "$[-1; 5]$"]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [2, 5, 7]
+        }
+      ],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Какая функция совпадает со своей обратной?",
+        "hints": [],
+        "solution": "Выразите $x$: $x = {{c}} - y$.",
+        "options": ["$y = {{c}} - x$", "$y = x + {{c}}$", "$y = {{c}}x$", "$y = x^2$"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения.",
+        "hints": [],
+        "solution": "Проверьте по определениям.",
+        "options": [
+          "Произведение двух нечётных функций чётно",
+          "Произведение чётной и нечётной функции нечётно",
+          "Если $f$ и $g$ возрастают, то $f + g$ возрастает",
+          "Если $f$ и $g$ возрастают, то $fg$ возрастает",
+          "Сумма периодических функций всегда периодична"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "hard",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: функция и обратная.",
+        "hints": [],
+        "solution": "Выразите $x$.",
+        "options": [
+          "$y = \\dfrac{1}{x - 1}$",
+          "$y = \\sqrt{x + 1}$",
+          "$y = 1 - x^3$",
+          "$y = \\dfrac{x}{2} - 1$"
+        ],
+        "matches": [
+          "$y = 1 + \\dfrac{1}{x}$",
+          "$y = x^2 - 1,\\ x \\ge 0$",
+          "$y = \\sqrt[3]{1 - x}$",
+          "$y = 2x + 2$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "hard",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию наименьшие значения функций.",
+        "hints": [],
+        "solution": "−9 < −4 < −1 < 0.",
+        "options": ["$y = x^2 - 6x$", "$y = x^2 - 4x$", "$y = x^2 - 2x$", "$y = x^2$"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "hard",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Функция $f(f(x)) = x$ для всех $x$ — значит, $f$ совпадает со своей ___ функцией.",
+        "hints": [],
+        "solution": "Инволюция.",
+        "accepted": ["обратной"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 3]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [-2, 2, 3]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "plot",
+        "x": [-6, 6],
+        "y": [-4.2, 4.2],
+        "functions": [
+          {
+            "expr": "k * x + b",
+            "label": "$f$"
+          },
+          {
+            "expr": "(x - b) / k",
+            "label": "$f^{-1}$"
+          },
+          {
+            "expr": "x",
+            "label": "$y = x$"
+          }
+        ],
+        "axes": {
+          "x": "x",
+          "y": "y"
+        }
+      },
+      "answer": "-b / k",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "На рисунке — графики функции $f(x) = {{k}}x + {{b}}$ и обратной к ней. Найдите $f^{-1}(0)$.",
+        "hints": [],
+        "solution": "Нуль $f$: $kx + b = 0$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [3, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "5 * k / 3",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите $f(2)$, если $2f(x) + f(1 - x) = {{k}}x$ для всех $x$.",
+        "hints": [],
+        "solution": "Подставьте $x = 2$ и $x = -1$: $2f(2) + f(-1) = 2k$, $2f(-1) + f(2) = -k$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "hard",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "(2 * x + 1) / (x - 2)",
+      "variables": ["x"],
+      "range": [3, 9]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите функцию, обратную к $y = \\dfrac{2x + 1}{x - 2}$.",
+        "hints": [],
+        "solution": "Функция совпадает со своей обратной."
+      }
+    }
+  }
+]
