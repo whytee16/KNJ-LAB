@@ -1,0 +1,1553 @@
+[
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [10, 12, 14, 16]
+        },
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [4, 6, 8]
+        },
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [4, 5]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "quad",
+        "shape": "trapezoid",
+        "a": "a",
+        "top": "t",
+        "h": "h",
+        "labels": {
+          "a": "{{a}}",
+          "top": "{{t}}"
+        },
+        "vertices": ["A", "D", "C", "B"]
+      },
+      "answer": "(a + t) / 2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Основания трапеции {{a}} и {{t}} (см. рисунок). Найдите среднюю линию.",
+        "hints": [],
+        "solution": "Средняя линия — полусумма оснований."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [6, 9, 14, 20]
+        }
+      ],
+      "constraints": [],
+      "answer": "a / 2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Средняя линия треугольника параллельна стороне длиной {{a}}. Найдите среднюю линию.",
+        "hints": [],
+        "solution": "Половина стороны."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [8, 10, 12]
+        },
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [4, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * m - t",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Средняя линия трапеции {{m}}, одно основание {{t}}. Найдите другое.",
+        "hints": [],
+        "solution": "$a = 2m - b$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [45, 60, 70, 110]
+        }
+      ],
+      "constraints": [],
+      "answer": "180 - u",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Угол при основании трапеции {{u}}°. Найдите угол, прилежащий к той же боковой стороне.",
+        "hints": [],
+        "solution": "Односторонние углы при параллельных основаниях."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [40, 55, 70]
+        }
+      ],
+      "constraints": [],
+      "answer": "u",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "В равнобедренной трапеции угол при большем основании {{u}}°. Найдите второй угол при этом основании.",
+        "hints": [],
+        "solution": "Углы при основании равнобедренной трапеции равны."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Какой четырёхугольник называется трапецией?",
+        "hints": [],
+        "solution": "Определение.",
+        "options": [
+          "У которого две стороны параллельны, а две другие нет",
+          "У которого все стороны параллельны попарно",
+          "У которого все углы прямые",
+          "У которого диагонали равны"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Средняя линия треугольника соединяет…",
+        "hints": [],
+        "solution": "Определение.",
+        "options": [
+          "середины двух сторон",
+          "вершину и середину стороны",
+          "две вершины",
+          "середину стороны и центр"
+        ]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Параллельные стороны трапеции называются ___.",
+        "hints": [],
+        "solution": "Термин.",
+        "accepted": ["основаниями", "основания"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "easy",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: основания трапеции и средняя линия.",
+        "hints": [],
+        "solution": "$(a + b)/2$.",
+        "options": ["4 и 10", "6 и 12", "3 и 5", "5 и 5"],
+        "matches": ["7", "9", "4", "5"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения о средней линии трапеции.",
+        "hints": [],
+        "solution": "Свойства.",
+        "options": [
+          "Параллельна основаниям",
+          "Равна полусумме оснований",
+          "Соединяет середины боковых сторон",
+          "Равна сумме оснований",
+          "Перпендикулярна основаниям"
+        ]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "easy",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию средние линии трапеций с основаниями:",
+        "hints": [],
+        "solution": "3 < 5 < 8 < 12.",
+        "options": ["2 и 4", "4 и 6", "6 и 10", "10 и 14"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [12, 20, 30]
+        }
+      ],
+      "constraints": [],
+      "answer": "p / 2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Периметр треугольника {{p}}. Найдите периметр треугольника, образованного его средними линиями.",
+        "hints": [],
+        "solution": "Каждая средняя линия — половина стороны."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Трапеция, у которой боковые стороны равны, называется…",
+        "hints": [],
+        "solution": "Определение.",
+        "options": ["равнобедренной", "прямоугольной", "правильной", "параллелограммом"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Трапеция, у которой одна боковая сторона перпендикулярна основаниям, называется ___.",
+        "hints": [],
+        "solution": "Определение.",
+        "accepted": ["прямоугольной", "прямоугольная"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "s",
+          "kind": "choice",
+          "values": [10, 16, 22]
+        }
+      ],
+      "constraints": [],
+      "answer": "s / 2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сумма оснований трапеции {{s}}. Найдите среднюю линию.",
+        "hints": [],
+        "solution": "$m = (a + b)/2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [8, 10, 12]
+        },
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [3]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * m * k / (k + 1)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Средняя линия трапеции {{m}}, основания относятся как $1 : {{k}}$. Найдите большее основание.",
+        "hints": [],
+        "solution": "$b + {{k}}b = 2m$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [10, 12, 14, 16]
+        },
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [4, 6, 8]
+        },
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [4, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "(a - t) / 2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Основания трапеции {{a}} и {{t}}. Найдите отрезок средней линии между диагоналями.",
+        "hints": [],
+        "solution": "Полуразность оснований."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [10, 12, 14, 16]
+        },
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [4, 6, 8]
+        },
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [4, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "(a - t) / 2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "В равнобедренной трапеции основания {{a}} и {{t}}. Найдите проекцию боковой стороны на большее основание.",
+        "hints": [],
+        "solution": "Отрезок от вершины до основания высоты."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [10, 12, 14, 16]
+        },
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [4, 6, 8]
+        },
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [4, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "(a - t) / 2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Равнобедренная трапеция: основания {{a}} и {{t}}, угол при большем основании 45°. Найдите высоту.",
+        "hints": [],
+        "solution": "Прямоугольный равнобедренный треугольник."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [2, 3]
+        },
+        {
+          "name": "y",
+          "kind": "choice",
+          "values": [4, 5, 7]
+        }
+      ],
+      "constraints": [],
+      "answer": "3 * y",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "По теореме Фалеса: на одной стороне угла отложены равные отрезки по {{x}}, через концы проведены параллельные прямые. Отрезки на другой стороне {{y}}. Найдите сумму трёх таких отрезков.",
+        "hints": [],
+        "solution": "Параллельные прямые отсекают равные отрезки."
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения о равнобедренной трапеции.",
+        "hints": [],
+        "solution": "Свойства.",
+        "options": [
+          "Диагонали равны",
+          "Углы при основании равны",
+          "Сумма противоположных углов 180°",
+          "Диагонали перпендикулярны всегда",
+          "Все стороны равны"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Отрезок, соединяющий середины диагоналей трапеции, равен…",
+        "hints": [],
+        "solution": "Свойство.",
+        "options": ["полуразности оснований", "полусумме оснований", "меньшему основанию", "высоте"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "medium",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: величина трапеции с основаниями 12 и 4.",
+        "hints": [],
+        "solution": "Формулы.",
+        "options": [
+          "средняя линия",
+          "отрезок между серединами диагоналей",
+          "проекция боковой стороны (равнобедр.)",
+          "сумма оснований"
+        ],
+        "matches": ["8", "4", "4 (проекция)", "16"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "medium",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Если параллельные прямые отсекают на одной стороне угла равные отрезки, то и на другой стороне они отсекают ___ отрезки.",
+        "hints": [],
+        "solution": "Теорема Фалеса.",
+        "accepted": ["равные"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "medium",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию средние линии трапеций с основаниями:",
+        "hints": [],
+        "solution": "3 < 5 < 8 < 12.",
+        "options": ["2 и 4", "3 и 7", "6 и 10", "9 и 15"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [10, 12, 14, 16]
+        },
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [4, 6, 8]
+        },
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [4, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "a - t",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "В прямоугольной трапеции острый угол 45°, основания {{a}} и {{t}}. Найдите высоту.",
+        "hints": [],
+        "solution": "Катеты прямоугольного равнобедренного треугольника."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [3, 5, 8]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * m",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Средняя линия треугольника {{m}}. Найдите сторону, которой она параллельна.",
+        "hints": [],
+        "solution": "Сторона вдвое больше."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Может ли трапеция иметь три равные стороны?",
+        "hints": [],
+        "solution": "Например, равнобедренная трапеция с меньшим основанием, равным боковой.",
+        "options": ["Да", "Нет", "Только прямоугольная", "Только если это ромб"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [10, 12, 14, 16]
+        },
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [4, 6, 8]
+        },
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [4, 5]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "quad",
+        "shape": "trapezoid",
+        "a": "a",
+        "top": "t",
+        "h": "h",
+        "labels": {
+          "a": "{{a}}",
+          "top": "{{t}}",
+          "h": "{{h}}"
+        },
+        "vertices": ["A", "D", "C", "B"],
+        "height": true
+      },
+      "answer": "(a + t) / 2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "По рисунку найдите среднюю линию трапеции.",
+        "hints": [],
+        "solution": "Полусумма оснований."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "medium",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "(a + b) / 2",
+      "variables": ["a", "b"],
+      "range": [1, 9]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите среднюю линию трапеции через основания $a$ и $b$.",
+        "hints": [],
+        "solution": "Полусумма."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [3, 4]
+        },
+        {
+          "name": "q",
+          "kind": "choice",
+          "values": [5, 6]
+        },
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [6, 7]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * (p + q + r)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Средние линии треугольника {{p}}, {{q}}, {{r}}. Найдите периметр треугольника.",
+        "hints": [],
+        "solution": "Стороны вдвое больше средних линий."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [3, 6, 8]
+        },
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [2, 4, 6]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "a",
+          "expr": "t + 2 * p"
+        },
+        {
+          "name": "c",
+          "expr": "p == 3 ? 5 : (p == 6 ? 10 : 17)"
+        },
+        {
+          "name": "hh",
+          "expr": "p == 3 ? 4 : (p == 6 ? 8 : 15)"
+        }
+      ],
+      "answer": "hh",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "В равнобедренной трапеции основания {{a}} и {{t}}, боковая сторона {{c}}. Найдите высоту.",
+        "hints": [],
+        "solution": "Проекция боковой стороны $({{a}} - {{t}})/2$, затем теорема Пифагора."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [10, 12, 14, 16]
+        },
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [4, 6, 8]
+        },
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [4, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "a + 3 * t",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Диагональ равнобедренной трапеции — биссектриса острого угла, основания {{a}} и {{t}}. Найдите периметр.",
+        "hints": [],
+        "solution": "Меньшее основание равно боковой стороне."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [8, 10, 12]
+        },
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        }
+      ],
+      "constraints": [],
+      "answer": "m + d",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Средняя линия трапеции {{m}}, а отрезок между серединами диагоналей {{d}}. Найдите большее основание.",
+        "hints": [],
+        "solution": "$\\dfrac{a + b}{2} + \\dfrac{a - b}{2} = a$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [10, 12, 14, 16]
+        },
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [4, 6, 8]
+        },
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [4, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "max(a, t) / 2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "В трапеции с основаниями {{a}} и {{t}} диагональ делит среднюю линию на два отрезка. Найдите больший.",
+        "hints": [],
+        "solution": "Отрезки — средние линии треугольников: $a/2$ и $t/2$."
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения.",
+        "hints": [],
+        "solution": "Свойства.",
+        "options": [
+          "Средняя линия трапеции делит любой отрезок между основаниями пополам",
+          "Диагонали равнобедренной трапеции равны",
+          "В трапецию можно вписать окружность, если сумма оснований равна сумме боковых сторон",
+          "Средняя линия трапеции равна полуразности оснований",
+          "Диагонали трапеции делятся точкой пересечения пополам"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "В равнобедренной трапеции диагонали перпендикулярны, высота 7. Чему равна средняя линия?",
+        "hints": [],
+        "solution": "При перпендикулярных диагоналях высота равна средней линии.",
+        "options": ["7", "14", "3,5", "49"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: основания и отрезок средней линии между диагоналями.",
+        "hints": [],
+        "solution": "Полуразность оснований.",
+        "options": ["10 и 4", "12 и 4", "14 и 4", "20 и 8"],
+        "matches": ["3", "4", "5", "6"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Отрезки, на которые точка пересечения диагоналей делит каждую диагональ трапеции, пропорциональны ___.",
+        "hints": [],
+        "solution": "Подобие треугольников.",
+        "accepted": ["основаниям"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Высота равнобедренной трапеции делит большее основание на отрезки (меньший; больший). Расположите по возрастанию средние линии.",
+        "hints": [],
+        "solution": "Средняя линия равна большему отрезку: 5 < 7 < 9 < 12.",
+        "options": ["2; 5", "3; 7", "1; 9", "4; 12"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [10, 12, 14, 16]
+        },
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [4, 6, 8]
+        },
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [4, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "a / t",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "В трапеции $ABCD$ основания $AD = {{a}}$, $BC = {{t}}$, диагонали пересекаются в $O$. Найдите $AO : OC$.",
+        "hints": [],
+        "solution": "Треугольники $AOD$ и $COB$ подобны."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [3, 4, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "n",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Теорема Фалеса: прямые, параллельные стороне $BC$ треугольника, делят $AB$ на {{n}} равных частей. На сколько частей они делят $AC$?",
+        "hints": [],
+        "solution": "Обобщённая теорема Фалеса."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Высота равнобедренной трапеции, проведённая из вершины тупого угла, делит большее основание на отрезки 2 и 8. Найдите меньшее основание.",
+        "hints": [],
+        "solution": "Малые отрезки по 2 с обеих сторон: $10 - 2 \\cdot 2$.",
+        "options": ["6", "8", "4", "10"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [2, 3]
+        },
+        {
+          "name": "q",
+          "kind": "choice",
+          "values": [7, 9, 12]
+        }
+      ],
+      "constraints": [],
+      "answer": "q",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Высота равнобедренной трапеции делит большее основание на отрезки {{p}} и {{q}} ($p < q$). Найдите среднюю линию.",
+        "hints": [],
+        "solution": "Большой отрезок равен средней линии."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "(a - b) / 2",
+      "variables": ["a", "b"],
+      "range": [1, 9]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите отрезок между серединами диагоналей трапеции с основаниями $a > b$.",
+        "hints": [],
+        "solution": "Полуразность."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [10, 12, 14, 16]
+        },
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [4, 6, 8]
+        },
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [4, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "(a + t) / 2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "В равнобедренной трапеции диагонали перпендикулярны, основания {{a}} и {{t}}. Найдите высоту.",
+        "hints": [],
+        "solution": "Высота равна средней линии."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [5, 6, 8]
+        },
+        {
+          "name": "q",
+          "kind": "choice",
+          "values": [7, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "(p + q) / 2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "В трапецию вписана окружность, боковые стороны {{p}} и {{q}}. Найдите среднюю линию.",
+        "hints": [],
+        "solution": "Сумма оснований равна сумме боковых сторон."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [10, 12, 14, 16]
+        },
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [4, 6, 8]
+        },
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [4, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * a * t / (a + t)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Отрезок, параллельный основаниям и проходящий через точку пересечения диагоналей трапеции с основаниями {{a}} и {{t}}. Найдите его длину.",
+        "hints": [],
+        "solution": "Среднее гармоническое оснований."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [10, 12, 14, 16]
+        },
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [4, 6, 8]
+        },
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [4, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "sqrt((a^2 + t^2) / 2)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Отрезок, параллельный основаниям трапеции ({{a}} и {{t}}), делит её на две равновеликие трапеции. Найдите его длину (округлите до сотых).",
+        "hints": [],
+        "solution": "Среднее квадратичное оснований."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [8, 12, 16]
+        }
+      ],
+      "constraints": [],
+      "answer": "a / 2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "В равнобедренной трапеции диагональ перпендикулярна боковой стороне, угол при большем основании 60°, большее основание {{a}}. Найдите меньшее основание.",
+        "hints": [],
+        "solution": "Боковая сторона — катет против 30°: $a/2$; проекция боковой $a/4$, меньшее основание $a - 2 \\cdot a/4$."
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения.",
+        "hints": [],
+        "solution": "Замечательное свойство трапеции.",
+        "options": [
+          "Середины оснований трапеции и точка пересечения диагоналей лежат на одной прямой",
+          "Точка пересечения продолжений боковых сторон лежит на той же прямой",
+          "Отрезок через точку пересечения диагоналей параллельно основаниям делится ею пополам",
+          "Диагонали трапеции всегда равны",
+          "Трапеция имеет центр симметрии"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Основания трапеции 4 и 12. В каком отношении точка пересечения диагоналей делит диагональ?",
+        "hints": [],
+        "solution": "Отношение оснований.",
+        "options": ["1 : 3", "1 : 2", "1 : 4", "1 : 1"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "hard",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: величина для трапеции с основаниями 2 и 8.",
+        "hints": [],
+        "solution": "Средние: арифметическое, гармоническое, квадратичное.",
+        "options": [
+          "средняя линия",
+          "отрезок через точку пересечения диагоналей",
+          "отрезок, делящий площадь пополам (≈)",
+          "отрезок между серединами диагоналей"
+        ],
+        "matches": ["5", "3,2", "5,83", "3"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "hard",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Отрезок, параллельный основаниям и проходящий через точку пересечения диагоналей, равен среднему ___ оснований.",
+        "hints": [],
+        "solution": "$\\dfrac{2ab}{a + b}$.",
+        "accepted": ["гармоническому"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "hard",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию для оснований 2 и 8.",
+        "hints": [],
+        "solution": "3 < 3,2 < 5 < 5,83.",
+        "options": [
+          "отрезок между серединами диагоналей",
+          "отрезок через точку пересечения диагоналей",
+          "средняя линия",
+          "отрезок, делящий площадь пополам"
+        ]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [10, 12, 14, 16]
+        },
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [4, 6, 8]
+        },
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [4, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "h * t / (a - t)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Боковые стороны трапеции продолжены до пересечения, основания {{a}} и {{t}}, высота трапеции {{h}}. Найдите расстояние от точки пересечения до меньшего основания.",
+        "hints": [],
+        "solution": "Подобные треугольники."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [10, 12, 14, 16]
+        },
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [4, 6, 8]
+        },
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [4, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "(a + t) / 2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "В равнобедренную трапецию вписана окружность, основания {{a}} и {{t}}. Найдите боковую сторону.",
+        "hints": [],
+        "solution": "Сумма боковых равна сумме оснований."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Отрезки, соединяющие середины противоположных сторон четырёхугольника, в точке пересечения…",
+        "hints": [],
+        "solution": "Это диагонали параллелограмма Вариньона.",
+        "options": ["делятся пополам", "равны", "перпендикулярны", "делятся в отношении 1 : 2"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [10, 12, 14, 16]
+        },
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [4, 6, 8]
+        },
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [4, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "sqrt(a * t)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "В равнобедренную трапецию вписана окружность, основания {{a}} и {{t}}. Найдите высоту (округлите до сотых).",
+        "hints": [],
+        "solution": "Высота — среднее геометрическое оснований."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "hard",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "2 * a * b / (a + b)",
+      "variables": ["a", "b"],
+      "range": [1, 9]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите отрезок через точку пересечения диагоналей параллельно основаниям $a$ и $b$.",
+        "hints": [],
+        "solution": "Среднее гармоническое."
+      }
+    }
+  }
+]

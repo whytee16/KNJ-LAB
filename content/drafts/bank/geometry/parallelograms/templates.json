@@ -1,0 +1,1414 @@
+[
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [6, 8, 10]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [3, 4, 5]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "quad",
+        "shape": "parallelogram",
+        "a": "a",
+        "labels": {
+          "a": "{{a}}",
+          "b": "{{b}}"
+        },
+        "vertices": ["A", "B", "C", "D"],
+        "b": "b",
+        "angle": 60
+      },
+      "answer": "2 * (a + b)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Стороны параллелограмма {{a}} и {{b}} (см. рисунок). Найдите периметр.",
+        "hints": [],
+        "solution": "$P = 2(a + b)$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [40, 65, 72, 110]
+        }
+      ],
+      "constraints": [],
+      "answer": "180 - u",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Угол параллелограмма {{u}}°. Найдите соседний с ним угол.",
+        "hints": [],
+        "solution": "Сумма углов, прилежащих к стороне, 180°."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [40, 65, 72, 110]
+        }
+      ],
+      "constraints": [],
+      "answer": "u",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Угол $A$ параллелограмма $ABCD$ равен {{u}}°. Найдите $\\angle C$.",
+        "hints": [],
+        "solution": "Противоположные углы равны."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [3, 5, 7.5, 9]
+        }
+      ],
+      "constraints": [],
+      "answer": "4 * a",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сторона ромба {{a}}. Найдите периметр.",
+        "hints": [],
+        "solution": "Все стороны равны."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [5, 10, 13]
+        }
+      ],
+      "constraints": [],
+      "answer": "d",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Диагональ прямоугольника {{d}}. Найдите вторую диагональ.",
+        "hints": [],
+        "solution": "Диагонали прямоугольника равны."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Какое свойство есть у любого параллелограмма?",
+        "hints": [],
+        "solution": "Свойство параллелограмма.",
+        "options": [
+          "Диагонали делятся точкой пересечения пополам",
+          "Диагонали равны",
+          "Диагонали перпендикулярны",
+          "Все стороны равны"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Чем ромб отличается от произвольного параллелограмма?",
+        "hints": [],
+        "solution": "Определение ромба.",
+        "options": ["Все стороны равны", "Все углы прямые", "Диагонали равны", "Ничем"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Параллелограмм, у которого все углы прямые, называется ___.",
+        "hints": [],
+        "solution": "Определение.",
+        "accepted": ["прямоугольником", "прямоугольник"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "easy",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: фигура и свойство диагоналей.",
+        "hints": [],
+        "solution": "Свойства диагоналей.",
+        "options": ["параллелограмм", "прямоугольник", "ромб", "квадрат"],
+        "matches": [
+          "делятся пополам",
+          "равны и делятся пополам",
+          "перпендикулярны и делятся пополам",
+          "равны и перпендикулярны"
+        ]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения.",
+        "hints": [],
+        "solution": "Включения.",
+        "options": [
+          "Квадрат — это ромб",
+          "Квадрат — это прямоугольник",
+          "Ромб — это параллелограмм",
+          "Любой параллелограмм — ромб",
+          "Прямоугольник — это квадрат"
+        ]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "easy",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите от общего к частному.",
+        "hints": [],
+        "solution": "Каждая следующая фигура — частный случай предыдущей.",
+        "options": ["четырёхугольник", "параллелограмм", "ромб", "квадрат"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [8, 12, 15]
+        }
+      ],
+      "constraints": [],
+      "answer": "d / 2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Диагонали параллелограмма пересекаются в точке $O$, $AC = {{d}}$. Найдите $AO$.",
+        "hints": [],
+        "solution": "Диагонали делятся пополам."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сумма углов выпуклого четырёхугольника равна…",
+        "hints": [],
+        "solution": "Делим на два треугольника.",
+        "options": ["360°", "180°", "540°", "720°"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Ромб, у которого все углы прямые, называется ___.",
+        "hints": [],
+        "solution": "Определение.",
+        "accepted": ["квадратом", "квадрат"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [12, 20, 36]
+        }
+      ],
+      "constraints": [],
+      "answer": "p / 4",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Периметр квадрата {{p}}. Найдите сторону.",
+        "hints": [],
+        "solution": "Все стороны равны."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [3, 5, 7]
+        },
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [2, 4]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "p",
+          "expr": "2 * (2 * b + d)"
+        }
+      ],
+      "answer": "(p / 2 + d) / 2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Периметр параллелограмма {{p}}, одна сторона на {{d}} больше другой. Найдите большую.",
+        "hints": [],
+        "solution": "$a + b = p/2$, $a - b = {{d}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [20, 40, 60]
+        }
+      ],
+      "constraints": [],
+      "answer": "(180 + d) / 2",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Один угол параллелограмма на {{d}}° больше другого. Найдите больший.",
+        "hints": [],
+        "solution": "Соседние углы в сумме 180°."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [40, 60, 70]
+        }
+      ],
+      "constraints": [],
+      "answer": "u / 2",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Острый угол ромба {{u}}°. Найдите угол между диагональю и стороной (половину острого угла).",
+        "hints": [],
+        "solution": "Диагонали ромба — биссектрисы углов."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [40, 60, 80]
+        }
+      ],
+      "constraints": [],
+      "answer": "90 - u / 2",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Диагонали прямоугольника пересекаются под углом {{u}}°. Найдите угол между диагональю и меньшей стороной.",
+        "hints": [],
+        "solution": "Треугольник $AOB$ равнобедренный."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [6, 8, 10]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [3, 4, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "a - b",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Биссектриса угла $A$ параллелограмма $ABCD$ пересекает $BC$ в точке $K$, $AB = {{b}}$, $BC = {{a}}$. Найдите $KC$.",
+        "hints": [],
+        "solution": "$\\triangle ABK$ равнобедренный: $BK = AB$."
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите признаки параллелограмма.",
+        "hints": [],
+        "solution": "Признаки.",
+        "options": [
+          "Противоположные стороны попарно равны",
+          "Диагонали делятся точкой пересечения пополам",
+          "Две противоположные стороны равны и параллельны",
+          "Диагонали равны",
+          "Два соседних угла равны"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Параллелограмм с равными диагоналями — это…",
+        "hints": [],
+        "solution": "Признак прямоугольника.",
+        "options": ["прямоугольник", "ромб", "трапеция", "любой"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "medium",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: признак и фигура.",
+        "hints": [],
+        "solution": "Признаки.",
+        "options": [
+          "параллелограмм с прямым углом",
+          "параллелограмм с перпендикулярными диагоналями",
+          "прямоугольник с равными соседними сторонами",
+          "четырёхугольник с попарно параллельными сторонами"
+        ],
+        "matches": ["прямоугольник", "ромб", "квадрат", "параллелограмм"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "medium",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Диагонали ромба ___ и являются биссектрисами его углов.",
+        "hints": [],
+        "solution": "Свойство ромба.",
+        "accepted": ["перпендикулярны"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "medium",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию тупой угол параллелограмма при остром:",
+        "hints": [],
+        "solution": "100° < 120° < 135° < 150°.",
+        "options": ["80°", "60°", "45°", "30°"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [20, 30, 45]
+        }
+      ],
+      "constraints": [],
+      "answer": "90 - u",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Угол между высотой ромба и его стороной {{u}}°. Найдите острый угол ромба.",
+        "hints": [],
+        "solution": "Прямоугольный треугольник с высотой."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [16, 24, 40]
+        }
+      ],
+      "constraints": [],
+      "answer": "p / 4",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Периметр ромба {{p}}, острый угол 60°. Найдите меньшую диагональ.",
+        "hints": [],
+        "solution": "Меньшая диагональ образует равносторонний треугольник."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Может ли параллелограмм иметь три острых угла?",
+        "hints": [],
+        "solution": "Противоположные углы равны, соседние в сумме 180°.",
+        "options": ["Нет", "Да", "Только ромб", "Только квадрат"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [45, 60, 70]
+        },
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [6, 8, 10]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [3, 4, 5]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "quad",
+        "shape": "parallelogram",
+        "a": "a",
+        "labels": {
+          "angle": "{{u}}°"
+        },
+        "vertices": ["A", "B", "C", "D"],
+        "b": "b",
+        "angle": "u"
+      },
+      "answer": "180 - u",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "По рисунку угол параллелограмма {{u}}°. Найдите тупой угол.",
+        "hints": [],
+        "solution": "Соседние углы."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "medium",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "180 - x",
+      "variables": ["x"],
+      "range": [1, 89]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите тупой угол параллелограмма через острый угол $x$.",
+        "hints": [],
+        "solution": "Сумма 180°."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [3, 4, 6]
+        },
+        {
+          "name": "q",
+          "kind": "choice",
+          "values": [2, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * (2 * p + q)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Биссектриса угла $A$ параллелограмма делит $BC$ на отрезки $BK = {{p}}$ и $KC = {{q}}$. Найдите периметр.",
+        "hints": [],
+        "solution": "$AB = BK = {{p}}$, $BC = {{p}} + {{q}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [6, 10, 16]
+        },
+        {
+          "name": "e",
+          "kind": "choice",
+          "values": [8, 24, 30]
+        }
+      ],
+      "constraints": ["sqrt((d / 2)^2 + (e / 2)^2) == floor(sqrt((d / 2)^2 + (e / 2)^2))"],
+      "answer": "sqrt((d / 2)^2 + (e / 2)^2)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Диагонали ромба {{d}} и {{e}}. Найдите сторону.",
+        "hints": [],
+        "solution": "Половины диагоналей — катеты."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [3, 5, 7]
+        }
+      ],
+      "constraints": [],
+      "answer": "h",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Высота параллелограмма делит сторону на отрезки, угол параллелограмма 45°, высота {{h}}. Найдите меньший отрезок стороны от вершины острого угла.",
+        "hints": [],
+        "solution": "Равнобедренный прямоугольный треугольник."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [3, 6, 5, 8]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [4, 8, 12, 15]
+        }
+      ],
+      "constraints": ["sqrt(a^2 + b^2) == floor(sqrt(a^2 + b^2))"],
+      "answer": "sqrt(a^2 + b^2)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Стороны прямоугольника {{a}} и {{b}}. Найдите диагональ.",
+        "hints": [],
+        "solution": "Теорема Пифагора."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        },
+        {
+          "name": "q",
+          "kind": "choice",
+          "values": [5, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "4 * (p + q)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Точка пересечения диагоналей прямоугольника удалена от сторон на {{p}} и {{q}}. Найдите периметр.",
+        "hints": [],
+        "solution": "Стороны $2p$ и $2q$."
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения.",
+        "hints": [],
+        "solution": "Свойства.",
+        "options": [
+          "Биссектрисы соседних углов параллелограмма перпендикулярны",
+          "Сумма квадратов диагоналей параллелограмма равна сумме квадратов сторон",
+          "Середины сторон любого четырёхугольника — вершины параллелограмма",
+          "Диагонали параллелограмма всегда равны",
+          "Высоты параллелограмма всегда равны"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сумма квадратов диагоналей параллелограмма со сторонами 3 и 4:",
+        "hints": [],
+        "solution": "$2(3^2 + 4^2)$.",
+        "options": ["50", "25", "49", "100"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: квадрат со стороной $a$ — величина.",
+        "hints": [],
+        "solution": "Квадрат.",
+        "options": ["периметр", "диагональ", "площадь", "угол между диагоналями"],
+        "matches": ["$4a$", "$a\\sqrt{2}$", "$a^2$", "90°"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Четырёхугольник, вершины которого — середины сторон произвольного четырёхугольника, является ___.",
+        "hints": [],
+        "solution": "Теорема Вариньона.",
+        "accepted": ["параллелограммом", "параллелограмм"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию диагональ прямоугольника со сторонами:",
+        "hints": [],
+        "solution": "5 < 10 < 13 < 17.",
+        "options": ["3 и 4", "6 и 8", "5 и 12", "8 и 15"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 4, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "a * sqrt(3)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "В ромбе со стороной {{a}} острый угол 60°. Найдите большую диагональ (округлите до сотых).",
+        "hints": [],
+        "solution": "Половина диагонали — высота равностороннего треугольника."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [5, 6]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [3, 4]
+        },
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [4, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * (a^2 + b^2) - d^2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Стороны параллелограмма {{a}} и {{b}}, одна диагональ {{d}}. Найдите квадрат второй диагонали.",
+        "hints": [],
+        "solution": "$d_1^2 + d_2^2 = 2(a^2 + b^2)$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Ромб с равными диагоналями — это…",
+        "hints": [],
+        "solution": "Ромб и прямоугольник одновременно.",
+        "options": ["квадрат", "прямоугольник, но не квадрат", "трапеция", "не существует"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "90",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Угол между биссектрисами двух соседних углов параллелограмма.",
+        "hints": [],
+        "solution": "Половина от 180°."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "a * sqrt(2)",
+      "variables": ["a"],
+      "range": [1, 9]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите диагональ квадрата со стороной $a$.",
+        "hints": [],
+        "solution": "Теорема Пифагора."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [10, 12, 14]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [3, 4, 8]
+        }
+      ],
+      "constraints": [],
+      "answer": "abs(2 * b - a)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Биссектрисы углов $A$ и $D$ параллелограмма $ABCD$ пересекают $BC$ в точках $K$ и $M$, причём $AB = {{b}}$, $AD = {{a}}$. Найдите $KM$.",
+        "hints": [],
+        "solution": "$BK = CM = AB$, $KM = |2AB - BC|$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [3, 4, 5]
+        },
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [30, 36]
+        }
+      ],
+      "constraints": [],
+      "answer": "c",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Периметр параллелограмма {{p}}, биссектриса угла отсекает от противоположной стороны отрезок {{c}}, считая от вершины тупого угла. Найдите меньшую сторону.",
+        "hints": [],
+        "solution": "Отсекается равнобедренный треугольник со стороной $AB$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [2, 3]
+        },
+        {
+          "name": "q",
+          "kind": "choice",
+          "values": [4, 6]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [3, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "b * q / p",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Высоты параллелограмма {{p}} и {{q}}, меньшая сторона {{b}}. Найдите большую сторону.",
+        "hints": [],
+        "solution": "$a \\cdot h_a = b \\cdot h_b$; к большей стороне — меньшая высота."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        },
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [7, 9]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * h",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расстояния от точки пересечения диагоналей ромба до его сторон {{h}}, сторона {{a}}. Найдите высоту ромба.",
+        "hints": [],
+        "solution": "Высота — удвоенное расстояние."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [6, 10, 14]
+        }
+      ],
+      "constraints": [],
+      "answer": "d / 2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "В прямоугольнике диагональ образует со стороной угол 30°, диагональ {{d}}. Найдите меньшую сторону.",
+        "hints": [],
+        "solution": "Катет против 30°."
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения.",
+        "hints": [],
+        "solution": "Признаки.",
+        "options": [
+          "Четырёхугольник, у которого диагонали делятся пополам и равны, — прямоугольник",
+          "Параллелограмм, у которого диагональ — биссектриса угла, — ромб",
+          "Четырёхугольник с перпендикулярными диагоналями, делящимися пополам, — ромб",
+          "Четырёхугольник с равными диагоналями — прямоугольник",
+          "Четырёхугольник с перпендикулярными диагоналями — ромб"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Середины сторон прямоугольника — вершины…",
+        "hints": [],
+        "solution": "Стороны равны половинам равных диагоналей.",
+        "options": ["ромба", "квадрата всегда", "прямоугольника", "трапеции"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "hard",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: исходный четырёхугольник и фигура из середин его сторон.",
+        "hints": [],
+        "solution": "Теорема Вариньона.",
+        "options": ["прямоугольник", "ромб", "квадрат", "произвольный"],
+        "matches": ["ромб", "прямоугольник", "квадрат", "параллелограмм"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "hard",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Периметр параллелограмма Вариньона равен ___ диагоналей исходного четырёхугольника.",
+        "hints": [],
+        "solution": "Стороны — половины диагоналей.",
+        "accepted": ["сумме"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "hard",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию периметры параллелограммов из середин сторон четырёхугольников с суммой диагоналей:",
+        "hints": [],
+        "solution": "Периметр равен сумме диагоналей.",
+        "options": ["6", "10", "15", "22"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "s",
+          "kind": "choice",
+          "values": [10, 18, 25]
+        }
+      ],
+      "constraints": [],
+      "answer": "s",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сумма диагоналей четырёхугольника {{s}}. Найдите периметр четырёхугольника с вершинами в серединах его сторон.",
+        "hints": [],
+        "solution": "Периметр параллелограмма Вариньона."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [30, 45, 60]
+        }
+      ],
+      "constraints": [],
+      "answer": "u",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "В параллелограмме угол между высотами, проведёнными из вершины тупого угла, {{u}}°. Найдите острый угол параллелограмма.",
+        "hints": [],
+        "solution": "Углы со взаимно перпендикулярными сторонами."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Может ли диагональ параллелограмма быть меньше обеих его сторон?",
+        "hints": [],
+        "solution": "Например, при остром угле 30° и сторонах 5 и 5: малая диагональ ≈ 2,6.",
+        "options": ["Да", "Нет", "Только у ромба", "Только у прямоугольника"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [4, 7, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "a",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сторона ромба {{a}}, тупой угол 120°. Найдите меньшую диагональ.",
+        "hints": [],
+        "solution": "Меньшая диагональ образует равносторонний треугольник."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "hard",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "2 * (a^2 + b^2)",
+      "variables": ["a", "b"],
+      "range": [1, 9]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите сумму квадратов диагоналей параллелограмма со сторонами $a$ и $b$.",
+        "hints": [],
+        "solution": "Тождество параллелограмма."
+      }
+    }
+  }
+]
