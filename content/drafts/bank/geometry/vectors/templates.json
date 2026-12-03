@@ -1,0 +1,1796 @@
+[
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "x1",
+          "kind": "choice",
+          "values": [-5, -3, -1, 1]
+        },
+        {
+          "name": "y1",
+          "kind": "choice",
+          "values": [-4, -2, 0]
+        },
+        {
+          "name": "dx",
+          "kind": "choice",
+          "values": [-2, 2, 3, 4]
+        },
+        {
+          "name": "dy",
+          "kind": "choice",
+          "values": [1, 3, 4]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "x2",
+          "expr": "x1 + dx"
+        },
+        {
+          "name": "y2",
+          "expr": "y1 + dy"
+        }
+      ],
+      "figure": {
+        "kind": "plot",
+        "x": [-7, 7],
+        "y": [-4.9, 4.9],
+        "lines": [
+          {
+            "points": [
+              ["x1", "y1"],
+              ["x2", "y2"]
+            ]
+          }
+        ],
+        "points": [
+          {
+            "x": "x1",
+            "y": "y1",
+            "label": "A"
+          },
+          {
+            "x": "x2",
+            "y": "y2",
+            "label": "B"
+          }
+        ],
+        "axes": {
+          "x": "x",
+          "y": "y"
+        }
+      },
+      "answer": "x2 - x1",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите абсциссу вектора $\\overrightarrow{AB}$ (см. рисунок): $A({{x1}};\\ {{y1}})$, $B({{x2}};\\ {{y2}})$.",
+        "hints": [],
+        "solution": "Из координат конца вычитаем координаты начала."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "x1",
+          "kind": "choice",
+          "values": [-5, -3, -1, 1]
+        },
+        {
+          "name": "y1",
+          "kind": "choice",
+          "values": [-4, -2, 0]
+        },
+        {
+          "name": "dx",
+          "kind": "choice",
+          "values": [-2, 2, 3, 4]
+        },
+        {
+          "name": "dy",
+          "kind": "choice",
+          "values": [1, 3, 4]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "x2",
+          "expr": "x1 + dx"
+        },
+        {
+          "name": "y2",
+          "expr": "y1 + dy"
+        }
+      ],
+      "figure": {
+        "kind": "plot",
+        "x": [-7, 7],
+        "y": [-4.9, 4.9],
+        "lines": [
+          {
+            "points": [
+              ["x1", "y1"],
+              ["x2", "y2"]
+            ]
+          }
+        ],
+        "points": [
+          {
+            "x": "x1",
+            "y": "y1",
+            "label": "A"
+          },
+          {
+            "x": "x2",
+            "y": "y2",
+            "label": "B"
+          }
+        ],
+        "axes": {
+          "x": "x",
+          "y": "y"
+        }
+      },
+      "answer": "y2 - y1",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите ординату вектора $\\overrightarrow{AB}$: $A({{x1}};\\ {{y1}})$, $B({{x2}};\\ {{y2}})$.",
+        "hints": [],
+        "solution": "$y_B - y_A$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [0, 1, 2]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "p",
+          "expr": "t == 0 ? 3 : (t == 1 ? -6 : 5)"
+        },
+        {
+          "name": "q",
+          "expr": "t == 0 ? 4 : (t == 1 ? 8 : -12)"
+        }
+      ],
+      "answer": "sqrt(p^2 + q^2)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите длину вектора $\\vec a({{p}};\\ {{q}})$.",
+        "hints": [],
+        "solution": "$|\\vec a| = \\sqrt{x^2 + y^2}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [-3, -1, 2, 4]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [-2, 1, 3, 5]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [-4, 1, 2, 6]
+        },
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [-1, 2, 3, 4]
+        }
+      ],
+      "constraints": [],
+      "answer": "a + c",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "$\\vec a({{a}};\\ {{b}})$, $\\vec b({{c}};\\ {{d}})$. Найдите абсциссу $\\vec a + \\vec b$.",
+        "hints": [],
+        "solution": "Координаты складываются."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [-3, -1, 2, 4]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [-2, 1, 3, 5]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [-4, 1, 2, 6]
+        },
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [-1, 2, 3, 4]
+        },
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 3, -2]
+        }
+      ],
+      "constraints": [],
+      "answer": "k * b",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "$\\vec a({{a}};\\ {{b}})$. Найдите ординату вектора ${{k}}\\vec a$.",
+        "hints": [],
+        "solution": "Умножаем каждую координату."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Какие векторы называют равными?",
+        "hints": [],
+        "solution": "Определение.",
+        "options": [
+          "одинаково направленные и равные по длине",
+          "равные по длине",
+          "лежащие на одной прямой",
+          "с общим началом"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Вектор, длина которого равна нулю, называется…",
+        "hints": [],
+        "solution": "Определение.",
+        "options": ["нулевым", "единичным", "противоположным", "коллинеарным"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Векторы, лежащие на одной прямой или на параллельных прямых, называются ___.",
+        "hints": [],
+        "solution": "Определение.",
+        "accepted": ["коллинеарными", "коллинеарные"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "easy",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: вектор и длина.",
+        "hints": [],
+        "solution": "Формула длины.",
+        "options": ["$(3;\\ 4)$", "$(0;\\ 7)$", "$(6;\\ 8)$", "$(5;\\ 12)$"],
+        "matches": ["5", "7", "10", "13"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения.",
+        "hints": [],
+        "solution": "Свойства сложения.",
+        "options": [
+          "$\\vec a + \\vec b = \\vec b + \\vec a$",
+          "$\\vec a + \\vec 0 = \\vec a$",
+          "$\\vec a + (-\\vec a) = \\vec 0$",
+          "$|\\vec a + \\vec b| = |\\vec a| + |\\vec b|$ всегда",
+          "$\\vec a - \\vec b = \\vec b - \\vec a$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "easy",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию длины векторов.",
+        "hints": [],
+        "solution": "1 < 5 < 10 < 13.",
+        "options": ["$(1;\\ 0)$", "$(3;\\ 4)$", "$(6;\\ 8)$", "$(5;\\ 12)$"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [-3, -1, 2, 4]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [-2, 1, 3, 5]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [-4, 1, 2, 6]
+        },
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [-1, 2, 3, 4]
+        }
+      ],
+      "constraints": [],
+      "answer": "b - d",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "$\\vec a({{a}};\\ {{b}})$, $\\vec b({{c}};\\ {{d}})$. Найдите ординату $\\vec a - \\vec b$.",
+        "hints": [],
+        "solution": "Вычитаем координаты."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Вектор, противоположный $\\vec a(2;\\ -3)$:",
+        "hints": [],
+        "solution": "Меняем знаки.",
+        "options": ["$(-2;\\ 3)$", "$(2;\\ 3)$", "$(-2;\\ -3)$", "$(3;\\ 2)$"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Правило сложения векторов, при котором конец первого совмещают с началом второго, называется правилом ___.",
+        "hints": [],
+        "solution": "Правила сложения.",
+        "accepted": ["треугольника"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [0, 1]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "p",
+          "expr": "t == 0 ? 3 : 8"
+        },
+        {
+          "name": "q",
+          "expr": "t == 0 ? 4 : 15"
+        }
+      ],
+      "answer": "sqrt(p^2 + q^2)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите длину вектора $\\overrightarrow{AB}$, если $A(0;\\ 0)$, $B({{p}};\\ {{q}})$.",
+        "hints": [],
+        "solution": "Длина отрезка."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "x1",
+          "kind": "choice",
+          "values": [-5, -3, -1, 1]
+        },
+        {
+          "name": "y1",
+          "kind": "choice",
+          "values": [-4, -2, 0]
+        },
+        {
+          "name": "dx",
+          "kind": "choice",
+          "values": [-2, 2, 3, 4]
+        },
+        {
+          "name": "dy",
+          "kind": "choice",
+          "values": [1, 3, 4]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "x2",
+          "expr": "x1 + dx"
+        },
+        {
+          "name": "y2",
+          "expr": "y1 + dy"
+        }
+      ],
+      "figure": {
+        "kind": "plot",
+        "x": [-7, 7],
+        "y": [-4.9, 4.9],
+        "lines": [
+          {
+            "points": [
+              ["x1", "y1"],
+              ["x2", "y2"]
+            ]
+          }
+        ],
+        "points": [
+          {
+            "x": "x1",
+            "y": "y1",
+            "label": "A"
+          },
+          {
+            "x": "x2",
+            "y": "y2",
+            "label": "B"
+          }
+        ],
+        "axes": {
+          "x": "x",
+          "y": "y"
+        }
+      },
+      "answer": "sqrt((x2 - x1)^2 + (y2 - y1)^2)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите длину вектора $\\overrightarrow{AB}$ по рисунку (до сотых).",
+        "hints": [],
+        "solution": "Формула длины."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [-3, -1, 2, 4]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [-2, 1, 3, 5]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [-4, 1, 2, 6]
+        },
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [-1, 2, 3, 4]
+        }
+      ],
+      "constraints": [],
+      "answer": "a * c + b * d",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "$\\vec a({{a}};\\ {{b}})$, $\\vec b({{c}};\\ {{d}})$. Найдите скалярное произведение.",
+        "hints": [],
+        "solution": "$\\vec a \\cdot \\vec b = x_1x_2 + y_1y_2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [-3, -1, 2, 4]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [-2, 1, 3, 5]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [-4, 1, 2, 6]
+        },
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [-1, 2, 3, 4]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * a - 3 * c",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите абсциссу вектора $2\\vec a - 3\\vec b$, $\\vec a({{a}};\\ {{b}})$, $\\vec b({{c}};\\ {{d}})$.",
+        "hints": [],
+        "solution": "Линейная комбинация."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [1, 2, 4]
+        },
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [4, 6, 8]
+        }
+      ],
+      "constraints": [],
+      "answer": "a * k / b",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "При каком $x$ векторы $({{a}};\\ {{b}})$ и $(x;\\ {{k}})$ коллинеарны?",
+        "hints": [],
+        "solution": "Координаты пропорциональны."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [1, 2, -4]
+        },
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [4, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "-b * k / a",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "При каком $x$ векторы $({{a}};\\ {{b}})$ и $(x;\\ {{k}})$ перпендикулярны?",
+        "hints": [],
+        "solution": "Скалярное произведение равно 0."
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения.",
+        "hints": [],
+        "solution": "Скалярное произведение.",
+        "options": [
+          "Если $\\vec a \\cdot \\vec b = 0$, векторы перпендикулярны (ненулевые)",
+          "$\\vec a \\cdot \\vec a = |\\vec a|^2$",
+          "$\\vec a \\cdot \\vec b = |\\vec a||\\vec b|\\cos\\varphi$",
+          "$\\vec a \\cdot \\vec b$ — вектор",
+          "Скалярное произведение всегда положительно"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Скалярное произведение векторов $(1;\\ 2)$ и $(2;\\ -1)$:",
+        "hints": [],
+        "solution": "$2 - 2$.",
+        "options": ["0", "4", "1", "−2"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "medium",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: пара векторов и их взаимное расположение.",
+        "hints": [],
+        "solution": "Координаты.",
+        "options": [
+          "$(1;\\ 2)$ и $(2;\\ 4)$",
+          "$(1;\\ 2)$ и $(2;\\ -1)$",
+          "$(1;\\ 2)$ и $(-1;\\ -2)$",
+          "$(1;\\ 0)$ и $(1;\\ 1)$"
+        ],
+        "matches": ["сонаправлены", "перпендикулярны", "противоположно направлены", "угол 45°"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "medium",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Векторы перпендикулярны тогда и только тогда, когда их скалярное произведение равно ___.",
+        "hints": [],
+        "solution": "Критерий.",
+        "accepted": ["0", "нулю", "нуль"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "medium",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию скалярные произведения с вектором $(1;\\ 1)$.",
+        "hints": [],
+        "solution": "−3 < 0 < 3 < 7.",
+        "options": ["$(-2;\\ -1)$", "$(1;\\ -1)$", "$(2;\\ 1)$", "$(3;\\ 4)$"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [1, 4, -3]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [0, 3, 4]
+        }
+      ],
+      "constraints": ["a^2 + b^2 > 0"],
+      "answer": "(3 * a + 4 * b) / (5 * sqrt(a^2 + b^2))",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите косинус угла между векторами $(3;\\ 4)$ и $({{a}};\\ {{b}})$ (до сотых).",
+        "hints": [],
+        "solution": "$\\cos\\varphi = \\dfrac{\\vec a \\cdot \\vec b}{|\\vec a||\\vec b|}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [2, -3, 5]
+        },
+        {
+          "name": "q",
+          "kind": "choice",
+          "values": [1, 4]
+        },
+        {
+          "name": "x1",
+          "kind": "choice",
+          "values": [0, 2, -1]
+        },
+        {
+          "name": "y1",
+          "kind": "choice",
+          "values": [1, 3]
+        }
+      ],
+      "constraints": [],
+      "answer": "x1 + p",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "$\\overrightarrow{AB}({{p}};\\ {{q}})$, $A({{x1}};\\ {{y1}})$. Найдите абсциссу $B$.",
+        "hints": [],
+        "solution": "Конец = начало + вектор."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Длина вектора $\\vec a + \\vec b$, если $\\vec a \\perp \\vec b$, $|\\vec a| = 3$, $|\\vec b| = 4$:",
+        "hints": [],
+        "solution": "Теорема Пифагора.",
+        "options": ["5", "7", "1", "12"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [9, 16, 25, 49]
+        }
+      ],
+      "constraints": [],
+      "answer": "sqrt(n)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите $|\\vec a|$, если $\\vec a \\cdot \\vec a = {{n}}$.",
+        "hints": [],
+        "solution": "$|\\vec a|^2 = \\vec a \\cdot \\vec a$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "medium",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "a + b",
+      "variables": ["a", "b"],
+      "range": [1, 9]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите скалярное произведение векторов $(a;\\ b)$ и $(1;\\ 1)$.",
+        "hints": [],
+        "solution": "$a \\cdot 1 + b \\cdot 1$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [0, 1, 2]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "p",
+          "expr": "t == 0 ? 0 : (t == 1 ? 2 : -2)"
+        },
+        {
+          "name": "q",
+          "expr": "t == 0 ? 3 : 2"
+        }
+      ],
+      "answer": "p == 0 ? 90 : (p > 0 ? 45 : 135)",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Угол между векторами (в градусах), если $\\vec a(1;\\ 0)$, $\\vec b({{p}};\\ {{q}})$.",
+        "hints": [],
+        "solution": "$\\cos\\varphi = \\dfrac{p}{\\sqrt{p^2 + q^2}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 4, 6]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [3, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "a * b / 2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "$|\\vec a| = {{a}}$, $|\\vec b| = {{b}}$, угол между ними 60°. Найдите $\\vec a \\cdot \\vec b$.",
+        "hints": [],
+        "solution": "$|\\vec a||\\vec b|\\cos 60°$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 5]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [3, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "sqrt(a^2 + b^2 + a * b)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "$|\\vec a| = {{a}}$, $|\\vec b| = {{b}}$, угол 60°. Найдите $|\\vec a + \\vec b|$ (до сотых).",
+        "hints": [],
+        "solution": "$|\\vec a + \\vec b|^2 = a^2 + b^2 + 2ab\\cos 60°$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 5]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [3, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "sqrt(a^2 + b^2 + a * b)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "$|\\vec a| = {{a}}$, $|\\vec b| = {{b}}$, угол 120°. Найдите $|\\vec a - \\vec b|$ (до сотых).",
+        "hints": [],
+        "solution": "$|\\vec a - \\vec b|^2 = a^2 + b^2 - 2ab\\cos 120°$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [-3, -1, 2, 4]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [-2, 1, 3, 5]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [-4, 1, 2, 6]
+        },
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [-1, 2, 3, 4]
+        }
+      ],
+      "constraints": [],
+      "answer": "a + c",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "В параллелограмме $ABCD$ $\\overrightarrow{AB}({{a}};\\ {{b}})$, $\\overrightarrow{AD}({{c}};\\ {{d}})$. Найдите абсциссу $\\overrightarrow{AC}$.",
+        "hints": [],
+        "solution": "Правило параллелограмма."
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения.",
+        "hints": [],
+        "solution": "Операции.",
+        "options": [
+          "$\\overrightarrow{AB} + \\overrightarrow{BC} = \\overrightarrow{AC}$",
+          "$\\overrightarrow{AB} = -\\overrightarrow{BA}$",
+          "Средняя линия треугольника — половина вектора стороны",
+          "$\\overrightarrow{AB} + \\overrightarrow{BA} = 2\\overrightarrow{AB}$",
+          "$|k\\vec a| = k|\\vec a|$ для любого $k$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Точка $M$ — середина $AB$, $O$ — любая точка. Чему равен $\\overrightarrow{OM}$?",
+        "hints": [],
+        "solution": "Формула середины.",
+        "options": [
+          "$\\dfrac{1}{2}(\\overrightarrow{OA} + \\overrightarrow{OB})$",
+          "$\\overrightarrow{OA} + \\overrightarrow{OB}$",
+          "$\\overrightarrow{OA} - \\overrightarrow{OB}$",
+          "$2\\overrightarrow{OA}$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: угол между векторами и знак скалярного произведения.",
+        "hints": [],
+        "solution": "Знак косинуса.",
+        "options": ["острый", "прямой", "тупой", "нулевой (сонаправлены)"],
+        "matches": ["положительно", "равно нулю", "отрицательно", "равно произведению длин"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сумма векторов $\\overrightarrow{AB} + \\overrightarrow{BC} + \\overrightarrow{CA}$ равна ___ вектору.",
+        "hints": [],
+        "solution": "Замкнутая ломаная.",
+        "accepted": ["нулевому"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию угол между векторами $(1;\\ 0)$ и:",
+        "hints": [],
+        "solution": "0° < 45° < 90° < 180°.",
+        "options": ["$(1;\\ 0)$", "$(1;\\ 1)$", "$(0;\\ 1)$", "$(-1;\\ 0)$"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [-3, -1, 2, 4]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [-2, 1, 3, 5]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [-4, 1, 2, 6]
+        },
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [-1, 2, 3, 4]
+        }
+      ],
+      "constraints": [],
+      "answer": "-a",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "При каком $k$ векторы $\\vec a({{a}};\\ {{b}})$ и $\\vec a + k\\vec e$, где $\\vec e(1;\\ 0)$, перпендикулярны $\\vec e$?",
+        "hints": [],
+        "solution": "Абсцисса суммы должна быть 0."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [-3, -1, 2, 4]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [-2, 1, 3, 5]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [-4, 1, 2, 6]
+        },
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [-1, 2, 3, 4]
+        }
+      ],
+      "constraints": [],
+      "answer": "abs(a * d - b * c)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите площадь параллелограмма, построенного на векторах $({{a}};\\ {{b}})$ и $({{c}};\\ {{d}})$.",
+        "hints": [],
+        "solution": "$S = |x_1y_2 - x_2y_1|$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Векторы $\\vec a$ и $\\vec b$ коллинеарны и $|\\vec a| = 2|\\vec b|$. Каким может быть $\\vec a$?",
+        "hints": [],
+        "solution": "Сонаправлены или противоположно.",
+        "options": ["$\\pm 2\\vec b$", "только $2\\vec b$", "$\\vec b + 2$", "$\\vec b / 2$"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [-3, -1, 2, 4]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [-2, 1, 3, 5]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [-4, 1, 2, 6]
+        },
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [-1, 2, 3, 4]
+        },
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, -3]
+        }
+      ],
+      "constraints": [],
+      "answer": "abs(k) * sqrt(a^2 + b^2)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "$\\vec a({{a}};\\ {{b}})$. Найдите длину вектора ${{k}}\\vec a$ (до сотых).",
+        "hints": [],
+        "solution": "$|k\\vec a| = |k||\\vec a|$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "sqrt(a^2 + b^2)",
+      "variables": ["a", "b"],
+      "range": [1, 9]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите длину вектора $\\vec a + \\vec b$ для перпендикулярных векторов длин $a$ и $b$.",
+        "hints": [],
+        "solution": "Пифагор."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [-3, -1, 2, 4]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [-2, 1, 3, 5]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [-4, 1, 2, 6]
+        },
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [-1, 2, 3, 4]
+        }
+      ],
+      "constraints": [],
+      "answer": "sqrt(((a + c) / 2)^2 + ((b + d) / 2)^2)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Медиана $AM$ треугольника $A(0;0)$, $B({{a}};{{b}})$, $C({{c}};{{d}})$. Найдите длину медианы (до сотых).",
+        "hints": [],
+        "solution": "$\\overrightarrow{AM} = \\dfrac{1}{2}(\\overrightarrow{AB} + \\overrightarrow{AC})$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [2, 3, 5]
+        },
+        {
+          "name": "q",
+          "kind": "choice",
+          "values": [1, 2, 4]
+        }
+      ],
+      "constraints": [],
+      "answer": "45",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите угол $A$ (в градусах) треугольника $A(0;0)$, $B({{p}};0)$, $C({{q}};{{q}})$.",
+        "hints": [],
+        "solution": "$\\cos A = \\dfrac{\\overrightarrow{AB} \\cdot \\overrightarrow{AC}}{|AB||AC|} = \\dfrac{\\sqrt2}{2}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [-3, -1, 2, 4]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [-2, 1, 3, 5]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [-4, 1, 2, 6]
+        },
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [-1, 2, 3, 4]
+        }
+      ],
+      "constraints": [],
+      "answer": "(3 * a + 4 * b) / 5",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите проекцию вектора $({{a}};\\ {{b}})$ на ось вектора $(3;\\ 4)$ (до сотых).",
+        "hints": [],
+        "solution": "$\\dfrac{\\vec a \\cdot \\vec e}{|\\vec e|}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [-3, -1, 2, 4]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [-2, 1, 3, 5]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [-4, 1, 2, 6]
+        },
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [-1, 2, 3, 4]
+        }
+      ],
+      "constraints": [],
+      "answer": "(a + c) / 3",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Точка $O$ — точка пересечения медиан треугольника с вершинами $(0;0)$, $({{a}};{{b}})$, $({{c}};{{d}})$. Найдите абсциссу $O$ (до сотых).",
+        "hints": [],
+        "solution": "$\\overrightarrow{O} = \\dfrac{1}{3}(\\vec A + \\vec B + \\vec C)$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [3, 4]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [4, 5]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [5, 6, 7]
+        }
+      ],
+      "constraints": [],
+      "answer": "(c^2 - a^2 - b^2) / 2",
+      "tolerance": {},
+      "decimals": 1
+    },
+    "texts": {
+      "ru": {
+        "statement": "$|\\vec a| = {{a}}$, $|\\vec b| = {{b}}$, $|\\vec a + \\vec b| = {{c}}$. Найдите $\\vec a \\cdot \\vec b$.",
+        "hints": [],
+        "solution": "$|\\vec a + \\vec b|^2 = a^2 + 2\\vec a\\cdot\\vec b + b^2$."
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения.",
+        "hints": [],
+        "solution": "Свойства.",
+        "options": [
+          "$|\\vec a + \\vec b|^2 + |\\vec a - \\vec b|^2 = 2(|\\vec a|^2 + |\\vec b|^2)$",
+          "$|\\vec a \\cdot \\vec b| \\le |\\vec a||\\vec b|$",
+          "Любой вектор плоскости раскладывается по двум неколлинеарным",
+          "$\\vec a \\cdot \\vec b = \\vec a \\cdot \\vec c \\Rightarrow \\vec b = \\vec c$",
+          "Скалярное произведение ассоциативно с тремя векторами"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Ромб ли параллелограмм, если его диагонали $\\vec a + \\vec b$ и $\\vec a - \\vec b$ перпендикулярны?",
+        "hints": [],
+        "solution": "$(\\vec a + \\vec b)(\\vec a - \\vec b) = |\\vec a|^2 - |\\vec b|^2 = 0$.",
+        "options": ["Да", "Нет", "Только квадрат", "Нельзя определить"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "hard",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: условие и вид параллелограмма на векторах $\\vec a$, $\\vec b$.",
+        "hints": [],
+        "solution": "Векторный подход.",
+        "options": [
+          "$\\vec a \\cdot \\vec b = 0$",
+          "$|\\vec a| = |\\vec b|$",
+          "оба условия",
+          "ни одного"
+        ],
+        "matches": ["прямоугольник", "ромб", "квадрат", "произвольный параллелограмм"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "hard",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Неравенство $|\\vec a \\cdot \\vec b| \\le |\\vec a||\\vec b|$ называют неравенством Коши — ___.",
+        "hints": [],
+        "solution": "Название.",
+        "accepted": ["Буняковского", "Шварца"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "hard",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию $|\\vec a + \\vec b|$ при $|\\vec a| = |\\vec b| = 1$ и угле:",
+        "hints": [],
+        "solution": "0 < 1 < 1,41 < 2.",
+        "options": ["180°", "120°", "90°", "0°"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "4",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "При каком $x$ векторы $(x;\\ 2)$ и $(8;\\ x)$ сонаправлены?",
+        "hints": [],
+        "solution": "$x^2 = 16$, сонаправлены при $x = 4$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [-3, -1, 2, 4]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [-2, 1, 3, 5]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [-4, 1, 2, 6]
+        },
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [-1, 2, 3, 4]
+        },
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [4, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "abs(b)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите длину высоты из $C$ треугольника $A(0;0)$, $B({{p}};0)$, $C({{a}};{{b}})$.",
+        "hints": [],
+        "solution": "Основание лежит на оси $Ox$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Три точки $A$, $B$, $C$ лежат на одной прямой, если…",
+        "hints": [],
+        "solution": "Критерий.",
+        "options": [
+          "$\\overrightarrow{AB}$ и $\\overrightarrow{AC}$ коллинеарны",
+          "$\\overrightarrow{AB} \\cdot \\overrightarrow{AC} = 0$",
+          "$|\\overrightarrow{AB}| = |\\overrightarrow{AC}|$",
+          "$\\overrightarrow{AB} = \\overrightarrow{CA}$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [5, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "abs(a^2 - b^2) / (a^2 + b^2)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите $\\cos$ угла между диагоналями прямоугольника {{a}} × {{b}} (острый, до сотых).",
+        "hints": [],
+        "solution": "Диагонали $\\vec a + \\vec b$ и $\\vec a - \\vec b$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "hard",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "a^2 + b^2 - 2 * s",
+      "variables": ["a", "b", "s"],
+      "range": [1, 9]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите $|\\vec a - \\vec b|^2$ через $|\\vec a| = a$, $|\\vec b| = b$ и скалярное произведение $s$.",
+        "hints": [],
+        "solution": "Раскрытие квадрата."
+      }
+    }
+  }
+]
