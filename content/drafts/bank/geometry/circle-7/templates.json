@@ -1,0 +1,1408 @@
+[
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [3, 4, 5, 6, 8]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "circle",
+        "r": "r",
+        "labels": {
+          "r": "{{r}}"
+        }
+      },
+      "answer": "2 * r",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Радиус окружности {{r}} (см. рисунок). Найдите диаметр.",
+        "hints": [],
+        "solution": "$d = 2r$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [6, 10, 14, 25]
+        }
+      ],
+      "constraints": [],
+      "answer": "d / 2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Диаметр окружности {{d}}. Найдите радиус.",
+        "hints": [],
+        "solution": "$r = d/2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [3, 4, 5, 6, 8]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * r",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Хорда окружности радиуса {{r}} проходит через центр. Найдите её длину.",
+        "hints": [],
+        "solution": "Это диаметр."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "90",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Касательная к окружности и радиус, проведённый в точку касания, образуют угол. Найдите его.",
+        "hints": [],
+        "solution": "Касательная перпендикулярна радиусу."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [3, 4, 5, 6, 8]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "circle",
+        "r": "r",
+        "labels": {
+          "chord": "?",
+          "central": "60°"
+        },
+        "chord": 60,
+        "central": true
+      },
+      "answer": "r",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Центральный угол, опирающийся на хорду, равен 60°, радиус {{r}} (см. рисунок). Найдите хорду.",
+        "hints": [],
+        "solution": "Треугольник с углом 60° и двумя сторонами $r$ — равносторонний."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Какая хорда окружности самая длинная?",
+        "hints": [],
+        "solution": "Диаметр — наибольшая хорда.",
+        "options": ["Диаметр", "Любая", "Самая близкая к краю", "Касательная"]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько общих точек у касательной с окружностью?",
+        "hints": [],
+        "solution": "Определение касательной.",
+        "options": ["Одна", "Две", "Ни одной", "Бесконечно много"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Отрезок, соединяющий две точки окружности, называется ___.",
+        "hints": [],
+        "solution": "Определение.",
+        "accepted": ["хордой", "хорда"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "easy",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие.",
+        "hints": [],
+        "solution": "Элементы окружности.",
+        "options": ["Радиус", "Диаметр", "Хорда", "Касательная"],
+        "matches": [
+          "соединяет центр с точкой окружности",
+          "хорда через центр",
+          "соединяет две точки окружности",
+          "прямая с одной общей точкой"
+        ]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения.",
+        "hints": [],
+        "solution": "Свойства.",
+        "options": [
+          "Все радиусы окружности равны",
+          "Диаметр равен двум радиусам",
+          "Касательная перпендикулярна радиусу в точке касания",
+          "Хорда всегда проходит через центр",
+          "Диаметр меньше радиуса"
+        ]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "easy",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию.",
+        "hints": [],
+        "solution": "3 < 7 < 8 < 9.",
+        "options": ["радиус 3", "диаметр 7", "хорда-диаметр окружности радиуса 4", "радиус 9"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [3, 4, 5, 6, 8]
+        },
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [2, 4, 5, 9]
+        }
+      ],
+      "constraints": [],
+      "answer": "d < r ? 2 : (d == r ? 1 : 0)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расстояние от центра до прямой {{d}}, радиус {{r}}. Сколько общих точек у прямой и окружности?",
+        "hints": [],
+        "solution": "Сравните расстояние с радиусом."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Прямая удалена от центра на расстояние, равное радиусу. Это…",
+        "hints": [],
+        "solution": "Одна общая точка.",
+        "options": ["касательная", "секущая", "не пересекает окружность", "диаметр"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Прямая, имеющая с окружностью две общие точки, называется ___.",
+        "hints": [],
+        "solution": "Определение.",
+        "accepted": ["секущей", "секущая"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [3, 4, 5, 6, 8]
+        }
+      ],
+      "constraints": [],
+      "answer": "r",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Окружность — множество точек на расстоянии {{r}} от центра. Чему равен её радиус?",
+        "hints": [],
+        "solution": "Определение окружности."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [4, 6, 9, 12]
+        }
+      ],
+      "constraints": [],
+      "answer": "a",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Из точки вне окружности проведены две касательные, одна из отрезков касательных {{a}}. Найдите другой.",
+        "hints": [],
+        "solution": "Отрезки касательных из одной точки равны."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [3, 5, 6, 8]
+        },
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [5, 10, 13, 17]
+        }
+      ],
+      "constraints": ["d > r", "sqrt(d^2 - r^2) == floor(sqrt(d^2 - r^2))"],
+      "answer": "sqrt(d^2 - r^2)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расстояние от точки до центра окружности {{d}}, радиус {{r}}. Найдите длину отрезка касательной.",
+        "hints": [],
+        "solution": "Теорема Пифагора в треугольнике с прямым углом в точке касания."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [6, 8, 16, 24]
+        },
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [3, 4, 5, 6]
+        }
+      ],
+      "constraints": ["sqrt((c / 2)^2 + d^2) == floor(sqrt((c / 2)^2 + d^2))"],
+      "answer": "sqrt((c / 2)^2 + d^2)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Хорда длиной {{c}} удалена от центра на {{d}}. Найдите радиус.",
+        "hints": [],
+        "solution": "Перпендикуляр из центра делит хорду пополам."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [6, 10, 14]
+        }
+      ],
+      "constraints": [],
+      "answer": "c / 2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Диаметр перпендикулярен хорде длины {{c}}. На какие отрезки он делит хорду? Укажите длину одного.",
+        "hints": [],
+        "solution": "Диаметр, перпендикулярный хорде, делит её пополам."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [40, 60, 80, 100]
+        }
+      ],
+      "constraints": [],
+      "answer": "180 - u",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Две касательные из точки образуют угол {{u}}°. Найдите угол между радиусами в точки касания.",
+        "hints": [],
+        "solution": "Сумма углов четырёхугольника 360°, два угла по 90°."
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения.",
+        "hints": [],
+        "solution": "Свойства.",
+        "options": [
+          "Отрезки касательных из одной точки равны",
+          "Центр лежит на биссектрисе угла между касательными",
+          "Перпендикуляр из центра к хорде делит её пополам",
+          "Равные хорды удалены от центра на разные расстояния",
+          "Касательная проходит через центр"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Какая хорда ближе к центру — длиннее или короче?",
+        "hints": [],
+        "solution": "Большая хорда ближе к центру.",
+        "options": ["длиннее", "короче", "равны", "зависит от радиуса"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "medium",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: расстояние $d$ от центра до прямой при $r = 5$ и число общих точек.",
+        "hints": [],
+        "solution": "Взаимное расположение.",
+        "options": ["$d = 3$", "$d = 5$", "$d = 7$", "$d = 0$"],
+        "matches": ["2", "1", "0", "2 (прямая через центр)"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "medium",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Касательная к окружности ___ радиусу, проведённому в точку касания.",
+        "hints": [],
+        "solution": "Свойство касательной.",
+        "accepted": ["перпендикулярна"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "medium",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию длину хорды окружности радиуса 13, удалённой от центра на:",
+        "hints": [],
+        "solution": "Длины хорд 10, 24 и 26: чем ближе к центру, тем длиннее.",
+        "options": ["12", "5", "0"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [3, 4, 5, 6, 8]
+        },
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [1, 2, 10, 12]
+        }
+      ],
+      "constraints": [],
+      "answer": "abs(d - r)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Окружность радиуса {{r}}, точка удалена от центра на {{d}}. Найдите наименьшее расстояние от точки до окружности.",
+        "hints": [],
+        "solution": "$|d - r|$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [3, 4, 5, 6, 8]
+        },
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [1, 2, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "d + r",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Точка удалена от центра на {{d}}, радиус {{r}}. Найдите наибольшее расстояние от точки до точек окружности.",
+        "hints": [],
+        "solution": "$d + r$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Две касательные из точки вне окружности образуют угол 60°. Каков треугольник, образованный точкой и точками касания?",
+        "hints": [],
+        "solution": "Равнобедренный с углом 60°.",
+        "options": ["равносторонний", "прямоугольный", "тупоугольный", "разносторонний"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [3, 5, 8]
+        }
+      ],
+      "constraints": [],
+      "answer": "c",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Центральный угол 60° опирается на хорду длиной {{c}}. Найдите радиус окружности.",
+        "hints": [],
+        "solution": "Треугольник из двух радиусов и хорды равносторонний."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "medium",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "sqrt(d^2 - r^2)",
+      "variables": ["d", "r"],
+      "range": [5, 9]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите длину отрезка касательной через расстояние $d$ до центра и радиус $r$.",
+        "hints": [],
+        "solution": "Теорема Пифагора."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [5, 10, 13, 25]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [6, 8, 10, 16, 24, 48]
+        }
+      ],
+      "constraints": ["c < 2 * r", "sqrt(r^2 - (c / 2)^2) == floor(sqrt(r^2 - (c / 2)^2))"],
+      "answer": "sqrt(r^2 - (c / 2)^2)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Хорда {{c}} в окружности радиуса {{r}}. Найдите расстояние от центра до хорды.",
+        "hints": [],
+        "solution": "Перпендикуляр к середине хорды."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [50, 70, 90, 120]
+        }
+      ],
+      "constraints": [],
+      "answer": "180 - u",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Окружность вписана в угол {{u}}°. Найдите угол между радиусами, проведёнными в точки касания.",
+        "hints": [],
+        "solution": "Четырёхугольник с двумя прямыми углами."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [2, 3, 5]
+        },
+        {
+          "name": "q",
+          "kind": "choice",
+          "values": [4, 6, 7]
+        }
+      ],
+      "constraints": [],
+      "answer": "r + q",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Две окружности радиусов {{r}} и {{q}} касаются внешним образом. Найдите расстояние между центрами.",
+        "hints": [],
+        "solution": "Сумма радиусов."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [2, 3, 5]
+        },
+        {
+          "name": "q",
+          "kind": "choice",
+          "values": [7, 8, 11]
+        }
+      ],
+      "constraints": [],
+      "answer": "abs(r - q)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Две окружности радиусов {{r}} и {{q}} касаются внутренним образом. Найдите расстояние между центрами.",
+        "hints": [],
+        "solution": "Разность радиусов."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [3, 4]
+        },
+        {
+          "name": "q",
+          "kind": "choice",
+          "values": [5, 6]
+        },
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [1, 2, 7, 9, 12]
+        }
+      ],
+      "constraints": [],
+      "answer": "d > r + q or d < abs(r - q) ? 0 : (d == r + q or d == abs(r - q) ? 1 : 2)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Две окружности радиусов {{r}} и {{q}}, расстояние между центрами {{d}}. Сколько у них общих точек?",
+        "hints": [],
+        "solution": "Сравните $d$ с суммой и разностью радиусов."
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения о двух окружностях.",
+        "hints": [],
+        "solution": "Взаимное расположение.",
+        "options": [
+          "При $d = r_1 + r_2$ они касаются внешне",
+          "При $d < |r_1 - r_2|$ одна внутри другой",
+          "При $|r_1 - r_2| < d < r_1 + r_2$ пересекаются в двух точках",
+          "При $d = 0$ они всегда совпадают",
+          "Две окружности могут иметь три общие точки"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько общих касательных у двух окружностей, касающихся внешним образом?",
+        "hints": [],
+        "solution": "Две внешние и одна в точке касания.",
+        "options": ["3", "2", "4", "1"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: расположение двух окружностей и число общих касательных.",
+        "hints": [],
+        "solution": "Общие касательные.",
+        "options": [
+          "не пересекаются, одна вне другой",
+          "касаются внешне",
+          "пересекаются",
+          "касаются внутренне"
+        ],
+        "matches": ["4", "3", "2", "1"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Окружности с общим центром называются ___.",
+        "hints": [],
+        "solution": "Определение.",
+        "accepted": ["концентрическими", "концентрические"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию расстояние от центра до хорды окружности радиуса 10, если длина хорды:",
+        "hints": [],
+        "solution": "Расстояния 0, 6 и 8.",
+        "options": ["20", "16", "12"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [3, 4, 5, 6, 8]
+        }
+      ],
+      "constraints": [],
+      "answer": "r / sqrt(2)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Хорда стягивает центральный угол 90°, радиус {{r}}. Найдите расстояние от центра до хорды (округлите до сотых).",
+        "hints": [],
+        "solution": "Прямоугольный равнобедренный треугольник."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [4, 7, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "a",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Отрезки касательных $AB$ и $AC$ из точки $A$, $\\angle BAC = 60°$, $AB = {{a}}$. Найдите $BC$.",
+        "hints": [],
+        "solution": "Треугольник $ABC$ равносторонний."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Через точку внутри окружности можно провести…",
+        "hints": [],
+        "solution": "Касательные проходят вне окружности.",
+        "options": [
+          "ни одной касательной",
+          "одну касательную",
+          "две касательные",
+          "бесконечно много касательных"
+        ]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [3, 4, 5, 6, 8]
+        },
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [2, 3]
+        }
+      ],
+      "constraints": ["a < r", "b < r"],
+      "answer": "a + b",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "В окружности радиуса {{r}} проведены две параллельные хорды по разные стороны от центра на расстояниях {{a}} и {{b}}. Найдите расстояние между хордами.",
+        "hints": [],
+        "solution": "Сумма расстояний до центра."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "2 * sqrt(r^2 - d^2)",
+      "variables": ["r", "d"],
+      "range": [1, 5]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите длину хорды через радиус $r$ и расстояние $d$ от центра.",
+        "hints": [],
+        "solution": "Половина хорды — катет."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [13]
+        },
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [10, 24]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [24, 10]
+        }
+      ],
+      "constraints": ["a < b"],
+      "answer": "sqrt(r^2 - (a / 2)^2) - sqrt(r^2 - (b / 2)^2)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Две хорды по одну сторону от центра параллельны, их длины {{a}} и {{b}}, радиус {{r}}. Найдите расстояние между хордами.",
+        "hints": [],
+        "solution": "Разность расстояний до центра."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [3, 4, 5, 6, 8]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * r",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Окружность радиуса {{r}} вписана в угол 60°. Найдите расстояние от вершины угла до центра.",
+        "hints": [],
+        "solution": "Катет против 30° — радиус."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [3, 4, 5, 6, 8]
+        }
+      ],
+      "constraints": [],
+      "answer": "r * sqrt(3)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Окружность радиуса {{r}} вписана в угол 60°. Найдите отрезок касательной от вершины (округлите до сотых).",
+        "hints": [],
+        "solution": "$\\sqrt{(2r)^2 - r^2}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [1, 2, 4]
+        },
+        {
+          "name": "q",
+          "kind": "choice",
+          "values": [4, 8, 9]
+        }
+      ],
+      "constraints": ["sqrt(r * q) == floor(sqrt(r * q))"],
+      "answer": "2 * sqrt(r * q)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Общая внешняя касательная двух окружностей радиусов {{r}} и {{q}}, касающихся внешним образом. Найдите длину отрезка касательной между точками касания.",
+        "hints": [],
+        "solution": "$\\sqrt{(r + q)^2 - (r - q)^2}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [3, 5]
+        },
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [5, 13]
+        }
+      ],
+      "constraints": ["d > r"],
+      "answer": "2 * r * sqrt(d^2 - r^2) / d",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Из точки вне окружности проведены касательные $AB$, $AC$ и секущая через центр. Расстояние до центра {{d}}, радиус {{r}}. Найдите длину хорды $BC$ (округлите до сотых).",
+        "hints": [],
+        "solution": "Высота прямоугольного треугольника $OBA$ к гипотенузе $OA$, удвоенная."
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения.",
+        "hints": [],
+        "solution": "Свойства.",
+        "options": [
+          "Центр окружности, вписанной в угол, лежит на биссектрисе угла",
+          "Отрезок между точками касания перпендикулярен прямой «вершина–центр»",
+          "Общая хорда двух окружностей перпендикулярна линии центров",
+          "Касательные из одной точки всегда перпендикулярны",
+          "Хорда длиннее диаметра"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Окружности радиусов 3 и 5, расстояние между центрами 8. Сколько у них общих касательных?",
+        "hints": [],
+        "solution": "Касаются внешне.",
+        "options": ["3", "4", "2", "1"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "hard",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: $r_1$, $r_2$, $d$ и расположение.",
+        "hints": [],
+        "solution": "Сравните $d$ с суммой и разностью.",
+        "options": ["2, 3, 6", "2, 3, 5", "2, 3, 4", "2, 5, 3"],
+        "matches": ["не пересекаются", "касаются внешне", "пересекаются", "касаются внутренне"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "hard",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Прямая, проходящая через центры двух окружностей, называется линией ___.",
+        "hints": [],
+        "solution": "Термин.",
+        "accepted": ["центров"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "hard",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию длину отрезка касательной из точки на расстоянии 13 от центра при радиусе:",
+        "hints": [],
+        "solution": "Длины $\\sqrt{169 - r^2}$: 5, 12, ≈12,6.",
+        "options": ["12", "5", "3"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [3, 4]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [5, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * (a + b + c)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Три окружности радиусов {{a}}, {{b}}, {{c}} попарно касаются внешним образом. Найдите периметр треугольника с вершинами в центрах.",
+        "hints": [],
+        "solution": "Стороны — суммы радиусов."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [3, 4, 5, 6, 8]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * r",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Угол между касательными, проведёнными из точки к окружности радиуса {{r}}, равен 60°. Найдите расстояние от точки до центра.",
+        "hints": [],
+        "solution": "Половина угла 30°, радиус — катет против 30°."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Можно ли провести окружность через три точки, лежащие на одной прямой?",
+        "hints": [],
+        "solution": "Окружность и прямая имеют не более двух общих точек.",
+        "options": ["Нет", "Да", "Только если точки равноудалены", "Только одну"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [3, 4, 5, 6, 8]
+        }
+      ],
+      "constraints": [],
+      "answer": "2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько окружностей заданного радиуса {{r}} касается данной прямой в данной точке?",
+        "hints": [],
+        "solution": "По одной с каждой стороны прямой."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "hard",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "2 * sqrt(a * b)",
+      "variables": ["a", "b"],
+      "range": [1, 9]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите длину общей внешней касательной двух касающихся внешне окружностей радиусов $a$ и $b$.",
+        "hints": [],
+        "solution": "$\\sqrt{(a + b)^2 - (a - b)^2}$."
+      }
+    }
+  }
+]
