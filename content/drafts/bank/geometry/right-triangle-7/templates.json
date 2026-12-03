@@ -1,0 +1,1328 @@
+[
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [6, 8, 10, 14, 20]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "right_triangle",
+        "a": "h / 2",
+        "b": "h * sqrt(3) / 2",
+        "labels": {
+          "c": "{{h}}",
+          "a": "?",
+          "angleA": "30°"
+        },
+        "vertices": ["A", "B", "C"]
+      },
+      "answer": "h / 2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "В прямоугольном треугольнике $ABC$ ($\\angle C = 90°$) $\\angle A = 30°$, гипотенуза $AB = {{h}}$. Найдите $BC$.",
+        "hints": [],
+        "solution": "Катет против угла 30° равен половине гипотенузы."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [3, 5, 7, 9]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * a",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Катет против угла 30° равен {{a}}. Найдите гипотенузу.",
+        "hints": [],
+        "solution": "Гипотенуза вдвое больше."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [25, 37, 54, 68]
+        }
+      ],
+      "constraints": [],
+      "answer": "90 - u",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Острый угол прямоугольного треугольника {{u}}°. Найдите другой острый угол.",
+        "hints": [],
+        "solution": "Сумма острых углов 90°."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "45",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "В прямоугольном равнобедренном треугольнике найдите острый угол.",
+        "hints": [],
+        "solution": "$90° / 2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [3, 4.5, 6, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * m",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Медиана, проведённая к гипотенузе, равна {{m}}. Найдите гипотенузу.",
+        "hints": [],
+        "solution": "Медиана к гипотенузе равна её половине."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Какая сторона прямоугольного треугольника самая длинная?",
+        "hints": [],
+        "solution": "Против прямого угла.",
+        "options": ["Гипотенуза", "Больший катет", "Меньший катет", "Любая"]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Чему равна сумма острых углов прямоугольного треугольника?",
+        "hints": [],
+        "solution": "$180° - 90°$.",
+        "options": ["90°", "180°", "45°", "60°"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сторона прямоугольного треугольника, лежащая против прямого угла, называется ___.",
+        "hints": [],
+        "solution": "Определение.",
+        "accepted": ["гипотенузой", "гипотенуза"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "easy",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: угол $A$ и угол $B$ прямоугольного треугольника.",
+        "hints": [],
+        "solution": "$90° - A$.",
+        "options": ["30°", "45°", "60°", "20°"],
+        "matches": ["60°", "45°", "30°", "70°"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения о прямоугольном треугольнике.",
+        "hints": [],
+        "solution": "Свойства.",
+        "options": [
+          "Гипотенуза больше каждого катета",
+          "Острые углы в сумме 90°",
+          "Катет против 30° равен половине гипотенузы",
+          "Катеты всегда равны",
+          "Гипотенуза равна сумме катетов"
+        ]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "easy",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите стороны треугольника с углами 30°, 60°, 90° по возрастанию.",
+        "hints": [],
+        "solution": "Против большего угла — большая сторона.",
+        "options": ["катет против 30°", "катет против 60°", "гипотенуза"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [6, 8, 10, 14, 20]
+        }
+      ],
+      "constraints": [],
+      "answer": "h / 2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "В треугольнике $\\angle C = 90°$, $\\angle B = 60°$, $AB = {{h}}$. Найдите $BC$.",
+        "hints": [],
+        "solution": "$\\angle A = 30°$, $BC$ против угла $A$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько высот прямоугольного треугольника совпадают с его сторонами?",
+        "hints": [],
+        "solution": "Катеты — высоты.",
+        "options": ["2", "1", "3", "0"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Стороны, образующие прямой угол, называются ___.",
+        "hints": [],
+        "solution": "Определение.",
+        "accepted": ["катетами", "катеты"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "90",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите угол между катетами прямоугольного треугольника.",
+        "hints": [],
+        "solution": "Прямой угол."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [3, 5, 8]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * d",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "В прямоугольном треугольнике $\\angle A = 30°$, гипотенуза на {{d}} больше катета $BC$. Найдите гипотенузу.",
+        "hints": [],
+        "solution": "$c = 2a$, $c - a = a = {{d}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "s",
+          "kind": "choice",
+          "values": [12, 18, 27]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * s / 3",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сумма гипотенузы и катета, лежащего против угла 30°, равна {{s}}. Найдите гипотенузу.",
+        "hints": [],
+        "solution": "$c + c/2 = {{s}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [25, 35, 50, 62]
+        }
+      ],
+      "constraints": [],
+      "answer": "u",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "В треугольнике $ABC$ $\\angle C = 90°$, $CH$ — высота, $\\angle A = {{u}}°$. Найдите $\\angle BCH$.",
+        "hints": [],
+        "solution": "$\\angle BCH = 90° - \\angle B = \\angle A$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [10, 20, 30, 40]
+        }
+      ],
+      "constraints": [],
+      "answer": "(90 - d) / 2",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "В прямоугольном треугольнике один из острых углов на {{d}}° больше другого. Найдите меньший.",
+        "hints": [],
+        "solution": "$x + (x + {{d}}) = 90$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [3, 5, 7]
+        }
+      ],
+      "constraints": [],
+      "answer": "30",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Медиана к гипотенузе {{m}}, один катет равен {{m}}. Найдите угол против этого катета.",
+        "hints": [],
+        "solution": "Катет равен половине гипотенузы."
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите признаки равенства прямоугольных треугольников.",
+        "hints": [],
+        "solution": "Признаки.",
+        "options": [
+          "по двум катетам",
+          "по гипотенузе и острому углу",
+          "по гипотенузе и катету",
+          "по двум острым углам",
+          "по одному катету"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Если катет равен половине гипотенузы, то противолежащий ему угол…",
+        "hints": [],
+        "solution": "Обратная теорема.",
+        "options": ["30°", "60°", "45°", "90°"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "medium",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: данные и признак равенства прямоугольных треугольников.",
+        "hints": [],
+        "solution": "Признаки.",
+        "options": [
+          "два катета",
+          "катет и прилежащий острый угол",
+          "гипотенуза и острый угол",
+          "гипотенуза и катет"
+        ],
+        "matches": [
+          "по двум катетам (I признак)",
+          "по катету и углу",
+          "по гипотенузе и углу",
+          "по гипотенузе и катету"
+        ]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "medium",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Медиана прямоугольного треугольника, проведённая к гипотенузе, равна ___ гипотенузы.",
+        "hints": [],
+        "solution": "Свойство.",
+        "accepted": ["половине"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "medium",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию катеты против угла 30° при гипотенузе:",
+        "hints": [],
+        "solution": "2 < 3,5 < 5 < 8.",
+        "options": ["4", "7", "10", "16"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [4, 6, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "a / 2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "В треугольнике $\\angle C = 90°$, $\\angle A = 30°$, $CH$ — высота, $BC = {{a}}$. Найдите $BH$.",
+        "hints": [],
+        "solution": "В $\\triangle BCH$: $\\angle BCH = 30°$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [3, 5, 7]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * h",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Высота равнобедренного треугольника к основанию {{h}}, угол при основании 30°. Найдите боковую сторону.",
+        "hints": [],
+        "solution": "Высота — катет против 30°."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "В прямоугольном треугольнике один острый угол 45°. Что можно сказать о катетах?",
+        "hints": [],
+        "solution": "Треугольник равнобедренный.",
+        "options": ["Они равны", "Один вдвое больше", "Ничего", "Сумма равна гипотенузе"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [40, 60, 100, 120]
+        }
+      ],
+      "constraints": [],
+      "answer": "min(u / 2, 90 - u / 2)",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Угол между медианой к гипотенузе и гипотенузой {{u}}°. Найдите меньший острый угол треугольника.",
+        "hints": [],
+        "solution": "Медиана делит треугольник на два равнобедренных."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "medium",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "2 * a",
+      "variables": ["a"],
+      "range": [1, 9]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите гипотенузу через катет $a$, лежащий против угла 30°.",
+        "hints": [],
+        "solution": "$c = 2a$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [6, 8, 10, 14, 20]
+        }
+      ],
+      "constraints": [],
+      "answer": "3 * h / 4",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "В треугольнике $ABC$ $\\angle C = 90°$, $\\angle A = 30°$, $CH$ — высота, $AB = {{h}}$. Найдите $AH$.",
+        "hints": [],
+        "solution": "$BC = h/2$, $BH = BC/2 = h/4$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [20, 35, 55, 70]
+        }
+      ],
+      "constraints": [],
+      "answer": "min(u, 90 - u)",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Высота прямоугольного треугольника, проведённая к гипотенузе, делит прямой угол на два, один из которых {{u}}°. Найдите меньший острый угол треугольника.",
+        "hints": [],
+        "solution": "Углы равны острым углам треугольника."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [4, 6, 9]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * h",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "В равнобедренном треугольнике угол при вершине 120°, высота к основанию {{h}}. Найдите боковую сторону.",
+        "hints": [],
+        "solution": "Углы при основании 30°."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [3, 5, 8]
+        }
+      ],
+      "constraints": [],
+      "answer": "m",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "В прямоугольном треугольнике с углом 30° медиана к гипотенузе {{m}}. Найдите меньший катет.",
+        "hints": [],
+        "solution": "Гипотенуза $2m$, катет против 30° — $m$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [3, 4, 7]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * d",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расстояние от точки до прямой {{d}}, наклонная образует с прямой угол 30°. Найдите длину наклонной.",
+        "hints": [],
+        "solution": "Перпендикуляр — катет против 30°."
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения.",
+        "hints": [],
+        "solution": "Перпендикуляр и наклонные.",
+        "options": [
+          "Перпендикуляр короче любой наклонной из той же точки",
+          "Расстояние от точки до прямой — длина перпендикуляра",
+          "Равные наклонные имеют равные проекции",
+          "Большая наклонная имеет меньшую проекцию",
+          "Перпендикуляр длиннее наклонной"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Две наклонные из одной точки: 10 и 12. Какая проекция больше?",
+        "hints": [],
+        "solution": "Большая наклонная — большая проекция.",
+        "options": ["у наклонной 12", "у наклонной 10", "равны", "нельзя определить"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: угол наклонной с прямой и отношение перпендикуляра к наклонной.",
+        "hints": [],
+        "solution": "Катет и гипотенуза.",
+        "options": ["30°", "90°", "45°", "60° (как $\\sin$)"],
+        "matches": ["1/2", "1", "$\\sqrt{2}/2$", "$\\sqrt{3}/2$"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Длина перпендикуляра, опущенного из точки на прямую, называется ___ от точки до прямой.",
+        "hints": [],
+        "solution": "Определение.",
+        "accepted": ["расстоянием"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию длину наклонной при расстоянии 6 и угле с прямой:",
+        "hints": [],
+        "solution": "6 < 6,93 < 8,49 < 12.",
+        "options": ["90°", "60°", "45°", "30°"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [4, 6, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "d",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "В $\\triangle ABC$ $\\angle C = 90°$, $\\angle B = 60°$, биссектриса $BD = {{d}}$. Найдите $AD$.",
+        "hints": [],
+        "solution": "$\\angle ABD = \\angle A = 30°$, $\\triangle ABD$ равнобедренный."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [4, 6, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "d / 2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "В $\\triangle ABC$ $\\angle C = 90°$, $\\angle B = 60°$, биссектриса $BD = {{d}}$. Найдите $CD$.",
+        "hints": [],
+        "solution": "В $\\triangle BCD$ угол $\\angle CBD = 30°$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Высота прямоугольного треугольника к гипотенузе образует подобные треугольники?",
+        "hints": [],
+        "solution": "Все три прямоугольные с общими острыми углами.",
+        "options": [
+          "Да, три подобных треугольника",
+          "Нет",
+          "Только в равнобедренном",
+          "Только с углом 30°"
+        ]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [10, 20, 30, 40]
+        }
+      ],
+      "constraints": [],
+      "answer": "45 + u / 2",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "В прямоугольном треугольнике медиана и высота к гипотенузе образуют угол {{u}}°. Найдите больший острый угол треугольника.",
+        "hints": [],
+        "solution": "Угол между медианой и высотой равен разности острых углов."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "c / 4",
+      "variables": ["c"],
+      "range": [1, 9]
+    },
+    "texts": {
+      "ru": {
+        "statement": "В треугольнике с углом 30° гипотенуза $c$. Запишите проекцию меньшего катета на гипотенузу.",
+        "hints": [],
+        "solution": "Меньший катет $c/2$, его проекция $c/4$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [4, 6, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "m / 2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "В $\\triangle ABC$ $\\angle C = 90°$, $\\angle A = 15°$. Медиана к гипотенузе {{m}}. Найдите высоту к гипотенузе.",
+        "hints": [],
+        "solution": "Медиана $CM$ образует с гипотенузой угол 30°, высота — катет против 30° в $\\triangle CMH$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [1, 2, 4]
+        },
+        {
+          "name": "q",
+          "kind": "choice",
+          "values": [4, 8, 9]
+        }
+      ],
+      "constraints": ["sqrt(p * q) == floor(sqrt(p * q))"],
+      "answer": "sqrt(p * q)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Высота прямоугольного треугольника делит гипотенузу на отрезки {{p}} и {{q}}. Найдите высоту.",
+        "hints": [],
+        "solution": "$h^2 = pq$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [4, 8, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "c * sqrt(3) / 4",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Гипотенуза {{c}}, острый угол 30°. Найдите высоту к гипотенузе (округлите до сотых).",
+        "hints": [],
+        "solution": "$h = \\dfrac{ab}{c} = \\dfrac{c/2 \\cdot c\\sqrt{3}/2}{c}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "s",
+          "kind": "choice",
+          "values": [4, 6, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "s / (2 * sqrt(2))",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сумма катетов равнобедренного прямоугольного треугольника {{s}}. Найдите высоту к гипотенузе (округлите до сотых).",
+        "hints": [],
+        "solution": "Катет $s/2$, высота $= \\dfrac{s/2}{\\sqrt{2}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [20, 30, 35, 60]
+        }
+      ],
+      "constraints": [],
+      "answer": "abs(45 - u)",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите угол между биссектрисой прямого угла и медианой к гипотенузе, если острый угол {{u}}°.",
+        "hints": [],
+        "solution": "Медиана образует с катетом угол, равный прилежащему острому углу."
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения о прямоугольном треугольнике.",
+        "hints": [],
+        "solution": "Свойства.",
+        "options": [
+          "Центр описанной окружности — середина гипотенузы",
+          "Биссектриса прямого угла делит угол между медианой и высотой пополам",
+          "Высота к гипотенузе — среднее геометрическое отрезков гипотенузы",
+          "Медиана к гипотенузе больше гипотенузы",
+          "Высота к гипотенузе больше катета"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "В треугольнике медиана равна половине стороны, к которой проведена. Что можно сказать о треугольнике?",
+        "hints": [],
+        "solution": "Обратное свойство медианы.",
+        "options": ["Он прямоугольный", "Он равнобедренный", "Он равносторонний", "Ничего"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "hard",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: острый угол и угол между медианой и высотой к гипотенузе.",
+        "hints": [],
+        "solution": "Разность острых углов.",
+        "options": ["30°", "40°", "45°", "20°"],
+        "matches": ["30° (разность 60 и 30)", "10°", "0°", "50°"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "hard",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Центр окружности, описанной около прямоугольного треугольника, лежит в середине ___.",
+        "hints": [],
+        "solution": "Свойство.",
+        "accepted": ["гипотенузы"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "hard",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию угол между медианой и высотой к гипотенузе при остром угле:",
+        "hints": [],
+        "solution": "0° < 10° < 30° < 70°.",
+        "options": ["45°", "40°", "30°", "10°"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [20, 35]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [6, 10, 13]
+        }
+      ],
+      "constraints": [],
+      "answer": "c / 2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "В прямоугольном треугольнике острый угол {{u}}°, гипотенуза {{c}}. Найдите радиус описанной окружности.",
+        "hints": [],
+        "solution": "Радиус — половина гипотенузы."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [3, 5, 7]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "b",
+          "expr": "round(a * sqrt(3), 2)"
+        }
+      ],
+      "answer": "a",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "В треугольнике $\\angle C = 90°$, $\\angle A = 30°$, $AC = {{b}}$. Найдите расстояние от $C$ до середины $AB$ — медиану, если $BC = {{a}}$, $AB = 2 \\cdot {{a}}$.",
+        "hints": [],
+        "solution": "Медиана к гипотенузе $= AB/2$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Может ли высота прямоугольного треугольника к гипотенузе быть больше половины гипотенузы?",
+        "hints": [],
+        "solution": "Высота не больше медианы, а медиана равна половине гипотенузы.",
+        "options": ["Нет", "Да", "Только в равнобедренном", "Только при угле 30°"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [6, 10, 14]
+        }
+      ],
+      "constraints": [],
+      "answer": "c / 2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Наибольшая возможная высота к гипотенузе прямоугольного треугольника с гипотенузой {{c}}.",
+        "hints": [],
+        "solution": "Равнобедренный случай: высота = медиана."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "hard",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "90 - 2 * x",
+      "variables": ["x"],
+      "range": [1, 44]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите угол между медианой и высотой к гипотенузе через острый угол $x$ (меньший 45°).",
+        "hints": [],
+        "solution": "Разность острых углов."
+      }
+    }
+  }
+]
