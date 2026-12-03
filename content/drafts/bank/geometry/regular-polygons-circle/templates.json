@@ -1,0 +1,1376 @@
+[
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [2, 3, 5, 10]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "circle",
+        "r": "r",
+        "labels": {
+          "r": "{{r}}"
+        }
+      },
+      "answer": "2 * pi * r",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Радиус окружности {{r}} (см. рисунок). Найдите длину окружности (до сотых).",
+        "hints": [],
+        "solution": "$C = 2\\pi r$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [2, 3, 5, 10]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "circle",
+        "r": "r",
+        "labels": {
+          "r": "{{r}}"
+        }
+      },
+      "answer": "pi * r^2",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Радиус круга {{r}}. Найдите площадь (до сотых).",
+        "hints": [],
+        "solution": "$S = \\pi r^2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [5, 6, 8, 10, 12]
+        }
+      ],
+      "constraints": [],
+      "answer": "180 * (n - 2)",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите сумму углов выпуклого {{n}}-угольника.",
+        "hints": [],
+        "solution": "$180°(n - 2)$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [5, 6, 8, 10, 12]
+        }
+      ],
+      "constraints": [],
+      "answer": "180 * (n - 2) / n",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите угол правильного {{n}}-угольника.",
+        "hints": [],
+        "solution": "Сумма углов, делённая на $n$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [5, 6, 8, 10, 12]
+        }
+      ],
+      "constraints": [],
+      "answer": "360 / n",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите центральный угол правильного {{n}}-угольника.",
+        "hints": [],
+        "solution": "$360° / n$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Чему равен угол правильного шестиугольника?",
+        "hints": [],
+        "solution": "$720° / 6$.",
+        "options": ["120°", "108°", "135°", "90°"]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сторона правильного шестиугольника, вписанного в окружность радиуса $R$, равна…",
+        "hints": [],
+        "solution": "Шесть равносторонних треугольников.",
+        "options": ["$R$", "$2R$", "$R\\sqrt3$", "$R/2$"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Многоугольник, у которого все стороны и все углы равны, называется ___.",
+        "hints": [],
+        "solution": "Определение.",
+        "accepted": ["правильным", "правильный"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "easy",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: многоугольник и угол.",
+        "hints": [],
+        "solution": "Формула угла.",
+        "options": [
+          "правильный треугольник",
+          "квадрат",
+          "правильный пятиугольник",
+          "правильный шестиугольник"
+        ],
+        "matches": ["60°", "90°", "108°", "120°"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения.",
+        "hints": [],
+        "solution": "Свойства.",
+        "options": [
+          "Около правильного многоугольника можно описать окружность",
+          "В правильный многоугольник можно вписать окружность",
+          "Центры вписанной и описанной окружностей совпадают",
+          "Все многоугольники с равными сторонами правильные",
+          "Сумма углов не зависит от числа сторон"
+        ]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "easy",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию угол правильного многоугольника.",
+        "hints": [],
+        "solution": "60° < 90° < 120° < 150°.",
+        "options": ["треугольник", "квадрат", "шестиугольник", "двенадцатиугольник"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [4, 6, 10, 14]
+        }
+      ],
+      "constraints": [],
+      "answer": "pi * d",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Диаметр круга {{d}}. Найдите длину окружности (до сотых).",
+        "hints": [],
+        "solution": "$C = \\pi d$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Чему примерно равно $\\pi$?",
+        "hints": [],
+        "solution": "Отношение длины окружности к диаметру.",
+        "options": ["3,14", "3,41", "2,72", "1,41"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Отношение длины окружности к её диаметру обозначают буквой ___.",
+        "hints": [],
+        "solution": "Число π.",
+        "accepted": ["π", "пи", "pi"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [5, 6, 8, 10, 12]
+        }
+      ],
+      "constraints": [],
+      "answer": "360",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите сумму внешних углов (по одному при вершине) выпуклого {{n}}-угольника.",
+        "hints": [],
+        "solution": "Всегда 360°."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [4, 10, 12, 20]
+        }
+      ],
+      "constraints": [],
+      "answer": "c / 2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Длина окружности {{c}}π. Найдите радиус.",
+        "hints": [],
+        "solution": "$r = C / (2\\pi)$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "s",
+          "kind": "choice",
+          "values": [4, 9, 25, 49]
+        }
+      ],
+      "constraints": [],
+      "answer": "sqrt(s)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Площадь круга {{s}}π. Найдите радиус.",
+        "hints": [],
+        "solution": "$r = \\sqrt{S/\\pi}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [2, 3, 5, 10]
+        },
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [30, 60, 90, 120]
+        }
+      ],
+      "constraints": [],
+      "answer": "pi * r * u / 180",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите длину дуги окружности радиуса {{r}} с центральным углом {{u}}° (до сотых).",
+        "hints": [],
+        "solution": "$l = \\dfrac{\\pi r \\alpha}{180°}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [2, 3, 5, 10]
+        },
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [30, 60, 90, 120]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "circle",
+        "r": "r",
+        "labels": {
+          "central": "{{u}}°"
+        },
+        "chord": "u",
+        "central": true
+      },
+      "answer": "pi * r^2 * u / 360",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите площадь сектора радиуса {{r}} с углом {{u}}° (до сотых).",
+        "hints": [],
+        "solution": "$S = \\dfrac{\\pi r^2 \\alpha}{360°}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [108, 120, 135, 144, 150]
+        }
+      ],
+      "constraints": [],
+      "answer": "360 / (180 - v)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Угол правильного многоугольника {{v}}°. Сколько у него сторон?",
+        "hints": [],
+        "solution": "Внешний угол $180° - {{v}}°$."
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные формулы для правильного треугольника со стороной $a$.",
+        "hints": [],
+        "solution": "Формулы.",
+        "options": [
+          "$R = \\dfrac{a}{\\sqrt3}$",
+          "$r = \\dfrac{a}{2\\sqrt3}$",
+          "$R = 2r$",
+          "$R = a$",
+          "$r = a$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сторона квадрата, вписанного в окружность радиуса $R$:",
+        "hints": [],
+        "solution": "Диагональ квадрата — диаметр.",
+        "options": ["$R\\sqrt2$", "$R$", "$2R$", "$R\\sqrt3$"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "medium",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: правильный многоугольник, вписанный в окружность радиуса $R$, и сторона.",
+        "hints": [],
+        "solution": "Формулы.",
+        "options": ["треугольник", "квадрат", "шестиугольник", "диаметр"],
+        "matches": ["$R\\sqrt3$", "$R\\sqrt2$", "$R$", "$2R$"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "medium",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Часть круга, ограниченная двумя радиусами и дугой, называется ___.",
+        "hints": [],
+        "solution": "Определение.",
+        "accepted": ["сектором", "сектор"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "medium",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию площадь круга радиуса:",
+        "hints": [],
+        "solution": "Площадь растёт как квадрат радиуса.",
+        "options": ["1", "2", "3", "5"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        }
+      ],
+      "constraints": [],
+      "answer": "k^2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Как изменится площадь круга, если радиус увеличить в {{k}} раза? Во сколько раз?",
+        "hints": [],
+        "solution": "$\\pi(kr)^2 = k^2 \\pi r^2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [30, 35, 50]
+        },
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [10, 20, 100]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * pi * r * n / 100",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "м"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Колесо радиусом {{r}} см сделало {{n}} оборотов. Какой путь оно прошло (м, до сотых)?",
+        "hints": [],
+        "solution": "Путь — $n$ длин окружности."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Длина дуги 90° окружности радиуса 4:",
+        "hints": [],
+        "solution": "Четверть от $8\\pi$.",
+        "options": ["$2\\pi$", "$4\\pi$", "$\\pi$", "$8\\pi$"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [3, 5, 8]
+        }
+      ],
+      "constraints": [],
+      "answer": "a",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сторона правильного шестиугольника {{a}}. Найдите радиус описанной окружности.",
+        "hints": [],
+        "solution": "Для шестиугольника $R = a$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "medium",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "pi * r / 3",
+      "variables": ["r"],
+      "range": [1, 9]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите длину дуги окружности радиуса $r$ с центральным углом 60°.",
+        "hints": [],
+        "solution": "$\\dfrac{2\\pi r}{6}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        },
+        {
+          "name": "q",
+          "kind": "choice",
+          "values": [5, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "pi * (q^2 - r^2)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Площадь кольца между окружностями радиусов {{r}} и {{q}} (до сотых).",
+        "hints": [],
+        "solution": "Разность площадей кругов."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 4, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "3 * sqrt(3) * a^2 / 2",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Площадь правильного шестиугольника со стороной {{a}} (до сотых).",
+        "hints": [],
+        "solution": "Шесть равносторонних треугольников."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [2, 3, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "r * sqrt(2)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Радиус вписанной в квадрат окружности {{r}}. Найдите радиус описанной (до сотых).",
+        "hints": [],
+        "solution": "Половина стороны и половина диагонали."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [2, 3, 5, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "pi * r^2 / 4 - r^2 / 2",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Площадь сегмента, отсекаемого хордой, стягивающей дугу 90°, в круге радиуса {{r}} (до сотых).",
+        "hints": [],
+        "solution": "Сектор минус треугольник."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 4, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "pi * a * sqrt(2)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Длина окружности, описанной около квадрата со стороной {{a}} (до сотых).",
+        "hints": [],
+        "solution": "Диаметр — диагональ квадрата."
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения.",
+        "hints": [],
+        "solution": "Свойства.",
+        "options": [
+          "Площадь круга пропорциональна квадрату радиуса",
+          "Длина окружности пропорциональна радиусу",
+          "Площадь сектора пропорциональна его углу",
+          "Длина дуги не зависит от радиуса",
+          "Площадь круга равна $2\\pi r$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Во сколько раз площадь описанного около квадрата круга больше площади вписанного?",
+        "hints": [],
+        "solution": "$R^2 : r^2 = 2$.",
+        "options": ["в 2 раза", "в $\\sqrt2$ раз", "в 4 раза", "равны"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: правильный многоугольник со стороной $a$ и радиус вписанной окружности.",
+        "hints": [],
+        "solution": "Формулы.",
+        "options": ["треугольник", "квадрат", "шестиугольник", "квадрат: описанной"],
+        "matches": [
+          "$\\dfrac{a}{2\\sqrt3}$",
+          "$\\dfrac{a}{2}$",
+          "$\\dfrac{a\\sqrt3}{2}$",
+          "$\\dfrac{a}{\\sqrt2}$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Часть круга, ограниченная хордой и дугой, называется ___.",
+        "hints": [],
+        "solution": "Определение.",
+        "accepted": ["сегментом", "сегмент"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию длину дуги окружности радиуса 6 при угле:",
+        "hints": [],
+        "solution": "$\\pi < 2\\pi < 3\\pi < 6\\pi$.",
+        "options": ["30°", "60°", "90°", "180°"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [5, 6, 8, 10, 12]
+        }
+      ],
+      "constraints": [],
+      "answer": "n * (n - 3) / 2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Число диагоналей выпуклого {{n}}-угольника.",
+        "hints": [],
+        "solution": "Из каждой вершины $n - 3$ диагонали."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [6, 8, 12]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "d",
+          "expr": "180 - 720 / n"
+        },
+        {
+          "name": "cnt",
+          "expr": "n"
+        }
+      ],
+      "answer": "cnt",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Угол между соседними сторонами правильного многоугольника на {{d}}° больше центрального угла. Сколько сторон?",
+        "hints": [],
+        "solution": "$180 - \\dfrac{360}{n} = \\dfrac{360}{n} + {{d}}$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Существует ли правильный многоугольник с углом 100°?",
+        "hints": [],
+        "solution": "$360 / 80$ — не целое.",
+        "options": ["Нет", "Да", "Только невыпуклый", "Только с 7 сторонами"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [10, 20, 50]
+        }
+      ],
+      "constraints": [],
+      "answer": "((1 + d / 100)^2 - 1) * 100",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "%"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Радиус круга увеличили на {{d}}%. На сколько процентов увеличилась площадь (до десятых)?",
+        "hints": [],
+        "solution": "Площадь — как квадрат радиуса."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "pi * r^2 / 4",
+      "variables": ["r"],
+      "range": [1, 9]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите площадь сектора круга радиуса $r$ с углом 90°.",
+        "hints": [],
+        "solution": "Четверть круга."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [2, 3, 5, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * sqrt(2) * r^2",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Площадь правильного восьмиугольника, вписанного в окружность радиуса {{r}} (до сотых).",
+        "hints": [],
+        "solution": "8 треугольников с углом 45°: $8 \\cdot \\dfrac{1}{2}r^2\\sin 45°$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [2, 3, 5, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "3 * r^2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Площадь правильного двенадцатиугольника, вписанного в окружность радиуса {{r}}.",
+        "hints": [],
+        "solution": "$12 \\cdot \\dfrac{1}{2}r^2\\sin 30°$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [3, 5, 7]
+        }
+      ],
+      "constraints": [],
+      "answer": "6",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сторона правильного многоугольника {{a}}, радиус описанной окружности {{a}}. Сколько у него сторон?",
+        "hints": [],
+        "solution": "Только у шестиугольника $a = R$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 4, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "a^2 - pi * a^2 / 4",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "В квадрат со стороной {{a}} вписан круг. Найдите площадь части квадрата вне круга (до сотых).",
+        "hints": [],
+        "solution": "Квадрат минус круг."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [4, 6, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "pi * c^2 / 4",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Хорда большей из двух концентрических окружностей касается меньшей и равна {{c}}. Найдите площадь кольца между окружностями (до сотых).",
+        "hints": [],
+        "solution": "$R^2 - r^2 = (c/2)^2$."
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения.",
+        "hints": [],
+        "solution": "Свойства.",
+        "options": [
+          "Площадь правильного $n$-угольника $= \\dfrac{1}{2}Pr$",
+          "С ростом $n$ периметр вписанного $n$-угольника приближается к длине окружности",
+          "Площадь кольца зависит только от касательной хорды",
+          "Угол правильного $n$-угольника убывает с ростом $n$",
+          "Площадь круга равна $\\pi d^2$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Какими правильными многоугольниками можно замостить плоскость без промежутков?",
+        "hints": [],
+        "solution": "Угол должен делить 360°.",
+        "options": [
+          "треугольниками, квадратами, шестиугольниками",
+          "любыми",
+          "только квадратами",
+          "пятиугольниками"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "hard",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: правильный многоугольник, вписанный в окружность радиуса 1, и площадь.",
+        "hints": [],
+        "solution": "$\\dfrac{n}{2}\\sin\\dfrac{360°}{n}$.",
+        "options": ["треугольник", "квадрат", "шестиугольник", "двенадцатиугольник"],
+        "matches": ["$\\dfrac{3\\sqrt3}{4}$", "2", "$\\dfrac{3\\sqrt3}{2}$", "3"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "hard",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Площадь правильного $n$-угольника равна половине произведения периметра на радиус ___ окружности.",
+        "hints": [],
+        "solution": "Формула.",
+        "accepted": ["вписанной"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "hard",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию площади правильных многоугольников, вписанных в окружность радиуса 1.",
+        "hints": [],
+        "solution": "1,3 < 2 < 2,6 < 3 < π.",
+        "options": ["треугольник", "квадрат", "шестиугольник", "двенадцатиугольник"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [5, 6, 8, 10]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "k",
+          "expr": "n * (n - 3) / 2"
+        }
+      ],
+      "answer": "n",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько сторон у правильного многоугольника, у которого {{k}} диагоналей?",
+        "hints": [],
+        "solution": "$\\dfrac{n(n - 3)}{2} = {{k}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "4",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Отношение площади круга, описанного около правильного треугольника, к площади вписанного круга.",
+        "hints": [],
+        "solution": "$R = 2r$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Во сколько раз длина окружности больше периметра вписанного правильного шестиугольника?",
+        "hints": [],
+        "solution": "$2\\pi R : 6R$.",
+        "options": ["в $\\dfrac{\\pi}{3}$ раз", "в 2 раза", "в $\\pi$ раз", "равны"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "s",
+          "kind": "choice",
+          "values": [10, 20, 50]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * s / pi",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Площадь круга {{s}}. Найдите площадь вписанного в него квадрата (до сотых).",
+        "hints": [],
+        "solution": "$S_{кв} = 2R^2$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "hard",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "n / 2 * sin(2 * pi / n)",
+      "variables": ["n"],
+      "range": [3, 12]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите площадь правильного $n$-угольника, вписанного в окружность радиуса 1, через $n$ (используйте sin и pi).",
+        "hints": [],
+        "solution": "$n$ треугольников с углом $2\\pi/n$."
+      }
+    }
+  }
+]
