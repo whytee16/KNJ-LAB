@@ -1,0 +1,1742 @@
+[
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [0, 1, 2, 3]
+        },
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "a",
+          "expr": "k * (t == 0 ? 3 : (t == 1 ? 5 : (t == 2 ? 8 : 7)))"
+        },
+        {
+          "name": "b",
+          "expr": "k * (t == 0 ? 4 : (t == 1 ? 12 : (t == 2 ? 15 : 24)))"
+        },
+        {
+          "name": "c",
+          "expr": "k * (t == 0 ? 5 : (t == 1 ? 13 : (t == 2 ? 17 : 25)))"
+        }
+      ],
+      "figure": {
+        "kind": "right_triangle",
+        "a": "a",
+        "b": "b",
+        "labels": {
+          "a": "{{a}}",
+          "b": "{{b}}",
+          "c": "?"
+        },
+        "vertices": ["A", "B", "C"]
+      },
+      "answer": "c",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Катеты прямоугольного треугольника {{a}} и {{b}} (см. рисунок). Найдите гипотенузу.",
+        "hints": [],
+        "solution": "$c^2 = a^2 + b^2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [0, 1, 2, 3]
+        },
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "a",
+          "expr": "k * (t == 0 ? 3 : (t == 1 ? 5 : (t == 2 ? 8 : 7)))"
+        },
+        {
+          "name": "b",
+          "expr": "k * (t == 0 ? 4 : (t == 1 ? 12 : (t == 2 ? 15 : 24)))"
+        },
+        {
+          "name": "c",
+          "expr": "k * (t == 0 ? 5 : (t == 1 ? 13 : (t == 2 ? 17 : 25)))"
+        }
+      ],
+      "figure": {
+        "kind": "right_triangle",
+        "a": "a",
+        "b": "b",
+        "labels": {
+          "a": "{{a}}",
+          "b": "?",
+          "c": "{{c}}"
+        },
+        "vertices": ["A", "B", "C"]
+      },
+      "answer": "b",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Гипотенуза {{c}}, катет {{a}} (см. рисунок). Найдите другой катет.",
+        "hints": [],
+        "solution": "$b^2 = c^2 - a^2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 5, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "a * sqrt(2)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите диагональ квадрата со стороной {{a}} (округлите до сотых).",
+        "hints": [],
+        "solution": "$d = a\\sqrt{2}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [0, 1, 2, 3]
+        },
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "a",
+          "expr": "k * (t == 0 ? 3 : (t == 1 ? 5 : (t == 2 ? 8 : 7)))"
+        },
+        {
+          "name": "b",
+          "expr": "k * (t == 0 ? 4 : (t == 1 ? 12 : (t == 2 ? 15 : 24)))"
+        },
+        {
+          "name": "c",
+          "expr": "k * (t == 0 ? 5 : (t == 1 ? 13 : (t == 2 ? 17 : 25)))"
+        }
+      ],
+      "answer": "c",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Стороны прямоугольника {{a}} и {{b}}. Найдите диагональ.",
+        "hints": [],
+        "solution": "Теорема Пифагора."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [1, 2, 4]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [3, 5, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "a^2 + b^2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите $c^2$, если катеты {{a}} и {{b}}.",
+        "hints": [],
+        "solution": "Сумма квадратов катетов."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Какой треугольник прямоугольный?",
+        "hints": [],
+        "solution": "$9 + 16 = 25$.",
+        "options": [
+          "со сторонами 3, 4, 5",
+          "со сторонами 2, 3, 4",
+          "со сторонами 4, 5, 7",
+          "со сторонами 1, 1, 1"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Теорема Пифагора верна для…",
+        "hints": [],
+        "solution": "Формулировка.",
+        "options": [
+          "прямоугольных треугольников",
+          "любых треугольников",
+          "равносторонних треугольников",
+          "тупоугольных треугольников"
+        ]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "В прямоугольном треугольнике квадрат гипотенузы равен сумме квадратов ___.",
+        "hints": [],
+        "solution": "Теорема Пифагора.",
+        "accepted": ["катетов"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "easy",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: катеты и гипотенуза.",
+        "hints": [],
+        "solution": "Пифагоровы тройки.",
+        "options": ["3 и 4", "6 и 8", "5 и 12", "8 и 15"],
+        "matches": ["5", "10", "13", "17"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите пифагоровы тройки.",
+        "hints": [],
+        "solution": "$a^2 + b^2 = c^2$.",
+        "options": ["3, 4, 5", "5, 12, 13", "8, 15, 17", "2, 3, 4", "4, 5, 6"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "easy",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию гипотенузы при катетах:",
+        "hints": [],
+        "solution": "5 < 10 < 13 < 15.",
+        "options": ["3 и 4", "6 и 8", "5 и 12", "9 и 12"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [0, 1, 2, 3]
+        },
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "a",
+          "expr": "k * (t == 0 ? 3 : (t == 1 ? 5 : (t == 2 ? 8 : 7)))"
+        },
+        {
+          "name": "b",
+          "expr": "k * (t == 0 ? 4 : (t == 1 ? 12 : (t == 2 ? 15 : 24)))"
+        },
+        {
+          "name": "c",
+          "expr": "k * (t == 0 ? 5 : (t == 1 ? 13 : (t == 2 ? 17 : 25)))"
+        }
+      ],
+      "answer": "b",
+      "tolerance": {},
+      "unit": "м"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Лестница длиной {{c}} м приставлена к стене, нижний конец на расстоянии {{a}} м от стены. На какой высоте верхний конец?",
+        "hints": [],
+        "solution": "Катет: $\\sqrt{c^2 - a^2}$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Какая сторона прямоугольного треугольника всегда больше остальных?",
+        "hints": [],
+        "solution": "$c^2 = a^2 + b^2 > a^2$.",
+        "options": ["гипотенуза", "катет", "любая", "зависит от углов"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Тройки натуральных чисел, удовлетворяющих равенству $a^2 + b^2 = c^2$, называют ___ тройками.",
+        "hints": [],
+        "solution": "Термин.",
+        "accepted": ["пифагоровыми"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [6, 10, 16]
+        },
+        {
+          "name": "e",
+          "kind": "choice",
+          "values": [8, 24, 30]
+        }
+      ],
+      "constraints": ["sqrt((d / 2)^2 + (e / 2)^2) == floor(sqrt((d / 2)^2 + (e / 2)^2))"],
+      "answer": "sqrt((d / 2)^2 + (e / 2)^2)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сторона ромба при диагоналях {{d}} и {{e}}.",
+        "hints": [],
+        "solution": "Половины диагоналей — катеты."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [0, 1, 2, 3]
+        },
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "a",
+          "expr": "k * (t == 0 ? 3 : (t == 1 ? 5 : (t == 2 ? 8 : 7)))"
+        },
+        {
+          "name": "b",
+          "expr": "k * (t == 0 ? 4 : (t == 1 ? 12 : (t == 2 ? 15 : 24)))"
+        },
+        {
+          "name": "c",
+          "expr": "k * (t == 0 ? 5 : (t == 1 ? 13 : (t == 2 ? 17 : 25)))"
+        }
+      ],
+      "answer": "b",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Высота равнобедренного треугольника с боковой стороной {{c}} и основанием $2 \\cdot {{a}}$.",
+        "hints": [],
+        "solution": "Высота делит основание пополам."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 4, 6, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "a * sqrt(3) / 2",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите высоту равностороннего треугольника со стороной {{a}} (округлите до сотых).",
+        "hints": [],
+        "solution": "$h = \\dfrac{a\\sqrt{3}}{2}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [0, 1, 2, 3]
+        },
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "a",
+          "expr": "k * (t == 0 ? 3 : (t == 1 ? 5 : (t == 2 ? 8 : 7)))"
+        },
+        {
+          "name": "b",
+          "expr": "k * (t == 0 ? 4 : (t == 1 ? 12 : (t == 2 ? 15 : 24)))"
+        },
+        {
+          "name": "c",
+          "expr": "k * (t == 0 ? 5 : (t == 1 ? 13 : (t == 2 ? 17 : 25)))"
+        }
+      ],
+      "answer": "2 * (a + b)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Диагональ прямоугольника {{c}}, одна сторона {{a}}. Найдите периметр.",
+        "hints": [],
+        "solution": "Сначала вторая сторона."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [0, 1]
+        },
+        {
+          "name": "y",
+          "kind": "choice",
+          "values": [0, 2]
+        },
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [0, 1]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "p",
+          "expr": "x + 3 + 2 * k"
+        },
+        {
+          "name": "q",
+          "expr": "y + 4 + 8 * k"
+        }
+      ],
+      "answer": "sqrt((p - x)^2 + (q - y)^2)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите расстояние между точками $A({{x}};\\ {{y}})$ и $B({{p}};\\ {{q}})$.",
+        "hints": [],
+        "solution": "Теорема Пифагора на плоскости."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [10, 15, 20, 25]
+        }
+      ],
+      "constraints": [],
+      "answer": "3 * c / 5",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Катеты относятся как $3 : 4$, гипотенуза {{c}}. Найдите меньший катет.",
+        "hints": [],
+        "solution": "Тройка $3k, 4k, 5k$."
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите прямоугольные треугольники.",
+        "hints": [],
+        "solution": "Обратная теорема Пифагора.",
+        "options": ["6, 8, 10", "9, 12, 15", "7, 24, 25", "5, 6, 7", "2, 4, 5"]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Треугольник со сторонами 5, 6, 8 — какой?",
+        "hints": [],
+        "solution": "$25 + 36 < 64$.",
+        "options": ["тупоугольный", "прямоугольный", "остроугольный", "не существует"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "medium",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: стороны и вид треугольника.",
+        "hints": [],
+        "solution": "Сравните $c^2$ с $a^2 + b^2$.",
+        "options": ["3, 4, 5", "4, 5, 6", "2, 3, 4", "5, 5, 5"],
+        "matches": ["прямоугольный", "остроугольный", "тупоугольный", "равносторонний"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "medium",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Если $c^2 = a^2 + b^2$, то треугольник прямоугольный — это ___ теорема Пифагора.",
+        "hints": [],
+        "solution": "Обратная теорема.",
+        "accepted": ["обратная"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "medium",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию высоту равностороннего треугольника со стороной:",
+        "hints": [],
+        "solution": "≈1,73 < 3,46 < 5,2 < 8,66.",
+        "options": ["2", "4", "6", "10"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [0, 1, 2, 3]
+        },
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "a",
+          "expr": "k * (t == 0 ? 3 : (t == 1 ? 5 : (t == 2 ? 8 : 7)))"
+        },
+        {
+          "name": "b",
+          "expr": "k * (t == 0 ? 4 : (t == 1 ? 12 : (t == 2 ? 15 : 24)))"
+        },
+        {
+          "name": "c",
+          "expr": "k * (t == 0 ? 5 : (t == 1 ? 13 : (t == 2 ? 17 : 25)))"
+        }
+      ],
+      "answer": "c",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Комната имеет форму прямоугольника {{a}} м на {{b}} м. Найдите расстояние между противоположными углами.",
+        "hints": [],
+        "solution": "Пифагор."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [0, 1, 2, 3]
+        },
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "a",
+          "expr": "k * (t == 0 ? 3 : (t == 1 ? 5 : (t == 2 ? 8 : 7)))"
+        },
+        {
+          "name": "b",
+          "expr": "k * (t == 0 ? 4 : (t == 1 ? 12 : (t == 2 ? 15 : 24)))"
+        },
+        {
+          "name": "c",
+          "expr": "k * (t == 0 ? 5 : (t == 1 ? 13 : (t == 2 ? 17 : 25)))"
+        }
+      ],
+      "answer": "b",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Высота равнобедренной трапеции, если основания $2 \\cdot {{a}} + 4$ и 4, боковая {{c}}.",
+        "hints": [],
+        "solution": "Проекция боковой равна {{a}}."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Квадрат гипотенузы 50, катеты равны. Чему равен катет?",
+        "hints": [],
+        "solution": "$2a^2 = 50$.",
+        "options": ["5", "25", "$5\\sqrt{2}$", "10"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [0, 1, 2, 3]
+        },
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "a",
+          "expr": "k * (t == 0 ? 3 : (t == 1 ? 5 : (t == 2 ? 8 : 7)))"
+        },
+        {
+          "name": "b",
+          "expr": "k * (t == 0 ? 4 : (t == 1 ? 12 : (t == 2 ? 15 : 24)))"
+        },
+        {
+          "name": "c",
+          "expr": "k * (t == 0 ? 5 : (t == 1 ? 13 : (t == 2 ? 17 : 25)))"
+        }
+      ],
+      "answer": "b",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Из точки к прямой проведены перпендикуляр {{a}} и наклонная {{c}}. Найдите проекцию наклонной.",
+        "hints": [],
+        "solution": "Пифагор."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "medium",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "sqrt(a^2 + b^2)",
+      "variables": ["a", "b"],
+      "range": [1, 9]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите гипотенузу через катеты $a$ и $b$.",
+        "hints": [],
+        "solution": "Теорема Пифагора."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [0, 1, 2, 3]
+        },
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "a",
+          "expr": "k * (t == 0 ? 3 : (t == 1 ? 5 : (t == 2 ? 8 : 7)))"
+        },
+        {
+          "name": "b",
+          "expr": "k * (t == 0 ? 4 : (t == 1 ? 12 : (t == 2 ? 15 : 24)))"
+        },
+        {
+          "name": "c",
+          "expr": "k * (t == 0 ? 5 : (t == 1 ? 13 : (t == 2 ? 17 : 25)))"
+        }
+      ],
+      "answer": "a * b / c",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Высота прямоугольного треугольника к гипотенузе при катетах {{a}} и {{b}} (округлите до сотых).",
+        "hints": [],
+        "solution": "$h = \\dfrac{ab}{c}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [0, 1, 2, 3]
+        },
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "a",
+          "expr": "k * (t == 0 ? 3 : (t == 1 ? 5 : (t == 2 ? 8 : 7)))"
+        },
+        {
+          "name": "b",
+          "expr": "k * (t == 0 ? 4 : (t == 1 ? 12 : (t == 2 ? 15 : 24)))"
+        },
+        {
+          "name": "c",
+          "expr": "k * (t == 0 ? 5 : (t == 1 ? 13 : (t == 2 ? 17 : 25)))"
+        }
+      ],
+      "answer": "a^2 / c",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Катет {{a}}, проекция другого катета на гипотенузу — найдите проекцию катета {{a}} на гипотенузу {{c}} (до сотых).",
+        "hints": [],
+        "solution": "$a^2 = c \\cdot a_c$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [0, 1, 2, 3]
+        },
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "a",
+          "expr": "k * (t == 0 ? 3 : (t == 1 ? 5 : (t == 2 ? 8 : 7)))"
+        },
+        {
+          "name": "b",
+          "expr": "k * (t == 0 ? 4 : (t == 1 ? 12 : (t == 2 ? 15 : 24)))"
+        },
+        {
+          "name": "c",
+          "expr": "k * (t == 0 ? 5 : (t == 1 ? 13 : (t == 2 ? 17 : 25)))"
+        }
+      ],
+      "answer": "c / 2",
+      "tolerance": {},
+      "decimals": 1
+    },
+    "texts": {
+      "ru": {
+        "statement": "Медиана к гипотенузе при катетах {{a}} и {{b}}.",
+        "hints": [],
+        "solution": "Половина гипотенузы."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [0, 1, 2, 3]
+        },
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "a",
+          "expr": "k * (t == 0 ? 3 : (t == 1 ? 5 : (t == 2 ? 8 : 7)))"
+        },
+        {
+          "name": "b",
+          "expr": "k * (t == 0 ? 4 : (t == 1 ? 12 : (t == 2 ? 15 : 24)))"
+        },
+        {
+          "name": "c",
+          "expr": "k * (t == 0 ? 5 : (t == 1 ? 13 : (t == 2 ? 17 : 25)))"
+        }
+      ],
+      "answer": "2 * b",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сторона ромба {{c}}, одна диагональ $2 \\cdot {{a}}$. Найдите другую диагональ.",
+        "hints": [],
+        "solution": "Половины диагоналей — катеты."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "p",
+          "expr": "20 * k"
+        },
+        {
+          "name": "d",
+          "expr": "6 * k"
+        }
+      ],
+      "answer": "2 * sqrt((p / 4)^2 - (d / 2)^2)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Периметр ромба {{p}}, одна диагональ {{d}}. Найдите другую.",
+        "hints": [],
+        "solution": "Сторона $p/4$."
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения.",
+        "hints": [],
+        "solution": "Пифагор и его следствия.",
+        "options": [
+          "В тупоугольном треугольнике квадрат большей стороны больше суммы квадратов двух других",
+          "Диагональ квадрата в $\\sqrt{2}$ раз больше стороны",
+          "Высота равностороннего треугольника $\\dfrac{a\\sqrt{3}}{2}$",
+          "Гипотенуза равна сумме катетов",
+          "В остроугольном $c^2 > a^2 + b^2$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Две стороны прямоугольного треугольника 3 и 4. Чему может быть равна третья?",
+        "hints": [],
+        "solution": "4 может быть катетом или гипотенузой.",
+        "options": ["5 или $\\sqrt{7}$", "только 5", "только $\\sqrt{7}$", "7"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: катеты 6 и 8 — величина.",
+        "hints": [],
+        "solution": "Формулы.",
+        "options": ["гипотенуза", "медиана к гипотенузе", "высота к гипотенузе", "площадь"],
+        "matches": ["10", "5", "4,8", "24"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Высота прямоугольного треугольника, проведённая к гипотенузе, равна произведению катетов, делённому на ___.",
+        "hints": [],
+        "solution": "$h = ab/c$.",
+        "accepted": ["гипотенузу"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию высоту к гипотенузе при катетах:",
+        "hints": [],
+        "solution": "2,4 < 4,6 < 4,8 < 7,1.",
+        "options": ["3 и 4", "5 и 12", "6 и 8", "8 и 15"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [0, 1, 2, 3]
+        },
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "a",
+          "expr": "k * (t == 0 ? 3 : (t == 1 ? 5 : (t == 2 ? 8 : 7)))"
+        },
+        {
+          "name": "b",
+          "expr": "k * (t == 0 ? 4 : (t == 1 ? 12 : (t == 2 ? 15 : 24)))"
+        },
+        {
+          "name": "c",
+          "expr": "k * (t == 0 ? 5 : (t == 1 ? 13 : (t == 2 ? 17 : 25)))"
+        }
+      ],
+      "answer": "c",
+      "tolerance": {},
+      "unit": "км"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Корабль прошёл {{a}} км на север и {{b}} км на восток. На каком расстоянии он от начальной точки?",
+        "hints": [],
+        "solution": "Пифагор."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [0, 1, 2, 3]
+        },
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "a",
+          "expr": "k * (t == 0 ? 3 : (t == 1 ? 5 : (t == 2 ? 8 : 7)))"
+        },
+        {
+          "name": "b",
+          "expr": "k * (t == 0 ? 4 : (t == 1 ? 12 : (t == 2 ? 15 : 24)))"
+        },
+        {
+          "name": "c",
+          "expr": "k * (t == 0 ? 5 : (t == 1 ? 13 : (t == 2 ? 17 : 25)))"
+        }
+      ],
+      "answer": "a + b + c",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Две стороны прямоугольного треугольника {{a}} и {{c}} (гипотенуза). Найдите периметр.",
+        "hints": [],
+        "solution": "Найдите второй катет."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Высота, проведённая к гипотенузе, делит её на отрезки 4 и 9. Чему равна высота?",
+        "hints": [],
+        "solution": "$h^2 = 4 \\cdot 9$.",
+        "options": ["6", "13", "36", "5"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [1, 2, 4]
+        },
+        {
+          "name": "q",
+          "kind": "choice",
+          "values": [4, 8, 9]
+        }
+      ],
+      "constraints": [],
+      "answer": "sqrt(min(p, q) * (p + q))",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Высота к гипотенузе делит её на отрезки {{p}} и {{q}}. Найдите меньший катет (округлите до сотых).",
+        "hints": [],
+        "solution": "$a^2 = a_c \\cdot c$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "a * b / sqrt(a^2 + b^2)",
+      "variables": ["a", "b"],
+      "range": [1, 9]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите высоту к гипотенузе через катеты $a$, $b$.",
+        "hints": [],
+        "solution": "$h = ab/c$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [0, 1, 2, 3]
+        },
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "a",
+          "expr": "k * (t == 0 ? 3 : (t == 1 ? 5 : (t == 2 ? 8 : 7)))"
+        },
+        {
+          "name": "b",
+          "expr": "k * (t == 0 ? 4 : (t == 1 ? 12 : (t == 2 ? 15 : 24)))"
+        },
+        {
+          "name": "c",
+          "expr": "k * (t == 0 ? 5 : (t == 1 ? 13 : (t == 2 ? 17 : 25)))"
+        }
+      ],
+      "answer": "2 * a * b / c",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "В равнобедренном треугольнике боковая сторона {{c}}, основание $2 \\cdot {{a}}$. Найдите высоту к боковой стороне (до сотых).",
+        "hints": [],
+        "solution": "Площадь двумя способами: $a \\cdot b = \\dfrac{c \\cdot h}{2}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [5, 8, 12]
+        },
+        {
+          "name": "s",
+          "kind": "choice",
+          "values": [25, 32, 72]
+        }
+      ],
+      "constraints": [],
+      "answer": "(s^2 + a^2) / (2 * s)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "В прямоугольном треугольнике катет {{a}}, а сумма гипотенузы и другого катета {{s}}. Найдите гипотенузу.",
+        "hints": [],
+        "solution": "$c^2 - b^2 = a^2$, $(c - b)(c + b) = a^2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [3, 5]
+        },
+        {
+          "name": "q",
+          "kind": "choice",
+          "values": [4, 6]
+        },
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [5, 7]
+        }
+      ],
+      "constraints": [],
+      "answer": "sqrt(abs(p^2 + r^2 - q^2))",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Точка внутри прямоугольника удалена от трёх вершин на {{p}}, {{q}}, {{r}} (по порядку обхода, $q$ — до вершины между двумя другими). Найдите расстояние до четвёртой (до сотых).",
+        "hints": [],
+        "solution": "Британский флаг: $PA^2 + PC^2 = PB^2 + PD^2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [5, 7]
+        },
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [6, 8]
+        }
+      ],
+      "constraints": [],
+      "answer": "sqrt(4 * (m^2 + n^2) / 5)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Медианы прямоугольного треугольника, проведённые к катетам, равны {{m}} и {{n}}. Найдите гипотенузу (до сотых).",
+        "hints": [],
+        "solution": "$m^2 = a^2 + b^2/4$, $n^2 = b^2 + a^2/4$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [0, 1, 2, 3]
+        },
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "a",
+          "expr": "k * (t == 0 ? 3 : (t == 1 ? 5 : (t == 2 ? 8 : 7)))"
+        },
+        {
+          "name": "b",
+          "expr": "k * (t == 0 ? 4 : (t == 1 ? 12 : (t == 2 ? 15 : 24)))"
+        },
+        {
+          "name": "c",
+          "expr": "k * (t == 0 ? 5 : (t == 1 ? 13 : (t == 2 ? 17 : 25)))"
+        }
+      ],
+      "answer": "(a + b - c) / 2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите радиус окружности, вписанной в прямоугольный треугольник с катетами {{a}} и {{b}}.",
+        "hints": [],
+        "solution": "$r = \\dfrac{a + b - c}{2}$."
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения.",
+        "hints": [],
+        "solution": "Следствия теоремы Пифагора.",
+        "options": [
+          "Сумма квадратов диагоналей параллелограмма равна сумме квадратов всех сторон",
+          "Медиана к гипотенузе равна радиусу описанной окружности",
+          "$r = \\dfrac{a + b - c}{2}$ для прямоугольного треугольника",
+          "Высота к гипотенузе больше медианы",
+          "Сумма катетов меньше гипотенузы"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Можно ли из отрезков 1, 2 и $\\sqrt{5}$ составить прямоугольный треугольник?",
+        "hints": [],
+        "solution": "$1 + 4 = 5$.",
+        "options": ["Да", "Нет", "Только тупоугольный", "Нельзя составить треугольник"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "hard",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: катеты 5 и 12 — величина.",
+        "hints": [],
+        "solution": "Формулы.",
+        "options": [
+          "гипотенуза",
+          "радиус вписанной окружности",
+          "радиус описанной окружности",
+          "периметр"
+        ],
+        "matches": ["13", "2", "6,5", "30"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "hard",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Формула $c^2 = a^2 + b^2 - 2ab\\cos C$ называется теоремой ___.",
+        "hints": [],
+        "solution": "Обобщение теоремы Пифагора.",
+        "accepted": ["косинусов"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "hard",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию радиус вписанной окружности при катетах:",
+        "hints": [],
+        "solution": "1 < 2 < 3 < 6.",
+        "options": ["3 и 4", "5 и 12", "8 и 15", "20 и 21"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [0, 1, 2, 3]
+        },
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "a",
+          "expr": "k * (t == 0 ? 3 : (t == 1 ? 5 : (t == 2 ? 8 : 7)))"
+        },
+        {
+          "name": "b",
+          "expr": "k * (t == 0 ? 4 : (t == 1 ? 12 : (t == 2 ? 15 : 24)))"
+        },
+        {
+          "name": "c",
+          "expr": "k * (t == 0 ? 5 : (t == 1 ? 13 : (t == 2 ? 17 : 25)))"
+        }
+      ],
+      "answer": "b",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Отрезок касательной из точки на расстоянии {{c}} от центра окружности радиуса {{a}}.",
+        "hints": [],
+        "solution": "Пифагор."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [5, 13, 25]
+        }
+      ],
+      "constraints": [],
+      "answer": "c == 25 ? 2 : 1",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько пифагоровых троек с гипотенузой {{c}} (с точностью до порядка катетов)?",
+        "hints": [],
+        "solution": "Перебор: $25^2 = 7^2 + 24^2 = 15^2 + 20^2$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Диагональ куба с ребром 1 равна…",
+        "hints": [],
+        "solution": "Дважды Пифагор: $\\sqrt{1 + 1 + 1}$.",
+        "options": ["$\\sqrt{3}$", "$\\sqrt{2}$", "2", "3"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [2, 4]
+        },
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [2, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "sqrt(a^2 + b^2 + d^2)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите диагональ прямоугольного параллелепипеда с рёбрами {{a}}, {{b}}, {{d}} (до сотых).",
+        "hints": [],
+        "solution": "$d^2 = a^2 + b^2 + c^2$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "hard",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "(a + b - c) / 2",
+      "variables": ["a", "b", "c"],
+      "range": [1, 9]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите радиус вписанной окружности прямоугольного треугольника через катеты $a$, $b$ и гипотенузу $c$.",
+        "hints": [],
+        "solution": "Формула."
+      }
+    }
+  }
+]
