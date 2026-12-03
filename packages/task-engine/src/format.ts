@@ -75,7 +75,8 @@ function withMathValue(out: string, v: number, next: string | undefined): string
     const prev = head[head.length - 1];
     if ((last === '+' || last === '-') && prev !== '+' && prev !== '-') {
       // A unary minus (at the start, after `=`, an opening bracket…) simply cancels.
-      if (last === '-' && (prev === undefined || /[=(\[{,;:<>$]/.test(prev))) return head + (head.length < trimmed.length - 1 ? ' ' : '') + s.slice(1);
+      if (last === '-' && (prev === undefined || /[=(\[{,;:<>$]/.test(prev)))
+        return head + (head.length < trimmed.length - 1 ? ' ' : '') + s.slice(1);
       return `${trimmed.slice(0, -1)}${last === '+' ? '-' : '+'}${gap}${s.slice(1)}`;
     }
   }

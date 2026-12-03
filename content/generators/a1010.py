@@ -11,7 +11,7 @@ def cubic():
 def deriv():
     """Graph of f'(x) = (x - a)(x - b)."""
     return {"kind": "plot", "x": [-4, 5], "y": [-7, 7],
-            "functions": [{"expr": '(x - a) * (x - b)', "label": "$y = f'(x)$"}], "axes": {"x": 'x', "y": 'y'}}
+            "functions": [{"expr": '(x - a) * (x - b)', "label": "y = f′(x)"}], "axes": {"x": 'x', "y": 'y'}}
 
 
 T = []

@@ -544,8 +544,9 @@ function plotPrims(
 ): Prim[] {
   const [x0, x1] = [n(spec.x[0]), n(spec.x[1])];
   if (!(x1 > x0)) throw new FigureError('empty x range');
-  const curves: Pt[][] = [];
-  for (const f of spec.functions) {
+  // Each piece remembers its function, so the curve and its label share a colour.
+  const curves: { fi: number; pts: Pt[] }[] = [];
+  spec.functions.forEach((f, fi) => {
     let cur: Pt[] = [];
     for (let i = 0; i <= 240; i++) {
       const x = x0 + ((x1 - x0) * i) / 240;
@@ -557,19 +558,19 @@ function plotPrims(
       }
       if (Number.isFinite(y)) cur.push([x, y]);
       else if (cur.length) {
-        curves.push(cur);
+        curves.push({ fi, pts: cur });
         cur = [];
       }
     }
-    if (cur.length) curves.push(cur);
-  }
+    if (cur.length) curves.push({ fi, pts: cur });
+  });
   const lines = spec.lines.map((l) => l.points.map(([a, b]) => [n(a), n(b)] as Pt));
   const points = spec.points.map((p) => [n(p.x), n(p.y)] as Pt);
   let y0: number;
   let y1: number;
   if (spec.y) [y0, y1] = [n(spec.y[0]), n(spec.y[1])];
   else {
-    const ys = [...curves.flat(), ...lines.flat(), ...points].map((p) => p[1]);
+    const ys = [...curves.flatMap((c) => c.pts), ...lines.flat(), ...points].map((p) => p[1]);
     y0 = Math.min(0, ...ys);
     y1 = Math.max(0, ...ys);
     const pad = (y1 - y0 || 1) * 0.1;
@@ -617,10 +618,10 @@ function plotPrims(
   curves.forEach((c) => {
     let piece: Pt[] = [];
     const flush = () => {
-      if (piece.length > 1) out.push({ t: 'poly', pts: piece.map(P), tone: tones[0] });
+      if (piece.length > 1) out.push({ t: 'poly', pts: piece.map(P), tone: tones[c.fi % 3] });
       piece = [];
     };
-    for (const p of c) {
+    for (const p of c.pts) {
       if (p[1] >= y0 && p[1] <= y1) piece.push(p);
       else flush();
     }

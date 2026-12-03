@@ -11,7 +11,7 @@ def wave(expr='A * sin(x) + c'):
 def two():
     """sin x and cos x together."""
     return {"kind": "plot", "x": [-7, 7], "y": [-2, 2],
-            "functions": [{"expr": 'sin(x)', "label": '$\\sin x$'}, {"expr": 'cos(x)', "label": '$\\cos x$'}],
+            "functions": [{"expr": 'sin(x)', "label": 'sin x'}, {"expr": 'cos(x)', "label": 'cos x'}],
             "axes": {"x": 'x', "y": 'y'}}
 
 

@@ -44,6 +44,28 @@ describe('figures', () => {
     ).toThrow(FigureError);
   });
 
+  it('each plotted function keeps the colour of its label', () => {
+    const s = buildFigure(
+      figureSchema.parse({
+        kind: 'plot',
+        x: [-3, 3],
+        y: [-3, 3],
+        functions: [
+          { expr: 'x', label: 'f' },
+          { expr: '-x', label: 'g' },
+        ],
+      }),
+      {},
+      'ru',
+    ).prims;
+    const curves = s.filter((p) => p.t === 'poly').map((p) => (p as { tone: string }).tone);
+    const labels = s
+      .filter((p) => p.t === 'text' && ['f', 'g'].includes((p as { s: string }).s))
+      .map((p) => (p as { tone: string }).tone);
+    expect(curves).toEqual(labels);
+    expect(new Set(curves).size).toBe(2);
+  });
+
   it('quadrilaterals, circles, plots and physics drawings build', () => {
     const specs = [
       { kind: 'quad', shape: 'trapezoid', a: 10, top: 6, h: 4, height: true, labels: { h: 'h' } },
