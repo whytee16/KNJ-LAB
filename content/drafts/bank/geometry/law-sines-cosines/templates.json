@@ -1,0 +1,1487 @@
+[
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [0, 1, 2, 3]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "b",
+          "expr": "t == 0 ? 3 : (t == 1 ? 5 : (t == 2 ? 3 : 7))"
+        },
+        {
+          "name": "c",
+          "expr": "t == 0 ? 8 : (t == 1 ? 8 : (t == 2 ? 5 : 8))"
+        },
+        {
+          "name": "u",
+          "expr": "t == 0 ? 60 : (t == 1 ? 60 : (t == 2 ? 120 : 120))"
+        },
+        {
+          "name": "a",
+          "expr": "t == 0 ? 7 : (t == 1 ? 7 : (t == 2 ? 7 : 13))"
+        }
+      ],
+      "figure": {
+        "kind": "triangle",
+        "a": "a",
+        "b": "b",
+        "c": "c",
+        "labels": {
+          "a": "?",
+          "b": "{{b}}",
+          "c": "{{c}}",
+          "A": "{{u}}°"
+        },
+        "vertices": ["A", "B", "C"]
+      },
+      "answer": "a",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "В треугольнике $AB = {{c}}$, $AC = {{b}}$, $\\angle A = {{u}}°$ (см. рисунок). Найдите $BC$.",
+        "hints": [],
+        "solution": "$a^2 = b^2 + c^2 - 2bc\\cos A$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [3, 5, 6]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [4, 7, 8]
+        }
+      ],
+      "constraints": [],
+      "answer": "b^2 + c^2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите $a^2$, если $b = {{b}}$, $c = {{c}}$, $\\angle A = 90°$.",
+        "hints": [],
+        "solution": "При 90° косинус 0 — теорема Пифагора."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [3, 5, 7]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * a",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сторона $a = {{a}}$, $\\angle A = 30°$. Найдите диаметр описанной окружности.",
+        "hints": [],
+        "solution": "$\\dfrac{a}{\\sin A} = 2R$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [6, 10, 14]
+        }
+      ],
+      "constraints": [],
+      "answer": "a / 2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите радиус описанной окружности, если $a = {{a}}$, $\\angle A = 90°$.",
+        "hints": [],
+        "solution": "$2R = a / \\sin 90°$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "-0.5",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Вычислите $\\cos 120°$.",
+        "hints": [],
+        "solution": "$\\cos(180° - 60°) = -\\cos 60°$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Теорема косинусов: $a^2 = \\ldots$",
+        "hints": [],
+        "solution": "Формулировка.",
+        "options": [
+          "$b^2 + c^2 - 2bc\\cos A$",
+          "$b^2 + c^2 + 2bc\\cos A$",
+          "$b^2 - c^2$",
+          "$b^2 + c^2$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Теорема синусов: $\\dfrac{a}{\\sin A} = \\ldots$",
+        "hints": [],
+        "solution": "Формулировка.",
+        "options": ["$2R$", "$R$", "$\\dfrac{b}{\\cos B}$", "$S$"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Стороны треугольника пропорциональны ___ противолежащих углов.",
+        "hints": [],
+        "solution": "Теорема синусов.",
+        "accepted": ["синусам"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "easy",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: угол и косинус.",
+        "hints": [],
+        "solution": "Значения.",
+        "options": ["60°", "90°", "120°", "180°"],
+        "matches": ["0,5", "0", "−0,5", "−1"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения.",
+        "hints": [],
+        "solution": "Теоремы.",
+        "options": [
+          "Теорема Пифагора — частный случай теоремы косинусов",
+          "Против большей стороны лежит больший угол",
+          "$\\dfrac{a}{\\sin A} = \\dfrac{b}{\\sin B}$",
+          "$\\cos A > 0$ для тупого $A$",
+          "$a = b \\sin A$ всегда"
+        ]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "easy",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию $\\cos$ углов.",
+        "hints": [],
+        "solution": "−0,87 < −0,5 < 0 < 0,5.",
+        "options": ["150°", "120°", "90°", "60°"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [3, 4, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * a",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "В треугольнике $\\angle A = 30°$, $\\angle B = 90°$, $BC = {{a}}$. Найдите $AC$.",
+        "hints": [],
+        "solution": "По теореме синусов или свойству катета."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Каков знак косинуса тупого угла?",
+        "hints": [],
+        "solution": "II четверть.",
+        "options": ["отрицательный", "положительный", "ноль", "любой"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Если $a^2 > b^2 + c^2$, то угол $A$ — ___.",
+        "hints": [],
+        "solution": "Следствие теоремы косинусов.",
+        "accepted": ["тупой"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "0.5",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите $\\sin 150°$.",
+        "hints": [],
+        "solution": "$\\sin(180° - 30°) = \\sin 30°$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [5, 6, 7]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [6, 8]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [7, 9]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "triangle",
+        "a": "a",
+        "b": "b",
+        "c": "c",
+        "labels": {
+          "a": "{{a}}",
+          "b": "{{b}}",
+          "c": "{{c}}",
+          "A": "?"
+        },
+        "vertices": ["A", "B", "C"]
+      },
+      "answer": "(b^2 + c^2 - a^2) / (2 * b * c)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Стороны треугольника {{a}}, {{b}}, {{c}} (см. рисунок). Найдите косинус угла, противолежащего стороне {{a}} (до сотых).",
+        "hints": [],
+        "solution": "$\\cos A = \\dfrac{b^2 + c^2 - a^2}{2bc}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 4, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "a * sqrt(2)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "В треугольнике $a = {{a}}$, $\\angle A = 30°$, $\\angle B = 45°$. Найдите $b$ (до сотых).",
+        "hints": [],
+        "solution": "$b = a \\dfrac{\\sin 45°}{\\sin 30°}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [0, 1]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "b",
+          "expr": "t == 0 ? 3 : 5"
+        },
+        {
+          "name": "c",
+          "expr": "8"
+        },
+        {
+          "name": "a",
+          "expr": "7"
+        }
+      ],
+      "answer": "a",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Две стороны треугольника {{b}} и {{c}}, угол между ними 60°. Найдите третью сторону.",
+        "hints": [],
+        "solution": "Теорема косинусов."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [0, 1]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "b",
+          "expr": "t == 0 ? 3 : 7"
+        },
+        {
+          "name": "c",
+          "expr": "t == 0 ? 5 : 8"
+        },
+        {
+          "name": "a",
+          "expr": "t == 0 ? 7 : 13"
+        }
+      ],
+      "answer": "a",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Две стороны {{b}} и {{c}}, угол между ними 120°. Найдите третью.",
+        "hints": [],
+        "solution": "$a^2 = b^2 + c^2 + bc$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [3, 5, 8]
+        }
+      ],
+      "constraints": [],
+      "answer": "r",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Радиус описанной окружности {{r}}, $\\angle A = 30°$. Найдите сторону $a$.",
+        "hints": [],
+        "solution": "$a = 2R\\sin A$."
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите остроугольные треугольники.",
+        "hints": [],
+        "solution": "Сравните квадрат большей стороны с суммой квадратов.",
+        "options": ["5, 6, 7", "6, 6, 6", "7, 8, 9", "3, 4, 6", "2, 3, 4"]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Треугольник со сторонами 2, 3, 4 —",
+        "hints": [],
+        "solution": "$16 > 4 + 9$.",
+        "options": ["тупоугольный", "остроугольный", "прямоугольный", "не существует"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "medium",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: стороны и вид треугольника.",
+        "hints": [],
+        "solution": "Теорема косинусов.",
+        "options": ["3, 4, 5", "4, 5, 6", "4, 5, 7", "5, 5, 5"],
+        "matches": ["прямоугольный", "остроугольный", "тупоугольный", "равносторонний"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "medium",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Отношение стороны треугольника к синусу противолежащего угла равно ___ описанной окружности.",
+        "hints": [],
+        "solution": "Теорема синусов.",
+        "accepted": ["диаметру"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "medium",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию третью сторону треугольника со сторонами 5 и 8 при угле между ними:",
+        "hints": [],
+        "solution": "7 < 9,43 < 11,36: с ростом угла третья сторона растёт.",
+        "options": ["60°", "90°", "120°"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [60, 90, 120]
+        }
+      ],
+      "constraints": [],
+      "answer": "89 - 80 * cos(u * pi / 180)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Две стороны 5 и 8, угол между ними {{u}}°. Найдите квадрат третьей стороны.",
+        "hints": [],
+        "solution": "Теорема косинусов."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [40, 50]
+        },
+        {
+          "name": "w",
+          "kind": "choice",
+          "values": [60, 70]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [6, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "c / (2 * sin((180 - u - w) * pi / 180))",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "В треугольнике $\\angle A = {{u}}°$, $\\angle B = {{w}}°$, $c = {{c}}$. Найдите радиус описанной окружности (до сотых).",
+        "hints": [],
+        "solution": "$2R = c / \\sin C$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Что можно найти по двум сторонам и углу между ними?",
+        "hints": [],
+        "solution": "Теорема косинусов.",
+        "options": ["третью сторону", "только площадь", "ничего", "только высоту"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [4, 6, 10]
+        },
+        {
+          "name": "s",
+          "kind": "choice",
+          "values": [0.6, 0.8]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * a * s",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "По теореме синусов: $a = {{a}}$, $\\sin A = 0{,}5$, $\\sin B = {{s}}$. Найдите $b$.",
+        "hints": [],
+        "solution": "$b = a \\dfrac{\\sin B}{\\sin A}$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "medium",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "(b^2 + c^2 - a^2) / (2 * b * c)",
+      "variables": ["a", "b", "c"],
+      "range": [3, 6]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите $\\cos A$ через стороны $a$, $b$, $c$.",
+        "hints": [],
+        "solution": "Из теоремы косинусов."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [3, 5, 8]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [5, 7, 8]
+        }
+      ],
+      "constraints": [],
+      "answer": "sqrt(a^2 + b^2 - a * b)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Стороны параллелограмма {{a}} и {{b}}, угол 60°. Найдите меньшую диагональ (до сотых).",
+        "hints": [],
+        "solution": "Теорема косинусов."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [3, 5, 8]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [5, 7, 8]
+        }
+      ],
+      "constraints": [],
+      "answer": "sqrt(a^2 + b^2 + a * b)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Стороны параллелограмма {{a}} и {{b}}, угол 60°. Найдите большую диагональ (до сотых).",
+        "hints": [],
+        "solution": "Угол 120°."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [6, 8, 10]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [5, 7]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [7, 9]
+        }
+      ],
+      "constraints": ["b + c > a"],
+      "answer": "sqrt(2 * b^2 + 2 * c^2 - a^2) / 2",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Стороны треугольника {{a}}, {{b}}, {{c}}. Найдите медиану к стороне {{a}} (до сотых).",
+        "hints": [],
+        "solution": "$m_a = \\dfrac{1}{2}\\sqrt{2b^2 + 2c^2 - a^2}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [0, 1]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "b",
+          "expr": "t == 0 ? 3 : 5"
+        },
+        {
+          "name": "c",
+          "expr": "8"
+        },
+        {
+          "name": "a",
+          "expr": "7"
+        }
+      ],
+      "answer": "a / sqrt(3)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Две стороны треугольника {{b}} и {{c}}, угол между ними 60°. Найдите радиус описанной окружности (до сотых).",
+        "hints": [],
+        "solution": "$2R = a / \\sin 60°$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [3, 4]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [5, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "60",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите угол $C$ (в градусах), если $a = {{a}}$, $b = {{b}}$, $c^2 = a^2 + b^2 - ab$.",
+        "hints": [],
+        "solution": "$\\cos C = 1/2$."
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения.",
+        "hints": [],
+        "solution": "Решение треугольников.",
+        "options": [
+          "По трём сторонам можно найти все углы",
+          "По двум углам и стороне можно найти остальные стороны",
+          "По двум сторонам и углу между ними треугольник определён однозначно",
+          "По трём углам можно найти стороны",
+          "По двум сторонам и углу не между ними всегда один треугольник"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "В треугольнике $a = 7$, $b = 8$, $c = 5$. Какой угол равен 60°?",
+        "hints": [],
+        "solution": "$\\cos A = (64 + 25 - 49)/80 = 0{,}5$.",
+        "options": ["$\\angle A$", "$\\angle B$", "$\\angle C$", "никакой"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: величина и формула.",
+        "hints": [],
+        "solution": "Формулы.",
+        "options": ["$a^2$", "$2R$", "$m_a^2$", "$\\cos A$"],
+        "matches": [
+          "$b^2 + c^2 - 2bc\\cos A$",
+          "$a / \\sin A$",
+          "$\\dfrac{2b^2 + 2c^2 - a^2}{4}$",
+          "$\\dfrac{b^2 + c^2 - a^2}{2bc}$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Нахождение неизвестных сторон и углов треугольника по известным называется ___ треугольника.",
+        "hints": [],
+        "solution": "Термин.",
+        "accepted": ["решением"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию меньшую диагональ параллелограмма со сторонами 5 и 8 при остром угле:",
+        "hints": [],
+        "solution": "Меньшая диагональ растёт с углом.",
+        "options": ["30°", "45°", "60°", "90°"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [3, 5]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [4, 6, 7]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * (a^2 + b^2)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сумма квадратов диагоналей параллелограмма со сторонами {{a}} и {{b}}.",
+        "hints": [],
+        "solution": "Следствие теоремы косинусов."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [0, 1]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "b",
+          "expr": "t == 0 ? 3 : 5"
+        },
+        {
+          "name": "c",
+          "expr": "8"
+        },
+        {
+          "name": "a",
+          "expr": "7"
+        }
+      ],
+      "answer": "a",
+      "tolerance": {},
+      "unit": "км"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расстояние между кораблями, вышедшими из порта под углом 60°, после того как они прошли {{b}} и {{c}} км.",
+        "hints": [],
+        "solution": "Теорема косинусов."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько треугольников можно построить по $a = 4$, $b = 5$, $\\angle A = 30°$?",
+        "hints": [],
+        "solution": "$b\\sin A = 2{,}5 < a < b$ — неоднозначный случай.",
+        "options": ["2", "1", "0", "бесконечно много"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "45",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите $\\angle B$ (острый, в градусах), если $a = {{a}}$, $\\angle A = 30°$, $b = {{a}}\\sqrt{2}$.",
+        "hints": [],
+        "solution": "$\\sin B = \\sqrt{2} \\cdot \\dfrac{1}{2}$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "sqrt(2 * b^2 + 2 * c^2 - a^2) / 2",
+      "variables": ["a", "b", "c"],
+      "range": [3, 6]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите медиану $m_a$ через стороны $a$, $b$, $c$.",
+        "hints": [],
+        "solution": "Формула медианы."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "65 / 8",
+      "tolerance": {},
+      "decimals": 3
+    },
+    "texts": {
+      "ru": {
+        "statement": "Стороны треугольника 13, 14, 15. Найдите радиус описанной окружности.",
+        "hints": [],
+        "solution": "$R = \\dfrac{abc}{4S}$, $S = 84$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [3, 4, 6]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [6, 12]
+        }
+      ],
+      "constraints": [],
+      "answer": "b * c / (b + c)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите биссектрису угла 120° в треугольнике со сторонами {{b}} и {{c}}, образующими этот угол (до сотых).",
+        "hints": [],
+        "solution": "$l = \\dfrac{2bc\\cos 60°}{b + c}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "7 / sqrt(3)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "В треугольнике $a = 7$, $b = 8$, $c = 5$. Найдите радиус описанной окружности (до сотых).",
+        "hints": [],
+        "solution": "$\\angle A = 60°$, $2R = 7 / \\sin 60°$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [5, 6]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [7, 8]
+        },
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [4, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "sqrt(2 * b^2 + 2 * c^2 - 4 * m^2)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Две стороны треугольника {{b}} и {{c}}, медиана к третьей {{m}}. Найдите третью сторону (до сотых).",
+        "hints": [],
+        "solution": "Из формулы медианы."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "120",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Стороны треугольника $a$, $b$, $c$ связаны равенством $c^2 = a^2 + b^2 + ab$. Найдите наибольший угол (в градусах).",
+        "hints": [],
+        "solution": "$\\cos C = -\\dfrac{1}{2}$."
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения.",
+        "hints": [],
+        "solution": "Метрические соотношения.",
+        "options": [
+          "$abc = 4RS$",
+          "$S = \\dfrac{1}{2}ab\\sin C$",
+          "Сумма квадратов медиан равна $\\dfrac{3}{4}$ суммы квадратов сторон",
+          "$R = \\dfrac{S}{abc}$",
+          "Медиана равна полусумме сторон"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "В треугольнике $\\sin A : \\sin B : \\sin C = 3 : 4 : 5$. Какой это треугольник?",
+        "hints": [],
+        "solution": "Стороны относятся как 3 : 4 : 5.",
+        "options": ["прямоугольный", "тупоугольный", "остроугольный", "равносторонний"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "hard",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: стороны и наибольший угол.",
+        "hints": [],
+        "solution": "Теорема косинусов.",
+        "options": ["3, 5, 7", "3, 4, 5", "5, 5, 5"],
+        "matches": ["120°", "90°", "60°"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "hard",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Формула $R = \\dfrac{abc}{4S}$ связывает радиус описанной окружности, стороны и ___ треугольника.",
+        "hints": [],
+        "solution": "Формула.",
+        "accepted": ["площадь"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "hard",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию радиус описанной окружности для стороны 6 и противолежащего угла:",
+        "hints": [],
+        "solution": "3 < 3,46 < 4,24 < 6.",
+        "options": ["90°", "60°", "45°", "30°"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [3, 6]
+        },
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [3, 6]
+        },
+        {
+          "name": "l",
+          "kind": "choice",
+          "values": [3, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "4 * (m^2 + n^2 + l^2) / 3",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Медианы треугольника {{m}}, {{n}}, {{l}}. Найдите сумму квадратов сторон.",
+        "hints": [],
+        "solution": "$m_a^2 + m_b^2 + m_c^2 = \\dfrac{3}{4}(a^2 + b^2 + c^2)$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [4, 6]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [5, 8]
+        },
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [30, 60, 120, 150]
+        }
+      ],
+      "constraints": [],
+      "answer": "b * c * sin(u * pi / 180) / 2",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Две стороны треугольника {{b}} и {{c}}, угол между ними {{u}}°. Найдите площадь (до сотых).",
+        "hints": [],
+        "solution": "$S = \\dfrac{1}{2}bc\\sin A$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Можно ли по трём углам найти стороны треугольника?",
+        "hints": [],
+        "solution": "Подобные треугольники имеют равные углы.",
+        "options": ["Нет, только их отношение", "Да", "Только для прямоугольного", "Только радиус"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [0, 1]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "b",
+          "expr": "t == 0 ? 3 : 5"
+        },
+        {
+          "name": "c",
+          "expr": "8"
+        },
+        {
+          "name": "a",
+          "expr": "7"
+        }
+      ],
+      "answer": "b * c * sqrt(3) / (2 * a)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Две стороны {{b}} и {{c}}, угол между ними 60°. Найдите высоту к третьей стороне (до сотых).",
+        "hints": [],
+        "solution": "$h = 2S/a$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "hard",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "b * c * s / 2",
+      "variables": ["b", "c", "s"],
+      "range": [1, 9]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите площадь треугольника через стороны $b$, $c$ и синус угла между ними $s$.",
+        "hints": [],
+        "solution": "$S = \\dfrac{1}{2}bc\\sin A$."
+      }
+    }
+  }
+]
