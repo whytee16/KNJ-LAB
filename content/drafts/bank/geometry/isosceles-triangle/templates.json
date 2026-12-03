@@ -1,0 +1,1451 @@
+[
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "s",
+          "kind": "choice",
+          "values": [5, 6, 8, 10]
+        },
+        {
+          "name": "q",
+          "kind": "choice",
+          "values": [4, 6, 8]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "triangle",
+        "a": "s",
+        "b": "q",
+        "c": "s",
+        "labels": {
+          "b": "{{q}}",
+          "c": "{{s}}"
+        },
+        "vertices": ["A", "B", "C"]
+      },
+      "answer": "s",
+      "tolerance": {},
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Равнобедренный треугольник $ABC$ с основанием $AC$: $AB = {{s}}$ см. Найдите $BC$.",
+        "hints": [],
+        "solution": "Боковые стороны равны."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "s",
+          "kind": "choice",
+          "values": [5, 6, 8, 10]
+        },
+        {
+          "name": "q",
+          "kind": "choice",
+          "values": [4, 6, 8]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "triangle",
+        "a": "s",
+        "b": "q",
+        "c": "s",
+        "labels": {
+          "a": "{{s}}",
+          "b": "{{q}}",
+          "c": "{{s}}"
+        },
+        "vertices": ["A", "B", "C"]
+      },
+      "answer": "2 * s + q",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите периметр равнобедренного треугольника с боковой стороной {{s}} и основанием {{q}} (см. рисунок).",
+        "hints": [],
+        "solution": "$P = 2a + b$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [40, 55, 70, 75]
+        }
+      ],
+      "constraints": [],
+      "answer": "u",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "В равнобедренном треугольнике угол при основании {{u}}°. Найдите второй угол при основании.",
+        "hints": [],
+        "solution": "Углы при основании равны."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [12, 18, 27, 30]
+        }
+      ],
+      "constraints": [],
+      "answer": "p / 3",
+      "tolerance": {},
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Периметр равностороннего треугольника {{p}} см. Найдите его сторону.",
+        "hints": [],
+        "solution": "Все стороны равны."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "s",
+          "kind": "choice",
+          "values": [5, 6, 8, 10]
+        },
+        {
+          "name": "q",
+          "kind": "choice",
+          "values": [4, 6, 8]
+        }
+      ],
+      "constraints": [],
+      "answer": "q / 2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Медиана $BM$ равнобедренного треугольника $ABC$ проведена к основанию $AC = {{q}}$. Найдите $AM$.",
+        "hints": [],
+        "solution": "Медиана делит основание пополам."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Какой треугольник называется равнобедренным?",
+        "hints": [],
+        "solution": "Определение.",
+        "options": [
+          "У которого две стороны равны",
+          "У которого все углы острые",
+          "У которого есть прямой угол",
+          "У которого все стороны разные"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Чему равен каждый угол равностороннего треугольника?",
+        "hints": [],
+        "solution": "$180° / 3$.",
+        "options": ["60°", "90°", "45°", "30°"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "В равнобедренном треугольнике медиана, проведённая к основанию, является также биссектрисой и ___.",
+        "hints": [],
+        "solution": "Свойство.",
+        "accepted": ["высотой", "высота"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "easy",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: отрезок и определение.",
+        "hints": [],
+        "solution": "Термины.",
+        "options": ["Медиана", "Биссектриса", "Высота", "Основание"],
+        "matches": [
+          "соединяет вершину с серединой стороны",
+          "делит угол пополам",
+          "перпендикуляр из вершины к прямой стороны",
+          "сторона, не являющаяся боковой"
+        ]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные свойства равнобедренного треугольника.",
+        "hints": [],
+        "solution": "Свойства.",
+        "options": [
+          "Углы при основании равны",
+          "Медиана к основанию — высота",
+          "Медиана к основанию — биссектриса",
+          "Все углы равны",
+          "Основание всегда больше боковой стороны"
+        ]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "easy",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию периметры равнобедренных треугольников (боковая; основание).",
+        "hints": [],
+        "solution": "8 < 11 < 16 < 18.",
+        "options": ["3; 2", "4; 3", "5; 6", "7; 4"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [40, 60, 80, 100, 120]
+        }
+      ],
+      "constraints": [],
+      "answer": "u / 2",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Высота $BH$ равнобедренного треугольника $ABC$ проведена к основанию, $\\angle ABC = {{u}}°$. Найдите $\\angle ABH$.",
+        "hints": [],
+        "solution": "Высота к основанию — биссектриса."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько осей симметрии у равностороннего треугольника?",
+        "hints": [],
+        "solution": "Каждая медиана лежит на оси симметрии.",
+        "options": ["3", "1", "0", "6"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Треугольник, у которого все стороны равны, называется ___.",
+        "hints": [],
+        "solution": "Определение.",
+        "accepted": ["равносторонним", "равносторонний", "правильным"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [4, 7, 9, 12]
+        }
+      ],
+      "constraints": [],
+      "answer": "3 * a",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сторона равностороннего треугольника {{a}}. Найдите периметр.",
+        "hints": [],
+        "solution": "$P = 3a$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [5, 7, 9]
+        },
+        {
+          "name": "q",
+          "kind": "choice",
+          "values": [4, 6, 8]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "p",
+          "expr": "2 * a + q"
+        }
+      ],
+      "answer": "(p - q) / 2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Периметр равнобедренного треугольника {{p}}, основание {{q}}. Найдите боковую сторону.",
+        "hints": [],
+        "solution": "$2a = P - b$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "s",
+          "kind": "choice",
+          "values": [5, 7, 9]
+        },
+        {
+          "name": "q",
+          "kind": "choice",
+          "values": [4, 6, 8]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "p",
+          "expr": "2 * s + q"
+        }
+      ],
+      "answer": "p - 2 * s",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Периметр равнобедренного треугольника {{p}}, боковая сторона {{s}}. Найдите основание.",
+        "hints": [],
+        "solution": "$b = P - 2a$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [20, 40, 50, 80, 100, 120]
+        }
+      ],
+      "constraints": [],
+      "answer": "(180 - u) / 2",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Угол при вершине равнобедренного треугольника {{u}}°. Найдите угол при основании.",
+        "hints": [],
+        "solution": "$\\dfrac{180° - {{u}}°}{2}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [30, 40, 55, 70, 75]
+        }
+      ],
+      "constraints": [],
+      "answer": "180 - 2 * u",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Угол при основании равнобедренного треугольника {{u}}°. Найдите угол при вершине.",
+        "hints": [],
+        "solution": "$180° - 2 \\cdot {{u}}°$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [6, 8, 10]
+        },
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [2, 3]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "p",
+          "expr": "3 * a - d"
+        }
+      ],
+      "answer": "(p - 2 * d) / 3",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Основание равнобедренного треугольника на {{d}} меньше боковой стороны, периметр {{p}}. Найдите основание.",
+        "hints": [],
+        "solution": "$a + a + (a - {{d}}) = {{p}}$."
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения.",
+        "hints": [],
+        "solution": "Свойства и признаки.",
+        "options": [
+          "Равносторонний треугольник является равнобедренным",
+          "В равнобедренном треугольнике биссектриса угла при вершине — медиана",
+          "Если два угла треугольника равны, он равнобедренный",
+          "Любой равнобедренный треугольник равносторонний",
+          "Высота к боковой стороне всегда является медианой"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "В треугольнике $\\angle A = \\angle C = 50°$. Какие стороны равны?",
+        "hints": [],
+        "solution": "Против равных углов — равные стороны.",
+        "options": ["$AB = BC$", "$AB = AC$", "$AC = BC$", "никакие"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "medium",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: угол при вершине и угол при основании.",
+        "hints": [],
+        "solution": "$(180° - x)/2$.",
+        "options": ["20°", "60°", "90°", "120°"],
+        "matches": ["80°", "60°", "45°", "30°"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "medium",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Если в треугольнике два угла равны, то он ___.",
+        "hints": [],
+        "solution": "Признак равнобедренного треугольника.",
+        "accepted": ["равнобедренный"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "medium",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию угол при основании, если угол при вершине:",
+        "hints": [],
+        "solution": "10° < 30° < 60° < 80°.",
+        "options": ["160°", "120°", "60°", "20°"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [3, 4, 5]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [7, 8, 9]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * max(a, b) + min(a, b)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Одна сторона равнобедренного треугольника {{a}}, другая {{b}}. Найдите периметр (боковая сторона больше основания).",
+        "hints": [],
+        "solution": "Боковые — большая из сторон."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [4, 5, 6]
+        },
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [20, 24, 30]
+        }
+      ],
+      "constraints": [],
+      "answer": "p / 2 + m",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Медиана $BM$ равнобедренного треугольника $ABC$ (основание $AC$) равна {{m}}, периметр $\\triangle ABC$ равен {{p}}. Найдите периметр $\\triangle ABM$.",
+        "hints": [],
+        "solution": "$P_{ABM} = AB + AM + BM = \\dfrac{P}{2} + BM$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Может ли равнобедренный треугольник иметь стороны 2, 2 и 5?",
+        "hints": [],
+        "solution": "$2 + 2 < 5$.",
+        "options": ["Нет", "Да", "Только если основание 2", "Только как равносторонний"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [60, 100, 140]
+        }
+      ],
+      "constraints": [],
+      "answer": "u / 2",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Внешний угол при вершине равнобедренного треугольника {{u}}°. Найдите угол при основании.",
+        "hints": [],
+        "solution": "Внешний угол равен сумме двух несмежных — двух углов при основании."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "medium",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "(180 - x) / 2",
+      "variables": ["x"],
+      "range": [1, 179]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите угол при основании равнобедренного треугольника через угол при вершине $x$ (в градусах).",
+        "hints": [],
+        "solution": "Сумма углов 180°."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [100, 110, 120, 140]
+        }
+      ],
+      "constraints": [],
+      "answer": "(180 - u) / 2",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "В равнобедренном треугольнике один угол {{u}}°. Найдите угол при основании (угол {{u}}° тупой).",
+        "hints": [],
+        "solution": "Тупой угол может быть только при вершине."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [7, 8, 9]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * max(a, b) + min(a, b)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Одна сторона равнобедренного треугольника {{a}}, другая {{b}}. Найдите периметр (одна из сторон не может быть боковой).",
+        "hints": [],
+        "solution": "Проверьте неравенство треугольника."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [20, 24, 30]
+        },
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [4, 5, 7]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "r",
+          "expr": "p / 2 + m"
+        }
+      ],
+      "answer": "r - p / 2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Периметр равнобедренного треугольника {{p}}, а периметр треугольника, отсекаемого медианой к основанию, {{r}}. Найдите медиану.",
+        "hints": [],
+        "solution": "$P_1 = P/2 + m$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [20, 35, 50]
+        }
+      ],
+      "constraints": [],
+      "answer": "90",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Точка $D$ на основании $AC$ равнобедренного треугольника $ABC$, $BD$ — биссектриса, $\\angle ABD = {{u}}°$. Найдите $\\angle BDC$.",
+        "hints": [],
+        "solution": "Биссектриса к основанию — высота."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [20, 36, 60]
+        }
+      ],
+      "constraints": [],
+      "answer": "180 - (180 - u) / 2 - (180 - u) / 4",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "В равнобедренном треугольнике $ABC$ ($AB = BC$) $\\angle B = {{u}}°$, $AD$ — биссектриса. Найдите $\\angle ADC$.",
+        "hints": [],
+        "solution": "Углы при основании $(180 - {{u}})/2$, половина — $(180 - {{u}})/4$."
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите признаки равнобедренного треугольника.",
+        "hints": [],
+        "solution": "Признаки.",
+        "options": [
+          "Два угла равны",
+          "Медиана совпадает с высотой",
+          "Биссектриса совпадает с медианой",
+          "Одна сторона больше другой",
+          "Есть прямой угол"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "В треугольнике медиана является высотой. Что можно сказать о треугольнике?",
+        "hints": [],
+        "solution": "Признак равнобедренного треугольника.",
+        "options": ["Он равнобедренный", "Он прямоугольный", "Он равносторонний", "Ничего"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: углы треугольника и его вид.",
+        "hints": [],
+        "solution": "Классификация.",
+        "options": ["50°, 50°, 80°", "60°, 60°, 60°", "30°, 60°, 90°", "45°, 45°, 90°"],
+        "matches": [
+          "равнобедренный",
+          "равносторонний",
+          "разносторонний прямоугольный",
+          "равнобедренный прямоугольный"
+        ]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Угол между боковой стороной и основанием равнобедренного треугольника не может быть ___ или прямым.",
+        "hints": [],
+        "solution": "Иначе сумма углов больше 180°.",
+        "accepted": ["тупым"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию периметры равнобедренных треугольников (боковая сторона; основание).",
+        "hints": [],
+        "solution": "7 < 11 < 12 < 19.",
+        "options": ["2; 3", "3; 5", "4; 4", "6; 7"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 3]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [3, 4, 5]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "p",
+          "expr": "b * (2 * k + 1)"
+        }
+      ],
+      "answer": "p / (2 * k + 1)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Боковая сторона равнобедренного треугольника в {{k}} раза больше основания, периметр {{p}}. Найдите основание.",
+        "hints": [],
+        "solution": "$b + 2{{k}}b = {{p}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [16, 24, 32]
+        },
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [3, 4, 6]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "r",
+          "expr": "p / 2 + h"
+        }
+      ],
+      "answer": "r - p / 2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "В равнобедренном треугольнике высота к основанию делит его на два треугольника с периметром {{r}} каждый. Периметр исходного {{p}}. Найдите высоту.",
+        "hints": [],
+        "solution": "$r = \\dfrac{p}{2} + h$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько осей симметрии у равнобедренного (не равностороннего) треугольника?",
+        "hints": [],
+        "solution": "Высота к основанию.",
+        "options": ["1", "2", "3", "0"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [110, 120, 130]
+        }
+      ],
+      "constraints": [],
+      "answer": "180 - 2 * (180 - u)",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Внешний угол при основании равнобедренного треугольника {{u}}°. Найдите угол при вершине.",
+        "hints": [],
+        "solution": "Угол при основании $180° - {{u}}°$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "(p - b) / 2",
+      "variables": ["p", "b"],
+      "range": [1, 9]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Периметр равнобедренного треугольника $p$, основание $b$. Запишите боковую сторону (буквы p, b).",
+        "hints": [],
+        "solution": "$2a + b = p$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "108",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "В треугольнике $ABC$ $AB = BC$, $\\angle B = 36°$, $AD$ — биссектриса. Найдите $\\angle ADB$.",
+        "hints": [],
+        "solution": "Углы при основании по 72°, $\\angle BAD = 36°$, $\\angle ADB = 180° - 36° - 36°$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [40, 60, 80]
+        }
+      ],
+      "constraints": [],
+      "answer": "180 - u",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "В равнобедренном треугольнике с углом {{u}}° при вершине на основании взяли точку и провели перпендикуляры к боковым сторонам. Найдите угол между перпендикулярами.",
+        "hints": [],
+        "solution": "В четырёхугольнике сумма углов 360°: $360 - 90 - 90 - {{u}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [20, 36, 40]
+        }
+      ],
+      "constraints": [],
+      "answer": "u",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "В треугольнике $ABC$ $AB = BC$, на стороне $BC$ взята точка $D$, $AD = AC$, $\\angle B = {{u}}°$. Найдите $\\angle DAC$.",
+        "hints": [],
+        "solution": "$\\angle C = (180° - {{u}}°)/2$; в $\\triangle ADC$ углы при $D$ и $C$ равны, значит $\\angle DAC = 180° - 2\\angle C = {{u}}°$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [10, 12, 15, 20]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "cnt",
+          "expr": "floor((p - 1) / 2) - floor(p / 4)"
+        }
+      ],
+      "answer": "cnt",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько различных равнобедренных треугольников с целыми сторонами и периметром {{p}}?",
+        "hints": [],
+        "solution": "Перебор боковой стороны $a$: $2a > b = p - 2a > 0$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [20, 40, 60, 100]
+        }
+      ],
+      "constraints": [],
+      "answer": "90 + u / 2",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "В равнобедренном треугольнике угол при вершине {{u}}°. Найдите угол между биссектрисами углов при основании.",
+        "hints": [],
+        "solution": "$180° - \\angle A/2 - \\angle C/2 = 90° + \\angle B/2$."
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения.",
+        "hints": [],
+        "solution": "Признаки (последний про биссектрисы — теорема Штейнера — Лемуса).",
+        "options": [
+          "Если две высоты треугольника равны, он равнобедренный",
+          "Если две медианы равны, треугольник равнобедренный",
+          "Если две биссектрисы равны, треугольник равнобедренный",
+          "Если периметр чётный, треугольник равнобедренный",
+          "Если одна высота лежит внутри, треугольник равнобедренный"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "В $\\triangle ABC$ $AB = BC$, $\\angle B = 20°$. На $BC$ взята точка $D$, $AD = AC$. Чему равен $\\angle BAD$?",
+        "hints": [],
+        "solution": "$\\angle C = 80°$, $\\angle DAC = 20°$, $\\angle BAD = 80° - 20°$.",
+        "options": ["60°", "20°", "40°", "80°"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "hard",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: угол при вершине и угол между биссектрисами углов при основании.",
+        "hints": [],
+        "solution": "$90° + x/2$.",
+        "options": ["20°", "60°", "100°", "140°"],
+        "matches": ["100°", "120°", "140°", "160°"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "hard",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Треугольник с углами 36°, 72°, 72° называют «золотым»: отношение боковой стороны к основанию равно золотому ___.",
+        "hints": [],
+        "solution": "Золотое сечение.",
+        "accepted": ["сечению"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "hard",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию число равнобедренных треугольников с целыми сторонами при периметре:",
+        "hints": [],
+        "solution": "1 < 2 < 3 < 4.",
+        "options": ["3", "9", "13", "20"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "s",
+          "kind": "choice",
+          "values": [5, 7]
+        },
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [3, 5, 8]
+        }
+      ],
+      "constraints": ["d > 0"],
+      "answer": "4 * s - d",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "В равнобедренном треугольнике боковая сторона {{s}}, а основание на {{d}} меньше удвоенной боковой. Найдите периметр.",
+        "hints": [],
+        "solution": "$b = 2s - {{d}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [4, 6]
+        },
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [16, 20, 24]
+        }
+      ],
+      "constraints": [],
+      "answer": "r - h",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Высота равнобедренного треугольника к основанию {{h}}, а периметр одной из половин {{r}}. Найдите полупериметр исходного треугольника.",
+        "hints": [],
+        "solution": "$r = P/2 + h$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Может ли высота равнобедренного треугольника, проведённая к боковой стороне, лежать вне треугольника?",
+        "hints": [],
+        "solution": "При тупом угле при вершине.",
+        "options": [
+          "Да, если угол при вершине тупой",
+          "Нет, никогда",
+          "Только в равностороннем",
+          "Только при прямом угле"
+        ]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [20, 25, 35]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * u",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "В равнобедренном треугольнике угол между высотой к боковой стороне и основанием {{u}}°. Найдите угол при вершине.",
+        "hints": [],
+        "solution": "Угол при основании $90° - {{u}}°$, угол при вершине $180° - 2(90° - {{u}}°) = 2 \\cdot {{u}}°$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "hard",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "90 + x / 2",
+      "variables": ["x"],
+      "range": [1, 179]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите угол между биссектрисами углов при основании через угол при вершине $x$.",
+        "hints": [],
+        "solution": "Формула $90° + x/2$."
+      }
+    }
+  }
+]
