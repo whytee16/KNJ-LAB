@@ -1,0 +1,1496 @@
+[
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Если $f'(x) > 0$ на промежутке, то функция на нём:",
+        "hints": [],
+        "solution": "Признак возрастания.",
+        "options": ["возрастает", "убывает", "постоянна", "равна нулю"]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Если $f'(x) < 0$ на промежутке, то функция на нём:",
+        "hints": [],
+        "solution": "Признак убывания.",
+        "options": ["убывает", "возрастает", "постоянна", "положительна"]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Точки, в которых $f'(x) = 0$, называются:",
+        "hints": [],
+        "solution": "Определение.",
+        "options": ["стационарными", "нулями функции", "асимптотами", "точками разрыва"]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Если производная меняет знак с «+» на «−», то точка —",
+        "hints": [],
+        "solution": "Рост сменяется спадом.",
+        "options": ["максимум", "минимум", "точка перегиба", "не экстремум"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 4, 6, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "a / 2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите стационарную точку функции $f(x) = x^2 - {{a}}x$.",
+        "hints": [],
+        "solution": "$2x - {{a}} = 0$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [1, 3, -2]
+        }
+      ],
+      "constraints": [],
+      "answer": "p",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите точку минимума функции $f(x) = (x - {{p}})^2 + 1$.",
+        "hints": [],
+        "solution": "Вершина параболы."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [1, 3, -2]
+        }
+      ],
+      "constraints": [],
+      "answer": "c",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите наименьшее значение $f(x) = x^2 + {{c}}$ на отрезке $[-1; 2]$.",
+        "hints": [],
+        "solution": "В точке $x = 0$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 3, 5]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [3, 4]
+        }
+      ],
+      "constraints": [],
+      "answer": "k * b",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите наибольшее значение $f(x) = {{k}}x$ на отрезке $[1; {{b}}]$.",
+        "hints": [],
+        "solution": "Возрастающая функция — максимум на правом конце."
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Точки максимума и минимума вместе называются точками ___.",
+        "hints": [],
+        "solution": "Термин.",
+        "accepted": ["экстремума", "экстремумов"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "easy",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: знак производной и поведение функции.",
+        "hints": [],
+        "solution": "Признаки.",
+        "options": [
+          "$f' > 0$",
+          "$f' < 0$",
+          "$f'$ меняет знак с «−» на «+»",
+          "$f'$ меняет знак с «+» на «−»"
+        ],
+        "matches": ["возрастает", "убывает", "минимум", "максимум"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите функции, возрастающие на всей прямой.",
+        "hints": [],
+        "solution": "Производная неотрицательна.",
+        "options": ["$y = x^3$", "$y = 2x + 7$", "$y = e^x$", "$y = x^2$", "$y = -x$"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "easy",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите шаги исследования функции на монотонность.",
+        "hints": [],
+        "solution": "Алгоритм.",
+        "options": [
+          "найти $f'(x)$",
+          "решить $f'(x) = 0$",
+          "расставить знаки $f'$ на интервалах",
+          "записать промежутки возрастания и убывания"
+        ]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [-1, 0, 1]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [-1, 0, 1]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "plot",
+        "x": [-4, 4],
+        "y": [-6, 6],
+        "functions": [
+          {
+            "expr": "(x - p)^3 - 3 * (x - p) + c"
+          }
+        ],
+        "axes": {
+          "x": "x",
+          "y": "y"
+        }
+      },
+      "answer": "p - 1",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "По рисунку графика функции найдите абсциссу точки максимума.",
+        "hints": [],
+        "solution": "Вершина «горба»."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [-1, 0, 1]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [-1, 0, 1]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "plot",
+        "x": [-4, 4],
+        "y": [-6, 6],
+        "functions": [
+          {
+            "expr": "(x - p)^3 - 3 * (x - p) + c"
+          }
+        ],
+        "axes": {
+          "x": "x",
+          "y": "y"
+        }
+      },
+      "answer": "p + 1",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "По рисунку графика функции найдите абсциссу точки минимума.",
+        "hints": [],
+        "solution": "Нижняя точка «впадины»."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [-1, 0, 1]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [-2, 0, 1]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "plot",
+        "x": [-4, 4],
+        "y": [-6, 6],
+        "functions": [
+          {
+            "expr": "(x - p)^3 - 3 * (x - p) + c"
+          }
+        ],
+        "axes": {
+          "x": "x",
+          "y": "y"
+        }
+      },
+      "answer": "c + 2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "По рисунку найдите значение функции в точке максимума.",
+        "hints": [],
+        "solution": "Ордината «горба»."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [3, 12, 27]
+        }
+      ],
+      "constraints": [],
+      "answer": "-sqrt(k / 3)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите точку максимума функции $f(x) = x^3 - {{k}}x$.",
+        "hints": [],
+        "solution": "$3x^2 = {{k}}$; производная меняет знак с «+» на «−» в отрицательном корне."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [3, 12, 27]
+        }
+      ],
+      "constraints": [],
+      "answer": "sqrt(k / 3)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите точку минимума функции $f(x) = x^3 - {{k}}x$.",
+        "hints": [],
+        "solution": "$3x^2 = {{k}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 4, 6]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [1, 3]
+        }
+      ],
+      "constraints": [],
+      "answer": "a^2 / 4 + c",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите наибольшее значение $f(x) = -x^2 + {{a}}x + {{c}}$.",
+        "hints": [],
+        "solution": "Вершина $x = \\dfrac{ {{a}} }{2}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [2, 3]
+        }
+      ],
+      "constraints": [],
+      "answer": "b^3 - 3 * b",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите наибольшее значение $f(x) = x^3 - 3x$ на отрезке $[0; {{b}}]$.",
+        "hints": [],
+        "solution": "Минимум в $x = 1$, максимум на правом конце."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [2, 3]
+        }
+      ],
+      "constraints": [],
+      "answer": "-2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите наименьшее значение $f(x) = x^3 - 3x$ на отрезке $[0; {{b}}]$.",
+        "hints": [],
+        "solution": "$f(1) = -2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [3, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько точек экстремума у функции $f(x) = x^3 - {{k}}x^2$?",
+        "hints": [],
+        "solution": "$3x^2 - 2{{k}}x = 0$: $x = 0$ и $x = \\dfrac{2 \\cdot {{k}}}{3}$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Промежуток убывания $f(x) = x^3 - 3x$:",
+        "hints": [],
+        "solution": "$3x^2 - 3 \\le 0$.",
+        "options": ["$[-1; 1]$", "$(-\\infty; -1]$", "$[1; +\\infty)$", "$[0; 3]$"]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Функция $f(x) = x^3$ в точке $x = 0$:",
+        "hints": [],
+        "solution": "Производная не меняет знак.",
+        "options": ["не имеет экстремума", "имеет минимум", "имеет максимум", "не определена"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения о $f(x) = x^3 - 3x$.",
+        "hints": [],
+        "solution": "$f' = 3(x - 1)(x + 1)$.",
+        "options": [
+          "$x = -1$ — точка максимума",
+          "$x = 1$ — точка минимума",
+          "на $[1; +\\infty)$ возрастает",
+          "на $[-1; 1]$ возрастает",
+          "нет экстремумов"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "medium",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: функция и точка экстремума.",
+        "hints": [],
+        "solution": "Вершина параболы.",
+        "options": ["$x^2 - 6x$", "$-x^2 + 4x$", "$x^2 + 2x$", "$5 - x^2$"],
+        "matches": ["min при $x = 3$", "max при $x = 2$", "min при $x = -1$", "max при $x = 0$"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "medium",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите шаги поиска наибольшего значения функции на отрезке.",
+        "hints": [],
+        "solution": "Алгоритм.",
+        "options": [
+          "найти $f'(x)$",
+          "найти критические точки внутри отрезка",
+          "вычислить $f$ в этих точках и на концах",
+          "выбрать наибольшее число"
+        ]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "medium",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Наибольшее значение непрерывной функции на отрезке достигается в критической точке или на ___ отрезка.",
+        "hints": [],
+        "solution": "Теорема Вейерштрасса.",
+        "accepted": ["концах", "конце", "концах отрезка"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [-2, -1, 0]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [2, 3]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "plot",
+        "x": [-4, 5],
+        "y": [-7, 7],
+        "functions": [
+          {
+            "expr": "(x - a) * (x - b)",
+            "label": "$y = f'(x)$"
+          }
+        ],
+        "axes": {
+          "x": "x",
+          "y": "y"
+        }
+      },
+      "answer": "a",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "По рисунку графика производной $y = f'(x)$ найдите точку максимума функции $f$.",
+        "hints": [],
+        "solution": "$f'$ меняет знак с «+» на «−» в меньшем корне."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [-1, 0, 1]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [-1, 0, 1]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "plot",
+        "x": [-4, 4],
+        "y": [-6, 6],
+        "functions": [
+          {
+            "expr": "(x - p)^3 - 3 * (x - p) + c"
+          }
+        ],
+        "axes": {
+          "x": "x",
+          "y": "y"
+        }
+      },
+      "answer": "2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "По рисунку графика функции найдите длину промежутка убывания.",
+        "hints": [],
+        "solution": "От максимума до минимума."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "medium",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "3 * x^2 - 12 * x + 9",
+      "variables": ["x"],
+      "range": [1, 9]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите производную $f(x) = x^3 - 6x^2 + 9x$ (чтобы исследовать её на экстремумы).",
+        "hints": [],
+        "solution": "Почленно."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [1, 4, 7]
+        }
+      ],
+      "constraints": [],
+      "answer": "c",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите наибольшее значение $f(x) = x^3 - 3x^2 + {{c}}$ на отрезке $[-1; 1]$.",
+        "hints": [],
+        "solution": "$f' = 3x(x - 2)$; на $[-1; 1]$ максимум при $x = 0$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [1, 4, 7]
+        }
+      ],
+      "constraints": [],
+      "answer": "c - 4",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите наименьшее значение $f(x) = x^3 - 3x^2 + {{c}}$ на отрезке $[1; 3]$.",
+        "hints": [],
+        "solution": "$f(2) = 8 - 12 + {{c}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [1, 4, 9, 16]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * sqrt(a)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите наименьшее значение $f(x) = x + \\dfrac{ {{a}} }{x}$ при $x > 0$.",
+        "hints": [],
+        "solution": "$1 - \\dfrac{ {{a}} }{x^2} = 0$, $x = \\sqrt{ {{a}} }$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [3, 4]
+        }
+      ],
+      "constraints": ["mod(3 * (a + b), 2) == 0"],
+      "derived": [
+        {
+          "name": "s",
+          "expr": "3 * (a + b) / 2"
+        },
+        {
+          "name": "m",
+          "expr": "3 * a * b"
+        }
+      ],
+      "answer": "max(a, b)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите точку минимума $f(x) = x^3 - {{s}}x^2 + {{m}}x$.",
+        "hints": [],
+        "solution": "$f' = 3(x - {{a}})(x - {{b}})$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "1 / e",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите наибольшее значение $f(x) = x e^{-x}$ (до сотых).",
+        "hints": [],
+        "solution": "$f' = (1 - x)e^{-x}$, максимум в $x = 1$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [10, 12, 20]
+        }
+      ],
+      "constraints": [],
+      "answer": "n^2 / 4",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Число {{n}} разбили на два положительных слагаемых так, что их произведение наибольшее. Найдите это произведение.",
+        "hints": [],
+        "solution": "$x({{n}} - x)$, максимум при $x = \\dfrac{ {{n}} }{2}$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [0, 1, -1]
+        }
+      ],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько корней имеет уравнение $x^3 - 3x = {{a}}$?",
+        "hints": [],
+        "solution": "Значения экстремумов $\\pm 2$, а $|{{a}}| < 2$.",
+        "options": ["3", "1", "2", "0"]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [1, 3, 5]
+        }
+      ],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Функция $f(x) = x^3 + {{k}}x$ при $k > 0$:",
+        "hints": [],
+        "solution": "$3x^2 + {{k}} > 0$.",
+        "options": ["возрастает на всей прямой", "имеет максимум", "имеет минимум", "убывает"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения.",
+        "hints": [],
+        "solution": "Признаки экстремума.",
+        "options": [
+          "Если $f'(x_0) = 0$ и $f'$ меняет знак, то $x_0$ — экстремум",
+          "Точка экстремума может быть там, где $f'$ не существует",
+          "Возрастающая на отрезке функция принимает наибольшее значение на правом конце",
+          "Если $f'(x_0) = 0$, то $x_0$ — всегда экстремум",
+          "Наибольшее значение всегда в стационарной точке"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: функция на $[0; 3]$ и наибольшее значение.",
+        "hints": [],
+        "solution": "Сравните значения в критических точках и на концах.",
+        "options": ["$x^2$", "$-x^2 + 2x$", "$x^3 - 3x$", "$3 - x$"],
+        "matches": ["9", "1", "18", "3"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию наименьшие значения на $(0; +\\infty)$.",
+        "hints": [],
+        "solution": "2 < 4 < 6 < 8.",
+        "options": [
+          "$x + \\dfrac{1}{x}$",
+          "$x + \\dfrac{4}{x}$",
+          "$x + \\dfrac{9}{x}$",
+          "$x + \\dfrac{16}{x}$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Если $f'(x_0) = 0$ и $f''(x_0) > 0$, то $x_0$ — точка ___.",
+        "hints": [],
+        "solution": "Второй признак.",
+        "accepted": ["минимума", "минимум"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [-2, -1, 0]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [2, 3]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "plot",
+        "x": [-4, 5],
+        "y": [-7, 7],
+        "functions": [
+          {
+            "expr": "(x - a) * (x - b)",
+            "label": "$y = f'(x)$"
+          }
+        ],
+        "axes": {
+          "x": "x",
+          "y": "y"
+        }
+      },
+      "answer": "b",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "По рисунку графика производной $y = f'(x)$ найдите точку минимума функции $f$.",
+        "hints": [],
+        "solution": "$f'$ меняет знак с «−» на «+» в большем корне."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [-2, -1, 0]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [2, 3]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "plot",
+        "x": [-4, 5],
+        "y": [-7, 7],
+        "functions": [
+          {
+            "expr": "(x - a) * (x - b)",
+            "label": "$y = f'(x)$"
+          }
+        ],
+        "axes": {
+          "x": "x",
+          "y": "y"
+        }
+      },
+      "answer": "b - a",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "По рисунку графика производной $y = f'(x)$ найдите длину промежутка убывания функции $f$.",
+        "hints": [],
+        "solution": "$f' < 0$ между корнями."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "4 * x^3 - 4 * x",
+      "variables": ["x"],
+      "range": [1, 9]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите производную $f(x) = x^4 - 2x^2$.",
+        "hints": [],
+        "solution": "Почленно."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [8, 20, 24, 40]
+        }
+      ],
+      "constraints": [],
+      "answer": "(p / 4)^2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите наибольшую площадь прямоугольника с периметром {{p}}.",
+        "hints": [],
+        "solution": "Квадрат со стороной $\\dfrac{ {{p}} }{4}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [6, 12, 18, 30]
+        }
+      ],
+      "constraints": [],
+      "answer": "a / 6",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Из квадратного листа со стороной {{a}} вырезают по углам квадраты и сгибают коробку. При какой стороне вырезаемого квадрата объём наибольший?",
+        "hints": [],
+        "solution": "$V = x(a - 2x)^2$, $V' = 0$ при $x = \\dfrac{a}{6}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 4, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "-k^2 / 4",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите наименьшее значение $f(x) = x^4 - {{k}}x^2$.",
+        "hints": [],
+        "solution": "$t = x^2 \\ge 0$: $t^2 - {{k}}t$, минимум при $t = \\dfrac{ {{k}} }{2}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "3",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите наибольшее целое $a$, при котором функция $f(x) = x^3 + ax^2 + 3x$ возрастает на всей прямой.",
+        "hints": [],
+        "solution": "$3x^2 + 2ax + 3 \\ge 0$: $a^2 \\le 9$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "sqrt(2)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите наибольшее значение $f(x) = \\sin x + \\cos x$ на $[0; \\pi]$ (до сотых).",
+        "hints": [],
+        "solution": "Максимум при $x = \\dfrac{\\pi}{4}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [3, -5, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "1",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько корней имеет уравнение $x^3 - 3x = {{a}}$?",
+        "hints": [],
+        "solution": "$|{{a}}| > 2$ — прямая выше максимума или ниже минимума."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "При каких $a$ уравнение $x^3 - 3x = a$ имеет ровно два корня?",
+        "hints": [],
+        "solution": "Прямая касается графика в точке экстремума.",
+        "options": ["$a = \\pm 2$", "$|a| < 2$", "$|a| > 2$", "$a = 0$"]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Функция $f(x) = \\dfrac{x^2}{x - 1}$ имеет минимум в точке:",
+        "hints": [],
+        "solution": "$f' = \\dfrac{x(x - 2)}{(x - 1)^2}$.",
+        "options": ["$x = 2$", "$x = 0$", "$x = 1$", "$x = -2$"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите функции без точек экстремума.",
+        "hints": [],
+        "solution": "Монотонные функции.",
+        "options": ["$y = x^3 + x$", "$y = e^x$", "$y = \\ln x$", "$y = x^2$", "$y = |x|$"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "hard",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: задача и ответ.",
+        "hints": [],
+        "solution": "Экстремальные задачи.",
+        "options": [
+          "наибольшее $xy$ при $x + y = 10$",
+          "наименьшее $x + y$ при $xy = 16$, $x, y > 0$",
+          "наибольшая площадь прямоугольника с диагональю $\\sqrt{2}$",
+          "наименьшее $x^2 + y^2$ при $x + y = 2$"
+        ],
+        "matches": ["25", "8", "1", "2"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "hard",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию значения $f(x) = x^3 - 3x$ в точках:",
+        "hints": [],
+        "solution": "−2 < 0 < 2 < 18.",
+        "options": ["$x = 1$", "$x = 0$", "$x = -1$", "$x = 3$"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "hard",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Если $f''(x)$ меняет знак в точке $x_0$, то $x_0$ — точка ___.",
+        "hints": [],
+        "solution": "Выпуклость меняется.",
+        "accepted": ["перегиба"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [-2, -1, 0]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [2, 3]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "plot",
+        "x": [-4, 5],
+        "y": [-7, 7],
+        "functions": [
+          {
+            "expr": "(x - a) * (x - b)",
+            "label": "$y = f'(x)$"
+          }
+        ],
+        "axes": {
+          "x": "x",
+          "y": "y"
+        }
+      },
+      "answer": "b - a - 1",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "По рисунку графика производной $y = f'(x)$ найдите число целых точек, в которых функция $f$ убывает (внутри промежутка убывания).",
+        "hints": [],
+        "solution": "Целые числа строго между корнями."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [-1, 0, 1]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [-1, 0, 1]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "plot",
+        "x": [-4, 4],
+        "y": [-6, 6],
+        "functions": [
+          {
+            "expr": "(x - p)^3 - 3 * (x - p) + c"
+          }
+        ],
+        "axes": {
+          "x": "x",
+          "y": "y"
+        }
+      },
+      "answer": "4",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "По рисунку графика функции найдите разность наибольшего и наименьшего значений на отрезке $[p - 1; p + 1]$, если $p = {{p}}$.",
+        "hints": [],
+        "solution": "Разница между максимумом и минимумом: $(c + 2) - (c - 2)$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "hard",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "6 * x - 12",
+      "variables": ["x"],
+      "range": [1, 9]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите вторую производную $f(x) = x^3 - 6x^2$.",
+        "hints": [],
+        "solution": "$f' = 3x^2 - 12x$."
+      }
+    }
+  }
+]
