@@ -1,0 +1,1554 @@
+[
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [3, 5, 8]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [4, 6, 7]
+        }
+      ],
+      "constraints": [],
+      "answer": "a * b",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите площадь прямоугольника со сторонами {{a}} и {{b}}.",
+        "hints": [],
+        "solution": "$S = ab$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [3, 6, 9, 12]
+        }
+      ],
+      "constraints": [],
+      "answer": "a^2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите площадь квадрата со стороной {{a}}.",
+        "hints": [],
+        "solution": "$S = a^2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [6, 8, 10]
+        },
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [3, 4, 5]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "b",
+          "expr": "h / sin(pi / 3)"
+        }
+      ],
+      "figure": {
+        "kind": "quad",
+        "shape": "parallelogram",
+        "a": "a",
+        "b": "b",
+        "angle": 60,
+        "labels": {
+          "a": "{{a}}",
+          "h": "{{h}}"
+        },
+        "vertices": ["A", "B", "C", "D"],
+        "height": true
+      },
+      "answer": "a * h",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сторона параллелограмма {{a}}, высота к ней {{h}} (см. рисунок). Найдите площадь.",
+        "hints": [],
+        "solution": "$S = ah$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [6, 8, 10, 7]
+        },
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [4, 5, 3]
+        }
+      ],
+      "constraints": [],
+      "answer": "a * h / 2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Основание треугольника {{a}}, высота {{h}}. Найдите площадь.",
+        "hints": [],
+        "solution": "$S = \\dfrac{ah}{2}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [3, 6, 5]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [4, 8, 12]
+        }
+      ],
+      "constraints": [],
+      "answer": "a * b / 2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Катеты прямоугольного треугольника {{a}} и {{b}}. Найдите площадь.",
+        "hints": [],
+        "solution": "Половина произведения катетов."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Площадь какой фигуры вычисляется как $\\dfrac{a + b}{2} \\cdot h$?",
+        "hints": [],
+        "solution": "Формула площади трапеции.",
+        "options": ["трапеции", "треугольника", "ромба", "прямоугольника"]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Как изменится площадь квадрата, если сторону увеличить в 2 раза?",
+        "hints": [],
+        "solution": "$(2a)^2 = 4a^2$.",
+        "options": [
+          "увеличится в 4 раза",
+          "увеличится в 2 раза",
+          "не изменится",
+          "увеличится в 8 раз"
+        ]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Фигуры, имеющие равные площади, называются ___.",
+        "hints": [],
+        "solution": "Термин.",
+        "accepted": ["равновеликими", "равновеликие"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "easy",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: фигура и формула площади.",
+        "hints": [],
+        "solution": "Формулы.",
+        "options": ["прямоугольник", "параллелограмм", "треугольник", "трапеция"],
+        "matches": ["$ab$", "$ah$", "$\\dfrac{1}{2}ah$", "$\\dfrac{a + b}{2}h$"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения.",
+        "hints": [],
+        "solution": "Свойства площади.",
+        "options": [
+          "Равные фигуры имеют равные площади",
+          "Площадь фигуры равна сумме площадей её частей",
+          "Площадь квадрата со стороной 1 равна 1",
+          "Фигуры с равными площадями равны",
+          "Площадь может быть отрицательной"
+        ]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "easy",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию площади.",
+        "hints": [],
+        "solution": "4 < 6 < 8 < 9.",
+        "options": [
+          "квадрат со стороной 2",
+          "прямоугольник 2×3",
+          "треугольник с основанием 4 и высотой 4",
+          "квадрат со стороной 3"
+        ]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [10, 12, 14]
+        },
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [4, 6]
+        },
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [3, 4, 5]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "quad",
+        "shape": "trapezoid",
+        "a": "a",
+        "top": "t",
+        "h": "h",
+        "height": true,
+        "labels": {
+          "a": "{{a}}",
+          "top": "{{t}}",
+          "h": "{{h}}"
+        },
+        "vertices": ["A", "D", "C", "B"]
+      },
+      "answer": "(a + t) / 2 * h",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Основания трапеции {{a}} и {{t}}, высота {{h}} (см. рисунок). Найдите площадь.",
+        "hints": [],
+        "solution": "$S = \\dfrac{a + b}{2}h$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [6, 8, 10]
+        },
+        {
+          "name": "e",
+          "kind": "choice",
+          "values": [4, 12]
+        }
+      ],
+      "constraints": [],
+      "answer": "d * e / 2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Диагонали ромба {{d}} и {{e}}. Найдите площадь.",
+        "hints": [],
+        "solution": "$S = \\dfrac{d_1 d_2}{2}$."
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Единица площади, равная площади квадрата со стороной 1 м, — квадратный ___.",
+        "hints": [],
+        "solution": "Единицы.",
+        "accepted": ["метр"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 5, 7]
+        }
+      ],
+      "constraints": [],
+      "answer": "100 * k",
+      "tolerance": {},
+      "unit": "см²"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько квадратных сантиметров в {{k}} дм²?",
+        "hints": [],
+        "solution": "1 дм² = 100 см²."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [3, 4, 6]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [5, 7, 8]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "s",
+          "expr": "a * b"
+        }
+      ],
+      "answer": "2 * (a + s / a)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Площадь прямоугольника {{s}}, одна сторона {{a}}. Найдите периметр.",
+        "hints": [],
+        "solution": "Вторая сторона $S/a$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [6, 8]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [10, 12]
+        },
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [3, 4]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "s",
+          "expr": "max(a, b) * h"
+        }
+      ],
+      "answer": "s / max(a, b)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Площадь параллелограмма {{s}}, стороны {{a}} и {{b}}. Найдите меньшую высоту.",
+        "hints": [],
+        "solution": "К большей стороне — меньшая высота."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [4, 6, 8]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [5, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "a * b / 2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Стороны параллелограмма {{a}} и {{b}}, угол 30°. Найдите площадь.",
+        "hints": [],
+        "solution": "$S = ab\\sin 30°$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [10, 12]
+        },
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [4, 6]
+        },
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [3, 5, 7]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "s",
+          "expr": "(a + t) / 2 * h"
+        }
+      ],
+      "answer": "2 * s / (a + t)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Площадь трапеции {{s}}, основания {{a}} и {{t}}. Найдите высоту.",
+        "hints": [],
+        "solution": "$h = \\dfrac{2S}{a + b}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [4, 6, 8]
+        },
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [3, 5]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "s",
+          "expr": "a * h / 2"
+        }
+      ],
+      "answer": "2 * s / a",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Площадь треугольника {{s}}, сторона {{a}}. Найдите высоту к этой стороне.",
+        "hints": [],
+        "solution": "$h = 2S/a$."
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите фигуры площадью 24.",
+        "hints": [],
+        "solution": "Посчитайте.",
+        "options": [
+          "прямоугольник 4×6",
+          "треугольник с основанием 8 и высотой 6",
+          "ромб с диагоналями 6 и 8",
+          "квадрат со стороной 6",
+          "трапеция с основаниями 4 и 6 и высотой 4"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Медиана делит треугольник на два треугольника, площади которых…",
+        "hints": [],
+        "solution": "Равные основания и общая высота.",
+        "options": ["равны", "относятся как 1 : 2", "зависят от углов", "в сумме больше"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "medium",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: фигура и площадь.",
+        "hints": [],
+        "solution": "Формулы.",
+        "options": [
+          "квадрат со стороной 5",
+          "треугольник с основанием 10 и высотой 4",
+          "ромб с диагоналями 6 и 10",
+          "трапеция: основания 3 и 5, высота 4"
+        ],
+        "matches": ["25", "20", "30", "16"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "medium",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Площадь ромба равна половине ___ его диагоналей.",
+        "hints": [],
+        "solution": "Формула.",
+        "accepted": ["произведения"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "medium",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию площади трапеций с высотой 4 и основаниями:",
+        "hints": [],
+        "solution": "12 < 16 < 24 < 32.",
+        "options": ["2 и 4", "3 и 5", "4 и 8", "6 и 10"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "s",
+          "kind": "choice",
+          "values": [8, 18, 32, 50]
+        }
+      ],
+      "constraints": [],
+      "answer": "sqrt(2 * s)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Площадь квадрата {{s}}. Найдите его диагональ (до сотых).",
+        "hints": [],
+        "solution": "$S = d^2/2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [3, 4, 6]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [4, 5, 8]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "s",
+          "expr": "a * b / 2"
+        }
+      ],
+      "answer": "2 * s / a",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Площадь прямоугольного треугольника {{s}}, один катет {{a}}. Найдите другой.",
+        "hints": [],
+        "solution": "$S = ab/2$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Два треугольника с общим основанием и вершинами на прямой, параллельной основанию. Их площади…",
+        "hints": [],
+        "solution": "Равные высоты.",
+        "options": ["равны", "разные", "зависят от углов", "отличаются в 2 раза"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [4, 6, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "a^2 / 2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Ромб со стороной {{a}} и острым углом 30°. Найдите площадь.",
+        "hints": [],
+        "solution": "$S = a^2\\sin 30°$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "medium",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "d * e / 2",
+      "variables": ["d", "e"],
+      "range": [1, 9]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите площадь ромба через диагонали $d$ и $e$.",
+        "hints": [],
+        "solution": "Формула."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 4, 6, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "a^2 * sqrt(3) / 4",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Площадь равностороннего треугольника со стороной {{a}} (до сотых).",
+        "hints": [],
+        "solution": "$S = \\dfrac{a^2\\sqrt{3}}{4}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [1, 2]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "c",
+          "expr": "5 * k"
+        },
+        {
+          "name": "b",
+          "expr": "6 * k"
+        }
+      ],
+      "answer": "b / 2 * sqrt(c^2 - (b / 2)^2)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Площадь равнобедренного треугольника с боковой {{c}} и основанием {{b}}.",
+        "hints": [],
+        "solution": "Высота по Пифагору."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [4, 6, 8]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "a",
+          "expr": "t + 6"
+        },
+        {
+          "name": "c",
+          "expr": "5"
+        }
+      ],
+      "answer": "(a + t) / 2 * sqrt(c^2 - ((a - t) / 2)^2)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Площадь равнобедренной трапеции: основания {{a}} и {{t}}, боковая сторона {{c}}.",
+        "hints": [],
+        "solution": "Высота по Пифагору."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "d",
+          "expr": "6 * k"
+        },
+        {
+          "name": "s",
+          "expr": "24 * k^2"
+        }
+      ],
+      "answer": "sqrt((d / 2)^2 + (s / d)^2)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Площадь ромба {{s}}, одна диагональ {{d}}. Найдите сторону.",
+        "hints": [],
+        "solution": "Вторая диагональ $2S/d$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "s",
+          "kind": "choice",
+          "values": [16, 20, 48]
+        }
+      ],
+      "constraints": [],
+      "answer": "3 * s / 4",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Средняя линия делит треугольник на треугольник и трапецию. Площадь исходного {{s}}. Найдите площадь трапеции.",
+        "hints": [],
+        "solution": "Отсечённый треугольник имеет площадь $S/4$."
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения.",
+        "hints": [],
+        "solution": "Свойства площадей.",
+        "options": [
+          "Площади треугольников с общей высотой относятся как основания",
+          "Медианы делят треугольник на 6 равновеликих частей",
+          "Диагонали параллелограмма делят его на 4 равновеликих треугольника",
+          "Площадь трапеции равна произведению оснований",
+          "Биссектриса делит треугольник на равновеликие части"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Отношение площадей треугольников с общим углом равно…",
+        "hints": [],
+        "solution": "$S = \\dfrac{1}{2}ab\\sin C$.",
+        "options": [
+          "отношению произведений сторон, образующих этот угол",
+          "отношению периметров",
+          "отношению высот",
+          "единице"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: часть треугольника площадью $S$.",
+        "hints": [],
+        "solution": "Отношения площадей.",
+        "options": [
+          "треугольник, отсечённый средней линией",
+          "треугольник, отсечённый медианой",
+          "часть между двумя медианами",
+          "трапеция под средней линией"
+        ],
+        "matches": ["$S/4$", "$S/2$", "$S/3$", "$3S/4$"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Площадь параллелограмма равна произведению двух соседних сторон на ___ угла между ними.",
+        "hints": [],
+        "solution": "Формула.",
+        "accepted": ["синус"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию площади равносторонних треугольников со стороной:",
+        "hints": [],
+        "solution": "Площадь растёт как квадрат стороны.",
+        "options": ["1", "2", "3", "4"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        },
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [3, 5]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "s",
+          "expr": "m * (k + 1)"
+        }
+      ],
+      "answer": "s / (k + 1)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "В треугольнике $ABC$ точка $D$ на $AC$, $AD : DC = 1 : {{k}}$, площадь $ABC$ равна {{s}}. Найдите площадь $ABD$.",
+        "hints": [],
+        "solution": "Общая высота из $B$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        },
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [2, 3, 5]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "s",
+          "expr": "k * x^2"
+        }
+      ],
+      "answer": "sqrt(s / k)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Площадь прямоугольника {{s}}, отношение сторон $1 : {{k}}$. Найдите меньшую сторону.",
+        "hints": [],
+        "solution": "$x \\cdot {{k}}x = {{s}}$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Как изменится площадь треугольника, если основание увеличить в 3 раза, а высоту уменьшить в 3 раза?",
+        "hints": [],
+        "solution": "$3 \\cdot \\dfrac{1}{3} = 1$.",
+        "options": [
+          "не изменится",
+          "увеличится в 9 раз",
+          "уменьшится в 9 раз",
+          "увеличится в 3 раза"
+        ]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [5, 7, 8]
+        },
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [3, 4]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "s",
+          "expr": "m * h"
+        }
+      ],
+      "answer": "s / m",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Площадь трапеции {{s}}, средняя линия {{m}}. Найдите высоту.",
+        "hints": [],
+        "solution": "$S = m \\cdot h$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "a^2 * sqrt(3) / 4",
+      "variables": ["a"],
+      "range": [1, 9]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите площадь равностороннего треугольника со стороной $a$.",
+        "hints": [],
+        "solution": "Формула."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "s",
+          "kind": "choice",
+          "values": [16, 32, 48]
+        }
+      ],
+      "constraints": [],
+      "answer": "s / 16",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Площадь трапеции {{s}}, основания относятся как $1 : 3$. Найдите площадь треугольника, образованного меньшим основанием и диагоналями (точкой их пересечения).",
+        "hints": [],
+        "solution": "Треугольники при основаниях подобны с коэффициентом 3; площади частей $1 : 3 : 3 : 9$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [0, 1, 2]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "a",
+          "expr": "t == 0 ? 13 : (t == 1 ? 5 : 10)"
+        },
+        {
+          "name": "b",
+          "expr": "t == 0 ? 14 : (t == 1 ? 5 : 10)"
+        },
+        {
+          "name": "c",
+          "expr": "t == 0 ? 15 : (t == 1 ? 6 : 12)"
+        }
+      ],
+      "answer": "sqrt(((a + b + c) / 2) * ((a + b + c) / 2 - a) * ((a + b + c) / 2 - b) * ((a + b + c) / 2 - c))",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Площадь треугольника по формуле Герона: стороны {{a}}, {{b}}, {{c}}.",
+        "hints": [],
+        "solution": "$S = \\sqrt{p(p - a)(p - b)(p - c)}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [6, 8, 10]
+        },
+        {
+          "name": "e",
+          "kind": "choice",
+          "values": [5, 9]
+        }
+      ],
+      "constraints": [],
+      "answer": "d * e / 2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Площадь четырёхугольника с перпендикулярными диагоналями {{d}} и {{e}}.",
+        "hints": [],
+        "solution": "Как у ромба."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "s",
+          "kind": "choice",
+          "values": [20, 36, 50]
+        }
+      ],
+      "constraints": [],
+      "answer": "s / 2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Площадь параллелограмма {{s}}. Найдите площадь четырёхугольника с вершинами в серединах его сторон.",
+        "hints": [],
+        "solution": "Параллелограмм Вариньона имеет половину площади."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "s",
+          "kind": "choice",
+          "values": [12, 18, 30]
+        }
+      ],
+      "constraints": [],
+      "answer": "s / 3",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Медианы треугольника пересекаются в точке $O$, площадь треугольника {{s}}. Найдите площадь $\\triangle AOB$.",
+        "hints": [],
+        "solution": "Медианы делят на 6 равных частей."
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения.",
+        "hints": [],
+        "solution": "Формулы площади.",
+        "options": [
+          "Площадь треугольника равна $pr$, где $r$ — радиус вписанной окружности",
+          "Площадь треугольника равна $\\dfrac{abc}{4R}$",
+          "Площадь параллелограмма равна половине произведения диагоналей на синус угла между ними",
+          "Площадь трапеции равна произведению диагоналей",
+          "Площадь квадрата равна квадрату диагонали"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "В каком отношении делит площадь трапеции её средняя линия, если основания 2 и 6?",
+        "hints": [],
+        "solution": "Средняя линия 4: площади $(2 + 4) : (4 + 6)$.",
+        "options": ["3 : 5", "1 : 3", "1 : 1", "2 : 3"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "hard",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: стороны и площадь.",
+        "hints": [],
+        "solution": "Формула Герона.",
+        "options": ["3, 4, 5", "5, 5, 6", "13, 14, 15", "10, 10, 12"],
+        "matches": ["6", "12", "84", "48"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "hard",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Формула $S = \\sqrt{p(p - a)(p - b)(p - c)}$ носит имя ___.",
+        "hints": [],
+        "solution": "Формула Герона.",
+        "accepted": ["Герона"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "hard",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию площади треугольников со сторонами:",
+        "hints": [],
+        "solution": "6 < 12 < 48 < 84.",
+        "options": ["3, 4, 5", "5, 5, 6", "10, 10, 12", "13, 14, 15"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        },
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [24, 30, 36]
+        }
+      ],
+      "constraints": [],
+      "answer": "p * r / 2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Радиус вписанной окружности треугольника {{r}}, периметр {{p}}. Найдите площадь.",
+        "hints": [],
+        "solution": "$S = \\dfrac{P}{2} r$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [2, 3, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * r^2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Площадь квадрата, вписанного в окружность радиуса {{r}}.",
+        "hints": [],
+        "solution": "Диагональ $2r$, $S = d^2/2$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Треугольник и параллелограмм имеют общее основание и равные высоты. Как относятся их площади?",
+        "hints": [],
+        "solution": "$\\dfrac{ah}{2} : ah$.",
+        "options": ["1 : 2", "1 : 1", "2 : 1", "1 : 4"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [1, 2, 4]
+        },
+        {
+          "name": "q",
+          "kind": "choice",
+          "values": [4, 8, 9]
+        }
+      ],
+      "constraints": ["sqrt(p * q) == floor(sqrt(p * q))"],
+      "answer": "(p + q) * sqrt(p * q) / 2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "В прямоугольном треугольнике высота к гипотенузе делит её на отрезки {{p}} и {{q}}. Найдите площадь.",
+        "hints": [],
+        "solution": "$h = \\sqrt{pq}$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "hard",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "p * r",
+      "variables": ["p", "r"],
+      "range": [1, 9]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите площадь треугольника через полупериметр $p$ и радиус вписанной окружности $r$.",
+        "hints": [],
+        "solution": "$S = pr$."
+      }
+    }
+  }
+]
