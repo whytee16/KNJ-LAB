@@ -1,0 +1,1481 @@
+[
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "a",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите наибольшее значение функции $y = {{a}}\\sin x$.",
+        "hints": [],
+        "solution": "$|\\sin x| \\le 1$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [2, 3, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "c - 1",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите наименьшее значение функции $y = \\cos x + {{c}}$.",
+        "hints": [],
+        "solution": "$\\cos x \\ge -1$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 4, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "a",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите амплитуду колебаний графика $y = {{a}}\\cos x$.",
+        "hints": [],
+        "solution": "Множитель перед косинусом."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "1",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите значение $y = \\sin x$ при $x = \\dfrac{\\pi}{2}$.",
+        "hints": [],
+        "solution": "Вершина синусоиды."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Период функции $y = \\sin x$:",
+        "hints": [],
+        "solution": "Основной период.",
+        "options": ["$2\\pi$", "$\\pi$", "$\\dfrac{\\pi}{2}$", "$4\\pi$"]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Период функции $y = \\operatorname{tg} x$:",
+        "hints": [],
+        "solution": "Тангенс повторяется через $\\pi$.",
+        "options": ["$\\pi$", "$2\\pi$", "$\\dfrac{\\pi}{2}$", "$4\\pi$"]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Множество значений функции $y = \\cos x$:",
+        "hints": [],
+        "solution": "Косинус ограничен.",
+        "options": ["$[-1; 1]$", "$[0; 1]$", "$(-\\infty; +\\infty)$", "$[-\\pi; \\pi]$"]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Какая из функций чётная?",
+        "hints": [],
+        "solution": "$\\cos(-x) = \\cos x$.",
+        "options": [
+          "$y = \\cos x$",
+          "$y = \\sin x$",
+          "$y = \\operatorname{tg} x$",
+          "$y = \\operatorname{ctg} x$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "График функции $y = \\sin x$ называется ___.",
+        "hints": [],
+        "solution": "Термин.",
+        "accepted": ["синусоидой", "синусоида"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "easy",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: функция и период.",
+        "hints": [],
+        "solution": "Период $\\dfrac{2\\pi}{k}$.",
+        "options": ["$\\sin x$", "$\\operatorname{tg} x$", "$\\cos 4x$", "$\\sin\\dfrac{x}{2}$"],
+        "matches": ["$2\\pi$", "$\\pi$", "$\\dfrac{\\pi}{2}$", "$4\\pi$"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите нечётные функции.",
+        "hints": [],
+        "solution": "$f(-x) = -f(x)$.",
+        "options": [
+          "$\\sin x$",
+          "$\\operatorname{tg} x$",
+          "$\\operatorname{ctg} x$",
+          "$\\cos x$",
+          "$\\cos x + 1$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "easy",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию значения $\\sin x$:",
+        "hints": [],
+        "solution": "−1 < 0 < 0,5 < 1.",
+        "options": [
+          "$x = -\\dfrac{\\pi}{2}$",
+          "$x = 0$",
+          "$x = \\dfrac{\\pi}{6}$",
+          "$x = \\dfrac{\\pi}{2}$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [1, 2, 3, 4]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "plot",
+        "x": [-7, 7],
+        "y": [-5, 5],
+        "functions": [
+          {
+            "expr": "a * sin(x)"
+          }
+        ],
+        "axes": {
+          "x": "x",
+          "y": "y"
+        }
+      },
+      "answer": "a",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "По рисунку графика $y = A\\sin x$ найдите $A$ (наибольшее значение функции).",
+        "hints": [],
+        "solution": "Высота «горба»."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [-2, -1, 1, 2, 3]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "plot",
+        "x": [-7, 7],
+        "y": [-5, 5],
+        "functions": [
+          {
+            "expr": "sin(x) + c"
+          }
+        ],
+        "axes": {
+          "x": "x",
+          "y": "y"
+        }
+      },
+      "answer": "c",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "По рисунку графика $y = \\sin x + c$ найдите $c$.",
+        "hints": [],
+        "solution": "Средняя линия графика сдвинута на $c$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "3",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько нулей у функции $y = \\sin x$ на отрезке $[0; 2\\pi]$?",
+        "hints": [],
+        "solution": "$0$, $\\pi$, $2\\pi$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 4, 8]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 / k",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите период функции $y = \\sin {{k}}x$. Ответ дайте в виде числа $a$, где период равен $a\\pi$.",
+        "hints": [],
+        "solution": "$T = \\dfrac{2\\pi}{ {{k}} }$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [-1, 1, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "a + c",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите наибольшее значение функции $y = {{a}}\\cos x + {{c}}$.",
+        "hints": [],
+        "solution": "$\\cos x \\le 1$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [1, 4]
+        }
+      ],
+      "constraints": [],
+      "answer": "-a - c",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите наименьшее значение функции $y = {{a}}\\sin x - {{c}}$.",
+        "hints": [],
+        "solution": "$\\sin x \\ge -1$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 4, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "1 / k",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите период функции $y = \\operatorname{tg} {{k}}x$ в виде $a\\pi$; запишите $a$.",
+        "hints": [],
+        "solution": "$T = \\dfrac{\\pi}{ {{k}} }$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [2, 3, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "n",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько корней имеет уравнение $\\cos x = 0$ на отрезке $[0; {{n}}\\pi]$?",
+        "hints": [],
+        "solution": "Корни $\\dfrac{\\pi}{2} + \\pi m$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "График $y = \\sin\\left(x - \\dfrac{\\pi}{3}\\right)$ получается из $y = \\sin x$:",
+        "hints": [],
+        "solution": "$f(x - a)$ — вправо.",
+        "options": [
+          "сдвигом вправо на $\\dfrac{\\pi}{3}$",
+          "сдвигом влево на $\\dfrac{\\pi}{3}$",
+          "сдвигом вверх",
+          "растяжением"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "График $y = 2\\cos x$ получается из $y = \\cos x$:",
+        "hints": [],
+        "solution": "Множитель перед функцией.",
+        "options": [
+          "растяжением вдоль $Oy$ в 2 раза",
+          "сжатием вдоль $Ox$ в 2 раза",
+          "сдвигом вверх на 2",
+          "сдвигом вправо на 2"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "На каком промежутке $y = \\sin x$ возрастает?",
+        "hints": [],
+        "solution": "От минимума к максимуму.",
+        "options": [
+          "$\\left[-\\dfrac{\\pi}{2}; \\dfrac{\\pi}{2}\\right]$",
+          "$[0; \\pi]$",
+          "$\\left[\\dfrac{\\pi}{2}; \\pi\\right]$",
+          "$[\\pi; 2\\pi]$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения о функции $y = \\cos x$.",
+        "hints": [],
+        "solution": "Свойства косинуса.",
+        "options": [
+          "чётная",
+          "периодическая с периодом $2\\pi$",
+          "убывает на $[0; \\pi]$",
+          "нечётная",
+          "возрастает на $[0; \\pi]$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "medium",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: функция и множество значений.",
+        "hints": [],
+        "solution": "Растяжения и сдвиги.",
+        "options": ["$2\\sin x$", "$\\cos x + 3$", "$-\\sin x$", "$\\operatorname{tg} x$"],
+        "matches": ["$[-2; 2]$", "$[2; 4]$", "$[-1; 1]$", "$(-\\infty; +\\infty)$"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "medium",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите функции по возрастанию периода.",
+        "hints": [],
+        "solution": "$\\dfrac{\\pi}{2} < \\pi < 2\\pi < 4\\pi$.",
+        "options": ["$\\sin 4x$", "$\\operatorname{tg} x$", "$\\cos x$", "$\\sin\\dfrac{x}{2}$"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "medium",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Прямые $x = \\dfrac{\\pi}{2} + \\pi n$ для графика тангенса называются ___.",
+        "hints": [],
+        "solution": "Тангенс там не определён.",
+        "accepted": ["асимптотами", "асимптоты"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [-1, 0, 1]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "plot",
+        "x": [-7, 7],
+        "y": [-5, 5],
+        "functions": [
+          {
+            "expr": "a * cos(x) + c"
+          }
+        ],
+        "axes": {
+          "x": "x",
+          "y": "y"
+        }
+      },
+      "answer": "a + c",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "По рисунку графика $y = A\\cos x + c$ найдите наибольшее значение функции.",
+        "hints": [],
+        "solution": "Верхняя точка графика."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [-1, 0, 1]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "plot",
+        "x": [-7, 7],
+        "y": [-5, 5],
+        "functions": [
+          {
+            "expr": "a * sin(x) + c"
+          }
+        ],
+        "axes": {
+          "x": "x",
+          "y": "y"
+        }
+      },
+      "answer": "2 * a",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "По рисунку графика $y = A\\sin x + c$ найдите размах (наибольшее минус наименьшее значение).",
+        "hints": [],
+        "solution": "Размах равен $2A$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "figure": {
+        "kind": "plot",
+        "x": [-7, 7],
+        "y": [-2, 2],
+        "functions": [
+          {
+            "expr": "sin(x)",
+            "label": "$\\sin x$"
+          },
+          {
+            "expr": "cos(x)",
+            "label": "$\\cos x$"
+          }
+        ],
+        "axes": {
+          "x": "x",
+          "y": "y"
+        }
+      },
+      "answer": "4",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "По рисунку найдите, сколько общих точек у графиков $\\sin x$ и $\\cos x$ на показанном отрезке $[-7; 7]$.",
+        "hints": [],
+        "solution": "$\\operatorname{tg} x = 1$: $x = \\dfrac{\\pi}{4} + \\pi n$ — четыре значения на $[-7; 7]$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 3, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * k",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите наименьший положительный период $y = \\sin\\dfrac{x}{ {{k}} }$ в виде $a\\pi$; запишите $a$.",
+        "hints": [],
+        "solution": "$T = 2\\pi \\cdot {{k}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [3, 6]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [4, 8]
+        }
+      ],
+      "constraints": [],
+      "answer": "sqrt(a^2 + b^2)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите наибольшее значение $y = {{a}}\\sin x + {{b}}\\cos x$.",
+        "hints": [],
+        "solution": "Амплитуда $\\sqrt{a^2 + b^2}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [3, 5, 7]
+        },
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 4]
+        }
+      ],
+      "constraints": [],
+      "answer": "c - a",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите наименьшее значение $y = {{c}} - {{a}}\\cos^2 x$.",
+        "hints": [],
+        "solution": "$0 \\le \\cos^2 x \\le 1$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [0.3, 0.5, 0.8]
+        },
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [2, 4, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "n",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько корней имеет уравнение $\\sin x = {{v}}$ на отрезке $[0; {{n}}\\pi]$, если $0 < {{v}} < 1$?",
+        "hints": [],
+        "solution": "На каждом отрезке длины $2\\pi$ — два корня."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "1",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите период функции $y = \\sin^2 x$ в виде $a\\pi$; запишите $a$.",
+        "hints": [],
+        "solution": "$\\sin^2 x = \\dfrac{1 - \\cos 2x}{2}$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Множество значений $y = 3 - 2\\sin x$:",
+        "hints": [],
+        "solution": "$-1 \\le \\sin x \\le 1$.",
+        "options": ["$[1; 5]$", "$[-1; 5]$", "$[1; 3]$", "$[3; 5]$"]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "График $y = \\cos 2x$ получается из $y = \\cos x$:",
+        "hints": [],
+        "solution": "$f(kx)$ при $k > 1$ — сжатие.",
+        "options": [
+          "сжатием к оси $Oy$ в 2 раза",
+          "растяжением вдоль $Ox$ в 2 раза",
+          "сдвигом влево на 2",
+          "растяжением вдоль $Oy$ в 2 раза"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Область определения $y = \\operatorname{ctg} x$:",
+        "hints": [],
+        "solution": "$\\sin x \\ne 0$.",
+        "options": [
+          "$x \\ne \\pi n$",
+          "$x \\ne \\dfrac{\\pi}{2} + \\pi n$",
+          "все числа",
+          "$x \\ne 2\\pi n$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите функции с периодом $\\pi$.",
+        "hints": [],
+        "solution": "Проверьте $f(x + \\pi) = f(x)$.",
+        "options": [
+          "$\\operatorname{tg} x$",
+          "$\\sin 2x$",
+          "$|\\sin x|$",
+          "$\\cos x$",
+          "$\\sin\\dfrac{x}{2}$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: функция и наибольшее значение.",
+        "hints": [],
+        "solution": "Оценки.",
+        "options": ["$3\\sin x - 1$", "$2 - \\cos x$", "$\\sin x + \\cos x$", "$\\sin^2 x$"],
+        "matches": ["2", "3", "$\\sqrt{2}$", "1"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию $\\cos x$:",
+        "hints": [],
+        "solution": "−1 < −0,5 < 0,5 < 1.",
+        "options": ["$x = \\pi$", "$x = \\dfrac{2\\pi}{3}$", "$x = \\dfrac{\\pi}{3}$", "$x = 0$"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Функция $y = \\operatorname{tg} x$ на каждом промежутке области определения ___.",
+        "hints": [],
+        "solution": "Свойство тангенса.",
+        "accepted": ["возрастает"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [-1, 1, 2]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "plot",
+        "x": [-7, 7],
+        "y": [-5, 5],
+        "functions": [
+          {
+            "expr": "a * sin(x) + c"
+          }
+        ],
+        "axes": {
+          "x": "x",
+          "y": "y"
+        }
+      },
+      "answer": "c - a",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "По рисунку графика $y = A\\sin x + c$ найдите наименьшее значение функции.",
+        "hints": [],
+        "solution": "Нижняя точка графика."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 5]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [1, 4, -2]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * c",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите сумму наибольшего и наименьшего значений $y = {{a}}\\sin(x + 1) + {{c}}$.",
+        "hints": [],
+        "solution": "$(c + A) + (c - A)$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "cos(x)",
+      "variables": ["x"],
+      "range": [0.1, 3]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Упростите $\\sin\\left(x + \\dfrac{\\pi}{2}\\right)$.",
+        "hints": [],
+        "solution": "Формула приведения."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 4, 6]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [3, 6, 9]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 / gcd(a, b)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите наименьший положительный период $y = \\sin {{a}}x + \\cos {{b}}x$ в виде $c\\pi$; запишите $c$.",
+        "hints": [],
+        "solution": "НОК периодов $\\dfrac{2\\pi}{ {{a}} }$ и $\\dfrac{2\\pi}{ {{b}} }$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 3, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "k",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите наибольшее значение $y = \\sin^2 x + {{k}}\\cos x$.",
+        "hints": [],
+        "solution": "При $k \\ge 2$ максимум при $\\cos x = 1$: $1 - \\cos^2 x + {{k}}\\cos x$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        }
+      ],
+      "constraints": [],
+      "answer": "-1 - k",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите наименьшее значение $y = \\cos 2x + {{k}}\\sin x$.",
+        "hints": [],
+        "solution": "$1 - 2t^2 + kt$, $t \\in [-1; 1]$; минимум при $t = -1$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [3, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "d == 10 ? 7 : 3",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько корней имеет уравнение $\\sin x = \\dfrac{x}{ {{d}} }$?",
+        "hints": [],
+        "solution": "Пересечение синусоиды с прямой: число точек считается по графику."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [1, 2, 5]
+        },
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [3, 5, 7]
+        }
+      ],
+      "constraints": [],
+      "answer": "n",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько корней уравнения $\\operatorname{tg} x = {{v}}$ лежит на отрезке $[0; {{n}}\\pi]$?",
+        "hints": [],
+        "solution": "Один корень на каждом периоде длины $\\pi$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Множество значений $y = \\sin x \\cos x$:",
+        "hints": [],
+        "solution": "$\\dfrac{1}{2}\\sin 2x$.",
+        "options": [
+          "$\\left[-\\dfrac{1}{2}; \\dfrac{1}{2}\\right]$",
+          "$[-1; 1]$",
+          "$[0; 1]$",
+          "$\\left[0; \\dfrac{1}{2}\\right]$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Функция $y = |\\cos x|$ имеет период:",
+        "hints": [],
+        "solution": "Отрицательные «горбы» отражаются вверх.",
+        "options": ["$\\pi$", "$2\\pi$", "$\\dfrac{\\pi}{2}$", "$4\\pi$"]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Какая функция не является периодической?",
+        "hints": [],
+        "solution": "Нули $\\sqrt{\\pi n}$ сближаются.",
+        "options": [
+          "$y = \\sin x^2$",
+          "$y = \\sin 3x$",
+          "$y = \\cos^2 x$",
+          "$y = \\operatorname{tg} 2x$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения.",
+        "hints": [],
+        "solution": "Проверьте по определениям.",
+        "options": [
+          "$\\sin x + \\cos x \\le \\sqrt{2}$ для всех $x$",
+          "$y = \\sin x$ ограничена",
+          "$y = x\\sin x$ чётная",
+          "$y = \\operatorname{tg} x$ ограничена",
+          "$y = \\sin x + \\cos x$ нечётная"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "hard",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: функция и наименьший положительный период.",
+        "hints": [],
+        "solution": "$\\dfrac{2\\pi}{k}$ и $\\dfrac{\\pi}{k}$.",
+        "options": [
+          "$\\sin 3x$",
+          "$\\operatorname{tg}\\dfrac{x}{2}$",
+          "$\\cos^2 x$",
+          "$\\sin\\dfrac{2x}{3}$"
+        ],
+        "matches": ["$\\dfrac{2\\pi}{3}$", "$2\\pi$", "$\\pi$", "$3\\pi$"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "hard",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию наибольшие значения.",
+        "hints": [],
+        "solution": "0,5 < 1 < 1,41 < 5.",
+        "options": [
+          "$\\sin x \\cos x$",
+          "$\\sin x$",
+          "$\\sin x + \\cos x$",
+          "$3\\sin x + 4\\cos x$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "hard",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Наименьший положительный период функции $y = \\sin x + \\sin 2x$ равен $___\\pi$ (впишите число).",
+        "hints": [],
+        "solution": "НОК периодов $2\\pi$ и $\\pi$.",
+        "accepted": ["2"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [-2, -1, 1, 2]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "plot",
+        "x": [-7, 7],
+        "y": [-5, 5],
+        "functions": [
+          {
+            "expr": "a * sin(x) + c"
+          }
+        ],
+        "axes": {
+          "x": "x",
+          "y": "y"
+        }
+      },
+      "answer": "a * c",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "По рисунку графика $y = A\\sin x + c$ найдите $A \\cdot c$.",
+        "hints": [],
+        "solution": "$c$ — средняя линия, $A$ — отклонение от неё."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [5, 8]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [12, 15]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [1, -3]
+        }
+      ],
+      "constraints": ["mod(sqrt(a^2 + b^2), 1) == 0"],
+      "answer": "sqrt(a^2 + b^2) + c",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите наибольшее значение $y = {{a}}\\sin x + {{b}}\\cos x + {{c}}$.",
+        "hints": [],
+        "solution": "Амплитуда $\\sqrt{a^2 + b^2}$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "hard",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "-sin(x)",
+      "variables": ["x"],
+      "range": [0.1, 3]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Упростите $\\cos\\left(\\dfrac{3\\pi}{2} - x\\right)$.",
+        "hints": [],
+        "solution": "Формула приведения."
+      }
+    }
+  }
+]
