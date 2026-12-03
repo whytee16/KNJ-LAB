@@ -1,0 +1,1651 @@
+[
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [4, 6, 8]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [5, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "a * b / 4",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Две стороны треугольника {{a}} и {{b}}, угол между ними 30°. Найдите площадь.",
+        "hints": [],
+        "solution": "$S = \\dfrac{1}{2}ab\\sin 30°$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [3, 6, 8]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [4, 5, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "a * b / 2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Две стороны {{a}} и {{b}}, угол между ними 90°. Найдите площадь.",
+        "hints": [],
+        "solution": "$\\sin 90° = 1$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [4, 6, 8]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [5, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "a * b / 4",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Две стороны {{a}} и {{b}}, угол между ними 150°. Найдите площадь.",
+        "hints": [],
+        "solution": "$\\sin 150° = \\dfrac{1}{2}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [0, 1, 2, 3, 4]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "a",
+          "expr": "t == 0 ? 13 : (t == 1 ? 5 : (t == 2 ? 10 : (t == 3 ? 17 : 9)))"
+        },
+        {
+          "name": "b",
+          "expr": "t == 0 ? 14 : (t == 1 ? 5 : (t == 2 ? 10 : (t == 3 ? 10 : 10)))"
+        },
+        {
+          "name": "c",
+          "expr": "t == 0 ? 15 : (t == 1 ? 6 : (t == 2 ? 12 : (t == 3 ? 9 : 17)))"
+        },
+        {
+          "name": "s",
+          "expr": "t == 0 ? 84 : (t == 1 ? 12 : (t == 2 ? 48 : (t == 3 ? 36 : 36)))"
+        }
+      ],
+      "figure": {
+        "kind": "triangle",
+        "a": "a",
+        "b": "b",
+        "c": "c",
+        "labels": {
+          "a": "{{a}}",
+          "b": "{{b}}",
+          "c": "{{c}}"
+        },
+        "vertices": ["A", "B", "C"]
+      },
+      "answer": "(a + b + c) / 2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Стороны треугольника {{a}}, {{b}}, {{c}} (см. рисунок). Найдите полупериметр.",
+        "hints": [],
+        "solution": "$p = \\dfrac{a + b + c}{2}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [0, 1, 2, 3, 4]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "a",
+          "expr": "t == 0 ? 13 : (t == 1 ? 5 : (t == 2 ? 10 : (t == 3 ? 17 : 9)))"
+        },
+        {
+          "name": "b",
+          "expr": "t == 0 ? 14 : (t == 1 ? 5 : (t == 2 ? 10 : (t == 3 ? 10 : 10)))"
+        },
+        {
+          "name": "c",
+          "expr": "t == 0 ? 15 : (t == 1 ? 6 : (t == 2 ? 12 : (t == 3 ? 9 : 17)))"
+        },
+        {
+          "name": "s",
+          "expr": "t == 0 ? 84 : (t == 1 ? 12 : (t == 2 ? 48 : (t == 3 ? 36 : 36)))"
+        }
+      ],
+      "answer": "s",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите площадь треугольника со сторонами {{a}}, {{b}}, {{c}} по формуле Герона.",
+        "hints": [],
+        "solution": "$S = \\sqrt{p(p - a)(p - b)(p - c)}$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Формула площади треугольника через две стороны и угол:",
+        "hints": [],
+        "solution": "Формула.",
+        "options": [
+          "$\\dfrac{1}{2}ab\\sin C$",
+          "$ab\\sin C$",
+          "$\\dfrac{1}{2}ab\\cos C$",
+          "$\\dfrac{a + b}{2}\\sin C$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "При каком угле между двумя данными сторонами площадь треугольника наибольшая?",
+        "hints": [],
+        "solution": "$\\sin C \\le 1$.",
+        "options": ["90°", "60°", "45°", "180°"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Формула площади через стороны $\\sqrt{p(p - a)(p - b)(p - c)}$ называется формулой ___.",
+        "hints": [],
+        "solution": "Название.",
+        "accepted": ["Герона"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "easy",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: угол и синус.",
+        "hints": [],
+        "solution": "Значения синуса.",
+        "options": ["30°", "90°", "0°", "60°"],
+        "matches": ["0,5", "1", "0", "$\\dfrac{\\sqrt{3}}{2}$"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения.",
+        "hints": [],
+        "solution": "Свойства.",
+        "options": [
+          "$\\sin 150° = \\sin 30°$",
+          "Площадь не меняется при замене угла $C$ на $180° - C$",
+          "Площадь наибольшая при прямом угле между сторонами",
+          "Площадь равна $ab$ всегда",
+          "$\\sin 120° = -\\dfrac{\\sqrt3}{2}$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "easy",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию площади треугольников со сторонами 4 и 6 при угле между ними:",
+        "hints": [],
+        "solution": "Синус растёт до 90°.",
+        "options": ["30°", "45°", "60°", "90°"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [3, 5]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [4, 7]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [5, 8]
+        }
+      ],
+      "constraints": [],
+      "answer": "(a + b + c) / 2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите полупериметр треугольника со сторонами {{a}}, {{b}}, {{c}}.",
+        "hints": [],
+        "solution": "Половина периметра."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Что такое $p$ в формуле Герона?",
+        "hints": [],
+        "solution": "Обозначение.",
+        "options": ["полупериметр", "периметр", "площадь", "высота"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Площадь треугольника равна половине произведения двух сторон на ___ угла между ними.",
+        "hints": [],
+        "solution": "Формула.",
+        "accepted": ["синус"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 4, 6]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [3, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "a * b * sqrt(2) / 4",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Стороны {{a}} и {{b}}, угол между ними 45°. Найдите площадь (до сотых).",
+        "hints": [],
+        "solution": "$\\sin 45° = \\dfrac{\\sqrt2}{2}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [4, 6]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [5, 10]
+        },
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [1, 4]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "s",
+          "expr": "a * b / (2 * (k + 1))"
+        }
+      ],
+      "answer": "2 * s / (a * b)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Площадь треугольника {{s}}, стороны {{a}} и {{b}}. Найдите синус угла между ними (до сотых).",
+        "hints": [],
+        "solution": "$\\sin C = \\dfrac{2S}{ab}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [0, 1, 2, 3, 4]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "a",
+          "expr": "t == 0 ? 13 : (t == 1 ? 5 : (t == 2 ? 10 : (t == 3 ? 17 : 9)))"
+        },
+        {
+          "name": "b",
+          "expr": "t == 0 ? 14 : (t == 1 ? 5 : (t == 2 ? 10 : (t == 3 ? 10 : 10)))"
+        },
+        {
+          "name": "c",
+          "expr": "t == 0 ? 15 : (t == 1 ? 6 : (t == 2 ? 12 : (t == 3 ? 9 : 17)))"
+        },
+        {
+          "name": "s",
+          "expr": "t == 0 ? 84 : (t == 1 ? 12 : (t == 2 ? 48 : (t == 3 ? 36 : 36)))"
+        }
+      ],
+      "answer": "2 * s / c",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите высоту к стороне {{c}} треугольника со сторонами {{a}}, {{b}}, {{c}}.",
+        "hints": [],
+        "solution": "$h = 2S/c$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [0, 1, 2, 3, 4]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "a",
+          "expr": "t == 0 ? 13 : (t == 1 ? 5 : (t == 2 ? 10 : (t == 3 ? 17 : 9)))"
+        },
+        {
+          "name": "b",
+          "expr": "t == 0 ? 14 : (t == 1 ? 5 : (t == 2 ? 10 : (t == 3 ? 10 : 10)))"
+        },
+        {
+          "name": "c",
+          "expr": "t == 0 ? 15 : (t == 1 ? 6 : (t == 2 ? 12 : (t == 3 ? 9 : 17)))"
+        },
+        {
+          "name": "s",
+          "expr": "t == 0 ? 84 : (t == 1 ? 12 : (t == 2 ? 48 : (t == 3 ? 36 : 36)))"
+        }
+      ],
+      "answer": "2 * s / (a + b + c)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите радиус вписанной окружности треугольника со сторонами {{a}}, {{b}}, {{c}}.",
+        "hints": [],
+        "solution": "$r = S / p$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [0, 1, 2, 3, 4]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "a",
+          "expr": "t == 0 ? 13 : (t == 1 ? 5 : (t == 2 ? 10 : (t == 3 ? 17 : 9)))"
+        },
+        {
+          "name": "b",
+          "expr": "t == 0 ? 14 : (t == 1 ? 5 : (t == 2 ? 10 : (t == 3 ? 10 : 10)))"
+        },
+        {
+          "name": "c",
+          "expr": "t == 0 ? 15 : (t == 1 ? 6 : (t == 2 ? 12 : (t == 3 ? 9 : 17)))"
+        },
+        {
+          "name": "s",
+          "expr": "t == 0 ? 84 : (t == 1 ? 12 : (t == 2 ? 48 : (t == 3 ? 36 : 36)))"
+        }
+      ],
+      "answer": "a * b * c / (4 * s)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите радиус описанной окружности треугольника со сторонами {{a}}, {{b}}, {{c}}.",
+        "hints": [],
+        "solution": "$R = \\dfrac{abc}{4S}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [4, 6, 8]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [5, 7]
+        }
+      ],
+      "constraints": [],
+      "answer": "a * b / 2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Площадь параллелограмма со сторонами {{a}} и {{b}} и углом 30°.",
+        "hints": [],
+        "solution": "$S = ab\\sin 30°$."
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные формулы площади треугольника.",
+        "hints": [],
+        "solution": "Формулы.",
+        "options": [
+          "$\\dfrac{1}{2}ah_a$",
+          "$\\dfrac{1}{2}ab\\sin C$",
+          "$pr$",
+          "$abc$",
+          "$\\dfrac{a + b + c}{2}$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Площадь равностороннего треугольника со стороной 4:",
+        "hints": [],
+        "solution": "$\\dfrac{16\\sqrt3}{4}$.",
+        "options": ["$4\\sqrt3$", "$8\\sqrt3$", "16", "$2\\sqrt3$"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "medium",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: стороны и площадь.",
+        "hints": [],
+        "solution": "Формула Герона.",
+        "options": ["5, 5, 6", "10, 10, 12", "13, 14, 15", "9, 10, 17"],
+        "matches": ["12", "48", "84", "36"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "medium",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Площадь треугольника равна произведению полупериметра на радиус ___ окружности.",
+        "hints": [],
+        "solution": "$S = pr$.",
+        "accepted": ["вписанной"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "medium",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию площади треугольников со сторонами:",
+        "hints": [],
+        "solution": "12 < 36 < 48 < 84.",
+        "options": ["5, 5, 6", "9, 10, 17", "10, 10, 12", "13, 14, 15"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [0, 1, 2, 3, 4]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "a",
+          "expr": "t == 0 ? 13 : (t == 1 ? 5 : (t == 2 ? 10 : (t == 3 ? 17 : 9)))"
+        },
+        {
+          "name": "b",
+          "expr": "t == 0 ? 14 : (t == 1 ? 5 : (t == 2 ? 10 : (t == 3 ? 10 : 10)))"
+        },
+        {
+          "name": "c",
+          "expr": "t == 0 ? 15 : (t == 1 ? 6 : (t == 2 ? 12 : (t == 3 ? 9 : 17)))"
+        },
+        {
+          "name": "s",
+          "expr": "t == 0 ? 84 : (t == 1 ? 12 : (t == 2 ? 48 : (t == 3 ? 36 : 36)))"
+        }
+      ],
+      "figure": {
+        "kind": "triangle",
+        "a": "a",
+        "b": "b",
+        "c": "c",
+        "labels": {
+          "a": "{{a}}",
+          "b": "{{b}}",
+          "c": "{{c}}"
+        },
+        "vertices": ["A", "B", "C"]
+      },
+      "answer": "s",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "По рисунку найдите площадь треугольника.",
+        "hints": [],
+        "solution": "Формула Герона."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [4, 6, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "a^2 / 2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Площадь ромба со стороной {{a}} и углом 150°.",
+        "hints": [],
+        "solution": "$S = a^2\\sin 150°$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Как изменится площадь треугольника, если две стороны увеличить в 2 раза, а угол между ними не менять?",
+        "hints": [],
+        "solution": "$\\dfrac{1}{2}(2a)(2b)\\sin C$.",
+        "options": ["в 4 раза", "в 2 раза", "не изменится", "в 8 раз"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [4, 6]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [6, 8]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "s",
+          "expr": "a * b / 4"
+        }
+      ],
+      "answer": "30",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Две стороны {{a}} и {{b}}, площадь {{s}}. Найдите острый угол между ними (в градусах), если $\\sin = 0{,}5$.",
+        "hints": [],
+        "solution": "$\\sin C = 2S/(ab) = 0{,}5$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "medium",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "a * b / 4",
+      "variables": ["a", "b"],
+      "range": [1, 9]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите площадь треугольника через стороны $a$, $b$ и угол 30° между ними.",
+        "hints": [],
+        "solution": "$\\sin 30° = 1/2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [5, 6]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [8, 10]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "s",
+          "expr": "a * b * 0.3"
+        }
+      ],
+      "answer": "sqrt(a^2 + b^2 - 2 * a * b * sqrt(1 - (2 * s / (a * b))^2))",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Площадь треугольника {{s}}, а две его стороны {{a}} и {{b}}. Найдите третью сторону, если угол между данными сторонами острый (до сотых).",
+        "hints": [],
+        "solution": "Найдите $\\sin C$, затем $\\cos C$ и примените теорему косинусов."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [0, 1, 2, 3, 4]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "a",
+          "expr": "t == 0 ? 13 : (t == 1 ? 5 : (t == 2 ? 10 : (t == 3 ? 17 : 9)))"
+        },
+        {
+          "name": "b",
+          "expr": "t == 0 ? 14 : (t == 1 ? 5 : (t == 2 ? 10 : (t == 3 ? 10 : 10)))"
+        },
+        {
+          "name": "c",
+          "expr": "t == 0 ? 15 : (t == 1 ? 6 : (t == 2 ? 12 : (t == 3 ? 9 : 17)))"
+        },
+        {
+          "name": "s",
+          "expr": "t == 0 ? 84 : (t == 1 ? 12 : (t == 2 ? 48 : (t == 3 ? 36 : 36)))"
+        }
+      ],
+      "answer": "2 * s / max(a, b, c)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите высоту к наибольшей стороне треугольника {{a}}, {{b}}, {{c}}.",
+        "hints": [],
+        "solution": "$h = 2S/c$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [0, 1, 2, 3, 4]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "a",
+          "expr": "t == 0 ? 13 : (t == 1 ? 5 : (t == 2 ? 10 : (t == 3 ? 17 : 9)))"
+        },
+        {
+          "name": "b",
+          "expr": "t == 0 ? 14 : (t == 1 ? 5 : (t == 2 ? 10 : (t == 3 ? 10 : 10)))"
+        },
+        {
+          "name": "c",
+          "expr": "t == 0 ? 15 : (t == 1 ? 6 : (t == 2 ? 12 : (t == 3 ? 9 : 17)))"
+        },
+        {
+          "name": "s",
+          "expr": "t == 0 ? 84 : (t == 1 ? 12 : (t == 2 ? 48 : (t == 3 ? 36 : 36)))"
+        }
+      ],
+      "answer": "2 * s / max(a, b, c)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите наименьшую высоту треугольника со сторонами {{a}}, {{b}}, {{c}}.",
+        "hints": [],
+        "solution": "К наибольшей стороне — наименьшая высота."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [6, 8, 10]
+        },
+        {
+          "name": "e",
+          "kind": "choice",
+          "values": [4, 12]
+        }
+      ],
+      "constraints": [],
+      "answer": "d * e / 4",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Площадь четырёхугольника с диагоналями {{d}} и {{e}} и углом 30° между ними.",
+        "hints": [],
+        "solution": "$S = \\dfrac{1}{2}d_1d_2\\sin\\varphi$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 4, 6]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [3, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "a * b * sqrt(3) / 4",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Стороны треугольника {{a}} и {{b}}, угол между ними 60°. Найдите площадь (до сотых).",
+        "hints": [],
+        "solution": "$\\sin 60° = \\dfrac{\\sqrt3}{2}$."
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения.",
+        "hints": [],
+        "solution": "Формулы.",
+        "options": [
+          "$S = \\dfrac{abc}{4R}$",
+          "$S = \\dfrac{1}{2}d_1d_2\\sin\\varphi$ для четырёхугольника",
+          "Из всех треугольников с данными сторонами $a$, $b$ наибольшую площадь имеет прямоугольный",
+          "Формула Герона работает только для прямоугольных треугольников",
+          "Площадь равна произведению высот"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Отношение площадей треугольников с общим углом и сторонами 2, 3 и 4, 6, образующими этот угол:",
+        "hints": [],
+        "solution": "$(2 \\cdot 3) : (4 \\cdot 6)$.",
+        "options": ["1 : 4", "1 : 2", "1 : 3", "2 : 3"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: треугольник со сторонами 13, 14, 15 — величина.",
+        "hints": [],
+        "solution": "Вычисления.",
+        "options": [
+          "площадь",
+          "полупериметр",
+          "радиус вписанной окружности",
+          "высота к стороне 14"
+        ],
+        "matches": ["84", "21", "4", "12"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Для треугольника 13, 14, 15 радиус вписанной окружности равен ___.",
+        "hints": [],
+        "solution": "$r = 84 / 21$.",
+        "accepted": ["4"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию радиус вписанной окружности треугольников:",
+        "hints": [],
+        "solution": "1,5 < 2 < 3 < 4.",
+        "options": ["5, 5, 6", "9, 10, 17", "10, 10, 12", "13, 14, 15"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [4, 6]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [6, 10]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "s",
+          "expr": "a * b / 2"
+        }
+      ],
+      "answer": "30",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Стороны параллелограмма {{a}} и {{b}}, площадь {{s}}. Найдите острый угол (в градусах), если ответ — табличный угол.",
+        "hints": [],
+        "solution": "$\\sin\\alpha = S/(ab) = 0{,}5$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [4, 6, 8]
+        },
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        },
+        {
+          "name": "q",
+          "kind": "choice",
+          "values": [3, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "a * q / 2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите площадь треугольника с вершинами $(0;0)$, $({{a}};0)$, $({{p}};{{q}})$.",
+        "hints": [],
+        "solution": "Основание на оси, высота — ордината."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Треугольник с данными сторонами 6 и 8 и переменным углом между ними. Наибольшая площадь равна…",
+        "hints": [],
+        "solution": "При прямом угле.",
+        "options": ["24", "48", "12", "14"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [3, 4, 6]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [5, 8]
+        }
+      ],
+      "constraints": [],
+      "answer": "b * c * sqrt(3) / 4",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "В треугольнике $AB = {{c}}$, $AC = {{b}}$, $\\angle A = 120°$. Найдите площадь (до сотых).",
+        "hints": [],
+        "solution": "$\\sin 120° = \\dfrac{\\sqrt3}{2}$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "s / p",
+      "variables": ["s", "p"],
+      "range": [1, 9]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите радиус вписанной окружности через площадь $s$ и полупериметр $p$.",
+        "hints": [],
+        "solution": "$r = S/p$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "sqrt(4^2 + (21 - 13)^2)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите расстояние от центра вписанной окружности до вершины $C$ треугольника 13, 14, 15, если угол $C$ лежит против стороны 13 (до сотых).",
+        "hints": [],
+        "solution": "Отрезок касательной от $C$ равен $p - c = 21 - 13 = 8$, $r = 4$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "sqrt(2 * 13^2 + 2 * 15^2 - 14^2) / 2",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите длину медианы к стороне 14 треугольника 13, 14, 15 (до сотых).",
+        "hints": [],
+        "solution": "Формула медианы."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        },
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [12, 15, 21]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "s",
+          "expr": "p * r"
+        }
+      ],
+      "answer": "2 * s / r",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Площадь треугольника {{s}}, радиус вписанной окружности {{r}}. Найдите периметр.",
+        "hints": [],
+        "solution": "$S = pr$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [5, 7, 9]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [6, 8]
+        }
+      ],
+      "constraints": [],
+      "answer": "a * b / 2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Две стороны треугольника {{a}} и {{b}}. Какое наибольшее значение может принимать площадь?",
+        "hints": [],
+        "solution": "При угле 90°."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [0, 1, 2, 3, 4]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "a",
+          "expr": "t == 0 ? 13 : (t == 1 ? 5 : (t == 2 ? 10 : (t == 3 ? 17 : 9)))"
+        },
+        {
+          "name": "b",
+          "expr": "t == 0 ? 14 : (t == 1 ? 5 : (t == 2 ? 10 : (t == 3 ? 10 : 10)))"
+        },
+        {
+          "name": "c",
+          "expr": "t == 0 ? 15 : (t == 1 ? 6 : (t == 2 ? 12 : (t == 3 ? 9 : 17)))"
+        },
+        {
+          "name": "s",
+          "expr": "t == 0 ? 84 : (t == 1 ? 12 : (t == 2 ? 48 : (t == 3 ? 36 : 36)))"
+        }
+      ],
+      "answer": "(a * b * c / (4 * s)) / (2 * s / (a + b + c))",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите отношение радиусов описанной и вписанной окружностей треугольника {{a}}, {{b}}, {{c}} (до сотых).",
+        "hints": [],
+        "solution": "$R = \\dfrac{abc}{4S}$, $r = \\dfrac{S}{p}$."
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения.",
+        "hints": [],
+        "solution": "Неравенство Эйлера и формулы.",
+        "options": [
+          "$R \\ge 2r$ для любого треугольника",
+          "Для равностороннего $R = 2r$",
+          "$S = 2R^2 \\sin A \\sin B \\sin C$",
+          "$R = r$ для любого треугольника",
+          "Площадь равна $R^2$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Треугольник со сторонами 9, 10, 17 — какой?",
+        "hints": [],
+        "solution": "$289 > 81 + 100$.",
+        "options": ["тупоугольный", "остроугольный", "прямоугольный", "не существует"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "hard",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: треугольник 5, 5, 6 — величина.",
+        "hints": [],
+        "solution": "Вычисления.",
+        "options": [
+          "площадь",
+          "полупериметр",
+          "радиус вписанной окружности",
+          "радиус описанной окружности"
+        ],
+        "matches": ["12", "8", "1,5", "3,125"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "hard",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Для любого треугольника $R \\ge 2r$, причём равенство только для ___ треугольника.",
+        "hints": [],
+        "solution": "Неравенство Эйлера.",
+        "accepted": ["равностороннего", "правильного"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "hard",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию радиус описанной окружности треугольников:",
+        "hints": [],
+        "solution": "3,125 < 6,25 < 8,125 < 10,625.",
+        "options": ["5, 5, 6", "10, 10, 12", "13, 14, 15", "9, 10, 17"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [3, 4]
+        },
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [5, 6]
+        },
+        {
+          "name": "s",
+          "kind": "choice",
+          "values": [24, 36]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * s / h",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Площадь треугольника {{s}}, две высоты {{h}} и {{k}}. Найдите сторону, к которой проведена высота {{h}}.",
+        "hints": [],
+        "solution": "$a = 2S/h_a$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [2, 3]
+        },
+        {
+          "name": "q",
+          "kind": "choice",
+          "values": [4, 6]
+        },
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [5, 8]
+        }
+      ],
+      "constraints": [],
+      "answer": "q / p",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Высоты треугольника {{p}}, {{q}}, {{r}}. Как относится сторона к высоте {{p}} к стороне к высоте {{q}}? Запишите отношение (до сотых).",
+        "hints": [],
+        "solution": "Стороны обратно пропорциональны высотам."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Может ли треугольник иметь высоты 1, 2 и 5?",
+        "hints": [],
+        "solution": "Стороны пропорциональны 1, 1/2, 1/5: $\\dfrac{1}{2} + \\dfrac{1}{5} < 1$.",
+        "options": ["Нет", "Да", "Только прямоугольный", "Только тупоугольный"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [0, 1]
+        },
+        {
+          "name": "y",
+          "kind": "choice",
+          "values": [0, 2]
+        },
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [4, 6]
+        },
+        {
+          "name": "q",
+          "kind": "choice",
+          "values": [5, 8]
+        }
+      ],
+      "constraints": [],
+      "answer": "abs(p - x) * abs(q - y) / 2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Площадь треугольника с вершинами $({{x}};{{y}})$, $({{p}};{{y}})$, $({{x}};{{q}})$.",
+        "hints": [],
+        "solution": "Прямоугольный треугольник с катетами по осям."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "hard",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "3 * sqrt(3) * r^2",
+      "variables": ["r"],
+      "range": [1, 9]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите площадь равностороннего треугольника через радиус $r$ вписанной окружности.",
+        "hints": [],
+        "solution": "Сторона $2\\sqrt{3}r$, $S = pr$."
+      }
+    }
+  }
+]
