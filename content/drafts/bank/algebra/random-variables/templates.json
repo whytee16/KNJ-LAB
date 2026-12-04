@@ -1,0 +1,1387 @@
+[
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "1.6",
+      "tolerance": {},
+      "decimals": 1
+    },
+    "texts": {
+      "ru": {
+        "statement": "Случайная величина $X$ принимает значения 1 и 2 с вероятностями 0,4 и 0,6. Найдите $M(X)$.",
+        "hints": [],
+        "solution": "$1 \\cdot 0{,}4 + 2 \\cdot 0{,}6$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "3.5",
+      "tolerance": {},
+      "decimals": 1
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите математическое ожидание числа очков при одном броске игрального кубика.",
+        "hints": [],
+        "solution": "$\\dfrac{1 + 2 + \\dots + 6}{6}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "q",
+          "kind": "choice",
+          "values": [0.3, 0.6, 0.8]
+        }
+      ],
+      "constraints": [],
+      "answer": "1 - q",
+      "tolerance": {},
+      "decimals": 1
+    },
+    "texts": {
+      "ru": {
+        "statement": "Случайная величина принимает значения 0 и 1 с вероятностями ${{q}}$ и $p$. Найдите $p$.",
+        "hints": [],
+        "solution": "Сумма вероятностей равна 1."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 4]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [5, 6]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [7, 9]
+        },
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [10, 14]
+        }
+      ],
+      "constraints": [],
+      "answer": "(a + b + c + d) / 4",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите среднее арифметическое ряда: {{a}}, {{b}}, {{c}}, {{d}}.",
+        "hints": [],
+        "solution": "Сумма, делённая на количество."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 4]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [5, 6]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [7, 9]
+        },
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [10, 14]
+        }
+      ],
+      "constraints": [],
+      "answer": "max(a, b, c, d) - min(a, b, c, d)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите размах ряда: {{a}}, {{b}}, {{c}}, {{d}}.",
+        "hints": [],
+        "solution": "Наибольшее минус наименьшее."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сумма вероятностей всех значений дискретной случайной величины равна:",
+        "hints": [],
+        "solution": "Свойство распределения.",
+        "options": ["1", "0", "100", "числу значений"]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Математическое ожидание — это:",
+        "hints": [],
+        "solution": "Смысл $M(X)$.",
+        "options": [
+          "среднее значение случайной величины",
+          "наибольшее значение",
+          "самое частое значение",
+          "разброс значений"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Дисперсия характеризует:",
+        "hints": [],
+        "solution": "Смысл $D(X)$.",
+        "options": [
+          "разброс значений вокруг среднего",
+          "среднее значение",
+          "наибольшее значение",
+          "число значений"
+        ]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Квадратный корень из дисперсии называется средним квадратическим ___.",
+        "hints": [],
+        "solution": "Термин.",
+        "accepted": ["отклонением", "отклонение"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "easy",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: величина и обозначение.",
+        "hints": [],
+        "solution": "Обозначения.",
+        "options": [
+          "математическое ожидание",
+          "дисперсия",
+          "среднее квадратическое отклонение",
+          "вероятность события"
+        ],
+        "matches": ["$M(X)$", "$D(X)$", "$\\sigma(X)$", "$P(A)$"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения.",
+        "hints": [],
+        "solution": "Свойства.",
+        "options": [
+          "$M(c) = c$ для постоянной $c$",
+          "$D(c) = 0$",
+          "$D(X) \\ge 0$",
+          "$M(X) \\ge 0$ всегда",
+          "$D(X)$ может быть отрицательной"
+        ]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "easy",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию медиан рядов.",
+        "hints": [],
+        "solution": "2 < 4 < 5 < 8.",
+        "options": ["1, 2, 3", "2, 4, 6", "3, 5, 9", "7, 8, 10"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [3, 4]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [5, 6]
+        },
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [7, 8]
+        },
+        {
+          "name": "e",
+          "kind": "choice",
+          "values": [9, 11]
+        }
+      ],
+      "constraints": [],
+      "answer": "c",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите медиану ряда: {{a}}, {{b}}, {{c}}, {{d}}, {{e}} (числа упорядочены).",
+        "hints": [],
+        "solution": "Средний элемент."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [10, 20, 50]
+        }
+      ],
+      "constraints": [],
+      "answer": "n / 2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Монету бросают {{n}} раз. Найдите математическое ожидание числа выпавших орлов.",
+        "hints": [],
+        "solution": "$np = {{n}} \\cdot 0{,}5$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [4, 6, 8]
+        }
+      ],
+      "constraints": [],
+      "answer": "m",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите моду ряда: 2, {{m}}, 3, {{m}}, 5, {{m}}, 7.",
+        "hints": [],
+        "solution": "Чаще всего встречается {{m}}."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "2.1",
+      "tolerance": {},
+      "decimals": 1
+    },
+    "texts": {
+      "ru": {
+        "statement": "$X$ принимает значения 1, 2, 3 с вероятностями 0,2; 0,5; 0,3. Найдите $M(X)$.",
+        "hints": [],
+        "solution": "$0{,}2 + 1 + 0{,}9$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "1.4",
+      "tolerance": {},
+      "decimals": 1
+    },
+    "texts": {
+      "ru": {
+        "statement": "$X$ принимает значения 0, 2, 4 с вероятностями 0,5; 0,3; 0,2. Найдите $M(X)$.",
+        "hints": [],
+        "solution": "$0 + 0{,}6 + 0{,}8$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "1",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "$X$ принимает значения −1 и 1 с вероятностями 0,5 и 0,5. Найдите $D(X)$.",
+        "hints": [],
+        "solution": "$M(X) = 0$, $M(X^2) = 1$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 4, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "a^2 / 4",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "$X$ принимает значения 0 и {{a}} с вероятностями 0,5 и 0,5. Найдите $D(X)$ (до сотых).",
+        "hints": [],
+        "solution": "$M(X) = \\dfrac{a}{2}$, $D = M(X^2) - M^2(X)$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [2, 5]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [1, 4]
+        }
+      ],
+      "constraints": [],
+      "answer": "3 * m + b",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите $M(3X + {{b}})$, если $M(X) = {{m}}$.",
+        "hints": [],
+        "solution": "$M(aX + b) = aM(X) + b$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [1, 3, 5]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [2, 7]
+        }
+      ],
+      "constraints": [],
+      "answer": "4 * d",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите $D(2X + {{b}})$, если $D(X) = {{d}}$.",
+        "hints": [],
+        "solution": "$D(aX + b) = a^2 D(X)$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Чему равна дисперсия числа очков на кубике (до сотых)?",
+        "hints": [],
+        "solution": "$M(X^2) = \\dfrac{91}{6}$, $D = \\dfrac{91}{6} - 3{,}5^2$.",
+        "options": ["2,92", "3,5", "1,71", "6"]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Если $X$ и $Y$ — независимые величины, то $D(X + Y)$ равна:",
+        "hints": [],
+        "solution": "Свойство дисперсии.",
+        "options": ["$D(X) + D(Y)$", "$D(X) \\cdot D(Y)$", "$D(X) - D(Y)$", "$(D(X) + D(Y))^2$"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные формулы.",
+        "hints": [],
+        "solution": "Свойства.",
+        "options": [
+          "$M(X + Y) = M(X) + M(Y)$",
+          "$M(cX) = cM(X)$",
+          "$D(X) = M(X^2) - M^2(X)$",
+          "$D(cX) = cD(X)$",
+          "$D(X + c) = D(X) + c$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "medium",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: ряд и среднее.",
+        "hints": [],
+        "solution": "Среднее арифметическое.",
+        "options": ["2, 4, 6", "1, 1, 4", "5, 5, 5, 5", "0, 6"],
+        "matches": ["4", "2", "5", "3"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "medium",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите шаги вычисления дисперсии.",
+        "hints": [],
+        "solution": "Формула дисперсии.",
+        "options": [
+          "найти $M(X)$",
+          "найти $M(X^2)$",
+          "вычислить $M^2(X)$",
+          "найти разность $M(X^2) - M^2(X)$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "medium",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Для числа успехов в $n$ независимых испытаниях с вероятностью успеха $p$ математическое ожидание равно $n ___$ (впишите букву).",
+        "hints": [],
+        "solution": "Биномиальное распределение.",
+        "accepted": ["p"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [0.6, 0.8, 0.9]
+        },
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [10, 20]
+        }
+      ],
+      "constraints": [],
+      "answer": "n * p",
+      "tolerance": {},
+      "decimals": 1
+    },
+    "texts": {
+      "ru": {
+        "statement": "Стрелок попадает с вероятностью {{p}}. Найдите математическое ожидание числа попаданий из {{n}} выстрелов.",
+        "hints": [],
+        "solution": "$np$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "8 / 3",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите дисперсию ряда: 2, 4, 6.",
+        "hints": [],
+        "solution": "Среднее 4, квадраты отклонений 4, 0, 4."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [1, 3, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "0.8 - k / 10",
+      "tolerance": {},
+      "decimals": 1
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите вероятность $p_3$, если $X$ принимает три значения с вероятностями 0,2; 0,{{k}} и $p_3$.",
+        "hints": [],
+        "solution": "$p_3 = 1 - 0{,}2 - 0{,}{{k}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "1",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "$X$ — число орлов при двух бросаниях монеты. Найдите $M(X)$.",
+        "hints": [],
+        "solution": "Значения 0, 1, 2 с вероятностями 0,25; 0,5; 0,25."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "0.5",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "$X$ — число орлов при двух бросаниях монеты. Найдите $D(X)$ (до сотых).",
+        "hints": [],
+        "solution": "$npq = 2 \\cdot 0{,}5 \\cdot 0{,}5$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [10, 20, 50]
+        },
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [0.2, 0.5]
+        }
+      ],
+      "constraints": [],
+      "answer": "n * p * (1 - p)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите дисперсию числа успехов в {{n}} испытаниях с вероятностью успеха {{p}} (до сотых).",
+        "hints": [],
+        "solution": "$npq$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [4, 9, 16, 25]
+        }
+      ],
+      "constraints": [],
+      "answer": "sqrt(d)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите среднее квадратическое отклонение, если $D(X) = {{d}}$.",
+        "hints": [],
+        "solution": "$\\sigma = \\sqrt{D}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "1.25",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "$X$ принимает значения 1, 2, 3, 4 с равными вероятностями. Найдите $D(X)$ (до сотых).",
+        "hints": [],
+        "solution": "$M = 2{,}5$, $M(X^2) = 7{,}5$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "w",
+          "kind": "choice",
+          "values": [1000, 5000, 10000]
+        }
+      ],
+      "constraints": [],
+      "answer": "w / 100",
+      "tolerance": {},
+      "unit": "тг"
+    },
+    "texts": {
+      "ru": {
+        "statement": "В лотерее 100 билетов: один выигрыш {{w}} тг, остальные без выигрыша. Найдите математическое ожидание выигрыша на один билет.",
+        "hints": [],
+        "solution": "$\\dfrac{ {{w}} }{100}$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Игра: выигрыш 10 тг с вероятностью 0,3, проигрыш 5 тг с вероятностью 0,7. Средний результат:",
+        "hints": [],
+        "solution": "$3 - 3{,}5$.",
+        "options": ["−0,5 тг", "0,5 тг", "3 тг", "−3,5 тг"]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Как изменится дисперсия, если все значения увеличить на 5?",
+        "hints": [],
+        "solution": "$D(X + c) = D(X)$.",
+        "options": ["не изменится", "увеличится на 5", "увеличится в 5 раз", "увеличится на 25"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения для биномиального распределения с $n$ испытаниями и вероятностью $p$.",
+        "hints": [],
+        "solution": "Формулы Бернулли.",
+        "options": [
+          "$M = np$",
+          "$D = np(1 - p)$",
+          "$P(X = k) = C_n^k p^k (1 - p)^{n - k}$",
+          "$D = np$",
+          "$M = n(1 - p)$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: величина и значение для числа очков на кубике.",
+        "hints": [],
+        "solution": "Равномерное распределение.",
+        "options": ["$M(X)$", "$P(X = 6)$", "$P(X \\le 2)$", "$M(2X)$"],
+        "matches": ["3,5", "$\\dfrac{1}{6}$", "$\\dfrac{1}{3}$", "7"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию дисперсии.",
+        "hints": [],
+        "solution": "0 < 1 < 4 < 9.",
+        "options": [
+          "$X \\equiv 5$",
+          "значения $\\pm 1$ с вероятностью 0,5",
+          "значения $\\pm 2$ с вероятностью 0,5",
+          "значения $\\pm 3$ с вероятностью 0,5"
+        ]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Если все значения случайной величины умножить на $k$, дисперсия умножится на $k^{___}$ (впишите число).",
+        "hints": [],
+        "solution": "$D(kX) = k^2 D(X)$.",
+        "accepted": ["2"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [4, 5, 6]
+        },
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 3]
+        }
+      ],
+      "constraints": [],
+      "answer": "combinations(n, k) / 2^n",
+      "tolerance": {},
+      "decimals": 3
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите вероятность ровно {{k}} орлов при {{n}} бросаниях монеты (до тысячных).",
+        "hints": [],
+        "solution": "Формула Бернулли."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [4, 7]
+        }
+      ],
+      "constraints": [],
+      "answer": "a + b",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите $M(X + Y)$, если $M(X) = {{a}}$, $M(Y) = {{b}}$.",
+        "hints": [],
+        "solution": "Матожидание суммы."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [1, 4]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [2, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "a + b",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите $D(X - Y)$ для независимых $X$, $Y$, если $D(X) = {{a}}$, $D(Y) = {{b}}$.",
+        "hints": [],
+        "solution": "Дисперсии складываются."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        },
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [2, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "d + m^2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите $M(X^2)$, если $M(X) = {{m}}$, $D(X) = {{d}}$.",
+        "hints": [],
+        "solution": "$M(X^2) = D(X) + M^2(X)$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "1.75",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Стрелок стреляет до первого попадания, но не более 3 раз; вероятность попадания 0,5. Найдите математическое ожидание числа выстрелов.",
+        "hints": [],
+        "solution": "$1 \\cdot 0{,}5 + 2 \\cdot 0{,}25 + 3 \\cdot 0{,}25$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [0.2, 0.4, 0.5]
+        }
+      ],
+      "constraints": [],
+      "answer": "p * (1 - p)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите $D(X)$, если $X$ принимает значения 0 и 1 с вероятностями $1 - p$ и $p$, $p = {{p}}$ (до сотых).",
+        "hints": [],
+        "solution": "$D = p(1 - p)$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "0.5",
+      "tolerance": {},
+      "decimals": 1
+    },
+    "texts": {
+      "ru": {
+        "statement": "Величина принимает значения 0 и 1 с вероятностями $1 - p$ и $p$. При каком $p$ её дисперсия наибольшая?",
+        "hints": [],
+        "solution": "$p(1 - p)$ максимальна при $p = 0{,}5$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "7",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сумма очков на двух кубиках. Найдите математическое ожидание.",
+        "hints": [],
+        "solution": "$3{,}5 + 3{,}5$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "35 / 6",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сумма очков на двух кубиках. Найдите дисперсию (до сотых).",
+        "hints": [],
+        "solution": "Дисперсии независимых величин складываются: $2 \\cdot \\dfrac{35}{12}$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Какое значение суммы очков двух кубиков наиболее вероятно?",
+        "hints": [],
+        "solution": "Шесть благоприятных исходов из 36.",
+        "options": ["7", "6", "12", "2"]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Величины $X$ и $Y$ независимы, $D(X) = 2$, $D(Y) = 3$. Найдите $D(2X - Y)$.",
+        "hints": [],
+        "solution": "$4 \\cdot 2 + 3$.",
+        "options": ["11", "1", "7", "5"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения.",
+        "hints": [],
+        "solution": "Свойства.",
+        "options": [
+          "Если $D(X) = 0$, то $X$ — постоянная",
+          "$\\sigma(cX) = |c|\\sigma(X)$",
+          "$M(XY) = M(X)M(Y)$ для независимых $X$, $Y$",
+          "$D(X + Y) = D(X) + D(Y)$ для любых $X$, $Y$",
+          "$M(X^2) = M^2(X)$ всегда"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "hard",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: распределение и дисперсия.",
+        "hints": [],
+        "solution": "Формулы.",
+        "options": [
+          "число орлов при 4 бросках",
+          "число шестёрок при 6 бросках кубика",
+          "значения 0 и 4 с вероятностью 0,5",
+          "постоянная 7"
+        ],
+        "matches": ["1", "$\\dfrac{5}{6}$", "4", "0"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "hard",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию математические ожидания.",
+        "hints": [],
+        "solution": "0,5 < 1 < 3,5 < 7.",
+        "options": [
+          "число шестёрок при 3 бросках кубика",
+          "число орлов при 2 бросках",
+          "очки на кубике",
+          "сумма очков на двух кубиках"
+        ]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "hard",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Закон больших чисел: при большом числе испытаний среднее арифметическое значений приближается к математическому ___.",
+        "hints": [],
+        "solution": "Смысл матожидания.",
+        "accepted": ["ожиданию"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        },
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [0.3, 0.5, 0.8]
+        }
+      ],
+      "constraints": [],
+      "answer": "1 - (1 - p)^n",
+      "tolerance": {},
+      "decimals": 3
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите вероятность хотя бы одного попадания из {{n}} выстрелов с вероятностью попадания {{p}} (до тысячных).",
+        "hints": [],
+        "solution": "Через противоположное событие."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [12, 30, 60]
+        }
+      ],
+      "constraints": [],
+      "answer": "n / 6",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько раз в среднем выпадет шестёрка при {{n}} бросках кубика?",
+        "hints": [],
+        "solution": "$np$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "w",
+          "kind": "choice",
+          "values": [100, 300]
+        },
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [0.2, 0.25, 0.5]
+        }
+      ],
+      "constraints": [],
+      "answer": "w * p / (1 - p)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "тг"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Игра честная, если средний выигрыш равен 0. Выигрыш {{w}} тг с вероятностью {{p}}, иначе проигрыш $x$ тг. Найдите $x$.",
+        "hints": [],
+        "solution": "${{w}} \\cdot {{p}} = x(1 - {{p}})$."
+      }
+    }
+  }
+]
