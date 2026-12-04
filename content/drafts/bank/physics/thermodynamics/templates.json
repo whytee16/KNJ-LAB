@@ -1,0 +1,1939 @@
+[
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "v1",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        },
+        {
+          "name": "v2",
+          "kind": "choice",
+          "values": [4, 5, 6]
+        },
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [100, 200, 300]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "plot",
+        "x": [0, "v2 * 1.3"],
+        "y": [0, "p * 1.5"],
+        "lines": [
+          {
+            "points": [
+              ["v1", "p"],
+              ["v2", "p"]
+            ],
+            "label": "p = const"
+          },
+          {
+            "points": [
+              ["v1", 0],
+              ["v1", "p"]
+            ]
+          },
+          {
+            "points": [
+              ["v2", 0],
+              ["v2", "p"]
+            ]
+          }
+        ],
+        "points": [
+          {
+            "x": "v1",
+            "y": "p",
+            "label": "1"
+          },
+          {
+            "x": "v2",
+            "y": "p",
+            "label": "2"
+          }
+        ],
+        "axes": {
+          "x": "V, л",
+          "y": "p, кПа"
+        }
+      },
+      "answer": "p * (v2 - v1)",
+      "tolerance": {},
+      "unit": "Дж"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Газ изобарно расширился от {{v1}} л до {{v2}} л при давлении {{p}} кПа (см. рисунок). Найдите работу газа.",
+        "hints": [],
+        "solution": "$A = p\\Delta V$; кПа · л = Дж."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "q",
+          "kind": "choice",
+          "values": [500, 800, 1000]
+        },
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [200, 300, 400]
+        }
+      ],
+      "constraints": [],
+      "answer": "q - a",
+      "tolerance": {},
+      "unit": "Дж"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Газ получил {{q}} Дж теплоты и совершил работу {{a}} Дж. Найдите изменение внутренней энергии.",
+        "hints": [],
+        "solution": "Первый закон: $Q = \\Delta U + A$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "nu",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        },
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [200, 300, 400]
+        }
+      ],
+      "constraints": [],
+      "answer": "1.5 * nu * 8.31 * t",
+      "tolerance": {},
+      "decimals": 0,
+      "unit": "Дж"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите внутреннюю энергию {{nu}} моль одноатомного идеального газа при {{t}} К. $R = 8{,}31$ Дж/(моль·К).",
+        "hints": [],
+        "solution": "$U = \\dfrac32\\nu RT$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "q1",
+          "kind": "choice",
+          "values": [100, 200, 500]
+        },
+        {
+          "name": "q2",
+          "kind": "choice",
+          "values": [60, 80, 150]
+        }
+      ],
+      "constraints": ["q2 < q1"],
+      "answer": "100 * (q1 - q2) / q1",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "%"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Тепловая машина получила от нагревателя {{q1}} кДж и отдала холодильнику {{q2}} кДж. Найдите КПД в процентах.",
+        "hints": [],
+        "solution": "$\\eta = \\dfrac{Q_1 - Q_2}{Q_1}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "t1",
+          "kind": "choice",
+          "values": [400, 500, 600, 800]
+        },
+        {
+          "name": "t2",
+          "kind": "choice",
+          "values": [250, 300]
+        }
+      ],
+      "constraints": [],
+      "answer": "100 * (t1 - t2) / t1",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "%"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите КПД идеальной тепловой машины (в %) с температурами нагревателя {{t1}} К и холодильника {{t2}} К.",
+        "hints": [],
+        "solution": "Цикл Карно: $\\eta = \\dfrac{T_1 - T_2}{T_1}$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Какой процесс называют адиабатным?",
+        "hints": [],
+        "solution": "$Q = 0$.",
+        "options": [
+          "Без теплообмена с окружающей средой",
+          "При постоянной температуре",
+          "При постоянном давлении",
+          "При постоянном объёме"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Чему равна работа газа при изохорном процессе?",
+        "hints": [],
+        "solution": "Объём не меняется.",
+        "options": ["Нулю", "$p\\Delta V$", "$Q$", "$\\Delta U$ с минусом"]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "От чего зависит внутренняя энергия данной массы идеального газа?",
+        "hints": [],
+        "solution": "$U = \\dfrac i2\\nu RT$.",
+        "options": [
+          "Только от температуры",
+          "Только от объёма",
+          "От давления и объёма отдельно",
+          "От формы сосуда"
+        ]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Количество теплоты, переданное газу, идёт на изменение его внутренней энергии и на совершение газом ___.",
+        "hints": [],
+        "solution": "Первый закон термодинамики.",
+        "accepted": ["работы", "работа"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "easy",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: процесс → запись первого закона термодинамики.",
+        "hints": [],
+        "solution": "Подставляем особенности процесса.",
+        "options": ["Изотермический", "Изохорный", "Изобарный", "Адиабатный"],
+        "matches": [
+          "$Q = A$",
+          "$Q = \\Delta U$",
+          "$Q = \\Delta U + p\\Delta V$",
+          "$0 = \\Delta U + A$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите основные части тепловой машины.",
+        "hints": [],
+        "solution": "Схема тепловой машины.",
+        "options": ["Нагреватель", "Рабочее тело", "Холодильник", "Аккумулятор", "Конденсатор"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "q1",
+          "kind": "choice",
+          "values": [500, 1000, 2000]
+        },
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [100, 200, 300]
+        }
+      ],
+      "constraints": [],
+      "answer": "100 * a / q1",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "%"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Тепловая машина за цикл получает {{q1}} Дж и совершает работу {{a}} Дж. Найдите КПД в процентах.",
+        "hints": [],
+        "solution": "$\\eta = A/Q_1$."
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "easy",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию КПД идеальной машины с холодильником 300 К и нагревателем:",
+        "hints": [],
+        "solution": "25, 40, 50, 70 %.",
+        "options": ["400 К", "500 К", "600 К", "1000 К"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Невозможно создать вечный двигатель второго рода — это следствие ___ закона термодинамики.",
+        "hints": [],
+        "solution": "Теплота не переходит полностью в работу в цикле.",
+        "accepted": ["второго", "2"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [300, 500, 800]
+        },
+        {
+          "name": "q",
+          "kind": "choice",
+          "values": [100, 200]
+        }
+      ],
+      "constraints": [],
+      "answer": "a - q",
+      "tolerance": {},
+      "unit": "Дж"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Над газом совершили работу {{a}} Дж, при этом он отдал {{q}} Дж теплоты. Найдите изменение внутренней энергии.",
+        "hints": [],
+        "solution": "$\\Delta U = A_{внеш} + Q$, $Q < 0$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "nu",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        },
+        {
+          "name": "dt",
+          "kind": "choice",
+          "values": [10, 20, 50, 100]
+        }
+      ],
+      "constraints": [],
+      "answer": "1.5 * nu * 8.31 * dt",
+      "tolerance": {},
+      "decimals": 0,
+      "unit": "Дж"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Одноатомный газ ({{nu}} моль) нагрели изохорно на {{dt}} К. Какое количество теплоты ему сообщили? $R = 8{,}31$ Дж/(моль·К).",
+        "hints": [],
+        "solution": "$Q = \\Delta U = \\dfrac32\\nu R\\Delta T$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "nu",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        },
+        {
+          "name": "dt",
+          "kind": "choice",
+          "values": [10, 20, 50, 100]
+        }
+      ],
+      "constraints": [],
+      "answer": "nu * 8.31 * dt",
+      "tolerance": {},
+      "decimals": 0,
+      "unit": "Дж"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Одноатомный газ ({{nu}} моль) нагрели изобарно на {{dt}} К. Найдите работу газа. $R = 8{,}31$ Дж/(моль·К).",
+        "hints": [],
+        "solution": "$A = p\\Delta V = \\nu R\\Delta T$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "nu",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "dt",
+          "kind": "choice",
+          "values": [10, 20, 50, 100]
+        }
+      ],
+      "constraints": [],
+      "answer": "2.5 * nu * 8.31 * dt",
+      "tolerance": {},
+      "decimals": 0,
+      "unit": "Дж"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Одноатомный газ ({{nu}} моль) нагрели изобарно на {{dt}} К. Какое количество теплоты ему сообщили? $R = 8{,}31$ Дж/(моль·К).",
+        "hints": [],
+        "solution": "$Q = \\Delta U + A = \\dfrac52\\nu R\\Delta T$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p1",
+          "kind": "choice",
+          "values": [100, 150]
+        },
+        {
+          "name": "p2",
+          "kind": "choice",
+          "values": [200, 300, 400]
+        },
+        {
+          "name": "v1",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "v2",
+          "kind": "choice",
+          "values": [3, 4, 5]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "plot",
+        "x": [0, "v2 * 1.3"],
+        "y": [0, "p2 * 1.3"],
+        "lines": [
+          {
+            "points": [
+              ["v1", "p1"],
+              ["v1", "p2"],
+              ["v2", "p2"],
+              ["v2", "p1"],
+              ["v1", "p1"]
+            ],
+            "label": "цикл"
+          }
+        ],
+        "points": [
+          {
+            "x": "v1",
+            "y": "p1",
+            "label": "1"
+          },
+          {
+            "x": "v1",
+            "y": "p2",
+            "label": "2"
+          },
+          {
+            "x": "v2",
+            "y": "p2",
+            "label": "3"
+          },
+          {
+            "x": "v2",
+            "y": "p1",
+            "label": "4"
+          }
+        ],
+        "axes": {
+          "x": "V, л",
+          "y": "p, кПа"
+        }
+      },
+      "answer": "(p2 - p1) * (v2 - v1)",
+      "tolerance": {},
+      "unit": "Дж"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите работу газа за цикл 1–2–3–4 (см. рисунок): $p_1 = {{p1}}$ кПа, $p_2 = {{p2}}$ кПа, $V_1 = {{v1}}$ л, $V_2 = {{v2}}$ л.",
+        "hints": [],
+        "solution": "Работа за цикл — площадь прямоугольника внутри цикла."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [100, 200, 400]
+        },
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [200, 400, 800]
+        }
+      ],
+      "constraints": [],
+      "answer": "a / p",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "л"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Газ при давлении {{p}} кПа изобарно расширился, совершив работу {{a}} Дж. На сколько литров увеличился объём?",
+        "hints": [],
+        "solution": "$\\Delta V = A/p$; Дж/кПа = л."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "eta",
+          "kind": "choice",
+          "values": [20, 25, 40, 50]
+        },
+        {
+          "name": "t2",
+          "kind": "choice",
+          "values": [270, 300]
+        }
+      ],
+      "constraints": [],
+      "answer": "t2 / (1 - eta / 100)",
+      "tolerance": {},
+      "decimals": 0,
+      "unit": "К"
+    },
+    "texts": {
+      "ru": {
+        "statement": "КПД идеальной тепловой машины {{eta}} %, температура холодильника {{t2}} К. Найдите температуру нагревателя.",
+        "hints": [],
+        "solution": "$T_1 = \\dfrac{T_2}{1 - \\eta}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "eta",
+          "kind": "choice",
+          "values": [20, 25, 40]
+        },
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [10, 20, 50]
+        }
+      ],
+      "constraints": [],
+      "answer": "a * 100 / eta - a",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "кДж"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Двигатель с КПД {{eta}} % совершил работу {{a}} кДж. Сколько теплоты он отдал холодильнику?",
+        "hints": [],
+        "solution": "$Q_1 = A/\\eta$, $Q_2 = Q_1 - A$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Газ адиабатно расширяется. Что происходит с его температурой?",
+        "hints": [],
+        "solution": "$\\Delta U = -A < 0$.",
+        "options": ["Понижается", "Повышается", "Не меняется", "Сначала растёт, потом падает"]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Почему при быстром накачивании шины насос нагревается?",
+        "hints": [],
+        "solution": "$\\Delta U = A_{внеш}$.",
+        "options": [
+          "Сжатие воздуха почти адиабатное, над ним совершается работа",
+          "Трение колёс",
+          "Воздух охлаждается",
+          "Растёт масса воздуха"
+        ]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Газ изотермически расширяется. Выберите верные утверждения.",
+        "hints": [],
+        "solution": "$\\Delta U = 0$, $Q = A > 0$.",
+        "options": [
+          "Внутренняя энергия не меняется",
+          "Газ получает теплоту",
+          "Вся полученная теплота идёт на работу",
+          "Газ отдаёт теплоту",
+          "Температура растёт"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "medium",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Одноатомный газ, $\\nu R\\Delta T = 100$ Дж. Установите соответствие.",
+        "hints": [],
+        "solution": "$\\Delta U = \\frac32\\nu R\\Delta T$.",
+        "options": [
+          "$\\Delta U$",
+          "Работа при изобарном нагреве",
+          "Теплота при изобарном нагреве",
+          "$\\Delta U$ при изотермическом процессе"
+        ],
+        "matches": ["150 Дж", "100 Дж", "250 Дж", "0 Дж"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "medium",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию количество теплоты, полученное 1 моль одноатомного газа ($R = 8{,}31$ Дж/(моль·К)):",
+        "hints": [],
+        "solution": "0; ≈ 125; ≈ 208; ≈ 416 Дж.",
+        "options": [
+          "Адиабатное сжатие",
+          "Изохорный нагрев на 10 К",
+          "Изобарный нагрев на 10 К",
+          "Изобарный нагрев на 20 К"
+        ]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "medium",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Работа газа за цикл численно равна ___ фигуры, ограниченной циклом на графике $p(V)$.",
+        "hints": [],
+        "solution": "Геометрический смысл работы.",
+        "accepted": ["площади", "площадь"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [100, 250, 400]
+        }
+      ],
+      "constraints": [],
+      "answer": "a",
+      "tolerance": {},
+      "unit": "Дж"
+    },
+    "texts": {
+      "ru": {
+        "statement": "При изотермическом сжатии над газом совершили работу {{a}} Дж. Сколько теплоты отдал газ?",
+        "hints": [],
+        "solution": "$\\Delta U = 0$: $|Q| = A$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "medium",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "2.5 * n * 8.31 * t",
+      "variables": ["n", "t"],
+      "range": [1, 10]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите количество теплоты для изобарного нагревания $n$ моль одноатомного газа на $t$ кельвинов ($R = 8{,}31$).",
+        "hints": [],
+        "solution": "$Q = \\frac52\\nu R\\Delta T$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p1",
+          "kind": "choice",
+          "values": [100, 150]
+        },
+        {
+          "name": "v1",
+          "kind": "choice",
+          "values": [1, 2]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "p2",
+          "expr": "2 * p1"
+        },
+        {
+          "name": "v2",
+          "expr": "2 * v1"
+        }
+      ],
+      "figure": {
+        "kind": "plot",
+        "x": [0, "v2 * 1.3"],
+        "y": [0, "p2 * 1.3"],
+        "lines": [
+          {
+            "points": [
+              ["v1", "p1"],
+              ["v1", "p2"],
+              ["v2", "p2"],
+              ["v2", "p1"],
+              ["v1", "p1"]
+            ],
+            "label": "цикл"
+          }
+        ],
+        "points": [
+          {
+            "x": "v1",
+            "y": "p1",
+            "label": "1"
+          },
+          {
+            "x": "v1",
+            "y": "p2",
+            "label": "2"
+          },
+          {
+            "x": "v2",
+            "y": "p2",
+            "label": "3"
+          },
+          {
+            "x": "v2",
+            "y": "p1",
+            "label": "4"
+          }
+        ],
+        "axes": {
+          "x": "V, л",
+          "y": "p, кПа"
+        }
+      },
+      "answer": "100 * 1 / (1.5 + 5)",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "%"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите КПД цикла 1–2–3–4 (см. рисунок) для одноатомного газа, если $p_2 = 2p_1$, $V_2 = 2V_1$. Ответ в процентах. Подсказка: теплоту газ получает на участках 1–2 и 2–3. Числа на рисунке: $p_1 = {{p1}}$ кПа, $V_1 = {{v1}}$ л.",
+        "hints": [],
+        "solution": "Работа $p_1V_1$; теплота: 1–2 $\\frac32V_1(p_2 - p_1) = 1{,}5p_1V_1$, 2–3 $\\frac52p_2(V_2 - V_1) = 5p_1V_1$; $\\eta = 1/6{,}5 \\approx 15{,}4$ %."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [100, 200]
+        },
+        {
+          "name": "v1",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "v2",
+          "kind": "choice",
+          "values": [3, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "1.5 * p * (v2 - v1)",
+      "tolerance": {},
+      "unit": "Дж"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Одноатомный газ при давлении {{p}} кПа изобарно расширился от {{v1}} до {{v2}} л. Найдите изменение внутренней энергии.",
+        "hints": [],
+        "solution": "$\\Delta U = \\frac32 p\\Delta V$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [100, 200]
+        },
+        {
+          "name": "v1",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "v2",
+          "kind": "choice",
+          "values": [3, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "2.5 * p * (v2 - v1)",
+      "tolerance": {},
+      "unit": "Дж"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Одноатомный газ при давлении {{p}} кПа изобарно расширился от {{v1}} до {{v2}} л. Какое количество теплоты получил газ?",
+        "hints": [],
+        "solution": "$Q = \\frac52 p\\Delta V$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [2, 5, 10]
+        },
+        {
+          "name": "dp",
+          "kind": "choice",
+          "values": [20, 50, 100]
+        }
+      ],
+      "constraints": [],
+      "answer": "1.5 * v * dp",
+      "tolerance": {},
+      "unit": "Дж"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Одноатомный газ в закрытом сосуде объёмом {{v}} л нагрели, давление выросло на {{dp}} кПа. Какое количество теплоты получил газ?",
+        "hints": [],
+        "solution": "$Q = \\Delta U = \\frac32 V\\Delta p$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [40, 60, 100]
+        },
+        {
+          "name": "eta",
+          "kind": "choice",
+          "values": [25, 30, 35]
+        }
+      ],
+      "constraints": [],
+      "answer": "n * 1000 * 3600 / (eta / 100) / 46e6",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "кг"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Двигатель автомобиля мощностью {{n}} кВт с КПД {{eta}} % работает 1 ч. Сколько килограммов бензина он сжигает? Удельная теплота сгорания 46 МДж/кг.",
+        "hints": [],
+        "solution": "$m = \\dfrac{Nt}{\\eta q}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "t1",
+          "kind": "choice",
+          "values": [400, 500]
+        },
+        {
+          "name": "t3",
+          "kind": "choice",
+          "values": [600, 800]
+        },
+        {
+          "name": "t2",
+          "kind": "choice",
+          "values": [300]
+        }
+      ],
+      "constraints": [],
+      "answer": "100 * ((t3 - t2) / t3 - (t1 - t2) / t1)",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "%"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Температуру нагревателя идеальной машины подняли с {{t1}} до {{t3}} К, холодильник {{t2}} К. На сколько процентных пунктов вырос КПД?",
+        "hints": [],
+        "solution": "Сравниваем КПД Карно до и после."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "В каком процессе газ, получив одно и то же количество теплоты, нагреется сильнее?",
+        "hints": [],
+        "solution": "При $V = \\mathrm{const}$ вся теплота идёт на $\\Delta U$.",
+        "options": ["Изохорном", "Изобарном", "Изотермическом", "Одинаково"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "multi_choice",
+      "params": [
+        {
+          "name": "p1",
+          "kind": "choice",
+          "values": [100]
+        },
+        {
+          "name": "p2",
+          "kind": "choice",
+          "values": [300]
+        },
+        {
+          "name": "v1",
+          "kind": "choice",
+          "values": [2]
+        },
+        {
+          "name": "v2",
+          "kind": "choice",
+          "values": [5]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "plot",
+        "x": [0, "v2 * 1.3"],
+        "y": [0, "p2 * 1.3"],
+        "lines": [
+          {
+            "points": [
+              ["v1", "p1"],
+              ["v1", "p2"],
+              ["v2", "p2"],
+              ["v2", "p1"],
+              ["v1", "p1"]
+            ],
+            "label": "цикл"
+          }
+        ],
+        "points": [
+          {
+            "x": "v1",
+            "y": "p1",
+            "label": "1"
+          },
+          {
+            "x": "v1",
+            "y": "p2",
+            "label": "2"
+          },
+          {
+            "x": "v2",
+            "y": "p2",
+            "label": "3"
+          },
+          {
+            "x": "v2",
+            "y": "p1",
+            "label": "4"
+          }
+        ],
+        "axes": {
+          "x": "V, л",
+          "y": "p, кПа"
+        }
+      },
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Цикл 1–2–3–4 на рисунке (прямоугольник в осях $p$, $V$, обход по часовой стрелке). Выберите верные утверждения.",
+        "hints": [],
+        "solution": "За цикл $\\Delta U = 0$.",
+        "options": [
+          "Работа за цикл положительна",
+          "На участке 1–2 работа газа равна нулю",
+          "На участке 2–3 газ совершает работу",
+          "На участке 3–4 газ расширяется",
+          "Изменение внутренней энергии за цикл положительно"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Цикл на рисунке: 1–2 изохорный нагрев, 2–3 изобарное расширение, 3–4 изохорное охлаждение, 4–1 изобарное сжатие. Установите соответствие: участок → знак работы газа.",
+        "hints": [],
+        "solution": "Работа газа $p\\Delta V$.",
+        "options": ["1–2", "2–3", "3–4", "4–1"],
+        "matches": [
+          "Ноль (V = const, нагрев)",
+          "Положительна",
+          "Ноль (V = const, охлаждение)",
+          "Отрицательна"
+        ]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию изменение внутренней энергии 1 моль одноатомного газа ($R = 8{,}31$) при нагреве на:",
+        "hints": [],
+        "solution": "$\\Delta U = 12{,}5\\Delta T$.",
+        "options": ["10 К", "20 К", "50 К", "100 К"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Максимально возможный КПД тепловой машины при заданных температурах даёт цикл ___.",
+        "hints": [],
+        "solution": "$\\eta = 1 - T_2/T_1$.",
+        "accepted": ["Карно"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "q",
+          "kind": "choice",
+          "values": [1000, 2000, 3000]
+        },
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [300, 500]
+        }
+      ],
+      "constraints": [],
+      "answer": "q + a",
+      "tolerance": {},
+      "unit": "кДж"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Холодильник за час отбирает от продуктов {{q}} кДж теплоты, потребляя {{a}} кДж электроэнергии. Сколько теплоты он отдаёт в комнату за это время?",
+        "hints": [],
+        "solution": "$Q_{отд} = Q_{отб} + A$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "q",
+          "kind": "choice",
+          "values": [600, 1000]
+        },
+        {
+          "name": "du",
+          "kind": "choice",
+          "values": [200, 400]
+        },
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [100, 200]
+        }
+      ],
+      "constraints": [],
+      "answer": "(q - du) / p",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "л"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Газ получил {{q}} Дж теплоты, его внутренняя энергия выросла на {{du}} Дж при постоянном давлении {{p}} кПа. На сколько литров увеличился объём?",
+        "hints": [],
+        "solution": "$A = Q - \\Delta U = p\\Delta V$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "nu",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [300]
+        },
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [500, 1000, 2000]
+        }
+      ],
+      "constraints": [],
+      "answer": "t + a / (1.5 * nu * 8.31)",
+      "tolerance": {},
+      "decimals": 0,
+      "unit": "К"
+    },
+    "texts": {
+      "ru": {
+        "statement": "В цилиндре {{nu}} моль одноатомного газа при {{t}} К. Газ адиабатно сжали, совершив над ним работу {{a}} Дж. Найдите конечную температуру. $R = 8{,}31$ Дж/(моль·К).",
+        "hints": [],
+        "solution": "$A = \\Delta U = \\frac32\\nu R\\Delta T$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "1 - b / a",
+      "variables": ["a", "b"],
+      "range": [1, 10]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите КПД цикла Карно через температуры нагревателя $a$ и холодильника $b$ (в долях единицы).",
+        "hints": [],
+        "solution": "$\\eta = 1 - T_2/T_1$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p1",
+          "kind": "choice",
+          "values": [100, 150]
+        },
+        {
+          "name": "p2",
+          "kind": "choice",
+          "values": [200, 300]
+        },
+        {
+          "name": "v1",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "v2",
+          "kind": "choice",
+          "values": [3, 4]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "plot",
+        "x": [0, "v2 * 1.3"],
+        "y": [0, "p2 * 1.3"],
+        "lines": [
+          {
+            "points": [
+              ["v1", "p1"],
+              ["v1", "p2"],
+              ["v2", "p2"],
+              ["v2", "p1"],
+              ["v1", "p1"]
+            ],
+            "label": "цикл"
+          }
+        ],
+        "points": [
+          {
+            "x": "v1",
+            "y": "p1",
+            "label": "1"
+          },
+          {
+            "x": "v1",
+            "y": "p2",
+            "label": "2"
+          },
+          {
+            "x": "v2",
+            "y": "p2",
+            "label": "3"
+          },
+          {
+            "x": "v2",
+            "y": "p1",
+            "label": "4"
+          }
+        ],
+        "axes": {
+          "x": "V, л",
+          "y": "p, кПа"
+        }
+      },
+      "answer": "1.5 * v1 * (p2 - p1) + 2.5 * p2 * (v2 - v1)",
+      "tolerance": {},
+      "unit": "Дж"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Одноатомный газ совершает цикл 1–2–3–4 (см. рисунок): $p_1 = {{p1}}$ кПа, $p_2 = {{p2}}$ кПа, $V_1 = {{v1}}$ л, $V_2 = {{v2}}$ л. Найдите количество теплоты, полученное за цикл (участки 1–2 и 2–3).",
+        "hints": [],
+        "solution": "1–2: $\\frac32V_1\\Delta p$; 2–3: $\\frac52p_2\\Delta V$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p1",
+          "kind": "choice",
+          "values": [100, 150]
+        },
+        {
+          "name": "p2",
+          "kind": "choice",
+          "values": [200, 300]
+        },
+        {
+          "name": "v1",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "v2",
+          "kind": "choice",
+          "values": [3, 4]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "plot",
+        "x": [0, "v2 * 1.3"],
+        "y": [0, "p2 * 1.3"],
+        "lines": [
+          {
+            "points": [
+              ["v1", "p1"],
+              ["v1", "p2"],
+              ["v2", "p2"],
+              ["v2", "p1"],
+              ["v1", "p1"]
+            ],
+            "label": "цикл"
+          }
+        ],
+        "points": [
+          {
+            "x": "v1",
+            "y": "p1",
+            "label": "1"
+          },
+          {
+            "x": "v1",
+            "y": "p2",
+            "label": "2"
+          },
+          {
+            "x": "v2",
+            "y": "p2",
+            "label": "3"
+          },
+          {
+            "x": "v2",
+            "y": "p1",
+            "label": "4"
+          }
+        ],
+        "axes": {
+          "x": "V, л",
+          "y": "p, кПа"
+        }
+      },
+      "answer": "100 * (p2 - p1) * (v2 - v1) / (1.5 * v1 * (p2 - p1) + 2.5 * p2 * (v2 - v1))",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "%"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите КПД цикла 1–2–3–4 (см. рисунок) одноатомного газа в процентах: $p_1 = {{p1}}$ кПа, $p_2 = {{p2}}$ кПа, $V_1 = {{v1}}$ л, $V_2 = {{v2}}$ л.",
+        "hints": [],
+        "solution": "$\\eta = A/Q_{получ}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "eta",
+          "kind": "choice",
+          "values": [20, 25, 30]
+        },
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [60, 75]
+        },
+        {
+          "name": "t2",
+          "kind": "choice",
+          "values": [300]
+        }
+      ],
+      "constraints": ["eta < k"],
+      "answer": "t2 / (1 - eta / k)",
+      "tolerance": {},
+      "decimals": 0,
+      "unit": "К"
+    },
+    "texts": {
+      "ru": {
+        "statement": "КПД реального двигателя {{eta}} %, что составляет {{k}} % от КПД идеальной машины с теми же температурами. Холодильник {{t2}} К. Найдите температуру нагревателя.",
+        "hints": [],
+        "solution": "$\\eta_{ид} = \\eta/k$, $T_1 = T_2/(1 - \\eta_{ид})$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "nu",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        },
+        {
+          "name": "t1",
+          "kind": "choice",
+          "values": [300]
+        },
+        {
+          "name": "t2",
+          "kind": "choice",
+          "values": [350, 400, 500]
+        }
+      ],
+      "constraints": [],
+      "answer": "nu * 8.31 * (t2 - t1)",
+      "tolerance": {},
+      "decimals": 0,
+      "unit": "Дж"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Одноатомный газ ({{nu}} моль) переводят из состояния при {{t1}} К в состояние при {{t2}} К двумя путями: изобарно и изохорно. На сколько джоулей больше теплоты требуется в изобарном процессе? $R = 8{,}31$ Дж/(моль·К).",
+        "hints": [],
+        "solution": "Разница — работа газа $\\nu R\\Delta T$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "v1",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "v2",
+          "kind": "choice",
+          "values": [4, 5, 6]
+        },
+        {
+          "name": "p1",
+          "kind": "choice",
+          "values": [300, 400]
+        },
+        {
+          "name": "p2",
+          "kind": "choice",
+          "values": [100, 200]
+        }
+      ],
+      "constraints": [],
+      "answer": "(p1 + p2) / 2 * (v2 - v1)",
+      "tolerance": {},
+      "unit": "Дж"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Газ расширился от {{v1}} до {{v2}} л, давление линейно уменьшилось от {{p1}} до {{p2}} кПа. Найдите работу газа.",
+        "hints": [],
+        "solution": "Площадь трапеции под графиком $p(V)$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [5, 10, 20]
+        },
+        {
+          "name": "s",
+          "kind": "choice",
+          "values": [10, 20, 50]
+        },
+        {
+          "name": "q",
+          "kind": "choice",
+          "values": [50, 100, 200]
+        }
+      ],
+      "constraints": [],
+      "answer": "q / 2.5 / (1e5 + m * 10 / (s * 1e-4)) / (s * 1e-4) * 100",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "В вертикальном цилиндре под поршнем массой {{m}} кг и площадью {{s}} см² находится одноатомный газ. Атмосферное давление 100 кПа, $g = 10$ м/с². Газу сообщили {{q}} Дж теплоты. На сколько сантиметров поднялся поршень?",
+        "hints": [],
+        "solution": "Изобарно: $Q = \\frac52 p\\Delta V$, $p = p_0 + mg/S$, $\\Delta h = \\Delta V/S$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "t1",
+          "kind": "choice",
+          "values": [293, 295, 300]
+        },
+        {
+          "name": "t2",
+          "kind": "choice",
+          "values": [263, 273, 280]
+        }
+      ],
+      "constraints": [],
+      "answer": "t1 / (t1 - t2)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Тепловой насос (идеальный обратный цикл Карно) отапливает дом при {{t1}} К, забирая теплоту с улицы при {{t2}} К. Во сколько раз полученная домом теплота больше затраченной работы?",
+        "hints": [],
+        "solution": "Отопительный коэффициент $\\dfrac{Q_1}{A} = \\dfrac{T_1}{T_1 - T_2}$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Можно ли охладить комнату, открыв дверцу работающего холодильника?",
+        "hints": [],
+        "solution": "Холодильник отдаёт в комнату $Q + A$.",
+        "options": [
+          "Нет, комната нагреется",
+          "Да, комната охладится",
+          "Температура не изменится",
+          "Да, если холодильник большой"
+        ]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите формулировки второго закона термодинамики.",
+        "hints": [],
+        "solution": "Четвёртое — первый закон.",
+        "options": [
+          "Теплота сама не переходит от холодного тела к горячему",
+          "Невозможен вечный двигатель второго рода",
+          "КПД тепловой машины меньше 100 %",
+          "Энергия не возникает из ничего",
+          "Работа равна изменению кинетической энергии"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "hard",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Одноатомный газ, 1 моль, $R\\Delta T = 200$ Дж. Установите соответствие: процесс с нагревом на $\\Delta T$ → полученная теплота.",
+        "hints": [],
+        "solution": "Первый закон для каждого процесса.",
+        "options": [
+          "Изохорный",
+          "Изобарный",
+          "Адиабатный (то же $\\Delta T$)",
+          "Изотермический с работой 400 Дж"
+        ],
+        "matches": ["300 Дж", "500 Дж", "0 Дж", "400 Дж"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "hard",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию работу газа при расширении от 2 до 6 л:",
+        "hints": [],
+        "solution": "400, 600, 800, 1200 Дж.",
+        "options": [
+          "Изобарно при 100 кПа",
+          "Давление линейно с 200 до 100 кПа",
+          "Изобарно при 200 кПа",
+          "Изобарно при 300 кПа"
+        ]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "hard",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Отношение $Q_1/A$ для теплового насоса называют ___ коэффициентом.",
+        "hints": [],
+        "solution": "Он больше единицы.",
+        "accepted": ["отопительным"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "v1",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "v2",
+          "kind": "choice",
+          "values": [3, 4]
+        },
+        {
+          "name": "p1",
+          "kind": "choice",
+          "values": [100, 200]
+        }
+      ],
+      "constraints": [],
+      "answer": "p1 / v1 * (v2^2 - v1^2) / 2",
+      "tolerance": {},
+      "decimals": 0,
+      "unit": "Дж"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Одноатомный газ расширился так, что $pV^{-1} = \\mathrm{const}$ (давление растёт пропорционально объёму), от {{v1}} до {{v2}} л; начальное давление {{p1}} кПа. Найдите работу газа.",
+        "hints": [],
+        "solution": "$p = kV$, работа — площадь трапеции: $\\dfrac{k(V_2^2 - V_1^2)}{2}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "v1",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "v2",
+          "kind": "choice",
+          "values": [3, 4]
+        },
+        {
+          "name": "p1",
+          "kind": "choice",
+          "values": [100, 200]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * p1 / v1 * (v2^2 - v1^2)",
+      "tolerance": {},
+      "decimals": 0,
+      "unit": "Дж"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько теплоты нужно сообщить одноатомному газу в процессе $p = kV$ при расширении от {{v1}} до {{v2}} л, если начальное давление {{p1}} кПа?",
+        "hints": [],
+        "solution": "$\\Delta U = \\frac32(p_2V_2 - p_1V_1) = \\frac32k(V_2^2 - V_1^2)$, $A = \\frac k2(V_2^2 - V_1^2)$; $Q = 2k(V_2^2 - V_1^2)$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "hard",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "a * (d - c)",
+      "variables": ["a", "c", "d"],
+      "range": [1, 10]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите работу газа за прямоугольный цикл в осях $p$, $V$, если давления отличаются на $a$, а объёмы равны $c$ и $d$ ($c < d$).",
+        "hints": [],
+        "solution": "Площадь прямоугольника."
+      }
+    }
+  }
+]

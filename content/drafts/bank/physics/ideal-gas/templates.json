@@ -1,0 +1,1775 @@
+[
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "v1",
+          "kind": "choice",
+          "values": [6, 8, 12]
+        },
+        {
+          "name": "v2",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        },
+        {
+          "name": "p1",
+          "kind": "choice",
+          "values": [100, 150, 200]
+        }
+      ],
+      "constraints": [],
+      "answer": "p1 * v1 / v2",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "кПа"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Газ изотермически сжали от {{v1}} л до {{v2}} л. Начальное давление {{p1}} кПа. Найдите конечное давление.",
+        "hints": [],
+        "solution": "Закон Бойля — Мариотта: $p_1V_1 = p_2V_2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "t1",
+          "kind": "choice",
+          "values": [200, 250, 300]
+        },
+        {
+          "name": "t2",
+          "kind": "choice",
+          "values": [400, 500, 600]
+        },
+        {
+          "name": "v1",
+          "kind": "choice",
+          "values": [2, 3, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "v1 * t2 / t1",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "л"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Газ изобарно нагрели от {{t1}} К до {{t2}} К. Начальный объём {{v1}} л. Найдите конечный объём.",
+        "hints": [],
+        "solution": "Закон Гей-Люссака: $V/T = \\mathrm{const}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "t1",
+          "kind": "choice",
+          "values": [200, 250, 300]
+        },
+        {
+          "name": "t2",
+          "kind": "choice",
+          "values": [400, 500, 600]
+        },
+        {
+          "name": "p1",
+          "kind": "choice",
+          "values": [100, 120, 150]
+        }
+      ],
+      "constraints": [],
+      "answer": "p1 * t2 / t1",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "кПа"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Газ в закрытом баллоне нагрели от {{t1}} К до {{t2}} К. Начальное давление {{p1}} кПа. Найдите конечное давление.",
+        "hints": [],
+        "solution": "Закон Шарля: $p/T = \\mathrm{const}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [10, 20, 50]
+        },
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [100, 200, 300]
+        }
+      ],
+      "constraints": [],
+      "answer": "p * 1000 * v / 1000 / (8.31 * 300)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "моль"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько молей газа содержится в сосуде объёмом {{v}} л при давлении {{p}} кПа и температуре 300 К? $R = 8{,}31$ Дж/(моль·К).",
+        "hints": [],
+        "solution": "$\\nu = \\dfrac{pV}{RT}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "v1",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        },
+        {
+          "name": "v2",
+          "kind": "choice",
+          "values": [6, 8, 12]
+        },
+        {
+          "name": "p1",
+          "kind": "choice",
+          "values": [120, 240, 300]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "plot",
+        "x": [0, "v2 * 1.25"],
+        "y": [0, "p1 * 1.3"],
+        "functions": [
+          {
+            "expr": "p1 * v1 / x",
+            "label": "T = const"
+          }
+        ],
+        "points": [
+          {
+            "x": "v1",
+            "y": "p1",
+            "label": "1"
+          },
+          {
+            "x": "v2",
+            "y": "p1 * v1 / v2",
+            "label": "2"
+          }
+        ],
+        "axes": {
+          "x": "V, л",
+          "y": "p, кПа"
+        }
+      },
+      "answer": "p1 * v1 / v2",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "кПа"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Газ изотермически расширился (см. рисунок) от {{v1}} л до {{v2}} л при начальном давлении {{p1}} кПа. Найдите давление в состоянии 2.",
+        "hints": [],
+        "solution": "$p_2 = p_1V_1/V_2$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Какой процесс называют изотермическим?",
+        "hints": [],
+        "solution": "«Изо» — равный, «терм» — тепло.",
+        "options": [
+          "При постоянной температуре",
+          "При постоянном давлении",
+          "При постоянном объёме",
+          "Без теплообмена"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Как называется процесс при постоянном давлении?",
+        "hints": [],
+        "solution": "Закон Гей-Люссака.",
+        "options": ["Изобарный", "Изохорный", "Изотермический", "Адиабатный"]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Каков график изотермы в координатах $p$, $V$?",
+        "hints": [],
+        "solution": "$p = \\mathrm{const}/V$.",
+        "options": [
+          "Гипербола",
+          "Прямая через начало координат",
+          "Горизонтальная прямая",
+          "Парабола"
+        ]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Закон $pV = \\mathrm{const}$ при $T = \\mathrm{const}$ называют законом Бойля — ___.",
+        "hints": [],
+        "solution": "Изотермический процесс.",
+        "accepted": ["Мариотта"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "easy",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие между процессом и законом.",
+        "hints": [],
+        "solution": "Газовые законы.",
+        "options": ["Изотермический", "Изобарный", "Изохорный", "Любой (для данной массы)"],
+        "matches": [
+          "$pV = \\mathrm{const}$",
+          "$V/T = \\mathrm{const}$",
+          "$p/T = \\mathrm{const}$",
+          "$pV/T = \\mathrm{const}$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите параметры состояния газа.",
+        "hints": [],
+        "solution": "Макропараметры $p$, $V$, $T$.",
+        "options": ["Давление", "Объём", "Температура", "Скорость сосуда", "Цвет газа"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "t1",
+          "kind": "choice",
+          "values": [200, 300]
+        },
+        {
+          "name": "t2",
+          "kind": "choice",
+          "values": [400, 600, 900]
+        },
+        {
+          "name": "v1",
+          "kind": "choice",
+          "values": [2, 4, 6]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "plot",
+        "x": [0, "t2 * 1.2"],
+        "y": [0, "v1 * t2 / t1 * 1.3"],
+        "lines": [
+          {
+            "points": [
+              [0, 0],
+              ["t2 * 1.1", "v1 * t2 / t1 * 1.1"]
+            ],
+            "label": "p = const"
+          }
+        ],
+        "points": [
+          {
+            "x": "t1",
+            "y": "v1",
+            "label": "1"
+          },
+          {
+            "x": "t2",
+            "y": "v1 * t2 / t1",
+            "label": "2"
+          }
+        ],
+        "axes": {
+          "x": "T, К",
+          "y": "V, л"
+        }
+      },
+      "answer": "v1 * t2 / t1",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "л"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Газ изобарно нагрели (см. рисунок) от {{t1}} К до {{t2}} К, объём в состоянии 1 — {{v1}} л. Найдите объём в состоянии 2.",
+        "hints": [],
+        "solution": "$V_2 = V_1T_2/T_1$."
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "easy",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Газ изотермически сжимают. Расположите объёмы по возрастанию давления газа.",
+        "hints": [],
+        "solution": "$p \\sim 1/V$.",
+        "options": ["8 л", "4 л", "2 л", "1 л"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Процесс изменения состояния газа при постоянном объёме называют ___.",
+        "hints": [],
+        "solution": "Закон Шарля.",
+        "accepted": ["изохорным", "изохорный", "изохорой"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "8.31",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "Дж/(моль·К)"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите значение универсальной газовой постоянной в Дж/(моль·К) с точностью до сотых.",
+        "hints": [],
+        "solution": "$R = kN_A \\approx 8{,}31$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p1",
+          "kind": "choice",
+          "values": [100, 200]
+        },
+        {
+          "name": "t1",
+          "kind": "choice",
+          "values": [300, 400]
+        },
+        {
+          "name": "v1",
+          "kind": "choice",
+          "values": [2, 5, 10]
+        },
+        {
+          "name": "p2",
+          "kind": "choice",
+          "values": [150, 250, 400]
+        },
+        {
+          "name": "t2",
+          "kind": "choice",
+          "values": [200, 450, 600]
+        }
+      ],
+      "constraints": [],
+      "answer": "v1 * p1 * t2 / (p2 * t1)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "л"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Газ при {{p1}} кПа и {{t1}} К занимает {{v1}} л. Какой объём он займёт при {{p2}} кПа и {{t2}} К?",
+        "hints": [],
+        "solution": "Уравнение Клапейрона: $\\dfrac{p_1V_1}{T_1} = \\dfrac{p_2V_2}{T_2}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [14, 28, 56]
+        },
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [10, 20, 50]
+        },
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [280, 300, 350]
+        }
+      ],
+      "constraints": [],
+      "answer": "(m / 28) * 8.31 * t / (v / 1000) / 1000",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "кПа"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите давление {{m}} г азота (28 г/моль) в сосуде {{v}} л при {{t}} К. Ответ в кПа. $R = 8{,}31$ Дж/(моль·К).",
+        "hints": [],
+        "solution": "$pV = \\dfrac mM RT$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [30, 50, 60]
+        },
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [290, 300]
+        }
+      ],
+      "constraints": [],
+      "answer": "1e5 * v * 0.029 / (8.31 * t)",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "кг"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите массу воздуха (29 г/моль) в комнате объёмом {{v}} м³ при давлении 100 кПа и температуре {{t}} К. $R = 8{,}31$ Дж/(моль·К).",
+        "hints": [],
+        "solution": "$m = \\dfrac{pVM}{RT}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "t1",
+          "kind": "choice",
+          "values": [0, 27]
+        },
+        {
+          "name": "p1",
+          "kind": "choice",
+          "values": [200, 300]
+        },
+        {
+          "name": "t2",
+          "kind": "choice",
+          "values": [77, 127, 227]
+        }
+      ],
+      "constraints": [],
+      "answer": "p1 * (t2 + 273) / (t1 + 273)",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "кПа"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Давление газа в баллоне при {{t1}} °C было {{p1}} кПа. Каким оно станет при {{t2}} °C?",
+        "hints": [],
+        "solution": "Изохорный процесс, температуры — в кельвинах."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "t1",
+          "kind": "choice",
+          "values": [200, 300]
+        },
+        {
+          "name": "t2",
+          "kind": "choice",
+          "values": [400, 500, 600]
+        },
+        {
+          "name": "p1",
+          "kind": "choice",
+          "values": [90, 120, 150]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "plot",
+        "x": [0, "t2 * 1.2"],
+        "y": [0, "p1 * t2 / t1 * 1.3"],
+        "lines": [
+          {
+            "points": [
+              [0, 0],
+              ["t2 * 1.1", "p1 * t2 / t1 * 1.1"]
+            ],
+            "label": "V = const"
+          }
+        ],
+        "points": [
+          {
+            "x": "t1",
+            "y": "p1",
+            "label": "1"
+          },
+          {
+            "x": "t2",
+            "y": "p1 * t2 / t1",
+            "label": "2"
+          }
+        ],
+        "axes": {
+          "x": "T, К",
+          "y": "p, кПа"
+        }
+      },
+      "answer": "p1 * t2 / t1",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "кПа"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Газ в закрытом сосуде нагрели (см. рисунок) от {{t1}} К до {{t2}} К. Давление в состоянии 1 — {{p1}} кПа. Найдите давление в состоянии 2.",
+        "hints": [],
+        "solution": "Изохора: $p_2 = p_1T_2/T_1$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [5, 10, 20, 30]
+        }
+      ],
+      "constraints": [],
+      "answer": "(1e5 + 1e4 * h) / 1e5",
+      "tolerance": {},
+      "decimals": 1
+    },
+    "texts": {
+      "ru": {
+        "statement": "Пузырёк воздуха поднимается со дна озера глубиной {{h}} м. Во сколько раз увеличится его объём? Атмосферное давление 100 кПа, температура постоянна, $g = 10$ м/с², плотность воды 1000 кг/м³.",
+        "hints": [],
+        "solution": "$p_1 = p_0 + \\rho gh$, $p_2 = p_0$, $V_2/V_1 = p_1/p_2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [1.5, 2, 3]
+        },
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [200, 250, 300]
+        }
+      ],
+      "constraints": [],
+      "answer": "k * t",
+      "tolerance": {},
+      "unit": "К"
+    },
+    "texts": {
+      "ru": {
+        "statement": "При изобарном нагревании объём газа увеличился в {{k}} раза. Начальная температура {{t}} К. Найдите конечную температуру.",
+        "hints": [],
+        "solution": "$T_2 = T_1V_2/V_1$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Как выглядит изобара в координатах $V$, $T$?",
+        "hints": [],
+        "solution": "$V = \\mathrm{const} \\cdot T$.",
+        "options": [
+          "Прямая, продолжение которой проходит через начало координат",
+          "Гипербола",
+          "Горизонтальная прямая",
+          "Вертикальная прямая"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Почему нельзя бросать баллончики с газом в огонь?",
+        "hints": [],
+        "solution": "Изохорный процесс: $p \\sim T$.",
+        "options": [
+          "При нагревании давление в закрытом баллоне растёт",
+          "Газ остывает",
+          "Объём баллона уменьшается",
+          "Масса газа растёт"
+        ]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Газ изотермически сжали в 2 раза. Выберите верные утверждения.",
+        "hints": [],
+        "solution": "$p = nkT$, $T$ не меняется.",
+        "options": [
+          "Давление выросло в 2 раза",
+          "Концентрация молекул выросла в 2 раза",
+          "Средняя кинетическая энергия молекул не изменилась",
+          "Температура выросла в 2 раза",
+          "Масса газа уменьшилась"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "medium",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие между графиком процесса и его названием.",
+        "hints": [],
+        "solution": "Графики изопроцессов.",
+        "options": [
+          "Гипербола в осях $p$, $V$",
+          "Прямая через начало в осях $V$, $T$",
+          "Прямая через начало в осях $p$, $T$",
+          "Горизонтальная прямая в осях $p$, $V$"
+        ],
+        "matches": ["Изотерма", "Изобара (V от T)", "Изохора", "Изобара (p от V)"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "medium",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию количество вещества в сосуде 8,31 л при 300 К и давлении:",
+        "hints": [],
+        "solution": "$\\nu = pV/(RT)$: 0,17; 0,33; 0,5; 1 моль.",
+        "options": ["50 кПа", "100 кПа", "150 кПа", "300 кПа"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "medium",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Уравнение $pV = \\dfrac mM RT$ называют уравнением Менделеева — ___.",
+        "hints": [],
+        "solution": "Уравнение состояния идеального газа.",
+        "accepted": ["Клапейрона"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [100, 200, 500]
+        },
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [273, 300, 400]
+        }
+      ],
+      "constraints": [],
+      "answer": "p * 1000 * 0.032 / (8.31 * t)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "кг/м³"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите плотность кислорода (32 г/моль) при давлении {{p}} кПа и температуре {{t}} К. $R = 8{,}31$ Дж/(моль·К).",
+        "hints": [],
+        "solution": "$\\rho = \\dfrac{pM}{RT}$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "medium",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "p * v / (8.31 * t)",
+      "variables": ["p", "v", "t"],
+      "range": [1, 10]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите количество вещества газа через давление $p$, объём $v$ и температуру $t$ ($R = 8{,}31$).",
+        "hints": [],
+        "solution": "$\\nu = \\dfrac{pV}{RT}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p1",
+          "kind": "choice",
+          "values": [200, 500, 1000]
+        },
+        {
+          "name": "p2",
+          "kind": "choice",
+          "values": [50, 100, 150]
+        }
+      ],
+      "constraints": [],
+      "answer": "100 * p2 / p1",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "%"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Из баллона выпустили часть газа: давление упало с {{p1}} до {{p2}} кПа при постоянной температуре. Какая доля газа (в %) осталась?",
+        "hints": [],
+        "solution": "При $V, T = \\mathrm{const}$: $m \\sim p$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [2, 4, 6]
+        },
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        }
+      ],
+      "constraints": [],
+      "answer": "d * k / (k - 1)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "л"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Газ изотермически сжали, уменьшив объём на {{d}} л; давление выросло в {{k}} раза. Найдите начальный объём.",
+        "hints": [],
+        "solution": "$V_1 = kV_2$, $V_1 - V_2 = \\Delta V$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "dt",
+          "kind": "choice",
+          "values": [30, 60, 90]
+        },
+        {
+          "name": "q",
+          "kind": "choice",
+          "values": [10, 20, 30]
+        }
+      ],
+      "constraints": [],
+      "answer": "dt * 100 / q",
+      "tolerance": {},
+      "decimals": 0,
+      "unit": "К"
+    },
+    "texts": {
+      "ru": {
+        "statement": "При изобарном нагревании на {{dt}} К объём газа увеличился на {{q}} %. Найдите начальную температуру.",
+        "hints": [],
+        "solution": "$\\Delta V/V = \\Delta T/T$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [10, 20]
+        },
+        {
+          "name": "nu1",
+          "kind": "choice",
+          "values": [0.5, 1]
+        },
+        {
+          "name": "nu2",
+          "kind": "choice",
+          "values": [0.5, 1, 2]
+        },
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [300, 400]
+        }
+      ],
+      "constraints": [],
+      "answer": "(nu1 + nu2) * 8.31 * t / (v / 1000) / 1000",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "кПа"
+    },
+    "texts": {
+      "ru": {
+        "statement": "В сосуде объёмом {{v}} л находится смесь {{nu1}} моль азота и {{nu2}} моль кислорода при {{t}} К. Найдите давление смеси в кПа. $R = 8{,}31$ Дж/(моль·К).",
+        "hints": [],
+        "solution": "Закон Дальтона: $p = (\\nu_1 + \\nu_2)\\dfrac{RT}{V}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [20, 40, 50]
+        },
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [5, 10, 15]
+        },
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [290, 300]
+        }
+      ],
+      "constraints": [],
+      "answer": "p * 1e6 * v / 1000 * 0.032 / (8.31 * t)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "кг"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Баллон объёмом {{v}} л содержит кислород (32 г/моль) под давлением {{p}} МПа при {{t}} К. Найдите массу кислорода. $R = 8{,}31$ Дж/(моль·К).",
+        "hints": [],
+        "solution": "$m = \\dfrac{pVM}{RT}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "v1",
+          "kind": "choice",
+          "values": [2, 3, 5]
+        },
+        {
+          "name": "v2",
+          "kind": "choice",
+          "values": [1, 2, 4]
+        },
+        {
+          "name": "p1",
+          "kind": "choice",
+          "values": [100, 200]
+        },
+        {
+          "name": "p2",
+          "kind": "choice",
+          "values": [300, 400]
+        }
+      ],
+      "constraints": [],
+      "answer": "(p1 * v1 + p2 * v2) / (v1 + v2)",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "кПа"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Два сосуда {{v1}} л и {{v2}} л соединили трубкой. В первом газ под давлением {{p1}} кПа, во втором — {{p2}} кПа. Температура одинакова и не меняется. Найдите установившееся давление.",
+        "hints": [],
+        "solution": "Суммарное количество вещества: $p(V_1 + V_2) = p_1V_1 + p_2V_2$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "На графике в осях $p$, $T$ две изохоры одного газа одинаковой массы. Какая соответствует большему объёму?",
+        "hints": [],
+        "solution": "$p = \\dfrac{\\nu R}{V}T$: наклон обратно пропорционален объёму.",
+        "options": [
+          "Та, у которой меньше наклон",
+          "Та, у которой больше наклон",
+          "Одинаковы",
+          "Нельзя определить"
+        ]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Над газом провели цикл: изобарное нагревание, изохорное охлаждение, изотермическое сжатие. Выберите верные утверждения.",
+        "hints": [],
+        "solution": "Анализируем каждый процесс.",
+        "options": [
+          "В изобарном нагревании объём растёт",
+          "При изохорном охлаждении давление падает",
+          "При изотермическом сжатии давление растёт",
+          "При изохорном охлаждении объём растёт",
+          "При изотермическом сжатии температура падает"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Газ: $p = 100$ кПа, $V = 6$ л, $T = 300$ К. Установите соответствие: процесс → новый параметр.",
+        "hints": [],
+        "solution": "Газовые законы.",
+        "options": [
+          "Изотермически до 2 л",
+          "Изобарно до 600 К",
+          "Изохорно до 450 К",
+          "Изобарно до 150 К"
+        ],
+        "matches": ["300 кПа", "12 л", "150 кПа", "3 л"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию плотность воздуха (29 г/моль) при:",
+        "hints": [],
+        "solution": "$\\rho \\sim p/T$.",
+        "options": ["50 кПа, 400 К", "100 кПа, 400 К", "100 кПа, 300 К", "200 кПа, 300 К"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Давление смеси газов равно сумме ___ давлений компонентов (закон Дальтона).",
+        "hints": [],
+        "solution": "Каждый газ ведёт себя так, будто других нет.",
+        "accepted": ["парциальных"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        },
+        {
+          "name": "q",
+          "kind": "choice",
+          "values": [1.5, 2]
+        }
+      ],
+      "constraints": [],
+      "answer": "k * q",
+      "tolerance": {},
+      "decimals": 1
+    },
+    "texts": {
+      "ru": {
+        "statement": "Объём газа уменьшили в {{k}} раза, а абсолютную температуру увеличили в {{q}} раза. Во сколько раз выросло давление?",
+        "hints": [],
+        "solution": "$p \\sim T/V$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p1",
+          "kind": "choice",
+          "values": [200, 250]
+        },
+        {
+          "name": "t1",
+          "kind": "choice",
+          "values": [-23, 7]
+        },
+        {
+          "name": "t2",
+          "kind": "choice",
+          "values": [27, 47]
+        }
+      ],
+      "constraints": [],
+      "answer": "p1 * (t2 + 273) / (t1 + 273)",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "кПа"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Шина накачана до {{p1}} кПа при {{t1}} °C. Каким станет давление при {{t2}} °C (объём не меняется)?",
+        "hints": [],
+        "solution": "Изохорный процесс в кельвинах."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "v1",
+          "kind": "choice",
+          "values": [2, 4, 5]
+        },
+        {
+          "name": "t1",
+          "kind": "choice",
+          "values": [250, 300]
+        },
+        {
+          "name": "v2",
+          "kind": "choice",
+          "values": [6, 8, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "t1 * v2 / v1",
+      "tolerance": {},
+      "decimals": 0,
+      "unit": "К"
+    },
+    "texts": {
+      "ru": {
+        "statement": "В цилиндре под поршнем {{v1}} л газа при {{t1}} К. До какой температуры нужно нагреть газ изобарно, чтобы объём стал {{v2}} л?",
+        "hints": [],
+        "solution": "$T_2 = T_1V_2/V_1$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "p * m / (8.31 * t)",
+      "variables": ["p", "m", "t"],
+      "range": [1, 10]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите плотность газа через давление $p$, молярную массу $m$ и температуру $t$ ($R = 8{,}31$).",
+        "hints": [],
+        "solution": "$\\rho = \\dfrac{pM}{RT}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "l",
+          "kind": "choice",
+          "values": [10, 20, 30]
+        },
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [2, 5, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "l * 1e5 / (1e5 + 1e4 * h)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Открытую пробирку длиной {{l}} см погрузили вертикально открытым концом вниз в воду на глубину {{h}} м (до дна пробирки). Атмосферное давление 100 кПа, $g = 10$ м/с². Найдите высоту столба воздуха в пробирке (см). Изменением глубины вдоль пробирки пренебречь.",
+        "hints": [],
+        "solution": "Изотермический процесс: $p_0l = (p_0 + \\rho gh)x$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "l1",
+          "kind": "choice",
+          "values": [20, 30]
+        },
+        {
+          "name": "l2",
+          "kind": "choice",
+          "values": [16, 18, 19]
+        }
+      ],
+      "constraints": [],
+      "answer": "760 * (l1 / l2 - 1)",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "мм"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Горизонтальная трубка, запаянная с одного конца, содержит воздух, запертый столбиком ртути. Трубку поставили открытым концом вверх, столб воздуха уменьшился с {{l1}} до {{l2}} см. Найдите длину столбика ртути в мм. Атмосферное давление 760 мм рт. ст.",
+        "hints": [],
+        "solution": "$p_0l_1 = (p_0 + h)l_2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "nu1",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        },
+        {
+          "name": "nu2",
+          "kind": "choice",
+          "values": [1, 3, 5]
+        },
+        {
+          "name": "l",
+          "kind": "choice",
+          "values": [40, 60, 80]
+        }
+      ],
+      "constraints": [],
+      "answer": "l * nu1 / (nu1 + nu2)",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сосуд разделён подвижным поршнем. Слева {{nu1}} моль газа, справа {{nu2}} моль того же газа при одной температуре. Общая длина {{l}} см. Найдите длину левой части.",
+        "hints": [],
+        "solution": "Давления равны: $V \\sim \\nu$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [500, 1000, 2000]
+        },
+        {
+          "name": "t1",
+          "kind": "choice",
+          "values": [270, 290]
+        },
+        {
+          "name": "t2",
+          "kind": "choice",
+          "values": [350, 370]
+        }
+      ],
+      "constraints": [],
+      "answer": "1e5 * 0.029 / 8.31 * (1 / t1 - 1 / t2) * v * 10",
+      "tolerance": {},
+      "decimals": 0,
+      "unit": "Н"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Воздушный шар объёмом {{v}} м³ наполнен воздухом при {{t2}} К, снаружи {{t1}} К. Давление 100 кПа. Найдите подъёмную силу без учёта оболочки (Н). Молярная масса воздуха 29 г/моль, $g = 10$ м/с². $R = 8{,}31$ Дж/(моль·К).",
+        "hints": [],
+        "solution": "$F = (\\rho_1 - \\rho_2)gV$, $\\rho = \\dfrac{pM}{RT}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p1",
+          "kind": "choice",
+          "values": [100, 200]
+        },
+        {
+          "name": "v1",
+          "kind": "choice",
+          "values": [2, 4]
+        },
+        {
+          "name": "p2",
+          "kind": "choice",
+          "values": [150, 300]
+        },
+        {
+          "name": "v2",
+          "kind": "choice",
+          "values": [3, 5, 6]
+        },
+        {
+          "name": "t1",
+          "kind": "choice",
+          "values": [300, 400]
+        }
+      ],
+      "constraints": [],
+      "answer": "t1 * p2 * v2 / (p1 * v1)",
+      "tolerance": {},
+      "decimals": 0,
+      "unit": "К"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Газ переходит из состояния 1 ({{p1}} кПа, {{v1}} л) в состояние 2 ({{p2}} кПа, {{v2}} л). Температура в состоянии 1 — {{t1}} К. Найдите температуру в состоянии 2.",
+        "hints": [],
+        "solution": "$\\dfrac{p_1V_1}{T_1} = \\dfrac{p_2V_2}{T_2}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [10, 20, 40]
+        },
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [280, 300]
+        },
+        {
+          "name": "dp",
+          "kind": "choice",
+          "values": [100, 500, 1000]
+        }
+      ],
+      "constraints": [],
+      "answer": "dp * 1000 * v / 1000 * 32 / (8.31 * t)",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "г"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Из баллона объёмом {{v}} л с кислородом (32 г/моль) при {{t}} К израсходовали газ, давление упало на {{dp}} кПа. Найдите массу израсходованного газа в граммах. $R = 8{,}31$ Дж/(моль·К).",
+        "hints": [],
+        "solution": "$\\Delta m = \\dfrac{\\Delta p\\,VM}{RT}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "v0",
+          "kind": "choice",
+          "values": [0.5, 1]
+        },
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [5, 10, 20]
+        },
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [200, 300, 500]
+        }
+      ],
+      "constraints": [],
+      "answer": "(p - 100) * v / (100 * v0)",
+      "tolerance": {},
+      "decimals": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Насос за один ход захватывает {{v0}} л воздуха при атмосферном давлении 100 кПа и закачивает его в камеру объёмом {{v}} л. Сколько ходов нужно, чтобы давление в камере поднялось от 100 до {{p}} кПа? Температура постоянна.",
+        "hints": [],
+        "solution": "Каждый ход добавляет $\\dfrac{p_0V_0}{V}$ к давлению."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Газ переводят из состояния 1 в состояние 2 по прямой на графике $p(V)$, проходящей через начало координат. Как меняется температура?",
+        "hints": [],
+        "solution": "$p = aV$, $T = pV/(\\nu R) \\sim V^2$.",
+        "options": [
+          "Растёт пропорционально $V^2$",
+          "Не меняется",
+          "Убывает",
+          "Растёт пропорционально $V$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Над постоянной массой газа провели процесс $pV^2 = \\mathrm{const}$ с расширением. Выберите верные утверждения.",
+        "hints": [],
+        "solution": "$T \\sim pV \\sim 1/V$.",
+        "options": [
+          "Давление уменьшается",
+          "Температура уменьшается",
+          "Плотность уменьшается",
+          "Температура растёт",
+          "Давление растёт"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "hard",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Газ: 2 моль при 300 К и 100 кПа ($R = 8{,}31$). Установите соответствие.",
+        "hints": [],
+        "solution": "$V = \\nu RT/p$.",
+        "options": [
+          "Объём",
+          "Объём после изобарного нагрева до 600 К",
+          "Давление после изотермического сжатия вдвое",
+          "Давление после изохорного охлаждения до 150 К"
+        ],
+        "matches": ["≈ 49,9 л", "≈ 99,7 л", "200 кПа", "50 кПа"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "hard",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию температуры состояния газа (масса постоянна):",
+        "hints": [],
+        "solution": "$T \\sim pV$: 200, 300, 400, 500.",
+        "options": [
+          "p = 100 кПа, V = 2 л",
+          "p = 50 кПа, V = 6 л",
+          "p = 200 кПа, V = 2 л",
+          "p = 100 кПа, V = 5 л"
+        ]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "hard",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Газ, свойства которого описываются уравнением $pV = \\nu RT$, называют ___ газом.",
+        "hints": [],
+        "solution": "Модель МКТ.",
+        "accepted": ["идеальным"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [280, 300]
+        },
+        {
+          "name": "dp",
+          "kind": "choice",
+          "values": [20, 50]
+        }
+      ],
+      "constraints": [],
+      "answer": "t * (100 + dp) / 100",
+      "tolerance": {},
+      "decimals": 0,
+      "unit": "К"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сосуд с газом при {{t}} К закрыли пробкой, которая выскакивает при избыточном давлении {{dp}} кПа. Начальное давление 100 кПа. При какой температуре выскочит пробка?",
+        "hints": [],
+        "solution": "Изохорный процесс: $T_2 = T_1\\dfrac{p_0 + \\Delta p}{p_0}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [100, 200]
+        },
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [273, 300]
+        },
+        {
+          "name": "rho",
+          "kind": "choice",
+          "values": [1.2, 1.8, 2.5]
+        }
+      ],
+      "constraints": [],
+      "answer": "rho * 8.31 * t / (p * 1000) * 1000",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "г/моль"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Плотность газа при {{p}} кПа и {{t}} К равна {{rho}} кг/м³. Найдите молярную массу газа в г/моль. $R = 8{,}31$ Дж/(моль·К).",
+        "hints": [],
+        "solution": "$M = \\dfrac{\\rho RT}{p}$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "hard",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "t * a * b",
+      "variables": ["t", "a", "b"],
+      "range": [1, 10]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите конечную температуру газа: начальная $t$, давление выросло в $a$ раз, объём — в $b$ раз.",
+        "hints": [],
+        "solution": "$T \\sim pV$."
+      }
+    }
+  }
+]
