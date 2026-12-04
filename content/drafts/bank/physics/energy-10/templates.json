@@ -1,0 +1,1623 @@
+[
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "f",
+          "kind": "choice",
+          "values": [5, 10, 20, 50]
+        },
+        {
+          "name": "s",
+          "kind": "choice",
+          "values": [2, 3, 5, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "f * s",
+      "tolerance": {},
+      "unit": "Дж"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сила {{f}} Н перемещает тело на {{s}} м в направлении силы. Найдите работу силы.",
+        "hints": [],
+        "solution": "$A = Fs$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [0.5, 2, 4, 10]
+        },
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [2, 4, 6, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "m * v^2 / 2",
+      "tolerance": {},
+      "unit": "Дж"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите кинетическую энергию тела массой {{m}} кг при скорости {{v}} м/с.",
+        "hints": [],
+        "solution": "$E_к = \\dfrac{mv^2}{2}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [0.5, 2, 5]
+        },
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [2, 5, 10, 20]
+        }
+      ],
+      "constraints": [],
+      "answer": "m * 10 * h",
+      "tolerance": {},
+      "unit": "Дж"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Тело массой {{m}} кг подняли на высоту {{h}} м. Найдите потенциальную энергию относительно земли. $g = 10$ м/с².",
+        "hints": [],
+        "solution": "$E_п = mgh$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [100, 200, 400, 1000]
+        },
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [2, 5, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "k * (x / 100)^2 / 2",
+      "tolerance": {},
+      "decimals": 3,
+      "unit": "Дж"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Пружину жёсткостью {{k}} Н/м растянули на {{x}} см. Найдите потенциальную энергию пружины.",
+        "hints": [],
+        "solution": "$E_п = \\dfrac{kx^2}{2}$, $x$ в метрах."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [6, 12, 30, 60]
+        },
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [10, 20, 60]
+        }
+      ],
+      "constraints": [],
+      "answer": "a * 1000 / t",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "Вт"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Двигатель совершил работу {{a}} кДж за {{t}} с. Найдите мощность.",
+        "hints": [],
+        "solution": "$N = A/t$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Какую работу совершает сила тяжести при движении тела по горизонтали?",
+        "hints": [],
+        "solution": "Сила перпендикулярна перемещению: $\\cos 90° = 0$.",
+        "options": ["Нулевую", "Положительную", "Отрицательную", "Зависит от скорости"]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Какой знак имеет работа силы трения скольжения?",
+        "hints": [],
+        "solution": "Сила трения направлена против перемещения.",
+        "options": ["Отрицательный", "Положительный", "Нулевой", "Зависит от массы"]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Как изменится кинетическая энергия, если скорость увеличить в 3 раза?",
+        "hints": [],
+        "solution": "$E_к \\sim v^2$.",
+        "options": [
+          "Увеличится в 9 раз",
+          "Увеличится в 3 раза",
+          "Не изменится",
+          "Увеличится в 6 раз"
+        ]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сумма кинетической и потенциальной энергии тела называется ___ энергией.",
+        "hints": [],
+        "solution": "В замкнутой системе без трения она сохраняется.",
+        "accepted": ["механической", "полной механической"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "easy",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие между величиной и формулой.",
+        "hints": [],
+        "solution": "Формулы раздела «Энергия».",
+        "options": ["Работа", "Мощность", "Кинетическая энергия", "Энергия сжатой пружины"],
+        "matches": ["$Fs\\cos\\alpha$", "$A/t$", "$mv^2/2$", "$kx^2/2$"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите консервативные силы (их работа не зависит от формы пути).",
+        "hints": [],
+        "solution": "Работа консервативной силы по замкнутому пути равна нулю.",
+        "options": [
+          "Сила тяжести",
+          "Сила упругости",
+          "Сила всемирного тяготения",
+          "Сила трения скольжения",
+          "Сила сопротивления воздуха"
+        ]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [5, 20, 45, 80]
+        }
+      ],
+      "constraints": [],
+      "answer": "sqrt(20 * h)",
+      "tolerance": {},
+      "unit": "м/с"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Тело свободно падает с высоты {{h}} м. Найдите скорость у земли (сопротивлением пренебречь). $g = 10$ м/с².",
+        "hints": [],
+        "solution": "$mgh = mv^2/2$."
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "easy",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию кинетическую энергию:",
+        "hints": [],
+        "solution": "4, 8, 32, 64 Дж.",
+        "options": ["Мяч 0,5 кг, 4 м/с", "Мяч 1 кг, 4 м/с", "Мяч 1 кг, 8 м/с", "Мяч 2 кг, 8 м/с"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Работа равнодействующей всех сил равна изменению ___ энергии тела.",
+        "hints": [],
+        "solution": "Теорема о кинетической энергии.",
+        "accepted": ["кинетической"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "f",
+          "kind": "choice",
+          "values": [100, 500, 2000]
+        },
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [2, 5, 10, 20]
+        }
+      ],
+      "constraints": [],
+      "answer": "f * v",
+      "tolerance": {},
+      "unit": "Вт"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите мощность, развиваемую силой тяги {{f}} Н при скорости {{v}} м/с.",
+        "hints": [],
+        "solution": "$N = Fv$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "f",
+          "kind": "choice",
+          "values": [10, 20, 50]
+        },
+        {
+          "name": "s",
+          "kind": "choice",
+          "values": [2, 4, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "f * s * 0.5",
+      "tolerance": {},
+      "unit": "Дж"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сила {{f}} Н направлена под углом 60° к перемещению {{s}} м. Найдите работу. Считайте $\\cos 60° = 0{,}5$, $\\cos 30° \\approx 0{,}87$, $\\sin 30° = 0{,}5$.",
+        "hints": [],
+        "solution": "$A = Fs\\cos\\alpha$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [0.2, 0.5, 1]
+        },
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [10, 15, 20]
+        }
+      ],
+      "constraints": [],
+      "answer": "v^2 / 20",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "м"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Мяч массой {{m}} кг брошен вертикально вверх со скоростью {{v}} м/с. Найдите высоту подъёма по закону сохранения энергии. $g = 10$ м/с².",
+        "hints": [],
+        "solution": "$mv^2/2 = mgh$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [5, 10, 20]
+        },
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [5, 10, 15]
+        }
+      ],
+      "constraints": [],
+      "answer": "sqrt(v^2 + 20 * h)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "м/с"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Тело брошено с высоты {{h}} м со скоростью {{v}} м/с. Найдите скорость у земли (направление броска не важно). $g = 10$ м/с².",
+        "hints": [],
+        "solution": "$\\dfrac{mv_0^2}{2} + mgh = \\dfrac{mv^2}{2}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [2, 4, 5, 10]
+        },
+        {
+          "name": "f",
+          "kind": "choice",
+          "values": [10, 20, 40]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "k",
+          "expr": "f * 100 / x"
+        }
+      ],
+      "figure": {
+        "kind": "plot",
+        "x": [0, "x * 1.2"],
+        "y": [0, "k * x / 100 * 1.3"],
+        "lines": [
+          {
+            "points": [
+              [0, 0],
+              ["x", "k * x / 100"]
+            ],
+            "label": "F(x)"
+          }
+        ],
+        "axes": {
+          "x": "x, см",
+          "y": "F, Н"
+        }
+      },
+      "answer": "f * x / 100 / 2",
+      "tolerance": {},
+      "decimals": 3,
+      "unit": "Дж"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Чтобы растянуть пружину на {{x}} см, нужна сила {{f}} Н (см. график). Какую работу совершают, растягивая пружину на эти {{x}} см из недеформированного состояния?",
+        "hints": [],
+        "solution": "Работа — площадь треугольника под графиком: $A = Fx/2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [1, 1.5, 2]
+        },
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [10, 20, 30]
+        }
+      ],
+      "constraints": [],
+      "answer": "m * 1000 * v^2 / 2 / 1000",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "кДж"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Автомобиль массой {{m}} т разогнался из покоя до {{v}} м/с. Какую работу совершила равнодействующая?",
+        "hints": [],
+        "solution": "Теорема о кинетической энергии: $A = \\Delta E_к$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [200, 500, 1000]
+        },
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [0.2, 0.5, 1]
+        }
+      ],
+      "constraints": [],
+      "answer": "m * 10 * v",
+      "tolerance": {},
+      "unit": "Вт"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Подъёмный кран равномерно поднимает груз массой {{m}} кг со скоростью {{v}} м/с. Найдите мощность двигателя. $g = 10$ м/с².",
+        "hints": [],
+        "solution": "$N = Fv = mgv$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [1, 2, 5]
+        },
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [100, 200, 500]
+        },
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [10, 20]
+        }
+      ],
+      "constraints": [],
+      "answer": "m * 10 * h / (p * 1000)",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "с"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Двигатель мощностью {{p}} кВт поднимает груз массой {{m}} кг на высоту {{h}} м. За какое время? КПД 100 %. $g = 10$ м/с².",
+        "hints": [],
+        "solution": "$t = mgh/N$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Тело скатывается с горки без трения. От чего зависит его скорость у подножия?",
+        "hints": [],
+        "solution": "$v = \\sqrt{2gh}$.",
+        "options": ["Только от высоты горки", "От массы тела", "От формы горки", "От длины склона"]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Как изменится энергия сжатой пружины, если сжатие увеличить вдвое?",
+        "hints": [],
+        "solution": "$E \\sim x^2$.",
+        "options": [
+          "Увеличится в 4 раза",
+          "Увеличится в 2 раза",
+          "Не изменится",
+          "Уменьшится вдвое"
+        ]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Камень брошен вверх (сопротивлением пренебречь). Выберите верные утверждения.",
+        "hints": [],
+        "solution": "Закон сохранения механической энергии.",
+        "options": [
+          "Механическая энергия сохраняется",
+          "При подъёме кинетическая энергия переходит в потенциальную",
+          "В верхней точке кинетическая энергия равна нулю",
+          "Потенциальная энергия в верхней точке равна нулю",
+          "Полная энергия растёт при подъёме"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "medium",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Тело 2 кг падает с высоты 20 м без сопротивления ($g = 10$ м/с²). Установите соответствие: высота → кинетическая энергия.",
+        "hints": [],
+        "solution": "$E_к = mg(H - h)$.",
+        "options": ["20 м", "15 м", "10 м", "0 м"],
+        "matches": ["0 Дж", "100 Дж", "200 Дж", "400 Дж"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "medium",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию мощность:",
+        "hints": [],
+        "solution": "Сравниваем мощности, переведя в ватты.",
+        "options": [
+          "Человек поднимается по лестнице (≈ 300 Вт)",
+          "Двигатель мотоцикла (≈ 20 кВт)",
+          "Двигатель автомобиля (≈ 100 кВт)",
+          "Двигатель электровоза (≈ 5 МВт)"
+        ]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "medium",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Отношение полезной работы к затраченной называют коэффициентом полезного ___.",
+        "hints": [],
+        "solution": "КПД всегда меньше 100 %.",
+        "accepted": ["действия"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [0.16, 0.2, 0.5]
+        },
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [5, 10, 20]
+        }
+      ],
+      "constraints": [],
+      "answer": "-m * v^2 / 2",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "Дж"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Шайба массой {{m}} кг скользит по льду со скоростью {{v}} м/с и останавливается. Найдите работу силы трения.",
+        "hints": [],
+        "solution": "$A_{тр} = 0 - mv^2/2$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "medium",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "sqrt(v^2 + 2 * g * h)",
+      "variables": ["v", "g", "h"],
+      "range": [1, 10]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите скорость тела у подножия гладкой горки высотой $h$, если на вершине его скорость $v$ (ускорение $g$).",
+        "hints": [],
+        "solution": "Закон сохранения энергии."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [5, 10, 20]
+        },
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [5, 10]
+        },
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [6, 8]
+        }
+      ],
+      "constraints": ["20 * h > v^2"],
+      "answer": "m * 10 * h - m * v^2 / 2",
+      "tolerance": {},
+      "unit": "Дж"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Санки массой {{m}} кг скатились с горки высотой {{h}} м и у подножия имели скорость {{v}} м/с. Найдите работу силы трения (модуль). $g = 10$ м/с².",
+        "hints": [],
+        "solution": "$A_{тр} = mgh - mv^2/2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [200, 400, 800]
+        },
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [2, 4, 5]
+        },
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [10, 20, 50]
+        }
+      ],
+      "constraints": [],
+      "answer": "sqrt(k * (x / 100)^2 / (m / 1000))",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "м/с"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Пружинный пистолет с пружиной жёсткостью {{k}} Н/м, сжатой на {{x}} см, выстреливает шарик массой {{m}} г горизонтально. Найдите скорость шарика.",
+        "hints": [],
+        "solution": "$kx^2/2 = mv^2/2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "l",
+          "kind": "choice",
+          "values": [0.2, 0.45, 0.8, 1.25]
+        }
+      ],
+      "constraints": [],
+      "answer": "sqrt(20 * l)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "м/с"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Шарик на нити длиной {{l}} м отклонили до горизонтального положения нити и отпустили. Найдите скорость в нижней точке. $g = 10$ м/с².",
+        "hints": [],
+        "solution": "$mgl = mv^2/2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [0.1, 0.2, 0.5, 1]
+        }
+      ],
+      "constraints": [],
+      "answer": "3 * m * 10",
+      "tolerance": {},
+      "unit": "Н"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Шарик массой {{m}} кг на нити отклонили до горизонтального положения и отпустили. Найдите натяжение нити в нижней точке. $g = 10$ м/с².",
+        "hints": [],
+        "solution": "$v^2 = 2gl$, $T - mg = mv^2/l$ → $T = 3mg$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [1, 1.5, 2]
+        },
+        {
+          "name": "s",
+          "kind": "choice",
+          "values": [0.05, 0.1]
+        },
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [10, 15, 20]
+        }
+      ],
+      "constraints": [],
+      "answer": "m * 1000 * 10 * s * v / 1000",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "кВт"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Автомобиль массой {{m}} т движется в гору с уклоном (синус угла {{s}}) с постоянной скоростью {{v}} м/с. Найдите мощность двигателя без учёта трения. $g = 10$ м/с².",
+        "hints": [],
+        "solution": "$F = mg\\sin\\alpha$, $N = Fv$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [0.2, 0.4, 1, 2]
+        }
+      ],
+      "constraints": [],
+      "answer": "2.5 * r",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "м"
+    },
+    "texts": {
+      "ru": {
+        "statement": "С какой высоты должно скатиться тело по гладкому жёлобу, переходящему в «мёртвую петлю» радиусом {{r}} м, чтобы не оторваться в верхней точке?",
+        "hints": [],
+        "solution": "В верхней точке $v^2 \\ge gR$; $mgh = mg \\cdot 2R + mv^2/2$ → $h = 2{,}5R$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Тело поднимают на одну и ту же высоту: вертикально, по пологому склону и по крутому склону (без трения). Как соотносятся работы силы тяжести?",
+        "hints": [],
+        "solution": "Работа силы тяжести зависит только от изменения высоты.",
+        "options": [
+          "Одинаковы",
+          "Наибольшая по пологому склону",
+          "Наибольшая по вертикали",
+          "Наибольшая по крутому склону"
+        ]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Груз на пружине совершает колебания без трения. Выберите верные утверждения.",
+        "hints": [],
+        "solution": "Энергия переходит из одного вида в другой.",
+        "options": [
+          "В положении равновесия кинетическая энергия максимальна",
+          "В крайних точках скорость равна нулю",
+          "Полная механическая энергия постоянна",
+          "В положении равновесия энергия пружины максимальна",
+          "Энергия убывает со временем"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Насос поднимает воду. Установите соответствие ($g = 10$ м/с²).",
+        "hints": [],
+        "solution": "$A = mgh$, $N = A/t$, $A_з = A_п/\\eta$.",
+        "options": [
+          "Работа по подъёму 1 т воды на 10 м",
+          "Мощность, если это сделано за 100 с",
+          "Затраченная работа при КПД 50 %",
+          "Затраченная мощность при КПД 50 %"
+        ],
+        "matches": ["100 кДж", "1 кВт", "200 кДж", "2 кВт"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Тело 1 кг скатывается с горки высотой 5 м. Расположите по возрастанию скорость у подножия, если работа сил трения равна:",
+        "hints": [],
+        "solution": "$v = \\sqrt{2(50 + A_{тр})/m}$: 2, 6, 8, 10 м/с.",
+        "options": ["−48 Дж", "−32 Дж", "−18 Дж", "0 Дж"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Энергия, которая при неупругом ударе «теряется» для механики, переходит во ___ энергию тел.",
+        "hints": [],
+        "solution": "Тела нагреваются и деформируются.",
+        "accepted": ["внутреннюю"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [2, 5, 10]
+        },
+        {
+          "name": "eta",
+          "kind": "choice",
+          "values": [50, 60, 80]
+        },
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [200, 500, 1000]
+        }
+      ],
+      "constraints": [],
+      "answer": "p * 1000 * eta / 100 / (m * 10)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "м/с"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Подъёмник мощностью {{p}} кВт с КПД {{eta}} % поднимает груз массой {{m}} кг. С какой скоростью он поднимает груз равномерно? $g = 10$ м/с².",
+        "hints": [],
+        "solution": "$\\eta N = mgv$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [3, 6]
+        },
+        {
+          "name": "l",
+          "kind": "choice",
+          "values": [5, 10]
+        },
+        {
+          "name": "mu",
+          "kind": "choice",
+          "values": [0.1, 0.2]
+        }
+      ],
+      "constraints": ["l > h", "h > mu * sqrt(l^2 - h^2)"],
+      "answer": "sqrt(2 * 10 * (h - mu * sqrt(l^2 - h^2)))",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "м/с"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Брусок массой {{m}} кг соскальзывает с наклонной плоскости высотой {{h}} м и длиной {{l}} м, коэффициент трения {{mu}}. Найдите скорость у основания. $g = 10$ м/с².",
+        "hints": [],
+        "solution": "$mgh - \\mu mg\\cos\\alpha \\cdot L = mv^2/2$, $L\\cos\\alpha = \\sqrt{L^2 - h^2}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [40, 50, 60]
+        },
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [3, 5, 9]
+        },
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [20, 30, 60]
+        }
+      ],
+      "constraints": [],
+      "answer": "m * 10 * 3 * (n - 1) / t",
+      "tolerance": {},
+      "decimals": 0,
+      "unit": "Вт"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Мальчик массой {{m}} кг поднялся по лестнице на {{n}}-й этаж (высота этажа 3 м) за {{t}} с. Найдите среднюю мощность. $g = 10$ м/с².",
+        "hints": [],
+        "solution": "Поднялся на $(n - 1)$ этаж: $N = mgh/t$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "x * sqrt(k / m)",
+      "variables": ["x", "k", "m"],
+      "range": [1, 10]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите скорость шарика, вылетевшего из пружинного пистолета: жёсткость $k$, сжатие $x$, масса $m$.",
+        "hints": [],
+        "solution": "$kx^2 = mv^2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [5, 9, 10]
+        },
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [600, 800]
+        },
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [200, 400]
+        },
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [2, 4, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "m / 1000 * (v^2 - u^2) / 2 / (d / 100)",
+      "tolerance": {},
+      "decimals": 0,
+      "unit": "Н"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Пуля массой {{m}} г, летевшая со скоростью {{v}} м/с, пробила доску и вылетела со скоростью {{u}} м/с. Толщина доски {{d}} см. Найдите среднюю силу сопротивления.",
+        "hints": [],
+        "solution": "$F d = \\dfrac{m(v^2 - u^2)}{2}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [5, 10]
+        },
+        {
+          "name": "mb",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [300, 400, 500]
+        }
+      ],
+      "constraints": [],
+      "answer": "(m / 1000 * v / (m / 1000 + mb))^2 / 20 * 100",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Пуля массой {{m}} г застревает в бруске массой {{mb}} кг на нити длиной 1 м. Скорость пули {{v}} м/с. На какую высоту поднимется брусок? $g = 10$ м/с².",
+        "hints": [],
+        "solution": "Удар: $u = \\dfrac{mv}{m + M}$; подъём: $h = u^2/(2g)$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [0.5, 1]
+        },
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [500, 1000, 2000]
+        }
+      ],
+      "constraints": [],
+      "answer": "(m * 10 + sqrt((m * 10)^2 + 2 * k * m * 10 * h)) / k",
+      "tolerance": {},
+      "decimals": 3,
+      "unit": "м"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Тело массой {{m}} кг падает с высоты {{h}} м на пружину жёсткостью {{k}} Н/м. Найдите наибольшее сжатие пружины (высоту отсчитывают от верха пружины). $g = 10$ м/с².",
+        "hints": [],
+        "solution": "$mg(h + x) = kx^2/2$, положительный корень."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [1, 1.5, 2]
+        },
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [60, 80, 100]
+        },
+        {
+          "name": "q",
+          "kind": "choice",
+          "values": [0.1, 0.2]
+        }
+      ],
+      "constraints": [],
+      "answer": "p * 1000 / (q * m * 1000 * 10)",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "м/с"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Автомобиль массой {{m}} т с двигателем мощностью {{p}} кВт движется равномерно; сила сопротивления составляет {{q}} от силы тяжести. Найдите наибольшую скорость. $g = 10$ м/с².",
+        "hints": [],
+        "solution": "При наибольшей скорости $F_{тяги} = F_{сопр}$: $v = N/F$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "l",
+          "kind": "choice",
+          "values": [0.1, 0.4, 0.9, 1.6]
+        }
+      ],
+      "constraints": [],
+      "answer": "sqrt(40 * l)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "м/с"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Шарик на невесомом стержне длиной {{l}} м должен пройти верхнюю точку окружности. Какую наименьшую скорость нужно сообщить ему в нижней точке? $g = 10$ м/с².",
+        "hints": [],
+        "solution": "Стержень может толкать: в верхней точке достаточно $v = 0$; $v_0^2 = 4gl$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "l",
+          "kind": "choice",
+          "values": [0.2, 0.5, 0.8, 1.8]
+        }
+      ],
+      "constraints": [],
+      "answer": "sqrt(50 * l)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "м/с"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Какую наименьшую скорость нужно сообщить в нижней точке шарику на нити длиной {{l}} м, чтобы он сделал полный оборот в вертикальной плоскости? $g = 10$ м/с².",
+        "hints": [],
+        "solution": "В верхней точке $v^2 \\ge gl$; $v_0^2 = v^2 + 4gl = 5gl$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [10, 20]
+        },
+        {
+          "name": "s",
+          "kind": "choice",
+          "values": [5, 10]
+        },
+        {
+          "name": "f",
+          "kind": "choice",
+          "values": [50, 100]
+        },
+        {
+          "name": "mu",
+          "kind": "choice",
+          "values": [0.2, 0.3]
+        }
+      ],
+      "constraints": ["m * 10 > f * 0.5"],
+      "answer": "mu * (m * 10 - f * 0.5) * s",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "Дж"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Ящик массой {{m}} кг тянут по полу на расстояние {{s}} м силой {{f}} Н под углом 30° к горизонту, коэффициент трения {{mu}}. Найдите работу силы трения (модуль). Считайте $\\cos 60° = 0{,}5$, $\\cos 30° \\approx 0{,}87$, $\\sin 30° = 0{,}5$. $g = 10$ м/с².",
+        "hints": [],
+        "solution": "$N = mg - F\\sin\\alpha$, $A = \\mu N s$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Спутник переходит на более низкую круговую орбиту. Как меняются его кинетическая и полная энергия?",
+        "hints": [],
+        "solution": "$E_к = GMm/(2r)$, $E = -GMm/(2r)$.",
+        "options": [
+          "Кинетическая растёт, полная уменьшается",
+          "Обе растут",
+          "Обе уменьшаются",
+          "Кинетическая уменьшается, полная растёт"
+        ]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Два одинаковых шара: один упруго, другой абсолютно неупруго ударяется о покоящийся такой же шар. Выберите верные утверждения.",
+        "hints": [],
+        "solution": "Неупругий: $u = v/2$, $E' = E/2$.",
+        "options": [
+          "В обоих случаях импульс сохраняется",
+          "При упругом ударе кинетическая энергия сохраняется",
+          "При неупругом ударе теряется половина кинетической энергии",
+          "При неупругом ударе энергия сохраняется",
+          "При упругом ударе шары слипаются"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "hard",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Шарик на нити длиной $l$ отпустили из горизонтального положения. Установите соответствие: угол нити с вертикалью → $v^2/(gl)$.",
+        "hints": [],
+        "solution": "$v^2 = 2gl\\cos\\varphi$.",
+        "options": ["90°", "60°", "30°", "0°"],
+        "matches": ["0", "1", "≈ 1,73", "2"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "hard",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию энергию, запасённую пружиной:",
+        "hints": [],
+        "solution": "0,5; 2; 4,5; 8 Дж.",
+        "options": [
+          "k = 100 Н/м, x = 10 см",
+          "k = 400 Н/м, x = 10 см",
+          "k = 100 Н/м, x = 30 см",
+          "k = 400 Н/м, x = 20 см"
+        ]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "hard",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Мощность при постоянной силе тяги равна произведению силы на ___.",
+        "hints": [],
+        "solution": "$N = Fv$.",
+        "accepted": ["скорость"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [2, 3, 5]
+        },
+        {
+          "name": "mu",
+          "kind": "choice",
+          "values": [0.1, 0.2, 0.25]
+        }
+      ],
+      "constraints": [],
+      "answer": "h / mu",
+      "tolerance": {},
+      "unit": "м"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Санки съезжают из покоя с гладкой горки высотой {{h}} м на горизонтальный участок с коэффициентом трения {{mu}}. Какой путь они пройдут по горизонтали до остановки?",
+        "hints": [],
+        "solution": "$mgh = \\mu mg s$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [2, 4, 6]
+        },
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [36, 54, 72]
+        }
+      ],
+      "constraints": [],
+      "answer": "p * 1e6 / (v / 3.6) / 1000",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "кН"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Электровоз мощностью {{p}} МВт ведёт поезд со скоростью {{v}} км/ч. Найдите силу тяги в кН.",
+        "hints": [],
+        "solution": "$F = N/v$, скорость в м/с."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "hard",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "sqrt(5 * g * l)",
+      "variables": ["g", "l"],
+      "range": [1, 10]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите наименьшую скорость в нижней точке, при которой шарик на нити длиной $l$ сделает полный оборот (ускорение $g$).",
+        "hints": [],
+        "solution": "В верхней точке $v^2 = gl$."
+      }
+    }
+  }
+]

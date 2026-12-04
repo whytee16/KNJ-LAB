@@ -1,0 +1,1722 @@
+[
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [0.5, 2, 4, 10]
+        },
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [3, 5, 10, 20]
+        }
+      ],
+      "constraints": [],
+      "answer": "m * v",
+      "tolerance": {},
+      "unit": "кг·м/с"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите импульс тела массой {{m}} кг, движущегося со скоростью {{v}} м/с.",
+        "hints": [],
+        "solution": "$p = mv$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [20, 40, 60]
+        },
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [2, 4, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "p / m",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "м/с"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Импульс тела {{p}} кг·м/с, масса {{m}} кг. Найдите скорость.",
+        "hints": [],
+        "solution": "$v = p/m$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "f",
+          "kind": "choice",
+          "values": [5, 10, 20, 50]
+        },
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [0.1, 0.5, 2]
+        }
+      ],
+      "constraints": [],
+      "answer": "f * t",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "кг·м/с"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сила {{f}} Н действовала на тело {{t}} с. Найдите изменение импульса тела.",
+        "hints": [],
+        "solution": "$\\Delta p = F\\Delta t$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m1",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        },
+        {
+          "name": "m2",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        },
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [2, 4, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "m1 * v / (m1 + m2)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "м/с"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Тележка массой {{m1}} кг, движущаяся со скоростью {{v}} м/с, сцепляется с неподвижной тележкой массой {{m2}} кг. Найдите скорость тележек после сцепки.",
+        "hints": [],
+        "solution": "$m_1v = (m_1 + m_2)u$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [0.1, 0.2, 0.5]
+        },
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [5, 10, 20]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * m * v",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "кг·м/с"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Мяч массой {{m}} кг упруго ударился о стену, подлетев со скоростью {{v}} м/с перпендикулярно. Найдите модуль изменения импульса.",
+        "hints": [],
+        "solution": "Скорость поменяла знак: $\\Delta p = 2mv$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Как направлен импульс тела?",
+        "hints": [],
+        "solution": "$\\vec p = m\\vec v$.",
+        "options": [
+          "Так же, как скорость",
+          "Так же, как ускорение",
+          "Против скорости",
+          "К центру Земли"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "В какой системе выполняется закон сохранения импульса?",
+        "hints": [],
+        "solution": "Внешние силы отсутствуют или скомпенсированы.",
+        "options": [
+          "В замкнутой",
+          "В любой",
+          "Только при упругом ударе",
+          "Только при неподвижных телах"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "На чём основано реактивное движение?",
+        "hints": [],
+        "solution": "Выброс газов назад — ракета движется вперёд.",
+        "options": [
+          "На законе сохранения импульса",
+          "На законе Гука",
+          "На законе Архимеда",
+          "На силе трения"
+        ]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Произведение силы на время её действия называют ___ силы.",
+        "hints": [],
+        "solution": "$F\\Delta t = \\Delta p$.",
+        "accepted": ["импульсом", "импульс"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "easy",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие между величиной и единицей СИ.",
+        "hints": [],
+        "solution": "Единицы импульса тела и импульса силы равны: кг·м/с = Н·с.",
+        "options": ["Импульс тела", "Импульс силы", "Сила", "Масса"],
+        "matches": ["кг·м/с", "Н·с", "Н", "кг"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения об импульсе.",
+        "hints": [],
+        "solution": "Основные свойства импульса.",
+        "options": [
+          "Импульс — векторная величина",
+          "Импульс замкнутой системы сохраняется",
+          "Изменение импульса равно импульсу силы",
+          "Импульс всегда направлен вниз",
+          "Импульс сохраняется только при упругом ударе"
+        ]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        },
+        {
+          "name": "v1",
+          "kind": "choice",
+          "values": [5, 6, 8]
+        },
+        {
+          "name": "v2",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        }
+      ],
+      "constraints": [],
+      "answer": "m * abs(v1 - v2)",
+      "tolerance": {},
+      "unit": "кг·м/с"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Два тела массами {{m}} кг движутся навстречу друг другу со скоростями {{v1}} м/с и {{v2}} м/с. Найдите модуль суммарного импульса.",
+        "hints": [],
+        "solution": "Проекции противоположны по знаку."
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "easy",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию импульса:",
+        "hints": [],
+        "solution": "7,2; 10; 120; 10 000 кг·м/с.",
+        "options": [
+          "Пуля 9 г, 800 м/с",
+          "Мяч 0,5 кг, 20 м/с",
+          "Человек 60 кг, 2 м/с",
+          "Автомобиль 1 т, 10 м/с"
+        ]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Удар, после которого тела движутся вместе как одно целое, называют абсолютно ___ ударом.",
+        "hints": [],
+        "solution": "Часть энергии переходит во внутреннюю.",
+        "accepted": ["неупругим"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [40, 50, 60]
+        },
+        {
+          "name": "mk",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        },
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [5, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "mk * v / m",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "м/с"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Мальчик массой {{m}} кг, стоя на льду, бросил камень массой {{mk}} кг со скоростью {{v}} м/с. С какой скоростью он откатится?",
+        "hints": [],
+        "solution": "До броска импульс равен нулю: $Mu = m_кv$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m1",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        },
+        {
+          "name": "m2",
+          "kind": "choice",
+          "values": [1, 2, 4]
+        },
+        {
+          "name": "v1",
+          "kind": "choice",
+          "values": [4, 6]
+        },
+        {
+          "name": "v2",
+          "kind": "choice",
+          "values": [2, 3]
+        }
+      ],
+      "constraints": [],
+      "answer": "abs(m1 * v1 - m2 * v2) / (m1 + m2)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "м/с"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Шары массами {{m1}} кг и {{m2}} кг движутся навстречу со скоростями {{v1}} м/с и {{v2}} м/с и слипаются. Найдите модуль скорости после удара.",
+        "hints": [],
+        "solution": "$m_1v_1 - m_2v_2 = (m_1 + m_2)u$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [500, 1000, 2000]
+        },
+        {
+          "name": "ms",
+          "kind": "choice",
+          "values": [5, 10, 20]
+        },
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [400, 500]
+        }
+      ],
+      "constraints": [],
+      "answer": "ms * v / m",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "м/с"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Из пушки массой {{m}} кг вылетает снаряд массой {{ms}} кг со скоростью {{v}} м/с горизонтально. Найдите скорость отката пушки.",
+        "hints": [],
+        "solution": "$Mu = mv$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [0.2, 0.4, 0.5]
+        },
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [10, 15, 20]
+        },
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [0.01, 0.02, 0.05]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * m * v / t",
+      "tolerance": {},
+      "unit": "Н"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Мяч массой {{m}} кг, летевший со скоростью {{v}} м/с, отразился от стены с той же скоростью. Удар длился {{t}} с. Найдите среднюю силу удара.",
+        "hints": [],
+        "solution": "$F = \\Delta p/\\Delta t = 2mv/\\Delta t$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [0.5, 1, 2]
+        },
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        }
+      ],
+      "constraints": [],
+      "answer": "m * 10 * t",
+      "tolerance": {},
+      "unit": "кг·м/с"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Тело массой {{m}} кг свободно падало {{t}} с. Найдите изменение его импульса. $g = 10$ м/с².",
+        "hints": [],
+        "solution": "$\\Delta p = mgt$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [1, 2, 5]
+        },
+        {
+          "name": "mg",
+          "kind": "choice",
+          "values": [50, 100, 200]
+        },
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [1000, 2000]
+        }
+      ],
+      "constraints": [],
+      "answer": "mg * u / (m * 1000 - mg)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "м/с"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Ракета массой {{m}} т выбросила за короткое время {{mg}} кг газов со скоростью {{u}} м/с относительно Земли. Какую скорость приобрела ракета (начально покоилась)?",
+        "hints": [],
+        "solution": "$(M - m)v = mu$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [50, 60, 70]
+        },
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [4, 5, 6]
+        },
+        {
+          "name": "mt",
+          "kind": "choice",
+          "values": [30, 50, 80]
+        }
+      ],
+      "constraints": [],
+      "answer": "m * v / (m + mt)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "м/с"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Человек массой {{m}} кг бежит со скоростью {{v}} м/с и запрыгивает на неподвижную тележку массой {{mt}} кг. Найдите скорость тележки с человеком.",
+        "hints": [],
+        "solution": "$mv = (m + M)u$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [50, 60]
+        },
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [4, 6]
+        },
+        {
+          "name": "mt",
+          "kind": "choice",
+          "values": [50, 100]
+        },
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [1, 2]
+        }
+      ],
+      "constraints": [],
+      "answer": "abs(m * v - mt * u) / (m + mt)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "м/с"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Человек массой {{m}} кг бежит со скоростью {{v}} м/с навстречу тележке массой {{mt}} кг, движущейся со скоростью {{u}} м/с, и запрыгивает на неё. Найдите модуль скорости тележки после этого.",
+        "hints": [],
+        "solution": "Проекции противоположны: $mv - Mu = (m + M)w$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Два одинаковых шара движутся навстречу с одинаковыми скоростями и слипаются. Какова скорость после удара?",
+        "hints": [],
+        "solution": "Суммарный импульс равен нулю.",
+        "options": ["Ноль", "Удвоенная", "Та же", "Половина начальной"]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Почему при прыжке на землю приседают?",
+        "hints": [],
+        "solution": "$F = \\Delta p/\\Delta t$.",
+        "options": [
+          "Увеличивается время удара, сила удара уменьшается",
+          "Уменьшается импульс",
+          "Увеличивается импульс",
+          "Уменьшается масса"
+        ]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите примеры реактивного движения.",
+        "hints": [],
+        "solution": "Тело отбрасывает часть массы.",
+        "options": [
+          "Полёт ракеты",
+          "Движение кальмара",
+          "Отдача ружья при выстреле",
+          "Падение камня",
+          "Скатывание санок с горки"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "medium",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Тележка 2 кг со скоростью 3 м/с сцепляется с неподвижной тележкой 1 кг. Установите соответствие.",
+        "hints": [],
+        "solution": "Импульс сохраняется, энергия — нет.",
+        "options": [
+          "Импульс до удара",
+          "Скорость после удара",
+          "Кинетическая энергия до",
+          "Кинетическая энергия после"
+        ],
+        "matches": ["6 кг·м/с", "2 м/с", "9 Дж", "6 Дж"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "medium",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Мяч 0,2 кг ударяется о стену со скоростью 10 м/с и отскакивает с той же скоростью. Расположите по возрастанию среднюю силу удара при длительности:",
+        "hints": [],
+        "solution": "$F = 4/\\Delta t$: 40, 80, 200, 400 Н.",
+        "options": ["0,1 с", "0,05 с", "0,02 с", "0,01 с"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "medium",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Закон сохранения импульса: в замкнутой системе векторная ___ импульсов тел остаётся постоянной.",
+        "hints": [],
+        "solution": "$\\sum m\\vec v = \\mathrm{const}$.",
+        "accepted": ["сумма"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        },
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [2, 5, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * m * v",
+      "tolerance": {},
+      "unit": "кг·м/с"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Тело массой {{m}} кг движется по окружности со скоростью {{v}} м/с. Найдите модуль изменения импульса за половину оборота.",
+        "hints": [],
+        "solution": "Скорость меняет направление на противоположное."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "medium",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "m * v / (m + n)",
+      "variables": ["m", "v", "n"],
+      "range": [1, 10]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите скорость после абсолютно неупругого удара тела массой $m$ со скоростью $v$ о покоящееся тело массой $n$.",
+        "hints": [],
+        "solution": "$mv = (m + n)u$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [2, 4, 10]
+        },
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [100, 200, 300]
+        },
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [50, 100]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * v + u",
+      "tolerance": {},
+      "unit": "м/с"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Снаряд массой {{m}} кг, летевший горизонтально со скоростью {{v}} м/с, разорвался на две равные части. Одна полетела назад со скоростью {{u}} м/с. Найдите скорость второй части.",
+        "hints": [],
+        "solution": "$mv = -\\dfrac{m}{2}u + \\dfrac{m}{2}w$, $w = 2v + u$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [100, 200]
+        },
+        {
+          "name": "m1",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "m2",
+          "kind": "choice",
+          "values": [3, 4]
+        },
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [300, 400]
+        }
+      ],
+      "constraints": [],
+      "answer": "abs((m1 + m2) * v - m2 * u) / m1",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "м/с"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Снаряд, летевший со скоростью {{v}} м/с, разорвался на два осколка массами {{m1}} кг и {{m2}} кг. Больший осколок полетел вперёд со скоростью {{u}} м/с. Найдите модуль скорости меньшего.",
+        "hints": [],
+        "solution": "Закон сохранения импульса вдоль направления полёта."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [5, 9, 10]
+        },
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [400, 600, 800]
+        },
+        {
+          "name": "mb",
+          "kind": "choice",
+          "values": [1, 2, 4]
+        }
+      ],
+      "constraints": [],
+      "answer": "m / 1000 * v / (m / 1000 + mb)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "м/с"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Пуля массой {{m}} г, летевшая со скоростью {{v}} м/с, застряла в бруске массой {{mb}} кг на гладком столе. Найдите скорость бруска.",
+        "hints": [],
+        "solution": "$mv = (m + M)u$, масса пули в кг."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [50, 60, 80]
+        },
+        {
+          "name": "ml",
+          "kind": "choice",
+          "values": [100, 120, 200]
+        },
+        {
+          "name": "l",
+          "kind": "choice",
+          "values": [3, 4, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "m * l / (m + ml)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "м"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Человек массой {{m}} кг стоит на корме лодки массой {{ml}} кг длиной {{l}} м. На сколько сдвинется лодка, если человек перейдёт на нос? Сопротивлением воды пренебречь.",
+        "hints": [],
+        "solution": "Центр масс системы неподвижен: $m(L - x) = Mx$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [0.5, 1, 2]
+        },
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [10, 20]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * m * v * 0.5",
+      "tolerance": {},
+      "unit": "кг·м/с"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Тело массой {{m}} кг брошено под углом 30° к горизонту со скоростью {{v}} м/с. Найдите изменение импульса за всё время полёта. Считайте $\\sin 30° = 0{,}5$, $\\cos 30° \\approx 0{,}87$, $\\cos 60° = 0{,}5$. $g = 10$ м/с².",
+        "hints": [],
+        "solution": "Меняется только вертикальная составляющая: $\\Delta p = 2mv_0\\sin\\alpha$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [0.1, 0.2, 0.5]
+        },
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [10, 20]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * m * v * 0.5",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "кг·м/с"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Шар массой {{m}} кг, летящий со скоростью {{v}} м/с, ударяется о стену под углом 60° к нормали и упруго отскакивает. Найдите модуль изменения импульса. Считайте $\\sin 30° = 0{,}5$, $\\cos 30° \\approx 0{,}87$, $\\cos 60° = 0{,}5$.",
+        "hints": [],
+        "solution": "Меняется только нормальная составляющая: $\\Delta p = 2mv\\cos 60°$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Лодка неподвижна, человек идёт с кормы на нос. Как движется лодка?",
+        "hints": [],
+        "solution": "Суммарный импульс остаётся равным нулю.",
+        "options": [
+          "В сторону, противоположную движению человека",
+          "В ту же сторону",
+          "Не движется",
+          "Поворачивается"
+        ]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Шар налетает на такой же покоящийся шар; удар центральный и абсолютно упругий. Выберите верные утверждения.",
+        "hints": [],
+        "solution": "Равные массы обмениваются скоростями.",
+        "options": [
+          "Первый шар останавливается",
+          "Второй шар приобретает скорость первого",
+          "Кинетическая энергия сохраняется",
+          "Шары движутся вместе",
+          "Импульс не сохраняется"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Пуля 10 г со скоростью 500 м/с застревает в бруске 990 г на гладком столе. Установите соответствие.",
+        "hints": [],
+        "solution": "Почти вся энергия перешла во внутреннюю.",
+        "options": [
+          "Импульс пули",
+          "Скорость бруска с пулей",
+          "Кинетическая энергия пули",
+          "Кинетическая энергия бруска с пулей"
+        ],
+        "matches": ["5 кг·м/с", "5 м/с", "1250 Дж", "12,5 Дж"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Пуля 10 г, 400 м/с застревает в бруске на гладком столе. Расположите по возрастанию скорость бруска при его массе:",
+        "hints": [],
+        "solution": "Чем легче брусок, тем больше скорость.",
+        "options": ["4 кг", "2 кг", "1 кг", "0,5 кг"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Точка, которая движется так, будто в ней сосредоточена вся масса системы и к ней приложены все внешние силы, — центр ___.",
+        "hints": [],
+        "solution": "Внутренние силы не меняют движение центра масс.",
+        "accepted": ["масс"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [50, 60, 80]
+        },
+        {
+          "name": "mk",
+          "kind": "choice",
+          "values": [2, 3, 5]
+        },
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [8, 10]
+        },
+        {
+          "name": "mu",
+          "kind": "choice",
+          "values": [0.02, 0.05]
+        }
+      ],
+      "constraints": [],
+      "answer": "(mk * v / m)^2 / (2 * mu * 10)",
+      "tolerance": {},
+      "decimals": 3,
+      "unit": "м"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Конькобежец массой {{m}} кг, стоя на льду, бросает горизонтально камень массой {{mk}} кг со скоростью {{v}} м/с. На какое расстояние он откатится при коэффициенте трения {{mu}}? $g = 10$ м/с².",
+        "hints": [],
+        "solution": "Скорость отката $u = m_кv/M$, путь $u^2/(2\\mu g)$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [1000, 2000, 5000]
+        },
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "ms",
+          "kind": "choice",
+          "values": [10, 20]
+        },
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [400, 500]
+        }
+      ],
+      "constraints": [],
+      "answer": "abs(m * v - ms * u) / (m + ms)",
+      "tolerance": {},
+      "decimals": 3,
+      "unit": "м/с"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Платформа с песком массой {{m}} кг движется со скоростью {{v}} м/с. В песок попадает снаряд массой {{ms}} кг, летевший навстречу со скоростью {{u}} м/с горизонтально. Найдите модуль скорости платформы после попадания.",
+        "hints": [],
+        "solution": "$Mv - mu = (M + m)w$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [2, 4, 5]
+        },
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [2, 5]
+        },
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [2, 3]
+        },
+        {
+          "name": "f",
+          "kind": "choice",
+          "values": [4, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "v + f * t / m",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "м/с"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Тело массой {{m}} кг движется со скоростью {{v}} м/с. В течение {{t}} с на него действует сила {{f}} Н в направлении движения. Найдите конечную скорость.",
+        "hints": [],
+        "solution": "$mv_2 - mv_1 = F\\Delta t$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "n * v / m",
+      "variables": ["n", "v", "m"],
+      "range": [1, 10]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите скорость отката пушки массой $m$ при горизонтальном выстреле снарядом массой $n$ со скоростью $v$.",
+        "hints": [],
+        "solution": "$mu = nv$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m1",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        },
+        {
+          "name": "m2",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        },
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [3, 5, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * m1 * v / (m1 + m2)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "м/с"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Шар массой {{m1}} кг со скоростью {{v}} м/с налетает на покоящийся шар массой {{m2}} кг; удар центральный, абсолютно упругий. Найдите скорость второго шара.",
+        "hints": [],
+        "solution": "Из законов сохранения импульса и энергии: $u_2 = \\dfrac{2m_1v}{m_1 + m_2}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m1",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        },
+        {
+          "name": "m2",
+          "kind": "choice",
+          "values": [4, 5, 6]
+        },
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [3, 5, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "abs(m1 - m2) * v / (m1 + m2)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "м/с"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Шар массой {{m1}} кг со скоростью {{v}} м/с налетает на покоящийся шар массой {{m2}} кг; удар центральный, абсолютно упругий. Найдите модуль скорости первого шара после удара.",
+        "hints": [],
+        "solution": "$u_1 = \\dfrac{m_1 - m_2}{m_1 + m_2}v$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [5, 10]
+        },
+        {
+          "name": "mb",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [5, 10, 20]
+        }
+      ],
+      "constraints": [],
+      "answer": "(m / 1000 + mb) / (m / 1000) * sqrt(20 * h / 100)",
+      "tolerance": {},
+      "decimals": 0,
+      "unit": "м/с"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Пуля массой {{m}} г застряла в бруске массой {{mb}} кг, подвешенном на нити. Брусок поднялся на высоту {{h}} см. Найдите скорость пули. $g = 10$ м/с².",
+        "hints": [],
+        "solution": "Баллистический маятник: $u = \\sqrt{2gh}$, $v = \\dfrac{m + M}{m}u$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [10, 15, 20]
+        },
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [20, 30, 40]
+        }
+      ],
+      "constraints": [],
+      "answer": "sqrt((2 * v)^2 + u^2)",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "м/с"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Граната, летевшая горизонтально со скоростью {{v}} м/с, разорвалась на два равных осколка. Один полетел вертикально вниз со скоростью {{u}} м/с. Найдите модуль скорости второго.",
+        "hints": [],
+        "solution": "Горизонталь: $w_x = 2v$; вертикаль: $w_y = u$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "ml",
+          "kind": "choice",
+          "values": [100, 150, 200]
+        },
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [50, 60]
+        },
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [2, 3]
+        }
+      ],
+      "constraints": [],
+      "answer": "((ml + m) * v + m * u) / ml",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "м/с"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Лодка массой {{ml}} кг движется со скоростью {{v}} м/с. С кормы горизонтально назад прыгает человек массой {{m}} кг со скоростью {{u}} м/с относительно земли. Найдите скорость лодки.",
+        "hints": [],
+        "solution": "$(M + m)v = Mv' - mu$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "mb",
+          "kind": "choice",
+          "values": [0.5, 1, 2]
+        },
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [5, 10]
+        },
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [300, 500]
+        }
+      ],
+      "constraints": [],
+      "answer": "100 * mb / (mb + m / 1000)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "%"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Пуля массой {{m}} г со скоростью {{v}} м/с попадает в свободный брусок массой {{mb}} кг на гладком столе и застревает в нём. Какая доля кинетической энергии пули (в %) перешла во внутреннюю?",
+        "hints": [],
+        "solution": "Доля потерь при неупругом ударе о покоящееся тело: $\\dfrac{M}{m + M}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [100, 500, 1000]
+        },
+        {
+          "name": "q",
+          "kind": "choice",
+          "values": [10, 20, 25]
+        },
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [1000, 2000]
+        }
+      ],
+      "constraints": [],
+      "answer": "q / 100 * u / (1 - q / 100)",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "м/с"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Ракета массой {{m}} кг (с топливом) неподвижна. Выброшено {{q}} % массы газами со скоростью {{u}} м/с относительно Земли мгновенно. Найдите скорость ракеты.",
+        "hints": [],
+        "solution": "$(M - m)v = mu$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Лёгкий шарик упруго ударяется о массивную неподвижную стену. Что происходит?",
+        "hints": [],
+        "solution": "При $m_1 \\ll m_2$: $u_1 \\approx -v$.",
+        "options": [
+          "Шарик отскакивает с той же по модулю скоростью, стена почти не движется",
+          "Шарик останавливается",
+          "Стена приобретает скорость шарика",
+          "Шарик и стена движутся вместе"
+        ]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Абсолютно неупругий удар двух тел. Выберите верные утверждения.",
+        "hints": [],
+        "solution": "Энергия теряется на деформацию и нагрев.",
+        "options": [
+          "Импульс системы сохраняется",
+          "Часть механической энергии переходит во внутреннюю",
+          "Тела движутся после удара вместе",
+          "Кинетическая энергия сохраняется",
+          "Скорость после удара всегда равна нулю"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "hard",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Упругий центральный удар: шар 1 кг со скоростью 6 м/с налетает на покоящийся шар массой $M$. Установите соответствие: $M$ → скорость второго шара после удара.",
+        "hints": [],
+        "solution": "$u_2 = \\dfrac{2m_1v}{m_1 + M}$.",
+        "options": ["1 кг", "2 кг", "5 кг", "0,5 кг"],
+        "matches": ["6 м/с", "4 м/с", "2 м/с", "8 м/с"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "hard",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Шар налетает на покоящийся шар массой $M$ (упругий центральный удар). Расположите по возрастанию долю переданной энергии при $M/m$:",
+        "hints": [],
+        "solution": "Доля $\\dfrac{4mM}{(m + M)^2}$: 0,33; 0,64; 0,89; 1.",
+        "options": ["10", "4", "2", "1"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "hard",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "При упругом центральном ударе шаров одинаковой массы они ___ скоростями.",
+        "hints": [],
+        "solution": "Решение законов сохранения.",
+        "accepted": ["обмениваются", "меняются"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [200, 300, 500]
+        },
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "mg",
+          "kind": "choice",
+          "values": [20, 50]
+        }
+      ],
+      "constraints": [],
+      "answer": "(m * v - mg * v) / (m + mg)",
+      "tolerance": {},
+      "decimals": 3,
+      "unit": "м/с"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Две лодки массами по {{m}} кг движутся параллельно навстречу со скоростями {{v}} м/с. Когда они поравнялись, из первой во вторую переложили груз массой {{mg}} кг. Найдите модуль скорости второй лодки после этого.",
+        "hints": [],
+        "solution": "Груз имел скорость первой лодки: $-mv + m_гv = (m + m_г)u$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [1, 2, 4]
+        },
+        {
+          "name": "f",
+          "kind": "choice",
+          "values": [10, 20]
+        },
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [2, 4]
+        }
+      ],
+      "constraints": [],
+      "answer": "f * t / 2 / m",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "м/с"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сила, действующая на тело массой {{m}} кг, линейно растёт от нуля до {{f}} Н за {{t}} с. Найдите скорость тела в конце, если вначале оно покоилось.",
+        "hints": [],
+        "solution": "Импульс силы — площадь под графиком $F(t)$: $\\dfrac{Ft}{2}$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "hard",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "2 * m * v / (m + n)",
+      "variables": ["m", "v", "n"],
+      "range": [1, 10]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите скорость второго шара после упругого центрального удара: шар массой $m$ со скоростью $v$ налетает на покоящийся шар массой $n$.",
+        "hints": [],
+        "solution": "Совместно решаем законы сохранения импульса и энергии."
+      }
+    }
+  }
+]
