@@ -1,0 +1,1603 @@
+[
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 3, 5]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [2, 4]
+        }
+      ],
+      "constraints": [],
+      "answer": "k * b",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Вычислите $\\displaystyle\\int_0^{ {{b}} } {{k}}\\,dx$.",
+        "hints": [],
+        "solution": "Площадь прямоугольника."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [2, 3, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "b^2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Вычислите $\\displaystyle\\int_0^{ {{b}} } 2x\\,dx$.",
+        "hints": [],
+        "solution": "$x^2\\big|_0^{ {{b}} }$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        }
+      ],
+      "constraints": [],
+      "answer": "b^3",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Вычислите $\\displaystyle\\int_0^{ {{b}} } 3x^2\\,dx$.",
+        "hints": [],
+        "solution": "$x^3\\big|_0^{ {{b}} }$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [5, 7]
+        }
+      ],
+      "constraints": [],
+      "answer": "b - a",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Вычислите $\\displaystyle\\int_{ {{a}} }^{ {{b}} } dx$.",
+        "hints": [],
+        "solution": "Длина отрезка."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Вычислите $\\displaystyle\\int_0^{\\pi} \\sin x\\,dx$.",
+        "hints": [],
+        "solution": "$-\\cos x\\big|_0^{\\pi} = 1 + 1$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Формула Ньютона — Лейбница:",
+        "hints": [],
+        "solution": "$F$ — первообразная.",
+        "options": [
+          "$\\displaystyle\\int_a^b f(x)\\,dx = F(b) - F(a)$",
+          "$\\displaystyle\\int_a^b f(x)\\,dx = F(a) - F(b)$",
+          "$\\displaystyle\\int_a^b f(x)\\,dx = f(b) - f(a)$",
+          "$\\displaystyle\\int_a^b f(x)\\,dx = F(b) + F(a)$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Чему равен $\\displaystyle\\int_a^a f(x)\\,dx$?",
+        "hints": [],
+        "solution": "Пределы совпадают.",
+        "options": ["0", "$f(a)$", "$F(a)$", "1"]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Геометрический смысл $\\displaystyle\\int_a^b f(x)\\,dx$ при $f \\ge 0$:",
+        "hints": [],
+        "solution": "Определение.",
+        "options": [
+          "площадь криволинейной трапеции",
+          "длина графика",
+          "угловой коэффициент",
+          "объём тела"
+        ]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Фигура, ограниченная графиком $y = f(x) \\ge 0$, осью $Ox$ и прямыми $x = a$, $x = b$, называется криволинейной ___.",
+        "hints": [],
+        "solution": "Термин.",
+        "accepted": ["трапецией", "трапеция"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "easy",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: интеграл и значение.",
+        "hints": [],
+        "solution": "Ньютон — Лейбниц.",
+        "options": [
+          "$\\displaystyle\\int_0^1 2x\\,dx$",
+          "$\\displaystyle\\int_0^2 dx$",
+          "$\\displaystyle\\int_0^2 3x^2\\,dx$",
+          "$\\displaystyle\\int_1^1 x\\,dx$"
+        ],
+        "matches": ["1", "2", "8", "0"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные свойства.",
+        "hints": [],
+        "solution": "Свойства интеграла.",
+        "options": [
+          "$\\displaystyle\\int_a^b (f + g)\\,dx = \\int_a^b f\\,dx + \\int_a^b g\\,dx$",
+          "$\\displaystyle\\int_a^b kf\\,dx = k\\int_a^b f\\,dx$",
+          "$\\displaystyle\\int_a^b f\\,dx = -\\int_b^a f\\,dx$",
+          "$\\displaystyle\\int_a^b fg\\,dx = \\int_a^b f\\,dx \\cdot \\int_a^b g\\,dx$",
+          "$\\displaystyle\\int_a^b f\\,dx = 0$ всегда"
+        ]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "easy",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите шаги вычисления определённого интеграла.",
+        "hints": [],
+        "solution": "Ньютон — Лейбниц.",
+        "options": [
+          "найти первообразную $F$",
+          "вычислить $F(b)$",
+          "вычислить $F(a)$",
+          "найти разность $F(b) - F(a)$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [0]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [3]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "plot",
+        "x": [-1, 4],
+        "y": [-1, 10],
+        "functions": [
+          {
+            "expr": "x^2"
+          }
+        ],
+        "lines": [
+          {
+            "points": [
+              ["a", 0],
+              ["a", "a^2"]
+            ]
+          },
+          {
+            "points": [
+              ["b", 0],
+              ["b", "b^2"]
+            ]
+          }
+        ],
+        "points": [
+          {
+            "x": "a",
+            "y": 0,
+            "label": "a"
+          },
+          {
+            "x": "b",
+            "y": 0,
+            "label": "b"
+          }
+        ],
+        "axes": {
+          "x": "x",
+          "y": "y"
+        }
+      },
+      "answer": "b^3 / 3",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "По рисунку найдите площадь криволинейной трапеции под графиком $y = x^2$ от $a = 0$ до $b = {{b}}$.",
+        "hints": [],
+        "solution": "$\\dfrac{x^3}{3}\\big|_0^{ {{b}} }$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        }
+      ],
+      "constraints": [],
+      "answer": "(b^2 - 1) / 2 + b - 1",
+      "tolerance": {},
+      "decimals": 1
+    },
+    "texts": {
+      "ru": {
+        "statement": "Вычислите $\\displaystyle\\int_1^{ {{b}} } (x + 1)\\,dx$ (до десятых).",
+        "hints": [],
+        "solution": "$\\left(\\dfrac{x^2}{2} + x\\right)\\Big|_1^{ {{b}} }$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "1",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Вычислите $\\displaystyle\\int_0^{\\pi/2} \\cos x\\,dx$.",
+        "hints": [],
+        "solution": "$\\sin x\\big|_0^{\\pi/2}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [0, 1]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [2, 3]
+        }
+      ],
+      "constraints": [],
+      "answer": "(b^3 - a^3) / 3",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Вычислите $\\displaystyle\\int_{ {{a}} }^{ {{b}} } x^2\\,dx$ (до сотых).",
+        "hints": [],
+        "solution": "$\\dfrac{x^3}{3}\\Big|_{ {{a}} }^{ {{b}} }$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [1, 3, 4]
+        }
+      ],
+      "constraints": [],
+      "answer": "b^2 + c * b",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Вычислите $\\displaystyle\\int_0^{ {{b}} } (2x + {{c}})\\,dx$.",
+        "hints": [],
+        "solution": "$(x^2 + {{c}}x)\\big|_0^{ {{b}} }$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [1, 2, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "k",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Вычислите $\\displaystyle\\int_1^{e} \\dfrac{ {{k}} }{x}\\,dx$.",
+        "hints": [],
+        "solution": "${{k}}\\ln x\\big|_1^{e}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "e - 1",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Вычислите $\\displaystyle\\int_0^1 e^x\\,dx$ (до сотых).",
+        "hints": [],
+        "solution": "$e^x\\big|_0^1$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [2, 4]
+        }
+      ],
+      "constraints": [],
+      "answer": "b^4 / 4",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите площадь фигуры под графиком $y = x^3$ на отрезке $[0; {{b}}]$.",
+        "hints": [],
+        "solution": "$\\dfrac{x^4}{4}\\Big|_0^{ {{b}} }$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 4, 6]
+        },
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [2, 3, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "a * t^2 / 2",
+      "tolerance": {},
+      "unit": "м"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Скорость тела $v(t) = {{a}}t$ м/с. Найдите путь за первые {{t}} с.",
+        "hints": [],
+        "solution": "$s = \\displaystyle\\int_0^{ {{t}} } {{a}}t\\,dt$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Чему равен $\\displaystyle\\int_{-1}^{1} x^3\\,dx$?",
+        "hints": [],
+        "solution": "Нечётная функция на симметричном отрезке.",
+        "options": ["0", "2", "$\\dfrac{1}{2}$", "$-\\dfrac{1}{2}$"]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Если $f(x) < 0$ на $[a; b]$, то $\\displaystyle\\int_a^b f(x)\\,dx$:",
+        "hints": [],
+        "solution": "Площадь со знаком «минус».",
+        "options": ["отрицателен", "положителен", "равен 0", "не существует"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите интегралы, равные 2.",
+        "hints": [],
+        "solution": "Вычислите каждый.",
+        "options": [
+          "$\\displaystyle\\int_0^{\\pi} \\sin x\\,dx$",
+          "$\\displaystyle\\int_0^{1} 4x\\,dx$",
+          "$\\displaystyle\\int_0^{2} dx$",
+          "$\\displaystyle\\int_0^{1} x\\,dx$",
+          "$\\displaystyle\\int_{-1}^{1} x\\,dx$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "medium",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: интеграл и значение.",
+        "hints": [],
+        "solution": "Ньютон — Лейбниц.",
+        "options": [
+          "$\\displaystyle\\int_0^4 x\\,dx$",
+          "$\\displaystyle\\int_0^3 x^2\\,dx$",
+          "$\\displaystyle\\int_0^{\\pi/2} \\sin x\\,dx$",
+          "$\\displaystyle\\int_1^9 \\dfrac{dx}{2\\sqrt{x}}$"
+        ],
+        "matches": ["8", "9", "1", "2"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "medium",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите интегралы по возрастанию.",
+        "hints": [],
+        "solution": "0,25 < 0,33 < 0,5 < 1.",
+        "options": [
+          "$\\displaystyle\\int_0^1 x^3\\,dx$",
+          "$\\displaystyle\\int_0^1 x^2\\,dx$",
+          "$\\displaystyle\\int_0^1 x\\,dx$",
+          "$\\displaystyle\\int_0^1 dx$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "medium",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Путь, пройденный телом, равен интегралу от ___ по времени.",
+        "hints": [],
+        "solution": "Физический смысл.",
+        "accepted": ["скорости"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [3]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "plot",
+        "x": [-1, 4],
+        "y": [-1, 10],
+        "functions": [
+          {
+            "expr": "x^2"
+          }
+        ],
+        "lines": [
+          {
+            "points": [
+              ["a", 0],
+              ["a", "a^2"]
+            ]
+          },
+          {
+            "points": [
+              ["b", 0],
+              ["b", "b^2"]
+            ]
+          }
+        ],
+        "points": [
+          {
+            "x": "a",
+            "y": 0,
+            "label": "a"
+          },
+          {
+            "x": "b",
+            "y": 0,
+            "label": "b"
+          }
+        ],
+        "axes": {
+          "x": "x",
+          "y": "y"
+        }
+      },
+      "answer": "(b^3 - a^3) / 3",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "По рисунку найдите площадь криволинейной трапеции под графиком $y = x^2$ на отрезке $[{{a}}; {{b}}]$ (до сотых).",
+        "hints": [],
+        "solution": "$\\dfrac{ {{b}}^3 - {{a}}^3}{3}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [0, 1]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [3, 4]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "plot",
+        "x": [-1, 5],
+        "y": [-1, 6],
+        "functions": [
+          {
+            "expr": "x + 1"
+          }
+        ],
+        "lines": [
+          {
+            "points": [
+              ["a", 0],
+              ["a", "a + 1"]
+            ]
+          },
+          {
+            "points": [
+              ["b", 0],
+              ["b", "b + 1"]
+            ]
+          }
+        ],
+        "points": [
+          {
+            "x": "a",
+            "y": 0,
+            "label": "a"
+          },
+          {
+            "x": "b",
+            "y": 0,
+            "label": "b"
+          }
+        ],
+        "axes": {
+          "x": "x",
+          "y": "y"
+        }
+      },
+      "answer": "(b^2 - a^2) / 2 + b - a",
+      "tolerance": {},
+      "decimals": 1
+    },
+    "texts": {
+      "ru": {
+        "statement": "По рисунку найдите площадь под графиком $y = x + 1$ на отрезке $[{{a}}; {{b}}]$.",
+        "hints": [],
+        "solution": "Это трапеция с основаниями ${{a}} + 1$ и ${{b}} + 1$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "medium",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "x^2",
+      "variables": ["x"],
+      "range": [1, 9]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите $\\displaystyle\\int_0^x 2t\\,dt$ как функцию от $x$.",
+        "hints": [],
+        "solution": "$t^2\\big|_0^x$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 3, 4, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "k^3 / 6",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите площадь фигуры, ограниченной параболой $y = {{k}}x - x^2$ и осью $Ox$ (до сотых).",
+        "hints": [],
+        "solution": "$\\displaystyle\\int_0^{ {{k}} } ({{k}}x - x^2)\\,dx = \\dfrac{ {{k}}^3}{6}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [1, 2, 3, 4]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "plot",
+        "x": [-1, 5],
+        "y": [-1, 16],
+        "functions": [
+          {
+            "expr": "x^2",
+            "label": "y = x²"
+          },
+          {
+            "expr": "k * x",
+            "label": "y = kx"
+          }
+        ],
+        "points": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": "k",
+            "y": "k^2"
+          }
+        ],
+        "axes": {
+          "x": "x",
+          "y": "y"
+        }
+      },
+      "answer": "k^3 / 6",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите площадь фигуры между $y = x^2$ и $y = {{k}}x$ (до сотых).",
+        "hints": [],
+        "solution": "Пересечения $x = 0$ и $x = {{k}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [1, 4, 9]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * b^1.5 / 3",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите площадь фигуры под графиком $y = \\sqrt{x}$ на отрезке $[0; {{b}}]$ (до сотых).",
+        "hints": [],
+        "solution": "$\\dfrac{2}{3}x^{3/2}\\Big|_0^{ {{b}} }$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [2, 3, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "log(b)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите площадь фигуры под графиком $y = \\dfrac{1}{x}$ на отрезке $[1; {{b}}]$ (до сотых).",
+        "hints": [],
+        "solution": "$\\ln x\\big|_1^{ {{b}} }$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "pi / 2",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Вычислите $\\displaystyle\\int_0^{\\pi} \\sin^2 x\\,dx$ (до сотых).",
+        "hints": [],
+        "solution": "Понижение степени."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [2, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * a * c",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Вычислите $\\displaystyle\\int_{-{{a}}}^{ {{a}} } (x^3 + {{c}})\\,dx$.",
+        "hints": [],
+        "solution": "Интеграл от нечётной части равен 0."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Площадь фигуры между графиками $y = f(x)$ и $y = g(x)$, $f \\ge g$ на $[a; b]$:",
+        "hints": [],
+        "solution": "Разность «верх минус низ».",
+        "options": [
+          "$\\displaystyle\\int_a^b (f - g)\\,dx$",
+          "$\\displaystyle\\int_a^b (f + g)\\,dx$",
+          "$\\displaystyle\\int_a^b fg\\,dx$",
+          "$\\displaystyle\\int_a^b (g - f)\\,dx$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Чему равен $\\displaystyle\\int_0^{2\\pi} \\sin x\\,dx$?",
+        "hints": [],
+        "solution": "Площади над и под осью сокращаются.",
+        "options": ["0", "2", "4", "$2\\pi$"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения.",
+        "hints": [],
+        "solution": "Свойства.",
+        "options": [
+          "$\\displaystyle\\int_a^c f\\,dx = \\int_a^b f\\,dx + \\int_b^c f\\,dx$",
+          "Если $f \\ge g$ на $[a; b]$, то $\\displaystyle\\int_a^b f\\,dx \\ge \\int_a^b g\\,dx$",
+          "Интеграл от чётной функции по $[-a; a]$ равен удвоенному интегралу по $[0; a]$",
+          "Интеграл всегда равен площади",
+          "Интеграл от нечётной функции по $[-a; a]$ равен удвоенному по $[0; a]$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: фигура и площадь.",
+        "hints": [],
+        "solution": "Вычисления.",
+        "options": [
+          "под $y = x^2$ на $[0; 3]$",
+          "под $y = \\sin x$ на $[0; \\pi]$",
+          "под $y = e^x$ на $[0; \\ln 5]$",
+          "под $y = \\dfrac{1}{x}$ на $[1; e]$"
+        ],
+        "matches": ["9", "2", "4", "1"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию площади фигур.",
+        "hints": [],
+        "solution": "0,33 < 2 < 4,5 < 9.",
+        "options": [
+          "$y = x^2$, $[0; 1]$",
+          "$y = \\sin x$, $[0; \\pi]$",
+          "$y = x$, $[0; 3]$",
+          "$y = x^2$, $[0; 3]$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Работа переменной силы $F(x)$ на отрезке $[a; b]$ равна интегралу от ___.",
+        "hints": [],
+        "solution": "Физический смысл.",
+        "accepted": ["силы", "F(x)"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "plot",
+        "x": [-1, 5],
+        "y": [-1, 16],
+        "functions": [
+          {
+            "expr": "x^2",
+            "label": "y = x²"
+          },
+          {
+            "expr": "k * x",
+            "label": "y = kx"
+          }
+        ],
+        "points": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": "k",
+            "y": "k^2"
+          }
+        ],
+        "axes": {
+          "x": "x",
+          "y": "y"
+        }
+      },
+      "answer": "k^3 / 6",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "По рисунку найдите площадь фигуры между параболой $y = x^2$ и прямой $y = {{k}}x$ (до сотых).",
+        "hints": [],
+        "solution": "$\\displaystyle\\int_0^{ {{k}} } ({{k}}x - x^2)\\,dx$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [100, 200, 400]
+        },
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [0.1, 0.2]
+        }
+      ],
+      "constraints": [],
+      "answer": "k * x^2 / 2",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "Дж"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Работа по растяжению пружины жёсткостью {{k}} Н/м на {{x}} м: найдите её как интеграл $\\displaystyle\\int_0^{x} kx\\,dx$.",
+        "hints": [],
+        "solution": "$\\dfrac{kx^2}{2}$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "sin(x)",
+      "variables": ["x"],
+      "range": [0.1, 3]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите $\\displaystyle\\int_0^x \\cos t\\,dt$ как функцию от $x$.",
+        "hints": [],
+        "solution": "$\\sin t\\big|_0^x$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [2, 8, 18]
+        }
+      ],
+      "constraints": [],
+      "answer": "(4 / 3) * (c / 2)^1.5 * 2",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите площадь фигуры между $y = x^2$ и $y = {{c}} - x^2$ (до сотых).",
+        "hints": [],
+        "solution": "Пересечения $x = \\pm\\sqrt{ {{c}}/2}$; $\\displaystyle\\int ({{c}} - 2x^2)\\,dx$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [1, 2, 3, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "c^2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите площадь фигуры, ограниченной $y = |x|$ и $y = {{c}}$.",
+        "hints": [],
+        "solution": "Треугольник с основанием $2{{c}}$ и высотой ${{c}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "s",
+          "kind": "choice",
+          "values": [4, 9, 16, 25]
+        }
+      ],
+      "constraints": [],
+      "answer": "sqrt(s)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "При каком $b > 0$ выполнено $\\displaystyle\\int_0^b 2x\\,dx = {{s}}$?",
+        "hints": [],
+        "solution": "$b^2 = {{s}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [1, 2]
+        }
+      ],
+      "constraints": [],
+      "answer": "e^n",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "При каком $a > 1$ выполнено $\\displaystyle\\int_1^a \\dfrac{dx}{x} = {{n}}$ (до сотых)?",
+        "hints": [],
+        "solution": "$\\ln a = {{n}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "2 * sqrt(2)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите площадь фигуры между $y = \\sin x$ и $y = \\cos x$ на $\\left[\\dfrac{\\pi}{4}; \\dfrac{5\\pi}{4}\\right]$ (до сотых).",
+        "hints": [],
+        "solution": "$\\displaystyle\\int (\\sin x - \\cos x)\\,dx = 2\\sqrt{2}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [4, 6]
+        },
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [5, 6]
+        }
+      ],
+      "constraints": ["t > a / 2"],
+      "answer": "a^2 / 4 + (t - a / 2)^2",
+      "tolerance": {},
+      "unit": "м"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Скорость тела $v(t) = {{a}} - 2t$ м/с. Найдите путь (а не перемещение) за первые {{t}} с.",
+        "hints": [],
+        "solution": "До остановки при $t = \\dfrac{ {{a}} }{2}$ и после неё пути складываются."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Объём тела вращения графика $y = f(x)$ вокруг $Ox$ на $[a; b]$:",
+        "hints": [],
+        "solution": "Сумма площадей кругов.",
+        "options": [
+          "$\\pi\\displaystyle\\int_a^b f^2(x)\\,dx$",
+          "$\\displaystyle\\int_a^b f(x)\\,dx$",
+          "$2\\pi\\displaystyle\\int_a^b f(x)\\,dx$",
+          "$\\pi\\displaystyle\\int_a^b f(x)\\,dx$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Что больше: $\\displaystyle\\int_0^1 x^2\\,dx$ или $\\displaystyle\\int_0^1 x^3\\,dx$?",
+        "hints": [],
+        "solution": "На $[0; 1]$ $x^2 \\ge x^3$.",
+        "options": ["первый", "второй", "равны", "нельзя сравнить"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите интегралы, равные 0.",
+        "hints": [],
+        "solution": "Нечётные функции и полные периоды.",
+        "options": [
+          "$\\displaystyle\\int_{-2}^{2} x^5\\,dx$",
+          "$\\displaystyle\\int_0^{2\\pi} \\cos x\\,dx$",
+          "$\\displaystyle\\int_{-1}^{1} x\\cos x\\,dx$",
+          "$\\displaystyle\\int_{-1}^{1} x^2\\,dx$",
+          "$\\displaystyle\\int_0^{\\pi} \\sin x\\,dx$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "hard",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: задача и ответ.",
+        "hints": [],
+        "solution": "Вычисления.",
+        "options": [
+          "площадь под $y = 4 - x^2$ над $Ox$",
+          "площадь между $y = x$ и $y = x^2$",
+          "объём вращения $y = \\sqrt{x}$ на $[0; 2]$, делённый на $\\pi$",
+          "площадь под $y = e^x$ на $[0; \\ln 2]$"
+        ],
+        "matches": ["$\\dfrac{32}{3}$", "$\\dfrac{1}{6}$", "2", "1"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "hard",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию значения интегралов на $[0; 1]$.",
+        "hints": [],
+        "solution": "0,2 < 0,67 < 1,72 < 2.",
+        "options": [
+          "$\\displaystyle\\int x^4\\,dx$",
+          "$\\displaystyle\\int \\sqrt{x}\\,dx$",
+          "$\\displaystyle\\int e^x\\,dx$",
+          "$\\displaystyle\\int 2\\,dx$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "hard",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Функция $\\Phi(x) = \\displaystyle\\int_a^x f(t)\\,dt$ является ___ для непрерывной функции $f$.",
+        "hints": [],
+        "solution": "Интеграл с переменным верхним пределом.",
+        "accepted": ["первообразной", "первообразная"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "plot",
+        "x": [-1, 5],
+        "y": [-1, 16],
+        "functions": [
+          {
+            "expr": "x^2",
+            "label": "y = x²"
+          },
+          {
+            "expr": "k * x",
+            "label": "y = kx"
+          }
+        ],
+        "points": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": "k",
+            "y": "k^2"
+          }
+        ],
+        "axes": {
+          "x": "x",
+          "y": "y"
+        }
+      },
+      "answer": "k^3",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "По рисунку найдите площадь фигуры между $y = x^2$ и $y = {{k}}x$ и умножьте её на 6.",
+        "hints": [],
+        "solution": "$6 \\cdot \\dfrac{ {{k}}^3}{6}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [2, 4, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "b^2 / 2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите объём тела, полученного вращением $y = \\sqrt{x}$ на $[0; {{b}}]$ вокруг $Ox$, делённый на $\\pi$.",
+        "hints": [],
+        "solution": "$\\displaystyle\\int_0^{ {{b}} } x\\,dx$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "hard",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "1 - 1 / x",
+      "variables": ["x"],
+      "range": [1, 9]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите $\\displaystyle\\int_1^x \\dfrac{dt}{t^2}$ как функцию от $x$.",
+        "hints": [],
+        "solution": "$-\\dfrac{1}{t}\\Big|_1^x$."
+      }
+    }
+  }
+]
