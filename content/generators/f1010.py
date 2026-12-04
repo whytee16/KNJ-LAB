@@ -6,7 +6,7 @@ R = '$R = 8{,}31$ Дж/(моль·К)'
 def cycle():
     # Rectangular cycle in p-V axes: p in kPa, V in litres.
     return {"kind": "plot", "x": [0, 'v2 * 1.3'], "y": [0, 'p2 * 1.3'],
-            "lines": [{"points": [['v1', 'p1'], ['v1', 'p2'], ['v2', 'p2'], ['v2', 'p1'], ['v1', 'p1']], "label": 'цикл'}],
+            "lines": [{"points": [['v1', 'p1'], ['v1', 'p2'], ['v2', 'p2'], ['v2', 'p1'], ['v1', 'p1']]}],
             "points": [{"x": 'v1', "y": 'p1', "label": '1'}, {"x": 'v1', "y": 'p2', "label": '2'}, {"x": 'v2', "y": 'p2', "label": '3'}, {"x": 'v2', "y": 'p1', "label": '4'}],
             "axes": {"x": 'V, л', "y": 'p, кПа'}}
 
