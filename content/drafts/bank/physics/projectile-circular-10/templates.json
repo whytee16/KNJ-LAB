@@ -1,0 +1,1502 @@
+[
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [10, 20, 50]
+        },
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [5, 10, 20]
+        }
+      ],
+      "constraints": [],
+      "answer": "t / n",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "с"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Колесо делает {{n}} оборотов за {{t}} с. Найдите период вращения.",
+        "hints": [],
+        "solution": "$T = t/N$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "nu",
+          "kind": "choice",
+          "values": [2, 4, 5, 10, 20]
+        }
+      ],
+      "constraints": [],
+      "answer": "1 / nu",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "с"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Частота вращения диска {{nu}} об/с. Найдите период.",
+        "hints": [],
+        "solution": "$T = 1/\\nu$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [2, 4, 5, 10]
+        },
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [2, 4, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "v^2 / r",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "м/с²"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Точка движется по окружности радиусом {{r}} м со скоростью {{v}} м/с. Найдите центростремительное ускорение.",
+        "hints": [],
+        "solution": "$a = v^2/R$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "w",
+          "kind": "choice",
+          "values": [2, 4, 5, 10]
+        },
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [0.2, 0.3, 0.5]
+        }
+      ],
+      "constraints": [],
+      "answer": "w * r",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "м/с"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Угловая скорость колеса {{w}} рад/с, радиус {{r}} м. Найдите линейную скорость точки обода.",
+        "hints": [],
+        "solution": "$v = \\omega R$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [10, 20, 30]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "plot",
+        "x": [0, "v^2 / 10 * 1.1"],
+        "y": [0, "v^2 / 40 * 1.5"],
+        "functions": [
+          {
+            "expr": "x - 10 * x^2 / v^2",
+            "label": "траектория"
+          }
+        ],
+        "axes": {
+          "x": "x, м",
+          "y": "y, м"
+        }
+      },
+      "answer": "v^2 / 10",
+      "tolerance": {},
+      "unit": "м"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Мяч брошен под углом 45° со скоростью {{v}} м/с (см. рисунок). Найдите дальность полёта. $g = 10$ м/с², сопротивлением воздуха пренебречь.",
+        "hints": [],
+        "solution": "$L = \\dfrac{v_0^2 \\sin 2\\alpha}{g}$, $\\sin 90° = 1$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Куда направлено ускорение тела при равномерном движении по окружности?",
+        "hints": [],
+        "solution": "Центростремительное ускорение.",
+        "options": ["К центру окружности", "По касательной", "От центра", "Ускорения нет"]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Куда направлена скорость тела при движении по окружности?",
+        "hints": [],
+        "solution": "Мгновенная скорость касательна к траектории.",
+        "options": ["По касательной к окружности", "К центру", "От центра", "Вдоль радиуса"]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Как направлено ускорение тела, брошенного под углом к горизонту (без сопротивления)?",
+        "hints": [],
+        "solution": "Действует только сила тяжести.",
+        "options": [
+          "Вертикально вниз",
+          "По касательной к траектории",
+          "Горизонтально",
+          "Вверх до верхней точки, затем вниз"
+        ]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Число оборотов в единицу времени называют ___ вращения.",
+        "hints": [],
+        "solution": "$\\nu = N/t$.",
+        "accepted": ["частотой", "частота"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "easy",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие между величиной и формулой.",
+        "hints": [],
+        "solution": "Формулы движения по окружности.",
+        "options": [
+          "Период",
+          "Линейная скорость",
+          "Угловая скорость",
+          "Центростремительное ускорение"
+        ],
+        "matches": ["$T = t/N$", "$v = 2\\pi R/T$", "$\\omega = 2\\pi/T$", "$a = v^2/R$"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Тело равномерно движется по окружности. Выберите верные утверждения.",
+        "hints": [],
+        "solution": "Равномерное движение по окружности — движение с ускорением.",
+        "options": [
+          "Модуль скорости постоянен",
+          "Направление скорости меняется",
+          "Ускорение направлено к центру",
+          "Ускорение равно нулю",
+          "Скорость направлена к центру"
+        ]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [5, 20, 45, 80]
+        }
+      ],
+      "constraints": [],
+      "answer": "sqrt(h / 5)",
+      "tolerance": {},
+      "unit": "с"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Тело брошено горизонтально с высоты {{h}} м. Сколько времени оно падает? $g = 10$ м/с², сопротивлением воздуха пренебречь.",
+        "hints": [],
+        "solution": "$t = \\sqrt{2h/g}$."
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "easy",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию период вращения:",
+        "hints": [],
+        "solution": "1 мин, 1 ч, 12 ч, 1 год.",
+        "options": [
+          "Секундная стрелка",
+          "Минутная стрелка",
+          "Часовая стрелка",
+          "Земля вокруг Солнца"
+        ]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [0.5, 1, 2, 4]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * 3.14 / t",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "рад/с"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите угловую скорость вращения с периодом {{t}} с. Считайте $\\pi \\approx 3{,}14$.",
+        "hints": [],
+        "solution": "$\\omega = 2\\pi/T$."
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Траектория тела, брошенного под углом к горизонту (без сопротивления), — ___.",
+        "hints": [],
+        "solution": "Равномерное движение по горизонтали + равноускоренное по вертикали.",
+        "accepted": ["парабола", "параболой"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [10, 20, 30, 40]
+        }
+      ],
+      "constraints": [],
+      "answer": "v * 0.5",
+      "tolerance": {},
+      "unit": "м/с"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Тело брошено под углом 30° к горизонту со скоростью {{v}} м/с. Найдите вертикальную составляющую начальной скорости. Считайте $\\sin 30° = 0{,}5$, $\\cos 30° \\approx 0{,}87$, $\\sin 60° \\approx 0{,}87$, $\\cos 60° = 0{,}5$.",
+        "hints": [],
+        "solution": "$v_{0y} = v_0 \\sin\\alpha$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [10, 20, 30]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * v * 0.87 / 10",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "с"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Тело брошено под углом 60° со скоростью {{v}} м/с. Найдите время полёта. Считайте $\\sin 30° = 0{,}5$, $\\cos 30° \\approx 0{,}87$, $\\sin 60° \\approx 0{,}87$, $\\cos 60° = 0{,}5$. $g = 10$ м/с², сопротивлением воздуха пренебречь.",
+        "hints": [],
+        "solution": "$t = \\dfrac{2v_0 \\sin\\alpha}{g}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [10, 20, 40]
+        }
+      ],
+      "constraints": [],
+      "answer": "(v * 0.5)^2 / 20",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "м"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Тело брошено под углом 30° со скоростью {{v}} м/с. Найдите наибольшую высоту подъёма. Считайте $\\sin 30° = 0{,}5$, $\\cos 30° \\approx 0{,}87$, $\\sin 60° \\approx 0{,}87$, $\\cos 60° = 0{,}5$. $g = 10$ м/с², сопротивлением воздуха пренебречь.",
+        "hints": [],
+        "solution": "$H = \\dfrac{v_0^2 \\sin^2\\alpha}{2g}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [5, 20, 45]
+        },
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [5, 10, 15]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "plot",
+        "x": [0, "v * sqrt(h / 5) * 1.2"],
+        "y": [0, "h * 1.2"],
+        "functions": [
+          {
+            "expr": "h - 5 * x^2 / v^2",
+            "label": "траектория"
+          }
+        ],
+        "axes": {
+          "x": "x, м",
+          "y": "y, м"
+        }
+      },
+      "answer": "v * sqrt(h / 5)",
+      "tolerance": {},
+      "unit": "м"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Камень брошен горизонтально с высоты {{h}} м со скоростью {{v}} м/с (см. рисунок). Найдите дальность полёта. $g = 10$ м/с², сопротивлением воздуха пренебречь.",
+        "hints": [],
+        "solution": "$L = v_0 \\sqrt{2h/g}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [0.2, 0.3, 0.5]
+        },
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [2, 5, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * 3.14 * r * n",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "м/с"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Колесо радиусом {{r}} м делает {{n}} оборотов в секунду. Найдите скорость точек обода. Считайте $\\pi \\approx 3{,}14$.",
+        "hints": [],
+        "solution": "$v = 2\\pi R\\nu$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [0.2, 0.5, 1]
+        },
+        {
+          "name": "w",
+          "kind": "choice",
+          "values": [2, 4, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "w^2 * r",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "м/с²"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите центростремительное ускорение точки обода колеса радиусом {{r}} м, вращающегося с угловой скоростью {{w}} рад/с.",
+        "hints": [],
+        "solution": "$a = \\omega^2 R$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [50, 100, 200]
+        },
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [36, 54, 72]
+        }
+      ],
+      "constraints": [],
+      "answer": "(v / 3.6)^2 / r",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "м/с²"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Автомобиль проходит закругление радиусом {{r}} м со скоростью {{v}} км/ч. Найдите центростремительное ускорение.",
+        "hints": [],
+        "solution": "Переводим скорость в м/с, $a = v^2/R$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Как изменится центростремительное ускорение, если скорость тела на той же окружности увеличить вдвое?",
+        "hints": [],
+        "solution": "$a \\sim v^2$.",
+        "options": [
+          "Увеличится в 4 раза",
+          "Увеличится в 2 раза",
+          "Не изменится",
+          "Уменьшится в 2 раза"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Под каким углом нужно бросить тело, чтобы дальность полёта была наибольшей (без сопротивления, с земли)?",
+        "hints": [],
+        "solution": "$\\sin 2\\alpha = 1$.",
+        "options": ["45°", "30°", "60°", "90°"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Тело брошено под углом к горизонту. Выберите верные утверждения (без сопротивления).",
+        "hints": [],
+        "solution": "Движение раскладываем на два независимых.",
+        "options": [
+          "Горизонтальная составляющая скорости постоянна",
+          "В верхней точке скорость горизонтальна",
+          "Время подъёма равно времени спуска до той же высоты",
+          "В верхней точке скорость равна нулю",
+          "Ускорение направлено по касательной"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "medium",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Бросок под углом 45°, $v_0 = 20$ м/с, $g = 10$ м/с². Установите соответствие.",
+        "hints": [],
+        "solution": "$L = v_0^2/g$, $H = v_0^2/(4g)$, $t = 2v_0\\sin\\alpha/g$, $v_x = v_0\\cos\\alpha$.",
+        "options": ["Дальность", "Наибольшая высота", "Время полёта", "Скорость в верхней точке"],
+        "matches": ["40 м", "10 м", "≈ 2,8 с", "≈ 14 м/с"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "medium",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию угловую скорость:",
+        "hints": [],
+        "solution": "Чем меньше период, тем больше $\\omega$.",
+        "options": [
+          "Часовая стрелка",
+          "Минутная стрелка",
+          "Секундная стрелка",
+          "Колесо, 1 оборот в секунду"
+        ]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "medium",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Углы броска $\\alpha$ и $90° - \\alpha$ при одинаковой скорости дают ___ дальность полёта.",
+        "hints": [],
+        "solution": "$\\sin 2\\alpha = \\sin(180° - 2\\alpha)$.",
+        "accepted": ["одинаковую", "равную", "одну и ту же"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [10, 15, 20, 30]
+        }
+      ],
+      "constraints": [],
+      "answer": "v / 10",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "с"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Через сколько секунд после горизонтального броска со скоростью {{v}} м/с скорость тела составит 45° с горизонтом? $g = 10$ м/с², сопротивлением воздуха пренебречь.",
+        "hints": [],
+        "solution": "При 45° $v_y = v_x$, $gt = v_0$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "medium",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "4 * pi^2 * r / t^2",
+      "variables": ["r", "t"],
+      "range": [1, 10]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите центростремительное ускорение точки, движущейся по окружности радиусом $r$ с периодом $t$.",
+        "hints": [],
+        "solution": "$a = \\omega^2R = \\dfrac{4\\pi^2R}{T^2}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [5, 20, 45]
+        },
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [5, 10, 15]
+        }
+      ],
+      "constraints": [],
+      "answer": "sqrt(v^2 + 20 * h)",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "м/с"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Мяч брошен горизонтально с высоты {{h}} м со скоростью {{v}} м/с. Найдите модуль скорости при ударе о землю. $g = 10$ м/с², сопротивлением воздуха пренебречь.",
+        "hints": [],
+        "solution": "$v = \\sqrt{v_0^2 + 2gh}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [10, 20, 30]
+        }
+      ],
+      "constraints": [],
+      "answer": "v^2 * 0.87 / 10",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "м"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Тело брошено под углом 30° со скоростью {{v}} м/с. Найдите дальность полёта. Считайте $\\sin 30° = 0{,}5$, $\\cos 30° \\approx 0{,}87$, $\\sin 60° \\approx 0{,}87$, $\\cos 60° = 0{,}5$. $g = 10$ м/с², сопротивлением воздуха пренебречь.",
+        "hints": [],
+        "solution": "$L = \\dfrac{v_0^2 \\sin 60°}{g}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "l",
+          "kind": "choice",
+          "values": [20, 40, 60, 80]
+        }
+      ],
+      "constraints": [],
+      "answer": "l / 4",
+      "tolerance": {},
+      "unit": "м"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Мяч брошен под углом 45° и упал на расстоянии {{l}} м. Найдите наибольшую высоту подъёма.",
+        "hints": [],
+        "solution": "При 45°: $L = v_0^2/g$, $H = v_0^2/(4g) = L/4$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [3, 5, 6, 8]
+        },
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [0.3, 0.35, 0.4]
+        }
+      ],
+      "constraints": [],
+      "answer": "v / (2 * 3.14 * r)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "об/с"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Велосипед едет со скоростью {{v}} м/с, радиус колеса {{r}} м. Сколько оборотов в секунду делает колесо? Считайте $\\pi \\approx 3{,}14$.",
+        "hints": [],
+        "solution": "Колесо катится без проскальзывания: $v = 2\\pi R\\nu$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r1",
+          "kind": "choice",
+          "values": [10, 15, 20]
+        },
+        {
+          "name": "r2",
+          "kind": "choice",
+          "values": [5, 30, 40]
+        },
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [2, 3, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "n * r1 / r2",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "об/с"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Два шкива соединены ремнём. Радиусы {{r1}} см и {{r2}} см, первый делает {{n}} об/с. Сколько оборотов в секунду делает второй?",
+        "hints": [],
+        "solution": "Скорости точек ремня равны: $\\nu_1 R_1 = \\nu_2 R_2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [6370, 6400]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * 3.14 * r * 1000 / 86400",
+      "tolerance": {},
+      "decimals": 0,
+      "unit": "м/с"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите скорость точек экватора при суточном вращении Земли. Радиус Земли {{r}} км, сутки — 86 400 с. Считайте $\\pi \\approx 3{,}14$.",
+        "hints": [],
+        "solution": "$v = 2\\pi R/T$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Что происходит с центростремительным ускорением точек колеса при неизменной угловой скорости, если перейти от оси к ободу?",
+        "hints": [],
+        "solution": "$a = \\omega^2 R$.",
+        "options": [
+          "Растёт пропорционально радиусу",
+          "Убывает",
+          "Не меняется",
+          "Растёт как квадрат радиуса"
+        ]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Два тела брошены с одинаковой скоростью под углами 30° и 60°. Выберите верные утверждения.",
+        "hints": [],
+        "solution": "$L \\sim \\sin 2\\alpha$, $H \\sim \\sin^2\\alpha$, $t \\sim \\sin\\alpha$.",
+        "options": [
+          "Дальности одинаковы",
+          "Под углом 60° тело поднимется выше",
+          "Под углом 60° время полёта больше",
+          "Под углом 30° тело летит дольше",
+          "Под углом 60° дальность вдвое больше"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Горизонтальный бросок с высоты 20 м со скоростью 15 м/с ($g = 10$). Установите соответствие.",
+        "hints": [],
+        "solution": "Расчёт по формулам горизонтального броска.",
+        "options": [
+          "Время полёта",
+          "Дальность",
+          "Вертикальная скорость при падении",
+          "Модуль скорости при падении"
+        ],
+        "matches": ["2 с", "30 м", "20 м/с", "25 м/с"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Тело брошено со скоростью 20 м/с. Расположите углы броска по возрастанию наибольшей высоты подъёма.",
+        "hints": [],
+        "solution": "$H \\sim \\sin^2\\alpha$.",
+        "options": ["15°", "30°", "45°", "75°"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "При вращении твёрдого тела все его точки имеют одинаковую ___ скорость.",
+        "hints": [],
+        "solution": "Линейная скорость зависит от расстояния до оси.",
+        "accepted": ["угловую"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [500, 720, 2000]
+        },
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [50, 100, 150]
+        }
+      ],
+      "constraints": [],
+      "answer": "v * sqrt(h / 5)",
+      "tolerance": {},
+      "decimals": 0,
+      "unit": "м"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Самолёт летит горизонтально на высоте {{h}} м со скоростью {{v}} м/с. За сколько метров до цели (по горизонтали) нужно сбросить груз? $g = 10$ м/с², сопротивлением воздуха пренебречь.",
+        "hints": [],
+        "solution": "Груз сохраняет горизонтальную скорость самолёта."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "l",
+          "kind": "choice",
+          "values": [3, 6, 9, 12]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * 3.14 * l * 10 / 3600",
+      "tolerance": {},
+      "decimals": 3,
+      "unit": "мм/с"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Минутная стрелка часов длиной {{l}} см. Найдите скорость её конца в мм/с. Считайте $\\pi \\approx 3{,}14$.",
+        "hints": [],
+        "solution": "$T = 3600$ с, $v = 2\\pi R/T$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [10, 20, 30]
+        }
+      ],
+      "constraints": [],
+      "answer": "v * 0.5",
+      "tolerance": {},
+      "unit": "м/с"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Тело брошено под углом 60° со скоростью {{v}} м/с. Найдите скорость в верхней точке траектории. Считайте $\\sin 30° = 0{,}5$, $\\cos 30° \\approx 0{,}87$, $\\sin 60° \\approx 0{,}87$, $\\cos 60° = 0{,}5$.",
+        "hints": [],
+        "solution": "В верхней точке остаётся только $v_x = v_0\\cos\\alpha$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "v^2 / g",
+      "variables": ["v", "g"],
+      "range": [1, 10]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите дальность полёта тела, брошенного под углом 45° со скоростью $v$ (ускорение $g$).",
+        "hints": [],
+        "solution": "$L = v_0^2\\sin 90°/g$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [20, 45, 80]
+        },
+        {
+          "name": "l",
+          "kind": "choice",
+          "values": [30, 60]
+        }
+      ],
+      "constraints": [],
+      "answer": "sqrt((l / sqrt(h / 5))^2 + 20 * h)",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "м/с"
+    },
+    "texts": {
+      "ru": {
+        "statement": "С башни высотой {{h}} м бросили камень горизонтально. Он упал на расстоянии {{l}} м от основания башни. Найдите модуль скорости при падении. $g = 10$ м/с², сопротивлением воздуха пренебречь.",
+        "hints": [],
+        "solution": "$t = \\sqrt{2h/g}$, $v_0 = L/t$, $v = \\sqrt{v_0^2 + 2gh}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [20, 30]
+        },
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [1, 2]
+        }
+      ],
+      "constraints": [],
+      "answer": "v * 0.71 * t - 5 * t^2",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "м"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Мяч брошен под углом 45° со скоростью {{v}} м/с. На какой высоте он будет через {{t}} с? Считайте $\\sin 45° = \\cos 45° \\approx 0{,}71$. $g = 10$ м/с², сопротивлением воздуха пренебречь.",
+        "hints": [],
+        "solution": "$y = v_0\\sin\\alpha \\cdot t - gt^2/2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "4",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Тело брошено под углом $\\alpha$, наибольшая высота подъёма равна дальности полёта. Найдите $\\operatorname{tg}\\alpha$.",
+        "hints": [],
+        "solution": "$H/L = \\dfrac{\\operatorname{tg}\\alpha}{4} = 1$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [0.3, 0.4, 0.5]
+        },
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [2, 5, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * v",
+      "tolerance": {},
+      "unit": "м/с"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Колесо радиусом {{r}} м катится без проскальзывания со скоростью {{v}} м/с. Найдите скорость верхней точки обода относительно земли.",
+        "hints": [],
+        "solution": "Верхняя точка: $v + \\omega R = 2v$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [0.5, 1, 1.5]
+        },
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [1, 2]
+        }
+      ],
+      "constraints": [],
+      "answer": "4 * 10 * n^2 * r",
+      "tolerance": {},
+      "unit": "м/с²"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Шарик на нити вращается в вертикальной плоскости по окружности радиусом {{r}} м с частотой {{n}} об/с. Найдите центростремительное ускорение. Считайте $\\pi^2 \\approx 10$.",
+        "hints": [],
+        "solution": "$a = 4\\pi^2\\nu^2R$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [10, 20, 30]
+        },
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [10, 20]
+        }
+      ],
+      "constraints": [],
+      "answer": "(v * 0.71 + sqrt((v * 0.71)^2 + 20 * h)) / 10",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "с"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Из точки на высоте {{h}} м бросают мяч под углом 45° вверх со скоростью {{v}} м/с. Через сколько секунд он упадёт на землю? Считайте $\\sin 45° \\approx 0{,}71$. $g = 10$ м/с², сопротивлением воздуха пренебречь.",
+        "hints": [],
+        "solution": "$-h = v_{0y}t - 5t^2$, берём положительный корень."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [10, 20, 30]
+        }
+      ],
+      "constraints": [],
+      "answer": "(v * 0.71)^2 / 10",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "м"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Мяч брошен со скоростью {{v}} м/с под углом 45°. Найдите радиус кривизны траектории в верхней точке. Считайте $\\cos 45° \\approx 0{,}71$. $g = 10$ м/с², сопротивлением воздуха пренебречь.",
+        "hints": [],
+        "solution": "В верхней точке $g$ играет роль центростремительного ускорения: $R = v_x^2/g$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Тело брошено под углом к горизонту. В какой точке траектории модуль скорости наименьший?",
+        "hints": [],
+        "solution": "Вертикальная составляющая там равна нулю.",
+        "options": ["В верхней", "В начальной", "В точке падения", "Одинаков везде"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Колесо катится без проскальзывания со скоростью $v$. Выберите верные утверждения (скорости относительно земли).",
+        "hints": [],
+        "solution": "Сложение поступательного и вращательного движений.",
+        "options": [
+          "Нижняя точка обода покоится",
+          "Верхняя точка движется со скоростью $2v$",
+          "Центр колеса движется со скоростью $v$",
+          "Все точки обода движутся со скоростью $v$",
+          "Верхняя точка покоится"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "hard",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Колесо радиусом 0,5 м вращается с периодом 0,5 с ($\\pi \\approx 3{,}14$). Установите соответствие.",
+        "hints": [],
+        "solution": "$\\nu = 1/T$, $\\omega = 2\\pi\\nu$, $v = \\omega R$, $a = \\omega^2R$.",
+        "options": ["Частота", "Угловая скорость", "Скорость точки обода", "Ускорение точки обода"],
+        "matches": ["2 об/с", "≈ 12,6 рад/с", "≈ 6,3 м/с", "≈ 79 м/с²"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "hard",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Мяч брошен горизонтально с высоты 45 м со скоростью 10 м/с ($g = 10$). Расположите моменты по возрастанию модуля скорости.",
+        "hints": [],
+        "solution": "$v = \\sqrt{100 + (10t)^2}$.",
+        "options": ["0 с", "1 с", "2 с", "3 с"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "hard",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Угол между вектором скорости и вектором ускорения при равномерном движении по окружности равен ___°.",
+        "hints": [],
+        "solution": "Скорость по касательной, ускорение к центру.",
+        "accepted": ["90"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [20, 40]
+        },
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [15, 60]
+        }
+      ],
+      "constraints": [],
+      "answer": "v * 0.87 * (v * 0.5 + sqrt((v * 0.5)^2 + 20 * h)) / 10",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "м"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Снаряд вылетел под углом 30° со скоростью {{v}} м/с с вершины холма высотой {{h}} м. Найдите дальность полёта по горизонтали. Считайте $\\sin 30° = 0{,}5$, $\\cos 30° \\approx 0{,}87$, $\\sin 60° \\approx 0{,}87$, $\\cos 60° = 0{,}5$. $g = 10$ м/с², сопротивлением воздуха пренебречь.",
+        "hints": [],
+        "solution": "Находим время из $-h = v_0\\sin\\alpha\\,t - 5t^2$, затем $L = v_0\\cos\\alpha\\,t$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [1.5, 2]
+        }
+      ],
+      "constraints": [],
+      "answer": "k * 144",
+      "tolerance": {},
+      "decimals": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Во сколько раз центростремительное ускорение конца минутной стрелки больше, чем у часовой, если минутная в {{k}} раза длиннее?",
+        "hints": [],
+        "solution": "$a = 4\\pi^2R/T^2$; периоды 1 ч и 12 ч: $k \\cdot 12^2$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "hard",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "v^2 * s^2 / (2 * g)",
+      "variables": ["v", "s", "g"],
+      "range": [1, 10]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите наибольшую высоту подъёма тела, брошенного со скоростью $v$ под углом, синус которого равен $s$ (ускорение $g$).",
+        "hints": [],
+        "solution": "$H = v_0^2\\sin^2\\alpha/(2g)$."
+      }
+    }
+  }
+]
