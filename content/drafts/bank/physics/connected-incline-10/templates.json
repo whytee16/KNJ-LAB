@@ -1,0 +1,1676 @@
+[
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "figure": {
+        "kind": "forces",
+        "body": "box",
+        "surface": "incline",
+        "incline": 30,
+        "forces": [
+          {
+            "angle": 270,
+            "size": 3,
+            "label": "mg"
+          },
+          {
+            "angle": 120,
+            "size": 2.6,
+            "label": "N"
+          }
+        ]
+      },
+      "answer": "5",
+      "tolerance": {},
+      "unit": "м/с²"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Брусок соскальзывает с гладкой наклонной плоскости с углом 30° (см. рисунок). Найдите ускорение. Считайте $\\sin 30° = 0{,}5$, $\\cos 30° \\approx 0{,}87$. $g = 10$ м/с².",
+        "hints": [],
+        "solution": "Без трения $a = g\\sin\\alpha$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [1, 2, 4, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "m * 10 * 0.5",
+      "tolerance": {},
+      "unit": "Н"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Брусок массой {{m}} кг лежит на наклонной плоскости с углом 30°. Найдите проекцию силы тяжести на направление вдоль плоскости. Считайте $\\sin 30° = 0{,}5$, $\\cos 30° \\approx 0{,}87$. $g = 10$ м/с².",
+        "hints": [],
+        "solution": "$mg\\sin\\alpha$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [1, 2, 4, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "m * 10 * 0.87",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "Н"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Брусок массой {{m}} кг лежит на наклонной плоскости с углом 30°. Найдите силу нормальной реакции. Считайте $\\sin 30° = 0{,}5$, $\\cos 30° \\approx 0{,}87$. $g = 10$ м/с².",
+        "hints": [],
+        "solution": "$N = mg\\cos\\alpha$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m1",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        },
+        {
+          "name": "m2",
+          "kind": "choice",
+          "values": [1, 2, 5]
+        },
+        {
+          "name": "f",
+          "kind": "choice",
+          "values": [12, 24, 30]
+        }
+      ],
+      "constraints": [],
+      "answer": "f / (m1 + m2)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "м/с²"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Два бруска массами {{m1}} кг и {{m2}} кг, связанные нитью, тянут по гладкому столу силой {{f}} Н. Найдите ускорение.",
+        "hints": [],
+        "solution": "Система движется как одно тело: $a = F/(m_1 + m_2)$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m1",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        },
+        {
+          "name": "m2",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        },
+        {
+          "name": "f",
+          "kind": "choice",
+          "values": [12, 24, 30]
+        }
+      ],
+      "constraints": [],
+      "answer": "f * m2 / (m1 + m2)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "Н"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Два бруска массами {{m1}} кг и {{m2}} кг на гладком столе тянут за первый силой {{f}} Н. Найдите силу натяжения нити между ними.",
+        "hints": [],
+        "solution": "Нить разгоняет только второй брусок: $T = m_2a$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Куда направлена сила нормальной реакции на наклонной плоскости?",
+        "hints": [],
+        "solution": "Реакция опоры перпендикулярна поверхности.",
+        "options": [
+          "Перпендикулярно плоскости",
+          "Вертикально вверх",
+          "Вдоль плоскости вверх",
+          "Вертикально вниз"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "figure": {
+        "kind": "forces",
+        "body": "box",
+        "surface": "incline",
+        "incline": 30,
+        "forces": [
+          {
+            "angle": 270,
+            "size": 3,
+            "label": "mg"
+          },
+          {
+            "angle": 120,
+            "size": 2.6,
+            "label": "N"
+          },
+          {
+            "angle": 30,
+            "size": 1.5,
+            "label": "Fтр.пок"
+          }
+        ]
+      },
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Брусок покоится на наклонной плоскости (см. рисунок). Куда направлена сила трения покоя?",
+        "hints": [],
+        "solution": "Трение покоя удерживает брусок от соскальзывания.",
+        "options": [
+          "Вдоль плоскости вверх",
+          "Вдоль плоскости вниз",
+          "Перпендикулярно плоскости",
+          "Вертикально вверх"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Как меняется сила нормальной реакции при увеличении угла наклона плоскости?",
+        "hints": [],
+        "solution": "$N = mg\\cos\\alpha$.",
+        "options": ["Уменьшается", "Увеличивается", "Не меняется", "Сначала растёт, потом убывает"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "На гладкой наклонной плоскости ускорение бруска равно $g\\,$___$\\,\\alpha$ (впишите функцию).",
+        "hints": [],
+        "solution": "$a = g\\sin\\alpha$.",
+        "accepted": ["sin", "синус", "\\sin"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "easy",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Брусок массой $m$ на наклонной плоскости с углом $\\alpha$. Установите соответствие.",
+        "hints": [],
+        "solution": "Раскладываем $mg$ по осям вдоль и поперёк плоскости.",
+        "options": [
+          "Сила тяжести",
+          "Скатывающая составляющая",
+          "Прижимающая составляющая",
+          "Сила трения скольжения"
+        ],
+        "matches": ["$mg$", "$mg\\sin\\alpha$", "$mg\\cos\\alpha$", "$\\mu mg\\cos\\alpha$"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "figure": {
+        "kind": "forces",
+        "body": "box",
+        "surface": "incline",
+        "incline": 30,
+        "forces": [
+          {
+            "angle": 270,
+            "size": 3,
+            "label": "mg"
+          },
+          {
+            "angle": 120,
+            "size": 2.6,
+            "label": "N"
+          },
+          {
+            "angle": 30,
+            "size": 1,
+            "label": "Fтр"
+          }
+        ]
+      },
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Брусок соскальзывает с наклонной плоскости с трением (см. рисунок). Выберите силы, действующие на брусок.",
+        "hints": [],
+        "solution": "«Скатывающая сила» — лишь проекция силы тяжести.",
+        "options": [
+          "Сила тяжести",
+          "Сила нормальной реакции",
+          "Сила трения",
+          "Скатывающая сила как отдельная сила",
+          "Сила инерции"
+        ]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m1",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        },
+        {
+          "name": "m2",
+          "kind": "choice",
+          "values": [3, 4, 5]
+        }
+      ],
+      "constraints": ["m1 != m2"],
+      "answer": "10 * abs(m1 - m2) / (m1 + m2)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "м/с²"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Через неподвижный блок перекинута нить с грузами {{m1}} кг и {{m2}} кг. Найдите ускорение грузов (нить и блок невесомы, трения нет). $g = 10$ м/с².",
+        "hints": [],
+        "solution": "$a = g\\dfrac{|m_1 - m_2|}{m_1 + m_2}$."
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "easy",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите шаги решения задачи о связанных телах.",
+        "hints": [],
+        "solution": "Для каждого тела — своё уравнение.",
+        "options": [
+          "Изобразить силы для каждого тела",
+          "Выбрать оси для каждого тела",
+          "Записать второй закон Ньютона в проекциях",
+          "Решить систему уравнений"
+        ]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Если нить невесома и нерастяжима, ускорения связанных ею тел по модулю ___.",
+        "hints": [],
+        "solution": "Нерастяжимость нити.",
+        "accepted": ["равны", "одинаковы"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [1, 2, 3, 4]
+        }
+      ],
+      "constraints": [],
+      "answer": "5 * t",
+      "tolerance": {},
+      "unit": "м/с"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Брусок соскальзывает с гладкой плоскости с углом 30°. Какую скорость он наберёт за {{t}} с из покоя? Считайте $\\sin 30° = 0{,}5$, $\\cos 30° \\approx 0{,}87$. $g = 10$ м/с².",
+        "hints": [],
+        "solution": "$a = g\\sin\\alpha = 5$ м/с², $v = at$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "mu",
+          "kind": "choice",
+          "values": [0.1, 0.2, 0.3, 0.4]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "forces",
+        "body": "box",
+        "surface": "incline",
+        "incline": 30,
+        "forces": [
+          {
+            "angle": 270,
+            "size": 3,
+            "label": "mg"
+          },
+          {
+            "angle": 120,
+            "size": 2.6,
+            "label": "N"
+          },
+          {
+            "angle": 30,
+            "size": 1,
+            "label": "Fтр"
+          }
+        ]
+      },
+      "answer": "10 * (0.5 - mu * 0.87)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "м/с²"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Брусок соскальзывает с плоскости с углом 30°, коэффициент трения {{mu}} (см. рисунок). Найдите ускорение. Считайте $\\sin 30° = 0{,}5$, $\\cos 30° \\approx 0{,}87$. $g = 10$ м/с².",
+        "hints": [],
+        "solution": "$a = g(\\sin\\alpha - \\mu\\cos\\alpha)$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m1",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        },
+        {
+          "name": "m2",
+          "kind": "choice",
+          "values": [2, 4, 6]
+        }
+      ],
+      "constraints": ["m1 != m2"],
+      "answer": "2 * m1 * m2 * 10 / (m1 + m2)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "Н"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Грузы массами {{m1}} кг и {{m2}} кг подвешены на нити через неподвижный блок. Найдите силу натяжения нити. $g = 10$ м/с².",
+        "hints": [],
+        "solution": "$T = \\dfrac{2m_1m_2g}{m_1 + m_2}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m1",
+          "kind": "choice",
+          "values": [1, 2, 3, 4]
+        },
+        {
+          "name": "m2",
+          "kind": "choice",
+          "values": [1, 2]
+        }
+      ],
+      "constraints": [],
+      "answer": "m2 * 10 / (m1 + m2)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "м/с²"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Брусок массой {{m1}} кг на гладком столе связан нитью через блок на краю стола с висящим грузом {{m2}} кг. Найдите ускорение. $g = 10$ м/с².",
+        "hints": [],
+        "solution": "$a = \\dfrac{m_2g}{m_1 + m_2}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m1",
+          "kind": "choice",
+          "values": [1, 2, 3, 4]
+        },
+        {
+          "name": "m2",
+          "kind": "choice",
+          "values": [1, 2]
+        }
+      ],
+      "constraints": [],
+      "answer": "m1 * m2 * 10 / (m1 + m2)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "Н"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Брусок массой {{m1}} кг на гладком столе связан нитью через блок с висящим грузом {{m2}} кг. Найдите силу натяжения нити. $g = 10$ м/с².",
+        "hints": [],
+        "solution": "$T = m_1a$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [2, 4, 5, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "m * 10 * 0.5",
+      "tolerance": {},
+      "unit": "Н"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Какую силу вдоль плоскости с углом 30° нужно приложить, чтобы равномерно тянуть вверх брусок массой {{m}} кг по гладкой плоскости? Считайте $\\sin 30° = 0{,}5$, $\\cos 30° \\approx 0{,}87$. $g = 10$ м/с².",
+        "hints": [],
+        "solution": "Равномерно — значит $F = mg\\sin\\alpha$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "0.5 / 0.87",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "При каком наименьшем коэффициенте трения брусок будет покоиться на плоскости с углом 30°? Ответ округлите до сотых. Считайте $\\sin 30° = 0{,}5$, $\\cos 30° \\approx 0{,}87$.",
+        "hints": [],
+        "solution": "$\\mu \\ge \\operatorname{tg}\\alpha$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m1",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "m2",
+          "kind": "choice",
+          "values": [1, 3]
+        },
+        {
+          "name": "f",
+          "kind": "choice",
+          "values": [20, 30]
+        },
+        {
+          "name": "mu",
+          "kind": "choice",
+          "values": [0.1, 0.2]
+        }
+      ],
+      "constraints": [],
+      "answer": "f / (m1 + m2) - mu * 10",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "м/с²"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Два бруска {{m1}} кг и {{m2}} кг связаны нитью и движутся по столу под действием силы {{f}} Н, приложенной к первому; коэффициент трения {{mu}} для обоих. Найдите ускорение. $g = 10$ м/с².",
+        "hints": [],
+        "solution": "$F - \\mu(m_1 + m_2)g = (m_1 + m_2)a$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Брусок равномерно соскальзывает с наклонной плоскости. Чему равен коэффициент трения?",
+        "hints": [],
+        "solution": "$mg\\sin\\alpha = \\mu mg\\cos\\alpha$.",
+        "options": ["$\\operatorname{tg}\\alpha$", "$\\sin\\alpha$", "$\\cos\\alpha$", "1"]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Два груза на блоке: 2 кг и 3 кг. Как изменится ускорение, если к каждому добавить по 1 кг?",
+        "hints": [],
+        "solution": "Разность масс та же, сумма больше: $a = g\\Delta m/\\Sigma m$.",
+        "options": ["Уменьшится", "Увеличится", "Не изменится", "Станет равным нулю"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "figure": {
+        "kind": "forces",
+        "body": "box",
+        "surface": "incline",
+        "incline": 30,
+        "forces": [
+          {
+            "angle": 30,
+            "size": 3,
+            "label": "F"
+          },
+          {
+            "angle": 270,
+            "size": 3,
+            "label": "mg"
+          },
+          {
+            "angle": 120,
+            "size": 2.6,
+            "label": "N"
+          },
+          {
+            "angle": 210,
+            "size": 1,
+            "label": "Fтр"
+          }
+        ]
+      },
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Брусок тянут вверх по наклонной плоскости с трением (см. рисунок). Выберите верные утверждения.",
+        "hints": [],
+        "solution": "Трение направлено против скорости.",
+        "options": [
+          "Сила трения направлена вниз вдоль плоскости",
+          "$N = mg\\cos\\alpha$, если сила $F$ параллельна плоскости",
+          "Для равномерного движения $F = mg(\\sin\\alpha + \\mu\\cos\\alpha)$",
+          "Сила трения направлена вверх",
+          "$N = mg$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "medium",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Гладкий стол: брусок 3 кг, через блок висит груз 1 кг ($g = 10$ м/с²). Установите соответствие.",
+        "hints": [],
+        "solution": "$a = m_2g/(m_1 + m_2)$, $T = m_1a$.",
+        "options": [
+          "Ускорение",
+          "Натяжение нити",
+          "Сила тяжести груза",
+          "Равнодействующая на груз"
+        ],
+        "matches": ["2,5 м/с²", "7,5 Н", "10 Н", "2,5 Н"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "medium",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Брусок соскальзывает с гладкой плоскости. Расположите углы наклона по возрастанию ускорения.",
+        "hints": [],
+        "solution": "$a = g\\sin\\alpha$ растёт с углом.",
+        "options": ["15°", "30°", "45°", "60°"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "medium",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Устройство из двух грузов на нити, перекинутой через неподвижный блок, называют машиной ___.",
+        "hints": [],
+        "solution": "Для измерения ускорения при малом $\\Delta m$.",
+        "accepted": ["Атвуда"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "l",
+          "kind": "choice",
+          "values": [0.9, 1.6, 2.5, 3.6, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "sqrt(2 * 5 * l)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "м/с"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Брусок соскальзывает из покоя с гладкой плоскости с углом 30° и длиной {{l}} м. Найдите скорость у основания. Считайте $\\sin 30° = 0{,}5$, $\\cos 30° \\approx 0{,}87$. $g = 10$ м/с².",
+        "hints": [],
+        "solution": "$v = \\sqrt{2aL}$, $a = 5$ м/с²."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "medium",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "10 * (s - k * c)",
+      "variables": ["s", "c", "k"],
+      "range": [0.1, 0.9]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите ускорение бруска, соскальзывающего с плоскости, если $s$ — синус угла, $c$ — косинус угла, $k$ — коэффициент трения, $g = 10$ м/с².",
+        "hints": [],
+        "solution": "$a = g(\\sin\\alpha - \\mu\\cos\\alpha)$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [2, 4, 5]
+        },
+        {
+          "name": "mu",
+          "kind": "choice",
+          "values": [0.1, 0.2, 0.3]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "forces",
+        "body": "box",
+        "surface": "incline",
+        "incline": 30,
+        "forces": [
+          {
+            "angle": 30,
+            "size": 3,
+            "label": "F"
+          },
+          {
+            "angle": 270,
+            "size": 3,
+            "label": "mg"
+          },
+          {
+            "angle": 120,
+            "size": 2.6,
+            "label": "N"
+          },
+          {
+            "angle": 210,
+            "size": 1,
+            "label": "Fтр"
+          }
+        ]
+      },
+      "answer": "m * 10 * (0.5 + mu * 0.87)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "Н"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Какую силу вдоль плоскости с углом 30° нужно приложить, чтобы равномерно тянуть вверх брусок массой {{m}} кг при коэффициенте трения {{mu}}? Считайте $\\sin 30° = 0{,}5$, $\\cos 30° \\approx 0{,}87$. $g = 10$ м/с².",
+        "hints": [],
+        "solution": "$F = mg(\\sin\\alpha + \\mu\\cos\\alpha)$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m1",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        },
+        {
+          "name": "m2",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "mu",
+          "kind": "choice",
+          "values": [0.1, 0.2, 0.3]
+        }
+      ],
+      "constraints": ["m2 > mu * m1"],
+      "answer": "(m2 - mu * m1) * 10 / (m1 + m2)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "м/с²"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Брусок массой {{m1}} кг на столе ($\\mu = {{mu}}$) связан нитью через блок с висящим грузом {{m2}} кг. Найдите ускорение. $g = 10$ м/с².",
+        "hints": [],
+        "solution": "$m_2g - \\mu m_1g = (m_1 + m_2)a$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [3, 4, 6]
+        },
+        {
+          "name": "mu",
+          "kind": "choice",
+          "values": [0.1, 0.2, 0.3]
+        }
+      ],
+      "constraints": [],
+      "answer": "v^2 / (2 * 10 * (0.5 + mu * 0.87))",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "м"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Брусок толкнули вверх по плоскости с углом 30° со скоростью {{v}} м/с. Коэффициент трения {{mu}}. На какое расстояние он поднимется? Считайте $\\sin 30° = 0{,}5$, $\\cos 30° \\approx 0{,}87$. $g = 10$ м/с².",
+        "hints": [],
+        "solution": "При движении вверх $a = g(\\sin\\alpha + \\mu\\cos\\alpha)$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        },
+        {
+          "name": "f",
+          "kind": "choice",
+          "values": [9, 12, 30]
+        }
+      ],
+      "constraints": [],
+      "answer": "f * 2 / 3",
+      "tolerance": {},
+      "unit": "Н"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Три бруска по {{m}} кг связаны нитями и движутся по гладкому столу под действием силы {{f}} Н, приложенной к первому. Найдите натяжение нити между первым и вторым брусками.",
+        "hints": [],
+        "solution": "Эта нить тянет два бруска: $T = 2ma$, $a = F/(3m)$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m1",
+          "kind": "choice",
+          "values": [2, 4, 6]
+        },
+        {
+          "name": "m2",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        }
+      ],
+      "constraints": ["m2 != m1 * 0.5"],
+      "answer": "10 * abs(m2 - m1 * 0.5) / (m1 + m2)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "м/с²"
+    },
+    "texts": {
+      "ru": {
+        "statement": "На гладкой наклонной плоскости с углом 30° находится брусок {{m1}} кг, связанный нитью через блок на вершине с висящим грузом {{m2}} кг. Найдите ускорение. Считайте $\\sin 30° = 0{,}5$, $\\cos 30° \\approx 0{,}87$. $g = 10$ м/с².",
+        "hints": [],
+        "solution": "Сравниваем $m_2g$ и $m_1g\\sin\\alpha$; $a = \\dfrac{|m_2 - m_1\\sin\\alpha|\\,g}{m_1 + m_2}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "l",
+          "kind": "choice",
+          "values": [2, 4, 8]
+        },
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [1.5, 2]
+        }
+      ],
+      "constraints": ["2 * l / t^2 < 5"],
+      "answer": "(5 - 2 * l / t^2) / 8.7",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Брусок соскользнул с плоскости длиной {{l}} м и углом 30° за {{t}} с из покоя. Найдите коэффициент трения. Считайте $\\sin 30° = 0{,}5$, $\\cos 30° \\approx 0{,}87$. $g = 10$ м/с².",
+        "hints": [],
+        "solution": "$a = 2L/t^2 = g(\\sin\\alpha - \\mu\\cos\\alpha)$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Брусок покоится на наклонной плоскости. Угол наклона плавно увеличивают, брусок всё ещё покоится. Как меняется сила трения покоя?",
+        "hints": [],
+        "solution": "Трение покоя равно $mg\\sin\\alpha$.",
+        "options": ["Растёт", "Убывает", "Не меняется", "Равна нулю"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Машина Атвуда: грузы $m$ и $M > m$. Выберите верные утверждения.",
+        "hints": [],
+        "solution": "Лёгкий груз ускоряется вверх, тяжёлый — вниз.",
+        "options": [
+          "Натяжение нити больше $mg$",
+          "Натяжение нити меньше $Mg$",
+          "Ускорение меньше $g$",
+          "Натяжение равно $Mg$",
+          "Ускорение равно $g$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Машина Атвуда: грузы 3 кг и 2 кг ($g = 10$ м/с²). Установите соответствие.",
+        "hints": [],
+        "solution": "$a = g\\Delta m/\\Sigma m$, $T = m(g + a)$, ось держит $2T$.",
+        "options": [
+          "Ускорение",
+          "Натяжение нити",
+          "Путь груза за 1 с из покоя",
+          "Сила давления на ось блока"
+        ],
+        "matches": ["2 м/с²", "24 Н", "1 м", "48 Н"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию ускорение бруска, соскальзывающего с плоскости 30°, при коэффициенте трения:",
+        "hints": [],
+        "solution": "$a = g(\\sin\\alpha - \\mu\\cos\\alpha)$: 0,65; 1,52; 3,26; 5 м/с².",
+        "options": ["0,5", "0,4", "0,2", "0"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Угол наклона, при котором брусок начинает соскальзывать, называют углом ___.",
+        "hints": [],
+        "solution": "$\\operatorname{tg}\\alpha_0 = \\mu$.",
+        "accepted": ["трения"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [0.5, 1, 2]
+        },
+        {
+          "name": "dm",
+          "kind": "choice",
+          "values": [0.1, 0.2, 0.5]
+        }
+      ],
+      "constraints": [],
+      "answer": "10 * dm / (2 * m + dm)",
+      "tolerance": {},
+      "decimals": 3,
+      "unit": "м/с²"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Два груза по {{m}} кг висят на нити через блок. К одному добавили перегрузок {{dm}} кг. Найдите ускорение. $g = 10$ м/с².",
+        "hints": [],
+        "solution": "$a = \\dfrac{\\Delta m\\,g}{2m + \\Delta m}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [1, 2, 3, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * m * 10 * 0.5",
+      "tolerance": {},
+      "unit": "Н"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Брусок соскальзывает с плоскости с углом 30° с постоянной скоростью. Какую силу вдоль плоскости нужно приложить, чтобы равномерно тянуть его вверх? Масса {{m}} кг. Считайте $\\sin 30° = 0{,}5$, $\\cos 30° \\approx 0{,}87$. $g = 10$ м/с².",
+        "hints": [],
+        "solution": "При равномерном спуске $\\mu mg\\cos\\alpha = mg\\sin\\alpha$; вверх $F = 2mg\\sin\\alpha$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [3, 5, 8, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "n",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Поезд из локомотива и {{n}} одинаковых вагонов разгоняется. Во сколько раз натяжение первой сцепки (за локомотивом) больше натяжения последней сцепки? Трением пренебречь.",
+        "hints": [],
+        "solution": "Первая сцепка тянет $n$ вагонов, последняя — один."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "2 * m * n * g / (m + n)",
+      "variables": ["m", "n", "g"],
+      "range": [1, 10]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите силу натяжения нити в машине Атвуда с грузами $m$ и $n$ (ускорение свободного падения $g$).",
+        "hints": [],
+        "solution": "$T = \\dfrac{2mng}{m + n}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [4, 6, 10]
+        },
+        {
+          "name": "mu",
+          "kind": "choice",
+          "values": [0.1, 0.2, 0.3]
+        }
+      ],
+      "constraints": [],
+      "answer": "v * sqrt((0.5 - mu * 0.87) / (0.5 + mu * 0.87))",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "м/с"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Брусок толкнули вверх по плоскости с углом 30° со скоростью {{v}} м/с, коэффициент трения {{mu}}. Он поднялся и соскользнул обратно. Найдите скорость у основания. Считайте $\\sin 30° = 0{,}5$, $\\cos 30° \\approx 0{,}87$. $g = 10$ м/с².",
+        "hints": [],
+        "solution": "Путь вверх $s = \\dfrac{v^2}{2a_1}$, вниз $v' = \\sqrt{2a_2s}$: $v' = v\\sqrt{a_2/a_1}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m1",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "m2",
+          "kind": "choice",
+          "values": [2, 3]
+        },
+        {
+          "name": "mu",
+          "kind": "choice",
+          "values": [0.1, 0.2]
+        }
+      ],
+      "constraints": ["m2 > m1 * (0.5 + mu * 0.87)"],
+      "answer": "10 * (m2 - m1 * (0.5 + mu * 0.87)) / (m1 + m2)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "м/с²"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Брусок на наклонной плоскости с углом 30° ($\\mu = {{mu}}$) связан нитью через блок на вершине с висящим грузом {{m2}} кг. Масса бруска {{m1}} кг; брусок движется вверх. Найдите ускорение. Считайте $\\sin 30° = 0{,}5$, $\\cos 30° \\approx 0{,}87$. $g = 10$ м/с².",
+        "hints": [],
+        "solution": "$m_2g - m_1g\\sin\\alpha - \\mu m_1g\\cos\\alpha = (m_1 + m_2)a$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [1.2, 1.5, 2]
+        }
+      ],
+      "constraints": [],
+      "answer": "0.5 * (1 - 1 / k^2) / 0.87",
+      "tolerance": {},
+      "decimals": 3
+    },
+    "texts": {
+      "ru": {
+        "statement": "Брусок соскальзывает с плоскости с углом 30° за время в {{k}} раза большее, чем с такой же гладкой плоскости. Найдите коэффициент трения. Считайте $\\sin 30° = 0{,}5$, $\\cos 30° \\approx 0{,}87$.",
+        "hints": [],
+        "solution": "$t \\sim 1/\\sqrt a$: $a = a_0/k^2$, $g\\sin\\alpha - \\mu g\\cos\\alpha = g\\sin\\alpha/k^2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [1.5, 2, 3]
+        }
+      ],
+      "constraints": [],
+      "answer": "0.5 * (k^2 - 1) / (0.87 * (k^2 + 1))",
+      "tolerance": {},
+      "decimals": 3
+    },
+    "texts": {
+      "ru": {
+        "statement": "Время подъёма бруска, толкнутого вверх по плоскости с углом 30°, в {{k}} раза меньше времени спуска. Найдите коэффициент трения. Считайте $\\sin 30° = 0{,}5$, $\\cos 30° \\approx 0{,}87$.",
+        "hints": [],
+        "solution": "Путь одинаков: $a_1t_1^2 = a_2t_2^2$, $\\dfrac{\\sin\\alpha + \\mu\\cos\\alpha}{\\sin\\alpha - \\mu\\cos\\alpha} = k^2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m1",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "m2",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        },
+        {
+          "name": "mu",
+          "kind": "choice",
+          "values": [0.2, 0.3, 0.5]
+        }
+      ],
+      "constraints": [],
+      "answer": "mu * 10 * (m1 + m2)",
+      "tolerance": {},
+      "unit": "Н"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Брусок {{m1}} кг лежит на бруске {{m2}} кг на гладком столе. Коэффициент трения между брусками {{mu}}. Какую наибольшую горизонтальную силу можно приложить к нижнему бруску, чтобы бруски двигались вместе? $g = 10$ м/с².",
+        "hints": [],
+        "solution": "Верхний брусок разгоняет только трение: $a \\le \\mu g$, $F = (m_1 + m_2)a$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m1",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "m2",
+          "kind": "choice",
+          "values": [3, 4]
+        },
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "(10 + a) * abs(m1 - m2) / (m1 + m2)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "м/с²"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Грузы {{m1}} кг и {{m2}} кг на нити через блок, подвешенный в лифте, поднимающемся с ускорением {{a}} м/с². Найдите ускорение грузов относительно лифта. $g = 10$ м/с².",
+        "hints": [],
+        "solution": "В лифте эффективное $g' = g + a$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [1, 2, 5, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "m * 10 * 0.58",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "Н"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Брусок {{m}} кг удерживают на плоскости с углом 30° горизонтальной силой. Плоскость гладкая. Найдите эту силу. Считайте $\\operatorname{tg} 30° \\approx 0{,}58$. $g = 10$ м/с².",
+        "hints": [],
+        "solution": "Вдоль плоскости: $F\\cos\\alpha = mg\\sin\\alpha$, $F = mg\\operatorname{tg}\\alpha$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Брусок лежит на наклонной плоскости, коэффициент трения больше $\\operatorname{tg}\\alpha$. Плоскость движется вверх с ускорением $a$. Что произойдёт?",
+        "hints": [],
+        "solution": "Эффективное $g$ растёт, условие $\\mu \\ge \\operatorname{tg}\\alpha$ не зависит от $g$.",
+        "options": [
+          "Брусок останется в покое относительно плоскости",
+          "Брусок начнёт соскальзывать",
+          "Брусок поднимется",
+          "Брусок оторвётся"
+        ]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Брусок на нижнем бруске, нижний тянут силой $F$ по гладкому столу, бруски скользят друг по другу. Выберите верные утверждения.",
+        "hints": [],
+        "solution": "Нижний обгоняет верхний, трение тянет верхний вперёд, нижний — назад.",
+        "options": [
+          "Сила трения на верхний брусок направлена по $F$",
+          "Ускорение верхнего бруска равно $\\mu g$",
+          "Ускорение нижнего больше ускорения верхнего",
+          "Ускорения брусков равны",
+          "Сила трения на нижний направлена по $F$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "hard",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Брусок на плоскости 30°, $\\mu = 0{,}2$, $g = 10$ м/с² ($\\cos 30° \\approx 0{,}87$). Установите соответствие.",
+        "hints": [],
+        "solution": "$g(\\sin\\alpha \\pm \\mu\\cos\\alpha)$.",
+        "options": [
+          "Ускорение при движении вверх",
+          "Ускорение при движении вниз",
+          "Ускорение без трения",
+          "Угол, при котором брусок начнёт скользить (тангенс)"
+        ],
+        "matches": ["≈ 6,7 м/с²", "≈ 3,3 м/с²", "5 м/с²", "0,2"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "hard",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Связанные бруски 1, 2, 3 кг на гладком столе тянут силой 12 Н за брусок 1 кг. Бруски соединены по порядку 1–2–3. Расположите величины по возрастанию.",
+        "hints": [],
+        "solution": "$a = 2$ м/с²: 2 Н, $T_{23} = 6$ Н, $T_{12} = 10$ Н, 12 Н.",
+        "options": [
+          "Равнодействующая на брусок 1 кг",
+          "Натяжение нити 2–3",
+          "Натяжение нити 1–2",
+          "Приложенная сила"
+        ]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "hard",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "В неинерциальной системе отсчёта, движущейся с ускорением $\\vec a$, на тело как бы действует добавочная сила $-m\\vec a$, называемая силой ___.",
+        "hints": [],
+        "solution": "Её не создаёт другое тело.",
+        "accepted": ["инерции"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m1",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "m2",
+          "kind": "choice",
+          "values": [2, 3]
+        },
+        {
+          "name": "mu",
+          "kind": "choice",
+          "values": [0.2, 0.3]
+        },
+        {
+          "name": "f",
+          "kind": "choice",
+          "values": [20, 30]
+        }
+      ],
+      "constraints": ["f > mu * 10 * (m1 + m2)"],
+      "answer": "(f - mu * m1 * 10) / m2",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "м/с²"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Брусок {{m1}} кг лежит на бруске {{m2}} кг на гладком столе, $\\mu = {{mu}}$ между брусками. К нижнему приложена сила {{f}} Н. Найдите ускорение нижнего бруска. $g = 10$ м/с².",
+        "hints": [],
+        "solution": "Бруски скользят: на нижний $F - \\mu m_1g = m_2a_2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [5, 10, 20]
+        },
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        }
+      ],
+      "constraints": [],
+      "answer": "a",
+      "tolerance": {},
+      "unit": "м/с²"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Обезьяна массой {{m}} кг лезет по верёвке, перекинутой через блок, на другом конце которой висит груз той же массы. С каким ускорением относительно земли поднимется груз, если обезьяна поднимается с ускорением {{a}} м/с² относительно земли?",
+        "hints": [],
+        "solution": "Натяжение одинаково: $T - mg = ma$ для обоих тел."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "hard",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "s / c",
+      "variables": ["s", "c"],
+      "range": [0.1, 0.9]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите наименьший коэффициент трения, при котором брусок удерживается на наклонной плоскости ($s$ — синус угла, $c$ — косинус).",
+        "hints": [],
+        "solution": "$\\mu \\ge \\operatorname{tg}\\alpha$."
+      }
+    }
+  }
+]

@@ -1,0 +1,1686 @@
+[
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [2, 4, 5, 10]
+        },
+        {
+          "name": "f",
+          "kind": "choice",
+          "values": [10, 20, 40]
+        }
+      ],
+      "constraints": [],
+      "answer": "f / m",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "м/с²"
+    },
+    "texts": {
+      "ru": {
+        "statement": "На тело массой {{m}} кг действует сила {{f}} Н. Найдите ускорение тела.",
+        "hints": [],
+        "solution": "Второй закон Ньютона: $a = F/m$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [2, 3, 5, 50]
+        },
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 4, 0.5]
+        }
+      ],
+      "constraints": [],
+      "answer": "m * a",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "Н"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Какая сила сообщает телу массой {{m}} кг ускорение {{a}} м/с²?",
+        "hints": [],
+        "solution": "$F = ma$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [100, 200, 500]
+        },
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [2, 4, 5, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "k * x / 100",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "Н"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Пружину жёсткостью {{k}} Н/м растянули на {{x}} см. Найдите силу упругости.",
+        "hints": [],
+        "solution": "Закон Гука: $F = kx$, $x$ — в метрах."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "f1",
+          "kind": "choice",
+          "values": [3, 6, 5, 8]
+        },
+        {
+          "name": "f2",
+          "kind": "choice",
+          "values": [4, 8, 12, 6]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "forces",
+        "body": "ball",
+        "surface": "none",
+        "forces": [
+          {
+            "angle": 0,
+            "size": "f1",
+            "label": "F₁"
+          },
+          {
+            "angle": 90,
+            "size": "f2",
+            "label": "F₂"
+          }
+        ]
+      },
+      "answer": "sqrt(f1^2 + f2^2)",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "Н"
+    },
+    "texts": {
+      "ru": {
+        "statement": "На тело действуют две силы {{f1}} Н и {{f2}} Н, направленные под прямым углом (см. рисунок). Найдите модуль равнодействующей.",
+        "hints": [],
+        "solution": "Теорема Пифагора: $R = \\sqrt{F_1^2 + F_2^2}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "mu",
+          "kind": "choice",
+          "values": [0.1, 0.2, 0.3, 0.5]
+        },
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [20, 50, 100]
+        }
+      ],
+      "constraints": [],
+      "answer": "mu * n",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "Н"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите силу трения скольжения, если коэффициент трения {{mu}}, а сила нормальной реакции {{n}} Н.",
+        "hints": [],
+        "solution": "$F_{тр} = \\mu N$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Какой закон Ньютона утверждает существование инерциальных систем отсчёта?",
+        "hints": [],
+        "solution": "Первый закон — закон инерции.",
+        "options": ["Первый", "Второй", "Третий", "Закон всемирного тяготения"]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Человек толкает стену с силой 100 Н. С какой силой стена действует на человека?",
+        "hints": [],
+        "solution": "Третий закон Ньютона: силы равны по модулю и противоположны.",
+        "options": ["100 Н, направлена к человеку", "0 Н", "100 Н, направлена к стене", "200 Н"]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Как направлено ускорение тела?",
+        "hints": [],
+        "solution": "$\\vec a = \\vec F/m$.",
+        "options": [
+          "Так же, как равнодействующая сил",
+          "Так же, как скорость",
+          "Против скорости",
+          "Всегда вниз"
+        ]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Силы, с которыми два тела действуют друг на друга, равны по модулю и противоположны по направлению — это ___ закон Ньютона.",
+        "hints": [],
+        "solution": "Действие равно противодействию.",
+        "accepted": ["третий", "3"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "easy",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие между силой и формулой.",
+        "hints": [],
+        "solution": "Основные силы в механике.",
+        "options": ["Сила тяжести", "Сила упругости", "Сила трения скольжения", "Равнодействующая"],
+        "matches": ["$mg$", "$kx$", "$\\mu N$", "$ma$"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "figure": {
+        "kind": "forces",
+        "body": "box",
+        "surface": "floor",
+        "forces": [
+          {
+            "angle": 90,
+            "size": 3,
+            "label": "N"
+          },
+          {
+            "angle": 270,
+            "size": 3,
+            "label": "mg"
+          },
+          {
+            "angle": 0,
+            "size": 2,
+            "label": "F"
+          },
+          {
+            "angle": 180,
+            "size": 1,
+            "label": "Fтр"
+          }
+        ]
+      },
+      "correct": [0, 1]
+    },
+    "texts": {
+      "ru": {
+        "statement": "На тело на полу действуют силы, показанные на рисунке. Выберите силы, которые уравновешивают друг друга по вертикали.",
+        "hints": [],
+        "solution": "По вертикали ускорения нет: $N = mg$.",
+        "options": ["Сила тяжести $mg$", "Сила реакции опоры $N$", "Сила тяги $F$", "Сила трения"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [2, 5, 10]
+        },
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        },
+        {
+          "name": "ft",
+          "kind": "choice",
+          "values": [5, 10, 20]
+        }
+      ],
+      "constraints": [],
+      "answer": "m * a + ft",
+      "tolerance": {},
+      "unit": "Н"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Тело массой {{m}} кг движется с ускорением {{a}} м/с² под действием силы тяги и силы трения {{ft}} Н. Найдите силу тяги.",
+        "hints": [],
+        "solution": "$F - F_{тр} = ma$."
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "easy",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию ускорение, которое сила 12 Н сообщает телу массой:",
+        "hints": [],
+        "solution": "1, 2, 3, 6 м/с².",
+        "options": ["12 кг", "6 кг", "4 кг", "2 кг"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [0.5, 2, 5, 60]
+        }
+      ],
+      "constraints": [],
+      "answer": "10 * m",
+      "tolerance": {},
+      "unit": "Н"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите силу тяжести, действующую на тело массой {{m}} кг. $g = 10$ м/с².",
+        "hints": [],
+        "solution": "$F = mg$."
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сила, с которой тело давит на опору или растягивает подвес, называется ___ тела.",
+        "hints": [],
+        "solution": "Вес приложен к опоре, а не к телу.",
+        "accepted": ["весом", "вес"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        },
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [50, 60, 70]
+        }
+      ],
+      "constraints": [],
+      "answer": "m * (10 + a)",
+      "tolerance": {},
+      "unit": "Н"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Лифт поднимается с ускорением {{a}} м/с², направленным вверх. Найдите вес человека массой {{m}} кг. $g = 10$ м/с².",
+        "hints": [],
+        "solution": "$P = m(g + a)$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [1, 2, 4]
+        },
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [10, 50, 80]
+        }
+      ],
+      "constraints": [],
+      "answer": "m * (10 - a)",
+      "tolerance": {},
+      "unit": "Н"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Лифт движется с ускорением {{a}} м/с², направленным вниз. Найдите вес груза массой {{m}} кг. $g = 10$ м/с².",
+        "hints": [],
+        "solution": "$P = m(g - a)$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [5, 10, 20, 100]
+        },
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [0.5, 1, 2]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "forces",
+        "body": "box",
+        "surface": "none",
+        "forces": [
+          {
+            "angle": 90,
+            "size": 3,
+            "label": "T"
+          },
+          {
+            "angle": 270,
+            "size": 2,
+            "label": "mg"
+          }
+        ]
+      },
+      "answer": "m * (10 + a)",
+      "tolerance": {},
+      "unit": "Н"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Груз массой {{m}} кг поднимают на тросе с ускорением {{a}} м/с² (см. рисунок). Найдите силу натяжения троса. $g = 10$ м/с².",
+        "hints": [],
+        "solution": "$T - mg = ma$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [1, 2, 4]
+        },
+        {
+          "name": "f",
+          "kind": "choice",
+          "values": [10, 20]
+        },
+        {
+          "name": "mu",
+          "kind": "choice",
+          "values": [0.1, 0.2, 0.3]
+        }
+      ],
+      "constraints": ["f > mu * m * 10"],
+      "answer": "(f - mu * m * 10) / m",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "м/с²"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Брусок массой {{m}} кг тянут по столу горизонтальной силой {{f}} Н, коэффициент трения {{mu}}. Найдите ускорение. $g = 10$ м/с².",
+        "hints": [],
+        "solution": "$F - \\mu mg = ma$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [1, 1.5, 2]
+        },
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 4, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "m * 1000 * a",
+      "tolerance": {},
+      "unit": "Н"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Автомобиль массой {{m}} т тормозит с ускорением {{a}} м/с². Найдите тормозящую силу.",
+        "hints": [],
+        "solution": "$F = ma$, масса в килограммах."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "f1",
+          "kind": "choice",
+          "values": [10, 20, 30]
+        },
+        {
+          "name": "f2",
+          "kind": "choice",
+          "values": [4, 8, 15]
+        },
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [2, 3]
+        }
+      ],
+      "constraints": [],
+      "answer": "abs(f1 - f2) / m",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "м/с²"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Две силы {{f1}} Н и {{f2}} Н направлены вдоль одной прямой в противоположные стороны. Тело массой {{m}} кг. Найдите модуль ускорения.",
+        "hints": [],
+        "solution": "Равнодействующая равна разности сил."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [1, 2, 5]
+        },
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [1, 2, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "6.67e-11 * (m * 1000)^2 / r^2 * 1e6",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "мкН"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите силу притяжения двух шаров массой по {{m}} т на расстоянии {{r}} м между центрами. $G = 6{,}67 \\cdot 10^{-11}$ Н·м²/кг². Ответ дайте в микроньютонах (мкН).",
+        "hints": [],
+        "solution": "$F = G\\dfrac{m_1m_2}{r^2}$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Как изменится сила всемирного тяготения, если расстояние между телами увеличить в 3 раза?",
+        "hints": [],
+        "solution": "$F \\sim 1/r^2$.",
+        "options": [
+          "Уменьшится в 9 раз",
+          "Уменьшится в 3 раза",
+          "Увеличится в 9 раз",
+          "Не изменится"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "В каком случае человек в лифте испытывает перегрузку (вес больше $mg$)?",
+        "hints": [],
+        "solution": "$P = m(g + a)$ при ускорении вверх.",
+        "options": [
+          "Ускорение лифта направлено вверх",
+          "Лифт движется равномерно вверх",
+          "Ускорение направлено вниз",
+          "Лифт свободно падает"
+        ]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения о силах в механике.",
+        "hints": [],
+        "solution": "Реакция опоры равна $mg$ только в простых случаях.",
+        "options": [
+          "Сила трения скольжения направлена против относительной скорости",
+          "Сила упругости пропорциональна деформации (при малых деформациях)",
+          "Вес тела в свободном падении равен нулю",
+          "Сила тяжести зависит от скорости тела",
+          "Сила реакции опоры всегда равна $mg$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "medium",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Человек массой 60 кг в лифте ($g = 10$ м/с²). Установите соответствие: движение лифта → вес.",
+        "hints": [],
+        "solution": "$P = m(g \\pm a)$.",
+        "options": [
+          "Покой",
+          "Ускорение 2 м/с² вверх",
+          "Ускорение 2 м/с² вниз",
+          "Свободное падение"
+        ],
+        "matches": ["600 Н", "720 Н", "480 Н", "0 Н"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "medium",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию силу притяжения двух одинаковых тел, если расстояние между ними:",
+        "hints": [],
+        "solution": "Сила обратно пропорциональна квадрату расстояния.",
+        "options": ["8 м", "4 м", "2 м", "1 м"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "medium",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Состояние, при котором вес тела равен нулю, называют ___.",
+        "hints": [],
+        "solution": "Например, при свободном падении.",
+        "accepted": ["невесомостью", "невесомость"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [50, 100, 200, 300]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * k",
+      "tolerance": {},
+      "unit": "Н/м"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Две пружины жёсткостью {{k}} Н/м каждая соединили параллельно. Найдите жёсткость системы.",
+        "hints": [],
+        "solution": "При параллельном соединении $k = k_1 + k_2$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "medium",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "f / m - 10 * k",
+      "variables": ["f", "m", "k"],
+      "range": [1, 9]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите ускорение бруска массой $m$, который тянут по столу горизонтальной силой $f$ при коэффициенте трения $\\mu$ (обозначьте его $k$). Примите $g = 10$ м/с².",
+        "hints": [],
+        "solution": "$a = \\dfrac{F - \\mu mg}{m}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [2, 4, 5]
+        },
+        {
+          "name": "f",
+          "kind": "choice",
+          "values": [10, 20]
+        }
+      ],
+      "constraints": ["m * 10 > f * 0.5"],
+      "figure": {
+        "kind": "forces",
+        "body": "box",
+        "surface": "floor",
+        "forces": [
+          {
+            "angle": 30,
+            "size": 3,
+            "label": "F"
+          },
+          {
+            "angle": 90,
+            "size": 2,
+            "label": "N"
+          },
+          {
+            "angle": 270,
+            "size": 3,
+            "label": "mg"
+          },
+          {
+            "angle": 180,
+            "size": 1,
+            "label": "Fтр"
+          }
+        ]
+      },
+      "answer": "m * 10 - f * 0.5",
+      "tolerance": {},
+      "unit": "Н"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Брусок массой {{m}} кг тянут за верёвку под углом 30° к горизонту с силой {{f}} Н (см. рисунок). Найдите силу нормальной реакции стола. Считайте $\\sin 30° = 0{,}5$, $\\cos 30° \\approx 0{,}87$. $g = 10$ м/с².",
+        "hints": [],
+        "solution": "По вертикали: $N + F\\sin\\alpha = mg$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [2, 4]
+        },
+        {
+          "name": "f",
+          "kind": "choice",
+          "values": [10, 20]
+        },
+        {
+          "name": "mu",
+          "kind": "choice",
+          "values": [0.1, 0.2]
+        }
+      ],
+      "constraints": ["f * 0.87 > mu * (m * 10 - f * 0.5)"],
+      "figure": {
+        "kind": "forces",
+        "body": "box",
+        "surface": "floor",
+        "forces": [
+          {
+            "angle": 30,
+            "size": 3,
+            "label": "F"
+          },
+          {
+            "angle": 90,
+            "size": 2,
+            "label": "N"
+          },
+          {
+            "angle": 270,
+            "size": 3,
+            "label": "mg"
+          },
+          {
+            "angle": 180,
+            "size": 1,
+            "label": "Fтр"
+          }
+        ]
+      },
+      "answer": "(f * 0.87 - mu * (m * 10 - f * 0.5)) / m",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "м/с²"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Брусок массой {{m}} кг тянут под углом 30° к горизонту силой {{f}} Н, коэффициент трения {{mu}}. Найдите ускорение. Считайте $\\sin 30° = 0{,}5$, $\\cos 30° \\approx 0{,}87$. $g = 10$ м/с².",
+        "hints": [],
+        "solution": "$F\\cos\\alpha - \\mu(mg - F\\sin\\alpha) = ma$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k1",
+          "kind": "choice",
+          "values": [100, 200, 300]
+        },
+        {
+          "name": "k2",
+          "kind": "choice",
+          "values": [100, 300, 600]
+        }
+      ],
+      "constraints": [],
+      "answer": "k1 * k2 / (k1 + k2)",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "Н/м"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Две пружины жёсткостью {{k1}} Н/м и {{k2}} Н/м соединили последовательно. Найдите жёсткость системы.",
+        "hints": [],
+        "solution": "$\\dfrac{1}{k} = \\dfrac{1}{k_1} + \\dfrac{1}{k_2}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [1, 2, 5]
+        },
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [4, 6, 10]
+        },
+        {
+          "name": "s",
+          "kind": "choice",
+          "values": [5, 10, 20]
+        }
+      ],
+      "constraints": [],
+      "answer": "m * v^2 / (2 * s)",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "Н"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Тело массой {{m}} кг, двигавшееся со скоростью {{v}} м/с, остановилось под действием силы трения, пройдя {{s}} м. Найдите силу трения.",
+        "hints": [],
+        "solution": "$a = v^2/(2s)$, $F = ma$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [1, 2, 3, 4]
+        }
+      ],
+      "constraints": [],
+      "answer": "10 / (1 + k)^2",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "м/с²"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите ускорение свободного падения на высоте, равной {{k}} радиусам Земли над её поверхностью. На поверхности $g = 10$ м/с².",
+        "hints": [],
+        "solution": "$g_h = g\\left(\\dfrac{R}{R + h}\\right)^2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [3400, 6400]
+        },
+        {
+          "name": "g",
+          "kind": "choice",
+          "values": [4, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "sqrt(g * r * 1000) / 1000",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "км/с"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите первую космическую скорость для планеты радиусом {{r}} км с ускорением свободного падения {{g}} м/с² у поверхности. Ответ в км/с.",
+        "hints": [],
+        "solution": "$v = \\sqrt{gR}$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "На брусок на столе действует горизонтальная сила 2 Н, максимальная сила трения покоя 5 Н. Чему равна сила трения?",
+        "hints": [],
+        "solution": "Сила трения покоя равна приложенной силе, пока не достигнет максимума.",
+        "options": ["2 Н", "5 Н", "0 Н", "7 Н"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Самолёт выходит из пике в нижней точке дуги. Выберите верные утверждения.",
+        "hints": [],
+        "solution": "В нижней точке $N - mg = mv^2/R$.",
+        "options": [
+          "Ускорение направлено вверх, к центру дуги",
+          "Вес лётчика больше $mg$",
+          "Сила реакции сиденья больше силы тяжести",
+          "Лётчик находится в невесомости",
+          "Ускорение направлено вниз"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Тело массой 2 кг на столе, $\\mu = 0{,}3$, $g = 10$ м/с². Установите соответствие: горизонтальная сила → сила трения.",
+        "hints": [],
+        "solution": "Максимальная сила трения $\\mu mg = 6$ Н.",
+        "options": ["2 Н", "4 Н", "6 Н", "10 Н"],
+        "matches": ["2 Н (покой)", "4 Н (покой)", "6 Н (на грани)", "6 Н (скольжение)"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Лифт с человеком массой 70 кг. Расположите по возрастанию вес человека:",
+        "hints": [],
+        "solution": "490, 630, 700, 840 Н.",
+        "options": [
+          "Ускорение 3 м/с² вниз",
+          "Ускорение 1 м/с² вниз",
+          "Равномерное движение",
+          "Ускорение 2 м/с² вверх"
+        ]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Скорость, которую нужно сообщить телу, чтобы оно стало спутником планеты на низкой круговой орбите, называют ___ космической.",
+        "hints": [],
+        "solution": "$v_1 = \\sqrt{gR}$.",
+        "accepted": ["первой"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [1, 1.5, 2]
+        },
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [40, 50, 100]
+        },
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [10, 15]
+        }
+      ],
+      "constraints": ["v^2 < 10 * r"],
+      "answer": "m * 1000 * (10 - v^2 / r)",
+      "tolerance": {},
+      "unit": "Н"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Автомобиль массой {{m}} т проходит середину выпуклого моста радиусом {{r}} м со скоростью {{v}} м/с. Найдите силу давления на мост. $g = 10$ м/с².",
+        "hints": [],
+        "solution": "$mg - N = mv^2/R$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [40, 50, 90, 160]
+        },
+        {
+          "name": "mu",
+          "kind": "choice",
+          "values": [0.4, 0.5, 0.6]
+        }
+      ],
+      "constraints": [],
+      "answer": "sqrt(mu * 10 * r)",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "м/с"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Какую наибольшую скорость может иметь автомобиль на повороте радиусом {{r}} м, если коэффициент трения шин о дорогу {{mu}}? $g = 10$ м/с².",
+        "hints": [],
+        "solution": "Трение обеспечивает центростремительное ускорение: $\\mu mg = mv^2/R$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [60, 70, 80]
+        },
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 3, 4, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "10 * (k - 1)",
+      "tolerance": {},
+      "unit": "м/с²"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Космонавт массой {{m}} кг при старте ракеты испытывает перегрузку {{k}} (вес в $k$ раз больше $mg$). Найдите ускорение ракеты. $g = 10$ м/с².",
+        "hints": [],
+        "solution": "$P = m(g + a) = kmg$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "sqrt(g * r)",
+      "variables": ["g", "r"],
+      "range": [1, 10]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите первую космическую скорость через ускорение свободного падения $g$ и радиус планеты $r$.",
+        "hints": [],
+        "solution": "$mg = mv^2/R$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "f",
+          "kind": "choice",
+          "values": [10, 20, 30]
+        },
+        {
+          "name": "mu",
+          "kind": "choice",
+          "values": [0.1, 0.2, 0.3]
+        }
+      ],
+      "constraints": ["m * 10 > mu * f"],
+      "answer": "(m * 10 - mu * f) / m",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "м/с²"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Брусок массой {{m}} кг прижат к вертикальной стене горизонтальной силой {{f}} Н. Коэффициент трения {{mu}}. Найдите ускорение, с которым брусок скользит вниз. $g = 10$ м/с².",
+        "hints": [],
+        "solution": "По вертикали: $mg - \\mu F = ma$; $N = F$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [0.5, 1, 2]
+        },
+        {
+          "name": "mu",
+          "kind": "choice",
+          "values": [0.2, 0.4, 0.5]
+        }
+      ],
+      "constraints": [],
+      "answer": "m * 10 / mu",
+      "tolerance": {},
+      "unit": "Н"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Какую наименьшую горизонтальную силу нужно приложить, чтобы удержать брусок массой {{m}} кг прижатым к вертикальной стене? Коэффициент трения {{mu}}. $g = 10$ м/с².",
+        "hints": [],
+        "solution": "$\\mu F \\ge mg$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [0.1, 0.2, 0.5]
+        },
+        {
+          "name": "l",
+          "kind": "choice",
+          "values": [0.5, 1]
+        },
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [2, 4, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "m * (10 + v^2 / l)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "Н"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Шарик массой {{m}} кг на нити длиной {{l}} м вращается в вертикальной плоскости. В нижней точке скорость {{v}} м/с. Найдите силу натяжения нити в нижней точке. $g = 10$ м/с².",
+        "hints": [],
+        "solution": "$T - mg = mv^2/l$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [2.5, 4.9, 10, 8.1]
+        }
+      ],
+      "constraints": [],
+      "answer": "sqrt(10 * r)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "м/с"
+    },
+    "texts": {
+      "ru": {
+        "statement": "С какой наименьшей скоростью должен проходить верхнюю точку «мёртвой петли» радиусом {{r}} м мотоциклист, чтобы не сорваться? $g = 10$ м/с².",
+        "hints": [],
+        "solution": "В верхней точке $N + mg = mv^2/R$, $N \\ge 0$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [3400, 6400]
+        },
+        {
+          "name": "g",
+          "kind": "choice",
+          "values": [4, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * 3.14 * sqrt(r * 1000 / g) / 60",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "мин"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите период обращения спутника на низкой круговой орбите вокруг планеты радиусом {{r}} км, $g = {{g}}$ м/с². Ответ в минутах. Считайте $\\pi \\approx 3{,}14$.",
+        "hints": [],
+        "solution": "$T = 2\\pi R/v_1 = 2\\pi\\sqrt{R/g}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [0.5, 1, 2]
+        },
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [100, 200, 500]
+        },
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "m * (10 + a) / k * 100",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Тело массой {{m}} кг подвешено на пружине жёсткостью {{k}} Н/м в лифте, движущемся с ускорением {{a}} м/с² вверх. Найдите удлинение пружины в сантиметрах. $g = 10$ м/с².",
+        "hints": [],
+        "solution": "$kx = m(g + a)$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "mu",
+          "kind": "choice",
+          "values": [0.1, 0.2]
+        },
+        {
+          "name": "f",
+          "kind": "choice",
+          "values": [20, 30]
+        }
+      ],
+      "constraints": ["f * 0.87 > mu * (m * 10 + f * 0.5)"],
+      "answer": "(f * 0.87 - mu * (m * 10 + f * 0.5)) / m",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "м/с²"
+    },
+    "texts": {
+      "ru": {
+        "statement": "На брусок массой {{m}} кг на горизонтальной поверхности ($\\mu = {{mu}}$) действует сила {{f}} Н под углом 30° вниз к горизонту (толкают). Найдите ускорение. Считайте $\\sin 30° = 0{,}5$, $\\cos 30° \\approx 0{,}87$. $g = 10$ м/с².",
+        "hints": [],
+        "solution": "$N = mg + F\\sin\\alpha$, $F\\cos\\alpha - \\mu N = ma$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Брусок покоится на шероховатой горизонтальной поверхности, на него не действуют горизонтальные силы. Чему равна сила трения?",
+        "hints": [],
+        "solution": "Сила трения покоя возникает только при попытке сдвинуть тело.",
+        "options": ["Нулю", "$\\mu mg$", "$mg$", "Максимальной силе трения покоя"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Спутник движется по круговой орбите вокруг Земли. Выберите верные утверждения.",
+        "hints": [],
+        "solution": "Невесомость — отсутствие веса, а не силы тяжести.",
+        "options": [
+          "Ускорение спутника направлено к центру Земли",
+          "Космонавт на борту находится в невесомости",
+          "На космонавта действует сила тяжести",
+          "На космонавта не действует сила тяжести",
+          "Скорость спутника направлена к Земле"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "hard",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сопоставьте ситуацию и соотношение между весом $P$ и силой тяжести $mg$.",
+        "hints": [],
+        "solution": "Знак центростремительного ускорения.",
+        "options": [
+          "Нижняя точка вогнутого моста",
+          "Верхняя точка выпуклого моста",
+          "Свободное падение",
+          "Равномерное движение по горизонтали"
+        ],
+        "matches": ["$P > mg$", "$P < mg$", "$P = 0$", "$P = mg$"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "hard",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию ускорение свободного падения на высоте $h$ над Землёй ($R$ — радиус Земли):",
+        "hints": [],
+        "solution": "$g/16$, $g/9$, $g/4$, $g$.",
+        "options": ["$h = 3R$", "$h = 2R$", "$h = R$", "$h = 0$"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "hard",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Равнодействующая всех сил, действующих на тело, движущееся по окружности равномерно, направлена к ___ окружности.",
+        "hints": [],
+        "solution": "Она сообщает центростремительное ускорение.",
+        "accepted": ["центру", "центр"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 3]
+        },
+        {
+          "name": "q",
+          "kind": "choice",
+          "values": [1.5, 2]
+        }
+      ],
+      "constraints": [],
+      "answer": "q * k^2",
+      "tolerance": {},
+      "decimals": 1
+    },
+    "texts": {
+      "ru": {
+        "statement": "Во сколько раз масса планеты больше массы Земли, если её радиус в {{k}} раза больше, а ускорение свободного падения на поверхности в {{q}} раза больше земного?",
+        "hints": [],
+        "solution": "$g = GM/R^2$, $M \\sim gR^2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "mu",
+          "kind": "choice",
+          "values": [0.02, 0.05, 0.1]
+        },
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [2, 4, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "v^2 / (2 * mu * 10)",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "м"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Шайба соскальзывает по льду, коэффициент трения {{mu}}, начальная скорость {{v}} м/с. Какой путь она пройдёт до остановки? $g = 10$ м/с².",
+        "hints": [],
+        "solution": "$a = \\mu g$, $s = v^2/(2a)$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "hard",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "sqrt(g * m / r)",
+      "variables": ["g", "m", "r"],
+      "range": [1, 10]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите скорость спутника на круговой орбите радиусом $r$ вокруг планеты массой $m$ (гравитационная постоянная $g$).",
+        "hints": [],
+        "solution": "$G\\dfrac{Mm}{r^2} = \\dfrac{mv^2}{r}$."
+      }
+    }
+  }
+]
