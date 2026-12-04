@@ -1,0 +1,1613 @@
+[
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [2, 4, 5, 10]
+        },
+        {
+          "name": "q",
+          "kind": "choice",
+          "values": [20, 40, 100]
+        }
+      ],
+      "constraints": [],
+      "answer": "q / c",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "В"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Конденсатору ёмкостью {{c}} мкФ сообщили заряд {{q}} мкКл. Найдите напряжение на нём.",
+        "hints": [],
+        "solution": "$U = q/C$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [1, 2, 5, 10]
+        },
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [10, 12, 50, 100]
+        }
+      ],
+      "constraints": [],
+      "answer": "c * u",
+      "tolerance": {},
+      "unit": "мкКл"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите заряд конденсатора ёмкостью {{c}} мкФ при напряжении {{u}} В. Ответ в мкКл.",
+        "hints": [],
+        "solution": "$q = CU$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [1, 2, 10, 20]
+        },
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [10, 50, 100]
+        }
+      ],
+      "constraints": [],
+      "answer": "c * 1e-6 * u^2 / 2 * 1000",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "мДж"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите энергию конденсатора ёмкостью {{c}} мкФ, заряженного до {{u}} В. Ответ в мДж.",
+        "hints": [],
+        "solution": "$W = \\dfrac{CU^2}{2}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "c1",
+          "kind": "choice",
+          "values": [1, 2, 3, 5]
+        },
+        {
+          "name": "c2",
+          "kind": "choice",
+          "values": [2, 4, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "c1 + c2",
+      "tolerance": {},
+      "unit": "мкФ"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Два конденсатора {{c1}} мкФ и {{c2}} мкФ соединены параллельно. Найдите общую ёмкость.",
+        "hints": [],
+        "solution": "Параллельно: $C = C_1 + C_2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "c1",
+          "kind": "choice",
+          "values": [2, 3, 4, 6]
+        },
+        {
+          "name": "c2",
+          "kind": "choice",
+          "values": [3, 6, 12]
+        }
+      ],
+      "constraints": [],
+      "answer": "c1 * c2 / (c1 + c2)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "мкФ"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Два конденсатора {{c1}} мкФ и {{c2}} мкФ соединены последовательно. Найдите общую ёмкость.",
+        "hints": [],
+        "solution": "$\\dfrac1C = \\dfrac1{C_1} + \\dfrac1{C_2}$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Что такое электроёмкость конденсатора?",
+        "hints": [],
+        "solution": "$C = q/U$.",
+        "options": [
+          "Отношение заряда к напряжению",
+          "Произведение заряда на напряжение",
+          "Энергия конденсатора",
+          "Площадь пластин"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Как изменится ёмкость плоского конденсатора, если расстояние между пластинами увеличить вдвое?",
+        "hints": [],
+        "solution": "$C = \\dfrac{\\varepsilon\\varepsilon_0S}{d}$.",
+        "options": ["Уменьшится вдвое", "Увеличится вдвое", "Не изменится", "Уменьшится в 4 раза"]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Как изменится ёмкость плоского конденсатора, если между пластинами вставить диэлектрик с $\\varepsilon = 2$?",
+        "hints": [],
+        "solution": "$C \\sim \\varepsilon$.",
+        "options": ["Увеличится вдвое", "Уменьшится вдвое", "Не изменится", "Увеличится в 4 раза"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Единица электроёмкости в СИ — ___.",
+        "hints": [],
+        "solution": "1 Ф = 1 Кл/В.",
+        "accepted": ["фарад", "Ф", "фарада"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "easy",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие между величиной и формулой.",
+        "hints": [],
+        "solution": "Формулы темы.",
+        "options": [
+          "Ёмкость",
+          "Ёмкость плоского конденсатора",
+          "Энергия конденсатора",
+          "Параллельное соединение"
+        ],
+        "matches": ["$q/U$", "$\\varepsilon\\varepsilon_0S/d$", "$CU^2/2$", "$C_1 + C_2$"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "От чего зависит ёмкость плоского конденсатора?",
+        "hints": [],
+        "solution": "Ёмкость определяется устройством конденсатора.",
+        "options": [
+          "От площади пластин",
+          "От расстояния между пластинами",
+          "От диэлектрика между пластинами",
+          "От заряда на пластинах",
+          "От напряжения"
+        ]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [1, 2, 5, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "3 * c",
+      "tolerance": {},
+      "unit": "мкФ"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Три одинаковых конденсатора по {{c}} мкФ соединены параллельно. Найдите общую ёмкость.",
+        "hints": [],
+        "solution": "Ёмкости складываются."
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "easy",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию ёмкость: два конденсатора по 2 мкФ…",
+        "hints": [],
+        "solution": "Последовательно — меньше, параллельно — больше.",
+        "options": ["последовательно (1 мкФ)", "один конденсатор (2 мкФ)", "параллельно (4 мкФ)"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "При последовательном соединении конденсаторов одинаков ___ на каждом из них.",
+        "hints": [],
+        "solution": "Заряды пластин соседних конденсаторов равны.",
+        "accepted": ["заряд"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [3, 6, 9, 12]
+        }
+      ],
+      "constraints": [],
+      "answer": "c / 3",
+      "tolerance": {},
+      "unit": "мкФ"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Три одинаковых конденсатора по {{c}} мкФ соединены последовательно. Найдите общую ёмкость.",
+        "hints": [],
+        "solution": "$C = C_0/n$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "s",
+          "kind": "choice",
+          "values": [50, 100, 200]
+        },
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [1, 2, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "8.85e-12 * s * 1e-4 / (d / 1000) * 1e12",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "пФ"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите ёмкость плоского конденсатора: площадь пластин {{s}} см², расстояние {{d}} мм, воздух. Ответ в пФ. $\\varepsilon_0 = 8{,}85 \\cdot 10^{-12}$ Ф/м.",
+        "hints": [],
+        "solution": "$C = \\dfrac{\\varepsilon_0S}{d}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [1, 2, 10]
+        },
+        {
+          "name": "w",
+          "kind": "choice",
+          "values": [5, 20, 50]
+        }
+      ],
+      "constraints": [],
+      "answer": "sqrt(2 * w * 1e-3 / (c * 1e-6))",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "В"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Конденсатор ёмкостью {{c}} мкФ имеет энергию {{w}} мДж. Найдите напряжение.",
+        "hints": [],
+        "solution": "$U = \\sqrt{2W/C}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "q",
+          "kind": "choice",
+          "values": [10, 20, 40]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [2, 4, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "q^2 / (2 * c)",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "мкДж"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите энергию конденсатора с зарядом {{q}} мкКл и ёмкостью {{c}} мкФ. Ответ в мкДж.",
+        "hints": [],
+        "solution": "$W = \\dfrac{q^2}{2C}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "c1",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        },
+        {
+          "name": "c2",
+          "kind": "choice",
+          "values": [6, 12]
+        },
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [12, 24, 60]
+        }
+      ],
+      "constraints": [],
+      "answer": "c1 * c2 / (c1 + c2) * u",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "мкКл"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Конденсаторы {{c1}} мкФ и {{c2}} мкФ соединены последовательно и подключены к {{u}} В. Найдите заряд на каждом (мкКл).",
+        "hints": [],
+        "solution": "$q = C_{общ}U$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "c1",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        },
+        {
+          "name": "c2",
+          "kind": "choice",
+          "values": [6, 12]
+        },
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [12, 24, 60]
+        }
+      ],
+      "constraints": [],
+      "answer": "u * c2 / (c1 + c2)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "В"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Конденсаторы {{c1}} мкФ и {{c2}} мкФ соединены последовательно и подключены к {{u}} В. Найдите напряжение на первом.",
+        "hints": [],
+        "solution": "$U_1 = q/C_1$, $q = \\dfrac{C_1C_2}{C_1 + C_2}U$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "e",
+          "kind": "choice",
+          "values": [10, 50, 100]
+        },
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [1, 2, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "e * 1000 * d / 1000",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "В"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Напряжённость поля в плоском конденсаторе {{e}} кВ/м, расстояние между пластинами {{d}} мм. Найдите напряжение.",
+        "hints": [],
+        "solution": "$U = Ed$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [1, 2, 5]
+        },
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [100, 200, 300]
+        },
+        {
+          "name": "eps",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        }
+      ],
+      "constraints": [],
+      "answer": "u / eps",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "В"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Конденсатор ёмкостью {{c}} мкФ заряжен до {{u}} В и отключён от источника. Между пластинами вставили диэлектрик с $\\varepsilon = {{eps}}$. Найдите новое напряжение.",
+        "hints": [],
+        "solution": "Заряд сохраняется, ёмкость растёт в $\\varepsilon$ раз."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Заряженный конденсатор отключили от источника и раздвинули пластины. Как изменится напряжение?",
+        "hints": [],
+        "solution": "$q$ постоянен, $C$ уменьшается, $U = q/C$ растёт.",
+        "options": ["Увеличится", "Уменьшится", "Не изменится", "Станет равным нулю"]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Конденсатор подключён к источнику; пластины раздвигают. Как изменится заряд?",
+        "hints": [],
+        "solution": "$U$ постоянно, $C$ уменьшается.",
+        "options": ["Уменьшится", "Увеличится", "Не изменится", "Станет равным нулю"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Конденсатор, подключённый к источнику, заполнили диэлектриком с $\\varepsilon = 2$. Выберите верные утверждения.",
+        "hints": [],
+        "solution": "$U = \\mathrm{const}$, $W = CU^2/2$.",
+        "options": [
+          "Ёмкость выросла вдвое",
+          "Заряд вырос вдвое",
+          "Энергия выросла вдвое",
+          "Напряжение уменьшилось вдвое",
+          "Энергия уменьшилась"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "medium",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Конденсатор 2 мкФ при 100 В. Установите соответствие.",
+        "hints": [],
+        "solution": "$q = CU$, $W = CU^2/2$.",
+        "options": ["Заряд", "Энергия", "Заряд при 200 В", "Энергия при 200 В"],
+        "matches": ["200 мкКл", "10 мДж", "400 мкКл", "40 мДж"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "medium",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию энергию конденсатора 10 мкФ, заряженного до:",
+        "hints": [],
+        "solution": "$W \\sim U^2$.",
+        "options": ["10 В", "20 В", "50 В", "100 В"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "medium",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Устройство из двух проводников, разделённых слоем диэлектрика, для накопления заряда называют ___.",
+        "hints": [],
+        "solution": "Простейший — плоский конденсатор.",
+        "accepted": ["конденсатором", "конденсатор"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "q",
+          "kind": "choice",
+          "values": [1, 2, 5]
+        },
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [100, 200, 500]
+        }
+      ],
+      "constraints": [],
+      "answer": "q * 1e-3 * u / 2",
+      "tolerance": {},
+      "decimals": 3,
+      "unit": "Дж"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите энергию поля конденсатора, если заряд {{q}} мКл, напряжение {{u}} В.",
+        "hints": [],
+        "solution": "$W = \\dfrac{qU}{2}$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "medium",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "q^2 / (2 * c)",
+      "variables": ["q", "c"],
+      "range": [1, 10]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите энергию конденсатора через заряд $q$ и ёмкость $c$.",
+        "hints": [],
+        "solution": "$W = q^2/(2C)$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "c1",
+          "kind": "choice",
+          "values": [2, 4, 6]
+        },
+        {
+          "name": "c2",
+          "kind": "choice",
+          "values": [2, 3, 6]
+        },
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [60, 100, 120]
+        }
+      ],
+      "constraints": [],
+      "answer": "c1 * u / (c1 + c2)",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "В"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Конденсатор {{c1}} мкФ заряжен до {{u}} В и подключён параллельно к незаряженному {{c2}} мкФ. Найдите установившееся напряжение.",
+        "hints": [],
+        "solution": "Заряд сохраняется: $C_1U = (C_1 + C_2)U'$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "c1",
+          "kind": "choice",
+          "values": [2, 4]
+        },
+        {
+          "name": "c2",
+          "kind": "choice",
+          "values": [2, 6]
+        },
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [100, 200]
+        }
+      ],
+      "constraints": [],
+      "answer": "c1 * c2 / (c1 + c2) * u^2 / 2 * 1e-3",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "мДж"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Конденсатор {{c1}} мкФ заряжен до {{u}} В и подключён параллельно к незаряженному {{c2}} мкФ. Сколько энергии (мДж) выделилось в проводах?",
+        "hints": [],
+        "solution": "$\\Delta W = \\dfrac{C_1U^2}{2} - \\dfrac{(C_1U)^2}{2(C_1 + C_2)}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "c1",
+          "kind": "choice",
+          "values": [2, 3, 6]
+        },
+        {
+          "name": "c2",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "c3",
+          "kind": "choice",
+          "values": [2, 4]
+        }
+      ],
+      "constraints": [],
+      "answer": "c1 * (c2 + c3) / (c1 + c2 + c3)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "мкФ"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Ёмкость батареи: конденсатор {{c1}} мкФ последовательно с группой из двух параллельных {{c2}} мкФ и {{c3}} мкФ.",
+        "hints": [],
+        "solution": "Сначала параллельная группа, затем последовательно."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [100, 200]
+        },
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        }
+      ],
+      "constraints": [],
+      "answer": "k",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Плоский воздушный конденсатор зарядили до {{u}} В и отключили. Расстояние между пластинами увеличили в {{k}} раза. Во сколько раз выросла энергия?",
+        "hints": [],
+        "solution": "$q$ const, $W = q^2/(2C)$, $C \\sim 1/d$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [100, 200]
+        },
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        }
+      ],
+      "constraints": [],
+      "answer": "k",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Плоский конденсатор подключён к источнику {{u}} В. Расстояние между пластинами увеличили в {{k}} раза. Во сколько раз уменьшилась энергия?",
+        "hints": [],
+        "solution": "$U$ const, $W = CU^2/2$, $C \\sim 1/d$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "e",
+          "kind": "choice",
+          "values": [10, 100, 300]
+        }
+      ],
+      "constraints": [],
+      "answer": "8.85e-12 * (e * 1000)^2 / 2 * 1000",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "мДж/м³"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите плотность энергии электрического поля напряжённостью {{e}} кВ/м в вакууме. Ответ в мДж/м³. $\\varepsilon_0 = 8{,}85 \\cdot 10^{-12}$ Ф/м.",
+        "hints": [],
+        "solution": "$w = \\dfrac{\\varepsilon_0E^2}{2}$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Два одинаковых конденсатора соединены последовательно и подключены к источнику. Один заполнили диэлектриком. Как изменится напряжение на нём?",
+        "hints": [],
+        "solution": "Заряд общий; ёмкость этого конденсатора выросла.",
+        "options": [
+          "Уменьшится",
+          "Увеличится",
+          "Не изменится",
+          "Станет равным напряжению источника"
+        ]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Конденсаторы $C$ и $2C$ соединены последовательно и подключены к $U$. Выберите верные утверждения.",
+        "hints": [],
+        "solution": "$U_i = q/C_i$.",
+        "options": [
+          "Заряды на них одинаковы",
+          "Напряжение на $C$ вдвое больше, чем на $2C$",
+          "Общая ёмкость равна $2C/3$",
+          "Энергии одинаковы",
+          "Напряжения одинаковы"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Четыре конденсатора по 4 мкФ. Установите соответствие: схема → ёмкость.",
+        "hints": [],
+        "solution": "Правила соединения.",
+        "options": [
+          "Все параллельно",
+          "Все последовательно",
+          "Две пары параллельных, пары последовательно",
+          "Три последовательно"
+        ],
+        "matches": ["16 мкФ", "1 мкФ", "4 мкФ", "≈ 1,33 мкФ"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию ёмкость батареи из трёх конденсаторов по 3 мкФ:",
+        "hints": [],
+        "solution": "1; 2; 4,5; 9 мкФ.",
+        "options": [
+          "Все последовательно",
+          "Два параллельно + один последовательно",
+          "Два последовательно + один параллельно",
+          "Все параллельно"
+        ]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Энергия заряженного конденсатора сосредоточена в электрическом ___ между пластинами.",
+        "hints": [],
+        "solution": "$w = \\varepsilon_0\\varepsilon E^2/2$.",
+        "accepted": ["поле"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "c1",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        },
+        {
+          "name": "c2",
+          "kind": "choice",
+          "values": [2, 3, 6]
+        },
+        {
+          "name": "u1",
+          "kind": "choice",
+          "values": [100, 200]
+        },
+        {
+          "name": "u2",
+          "kind": "choice",
+          "values": [20, 50]
+        }
+      ],
+      "constraints": [],
+      "answer": "(c1 * u1 + c2 * u2) / (c1 + c2)",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "В"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Конденсаторы {{c1}} и {{c2}} мкФ, заряженные до {{u1}} и {{u2}} В, соединили одноимённо заряженными пластинами. Найдите общее напряжение.",
+        "hints": [],
+        "solution": "Сумма зарядов делится по ёмкостям."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "c1",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        },
+        {
+          "name": "c2",
+          "kind": "choice",
+          "values": [2, 3, 6]
+        },
+        {
+          "name": "u1",
+          "kind": "choice",
+          "values": [100, 200]
+        },
+        {
+          "name": "u2",
+          "kind": "choice",
+          "values": [20, 50]
+        }
+      ],
+      "constraints": [],
+      "answer": "abs(c1 * u1 - c2 * u2) / (c1 + c2)",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "В"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Конденсаторы {{c1}} и {{c2}} мкФ, заряженные до {{u1}} и {{u2}} В, соединили разноимённо заряженными пластинами. Найдите модуль общего напряжения.",
+        "hints": [],
+        "solution": "Заряды частично компенсируются."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "s",
+          "kind": "choice",
+          "values": [10, 50, 100]
+        },
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [0.1, 0.5, 1]
+        },
+        {
+          "name": "eps",
+          "kind": "choice",
+          "values": [6, 7]
+        }
+      ],
+      "constraints": [],
+      "answer": "eps * 8.85e-12 * s * 1e-4 / (d / 1000) * 1e12",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "пФ"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Плоский конденсатор с площадью пластин {{s}} см² и расстоянием {{d}} мм заполнен слюдой ($\\varepsilon = {{eps}}$). Найдите ёмкость в пФ. $\\varepsilon_0 = 8{,}85 \\cdot 10^{-12}$ Ф/м.",
+        "hints": [],
+        "solution": "$C = \\dfrac{\\varepsilon\\varepsilon_0S}{d}$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "a * b / (a + b)",
+      "variables": ["a", "b"],
+      "range": [1, 10]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите ёмкость двух последовательно соединённых конденсаторов $a$ и $b$.",
+        "hints": [],
+        "solution": "$1/C = 1/a + 1/b$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        },
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [4, 5, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "d / (d - t)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "В плоский воздушный конденсатор параллельно пластинам вставили металлическую пластину толщиной {{t}} мм. Расстояние между обкладками {{d}} мм. Во сколько раз выросла ёмкость?",
+        "hints": [],
+        "solution": "Металл «выключает» свою толщину: $C' = \\dfrac{\\varepsilon_0S}{d - t}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "eps",
+          "kind": "choice",
+          "values": [2, 3, 4, 7]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * eps / (1 + eps)",
+      "tolerance": {},
+      "decimals": 3
+    },
+    "texts": {
+      "ru": {
+        "statement": "Пространство между пластинами плоского конденсатора наполовину по толщине заполнено диэлектриком с $\\varepsilon = {{eps}}$. Во сколько раз выросла ёмкость?",
+        "hints": [],
+        "solution": "Два последовательных конденсатора с зазором $d/2$: $C_1 = 2C_0$, $C_2 = 2\\varepsilon C_0$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "eps",
+          "kind": "choice",
+          "values": [2, 3, 5, 7]
+        }
+      ],
+      "constraints": [],
+      "answer": "(1 + eps) / 2",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Половина площади пластин плоского конденсатора занята диэлектриком с $\\varepsilon = {{eps}}$ (на всю толщину). Во сколько раз выросла ёмкость?",
+        "hints": [],
+        "solution": "Два параллельных конденсатора с площадью $S/2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [1, 2, 5]
+        },
+        {
+          "name": "q",
+          "kind": "choice",
+          "values": [10, 20, 50]
+        },
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 3]
+        }
+      ],
+      "constraints": [],
+      "answer": "q^2 / (2 * c) * (k - 1)",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "мкДж"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Какую работу нужно совершить, чтобы раздвинуть пластины отключённого конденсатора ёмкостью {{c}} мкФ с зарядом {{q}} мкКл, увеличив расстояние в {{k}} раза? Ответ в мкДж.",
+        "hints": [],
+        "solution": "$A = W_2 - W_1 = \\dfrac{q^2}{2C}(k - 1)$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [2, 3]
+        },
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [50, 100, 200]
+        },
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [1, 2]
+        }
+      ],
+      "constraints": [],
+      "answer": "v * 1e7 * sqrt(2 * (d / 200) / (1.76e11 * u / (d / 100))) * 100",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Электрон влетает в плоский конденсатор посередине параллельно пластинам со скоростью {{v}} $\\cdot 10^7$ м/с. Напряжение {{u}} В, расстояние {{d}} см. Какой наибольшей длины могут быть пластины, чтобы электрон вылетел (см)? $e/m = 1{,}76 \\cdot 10^{11}$ Кл/кг.",
+        "hints": [],
+        "solution": "Смещение $d/2 = \\dfrac{at^2}{2}$, $a = \\dfrac{eU}{md}$, $L = vt$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [1, 2, 10]
+        },
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [50, 100]
+        }
+      ],
+      "constraints": [],
+      "answer": "c * u^2 / 2 * 1e-3",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "мДж"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Конденсатор ёмкостью {{c}} мкФ заряжают от источника с напряжением {{u}} В. Какая энергия (мДж) выделяется в проводах при зарядке?",
+        "hints": [],
+        "solution": "Источник совершает $qU = CU^2$, в конденсаторе $CU^2/2$; половина — в тепло."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [100, 500, 1000]
+        },
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [2, 5, 10]
+        },
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [0.001, 0.01]
+        }
+      ],
+      "constraints": [],
+      "answer": "m * 1e-6 * 10 * (d / 1000) / u * 1e12",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "пКл"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Между пластинами конденсатора, подключённого к {{u}} В, расстояние {{d}} мм. В поле висит заряженная капля массой {{m}} мг. Найдите её заряд в пКл. $g = 10$ м/с².",
+        "hints": [],
+        "solution": "$q\\dfrac{U}{d} = mg$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Конденсатор заряжен и отключён. Пластины раздвигают. Откуда берётся прирост энергии поля?",
+        "hints": [],
+        "solution": "Пластины притягиваются, их раздвигают против силы.",
+        "options": [
+          "Из работы внешних сил по раздвиганию пластин",
+          "Из источника",
+          "Из внутренней энергии диэлектрика",
+          "Энергия не меняется"
+        ]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Конденсатор подключён к источнику; его заполняют диэлектриком $\\varepsilon$. Выберите верные утверждения.",
+        "hints": [],
+        "solution": "$U$ и $d$ постоянны → $E = U/d$ постоянна.",
+        "options": [
+          "Источник совершает работу",
+          "Заряд растёт в $\\varepsilon$ раз",
+          "Напряжённость поля не меняется",
+          "Напряжённость падает в $\\varepsilon$ раз",
+          "Энергия падает"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "hard",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Плоский конденсатор отключён от источника. Установите соответствие: действие → изменение напряжения.",
+        "hints": [],
+        "solution": "$U = q/C$.",
+        "options": [
+          "Расстояние увеличили вдвое",
+          "Расстояние уменьшили вдвое",
+          "Вставили диэлектрик ε = 4",
+          "Площадь перекрытия уменьшили в 3 раза"
+        ],
+        "matches": [
+          "Выросло в 2 раза",
+          "Уменьшилось в 2 раза",
+          "Уменьшилось в 4 раза",
+          "Выросло в 3 раза"
+        ]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "hard",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию ёмкость конденсатора $C_0$ после изменений:",
+        "hints": [],
+        "solution": "$C_0/2$, $C_0$, $1{,}5C_0$, $2C_0$.",
+        "options": [
+          "Расстояние ×2",
+          "Без изменений",
+          "Половина толщины — диэлектрик ε = 3",
+          "Половина площади — диэлектрик ε = 3"
+        ]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "hard",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сила притяжения пластин плоского конденсатора равна $F = \\dfrac{qE}{2}$, где $E$ — напряжённость поля ___ конденсатора.",
+        "hints": [],
+        "solution": "Каждая пластина создаёт половину поля.",
+        "accepted": ["внутри", "между пластинами"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "q",
+          "kind": "choice",
+          "values": [1, 2, 5]
+        },
+        {
+          "name": "e",
+          "kind": "choice",
+          "values": [10, 50, 100]
+        }
+      ],
+      "constraints": [],
+      "answer": "q * 1e-6 * e * 1000 / 2 * 1000",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "мН"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите силу притяжения пластин конденсатора с зарядом {{q}} мкКл, если напряжённость поля между ними {{e}} кВ/м. Ответ в мН.",
+        "hints": [],
+        "solution": "$F = \\dfrac{qE}{2}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [2, 4, 5]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [10, 20]
+        },
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [100, 200]
+        }
+      ],
+      "constraints": [],
+      "answer": "c / n * u^2 / 2 * 1e-3",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "мДж"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Батарея из {{n}} одинаковых конденсаторов по {{c}} мкФ, соединённых последовательно, подключена к {{u}} В. Найдите энергию батареи в мДж.",
+        "hints": [],
+        "solution": "$C = C_0/n$, $W = CU^2/2$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "hard",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "a * u / (a + b)",
+      "variables": ["a", "u", "b"],
+      "range": [1, 10]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите общее напряжение после параллельного соединения конденсатора $a$, заряженного до $u$, с незаряженным конденсатором $b$.",
+        "hints": [],
+        "solution": "Заряд сохраняется."
+      }
+    }
+  }
+]

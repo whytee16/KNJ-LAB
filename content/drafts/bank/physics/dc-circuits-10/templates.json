@@ -1,0 +1,1780 @@
+[
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "e",
+          "kind": "choice",
+          "values": [6, 9, 12, 24]
+        },
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [0.5, 1, 2]
+        },
+        {
+          "name": "rr",
+          "kind": "choice",
+          "values": [2, 4, 5, 10]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "circuit",
+        "mode": "series",
+        "resistors": ["R"],
+        "source": "ε, r",
+        "ammeter": true,
+        "voltmeter": "total"
+      },
+      "answer": "e / (rr + r)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "А"
+    },
+    "texts": {
+      "ru": {
+        "statement": "ЭДС источника {{e}} В, внутреннее сопротивление {{r}} Ом, внешнее сопротивление {{rr}} Ом (см. схему). Найдите силу тока.",
+        "hints": [],
+        "solution": "Закон Ома для полной цепи: $I = \\dfrac{\\mathcal E}{R + r}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "e",
+          "kind": "choice",
+          "values": [1.5, 4.5, 9, 12]
+        },
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [0.1, 0.5, 1]
+        }
+      ],
+      "constraints": [],
+      "answer": "e / r",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "А"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите ток короткого замыкания источника с ЭДС {{e}} В и внутренним сопротивлением {{r}} Ом.",
+        "hints": [],
+        "solution": "$I_{кз} = \\mathcal E/r$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "e",
+          "kind": "choice",
+          "values": [6, 12, 24]
+        },
+        {
+          "name": "i",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        },
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [0.2, 0.5, 1]
+        }
+      ],
+      "constraints": ["e > i * r"],
+      "answer": "e - i * r",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "В"
+    },
+    "texts": {
+      "ru": {
+        "statement": "ЭДС {{e}} В, ток {{i}} А, внутреннее сопротивление {{r}} Ом. Найдите напряжение на зажимах источника.",
+        "hints": [],
+        "solution": "$U = \\mathcal E - Ir$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "q",
+          "kind": "choice",
+          "values": [2, 5, 10]
+        },
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [20, 60, 120]
+        }
+      ],
+      "constraints": [],
+      "answer": "a / q",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "В"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сторонние силы перемещают заряд {{q}} Кл внутри источника, совершая работу {{a}} Дж. Найдите ЭДС.",
+        "hints": [],
+        "solution": "$\\mathcal E = A_{ст}/q$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r1",
+          "kind": "choice",
+          "values": [2, 4, 6]
+        },
+        {
+          "name": "r2",
+          "kind": "choice",
+          "values": [4, 6, 10]
+        },
+        {
+          "name": "e",
+          "kind": "choice",
+          "values": [12, 24, 36]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "circuit",
+        "mode": "series",
+        "resistors": ["R₁", "R₂"],
+        "source": "ε, r",
+        "ammeter": true,
+        "voltmeter": "none"
+      },
+      "answer": "e / (r1 + r2)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "А"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Резисторы {{r1}} Ом и {{r2}} Ом соединены последовательно и подключены к источнику с ЭДС {{e}} В без внутреннего сопротивления (см. схему, $r = 0$). Найдите силу тока.",
+        "hints": [],
+        "solution": "$R = R_1 + R_2$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Что характеризует ЭДС источника?",
+        "hints": [],
+        "solution": "$\\mathcal E = A_{ст}/q$.",
+        "options": [
+          "Работу сторонних сил по перемещению единичного заряда",
+          "Сопротивление источника",
+          "Силу тока в цепи",
+          "Мощность нагрузки"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Что покажет идеальный вольтметр, подключённый к разомкнутому источнику?",
+        "hints": [],
+        "solution": "Ток равен нулю, $U = \\mathcal E$.",
+        "options": ["ЭДС источника", "Ноль", "Напряжение меньше ЭДС", "Ток короткого замыкания"]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Как изменится ток в цепи, если внешнее сопротивление уменьшить?",
+        "hints": [],
+        "solution": "$I = \\mathcal E/(R + r)$.",
+        "options": ["Увеличится", "Уменьшится", "Не изменится", "Станет равным нулю"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сила тока в полной цепи равна ЭДС, делённой на ___ сопротивление цепи.",
+        "hints": [],
+        "solution": "$R + r$.",
+        "accepted": ["полное", "общее"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "easy",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие между величиной и единицей.",
+        "hints": [],
+        "solution": "Единицы СИ.",
+        "options": ["ЭДС", "Внутреннее сопротивление", "Сила тока", "Мощность"],
+        "matches": ["В", "Ом", "А", "Вт"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения о полной цепи.",
+        "hints": [],
+        "solution": "$U = \\mathcal E - Ir$.",
+        "options": [
+          "При коротком замыкании ток максимален",
+          "Напряжение на зажимах меньше ЭДС при ненулевом токе",
+          "В разомкнутой цепи $U = \\mathcal E$",
+          "ЭДС зависит от внешнего сопротивления",
+          "Внутреннее сопротивление всегда равно нулю"
+        ]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "rr",
+          "kind": "choice",
+          "values": [2, 5, 10]
+        },
+        {
+          "name": "i",
+          "kind": "choice",
+          "values": [0.5, 1, 2]
+        }
+      ],
+      "constraints": [],
+      "answer": "i^2 * rr",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "Вт"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите мощность, выделяемую на резисторе {{rr}} Ом при токе {{i}} А.",
+        "hints": [],
+        "solution": "$P = I^2R$."
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "easy",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Источник: ЭДС 12 В, $r = 1$ Ом. Расположите внешние сопротивления по возрастанию тока.",
+        "hints": [],
+        "solution": "1, 2, 3, 6 А.",
+        "options": ["11 Ом", "5 Ом", "3 Ом", "1 Ом"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Режим, когда внешнее сопротивление близко к нулю, называют коротким ___.",
+        "hints": [],
+        "solution": "Ток $\\mathcal E/r$.",
+        "accepted": ["замыканием"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r1",
+          "kind": "choice",
+          "values": [2, 3, 6]
+        },
+        {
+          "name": "r2",
+          "kind": "choice",
+          "values": [3, 6, 12]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "circuit",
+        "mode": "parallel",
+        "resistors": ["R₁", "R₂"],
+        "source": "ε, r",
+        "ammeter": true,
+        "voltmeter": "none"
+      },
+      "answer": "r1 * r2 / (r1 + r2)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "Ом"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Резисторы {{r1}} Ом и {{r2}} Ом соединены параллельно (см. схему). Найдите общее внешнее сопротивление.",
+        "hints": [],
+        "solution": "$R = \\dfrac{R_1R_2}{R_1 + R_2}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r1",
+          "kind": "choice",
+          "values": [2]
+        },
+        {
+          "name": "i1",
+          "kind": "choice",
+          "values": [3]
+        },
+        {
+          "name": "r2",
+          "kind": "choice",
+          "values": [5]
+        },
+        {
+          "name": "i2",
+          "kind": "choice",
+          "values": [1.5]
+        }
+      ],
+      "constraints": [],
+      "answer": "(i2 * r2 - i1 * r1) / (i1 - i2)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "Ом"
+    },
+    "texts": {
+      "ru": {
+        "statement": "При внешнем сопротивлении {{r1}} Ом ток {{i1}} А, при {{r2}} Ом — {{i2}} А. Найдите внутреннее сопротивление источника.",
+        "hints": [],
+        "solution": "$\\mathcal E = I_1(R_1 + r) = I_2(R_2 + r)$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r1",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "i1",
+          "kind": "choice",
+          "values": [4, 6]
+        },
+        {
+          "name": "r2",
+          "kind": "choice",
+          "values": [4, 6]
+        },
+        {
+          "name": "i2",
+          "kind": "choice",
+          "values": [2]
+        }
+      ],
+      "constraints": ["i1 > i2", "i2 * r2 > i1 * r1"],
+      "answer": "i1 * i2 * (r2 - r1) / (i1 - i2)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "В"
+    },
+    "texts": {
+      "ru": {
+        "statement": "При внешнем сопротивлении {{r1}} Ом ток {{i1}} А, при {{r2}} Ом — {{i2}} А. Найдите ЭДС источника.",
+        "hints": [],
+        "solution": "Из двух уравнений: $\\mathcal E = \\dfrac{I_1I_2(R_2 - R_1)}{I_1 - I_2}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "e",
+          "kind": "choice",
+          "values": [6, 12, 24]
+        },
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [0.5, 1]
+        },
+        {
+          "name": "rr",
+          "kind": "choice",
+          "values": [4, 6, 10]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "circuit",
+        "mode": "parallel",
+        "resistors": ["R₁", "R₂"],
+        "source": "ε, r",
+        "ammeter": true,
+        "voltmeter": "none"
+      },
+      "answer": "e / (rr / 2 + r)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "А"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Источник с ЭДС {{e}} В и $r = {{r}}$ Ом замкнут на два параллельных резистора по {{rr}} Ом (см. схему). Найдите общий ток.",
+        "hints": [],
+        "solution": "Внешнее сопротивление $R/2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "e",
+          "kind": "choice",
+          "values": [12, 24]
+        },
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "r1",
+          "kind": "choice",
+          "values": [3, 5]
+        },
+        {
+          "name": "r2",
+          "kind": "choice",
+          "values": [4, 6, 8]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "circuit",
+        "mode": "series",
+        "resistors": ["R₁", "R₂"],
+        "source": "ε, r",
+        "ammeter": true,
+        "voltmeter": "none"
+      },
+      "answer": "e * r2 / (r1 + r2 + r)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "В"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Источник с ЭДС {{e}} В и $r = {{r}}$ Ом замкнут на резисторы {{r1}} и {{r2}} Ом, соединённые последовательно (см. схему). Найдите напряжение на втором резисторе.",
+        "hints": [],
+        "solution": "$I = \\dfrac{\\mathcal E}{R_1 + R_2 + r}$, $U_2 = IR_2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "rr",
+          "kind": "choice",
+          "values": [4, 9, 19]
+        },
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [1, 2]
+        }
+      ],
+      "constraints": [],
+      "answer": "100 * rr / (rr + r)",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "%"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите КПД источника (в %), если внешнее сопротивление {{rr}} Ом, внутреннее {{r}} Ом.",
+        "hints": [],
+        "solution": "$\\eta = \\dfrac{U}{\\mathcal E} = \\dfrac{R}{R + r}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        },
+        {
+          "name": "e",
+          "kind": "choice",
+          "values": [1.5, 2]
+        },
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [0.2, 0.5]
+        },
+        {
+          "name": "rr",
+          "kind": "choice",
+          "values": [2, 4, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "n * e / (rr + n * r)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "А"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Батарея из {{n}} одинаковых элементов (ЭДС {{e}} В, $r = {{r}}$ Ом каждый) соединена последовательно и замкнута на {{rr}} Ом. Найдите ток.",
+        "hints": [],
+        "solution": "ЭДС и сопротивления складываются."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        },
+        {
+          "name": "e",
+          "kind": "choice",
+          "values": [1.5, 2]
+        },
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [0.6, 1.2]
+        },
+        {
+          "name": "rr",
+          "kind": "choice",
+          "values": [1, 2, 4]
+        }
+      ],
+      "constraints": [],
+      "answer": "e / (rr + r / n)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "А"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Батарея из {{n}} одинаковых элементов (ЭДС {{e}} В, $r = {{r}}$ Ом), соединённых параллельно, замкнута на {{rr}} Ом. Найдите ток.",
+        "hints": [],
+        "solution": "ЭДС как у одного, $r_{общ} = r/n$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Как меняется напряжение на зажимах источника при увеличении тока?",
+        "hints": [],
+        "solution": "$U = \\mathcal E - Ir$.",
+        "options": ["Уменьшается", "Увеличивается", "Не меняется", "Сначала растёт, потом падает"]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "К источнику подключили ещё один резистор параллельно. Что покажет вольтметр на зажимах источника?",
+        "hints": [],
+        "solution": "Внешнее сопротивление уменьшилось, ток вырос, $U = \\mathcal E - Ir$ упало.",
+        "options": ["Меньшее напряжение", "Большее напряжение", "То же", "Ноль"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Внешнее сопротивление цепи увеличивают. Выберите верные утверждения.",
+        "hints": [],
+        "solution": "$I = \\mathcal E/(R + r)$, $\\eta = R/(R + r)$.",
+        "options": [
+          "Ток уменьшается",
+          "Напряжение на зажимах растёт",
+          "КПД источника растёт",
+          "Ток растёт",
+          "ЭДС растёт"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "medium",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Источник: ЭДС 12 В, $r = 2$ Ом, $R = 4$ Ом. Установите соответствие.",
+        "hints": [],
+        "solution": "$I = 12/6$.",
+        "options": ["Ток", "Напряжение на зажимах", "Падение напряжения внутри", "КПД"],
+        "matches": ["2 А", "8 В", "4 В", "≈ 67 %"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "medium",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Источник ЭДС 10 В, $r = 1$ Ом. Расположите внешние сопротивления по возрастанию напряжения на зажимах.",
+        "hints": [],
+        "solution": "5; 8; 9; 9,5 В.",
+        "options": ["1 Ом", "4 Ом", "9 Ом", "19 Ом"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "medium",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Падение напряжения внутри источника равно произведению силы тока на ___ сопротивление.",
+        "hints": [],
+        "solution": "$Ir$.",
+        "accepted": ["внутреннее"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "rr",
+          "kind": "choice",
+          "values": [10, 20, 50]
+        },
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [1, 5, 10]
+        },
+        {
+          "name": "i",
+          "kind": "choice",
+          "values": [1, 2]
+        }
+      ],
+      "constraints": [],
+      "answer": "i^2 * rr * t * 60 / 1000",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "кДж"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Работа тока на резисторе {{rr}} Ом за {{t}} мин при токе {{i}} А. Ответ в кДж.",
+        "hints": [],
+        "solution": "$A = I^2Rt$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "medium",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "e - i * r",
+      "variables": ["e", "i", "r"],
+      "range": [1, 10]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите напряжение на зажимах источника через ЭДС $e$, ток $i$ и внутреннее сопротивление $r$.",
+        "hints": [],
+        "solution": "$U = \\mathcal E - Ir$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "e",
+          "kind": "choice",
+          "values": [6, 12, 24]
+        },
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        }
+      ],
+      "constraints": [],
+      "answer": "e^2 / (4 * r)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "Вт"
+    },
+    "texts": {
+      "ru": {
+        "statement": "При каком внешнем сопротивлении на нём выделяется наибольшая мощность? Источник: ЭДС {{e}} В, $r = {{r}}$ Ом. Найдите эту мощность.",
+        "hints": [],
+        "solution": "Максимум при $R = r$: $P = \\dfrac{\\mathcal E^2}{4r}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "u1",
+          "kind": "choice",
+          "values": [11, 5.5]
+        },
+        {
+          "name": "i1",
+          "kind": "choice",
+          "values": [1]
+        },
+        {
+          "name": "u2",
+          "kind": "choice",
+          "values": [10, 5]
+        },
+        {
+          "name": "i2",
+          "kind": "choice",
+          "values": [3, 2]
+        }
+      ],
+      "constraints": ["u1 > u2"],
+      "answer": "(u1 - u2) / (i2 - i1)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "Ом"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Вольтметр на зажимах источника показывает {{u1}} В при токе {{i1}} А и {{u2}} В при токе {{i2}} А. Найдите внутреннее сопротивление.",
+        "hints": [],
+        "solution": "$U = \\mathcal E - Ir$ — два уравнения."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "u1",
+          "kind": "choice",
+          "values": [11, 5.5]
+        },
+        {
+          "name": "i1",
+          "kind": "choice",
+          "values": [1]
+        },
+        {
+          "name": "u2",
+          "kind": "choice",
+          "values": [10, 5]
+        },
+        {
+          "name": "i2",
+          "kind": "choice",
+          "values": [3, 2]
+        }
+      ],
+      "constraints": ["u1 > u2"],
+      "answer": "u1 + i1 * (u1 - u2) / (i2 - i1)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "В"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Вольтметр на зажимах источника показывает {{u1}} В при токе {{i1}} А и {{u2}} В при токе {{i2}} А. Найдите ЭДС.",
+        "hints": [],
+        "solution": "$\\mathcal E = U_1 + I_1r$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "e",
+          "kind": "choice",
+          "values": [12, 24]
+        },
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "r1",
+          "kind": "choice",
+          "values": [3, 6]
+        },
+        {
+          "name": "r2",
+          "kind": "choice",
+          "values": [6, 12]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "circuit",
+        "mode": "parallel",
+        "resistors": ["R₁", "R₂"],
+        "source": "ε, r",
+        "ammeter": true,
+        "voltmeter": "none"
+      },
+      "answer": "e / (r1 * r2 / (r1 + r2) + r) * r2 / (r1 + r2)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "А"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Источник ЭДС {{e}} В, $r = {{r}}$ Ом. Резисторы {{r1}} Ом и {{r2}} Ом соединены параллельно (см. схему). Найдите ток через первый резистор.",
+        "hints": [],
+        "solution": "Общий ток делится обратно пропорционально сопротивлениям."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "rr",
+          "kind": "choice",
+          "values": [2, 4, 6]
+        },
+        {
+          "name": "e",
+          "kind": "choice",
+          "values": [12]
+        },
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [1, 2]
+        }
+      ],
+      "constraints": [],
+      "answer": "(2 * rr + r) / (rr / 2 + r)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Два резистора по {{rr}} Ом подключают к источнику (ЭДС {{e}} В, $r = {{r}}$ Ом) сначала последовательно, затем параллельно. Во сколько раз изменится ток источника?",
+        "hints": [],
+        "solution": "$\\dfrac{I_{пар}}{I_{посл}} = \\dfrac{2R + r}{R/2 + r}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r1",
+          "kind": "choice",
+          "values": [1, 2, 4]
+        },
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [2, 4]
+        }
+      ],
+      "constraints": [],
+      "answer": "r^2 / r1",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "Ом"
+    },
+    "texts": {
+      "ru": {
+        "statement": "При каком внешнем сопротивлении мощность во внешней цепи будет такой же, как при {{r1}} Ом, если внутреннее сопротивление источника {{r}} Ом?",
+        "hints": [],
+        "solution": "Равные мощности при $R_1R_2 = r^2$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Внешнее сопротивление равно внутреннему. Чему равен КПД источника?",
+        "hints": [],
+        "solution": "$\\eta = R/(R + r)$.",
+        "options": ["50 %", "100 %", "25 %", "75 %"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Источник замкнут на внешнее сопротивление, равное внутреннему. Выберите верные утверждения.",
+        "hints": [],
+        "solution": "Согласованная нагрузка.",
+        "options": [
+          "Мощность во внешней цепи максимальна",
+          "КПД равен 50 %",
+          "Напряжение на зажимах равно половине ЭДС",
+          "КПД максимален",
+          "Ток равен току короткого замыкания"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Источник ЭДС 12 В, $r = 2$ Ом. Установите соответствие: $R$ → мощность во внешней цепи.",
+        "hints": [],
+        "solution": "$P = \\dfrac{\\mathcal E^2R}{(R + r)^2}$.",
+        "options": ["1 Ом", "2 Ом", "6 Ом", "10 Ом"],
+        "matches": ["16 Вт", "18 Вт", "13,5 Вт", "10 Вт"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Источник ЭДС 6 В, $r = 1$ Ом. Расположите по возрастанию КПД при внешнем сопротивлении:",
+        "hints": [],
+        "solution": "33, 50, 75, 90 %.",
+        "options": ["0,5 Ом", "1 Ом", "3 Ом", "9 Ом"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Нагрузку, сопротивление которой равно внутреннему сопротивлению источника, называют ___ нагрузкой.",
+        "hints": [],
+        "solution": "Мощность в нагрузке максимальна.",
+        "accepted": ["согласованной"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "rr",
+          "kind": "choice",
+          "values": [20, 40, 50]
+        },
+        {
+          "name": "e",
+          "kind": "choice",
+          "values": [220, 230]
+        },
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [2, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "(e / (rr + r))^2 * rr * t * 60 / 1000",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "кДж"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Чайник сопротивлением {{rr}} Ом подключён к источнику с ЭДС {{e}} В и $r = {{r}}$ Ом. Сколько теплоты (кДж) выделится в чайнике за {{t}} мин?",
+        "hints": [],
+        "solution": "$Q = I^2Rt$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "ra",
+          "kind": "choice",
+          "values": [0.9, 1.8, 4.5]
+        },
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [4, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "ra / (n - 1)",
+      "tolerance": {},
+      "decimals": 3,
+      "unit": "Ом"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Амперметр сопротивлением {{ra}} Ом рассчитан на ток до 1 А. Какое сопротивление шунта нужно, чтобы измерять ток до {{n}} А?",
+        "hints": [],
+        "solution": "$R_ш = \\dfrac{R_A}{n - 1}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "rv",
+          "kind": "choice",
+          "values": [1, 2, 5]
+        },
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [10]
+        },
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [5, 10, 20]
+        }
+      ],
+      "constraints": [],
+      "answer": "rv * (n - 1)",
+      "tolerance": {},
+      "unit": "кОм"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Вольтметр сопротивлением {{rv}} кОм рассчитан на {{u}} В. Какое добавочное сопротивление (кОм) нужно, чтобы измерять напряжение в {{n}} раз больше?",
+        "hints": [],
+        "solution": "$R_д = R_V(n - 1)$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "e^2 * a / (a + r)^2",
+      "variables": ["e", "a", "r"],
+      "range": [1, 10]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите мощность во внешней цепи через ЭДС $e$, внешнее $a$ и внутреннее $r$ сопротивления.",
+        "hints": [],
+        "solution": "$P = I^2R$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "e",
+          "kind": "choice",
+          "values": [12, 24]
+        },
+        {
+          "name": "rr",
+          "kind": "choice",
+          "values": [4, 10]
+        },
+        {
+          "name": "i",
+          "kind": "choice",
+          "values": [2]
+        },
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [10, 20]
+        }
+      ],
+      "constraints": ["u < e"],
+      "answer": "(e - u) / i",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "Ом"
+    },
+    "texts": {
+      "ru": {
+        "statement": "В цепь с источником ЭДС {{e}} В последовательно включены резистор {{rr}} Ом и амперметр, показавший {{i}} А. Вольтметр на зажимах показал {{u}} В. Найдите внутреннее сопротивление.",
+        "hints": [],
+        "solution": "$\\mathcal E - U = Ir$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r1",
+          "kind": "choice",
+          "values": [1, 2, 4]
+        },
+        {
+          "name": "r2",
+          "kind": "choice",
+          "values": [4, 8, 9, 16]
+        }
+      ],
+      "constraints": [],
+      "answer": "sqrt(r1 * r2)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "Ом"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Мощность во внешней цепи одинакова при сопротивлениях {{r1}} Ом и {{r2}} Ом. Найдите внутреннее сопротивление источника.",
+        "hints": [],
+        "solution": "$\\dfrac{R_1}{(R_1 + r)^2} = \\dfrac{R_2}{(R_2 + r)^2}$ ⇒ $r^2 = R_1R_2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "e",
+          "kind": "choice",
+          "values": [4.5, 9, 12]
+        },
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [0.5, 1.5]
+        }
+      ],
+      "constraints": [],
+      "answer": "e^2 / (4 * r)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "Вт"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Источник с ЭДС {{e}} В и $r = {{r}}$ Ом замкнут на реостат. Найдите наибольшую полезную мощность и запишите её в ваттах.",
+        "hints": [],
+        "solution": "$P_{max} = \\mathcal E^2/(4r)$ при $R = r$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [2, 3, 5]
+        },
+        {
+          "name": "e",
+          "kind": "choice",
+          "values": [1.5, 2]
+        },
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [0.5, 1]
+        }
+      ],
+      "constraints": [],
+      "answer": "n * e / r",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "А"
+    },
+    "texts": {
+      "ru": {
+        "statement": "{{n}} одинаковых элементов (ЭДС {{e}} В, $r = {{r}}$ Ом) соединены параллельно и замкнуты накоротко. Найдите ток короткого замыкания.",
+        "hints": [],
+        "solution": "$I_{кз} = \\dfrac{\\mathcal E}{r/n}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "e",
+          "kind": "choice",
+          "values": [12, 24]
+        },
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "r1",
+          "kind": "choice",
+          "values": [3, 5]
+        },
+        {
+          "name": "r2",
+          "kind": "choice",
+          "values": [6, 12]
+        },
+        {
+          "name": "r3",
+          "kind": "choice",
+          "values": [6, 12]
+        }
+      ],
+      "constraints": [],
+      "answer": "e / (r1 + r2 * r3 / (r2 + r3) + r)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "А"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Источник с ЭДС {{e}} В и $r = {{r}}$ Ом. Внешняя цепь: резистор {{r1}} Ом последовательно с параллельной группой {{r2}} и {{r3}} Ом. Найдите ток через {{r1}} Ом.",
+        "hints": [],
+        "solution": "Сначала параллельная группа, затем полное сопротивление."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "e1",
+          "kind": "choice",
+          "values": [6, 12]
+        },
+        {
+          "name": "ra",
+          "kind": "choice",
+          "values": [0.5, 1]
+        },
+        {
+          "name": "e2",
+          "kind": "choice",
+          "values": [3, 6]
+        },
+        {
+          "name": "rb",
+          "kind": "choice",
+          "values": [0.5, 1]
+        },
+        {
+          "name": "rr",
+          "kind": "choice",
+          "values": [4, 8]
+        }
+      ],
+      "constraints": [],
+      "answer": "(e1 + e2) / (rr + ra + rb)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "А"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Два источника {{e1}} В ($r_1 = {{ra}}$ Ом) и {{e2}} В ($r_2 = {{rb}}$ Ом) соединены последовательно согласно и замкнуты на {{rr}} Ом. Найдите ток.",
+        "hints": [],
+        "solution": "ЭДС и сопротивления складываются."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "e1",
+          "kind": "choice",
+          "values": [6, 12]
+        },
+        {
+          "name": "ra",
+          "kind": "choice",
+          "values": [0.5, 1]
+        },
+        {
+          "name": "e2",
+          "kind": "choice",
+          "values": [3, 9]
+        },
+        {
+          "name": "rb",
+          "kind": "choice",
+          "values": [0.5, 1]
+        },
+        {
+          "name": "rr",
+          "kind": "choice",
+          "values": [4, 8]
+        }
+      ],
+      "constraints": ["e1 != e2"],
+      "answer": "abs(e1 - e2) / (rr + ra + rb)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "А"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Два источника {{e1}} В ($r_1 = {{ra}}$ Ом) и {{e2}} В ($r_2 = {{rb}}$ Ом) соединены последовательно навстречу друг другу и замкнуты на {{rr}} Ом. Найдите модуль тока.",
+        "hints": [],
+        "solution": "ЭДС вычитаются, сопротивления складываются."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Конденсатор включён последовательно с резистором в цепь постоянного тока. Каков ток в установившемся режиме?",
+        "hints": [],
+        "solution": "Через конденсатор постоянный ток не идёт.",
+        "options": ["Ноль", "$\\mathcal E/(R + r)$", "$\\mathcal E/r$", "Бесконечный"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Батарею из $n$ одинаковых элементов соединяют последовательно. Выберите верные утверждения.",
+        "hints": [],
+        "solution": "$I_{кз} = n\\mathcal E/(nr)$.",
+        "options": [
+          "ЭДС батареи в $n$ раз больше",
+          "Внутреннее сопротивление в $n$ раз больше",
+          "Ток короткого замыкания такой же, как у одного элемента",
+          "Внутреннее сопротивление в $n$ раз меньше",
+          "ЭДС как у одного элемента"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "hard",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Элементы по 2 В, $r = 1$ Ом. Установите соответствие: соединение → (ЭДС, $r$).",
+        "hints": [],
+        "solution": "Правила соединения источников.",
+        "options": ["2 последовательно", "2 параллельно", "4 последовательно", "4 параллельно"],
+        "matches": ["4 В; 2 Ом", "2 В; 0,5 Ом", "8 В; 4 Ом", "2 В; 0,25 Ом"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "hard",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Источник 12 В, $r = 2$ Ом. Расположите сопротивления нагрузки по возрастанию мощности в нагрузке.",
+        "hints": [],
+        "solution": "$P = \\dfrac{144R}{(R + 2)^2}$: 6,48; 11,52; 16; 18 Вт.",
+        "options": ["18 Ом", "0,5 Ом", "1 Ом", "2 Ом"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "hard",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Правило для узла разветвлённой цепи: сумма токов, входящих в узел, равна сумме токов, ___ из него.",
+        "hints": [],
+        "solution": "Первое правило Кирхгофа — следствие сохранения заряда.",
+        "accepted": ["выходящих", "вытекающих"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [2, 5, 10]
+        },
+        {
+          "name": "rr",
+          "kind": "choice",
+          "values": [4, 9]
+        },
+        {
+          "name": "e",
+          "kind": "choice",
+          "values": [10, 20]
+        },
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [1]
+        }
+      ],
+      "constraints": [],
+      "answer": "c * e * rr / (rr + r)",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "мкКл"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Конденсатор {{c}} мкФ подключён параллельно резистору {{rr}} Ом в цепи с источником {{e}} В, $r = {{r}}$ Ом. Найдите заряд конденсатора в мкКл.",
+        "hints": [],
+        "solution": "Напряжение на конденсаторе равно напряжению на резисторе: $U = \\dfrac{\\mathcal ER}{R + r}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [12, 24, 220]
+        },
+        {
+          "name": "i",
+          "kind": "choice",
+          "values": [2, 5]
+        },
+        {
+          "name": "rr",
+          "kind": "choice",
+          "values": [0.5, 1]
+        }
+      ],
+      "constraints": [],
+      "answer": "100 * (u * i - i^2 * rr) / (u * i)",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "%"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Электродвигатель подключён к сети {{u}} В, ток {{i}} А, сопротивление обмотки {{rr}} Ом. Найдите КПД двигателя (%).",
+        "hints": [],
+        "solution": "Полезная мощность $UI - I^2R$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "hard",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "n * e / r",
+      "variables": ["n", "e", "r"],
+      "range": [1, 10]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите ток короткого замыкания батареи из $n$ параллельных элементов с ЭДС $e$ и внутренним сопротивлением $r$ каждый.",
+        "hints": [],
+        "solution": "$r_{общ} = r/n$."
+      }
+    }
+  }
+]

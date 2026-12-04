@@ -1,0 +1,1624 @@
+[
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "q",
+          "kind": "choice",
+          "values": [1, 2, 3, 5]
+        },
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [0.1, 0.3, 0.5, 1]
+        }
+      ],
+      "constraints": [],
+      "answer": "9e9 * (q * 1e-6)^2 / r^2",
+      "tolerance": {},
+      "decimals": 3,
+      "unit": "Н"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Два точечных заряда по {{q}} мкКл находятся на расстоянии {{r}} м. Найдите силу их взаимодействия. $k = 9 \\cdot 10^9$ Н·м²/Кл².",
+        "hints": [],
+        "solution": "Закон Кулона: $F = k\\dfrac{q_1q_2}{r^2}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "q",
+          "kind": "choice",
+          "values": [1, 2, 5, 10]
+        },
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [0.1, 0.3, 1]
+        }
+      ],
+      "constraints": [],
+      "answer": "9e9 * q * 1e-9 / r^2",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "В/м"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите напряжённость поля точечного заряда {{q}} нКл на расстоянии {{r}} м. $k = 9 \\cdot 10^9$ Н·м²/Кл².",
+        "hints": [],
+        "solution": "$E = k\\dfrac{q}{r^2}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "q",
+          "kind": "choice",
+          "values": [1, 2, 5]
+        },
+        {
+          "name": "f",
+          "kind": "choice",
+          "values": [2, 4, 10, 20]
+        }
+      ],
+      "constraints": [],
+      "answer": "f * 1e-3 / (q * 1e-6)",
+      "tolerance": {},
+      "decimals": 0,
+      "unit": "В/м"
+    },
+    "texts": {
+      "ru": {
+        "statement": "На заряд {{q}} мкКл в электрическом поле действует сила {{f}} мН. Найдите напряжённость поля.",
+        "hints": [],
+        "solution": "$E = F/q$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "q",
+          "kind": "choice",
+          "values": [1, 2, 5, 10]
+        },
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [12, 100, 220]
+        }
+      ],
+      "constraints": [],
+      "answer": "q * 1e-3 * u",
+      "tolerance": {},
+      "decimals": 3,
+      "unit": "Дж"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Поле перемещает заряд {{q}} мКл между точками с разностью потенциалов {{u}} В. Найдите работу поля.",
+        "hints": [],
+        "solution": "$A = qU$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [10, 50, 100, 200]
+        },
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [1, 2, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "u / (d / 100)",
+      "tolerance": {},
+      "decimals": 0,
+      "unit": "В/м"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите напряжённость однородного поля между пластинами с разностью потенциалов {{u}} В и расстоянием {{d}} см.",
+        "hints": [],
+        "solution": "$E = U/d$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Как взаимодействуют одноимённые заряды?",
+        "hints": [],
+        "solution": "Одноимённые — отталкиваются, разноимённые — притягиваются.",
+        "options": [
+          "Отталкиваются",
+          "Притягиваются",
+          "Не взаимодействуют",
+          "Сначала притягиваются, потом отталкиваются"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Как изменится сила Кулона, если расстояние между зарядами уменьшить в 2 раза?",
+        "hints": [],
+        "solution": "$F \\sim 1/r^2$.",
+        "options": [
+          "Увеличится в 4 раза",
+          "Увеличится в 2 раза",
+          "Уменьшится в 4 раза",
+          "Не изменится"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Куда направлены силовые линии электрического поля положительного точечного заряда?",
+        "hints": [],
+        "solution": "Линии начинаются на положительных зарядах.",
+        "options": ["От заряда", "К заряду", "По окружностям вокруг заряда", "Хаотично"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "В замкнутой системе алгебраическая сумма электрических зарядов остаётся ___.",
+        "hints": [],
+        "solution": "Закон сохранения заряда.",
+        "accepted": ["постоянной", "неизменной"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "easy",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие между величиной и единицей.",
+        "hints": [],
+        "solution": "Единицы электростатики.",
+        "options": ["Заряд", "Напряжённость", "Потенциал", "Сила"],
+        "matches": ["Кл", "В/м", "В", "Н"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения об электрическом поле.",
+        "hints": [],
+        "solution": "Электростатические силовые линии начинаются и заканчиваются на зарядах.",
+        "options": [
+          "Напряжённость — векторная величина",
+          "Потенциал — скалярная величина",
+          "Силовые линии не пересекаются",
+          "Силовые линии замкнуты в электростатике",
+          "Потенциал измеряется в В/м"
+        ]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "q",
+          "kind": "choice",
+          "values": [1.6, 3.2, 8, 16]
+        }
+      ],
+      "constraints": [],
+      "answer": "q * 1e-12 / 1.6e-19 / 1e6",
+      "tolerance": {},
+      "decimals": 0,
+      "unit": "·10⁶"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько избыточных электронов на теле с зарядом −{{q}} пКл? Ответ в единицах $10^{6}$. $e = 1{,}6 \\cdot 10^{-19}$ Кл.",
+        "hints": [],
+        "solution": "$N = |q|/e$."
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "easy",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию силу взаимодействия двух зарядов по 1 мкКл на расстоянии:",
+        "hints": [],
+        "solution": "$F \\sim 1/r^2$.",
+        "options": ["1 м", "50 см", "20 см", "10 см"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Наименьший электрический заряд в природе — заряд ___.",
+        "hints": [],
+        "solution": "$e = 1{,}6 \\cdot 10^{-19}$ Кл.",
+        "accepted": ["электрона", "электрон", "протона"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "q1",
+          "kind": "choice",
+          "values": [6, 10, 20]
+        },
+        {
+          "name": "q2",
+          "kind": "choice",
+          "values": [2, 4, 8]
+        }
+      ],
+      "constraints": [],
+      "answer": "(q1 - q2) / 2",
+      "tolerance": {},
+      "unit": "нКл"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Два одинаковых металлических шарика с зарядами {{q1}} нКл и −{{q2}} нКл привели в соприкосновение и развели. Найдите заряд каждого шарика.",
+        "hints": [],
+        "solution": "Заряд делится поровну: $(q_1 + q_2)/2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "q",
+          "kind": "choice",
+          "values": [1, 2, 5, 10]
+        },
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [3, 9, 10, 30]
+        }
+      ],
+      "constraints": [],
+      "answer": "9e9 * q * 1e-9 / (r / 100)",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "В"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите потенциал поля точечного заряда {{q}} нКл на расстоянии {{r}} см. $k = 9 \\cdot 10^9$ Н·м²/Кл².",
+        "hints": [],
+        "solution": "$\\varphi = k\\dfrac{q}{r}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [100, 200, 500, 1000]
+        }
+      ],
+      "constraints": [],
+      "answer": "1.6e-19 * u / 1e-17",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "·10⁻¹⁷ Дж"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Электрон прошёл ускоряющую разность потенциалов {{u}} В из покоя. Найдите его кинетическую энергию в единицах $10^{-17}$ Дж. $e = 1{,}6 \\cdot 10^{-19}$ Кл.",
+        "hints": [],
+        "solution": "$E_к = eU$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "q1",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "q2",
+          "kind": "choice",
+          "values": [3, 4]
+        },
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [10, 20]
+        },
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 4]
+        }
+      ],
+      "constraints": [],
+      "answer": "4 / k^2",
+      "tolerance": {},
+      "decimals": 3
+    },
+    "texts": {
+      "ru": {
+        "statement": "Два заряда {{q1}} мкКл и {{q2}} мкКл находятся на расстоянии {{r}} см. Во сколько раз изменится сила, если расстояние увеличить в {{k}} раза, а каждый заряд — в 2 раза?",
+        "hints": [],
+        "solution": "$F \\sim q_1q_2/r^2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "q1",
+          "kind": "choice",
+          "values": [4, 6, 10]
+        },
+        {
+          "name": "q2",
+          "kind": "choice",
+          "values": [2, 4]
+        },
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [10, 20, 30]
+        }
+      ],
+      "constraints": [],
+      "answer": "9e9 * ((q1 - q2) / 2 * 1e-6)^2 / (r / 100)^2",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "Н"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Два одинаковых шарика с зарядами {{q1}} мкКл и −{{q2}} мкКл на расстоянии {{r}} см привели в соприкосновение и вернули на прежнее расстояние. Найдите новую силу взаимодействия. $k = 9 \\cdot 10^9$ Н·м²/Кл².",
+        "hints": [],
+        "solution": "После контакта заряды $(q_1 + q_2)/2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "f1",
+          "kind": "choice",
+          "values": [100, 200, 300]
+        },
+        {
+          "name": "f2",
+          "kind": "choice",
+          "values": [20, 50, 80]
+        },
+        {
+          "name": "q",
+          "kind": "choice",
+          "values": [2, 5, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "q * (f1 - f2)",
+      "tolerance": {},
+      "unit": "мкДж"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Точка A имеет потенциал {{f1}} В, точка B — {{f2}} В. Какую работу совершит поле при перемещении заряда {{q}} мкКл из A в B? Ответ в мкДж.",
+        "hints": [],
+        "solution": "$A = q(\\varphi_A - \\varphi_B)$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [0.01, 0.02, 0.05]
+        },
+        {
+          "name": "q",
+          "kind": "choice",
+          "values": [10, 20, 50]
+        }
+      ],
+      "constraints": [],
+      "answer": "m * 1e-6 * 10 / (q * 1e-12)",
+      "tolerance": {},
+      "decimals": 0,
+      "unit": "В/м"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Пылинка массой {{m}} мг с зарядом {{q}} пКл висит в однородном поле, направленном вверх. Найдите напряжённость. $g = 10$ м/с².",
+        "hints": [],
+        "solution": "$qE = mg$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "q",
+          "kind": "choice",
+          "values": [1, 2, 5]
+        },
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [10, 20, 60]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * 9e9 * q * 1e-9 / (r / 200)^2 / 1000",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "кВ/м"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите напряжённость поля в точке посередине между зарядами +{{q}} нКл и −{{q}} нКл, расстояние между которыми {{r}} см. Ответ в кВ/м. $k = 9 \\cdot 10^9$ Н·м²/Кл².",
+        "hints": [],
+        "solution": "Оба вектора направлены к отрицательному заряду: $E = 2k\\dfrac{q}{(r/2)^2}$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Чему равна напряжённость поля внутри заряженного проводника в равновесии?",
+        "hints": [],
+        "solution": "Иначе свободные заряды двигались бы.",
+        "options": ["Нулю", "Максимальна", "Такая же, как снаружи", "Зависит от формы"]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Что происходит с напряжённостью поля при помещении зарядов в диэлектрик с проницаемостью $\\varepsilon$?",
+        "hints": [],
+        "solution": "Поляризация диэлектрика ослабляет поле.",
+        "options": [
+          "Уменьшается в $\\varepsilon$ раз",
+          "Увеличивается в $\\varepsilon$ раз",
+          "Не меняется",
+          "Становится равной нулю"
+        ]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения об эквипотенциальных поверхностях.",
+        "hints": [],
+        "solution": "Эквипотенциаль — поверхность равного потенциала.",
+        "options": [
+          "Силовые линии перпендикулярны им",
+          "Работа при движении заряда по ним равна нулю",
+          "Поверхность проводника эквипотенциальна",
+          "Силовые линии им параллельны",
+          "Потенциал на них меняется"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "medium",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Точечный заряд, на расстоянии $r$ напряжённость $E_0$, потенциал $\\varphi_0$. Установите соответствие: величина на расстоянии $2r$ → значение.",
+        "hints": [],
+        "solution": "$E \\sim 1/r^2$, $\\varphi \\sim 1/r$.",
+        "options": [
+          "Напряжённость",
+          "Потенциал",
+          "Сила на пробный заряд",
+          "Энергия пробного заряда"
+        ],
+        "matches": ["$E_0/4$", "$\\varphi_0/2$", "$F_0/4$", "$W_0/2$"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "medium",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию напряжённость поля заряда 1 нКл в точках на расстоянии:",
+        "hints": [],
+        "solution": "$E \\sim 1/r^2$.",
+        "options": ["3 м", "1 м", "30 см", "10 см"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "medium",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Явление перераспределения зарядов в проводнике под действием внешнего поля называется электростатической ___.",
+        "hints": [],
+        "solution": "На этом основана электризация через влияние.",
+        "accepted": ["индукцией", "индукция"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [50, 100, 200, 500]
+        }
+      ],
+      "constraints": [],
+      "answer": "sqrt(2 * 1.6e-19 * u / 1.67e-27) / 1000",
+      "tolerance": {},
+      "decimals": 0,
+      "unit": "км/с"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Протон влетает в однородное поле и проходит разность потенциалов {{u}} В, тормозясь до остановки. Какой была его скорость? Масса протона $1{,}67 \\cdot 10^{-27}$ кг, $e = 1{,}6 \\cdot 10^{-19}$ Кл. Ответ в км/с.",
+        "hints": [],
+        "solution": "$\\dfrac{mv^2}{2} = eU$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "medium",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "k * q^2 / r^2",
+      "variables": ["k", "q", "r"],
+      "range": [1, 10]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите силу взаимодействия двух одинаковых зарядов $q$ на расстоянии $r$ ($k$ — коэффициент).",
+        "hints": [],
+        "solution": "Закон Кулона."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "q1",
+          "kind": "choice",
+          "values": [1, 4, 9]
+        },
+        {
+          "name": "q2",
+          "kind": "choice",
+          "values": [4, 9, 16]
+        },
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [10, 30, 60]
+        }
+      ],
+      "constraints": [],
+      "answer": "r * sqrt(q1) / (sqrt(q1) + sqrt(q2))",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Заряды +{{q1}} нКл и +{{q2}} нКл находятся на расстоянии {{r}} см. На каком расстоянии от первого заряда напряжённость поля равна нулю?",
+        "hints": [],
+        "solution": "$\\dfrac{q_1}{x^2} = \\dfrac{q_2}{(r - x)^2}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "q",
+          "kind": "choice",
+          "values": [1, 2, 5]
+        },
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [10, 20, 30]
+        }
+      ],
+      "constraints": [],
+      "answer": "1.73 * 9e9 * q * 1e-9 / (a / 100)^2 / 1000",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "кВ/м"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Два заряда по +{{q}} нКл находятся в вершинах равностороннего треугольника со стороной {{a}} см. Найдите напряжённость в третьей вершине (кВ/м). Считайте $\\sqrt3 \\approx 1{,}73$. $k = 9 \\cdot 10^9$ Н·м²/Кл².",
+        "hints": [],
+        "solution": "Векторы под углом 60°: $E = 2E_1\\cos 30° = \\sqrt3 E_1$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "q1",
+          "kind": "choice",
+          "values": [2, 5, 10]
+        },
+        {
+          "name": "q2",
+          "kind": "choice",
+          "values": [1, 3, 4]
+        },
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [10, 20]
+        }
+      ],
+      "constraints": [],
+      "answer": "9e9 * (q1 - q2) * 1e-9 / (r / 200)",
+      "tolerance": {},
+      "decimals": 0,
+      "unit": "В"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите потенциал в точке посередине между зарядами +{{q1}} нКл и −{{q2}} нКл, расстояние между ними {{r}} см. $k = 9 \\cdot 10^9$ Н·м²/Кл².",
+        "hints": [],
+        "solution": "Потенциалы складываются алгебраически."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        },
+        {
+          "name": "e",
+          "kind": "choice",
+          "values": [5, 10, 20]
+        },
+        {
+          "name": "l",
+          "kind": "choice",
+          "values": [3, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "1.76e11 * e * 1000 * (l / 100)^2 / (2 * (v * 1e7)^2) * 1000",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "мм"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Электрон влетает в однородное поле пластин параллельно им со скоростью {{v}} $\\cdot 10^7$ м/с. Напряжённость {{e}} кВ/м, длина пластин {{l}} см. Найдите смещение электрона по вертикали (мм). $e/m = 1{,}76 \\cdot 10^{11}$ Кл/кг.",
+        "hints": [],
+        "solution": "$a = \\dfrac{eE}{m}$, $t = L/v$, $y = \\dfrac{at^2}{2}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [1, 2, 5]
+        },
+        {
+          "name": "q",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "e",
+          "kind": "choice",
+          "values": [5, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "q * 1e-6 * e * 1000 / (m / 1000 * 10)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Шарик массой {{m}} г с зарядом {{q}} мкКл висит на нити в горизонтальном однородном поле {{e}} кВ/м. Найдите тангенс угла отклонения нити. $g = 10$ м/с².",
+        "hints": [],
+        "solution": "$\\operatorname{tg}\\alpha = \\dfrac{qE}{mg}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "q1",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "q2",
+          "kind": "choice",
+          "values": [2, 5]
+        },
+        {
+          "name": "r1",
+          "kind": "choice",
+          "values": [50, 100]
+        },
+        {
+          "name": "r2",
+          "kind": "choice",
+          "values": [10, 20]
+        }
+      ],
+      "constraints": [],
+      "answer": "9e9 * q1 * q2 * 1e-12 * (1 / (r2 / 100) - 1 / (r1 / 100))",
+      "tolerance": {},
+      "decimals": 3,
+      "unit": "Дж"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Какую работу нужно совершить, чтобы сблизить заряды {{q1}} мкКл и {{q2}} мкКл с расстояния {{r1}} см до {{r2}} см? $k = 9 \\cdot 10^9$ Н·м²/Кл².",
+        "hints": [],
+        "solution": "$A = kq_1q_2\\left(\\dfrac{1}{r_2} - \\dfrac{1}{r_1}\\right)$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Незаряженную металлическую гильзу подносят к положительно заряженной палочке. Что произойдёт?",
+        "hints": [],
+        "solution": "Индукция: ближняя сторона заряжается отрицательно.",
+        "options": [
+          "Гильза притянется",
+          "Гильза оттолкнётся",
+          "Ничего",
+          "Гильза зарядится положительно и оттолкнётся сразу"
+        ]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Заряды +q и −q (диполь). Выберите верные утверждения для точки посередине между ними.",
+        "hints": [],
+        "solution": "Потенциалы компенсируются, векторы складываются.",
+        "options": [
+          "Потенциал равен нулю",
+          "Напряжённость не равна нулю",
+          "Напряжённость направлена к отрицательному заряду",
+          "Напряжённость равна нулю",
+          "Потенциал положителен"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Заряд 1 нКл, $k = 9 \\cdot 10^9$. Установите соответствие: расстояние → потенциал.",
+        "hints": [],
+        "solution": "$\\varphi = kq/r$.",
+        "options": ["10 см", "30 см", "90 см", "3 м"],
+        "matches": ["90 В", "30 В", "10 В", "3 В"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Электрон ускоряется из покоя разностью потенциалов $U$. Расположите по возрастанию его конечную скорость при $U$:",
+        "hints": [],
+        "solution": "$v \\sim \\sqrt U$.",
+        "options": ["25 В", "100 В", "400 В", "900 В"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Величина $\\varepsilon$, показывающая, во сколько раз поле в диэлектрике слабее, чем в вакууме, называется диэлектрической ___.",
+        "hints": [],
+        "solution": "Для воды $\\varepsilon \\approx 81$.",
+        "accepted": ["проницаемостью", "проницаемость"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "f",
+          "kind": "choice",
+          "values": [10, 20, 50]
+        },
+        {
+          "name": "eps",
+          "kind": "choice",
+          "values": [2, 2.5, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "f / eps",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "мН"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Два заряда взаимодействуют в вакууме с силой {{f}} мН. С какой силой они будут взаимодействовать в масле с проницаемостью {{eps}} на том же расстоянии?",
+        "hints": [],
+        "solution": "$F = \\dfrac{kq_1q_2}{\\varepsilon r^2}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "v1",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "v2",
+          "kind": "choice",
+          "values": [3, 4, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "9.1e-31 * ((v2 * 1e6)^2 - (v1 * 1e6)^2) / (2 * 1.6e-19)",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "В"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Электрон, пролетев между двумя точками поля, увеличил скорость с {{v1}} до {{v2}} Мм/с. Найдите разность потенциалов. Масса электрона $9{,}1 \\cdot 10^{-31}$ кг, $e = 1{,}6 \\cdot 10^{-19}$ Кл.",
+        "hints": [],
+        "solution": "$eU = \\Delta E_к$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [3, 9, 10]
+        },
+        {
+          "name": "f",
+          "kind": "choice",
+          "values": [3, 9, 18]
+        }
+      ],
+      "constraints": [],
+      "answer": "f * 1000 * (r / 100) / 9e9 * 1e9",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "нКл"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Металлический шар радиусом {{r}} см имеет потенциал {{f}} кВ. Найдите его заряд в нКл. $k = 9 \\cdot 10^9$ Н·м²/Кл².",
+        "hints": [],
+        "solution": "$\\varphi = kq/R$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "sqrt(2 * q * u / m)",
+      "variables": ["q", "u", "m"],
+      "range": [1, 10]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите скорость частицы с зарядом $q$ и массой $m$, разогнанной из покоя разностью потенциалов $u$.",
+        "hints": [],
+        "solution": "$qU = mv^2/2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "q",
+          "kind": "choice",
+          "values": [10, 20, 50]
+        },
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [3, 5, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "1.73 * 9e9 * (q * 1e-9)^2 / (a / 100)^2 * 1000",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "мН"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Три одинаковых заряда по {{q}} нКл в вершинах равностороннего треугольника со стороной {{a}} см. Найдите силу, действующую на каждый заряд (мН). Считайте $\\sqrt3 \\approx 1{,}73$. $k = 9 \\cdot 10^9$ Н·м²/Кл².",
+        "hints": [],
+        "solution": "Две силы $F_0$ под углом 60°: $F = \\sqrt3F_0$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [0.1, 0.2, 0.5]
+        },
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [5, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "sqrt(m / 1000 * 10 * (r / 100)^2 / 9e9) * 1e9",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "нКл"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Два одинаковых шарика массой {{m}} г подвешены в одной точке на нитях. После сообщения одинаковых зарядов нити разошлись на угол 90° между собой, расстояние между шариками {{r}} см. Найдите заряд каждого шарика (нКл). $g = 10$ м/с², $k = 9 \\cdot 10^9$ Н·м²/Кл².",
+        "hints": [],
+        "solution": "Каждая нить под 45° к вертикали: $F = mg\\operatorname{tg}45° = mg$; $kq^2/r^2 = mg$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "q1",
+          "kind": "choice",
+          "values": [1, 4]
+        },
+        {
+          "name": "q2",
+          "kind": "choice",
+          "values": [9, 16, 25]
+        },
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [10, 20]
+        }
+      ],
+      "constraints": [],
+      "answer": "r * sqrt(q1) / (sqrt(q2) - sqrt(q1))",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Заряды +{{q1}} нКл и −{{q2}} нКл на расстоянии {{r}} см. На каком расстоянии от меньшего по модулю заряда (снаружи отрезка) напряжённость равна нулю?",
+        "hints": [],
+        "solution": "Точка снаружи, ближе к меньшему: $\\dfrac{q_1}{x^2} = \\dfrac{q_2}{(x + r)^2}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [2, 3]
+        },
+        {
+          "name": "tg",
+          "kind": "choice",
+          "values": [0.1, 0.2]
+        },
+        {
+          "name": "l",
+          "kind": "choice",
+          "values": [4, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "tg * (v * 1e7)^2 / (1.76e11 * l / 100) / 1000",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "кВ/м"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Электрон влетает в поле пластин параллельно им со скоростью {{v}} $\\cdot 10^7$ м/с и вылетает под углом, тангенс которого {{tg}}. Длина пластин {{l}} см. Найдите напряжённость поля (кВ/м). $e/m = 1{,}76 \\cdot 10^{11}$ Кл/кг.",
+        "hints": [],
+        "solution": "$\\operatorname{tg}\\alpha = \\dfrac{v_y}{v} = \\dfrac{eEL}{mv^2}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "q1",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "q2",
+          "kind": "choice",
+          "values": [4, 8, 9]
+        }
+      ],
+      "constraints": [],
+      "answer": "((q1 + q2) / 2)^2 / (q1 * q2)",
+      "tolerance": {},
+      "decimals": 3
+    },
+    "texts": {
+      "ru": {
+        "statement": "Два одинаковых шарика с зарядами {{q1}} и {{q2}} нКл (одного знака) на расстоянии $r$ отталкиваются с силой $F$. Их соединили и вернули на место. Во сколько раз изменилась сила?",
+        "hints": [],
+        "solution": "$F'/F = \\dfrac{((q_1 + q_2)/2)^2}{q_1q_2}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [0.01, 0.02]
+        },
+        {
+          "name": "q",
+          "kind": "choice",
+          "values": [50, 100]
+        },
+        {
+          "name": "e",
+          "kind": "choice",
+          "values": [1, 2, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "sqrt(100 + (q * 1e-12 * e * 1000 / (m * 1e-6))^2)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "м/с²"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Пылинка массой {{m}} мг с зарядом {{q}} пКл падает между вертикальными пластинами, поле {{e}} кВ/м горизонтально. Найдите модуль ускорения пылинки. $g = 10$ м/с².",
+        "hints": [],
+        "solution": "$a = \\sqrt{g^2 + (qE/m)^2}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r1",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        },
+        {
+          "name": "r2",
+          "kind": "choice",
+          "values": [1, 2, 6]
+        },
+        {
+          "name": "f",
+          "kind": "choice",
+          "values": [300, 600, 900]
+        }
+      ],
+      "constraints": [],
+      "answer": "f * r1 / (r1 + r2)",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "В"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Шарик радиусом {{r1}} см с потенциалом {{f}} В соединили тонким проводом с незаряженным шариком радиусом {{r2}} см, удалённым на большое расстояние. Найдите общий потенциал.",
+        "hints": [],
+        "solution": "Заряд сохраняется, потенциалы выравниваются: $\\varphi = \\dfrac{\\varphi_1R_1}{R_1 + R_2}$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Внутри полой металлической сферы, заряженной зарядом $Q$, нет зарядов. Какова напряжённость поля внутри?",
+        "hints": [],
+        "solution": "Электростатическая защита.",
+        "options": ["Нулевая", "$kQ/R^2$", "Зависит от точки", "Бесконечная"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения о поле равномерно заряженной сферы радиусом $R$.",
+        "hints": [],
+        "solution": "Теорема Гаусса.",
+        "options": [
+          "Снаружи поле как у точечного заряда в центре",
+          "Внутри напряжённость равна нулю",
+          "Потенциал внутри постоянен и равен $kQ/R$",
+          "Внутри потенциал равен нулю",
+          "Снаружи напряжённость постоянна"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "hard",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Электрон (заряд $-e$) в поле. Установите соответствие: движение → изменение потенциальной энергии.",
+        "hints": [],
+        "solution": "$W = q\\varphi$, $q < 0$.",
+        "options": [
+          "К точке с большим потенциалом",
+          "К точке с меньшим потенциалом",
+          "По эквипотенциали",
+          "По замкнутому пути"
+        ],
+        "matches": [
+          "Уменьшается",
+          "Увеличивается",
+          "Не меняется (по эквипотенциали)",
+          "Возвращается к прежнему значению"
+        ]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "hard",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию силу взаимодействия двух одинаковых зарядов на одном расстоянии в среде:",
+        "hints": [],
+        "solution": "$F \\sim 1/\\varepsilon$.",
+        "options": ["Вода (ε = 81)", "Керосин (ε = 2)", "Воздух (ε ≈ 1)"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "hard",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Работа электростатического поля по любому замкнутому пути равна ___, поэтому поле называют потенциальным.",
+        "hints": [],
+        "solution": "Работа зависит только от начальной и конечной точек.",
+        "accepted": ["нулю", "0", "ноль"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [1, 2, 5]
+        },
+        {
+          "name": "q",
+          "kind": "choice",
+          "values": [0.1, 0.2]
+        },
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [5, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "sqrt(9e9 * (q * 1e-6)^2 / (r / 100) / (m / 1000))",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "м/с"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Какую скорость приобретут два одинаковых шарика массой {{m}} г с зарядами {{q}} мкКл, отпущенные с расстояния {{r}} см, когда разлетятся очень далеко? $k = 9 \\cdot 10^9$ Н·м²/Кл².",
+        "hints": [],
+        "solution": "Энергия $kq^2/r$ делится поровну: $2 \\cdot \\dfrac{mv^2}{2} = \\dfrac{kq^2}{r}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "q",
+          "kind": "choice",
+          "values": [10, 20]
+        },
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [10, 30]
+        },
+        {
+          "name": "q2",
+          "kind": "choice",
+          "values": [1, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "9e9 * q * 1e-9 * q2 * 1e-9 / (r / 100) * 1e6",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "мкДж"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Точечный заряд {{q}} нКл находится в центре сферы радиусом {{r}} см. Какую работу совершит поле при перемещении заряда {{q2}} нКл с поверхности сферы на очень большое расстояние? Ответ в мкДж. $k = 9 \\cdot 10^9$ Н·м²/Кл².",
+        "hints": [],
+        "solution": "$A = q_2\\varphi = kqq_2/r$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "hard",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "r * sqrt(a) / (sqrt(a) + sqrt(b))",
+      "variables": ["r", "a", "b"],
+      "range": [1, 10]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите расстояние от заряда $a$ до точки между зарядами $a$ и $b$ (одного знака), где напряжённость равна нулю; расстояние между зарядами $r$.",
+        "hints": [],
+        "solution": "$\\dfrac{a}{x^2} = \\dfrac{b}{(r - x)^2}$."
+      }
+    }
+  }
+]
