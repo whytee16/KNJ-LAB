@@ -1,0 +1,1485 @@
+[
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Функция $F$ — первообразная для $f$ на промежутке, если:",
+        "hints": [],
+        "solution": "Определение первообразной.",
+        "options": [
+          "$F'(x) = f(x)$",
+          "$f'(x) = F(x)$",
+          "$F(x) = f(x) + C$",
+          "$F(x) \\cdot f(x) = 1$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Первообразная для $f(x) = 2x$:",
+        "hints": [],
+        "solution": "$(x^2)' = 2x$.",
+        "options": ["$x^2$", "$2$", "$2x^2$", "$\\dfrac{x^2}{2}$"]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Первообразная для $f(x) = \\cos x$:",
+        "hints": [],
+        "solution": "$(\\sin x)' = \\cos x$.",
+        "options": ["$\\sin x$", "$-\\sin x$", "$\\cos x$", "$-\\cos x$"]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Первообразная для $f(x) = \\sin x$:",
+        "hints": [],
+        "solution": "$(-\\cos x)' = \\sin x$.",
+        "options": ["$-\\cos x$", "$\\cos x$", "$\\sin x$", "$-\\sin x$"]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Общий вид первообразных для $f(x) = 3x^2$:",
+        "hints": [],
+        "solution": "Добавляем произвольную постоянную.",
+        "options": ["$x^3 + C$", "$6x + C$", "$3x^3 + C$", "$x^3$"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [2, 3, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "x^2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите $F({{x}})$, если $F(x) = x^2$ — первообразная для $f(x) = 2x$.",
+        "hints": [],
+        "solution": "Подстановка."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        },
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [2, 5]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [1, -3]
+        }
+      ],
+      "constraints": [],
+      "answer": "k * x + c",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите значение первообразной $F(x) = {{k}}x + C$ функции $f(x) = {{k}}$ при $x = {{x}}$, если $C = {{c}}$.",
+        "hints": [],
+        "solution": "Подстановка."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [2, 3, 5, 7]
+        }
+      ],
+      "constraints": [],
+      "answer": "n + 1",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите показатель степени первообразной функции $f(x) = x^{ {{n}} }$.",
+        "hints": [],
+        "solution": "$\\dfrac{x^{n + 1}}{n + 1}$."
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Множество всех первообразных функции $f$ называется неопределённым ___.",
+        "hints": [],
+        "solution": "Определение.",
+        "accepted": ["интегралом", "интеграл"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "easy",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: функция и первообразная.",
+        "hints": [],
+        "solution": "Таблица первообразных.",
+        "options": ["$1$", "$2x$", "$\\cos x$", "$e^x$"],
+        "matches": ["$x$", "$x^2$", "$\\sin x$", "$e^x$"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите первообразные функции $f(x) = 2x$.",
+        "hints": [],
+        "solution": "Отличаются на постоянную.",
+        "options": ["$x^2$", "$x^2 + 5$", "$x^2 - 3$", "$2x^2$", "$x^2 + x$"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "easy",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите шаги проверки, что $F$ — первообразная для $f$.",
+        "hints": [],
+        "solution": "Проверка дифференцированием.",
+        "options": ["найти $F'(x)$", "упростить результат", "сравнить с $f(x)$", "сделать вывод"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [-1, 0, 1, 2]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "plot",
+        "x": [-3, 3],
+        "y": [-4, 8],
+        "functions": [
+          {
+            "expr": "x^2 + c + 2"
+          },
+          {
+            "expr": "x^2 + c"
+          },
+          {
+            "expr": "x^2 + c - 2"
+          }
+        ],
+        "points": [
+          {
+            "x": 0,
+            "y": "c",
+            "label": "A"
+          }
+        ],
+        "axes": {
+          "x": "x",
+          "y": "y"
+        }
+      },
+      "answer": "c",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "По рисунку: графики трёх первообразных функции $f(x) = 2x$. Найдите $C$ для первообразной $x^2 + C$, проходящей через точку $A$.",
+        "hints": [],
+        "solution": "В точке $x = 0$ значение равно $C$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [3, -2, 7]
+        }
+      ],
+      "constraints": [],
+      "answer": "c",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите $C$, если первообразная $F(x) = x^2 + C$ проходит через точку $(0; {{c}})$.",
+        "hints": [],
+        "solution": "$F(0) = C$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "easy",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "x^4",
+      "variables": ["x"],
+      "range": [1, 5]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите первообразную функции $f(x) = 4x^3$, равную 0 при $x = 0$.",
+        "hints": [],
+        "solution": "$(x^4)' = 4x^3$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [5, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "b - a^2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите $C$, если первообразная $F(x) = x^2 + C$ функции $f(x) = 2x$ проходит через точку $({{a}}; {{b}})$.",
+        "hints": [],
+        "solution": "$b = a^2 + C$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [1, 4, -2]
+        }
+      ],
+      "constraints": [],
+      "answer": "x^3 + c",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите $F({{x}})$, если $F$ — первообразная $f(x) = 3x^2$ и $F(0) = {{c}}$.",
+        "hints": [],
+        "solution": "$F(x) = x^3 + {{c}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 5]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [1, 4]
+        }
+      ],
+      "constraints": [],
+      "answer": "a / 2 + b",
+      "tolerance": {},
+      "decimals": 1
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите $F(1)$, если $F$ — первообразная $f(x) = {{a}}x + {{b}}$ и $F(0) = 0$ (до десятых).",
+        "hints": [],
+        "solution": "$F(x) = \\dfrac{ {{a}} }{2}x^2 + {{b}}x$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите $F(\\pi)$, если $F$ — первообразная $f(x) = \\sin x$ и $F(0) = 0$.",
+        "hints": [],
+        "solution": "$F(x) = 1 - \\cos x$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 4, 6]
+        },
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [2, 3, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "a * t^2 / 2",
+      "tolerance": {},
+      "unit": "м"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Скорость точки $v(t) = {{a}}t$ м/с, $x(0) = 0$. Найдите координату при $t = {{t}}$ с.",
+        "hints": [],
+        "solution": "Координата — первообразная скорости: $x = \\dfrac{ {{a}} t^2}{2}$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Первообразная для $f(x) = \\dfrac{1}{x}$ при $x > 0$:",
+        "hints": [],
+        "solution": "$(\\ln x)' = \\dfrac{1}{x}$.",
+        "options": ["$\\ln x$", "$-\\dfrac{1}{x^2}$", "$\\dfrac{1}{x^2}$", "$e^x$"]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Первообразная для $f(x) = \\dfrac{1}{\\cos^2 x}$:",
+        "hints": [],
+        "solution": "Таблица.",
+        "options": [
+          "$\\operatorname{tg} x$",
+          "$\\operatorname{ctg} x$",
+          "$\\sin x$",
+          "$-\\operatorname{tg} x$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Первообразная для $f(x) = e^{3x}$:",
+        "hints": [],
+        "solution": "Делим на коэффициент при $x$.",
+        "options": ["$\\dfrac{e^{3x}}{3}$", "$3e^{3x}$", "$e^{3x}$", "$\\dfrac{e^{x}}{3}$"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные равенства.",
+        "hints": [],
+        "solution": "Таблица интегралов.",
+        "options": [
+          "$\\displaystyle\\int x^2\\,dx = \\dfrac{x^3}{3} + C$",
+          "$\\displaystyle\\int \\cos x\\,dx = \\sin x + C$",
+          "$\\displaystyle\\int \\dfrac{dx}{x} = \\ln|x| + C$",
+          "$\\displaystyle\\int e^x\\,dx = xe^{x-1} + C$",
+          "$\\displaystyle\\int \\sin x\\,dx = \\cos x + C$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "medium",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: функция и первообразная.",
+        "hints": [],
+        "solution": "Таблица и правило $\\dfrac{1}{k}F(kx + b)$.",
+        "options": ["$x^3$", "$\\dfrac{1}{x^2}$", "$\\sqrt{x}$", "$\\sin 2x$"],
+        "matches": [
+          "$\\dfrac{x^4}{4}$",
+          "$-\\dfrac{1}{x}$",
+          "$\\dfrac{2}{3}x\\sqrt{x}$",
+          "$-\\dfrac{\\cos 2x}{2}$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "medium",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию значения $F(2)$, где $F(0) = 0$ и $F$ — первообразная функции:",
+        "hints": [],
+        "solution": "$1 < 2 < \\dfrac{8}{3} < 4$.",
+        "options": ["$f(x) = \\dfrac{1}{2}$", "$f(x) = x$", "$f(x) = x^2$", "$f(x) = x^3$"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "medium",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Если $F$ — первообразная для $f(x)$, то для $f(kx + b)$ первообразная равна $\\dfrac{1}{k}F(kx + ___)$ (впишите букву).",
+        "hints": [],
+        "solution": "Правило для линейного аргумента.",
+        "accepted": ["b"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [-1, 1, 2]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [-1, 0, 1]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "plot",
+        "x": [-3, 3],
+        "y": [-5, 5],
+        "functions": [
+          {
+            "expr": "x^3 / 3 + c"
+          }
+        ],
+        "points": [
+          {
+            "x": "p",
+            "y": "p^3 / 3 + c",
+            "label": "M"
+          }
+        ],
+        "axes": {
+          "x": "x",
+          "y": "y"
+        }
+      },
+      "answer": "c",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "На рисунке — график первообразной $F(x) = \\dfrac{x^3}{3} + C$ функции $f(x) = x^2$. Найдите $F(0)$.",
+        "hints": [],
+        "solution": "$F(0) = C$; на рисунке это пересечение с осью $Oy$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [10, 12, 4]
+        }
+      ],
+      "constraints": [],
+      "answer": "b - 9",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите $C$, если первообразная $F(x) = \\dfrac{x^3}{3} + C$ проходит через точку $(3; {{b}})$.",
+        "hints": [],
+        "solution": "$b = 9 + C$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "medium",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "2 * x^3 - 2 * x^2",
+      "variables": ["x"],
+      "range": [1, 5]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите первообразную $f(x) = 6x^2 - 4x$, равную 0 при $x = 0$.",
+        "hints": [],
+        "solution": "Почленно."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [0, 1, 2]
+        }
+      ],
+      "constraints": [],
+      "answer": "e - 1 + c",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите $F(1)$, если $F$ — первообразная $f(x) = e^{x}$ и $F(0) = {{c}}$ (до сотых).",
+        "hints": [],
+        "solution": "$F(x) = e^x + {{c}} - 1$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 3, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "k",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите $F(e)$, если $F$ — первообразная $f(x) = \\dfrac{ {{k}} }{x}$ при $x > 0$ и $F(1) = 0$.",
+        "hints": [],
+        "solution": "$F(x) = {{k}}\\ln x$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [1, 3, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "sin(k * pi / 2) / k",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите $F\\left(\\dfrac{\\pi}{2}\\right)$, если $F$ — первообразная $f(x) = \\cos {{k}}x$ и $F(0) = 0$ (до сотых).",
+        "hints": [],
+        "solution": "$F(x) = \\dfrac{\\sin {{k}}x}{ {{k}} }$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        }
+      ],
+      "constraints": [],
+      "answer": "(3^(n + 1) - 1) / (2 * (n + 1))",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите $F(1)$, если $F$ — первообразная $f(x) = (2x + 1)^{ {{n}} }$ и $F(0) = 0$ (до сотых).",
+        "hints": [],
+        "solution": "$F(x) = \\dfrac{(2x + 1)^{n + 1} - 1}{2(n + 1)}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        },
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [1, 5]
+        },
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [2, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "v + a * t",
+      "tolerance": {},
+      "unit": "м/с"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Ускорение тела $a(t) = {{a}}$ м/с², $v(0) = {{v}}$ м/с. Найдите скорость при $t = {{t}}$ с.",
+        "hints": [],
+        "solution": "Скорость — первообразная ускорения."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        }
+      ],
+      "constraints": [],
+      "answer": "t^3 + b * t",
+      "tolerance": {},
+      "unit": "м"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Скорость тела $v(t) = 3t^2 + {{b}}$ м/с, $x(0) = 0$. Найдите координату при $t = {{t}}$ с.",
+        "hints": [],
+        "solution": "$x = t^3 + {{b}}t$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Первообразная для $f(x) = \\dfrac{1}{\\sqrt{x}}$:",
+        "hints": [],
+        "solution": "$(2\\sqrt{x})' = \\dfrac{1}{\\sqrt{x}}$.",
+        "options": [
+          "$2\\sqrt{x}$",
+          "$\\sqrt{x}$",
+          "$-\\dfrac{1}{2x\\sqrt{x}}$",
+          "$\\dfrac{\\sqrt{x}}{2}$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Первообразная для $f(x) = \\dfrac{1}{2x + 1}$ при $x > -\\dfrac{1}{2}$:",
+        "hints": [],
+        "solution": "Делим на коэффициент 2.",
+        "options": [
+          "$\\dfrac{1}{2}\\ln(2x + 1)$",
+          "$\\ln(2x + 1)$",
+          "$2\\ln(2x + 1)$",
+          "$-\\dfrac{2}{(2x + 1)^2}$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения.",
+        "hints": [],
+        "solution": "Свойства первообразных.",
+        "options": [
+          "Любые две первообразные одной функции отличаются на постоянную",
+          "Первообразная суммы равна сумме первообразных",
+          "Через каждую точку проходит ровно одна первообразная функции, непрерывной на промежутке",
+          "Первообразная произведения равна произведению первообразных",
+          "У функции есть только одна первообразная"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: функция и первообразная.",
+        "hints": [],
+        "solution": "Линейный аргумент.",
+        "options": ["$e^{2x}$", "$\\cos 3x$", "$\\dfrac{1}{x + 2}$", "$(x - 1)^2$"],
+        "matches": [
+          "$\\dfrac{e^{2x}}{2}$",
+          "$\\dfrac{\\sin 3x}{3}$",
+          "$\\ln|x + 2|$",
+          "$\\dfrac{(x - 1)^3}{3}$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию $F(1)$, где $F(0) = 0$:",
+        "hints": [],
+        "solution": "0,25 < 0,5 < 1,72 < 2.",
+        "options": ["$f(x) = x^3$", "$f(x) = x$", "$f(x) = e^x$", "$f(x) = 3x^2 + 1$"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Свойство $\\displaystyle\\int kf(x)\\,dx = k\\int f(x)\\,dx$ означает, что постоянный множитель можно вынести за знак ___.",
+        "hints": [],
+        "solution": "Свойство.",
+        "accepted": ["интеграла"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [-1, 1, 2]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [-1, 0, 1]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "plot",
+        "x": [-3, 3],
+        "y": [-5, 5],
+        "functions": [
+          {
+            "expr": "x^3 / 3 + c"
+          }
+        ],
+        "points": [
+          {
+            "x": "p",
+            "y": "p^3 / 3 + c",
+            "label": "M"
+          }
+        ],
+        "axes": {
+          "x": "x",
+          "y": "y"
+        }
+      },
+      "answer": "p^3 / 3 + c",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "По рисунку график первообразной $F(x) = \\dfrac{x^3}{3} + C$ проходит через точку $M$ с абсциссой {{p}}. Найдите ординату точки $M$ при $C = {{c}}$ (до сотых).",
+        "hints": [],
+        "solution": "Подстановка $x = {{p}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [-1, 0, 1]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "plot",
+        "x": [-3, 3],
+        "y": [-4, 8],
+        "functions": [
+          {
+            "expr": "x^2 + c + 2"
+          },
+          {
+            "expr": "x^2 + c"
+          },
+          {
+            "expr": "x^2 + c - 2"
+          }
+        ],
+        "points": [
+          {
+            "x": 0,
+            "y": "c",
+            "label": "A"
+          }
+        ],
+        "axes": {
+          "x": "x",
+          "y": "y"
+        }
+      },
+      "answer": "4",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "На рисунке — первообразные функции $f(x) = 2x$. Найдите разность значений $C$ у верхней и нижней кривых.",
+        "hints": [],
+        "solution": "Кривые сдвинуты на 2 относительно средней."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "sin(2 * x) / 2",
+      "variables": ["x"],
+      "range": [0.1, 3]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите первообразную $f(x) = \\cos 2x$, равную 0 при $x = 0$.",
+        "hints": [],
+        "solution": "$\\dfrac{1}{2}\\sin 2x$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [3, 6]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [1, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "a * 7 / 3 - b",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите $F(2)$, если $F$ — первообразная $f(x) = {{a}}x^2 - {{b}}$ и график $F$ проходит через точку $(1; 0)$ (до сотых).",
+        "hints": [],
+        "solution": "$F(2) - F(1) = \\dfrac{ {{a}} }{3}(8 - 1) - {{b}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 4, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "k^2 / 4",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите $F(0)$, если $F$ — первообразная $f(x) = 2x - {{k}}$, а наименьшее значение $F$ равно 0.",
+        "hints": [],
+        "solution": "$F = x^2 - {{k}}x + C$, минимум $C - \\dfrac{ {{k}}^2}{4} = 0$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "pi / 2",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите $F(\\pi)$, если $F$ — первообразная $f(x) = \\sin^2 x$ и $F(0) = 0$ (до сотых).",
+        "hints": [],
+        "solution": "$\\sin^2 x = \\dfrac{1 - \\cos 2x}{2}$, $F = \\dfrac{x}{2} - \\dfrac{\\sin 2x}{4}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [10, 15, 20]
+        }
+      ],
+      "constraints": [],
+      "answer": "v - 5",
+      "tolerance": {},
+      "unit": "м"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Тело брошено вверх со скоростью {{v}} м/с, $g = 10$ м/с². Найдите высоту при $t = 1$ с, проинтегрировав скорость.",
+        "hints": [],
+        "solution": "$h = {{v}}t - 5t^2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 4, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "k^2 / 4",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "При каком $C$ графики первообразной $x^2 + C$ функции $2x$ и прямой $y = {{k}}x$ касаются?",
+        "hints": [],
+        "solution": "$x^2 - {{k}}x + C = 0$ имеет один корень."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "(e - 1) / 2",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите $F(1)$, если $F$ — первообразная $f(x) = x e^{x^2}$ и $F(0) = 0$ (до сотых).",
+        "hints": [],
+        "solution": "$F = \\dfrac{e^{x^2} - 1}{2}$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Первообразная для $f(x) = \\dfrac{2x}{x^2 + 1}$:",
+        "hints": [],
+        "solution": "Числитель — производная знаменателя.",
+        "options": [
+          "$\\ln(x^2 + 1)$",
+          "$\\dfrac{1}{x^2 + 1}$",
+          "$2\\ln(x^2 + 1)$",
+          "$\\operatorname{arctg} x$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Первообразная для $f(x) = \\operatorname{tg} x$ на $\\left(-\\dfrac{\\pi}{2}; \\dfrac{\\pi}{2}\\right)$:",
+        "hints": [],
+        "solution": "$\\operatorname{tg} x = \\dfrac{\\sin x}{\\cos x}$.",
+        "options": ["$-\\ln\\cos x$", "$\\ln\\cos x$", "$\\dfrac{1}{\\cos^2 x}$", "$\\ln\\sin x$"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите первообразные функции $f(x) = \\sin 2x$.",
+        "hints": [],
+        "solution": "Все отличаются на постоянную: $\\sin^2 x = \\dfrac{1 - \\cos 2x}{2}$.",
+        "options": [
+          "$-\\dfrac{\\cos 2x}{2}$",
+          "$\\sin^2 x$",
+          "$-\\cos^2 x$",
+          "$\\cos 2x$",
+          "$2\\sin^2 x$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "hard",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: функция и первообразная.",
+        "hints": [],
+        "solution": "Таблица.",
+        "options": [
+          "$\\dfrac{1}{1 + x^2}$",
+          "$\\dfrac{1}{\\sqrt{1 - x^2}}$",
+          "$\\dfrac{1}{\\sin^2 x}$",
+          "$2^x$"
+        ],
+        "matches": [
+          "$\\operatorname{arctg} x$",
+          "$\\arcsin x$",
+          "$-\\operatorname{ctg} x$",
+          "$\\dfrac{2^x}{\\ln 2}$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "hard",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите шаги нахождения закона движения по ускорению.",
+        "hints": [],
+        "solution": "Два интегрирования.",
+        "options": [
+          "проинтегрировать ускорение",
+          "найти постоянную по $v(0)$",
+          "проинтегрировать скорость",
+          "найти постоянную по $x(0)$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "hard",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Первообразная функции $f(x) = 0$ на промежутке — это ___ функция.",
+        "hints": [],
+        "solution": "$F' = 0$.",
+        "accepted": ["постоянная", "постоянная функция", "константа"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [-1, 1, 2]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [-1, 0, 1]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "plot",
+        "x": [-3, 3],
+        "y": [-5, 5],
+        "functions": [
+          {
+            "expr": "x^3 / 3 + c"
+          }
+        ],
+        "points": [
+          {
+            "x": "p",
+            "y": "p^3 / 3 + c",
+            "label": "M"
+          }
+        ],
+        "axes": {
+          "x": "x",
+          "y": "y"
+        }
+      },
+      "answer": "p^3 / 3",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "По рисунку первообразной $F(x) = \\dfrac{x^3}{3} + C$ при $C = {{c}}$ найдите $F({{p}}) - F(0)$ (до сотых).",
+        "hints": [],
+        "solution": "Разность не зависит от $C$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "0",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите $F(2) - F(-2)$ для любой первообразной $F$ функции $f(x) = x^3$.",
+        "hints": [],
+        "solution": "$F(x) = \\dfrac{x^4}{4} + C$ — чётная."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "hard",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "log(x)",
+      "variables": ["x"],
+      "range": [1, 9]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите первообразную $f(x) = \\dfrac{1}{x}$ при $x > 0$, равную 0 при $x = 1$.",
+        "hints": [],
+        "solution": "$\\ln x$."
+      }
+    }
+  }
+]
