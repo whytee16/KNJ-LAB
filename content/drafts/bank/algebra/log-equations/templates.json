@@ -1,0 +1,1321 @@
+[
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [2, 3, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "2^n",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите уравнение $\\log_2 x = {{n}}$.",
+        "hints": [],
+        "solution": "$x = 2^{ {{n}} }$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        }
+      ],
+      "constraints": [],
+      "answer": "3^n",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите уравнение $\\log_3 x = {{n}}$.",
+        "hints": [],
+        "solution": "$x = 3^{ {{n}} }$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        }
+      ],
+      "constraints": [],
+      "answer": "10^n",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите уравнение $\\lg x = {{n}}$.",
+        "hints": [],
+        "solution": "$x = 10^{ {{n}} }$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [1, 3, 5]
+        },
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [2, 3]
+        }
+      ],
+      "constraints": [],
+      "answer": "2^n + a",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите уравнение $\\log_2 (x - {{a}}) = {{n}}$.",
+        "hints": [],
+        "solution": "$x - {{a}} = 2^{ {{n}} }$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 4, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "1 - a",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите уравнение $\\log_5 (x + {{a}}) = 0$.",
+        "hints": [],
+        "solution": "$x + {{a}} = 1$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите неравенство $\\log_2 x > 3$.",
+        "hints": [],
+        "solution": "Основание больше 1, знак сохраняется.",
+        "options": ["$x > 8$", "$x > 6$", "$0 < x < 8$", "$x > 9$"]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите неравенство $\\log_{1/2} x > 2$.",
+        "hints": [],
+        "solution": "Основание меньше 1, знак меняется; $x > 0$.",
+        "options": ["$0 < x < \\dfrac{1}{4}$", "$x > \\dfrac{1}{4}$", "$x > 4$", "$0 < x < 4$"]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите неравенство $\\log_3 x < 0$.",
+        "hints": [],
+        "solution": "С учётом области определения.",
+        "options": ["$0 < x < 1$", "$x < 1$", "$x > 1$", "$x < 0$"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "При решении логарифмических уравнений обязательно проверяют ___ определения.",
+        "hints": [],
+        "solution": "Аргумент логарифма положителен.",
+        "accepted": ["область"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "easy",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: уравнение и корень.",
+        "hints": [],
+        "solution": "По определению.",
+        "options": ["$\\log_2 x = 4$", "$\\log_3 x = -1$", "$\\lg x = 0$", "$\\log_5 x = 2$"],
+        "matches": ["16", "$\\dfrac{1}{3}$", "1", "25"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите числа, при которых определено $\\log_2 (x - 1)$.",
+        "hints": [],
+        "solution": "$x > 1$.",
+        "options": ["$x = 2$", "$x = 5$", "$x = 1{,}5$", "$x = 1$", "$x = 0$"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "easy",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите корни по возрастанию.",
+        "hints": [],
+        "solution": "0,5 < 1 < 4 < 10.",
+        "options": ["$\\log_2 x = -1$", "$\\log_3 x = 0$", "$\\log_2 x = 2$", "$\\lg x = 1$"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        }
+      ],
+      "constraints": [],
+      "answer": "2^n + 1",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите наименьшее целое решение неравенства $\\log_2 x > {{n}}$.",
+        "hints": [],
+        "solution": "$x > 2^{ {{n}} }$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        }
+      ],
+      "constraints": [],
+      "answer": "2^n",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько целых решений у неравенства $\\log_2 x \\le {{n}}$?",
+        "hints": [],
+        "solution": "$0 < x \\le 2^{ {{n}} }$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [3, 4, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "a^2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите уравнение $\\log_{ {{a}} } x = 2$.",
+        "hints": [],
+        "solution": "$x = {{a}}^2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [1, 4]
+        }
+      ],
+      "constraints": [],
+      "answer": "a + b",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите уравнение $\\log_2 (x + {{a}}) = \\log_2 (2x - {{b}})$.",
+        "hints": [],
+        "solution": "$x + {{a}} = 2x - {{b}}$; проверка ОДЗ."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [3, 9]
+        },
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        }
+      ],
+      "constraints": [],
+      "answer": "3^n / k",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите уравнение $\\log_3 x + \\log_3 {{k}} = {{n}}$.",
+        "hints": [],
+        "solution": "$\\log_3 ({{k}}x) = {{n}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 3, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "10 * k",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите уравнение $\\lg x - \\lg {{k}} = 1$.",
+        "hints": [],
+        "solution": "$\\lg \\dfrac{x}{ {{k}} } = 1$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n2",
+          "kind": "choice",
+          "values": [2, 4, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "2^(n2 / 2)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите уравнение $\\log_2 x^2 = {{n2}}$; укажите положительный корень.",
+        "hints": [],
+        "solution": "$x^2 = 2^{ {{n2}} }$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [4, 25, 36]
+        }
+      ],
+      "constraints": [],
+      "answer": "sqrt(v)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите уравнение $\\log_x {{v}} = 2$.",
+        "hints": [],
+        "solution": "$x^2 = {{v}}$, $x > 0$, $x \\ne 1$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [1, 3]
+        },
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [2, 3]
+        }
+      ],
+      "constraints": [],
+      "answer": "2^n",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите длину промежутка решений неравенства $\\log_2 (x - {{a}}) \\le {{n}}$.",
+        "hints": [],
+        "solution": "$0 < x - {{a}} \\le 2^{ {{n}} }$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите неравенство $\\log_{0,5} (x - 1) \\ge -1$.",
+        "hints": [],
+        "solution": "$0 < x - 1 \\le 2$.",
+        "options": ["$1 < x \\le 3$", "$x \\ge 3$", "$x \\le 3$", "$1 < x < 3$"]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите неравенство $\\lg (2x - 4) < 1$.",
+        "hints": [],
+        "solution": "$0 < 2x - 4 < 10$.",
+        "options": ["$2 < x < 7$", "$x < 7$", "$x > 2$", "$x < 5$"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите корни уравнения $\\log_2^2 x - 3\\log_2 x + 2 = 0$.",
+        "hints": [],
+        "solution": "$t = \\log_2 x$: $t = 1$ или $2$.",
+        "options": ["$x = 2$", "$x = 4$", "корней ровно два", "$x = 3$", "$x = 1$"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "medium",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: неравенство и решение.",
+        "hints": [],
+        "solution": "Основание и ОДЗ.",
+        "options": [
+          "$\\log_2 x > 1$",
+          "$\\log_2 x < 1$",
+          "$\\log_{1/2} x > 1$",
+          "$\\log_{1/2} x < 1$"
+        ],
+        "matches": ["$x > 2$", "$0 < x < 2$", "$0 < x < \\dfrac{1}{2}$", "$x > \\dfrac{1}{2}$"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "medium",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите шаги решения логарифмического уравнения.",
+        "hints": [],
+        "solution": "Алгоритм.",
+        "options": [
+          "найти область допустимых значений",
+          "привести к виду $\\log_a f = \\log_a g$",
+          "решить $f(x) = g(x)$",
+          "отобрать корни из ОДЗ"
+        ]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "medium",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "В уравнении $\\lg^2 x - \\lg x - 2 = 0$ удобна замена $t = ___$ (запишите выражение).",
+        "hints": [],
+        "solution": "Сведение к квадратному.",
+        "accepted": ["lg x", "lgx", "\\lg x"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "s",
+          "kind": "choice",
+          "values": [3, 4, 5]
+        },
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [2, 3]
+        }
+      ],
+      "constraints": ["s^2 - 4 * p > 0"],
+      "answer": "3^s",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите произведение корней уравнения $\\log_3^2 x - {{s}}\\log_3 x + {{p}} = 0$.",
+        "hints": [],
+        "solution": "$t_1 + t_2 = {{s}}$, $x_1 x_2 = 3^{t_1 + t_2}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [1, 2, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "8",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько целых решений у неравенства $\\log_3 (x + {{a}}) < 2$?",
+        "hints": [],
+        "solution": "$0 < x + {{a}} < 9$: восемь целых значений $x + {{a}} = 1, \\dots, 8$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "medium",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "2^x",
+      "variables": ["x"],
+      "range": [1, 6]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите относительно $t$ уравнение $\\log_2 t = x$ и запишите $t$ через $x$.",
+        "hints": [],
+        "solution": "По определению логарифма."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 6]
+        },
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [3, 2, 4]
+        }
+      ],
+      "constraints": ["mod(sqrt(a^2 + 4 * 2^n), 1) == 0"],
+      "answer": "(a + sqrt(a^2 + 4 * 2^n)) / 2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите уравнение $\\log_2 x + \\log_2 (x - {{a}}) = {{n}}$.",
+        "hints": [],
+        "solution": "$x(x - {{a}}) = 2^{ {{n}} }$, $x > {{a}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [3, 8, 15, 24]
+        }
+      ],
+      "constraints": [],
+      "answer": "sqrt(c + 1)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите уравнение $\\lg (x + 1) + \\lg (x - 1) = \\lg {{c}}$.",
+        "hints": [],
+        "solution": "$x^2 - 1 = {{c}}$, $x > 1$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        },
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [4, 5, 6]
+        }
+      ],
+      "constraints": ["r^2 - k * r > 0"],
+      "derived": [
+        {
+          "name": "s",
+          "expr": "r^2 - k * r"
+        }
+      ],
+      "answer": "r",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите уравнение $\\log_3 (x^2 - {{s}}) = \\log_3 ({{k}}x)$; укажите корень из ОДЗ.",
+        "hints": [],
+        "solution": "$x^2 - {{k}}x - {{s}} = 0$; отрицательный корень не подходит."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [2, 4, 8]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "c",
+          "expr": "r^2 - r"
+        }
+      ],
+      "answer": "log2(r)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите уравнение $\\log_2 (4^x - {{c}}) = x$.",
+        "hints": [],
+        "solution": "$4^x - {{c}} = 2^x$: $t^2 - t - {{c}} = 0$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "2 + 3 + 4",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите сумму целых решений неравенства $\\log_2 (x - 1) < 2$.",
+        "hints": [],
+        "solution": "$1 < x < 5$: $2, 3, 4$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [1, 2, 4]
+        }
+      ],
+      "constraints": [],
+      "answer": "a + 8",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите наибольшее целое решение неравенства $\\log_{1/3} (x - {{a}}) > -2$.",
+        "hints": [],
+        "solution": "$0 < x - {{a}} < 9$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите неравенство $\\log_2 (x^2 - 3x) \\le 2$.",
+        "hints": [],
+        "solution": "$0 < x^2 - 3x \\le 4$.",
+        "options": ["$[-1; 0) \\cup (3; 4]$", "$[-1; 4]$", "$(0; 3)$", "$(3; 4]$"]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите неравенство $\\log_x 4 > 1$, $x > 1$.",
+        "hints": [],
+        "solution": "$4 > x$.",
+        "options": ["$1 < x < 4$", "$x > 4$", "$x > 1$", "$0 < x < 4$"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите уравнения, имеющие корень $x = 4$.",
+        "hints": [],
+        "solution": "Подстановка.",
+        "options": [
+          "$\\log_2 x = 2$",
+          "$\\log_x 16 = 2$",
+          "$\\lg (x + 6) = 1$",
+          "$\\log_3 (x - 4) = 0$",
+          "$\\log_4 x = 4$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: уравнение и корень.",
+        "hints": [],
+        "solution": "По определению.",
+        "options": [
+          "$\\log_2 (x + 3) = 3$",
+          "$\\log_3 (2x - 1) = 1$",
+          "$\\lg (x^2 + 1) = 1$, $x > 0$",
+          "$\\log_5 (x - 2) = -1$"
+        ],
+        "matches": ["5", "2", "3", "2,2"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите корни по возрастанию.",
+        "hints": [],
+        "solution": "−4 < 1 < 2 < 9.",
+        "options": [
+          "$\\log_2 (x + 5) = 0$",
+          "$\\log_3 (x + 2) = 1$",
+          "$\\lg (x - 1) = 0$",
+          "$\\log_2 (x - 1) = 3$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Неравенство $\\log_a f(x) > \\log_a g(x)$ при $0 < a < 1$ равносильно системе $f(x) ___ g(x)$, $f(x) > 0$ (впишите знак).",
+        "hints": [],
+        "solution": "Убывающая функция.",
+        "accepted": ["<"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [16, 2]
+        }
+      ],
+      "constraints": [],
+      "answer": "2^sqrt(log2(v))",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите уравнение $x^{\\log_2 x} = {{v}}$; укажите больший корень.",
+        "hints": [],
+        "solution": "Логарифмируем: $\\log_2^2 x = \\log_2 {{v}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [3, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "2^(2 * n / 3)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите уравнение $\\log_4 x + \\log_2 x = {{n}}$.",
+        "hints": [],
+        "solution": "$\\dfrac{1}{2}\\log_2 x + \\log_2 x = {{n}}$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "10^(2 * x)",
+      "variables": ["x"],
+      "range": [0, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите относительно $t$ уравнение $\\lg t = 2x$ и запишите $t$ через $x$.",
+        "hints": [],
+        "solution": "$t = 10^{2x}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "1",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите уравнение $\\log_2 (x + 1) + \\log_2 (x + 3) = 3$.",
+        "hints": [],
+        "solution": "$(x + 1)(x + 3) = 8$: $x = 1$ или $-5$; $-5$ не входит в ОДЗ."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [4, 9, 16]
+        }
+      ],
+      "constraints": [],
+      "answer": "sqrt(c)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите уравнение $\\log_x (2x^2 - {{c}}) = 2$.",
+        "hints": [],
+        "solution": "$2x^2 - {{c}} = x^2$, $x > 0$, $x \\ne 1$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "1000",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите уравнение $\\lg^2 x - 3\\lg x + 2 = 0$; найдите произведение корней.",
+        "hints": [],
+        "solution": "$\\lg x = 1$ или $2$: $10 \\cdot 100$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "1",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько корней у уравнения $\\log_2 x = 3 - x$?",
+        "hints": [],
+        "solution": "Слева возрастающая, справа убывающая функция; корень $x = 2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "8",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите сумму целых решений неравенства $\\log_{0,5} (x^2 - 4x + 4) \\ge -2$.",
+        "hints": [],
+        "solution": "$0 < (x - 2)^2 \\le 4$: $x \\in [0; 4]$, $x \\ne 2$ — числа 0, 1, 3, 4."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "6",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите наименьшее целое решение неравенства $\\log_2 (x - 1) + \\log_2 (x - 3) > 3$.",
+        "hints": [],
+        "solution": "$(x - 1)(x - 3) > 8$, $x > 3$: $x > 2 + \\sqrt{9} = 5$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите неравенство $\\log_2^2 x - \\log_2 x - 2 \\le 0$.",
+        "hints": [],
+        "solution": "$-1 \\le \\log_2 x \\le 2$.",
+        "options": [
+          "$\\left[\\dfrac{1}{2}; 4\\right]$",
+          "$[-1; 2]$",
+          "$(0; 4]$",
+          "$\\left[\\dfrac{1}{2}; 2\\right]$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите неравенство $\\log_{x} 2 < 0$.",
+        "hints": [],
+        "solution": "Логарифм числа больше 1 отрицателен при основании меньше 1.",
+        "options": ["$0 < x < 1$", "$x > 1$", "$x < 2$", "нет решений"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения о $\\log_{x - 1} (x + 1)$.",
+        "hints": [],
+        "solution": "Основание положительно и не равно 1.",
+        "options": [
+          "определён при $x > 1$, $x \\ne 2$",
+          "при $x = 3$ равен 2",
+          "при $x = 5$ равен $\\log_4 6$",
+          "определён при $x = 2$",
+          "при $x = 3$ равен 1"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "hard",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: уравнение и число корней.",
+        "hints": [],
+        "solution": "Графически.",
+        "options": [
+          "$\\log_2 x = x - 1$",
+          "$\\lg x = -x$",
+          "$(\\log_2 x - 1)(\\log_2 x - 2)(\\log_2 x - 3) = 0$",
+          "$\\ln x = x$"
+        ],
+        "matches": ["2", "1", "3", "0"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "hard",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите корни по возрастанию.",
+        "hints": [],
+        "solution": "3 < 8 < 10 < 16.",
+        "options": [
+          "$\\log_2 (\\log_3 x) = 0$",
+          "$\\log_3 (\\log_2 x) = 1$",
+          "$\\lg \\lg x = 0$",
+          "$\\log_2 \\log_2 x = 2$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "hard",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Уравнение $\\log_a f(x) = \\log_a g(x)$ равносильно $f(x) = g(x)$ при условии $f(x) ___ 0$ (впишите знак).",
+        "hints": [],
+        "solution": "ОДЗ.",
+        "accepted": [">"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [6, 18, 54]
+        }
+      ],
+      "constraints": [],
+      "answer": "log(3 * c / 2) / log(3)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решите уравнение $\\log_3 (3^x - {{c}}) = x - 1$.",
+        "hints": [],
+        "solution": "$3^x - {{c}} = \\dfrac{3^x}{3}$: $3^x = \\dfrac{3 \\cdot {{c}}}{2}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "64",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите $x$, если $\\log_2 \\log_3 \\log_4 x = 0$.",
+        "hints": [],
+        "solution": "$\\log_3 \\log_4 x = 1$, $\\log_4 x = 3$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "hard",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "log2(x)",
+      "variables": ["x"],
+      "range": [1, 9]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Упростите $\\log_2 (x^2) - \\log_2 x$ при $x > 0$, ответ запишите через $\\log_2 x$.",
+        "hints": [],
+        "solution": "$2\\log_2 x - \\log_2 x$."
+      }
+    }
+  }
+]
