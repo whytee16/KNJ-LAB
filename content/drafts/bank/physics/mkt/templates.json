@@ -1,0 +1,1488 @@
+[
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "mr",
+          "kind": "choice",
+          "values": [2, 18, 28, 32, 44]
+        }
+      ],
+      "constraints": [],
+      "answer": "mr",
+      "tolerance": {},
+      "unit": "г/моль"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите молярную массу вещества с относительной молекулярной массой {{mr}}. Ответ в г/моль.",
+        "hints": [],
+        "solution": "$M = M_r \\cdot 10^{-3}$ кг/моль $= M_r$ г/моль."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [9, 36, 54, 90, 180]
+        }
+      ],
+      "constraints": [],
+      "answer": "m / 18",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "моль"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько молей вещества содержится в {{m}} г воды? Молярная масса воды 18 г/моль.",
+        "hints": [],
+        "solution": "$\\nu = m/M$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "nu",
+          "kind": "choice",
+          "values": [0.5, 1, 2, 3, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "nu * 6",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "·10²³"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько молекул в {{nu}} моль вещества? Ответ дайте в единицах $10^{23}$. $N_A = 6 \\cdot 10^{23}$ моль⁻¹.",
+        "hints": [],
+        "solution": "$N = \\nu N_A$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "nu",
+          "kind": "choice",
+          "values": [0.5, 2, 3, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "nu * 32",
+      "tolerance": {},
+      "unit": "г"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите массу {{nu}} моль кислорода $O_2$ (молярная масса 32 г/моль). Ответ в граммах.",
+        "hints": [],
+        "solution": "$m = \\nu M$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [-73, 0, 27, 127, 227]
+        }
+      ],
+      "constraints": [],
+      "answer": "t + 273",
+      "tolerance": {},
+      "unit": "К"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Температура газа {{t}} °C. Найдите абсолютную температуру.",
+        "hints": [],
+        "solution": "$T = t + 273$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Какое явление прямо доказывает тепловое движение молекул?",
+        "hints": [],
+        "solution": "Хаотичное движение частиц, взвешенных в жидкости.",
+        "options": [
+          "Броуновское движение",
+          "Отражение света",
+          "Притяжение магнитов",
+          "Электризация"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Что характеризует температура в МКТ?",
+        "hints": [],
+        "solution": "$\\bar E = \\dfrac32 kT$.",
+        "options": [
+          "Среднюю кинетическую энергию молекул",
+          "Массу молекул",
+          "Число молекул",
+          "Объём газа"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Какая модель газа используется в МКТ?",
+        "hints": [],
+        "solution": "Молекулы — точки, взаимодействуют только при ударах.",
+        "options": [
+          "Идеальный газ",
+          "Твёрдое тело",
+          "Абсолютно упругий стержень",
+          "Несжимаемая жидкость"
+        ]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Температура, при которой прекращается тепловое движение молекул, — абсолютный ___.",
+        "hints": [],
+        "solution": "0 К ≈ −273 °C.",
+        "accepted": ["нуль", "ноль"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "easy",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие между величиной и обозначением.",
+        "hints": [],
+        "solution": "Обозначения МКТ.",
+        "options": [
+          "Количество вещества",
+          "Молярная масса",
+          "Постоянная Авогадро",
+          "Концентрация молекул"
+        ],
+        "matches": ["$\\nu$", "$M$", "$N_A$", "$n$"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите основные положения МКТ.",
+        "hints": [],
+        "solution": "Три положения МКТ.",
+        "options": [
+          "Вещество состоит из частиц",
+          "Частицы непрерывно хаотически движутся",
+          "Частицы взаимодействуют друг с другом",
+          "Частицы неподвижны",
+          "Между частицами нет промежутков"
+        ]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [200, 273, 300, 373, 500]
+        }
+      ],
+      "constraints": [],
+      "answer": "t - 273",
+      "tolerance": {},
+      "unit": "°C"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите температуру по шкале Цельсия, если абсолютная температура {{t}} К.",
+        "hints": [],
+        "solution": "$t = T - 273$."
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "easy",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию молярную массу:",
+        "hints": [],
+        "solution": "2, 4, 18, 28, 44 г/моль.",
+        "options": ["Водород H₂", "Гелий He", "Вода H₂O", "Азот N₂", "Углекислый газ CO₂"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Число молекул в одном моле любого вещества называют постоянной ___.",
+        "hints": [],
+        "solution": "$N_A \\approx 6 \\cdot 10^{23}$ моль⁻¹.",
+        "accepted": ["Авогадро"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "0.018 / 6e23 / 1e-26",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "·10⁻²⁶ кг"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите массу одной молекулы воды в единицах $10^{-26}$ кг. Молярная масса 18 г/моль, $N_A = 6 \\cdot 10^{23}$ моль⁻¹.",
+        "hints": [],
+        "solution": "$m_0 = M/N_A$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [200, 300, 400, 600]
+        }
+      ],
+      "constraints": [],
+      "answer": "1.5 * 1.38e-23 * t / 1e-21",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "·10⁻²¹ Дж"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите среднюю кинетическую энергию поступательного движения молекул газа при {{t}} К. Ответ в единицах $10^{-21}$ Дж. $k = 1{,}38 \\cdot 10^{-23}$ Дж/К.",
+        "hints": [],
+        "solution": "$\\bar E = \\dfrac32 kT$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [1, 2, 2.5, 5]
+        },
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [200, 300, 400]
+        }
+      ],
+      "constraints": [],
+      "answer": "n * 1e25 * 1.38e-23 * t / 1000",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "кПа"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите давление газа при концентрации молекул $n = {{n}} \\cdot 10^{25}$ м⁻³ и температуре {{t}} К. Ответ в кПа. $k = 1{,}38 \\cdot 10^{-23}$ Дж/К.",
+        "hints": [],
+        "solution": "$p = nkT$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "e",
+          "kind": "choice",
+          "values": [3, 6, 9]
+        },
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 / 3 * n * 1e25 * e * 1e-21 / 1000",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "кПа"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Средняя кинетическая энергия молекул газа {{e}} $\\cdot 10^{-21}$ Дж, концентрация {{n}} $\\cdot 10^{25}$ м⁻³. Найдите давление в кПа.",
+        "hints": [],
+        "solution": "Основное уравнение МКТ: $p = \\dfrac23 n\\bar E$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [11, 22, 44, 88]
+        }
+      ],
+      "constraints": [],
+      "answer": "m / 44 * 6",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "·10²³"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько молекул содержится в {{m}} г углекислого газа (44 г/моль)? Ответ в единицах $10^{23}$. $N_A = 6 \\cdot 10^{23}$ моль⁻¹.",
+        "hints": [],
+        "solution": "$N = \\dfrac{m}{M}N_A$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "t1",
+          "kind": "choice",
+          "values": [-73, 27]
+        },
+        {
+          "name": "t2",
+          "kind": "choice",
+          "values": [127, 327, 527]
+        }
+      ],
+      "constraints": [],
+      "answer": "(t2 + 273) / (t1 + 273)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Во сколько раз увеличится средняя кинетическая энергия молекул при нагревании газа от {{t1}} °C до {{t2}} °C?",
+        "hints": [],
+        "solution": "$\\bar E \\sim T$ (абсолютная!)."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [100, 150, 300]
+        },
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [400, 500, 600]
+        }
+      ],
+      "constraints": [],
+      "answer": "3 * p * 1000 / v^2",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "кг/м³"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите плотность газа, если давление {{p}} кПа, а средняя квадратичная скорость молекул {{v}} м/с.",
+        "hints": [],
+        "solution": "$p = \\dfrac13\\rho\\bar{v^2}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [50, 100, 200]
+        },
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [250, 300, 400]
+        }
+      ],
+      "constraints": [],
+      "answer": "p * 1000 / (1.38e-23 * t) / 1e25",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "·10²⁵ м⁻³"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите концентрацию молекул в единицах $10^{25}$ м⁻³, если давление {{p}} кПа, температура {{t}} К. $k = 1{,}38 \\cdot 10^{-23}$ Дж/К.",
+        "hints": [],
+        "solution": "$n = p/(kT)$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Как изменится давление идеального газа, если концентрация молекул увеличится вдвое, а температура не изменится?",
+        "hints": [],
+        "solution": "$p = nkT$.",
+        "options": ["Увеличится вдвое", "Уменьшится вдвое", "Не изменится", "Увеличится в 4 раза"]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Как изменится средняя квадратичная скорость молекул при увеличении абсолютной температуры в 4 раза?",
+        "hints": [],
+        "solution": "$v \\sim \\sqrt T$.",
+        "options": [
+          "Увеличится в 2 раза",
+          "Увеличится в 4 раза",
+          "Увеличится в 16 раз",
+          "Не изменится"
+        ]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения для идеального газа при одинаковой температуре.",
+        "hints": [],
+        "solution": "$\\bar E = \\frac32 kT$ одинакова, $v = \\sqrt{3kT/m_0}$.",
+        "options": [
+          "Средние кинетические энергии молекул разных газов равны",
+          "Более лёгкие молекулы движутся быстрее",
+          "Давление пропорционально концентрации",
+          "Тяжёлые молекулы имеют большую энергию",
+          "Скорости молекул всех газов одинаковы"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "medium",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие между формулой и её смыслом.",
+        "hints": [],
+        "solution": "Формулы МКТ.",
+        "options": [
+          "$p = \\dfrac23 n\\bar E$",
+          "$\\bar E = \\dfrac32 kT$",
+          "$p = nkT$",
+          "$\\nu = N/N_A$"
+        ],
+        "matches": [
+          "Основное уравнение МКТ",
+          "Связь энергии и температуры",
+          "Давление через концентрацию и температуру",
+          "Количество вещества"
+        ]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "medium",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите газы по возрастанию средней квадратичной скорости молекул при одинаковой температуре:",
+        "hints": [],
+        "solution": "$v \\sim 1/\\sqrt M$: 44, 32, 28, 4, 2 г/моль.",
+        "options": ["Углекислый газ", "Кислород", "Азот", "Гелий", "Водород"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "medium",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Постоянная $k = 1{,}38 \\cdot 10^{-23}$ Дж/К называется постоянной ___.",
+        "hints": [],
+        "solution": "Связывает энергию и температуру.",
+        "accepted": ["Больцмана"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "mm",
+          "kind": "choice",
+          "values": [2, 4, 28, 32]
+        },
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [300, 400]
+        }
+      ],
+      "constraints": [],
+      "answer": "sqrt(3 * 8.31 * t / (mm / 1000))",
+      "tolerance": {},
+      "decimals": 0,
+      "unit": "м/с"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите среднюю квадратичную скорость молекул газа с молярной массой {{mm}} г/моль при {{t}} К. $R = 8{,}31$ Дж/(моль·К).",
+        "hints": [],
+        "solution": "$v = \\sqrt{\\dfrac{3RT}{M}}$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "medium",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "n * k * t",
+      "variables": ["n", "k", "t"],
+      "range": [1, 10]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите давление газа через концентрацию $n$, постоянную Больцмана $k$ и температуру $t$.",
+        "hints": [],
+        "solution": "$p = nkT$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "4",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Во сколько раз средняя квадратичная скорость молекул водорода больше, чем кислорода, при одной температуре?",
+        "hints": [],
+        "solution": "$v \\sim 1/\\sqrt M$: $\\sqrt{32/2} = 4$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [400, 500, 600]
+        }
+      ],
+      "constraints": [],
+      "answer": "v^2 * 0.028 / (3 * 8.31)",
+      "tolerance": {},
+      "decimals": 0,
+      "unit": "К"
+    },
+    "texts": {
+      "ru": {
+        "statement": "При какой температуре (К) средняя квадратичная скорость молекул азота (28 г/моль) равна {{v}} м/с? $R = 8{,}31$ Дж/(моль·К).",
+        "hints": [],
+        "solution": "$T = \\dfrac{Mv^2}{3R}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [1, 2, 10]
+        },
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [100, 200]
+        }
+      ],
+      "constraints": [],
+      "answer": "1.5 * p * 1000 * v / 1000",
+      "tolerance": {},
+      "unit": "Дж"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Газ занимает объём {{v}} л при давлении {{p}} кПа. Найдите суммарную кинетическую энергию поступательного движения его молекул.",
+        "hints": [],
+        "solution": "$E = N\\bar E = \\dfrac32 pV$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [1, 10]
+        },
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [100, 50]
+        },
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [273, 300]
+        }
+      ],
+      "constraints": [],
+      "answer": "p * 1000 * v * 1e-6 / (1.38e-23 * t) / 1e19",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "·10¹⁹"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько молекул находится в {{v}} см³ газа при давлении {{p}} кПа и температуре {{t}} К? Ответ в единицах $10^{19}$. $k = 1{,}38 \\cdot 10^{-23}$ Дж/К.",
+        "hints": [],
+        "solution": "$N = nV = \\dfrac{pV}{kT}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 3]
+        },
+        {
+          "name": "q",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        }
+      ],
+      "constraints": [],
+      "answer": "k^2 / q",
+      "tolerance": {},
+      "decimals": 3
+    },
+    "texts": {
+      "ru": {
+        "statement": "Во сколько раз изменится давление газа, если среднюю квадратичную скорость молекул увеличить в {{k}} раза, а концентрацию уменьшить в {{q}} раза?",
+        "hints": [],
+        "solution": "$p = \\dfrac13 nm_0\\bar{v^2}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [1, 8, 27, 125]
+        }
+      ],
+      "constraints": [],
+      "answer": "(1 / (n * 1e24))^(1/3) * 1e9",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "нм"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите среднее расстояние между молекулами газа при концентрации $n = {{n}} \\cdot 10^{24}$ м⁻³. Ответ в нанометрах.",
+        "hints": [],
+        "solution": "На одну молекулу объём $1/n$, расстояние $\\sqrt[3]{1/n}$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "В двух сосудах водород и кислород при одинаковых температуре и давлении. Где больше концентрация молекул?",
+        "hints": [],
+        "solution": "$n = p/(kT)$.",
+        "options": [
+          "Одинаково",
+          "В сосуде с водородом",
+          "В сосуде с кислородом",
+          "Зависит от объёма"
+        ]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Температуру газа увеличили от 300 К до 1200 К при постоянной концентрации. Выберите верные утверждения.",
+        "hints": [],
+        "solution": "$\\bar E \\sim T$, $v \\sim \\sqrt T$, $p = nkT$.",
+        "options": [
+          "Средняя кинетическая энергия выросла в 4 раза",
+          "Средняя квадратичная скорость выросла в 2 раза",
+          "Давление выросло в 4 раза",
+          "Скорость выросла в 4 раза",
+          "Давление не изменилось"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Газ при 300 К. Установите соответствие: новая температура → во сколько раз выросла средняя квадратичная скорость.",
+        "hints": [],
+        "solution": "$v \\sim \\sqrt T$.",
+        "options": ["1200 К", "2700 К", "4800 К", "300 К"],
+        "matches": ["2", "3", "4", "1"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию число молекул в 1 г вещества:",
+        "hints": [],
+        "solution": "$N = \\dfrac{m}{M}N_A$.",
+        "options": ["CO₂ (44 г/моль)", "N₂ (28 г/моль)", "H₂O (18 г/моль)", "He (4 г/моль)"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Средняя кинетическая энергия молекул идеального газа прямо пропорциональна его ___ температуре.",
+        "hints": [],
+        "solution": "Температура по Кельвину.",
+        "accepted": ["абсолютной"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [100, 200, 500]
+        },
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [273, 300, 400]
+        }
+      ],
+      "constraints": [],
+      "answer": "p * 1000 * 0.028 / (8.31 * t)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "кг/м³"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите плотность азота (28 г/моль) при давлении {{p}} кПа и температуре {{t}} К. $R = 8{,}31$ Дж/(моль·К).",
+        "hints": [],
+        "solution": "$\\rho = \\dfrac{pM}{RT}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [450, 500, 600]
+        },
+        {
+          "name": "rho",
+          "kind": "choice",
+          "values": [1.2, 1.5, 2]
+        }
+      ],
+      "constraints": [],
+      "answer": "rho * v^2 / 3 / 1000",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "кПа"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Средняя квадратичная скорость молекул газа {{v}} м/с, плотность {{rho}} кг/м³. Найдите давление в кПа.",
+        "hints": [],
+        "solution": "$p = \\dfrac13\\rho v^2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        },
+        {
+          "name": "s",
+          "kind": "choice",
+          "values": [0.5, 1, 2]
+        }
+      ],
+      "constraints": [],
+      "answer": "v * 1e-9 / s * 1e9",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "нм"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Капля масла объёмом {{v}} мм³ растеклась по воде пятном площадью {{s}} м². Найдите размер молекулы масла (толщину слоя в одну молекулу) в нанометрах.",
+        "hints": [],
+        "solution": "$d = V/S$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "sqrt(3 * r * t / m)",
+      "variables": ["r", "t", "m"],
+      "range": [1, 10]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите среднюю квадратичную скорость молекул через температуру $t$, молярную массу $m$ и газовую постоянную $r$.",
+        "hints": [],
+        "solution": "$v = \\sqrt{3RT/M}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m1",
+          "kind": "choice",
+          "values": [2, 4, 8]
+        },
+        {
+          "name": "m2",
+          "kind": "choice",
+          "values": [20, 40, 80]
+        }
+      ],
+      "constraints": [],
+      "answer": "(m1 / 4) / (m2 / 40)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Смесь {{m1}} г гелия (4 г/моль) и {{m2}} г аргона (40 г/моль). Найдите отношение числа атомов гелия к числу атомов аргона.",
+        "hints": [],
+        "solution": "$N_1/N_2 = \\dfrac{m_1/M_1}{m_2/M_2}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m1",
+          "kind": "choice",
+          "values": [28, 56, 84]
+        },
+        {
+          "name": "m2",
+          "kind": "choice",
+          "values": [32, 64]
+        }
+      ],
+      "constraints": [],
+      "answer": "(m1 + m2) / (m1 / 28 + m2 / 32)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "г/моль"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите среднюю молярную массу смеси {{m1}} г азота (28 г/моль) и {{m2}} г кислорода (32 г/моль). Ответ в г/моль.",
+        "hints": [],
+        "solution": "$M = \\dfrac{m_1 + m_2}{\\nu_1 + \\nu_2}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "v1",
+          "kind": "choice",
+          "values": [400, 500]
+        },
+        {
+          "name": "v2",
+          "kind": "choice",
+          "values": [600, 800, 1000]
+        },
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [200, 300]
+        }
+      ],
+      "constraints": [],
+      "answer": "t * (v2 / v1)^2",
+      "tolerance": {},
+      "decimals": 0,
+      "unit": "К"
+    },
+    "texts": {
+      "ru": {
+        "statement": "При нагревании газа средняя квадратичная скорость молекул выросла с {{v1}} до {{v2}} м/с. Начальная температура {{t}} К. Найдите конечную температуру.",
+        "hints": [],
+        "solution": "$T \\sim v^2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [1, 2, 5]
+        },
+        {
+          "name": "nn",
+          "kind": "choice",
+          "values": [2, 5, 10]
+        },
+        {
+          "name": "e",
+          "kind": "choice",
+          "values": [6, 9]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 / 3 * nn * 1e22 / (v / 1000) * e * 1e-21 / 1000",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "кПа"
+    },
+    "texts": {
+      "ru": {
+        "statement": "В сосуде объёмом {{v}} л находится {{nn}} $\\cdot 10^{22}$ молекул газа. Средняя кинетическая энергия молекулы {{e}} $\\cdot 10^{-21}$ Дж. Найдите давление в кПа.",
+        "hints": [],
+        "solution": "$p = \\dfrac23\\dfrac NV\\bar E$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "8",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Во сколько раз масса молекулы кислорода (32 г/моль) больше массы атома гелия (4 г/моль)?",
+        "hints": [],
+        "solution": "$m_0 = M/N_A$, отношение равно отношению молярных масс."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [9, 18, 36, 54]
+        }
+      ],
+      "constraints": [],
+      "answer": "3 * m / 18 * 6",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "·10²³"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько атомов содержится в {{m}} г воды (18 г/моль)? Ответ в единицах $10^{23}$. $N_A = 6 \\cdot 10^{23}$ моль⁻¹.",
+        "hints": [],
+        "solution": "В молекуле H₂O три атома: $N = 3\\dfrac{m}{M}N_A$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [100, 101.3, 200]
+        },
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [273, 300]
+        }
+      ],
+      "constraints": [],
+      "answer": "8.31 * t / (p * 1000) * 1000",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "л"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Какой объём занимает 1 моль идеального газа при давлении {{p}} кПа и температуре {{t}} К? Ответ в литрах. $R = 8{,}31$ Дж/(моль·К).",
+        "hints": [],
+        "solution": "$V = \\dfrac{RT}{p}$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Средние квадратичные скорости молекул двух газов при одной температуре отличаются в 4 раза. Во сколько раз отличаются их молярные массы?",
+        "hints": [],
+        "solution": "$v \\sim 1/\\sqrt M$.",
+        "options": ["В 16 раз", "В 4 раза", "В 2 раза", "В 8 раз"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения о модели идеального газа.",
+        "hints": [],
+        "solution": "Модель хороша для разреженных газов.",
+        "options": [
+          "Размеры молекул много меньше расстояний между ними",
+          "Молекулы взаимодействуют только при соударениях",
+          "Удары молекул о стенки упругие",
+          "Молекулы сильно притягиваются",
+          "Модель годится при любых плотностях"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "hard",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: величина → во сколько раз она изменится, если абсолютную температуру газа увеличить в 4 раза, а концентрацию молекул — в 2 раза.",
+        "hints": [],
+        "solution": "$\\bar E \\sim T$, $v \\sim \\sqrt T$, $p = nkT$.",
+        "options": [
+          "Средняя кинетическая энергия",
+          "Средняя квадратичная скорость",
+          "Давление",
+          "Масса молекулы"
+        ],
+        "matches": ["В 4 раза", "В 2 раза", "В 8 раз", "Не изменится"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "hard",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию число молекул в 1 м³ газа:",
+        "hints": [],
+        "solution": "$n = p/(kT)$ ∝ $p/T$: 250, 333, 500, 1000.",
+        "options": [
+          "p = 100 кПа, T = 400 К",
+          "p = 100 кПа, T = 300 К",
+          "p = 200 кПа, T = 400 К",
+          "p = 200 кПа, T = 200 К"
+        ]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "hard",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Произведение постоянной Больцмана на постоянную Авогадро равно универсальной ___ постоянной.",
+        "hints": [],
+        "solution": "$R = kN_A \\approx 8{,}31$ Дж/(моль·К).",
+        "accepted": ["газовой"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [4, 5, 6]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [3, 4, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "1e5 * a * b * 3 / (1.38e-23 * 273) / 1e27",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "·10²⁷"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите число молекул воздуха в комнате {{a}} × {{b}} × 3 м при нормальных условиях (100 кПа, 273 К). Ответ в единицах $10^{27}$. $k = 1{,}38 \\cdot 10^{-23}$ Дж/К.",
+        "hints": [],
+        "solution": "$N = \\dfrac{pV}{kT}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [150, 200, 300]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * t",
+      "tolerance": {},
+      "unit": "К"
+    },
+    "texts": {
+      "ru": {
+        "statement": "При какой температуре (К) средняя квадратичная скорость молекул гелия (4 г/моль) равна скорости молекул водорода (2 г/моль) при {{t}} К?",
+        "hints": [],
+        "solution": "$T/M$ одинаково: $T_{He} = T_{H_2} \\cdot 4/2$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "hard",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "p / (k * t)",
+      "variables": ["p", "k", "t"],
+      "range": [1, 10]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите концентрацию молекул газа через давление $p$, температуру $t$ и постоянную Больцмана $k$.",
+        "hints": [],
+        "solution": "$n = p/(kT)$."
+      }
+    }
+  }
+]

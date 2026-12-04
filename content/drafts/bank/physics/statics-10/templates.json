@@ -1,0 +1,1605 @@
+[
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "f",
+          "kind": "choice",
+          "values": [10, 20, 50]
+        },
+        {
+          "name": "l",
+          "kind": "choice",
+          "values": [0.2, 0.5, 2]
+        }
+      ],
+      "constraints": [],
+      "answer": "f * l",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "Н·м"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сила {{f}} Н действует на плече {{l}} м. Найдите момент силы.",
+        "hints": [],
+        "solution": "$M = Fl$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "l1",
+          "kind": "choice",
+          "values": [0.2, 0.3, 0.6]
+        },
+        {
+          "name": "f1",
+          "kind": "choice",
+          "values": [30, 60, 90]
+        },
+        {
+          "name": "l2",
+          "kind": "choice",
+          "values": [0.4, 0.9, 1.2]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "lever",
+        "left": "l1",
+        "right": "l2",
+        "labels": {
+          "left": "l₁",
+          "right": "l₂",
+          "f1": "F₁",
+          "f2": "F₂"
+        }
+      },
+      "answer": "f1 * l1 / l2",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "Н"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Рычаг в равновесии (см. рисунок). На левое плечо {{l1}} м действует сила {{f1}} Н, правое плечо {{l2}} м. Найдите силу на правом плече.",
+        "hints": [],
+        "solution": "Правило моментов: $F_1l_1 = F_2l_2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "f1",
+          "kind": "choice",
+          "values": [10, 20]
+        },
+        {
+          "name": "f2",
+          "kind": "choice",
+          "values": [40, 60, 100]
+        },
+        {
+          "name": "l",
+          "kind": "choice",
+          "values": [5, 10, 20]
+        }
+      ],
+      "constraints": [],
+      "answer": "f2 * l / f1",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "На рычаг действуют силы {{f1}} Н и {{f2}} Н. Плечо большей силы {{l}} см. Найдите плечо меньшей силы в сантиметрах (рычаг в равновесии).",
+        "hints": [],
+        "solution": "$F_1l_1 = F_2l_2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "f",
+          "kind": "choice",
+          "values": [5, 10, 20]
+        }
+      ],
+      "constraints": [],
+      "answer": "0",
+      "tolerance": {},
+      "unit": "Н"
+    },
+    "texts": {
+      "ru": {
+        "statement": "На тело действуют силы {{f}} Н вправо и {{f}} Н влево вдоль одной прямой. Найдите равнодействующую.",
+        "hints": [],
+        "solution": "Силы компенсируют друг друга."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [0.5, 2, 5, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "m * 10",
+      "tolerance": {},
+      "unit": "Н"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Груз массой {{m}} кг висит на вертикальной нити. Найдите силу натяжения нити. $g = 10$ м/с².",
+        "hints": [],
+        "solution": "Равновесие: $T = mg$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Каково первое условие равновесия тела?",
+        "hints": [],
+        "solution": "$\\sum\\vec F = 0$ — нет поступательного ускорения.",
+        "options": [
+          "Сумма сил равна нулю",
+          "Сумма моментов равна нулю",
+          "Скорость равна нулю",
+          "Сила тяжести равна нулю"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Каково второе условие равновесия тела, имеющего ось вращения?",
+        "hints": [],
+        "solution": "$\\sum M = 0$.",
+        "options": [
+          "Сумма моментов сил равна нулю",
+          "Сумма сил равна нулю",
+          "Все силы равны",
+          "Плечи равны"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Что такое плечо силы?",
+        "hints": [],
+        "solution": "Перпендикуляр от оси на линию действия.",
+        "options": [
+          "Кратчайшее расстояние от оси до линии действия силы",
+          "Расстояние от оси до точки приложения",
+          "Длина вектора силы",
+          "Длина рычага"
+        ]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Равновесие, при котором тело, выведенное из него, возвращается обратно, называют ___.",
+        "hints": [],
+        "solution": "Центр тяжести в нижнем положении.",
+        "accepted": ["устойчивым", "устойчивое"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "easy",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие между понятием и его записью.",
+        "hints": [],
+        "solution": "Основные понятия статики.",
+        "options": [
+          "Первое условие равновесия",
+          "Второе условие равновесия",
+          "Момент силы",
+          "Плечо силы"
+        ],
+        "matches": [
+          "$\\sum\\vec F = 0$",
+          "$\\sum M = 0$",
+          "$M = Fd$",
+          "Расстояние от оси до линии действия силы"
+        ]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите примеры рычагов.",
+        "hints": [],
+        "solution": "Рычаг — тело, вращающееся вокруг оси.",
+        "options": ["Ножницы", "Гаечный ключ", "Тачка", "Наклонная плоскость", "Клин"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "l",
+          "kind": "choice",
+          "values": [15, 20, 25, 30]
+        },
+        {
+          "name": "f",
+          "kind": "choice",
+          "values": [50, 100, 200]
+        }
+      ],
+      "constraints": [],
+      "answer": "f * l / 100",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "Н·м"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Человек давит на конец гаечного ключа длиной {{l}} см с силой {{f}} Н перпендикулярно ключу. Найдите момент силы.",
+        "hints": [],
+        "solution": "Плечо — длина ключа в метрах."
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "easy",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите шаги решения задачи на равновесие.",
+        "hints": [],
+        "solution": "Ось удобно выбирать через точку приложения неизвестной силы.",
+        "options": [
+          "Изобразить все силы",
+          "Выбрать ось вращения",
+          "Найти плечи сил",
+          "Записать правило моментов и решить"
+        ]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Единица момента силы в СИ — ньютон-___.",
+        "hints": [],
+        "solution": "$[M] = $ Н·м.",
+        "accepted": ["метр"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [20, 40, 100]
+        }
+      ],
+      "constraints": [],
+      "answer": "m * 10 / 2",
+      "tolerance": {},
+      "unit": "Н"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Однородная балка массой {{m}} кг лежит на двух опорах по концам. Найдите силу давления на каждую опору. $g = 10$ м/с².",
+        "hints": [],
+        "solution": "По симметрии нагрузка делится поровну."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m1",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        },
+        {
+          "name": "m2",
+          "kind": "choice",
+          "values": [2, 4, 6]
+        },
+        {
+          "name": "l",
+          "kind": "choice",
+          "values": [0.6, 1.2, 1.5]
+        }
+      ],
+      "constraints": [],
+      "answer": "l * m2 / (m1 + m2)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "м"
+    },
+    "texts": {
+      "ru": {
+        "statement": "На концах рычага висят грузы {{m1}} кг и {{m2}} кг. Длина рычага {{l}} м. На каком расстоянии от первого груза нужно поставить опору?",
+        "hints": [],
+        "solution": "$m_1x = m_2(l - x)$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "l",
+          "kind": "choice",
+          "values": [4, 5, 6]
+        },
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [20, 40]
+        },
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        },
+        {
+          "name": "mg",
+          "kind": "choice",
+          "values": [50, 100]
+        }
+      ],
+      "constraints": ["a < l"],
+      "answer": "10 * (m * l / 2 + mg * a) / l",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "Н"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Однородная балка длиной {{l}} м и массой {{m}} кг лежит на двух опорах по концам. На расстоянии {{a}} м от левого конца лежит груз {{mg}} кг. Найдите силу давления на правую опору. $g = 10$ м/с².",
+        "hints": [],
+        "solution": "Моменты относительно левой опоры: $N_2l = mg\\dfrac{l}{2} + m_гga$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [1, 2, 5]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "forces",
+        "body": "ball",
+        "surface": "none",
+        "forces": [
+          {
+            "angle": 150,
+            "size": 2,
+            "label": "T₁"
+          },
+          {
+            "angle": 30,
+            "size": 2,
+            "label": "T₂"
+          },
+          {
+            "angle": 270,
+            "size": 2,
+            "label": "mg"
+          }
+        ]
+      },
+      "answer": "m * 10",
+      "tolerance": {},
+      "unit": "Н"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Груз массой {{m}} кг подвешен на двух одинаковых нитях, каждая составляет угол 60° с вертикалью (см. рисунок). Найдите натяжение каждой нити. Считайте $\\cos 60° = 0{,}5$. $g = 10$ м/с².",
+        "hints": [],
+        "solution": "$2T\\cos 60° = mg$, $T = mg$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [1, 2, 5, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "m * 10 / (2 * 0.87)",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "Н"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Груз массой {{m}} кг подвешен на двух нитях, каждая под углом 30° к вертикали. Найдите натяжение нити. Считайте $\\sin 30° = 0{,}5$, $\\cos 30° \\approx 0{,}87$, $\\operatorname{tg} 30° \\approx 0{,}58$. $g = 10$ м/с².",
+        "hints": [],
+        "solution": "$2T\\cos 30° = mg$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [3, 6, 9]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [4, 8, 12]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "forces",
+        "body": "ball",
+        "surface": "none",
+        "forces": [
+          {
+            "angle": 0,
+            "size": 3,
+            "label": "F₁"
+          },
+          {
+            "angle": 90,
+            "size": 4,
+            "label": "F₂"
+          },
+          {
+            "angle": 233,
+            "size": 5,
+            "label": "F₃"
+          }
+        ]
+      },
+      "answer": "sqrt(a^2 + b^2)",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "Н"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Три силы {{a}} Н, {{b}} Н и $F_3$ приложены к одной точке, первые две перпендикулярны (см. рисунок). Тело в равновесии. Найдите $F_3$.",
+        "hints": [],
+        "solution": "$F_3$ уравновешивает сумму первых двух: $\\sqrt{F_1^2 + F_2^2}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "l",
+          "kind": "choice",
+          "values": [1, 1.5, 2]
+        },
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [10, 20, 25]
+        },
+        {
+          "name": "f",
+          "kind": "choice",
+          "values": [600, 1000, 1500]
+        }
+      ],
+      "constraints": [],
+      "answer": "f * (a / 100) / (l - a / 100)",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "Н"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Лом длиной {{l}} м упирается в камень на расстоянии {{a}} см от конца, под которым находится груз. Какую силу нужно приложить к другому концу, чтобы приподнять груз {{f}} Н?",
+        "hints": [],
+        "solution": "Плечи $a$ и $l - a$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Почему ручку двери располагают дальше от петель?",
+        "hints": [],
+        "solution": "$M = Fl$.",
+        "options": [
+          "Увеличивается плечо силы, нужна меньшая сила",
+          "Уменьшается плечо",
+          "Увеличивается масса двери",
+          "Чтобы дверь была устойчивой"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Когда тело, стоящее на опоре, опрокидывается?",
+        "hints": [],
+        "solution": "Условие устойчивости тела на опоре.",
+        "options": [
+          "Когда вертикаль через центр тяжести выходит за площадь опоры",
+          "Когда масса тела велика",
+          "Когда центр тяжести низко",
+          "Никогда"
+        ]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите способы повысить устойчивость тела на опоре.",
+        "hints": [],
+        "solution": "Чем ниже центр тяжести и шире опора, тем устойчивее.",
+        "options": [
+          "Опустить центр тяжести ниже",
+          "Увеличить площадь опоры",
+          "Расставить ноги шире",
+          "Поднять центр тяжести выше",
+          "Уменьшить площадь опоры"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "medium",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Рычаг в равновесии: $F_1 = 20$ Н, $l_1 = 30$ см. Установите соответствие: $l_2$ → $F_2$.",
+        "hints": [],
+        "solution": "$F_2 = F_1l_1/l_2$.",
+        "options": ["10 см", "20 см", "60 см", "15 см"],
+        "matches": ["60 Н", "30 Н", "10 Н", "40 Н"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "medium",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию силу, нужную для откручивания гайки (момент 30 Н·м), при длине ключа:",
+        "hints": [],
+        "solution": "50, 100, 150, 200 Н.",
+        "options": ["60 см", "30 см", "20 см", "15 см"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "medium",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Точка приложения равнодействующей сил тяжести всех частей тела называется центром ___.",
+        "hints": [],
+        "solution": "В однородном поле совпадает с центром масс.",
+        "accepted": ["тяжести"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "l",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        },
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [2, 4, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "m * 10 / 2",
+      "tolerance": {},
+      "unit": "Н"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Однородный стержень длиной {{l}} м и массой {{m}} кг закреплён на оси в одном конце. Какую вертикальную силу нужно приложить к другому концу, чтобы удержать его горизонтально? $g = 10$ м/с².",
+        "hints": [],
+        "solution": "$Fl = mg\\dfrac{l}{2}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "l",
+          "kind": "choice",
+          "values": [0.5, 1, 2]
+        },
+        {
+          "name": "m1",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        },
+        {
+          "name": "m2",
+          "kind": "choice",
+          "values": [1, 3, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "l * m2 / (m1 + m2)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "м"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите центр масс системы: на концах лёгкого стержня длиной {{l}} м закреплены шары {{m1}} кг и {{m2}} кг. Ответ — расстояние от первого шара.",
+        "hints": [],
+        "solution": "$x_c = \\dfrac{m_2l}{m_1 + m_2}$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "medium",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "f * a / b",
+      "variables": ["f", "a", "b"],
+      "range": [1, 10]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите силу $F_2$ для равновесия рычага, если $F_1 = f$, плечи $a$ и $b$.",
+        "hints": [],
+        "solution": "$F_1l_1 = F_2l_2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [2, 5, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "m * 10 / (2 * 0.5)",
+      "tolerance": {},
+      "unit": "Н"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Фонарь массой {{m}} кг подвешен на середине троса, концы которого закреплены на одной высоте. Трос провис так, что каждая половина образует угол 30° с горизонтом. Найдите натяжение троса. Считайте $\\sin 30° = 0{,}5$, $\\cos 30° \\approx 0{,}87$, $\\operatorname{tg} 30° \\approx 0{,}58$. $g = 10$ м/с².",
+        "hints": [],
+        "solution": "$2T\\sin 30° = mg$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [5, 10, 20]
+        }
+      ],
+      "constraints": [],
+      "answer": "m * 10 / 0.5",
+      "tolerance": {},
+      "unit": "Н"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Груз {{m}} кг висит на кронштейне: горизонтальный стержень и наклонный подкос под углом 30° к горизонту. Найдите силу, сжимающую подкос. Считайте $\\sin 30° = 0{,}5$, $\\cos 30° \\approx 0{,}87$, $\\operatorname{tg} 30° \\approx 0{,}58$. $g = 10$ м/с².",
+        "hints": [],
+        "solution": "Вертикаль: $F\\sin 30° = mg$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [5, 10, 20]
+        }
+      ],
+      "constraints": [],
+      "answer": "m * 10 * 0.87 / 0.5",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "Н"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Груз {{m}} кг висит на кронштейне: горизонтальный стержень и наклонный подкос под углом 30° к горизонту. Найдите силу, растягивающую горизонтальный стержень. Считайте $\\sin 30° = 0{,}5$, $\\cos 30° \\approx 0{,}87$, $\\operatorname{tg} 30° \\approx 0{,}58$. $g = 10$ м/с².",
+        "hints": [],
+        "solution": "$T = F\\cos 30° = mg/\\operatorname{tg} 30°$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [20, 50, 100]
+        },
+        {
+          "name": "l",
+          "kind": "choice",
+          "values": [4, 6]
+        },
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [0.5, 1]
+        }
+      ],
+      "constraints": [],
+      "answer": "m * 10 * (l / 2 - a) / (l - a)",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "Н"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Однородная балка массой {{m}} кг и длиной {{l}} м лежит на двух опорах на расстояниях {{a}} м от левого конца и на правом конце. Найдите силу реакции правой опоры. $g = 10$ м/с².",
+        "hints": [],
+        "solution": "Моменты относительно левой опоры: $N_2(l - a) = mg(l/2 - a)$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "l",
+          "kind": "choice",
+          "values": [1, 1.5, 2, 3]
+        }
+      ],
+      "constraints": [],
+      "answer": "l / 2",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "м"
+    },
+    "texts": {
+      "ru": {
+        "statement": "На какую наибольшую длину можно выдвинуть однородную доску длиной {{l}} м за край стола, чтобы она не упала?",
+        "hints": [],
+        "solution": "Центр тяжести должен оставаться над столом."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "l",
+          "kind": "choice",
+          "values": [2, 3]
+        },
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [10, 20]
+        },
+        {
+          "name": "mg",
+          "kind": "choice",
+          "values": [5, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "m * l / (2 * (m + mg))",
+      "tolerance": {},
+      "decimals": 3,
+      "unit": "м"
+    },
+    "texts": {
+      "ru": {
+        "statement": "На доске длиной {{l}} м и массой {{m}} кг, выдвинутой за край стола, на свисающем конце стоит груз {{mg}} кг. На какую наибольшую длину можно выдвинуть доску?",
+        "hints": [],
+        "solution": "Моменты относительно края стола: $m_гx = m(l/2 - x)$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Лестница прислонена к гладкой стене. Какая сила удерживает её от скольжения по полу?",
+        "hints": [],
+        "solution": "Горизонтальную реакцию стены уравновешивает трение о пол.",
+        "options": ["Сила трения о пол", "Реакция стены", "Сила тяжести", "Никакая"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Тело в равновесии под действием трёх непараллельных сил. Выберите верные утверждения.",
+        "hints": [],
+        "solution": "Теорема о трёх силах.",
+        "options": [
+          "Линии действия сил пересекаются в одной точке",
+          "Векторная сумма сил равна нулю",
+          "Из векторов сил можно составить замкнутый треугольник",
+          "Все силы равны по модулю",
+          "Силы направлены одинаково"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Груз 10 кг на двух нитях под одинаковым углом $\\alpha$ к вертикали ($g = 10$ м/с²). Установите соответствие: угол → натяжение каждой нити.",
+        "hints": [],
+        "solution": "$T = \\dfrac{mg}{2\\cos\\alpha}$.",
+        "options": ["0°", "60°", "45° (≈)", "30° (≈)"],
+        "matches": ["50 Н", "100 Н", "≈ 71 Н", "≈ 58 Н"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Груз висит на двух нитях под углом $\\alpha$ к вертикали. Расположите углы по возрастанию натяжения нитей.",
+        "hints": [],
+        "solution": "$T \\sim 1/\\cos\\alpha$.",
+        "options": ["0°", "30°", "60°", "80°"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Если тело находится в равновесии, сумма моментов сил равна нулю относительно ___ оси.",
+        "hints": [],
+        "solution": "Поэтому ось выбирают удобной.",
+        "accepted": ["любой", "произвольной"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [30, 50]
+        },
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [10, 20]
+        },
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [5, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "m * 10 * sqrt(r^2 - (r - h)^2) / (r - h)",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "Н"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Колесо радиусом {{r}} см и массой {{m}} кг нужно поднять на ступеньку высотой {{h}} см горизонтальной силой, приложенной к оси. Найдите минимальную силу. $g = 10$ м/с².",
+        "hints": [],
+        "solution": "Ось вращения — край ступеньки: $F(R - h) = mg\\sqrt{R^2 - (R - h)^2}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "l",
+          "kind": "choice",
+          "values": [4, 6]
+        },
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [60, 80, 100]
+        },
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [0.5, 1]
+        }
+      ],
+      "constraints": [],
+      "answer": "m * 10 * (l / 2) / (l - a)",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "Н"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Два человека несут бревно длиной {{l}} м и массой {{m}} кг. Один держит за конец, другой — на расстоянии {{a}} м от другого конца. Какую силу прикладывает второй? $g = 10$ м/с².",
+        "hints": [],
+        "solution": "Моменты относительно первого: $F_2(l - a) = mg\\dfrac{l}{2}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "l",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        },
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [5, 10]
+        },
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [0.2, 0.5]
+        }
+      ],
+      "constraints": [],
+      "answer": "m * 10 * (l / 2 - a) / (l - a)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "Н"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Стержень длиной {{l}} м и массой {{m}} кг подвешен горизонтально на двух вертикальных нитях: на левом конце и на расстоянии {{a}} м от правого. Найдите натяжение левой нити. $g = 10$ м/с².",
+        "hints": [],
+        "solution": "Моменты относительно правой нити: $T_1(l - a) = mg(l/2 - a)$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "m * g / (2 * c)",
+      "variables": ["m", "g", "c"],
+      "range": [0.2, 1]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите натяжение каждой из двух нитей, на которых висит груз массой $m$, если нити образуют с вертикалью угол с косинусом $c$ (ускорение $g$).",
+        "hints": [],
+        "solution": "$2T\\cos\\alpha = mg$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [10, 20, 30]
+        }
+      ],
+      "constraints": [],
+      "answer": "m * 10 / (2 * 1.73)",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "Н"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Лестница массой {{m}} кг прислонена к гладкой стене под углом 60° к полу. Найдите силу трения о пол. Считайте $\\operatorname{tg} 60° \\approx 1{,}73$. $g = 10$ м/с².",
+        "hints": [],
+        "solution": "Моменты относительно нижнего конца: $N_{ст}L\\sin 60° = mg\\dfrac{L}{2}\\cos 60°$, $F_{тр} = N_{ст}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "1 / (2 * 1.73)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "При каком наименьшем коэффициенте трения о пол лестница, прислонённая к гладкой стене под углом 60° к полу, не соскользнёт? Считайте $\\operatorname{tg} 60° \\approx 1{,}73$.",
+        "hints": [],
+        "solution": "$\\mu \\ge \\dfrac{1}{2\\operatorname{tg}\\alpha}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [10, 20, 50]
+        }
+      ],
+      "constraints": [],
+      "answer": "m * 10 / 2",
+      "tolerance": {},
+      "unit": "Н"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Однородный куб массой {{m}} кг стоит на полу. Какую наименьшую горизонтальную силу нужно приложить к верхнему ребру, чтобы опрокинуть его (куб не скользит)? $g = 10$ м/с².",
+        "hints": [],
+        "solution": "Ось — нижнее ребро: $Fa = mg\\dfrac{a}{2}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [5, 10, 20]
+        }
+      ],
+      "constraints": [],
+      "answer": "m * 10 / (2 * 0.5)",
+      "tolerance": {},
+      "unit": "Н"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Однородный стержень массой {{m}} кг закреплён шарнирно на стене и удерживается горизонтально тросом, привязанным к его концу под углом 30° к стержню. Найдите натяжение троса. Считайте $\\sin 30° = 0{,}5$, $\\cos 30° \\approx 0{,}87$, $\\operatorname{tg} 30° \\approx 0{,}58$. $g = 10$ м/с².",
+        "hints": [],
+        "solution": "Моменты относительно шарнира: $TL\\sin 30° = mg\\dfrac{L}{2}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [6, 12, 18]
+        }
+      ],
+      "constraints": [],
+      "answer": "5 * a / 6",
+      "tolerance": {},
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Пластина в форме буквы «Г» сложена из трёх одинаковых однородных квадратов со стороной {{a}} см: два квадрата в верхнем ряду и один под левым. Найдите расстояние от центра масс пластины до её левого края.",
+        "hints": [],
+        "solution": "Центры квадратов по горизонтали: $a/2$, $3a/2$, $a/2$; $x_c = \\dfrac{a/2 + 3a/2 + a/2}{3} = \\dfrac{5a}{6}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [10, 20]
+        },
+        {
+          "name": "q",
+          "kind": "choice",
+          "values": [5, 10]
+        }
+      ],
+      "constraints": ["q < r"],
+      "answer": "q^2 * (r - q) / (r^2 - q^2)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Однородный диск радиусом {{r}} см, из которого вырезан круг радиусом {{q}} см, касающийся края диска изнутри. На каком расстоянии от центра диска находится центр масс оставшейся части?",
+        "hints": [],
+        "solution": "Метод отрицательных масс: $x_c = \\dfrac{q^2(R - q)}{R^2 - q^2}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [1, 1.5, 2]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [0.5, 1]
+        }
+      ],
+      "constraints": [],
+      "answer": "b / (2 * h)",
+      "tolerance": {},
+      "decimals": 3
+    },
+    "texts": {
+      "ru": {
+        "statement": "Ящик высотой {{h}} м и шириной {{b}} м стоит на полу. При каком наименьшем коэффициенте трения он опрокинется, а не поедет, если тянуть горизонтально за верхнее ребро?",
+        "hints": [],
+        "solution": "Опрокидывание при $F = mg\\dfrac{b}{2h}$; ящик не скользит, если $\\mu mg \\ge F$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Тело подвешено за одну точку и находится в равновесии. Где находится его центр тяжести?",
+        "hints": [],
+        "solution": "Иначе сила тяжести создаёт момент.",
+        "options": [
+          "На вертикали, проходящей через точку подвеса",
+          "В точке подвеса",
+          "Выше точки подвеса",
+          "Где угодно"
+        ]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Лестница опирается на гладкую стену и шероховатый пол. Выберите верные утверждения.",
+        "hints": [],
+        "solution": "$F_{тр} = \\dfrac{mg}{2\\operatorname{tg}\\alpha}$.",
+        "options": [
+          "Реакция стены горизонтальна",
+          "Реакция пола по вертикали равна $mg$",
+          "Чем меньше угол с полом, тем больше нужная сила трения",
+          "Трение не нужно",
+          "Реакция стены вертикальна"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "hard",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Рычаг длиной 1 м, опора посередине. Слева на расстоянии 0,4 м от опоры висит 3 кг. Установите соответствие: груз справа → расстояние от опоры для равновесия.",
+        "hints": [],
+        "solution": "$m_2x = 3 \\cdot 0{,}4$.",
+        "options": ["2 кг", "3 кг", "4 кг", "6 кг"],
+        "matches": ["0,6 м", "0,4 м", "0,3 м", "0,2 м"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "hard",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Лестница у гладкой стены. Расположите углы наклона к полу по убыванию нужного коэффициента трения (сначала наибольший).",
+        "hints": [],
+        "solution": "$\\mu = \\dfrac{1}{2\\operatorname{tg}\\alpha}$ убывает с ростом угла.",
+        "options": ["30°", "45°", "60°", "75°"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "hard",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Если линия действия силы проходит через ось вращения, момент этой силы равен ___.",
+        "hints": [],
+        "solution": "Плечо равно нулю.",
+        "accepted": ["нулю", "0", "ноль"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "l",
+          "kind": "choice",
+          "values": [4, 5, 6]
+        },
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [20, 40]
+        },
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [1.5, 2]
+        },
+        {
+          "name": "mp",
+          "kind": "choice",
+          "values": [60, 80]
+        }
+      ],
+      "constraints": ["mp * a > m * (l / 2 - a)"],
+      "answer": "(mp * a - m * (l / 2 - a)) / (l - a)",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "кг"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Балка длиной {{l}} м и массой {{m}} кг выступает за край крыши на {{a}} м. Какой наименьший груз нужно положить на другой конец балки, чтобы на свисающий конец мог встать человек массой {{mp}} кг?",
+        "hints": [],
+        "solution": "Моменты относительно края крыши: $m_гр(l - a) + m(l/2 - a) = m_чa$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "l",
+          "kind": "choice",
+          "values": [1, 1.5, 2]
+        },
+        {
+          "name": "mu",
+          "kind": "choice",
+          "values": [0.2, 0.25, 0.5]
+        }
+      ],
+      "constraints": [],
+      "answer": "mu * l / (1 + mu)",
+      "tolerance": {},
+      "decimals": 3,
+      "unit": "м"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Однородная цепочка длиной {{l}} м лежит на столе, часть её свисает. Коэффициент трения {{mu}}. Какая наибольшая длина может свисать без соскальзывания?",
+        "hints": [],
+        "solution": "$\\dfrac{x}{l}mg = \\mu\\dfrac{l - x}{l}mg$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "hard",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "n * l / (m + n)",
+      "variables": ["n", "l", "m"],
+      "range": [1, 10]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите расстояние от первого груза до центра масс двух грузов $m$ и $n$, закреплённых на концах лёгкого стержня длиной $l$.",
+        "hints": [],
+        "solution": "$x_c = \\dfrac{m \\cdot 0 + n l}{m + n}$."
+      }
+    }
+  }
+]
