@@ -1,0 +1,1514 @@
+[
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [4, 8, 16, 32]
+        }
+      ],
+      "constraints": [],
+      "answer": "log2(v)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Вычислите $\\log_2 {{v}}$.",
+        "hints": [],
+        "solution": "$2^{?} = {{v}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [3, 9, 27, 81]
+        }
+      ],
+      "constraints": [],
+      "answer": "log(v) / log(3)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Вычислите $\\log_3 {{v}}$.",
+        "hints": [],
+        "solution": "$3^{?} = {{v}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [10, 100, 1000]
+        }
+      ],
+      "constraints": [],
+      "answer": "log10(v)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Вычислите $\\lg {{v}}$.",
+        "hints": [],
+        "solution": "Десятичный логарифм."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 5, 7]
+        }
+      ],
+      "constraints": [],
+      "answer": "0",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Вычислите $\\log_{ {{a}} } 1$.",
+        "hints": [],
+        "solution": "$a^0 = 1$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [3, 6, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "1",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Вычислите $\\log_{ {{a}} } {{a}}$.",
+        "hints": [],
+        "solution": "$a^1 = a$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 5]
+        },
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [7, 11, 13]
+        }
+      ],
+      "constraints": [],
+      "answer": "v",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Вычислите ${{a}}^{\\log_{ {{a}} } {{v}}}$.",
+        "hints": [],
+        "solution": "Основное логарифмическое тождество."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Логарифм $\\log_a b$ — это:",
+        "hints": [],
+        "solution": "Определение.",
+        "options": [
+          "показатель степени, в которую нужно возвести $a$, чтобы получить $b$",
+          "произведение $a$ и $b$",
+          "частное $\\dfrac{b}{a}$",
+          "корень степени $a$ из $b$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Область определения функции $y = \\log_2 x$:",
+        "hints": [],
+        "solution": "Логарифм определён для положительных чисел.",
+        "options": ["$x > 0$", "$x \\ge 0$", "все числа", "$x \\ne 0$"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Логарифм по основанию $e$ называется ___ логарифмом.",
+        "hints": [],
+        "solution": "$\\ln x$.",
+        "accepted": ["натуральным", "натуральный"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "easy",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: логарифм и значение.",
+        "hints": [],
+        "solution": "Определение.",
+        "options": ["$\\log_2 8$", "$\\log_5 \\dfrac{1}{5}$", "$\\lg 100$", "$\\log_7 1$"],
+        "matches": ["3", "−1", "2", "0"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные равенства.",
+        "hints": [],
+        "solution": "Проверьте по определению.",
+        "options": [
+          "$\\log_2 16 = 4$",
+          "$\\log_3 1 = 0$",
+          "$\\lg 0{,}1 = -1$",
+          "$\\log_2 0 = 0$",
+          "$\\log_5 25 = 5$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "easy",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию.",
+        "hints": [],
+        "solution": "−2 < 0 < 1 < 3.",
+        "options": ["$\\log_2 \\dfrac{1}{4}$", "$\\log_3 1$", "$\\log_5 5$", "$\\log_2 8$"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "plot",
+        "x": [-3, 7],
+        "y": [-2.5, 4.5],
+        "functions": [
+          {
+            "expr": "log(x) / log(a)",
+            "label": "y = logₐ x"
+          },
+          {
+            "expr": "a^x",
+            "label": "y = aˣ"
+          },
+          {
+            "expr": "x",
+            "label": "y = x"
+          }
+        ],
+        "points": [
+          {
+            "x": "a",
+            "y": 1,
+            "label": "A"
+          }
+        ],
+        "axes": {
+          "x": "x",
+          "y": "y"
+        }
+      },
+      "answer": "a",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "По рисунку найдите основание $a$ логарифмической функции $y = \\log_a x$ (точка $A$ — где логарифм равен 1).",
+        "hints": [],
+        "solution": "$\\log_a a = 1$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [-2, -1, 1, 2]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "plot",
+        "x": [-3, 7],
+        "y": [-3.5, 3.5],
+        "functions": [
+          {
+            "expr": "log2(x - p)"
+          }
+        ],
+        "axes": {
+          "x": "x",
+          "y": "y"
+        }
+      },
+      "answer": "p",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "По рисунку функции $y = \\log_2(x - p)$ найдите уравнение вертикальной асимптоты $x = c$; запишите $c$.",
+        "hints": [],
+        "solution": "Аргумент логарифма должен быть положителен."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [3, 4, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "2^n",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите $x$, если $\\log_2 x = {{n}}$.",
+        "hints": [],
+        "solution": "$x = 2^{ {{n}} }$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 4, 12]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [3, 18, 9]
+        }
+      ],
+      "constraints": ["mod(log(a * b) / log(6) + 0.0000001, 1) < 0.000001"],
+      "answer": "log(a * b) / log(6)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Вычислите $\\log_6 {{a}} + \\log_6 {{b}}$.",
+        "hints": [],
+        "solution": "Логарифм произведения."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [24, 40, 96]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [3, 5]
+        }
+      ],
+      "constraints": ["mod(log2(a / b) + 0.0000001, 1) < 0.000001"],
+      "answer": "log2(a / b)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Вычислите $\\log_2 {{a}} - \\log_2 {{b}}$.",
+        "hints": [],
+        "solution": "Логарифм частного."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [3, 9]
+        },
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [2, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "n * log(v) / log(3)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Вычислите $\\log_3 {{v}}^{ {{n}} }$.",
+        "hints": [],
+        "solution": "Показатель выносится множителем."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "3",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Вычислите $\\log_{ {{a}}^2} {{a}}^{6}$.",
+        "hints": [],
+        "solution": "$\\log_{a^2} a^6 = \\dfrac{6}{2}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [2, 8, 16]
+        }
+      ],
+      "constraints": [],
+      "answer": "-log2(v)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Вычислите $\\log_{1/2} {{v}}$.",
+        "hints": [],
+        "solution": "$\\log_{1/2} v = -\\log_2 v$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 7]
+        },
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [3, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "v^2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Вычислите ${{a}}^{2\\log_{ {{a}} } {{v}}}$.",
+        "hints": [],
+        "solution": "$\\left(a^{\\log_a v}\\right)^2$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сравните $\\log_2 5$ и $\\log_2 7$:",
+        "hints": [],
+        "solution": "При основании больше 1 логарифм возрастает.",
+        "options": [
+          "$\\log_2 5 < \\log_2 7$",
+          "$\\log_2 5 > \\log_2 7$",
+          "равны",
+          "нельзя сравнить"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сравните $\\log_{0,5} 3$ и $\\log_{0,5} 4$:",
+        "hints": [],
+        "solution": "При основании меньше 1 логарифм убывает.",
+        "options": [
+          "$\\log_{0,5} 3 > \\log_{0,5} 4$",
+          "$\\log_{0,5} 3 < \\log_{0,5} 4$",
+          "равны",
+          "нельзя сравнить"
+        ]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные формулы ($a, b, c > 0$, $a \\ne 1$).",
+        "hints": [],
+        "solution": "Свойства логарифмов.",
+        "options": [
+          "$\\log_a (bc) = \\log_a b + \\log_a c$",
+          "$\\log_a \\dfrac{b}{c} = \\log_a b - \\log_a c$",
+          "$\\log_a b^k = k\\log_a b$",
+          "$\\log_a (b + c) = \\log_a b + \\log_a c$",
+          "$\\log_a b \\cdot \\log_a c = \\log_a (bc)$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "medium",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие.",
+        "hints": [],
+        "solution": "Свойства.",
+        "options": [
+          "$\\log_2 3 + \\log_2 \\dfrac{4}{3}$",
+          "$\\log_3 54 - \\log_3 2$",
+          "$\\log_5 \\sqrt{5}$",
+          "$\\lg 0{,}2 + \\lg 50$"
+        ],
+        "matches": ["2", "3", "0,5", "1"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "medium",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию.",
+        "hints": [],
+        "solution": "−3 < 0,5 < 2 < 5.",
+        "options": ["$\\log_{1/2} 8$", "$\\log_4 2$", "$\\log_9 81$", "$\\log_2 32$"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "medium",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Функция $y = \\log_a x$ обратна к функции $y = ___$ (запишите выражение).",
+        "hints": [],
+        "solution": "Взаимно обратные функции.",
+        "accepted": ["a^x", "aˣ"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [-2, -1, 1, 2]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "plot",
+        "x": [-3, 7],
+        "y": [-3.5, 3.5],
+        "functions": [
+          {
+            "expr": "log2(x - p)"
+          }
+        ],
+        "axes": {
+          "x": "x",
+          "y": "y"
+        }
+      },
+      "answer": "p + 1",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "По рисунку найдите абсциссу точки пересечения графика $y = \\log_2(x - p)$ с осью $Ox$.",
+        "hints": [],
+        "solution": "$x - p = 1$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [9, 16, 49]
+        }
+      ],
+      "constraints": [],
+      "answer": "sqrt(v)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите $x$, если $\\log_x {{v}} = 2$.",
+        "hints": [],
+        "solution": "$x^2 = {{v}}$, $x > 0$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "medium",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "2 + log2(x)",
+      "variables": ["x"],
+      "range": [1, 9]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Упростите $\\log_2 (4x)$ при $x > 0$. Ответ запишите через $\\log_2 x$.",
+        "hints": [],
+        "solution": "$\\log_2 4 + \\log_2 x$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 5]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [7, 11]
+        }
+      ],
+      "constraints": [],
+      "answer": "1",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Вычислите $\\log_{ {{a}} } {{b}} \\cdot \\log_{ {{b}} } {{a}}$.",
+        "hints": [],
+        "solution": "Переход к новому основанию."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [8, 16, 64]
+        },
+        {
+          "name": "w",
+          "kind": "choice",
+          "values": [2, 4]
+        }
+      ],
+      "constraints": [],
+      "answer": "log(v) / log(w)",
+      "tolerance": {},
+      "decimals": 1
+    },
+    "texts": {
+      "ru": {
+        "statement": "Вычислите $\\dfrac{\\log_3 {{v}}}{\\log_3 {{w}}}$.",
+        "hints": [],
+        "solution": "Это $\\log_{ {{w}} } {{v}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [4, 8, 32]
+        }
+      ],
+      "constraints": [],
+      "answer": "log2(v)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Вычислите $\\log_2 3 \\cdot \\log_3 {{v}}$.",
+        "hints": [],
+        "solution": "$\\log_2 3 \\cdot \\dfrac{\\log_2 v}{\\log_2 3}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [4, 8, 16]
+        },
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        }
+      ],
+      "constraints": ["2^n == b"],
+      "answer": "n",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите $\\log_2 {{b}}$, если $\\log_{ {{b}} } 2 = \\dfrac{1}{ {{n}} }$.",
+        "hints": [],
+        "solution": "$\\log_b 2 = \\dfrac{1}{\\log_2 b}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [2, 20]
+        }
+      ],
+      "constraints": [],
+      "answer": "log10(25 * c^2)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Вычислите $\\lg 25 + 2\\lg {{c}}$.",
+        "hints": [],
+        "solution": "$\\lg (25 \\cdot {{c}}^2)$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [57, 340, 7200, 15]
+        }
+      ],
+      "constraints": [],
+      "answer": "floor(log10(v))",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Число $\\lg {{v}}$ лежит между какими соседними целыми? Укажите меньшее.",
+        "hints": [],
+        "solution": "$10^k \\le v < 10^{k+1}$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [
+        {
+          "name": "s",
+          "kind": "choice",
+          "values": [4, 9, 16]
+        }
+      ],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Область определения $y = \\log_3 (x^2 - {{s}})$:",
+        "hints": [],
+        "solution": "$x^2 > {{s}}$.",
+        "options": [
+          "$x < -\\sqrt{ {{s}} }$ или $x > \\sqrt{ {{s}} }$",
+          "$x > \\sqrt{ {{s}} }$",
+          "$-\\sqrt{ {{s}} } < x < \\sqrt{ {{s}} }$",
+          "все числа"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Графики $y = 2^x$ и $y = \\log_2 x$ симметричны относительно:",
+        "hints": [],
+        "solution": "Взаимно обратные функции.",
+        "options": ["прямой $y = x$", "оси $Ox$", "оси $Oy$", "начала координат"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения о $y = \\log_a x$, $a > 1$.",
+        "hints": [],
+        "solution": "Свойства.",
+        "options": [
+          "возрастает",
+          "принимает все действительные значения",
+          "ось $Oy$ — вертикальная асимптота",
+          "ограничена сверху",
+          "определена при $x \\le 0$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: функция и область определения.",
+        "hints": [],
+        "solution": "Аргумент положителен.",
+        "options": ["$\\log_2 (x - 3)$", "$\\log_5 (4 - x)$", "$\\lg |x|$", "$\\ln (x^2 + 1)$"],
+        "matches": ["$x > 3$", "$x < 4$", "$x \\ne 0$", "все числа"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию.",
+        "hints": [],
+        "solution": "0,63 < 1,58 < 2,32 < 3,17.",
+        "options": ["$\\log_3 2$", "$\\log_2 3$", "$\\log_2 5$", "$\\log_2 9$"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Формула $\\log_a b = \\dfrac{\\log_c b}{\\log_c a}$ называется формулой перехода к новому ___.",
+        "hints": [],
+        "solution": "Термин.",
+        "accepted": ["основанию"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3]
+        },
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [9, 27, 81]
+        }
+      ],
+      "constraints": ["mod(log(v) / log(a) + 0.0000001, 1) < 0.000001"],
+      "figure": {
+        "kind": "plot",
+        "x": [-3, 7],
+        "y": [-2.5, 4.5],
+        "functions": [
+          {
+            "expr": "log(x) / log(a)",
+            "label": "y = logₐ x"
+          },
+          {
+            "expr": "a^x",
+            "label": "y = aˣ"
+          },
+          {
+            "expr": "x",
+            "label": "y = x"
+          }
+        ],
+        "points": [
+          {
+            "x": "a",
+            "y": 1,
+            "label": "A"
+          }
+        ],
+        "axes": {
+          "x": "x",
+          "y": "y"
+        }
+      },
+      "answer": "log(v) / log(a)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "По рисунку графиков $y = a^x$ и $y = \\log_a x$ найдите $\\log_a {{v}}$ при показанном $a$.",
+        "hints": [],
+        "solution": "Основание $a$ — абсцисса точки $A$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [2, 4, 8]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * log2(v)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Вычислите $\\log_{\\sqrt{2}} {{v}}$.",
+        "hints": [],
+        "solution": "$\\log_{2^{1/2}} v = 2\\log_2 v$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "2 + log(x)",
+      "variables": ["x"],
+      "range": [1, 9]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Упростите $\\ln (e^2 x)$ при $x > 0$.",
+        "hints": [],
+        "solution": "$\\ln e^2 + \\ln x$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [5, 7]
+        },
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [0.25, 0.5, 2]
+        }
+      ],
+      "constraints": [],
+      "answer": "1 / k",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите $\\log_{ {{a}} } {{b}}$, если $\\log_{ {{b}} } {{a}} = {{k}}$ (до сотых).",
+        "hints": [],
+        "solution": "$\\log_a b = \\dfrac{1}{\\log_b a}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Вычислите $\\log_2 \\log_3 81$.",
+        "hints": [],
+        "solution": "$\\log_3 81 = 4$, $\\log_2 4 = 2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 5]
+        },
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [4, 9, 25]
+        }
+      ],
+      "constraints": [],
+      "answer": "sqrt(v)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Вычислите ${{a}}^{\\log_{ {{a}}^2} {{v}}}$.",
+        "hints": [],
+        "solution": "$\\log_{a^2} v = \\dfrac{1}{2}\\log_a v$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 5]
+        },
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [2, 3]
+        }
+      ],
+      "constraints": [],
+      "answer": "1 + n",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Вычислите $\\log_6 2 + \\log_6 3 + \\log_{ {{a}} } {{a}}^{ {{n}} }$.",
+        "hints": [],
+        "solution": "$\\log_6 6 + {{n}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [10, 20, 50, 100]
+        }
+      ],
+      "constraints": [],
+      "answer": "floor(n * log10(2)) + 1",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько цифр в записи числа $2^{ {{n}} }$, если $\\lg 2 \\approx 0{,}301$?",
+        "hints": [],
+        "solution": "Число цифр $= \\lfloor n\\lg 2\\rfloor + 1$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [5, 7]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [11, 13]
+        },
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [2, 4]
+        }
+      ],
+      "constraints": [],
+      "answer": "n",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Вычислите $\\log_{ {{a}} } {{b}} \\cdot \\log_{ {{b}} } {{c}} \\cdot \\log_{ {{c}} } {{a}}^{ {{n}} }$.",
+        "hints": [],
+        "solution": "Цепочка переходов даёт $\\log_a a^n$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Что больше: $\\log_2 3$ или $\\log_3 2$?",
+        "hints": [],
+        "solution": "Первый больше 1, второй меньше 1.",
+        "options": ["$\\log_2 3$", "$\\log_3 2$", "равны", "нельзя сравнить"]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [3, 5, 6]
+        }
+      ],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Наименьшее значение $y = \\log_2 (x^2 + {{c}})$:",
+        "hints": [],
+        "solution": "Аргумент наименьший при $x = 0$.",
+        "options": ["$\\log_2 {{c}}$", "0", "1", "не существует"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные неравенства.",
+        "hints": [],
+        "solution": "Оцените через степени.",
+        "options": [
+          "$\\log_2 3 > 1{,}5$",
+          "$\\log_3 10 > 2$",
+          "$\\lg 5 < 0{,}7$",
+          "$\\log_5 24 > 2$",
+          "$\\ln 2 > 1$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "hard",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие.",
+        "hints": [],
+        "solution": "Свойства.",
+        "options": [
+          "$\\log_2 \\sqrt[3]{4}$",
+          "$\\log_{1/3} 27$",
+          "$\\log_{\\sqrt{5}} 25$",
+          "$\\ln e^{-2}$"
+        ],
+        "matches": ["$\\dfrac{2}{3}$", "−3", "4", "−2"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "hard",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию.",
+        "hints": [],
+        "solution": "−1,58 < 0,43 < 1,46 < 2,81.",
+        "options": ["$\\log_{0,5} 3$", "$\\log_5 2$", "$\\log_3 5$", "$\\log_2 7$"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "hard",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Если $\\log_a b > 0$ и $a > 1$, то $b ___ 1$ (впишите знак).",
+        "hints": [],
+        "solution": "Возрастание логарифма.",
+        "accepted": [">"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [-2, -1, 1, 2]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "plot",
+        "x": [-3, 7],
+        "y": [-3.5, 3.5],
+        "functions": [
+          {
+            "expr": "log2(x - p)"
+          }
+        ],
+        "axes": {
+          "x": "x",
+          "y": "y"
+        }
+      },
+      "answer": "2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "По рисунку функции $y = \\log_2(x - p)$ найдите ординату графика при $x = p + 4$.",
+        "hints": [],
+        "solution": "$\\log_2 4 = 2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "0.699 / 0.301",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Известно, что $\\lg 2 \\approx 0{,}301$ и $\\lg 5 \\approx 0{,}699$. Найдите $\\log_2 5$ (до сотых).",
+        "hints": [],
+        "solution": "Переход к десятичному основанию: $\\dfrac{\\lg 5}{\\lg 2}$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "hard",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "log(8) / log(x)",
+      "variables": ["x"],
+      "range": [2, 9]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите $\\log_x 8$ через $\\ln$: введите выражение от $x$.",
+        "hints": [],
+        "solution": "Переход к основанию $e$."
+      }
+    }
+  }
+]
