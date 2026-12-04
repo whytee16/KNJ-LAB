@@ -1,0 +1,1467 @@
+[
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 5]
+        },
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [2, 3]
+        }
+      ],
+      "constraints": [],
+      "answer": "a^n",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Вычислите ${{a}}^{ {{n}} }$.",
+        "hints": [],
+        "solution": "Определение степени."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [3, 7, 12]
+        }
+      ],
+      "constraints": [],
+      "answer": "1",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Вычислите ${{a}}^0$.",
+        "hints": [],
+        "solution": "Любое ненулевое число в нулевой степени равно 1."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 4, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "1 / a",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Вычислите ${{a}}^{-1}$ (до сотых).",
+        "hints": [],
+        "solution": "$a^{-1} = \\dfrac{1}{a}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "s",
+          "kind": "choice",
+          "values": [4, 9, 16, 25]
+        }
+      ],
+      "constraints": [],
+      "answer": "sqrt(s)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Вычислите ${{s}}^{1/2}$.",
+        "hints": [],
+        "solution": "$a^{1/2} = \\sqrt{a}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        },
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [2, 3]
+        }
+      ],
+      "constraints": [],
+      "answer": "2^(m + n)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Вычислите $2^{ {{m}} } \\cdot 2^{ {{n}} }$.",
+        "hints": [],
+        "solution": "Показатели складываются."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Область определения показательной функции $y = a^x$:",
+        "hints": [],
+        "solution": "Определена при любом $x$.",
+        "options": ["все числа", "$x > 0$", "$x \\ge 0$", "$x \\ne 0$"]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Множество значений $y = 2^x$:",
+        "hints": [],
+        "solution": "Показательная функция положительна.",
+        "options": ["$(0; +\\infty)$", "$[0; +\\infty)$", "все числа", "$(1; +\\infty)$"]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Через какую точку проходит график любой функции $y = a^x$?",
+        "hints": [],
+        "solution": "$a^0 = 1$.",
+        "options": ["$(0; 1)$", "$(1; 0)$", "$(0; 0)$", "$(1; 1)$"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Функция $y = a^x$ при $a > 1$ ___ на всей прямой.",
+        "hints": [],
+        "solution": "Свойство.",
+        "accepted": ["возрастает"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "easy",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: выражение и значение.",
+        "hints": [],
+        "solution": "Свойства степени.",
+        "options": ["$2^3$", "$3^{-1}$", "$16^{1/2}$", "$5^0$"],
+        "matches": ["8", "$\\dfrac{1}{3}$", "4", "1"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите возрастающие функции.",
+        "hints": [],
+        "solution": "Основание больше 1.",
+        "options": [
+          "$y = 2^x$",
+          "$y = 3^x$",
+          "$y = 10^x$",
+          "$y = 0{,}5^x$",
+          "$y = \\left(\\dfrac{1}{3}\\right)^x$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "easy",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию.",
+        "hints": [],
+        "solution": "0,25 < 1 < 2 < 8.",
+        "options": ["$2^{-2}$", "$2^0$", "$2^1$", "$2^3$"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "plot",
+        "x": [-3, 3],
+        "y": [-1, 9],
+        "functions": [
+          {
+            "expr": "a^x"
+          }
+        ],
+        "points": [
+          {
+            "x": 0,
+            "y": 1
+          },
+          {
+            "x": 1,
+            "y": "a",
+            "label": "A"
+          }
+        ],
+        "axes": {
+          "x": "x",
+          "y": "y"
+        }
+      },
+      "answer": "a",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "По рисунку графика $y = a^x$ найдите основание $a$.",
+        "hints": [],
+        "solution": "$y(1) = a$ — ордината точки $A$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "plot",
+        "x": [-3, 3],
+        "y": [-1, 9],
+        "functions": [
+          {
+            "expr": "a^x"
+          }
+        ],
+        "points": [
+          {
+            "x": 0,
+            "y": 1
+          },
+          {
+            "x": 1,
+            "y": "a",
+            "label": "A"
+          }
+        ],
+        "axes": {
+          "x": "x",
+          "y": "y"
+        }
+      },
+      "answer": "1",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "По рисунку найдите ординату точки пересечения графика $y = a^x$ с осью $Oy$.",
+        "hints": [],
+        "solution": "$a^0 = 1$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "a^2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Вычислите $\\dfrac{ {{a}}^5}{ {{a}}^3}$.",
+        "hints": [],
+        "solution": "Показатели вычитаются."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [8, 27, 64]
+        }
+      ],
+      "constraints": [],
+      "answer": "cbrt(c)^2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Вычислите ${{c}}^{2/3}$.",
+        "hints": [],
+        "solution": "$\\left(\\sqrt[3]{c}\\right)^2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [4, 16, 25]
+        }
+      ],
+      "constraints": [],
+      "answer": "1 / sqrt(c)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Вычислите ${{c}}^{-1/2}$ (до сотых).",
+        "hints": [],
+        "solution": "$\\dfrac{1}{\\sqrt{c}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "a^2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Вычислите $\\left(\\dfrac{1}{ {{a}} }\\right)^{-2}$.",
+        "hints": [],
+        "solution": "$\\left(\\dfrac{1}{a}\\right)^{-2} = a^2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        }
+      ],
+      "constraints": [],
+      "answer": "a^2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Вычислите $\\left({{a}}^{3}\\right)^{2/3}$.",
+        "hints": [],
+        "solution": "Показатели перемножаются."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [3, 7, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "a",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Вычислите $\\dfrac{ {{a}}^{1{,}5} \\cdot {{a}}^{0{,}5}}{ {{a}}}$.",
+        "hints": [],
+        "solution": "$a^{1,5 + 0,5 - 1} = a$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сравните $3^{\\sqrt{2}}$ и $3^{1{,}4}$:",
+        "hints": [],
+        "solution": "$\\sqrt{2} > 1{,}4$, функция возрастает.",
+        "options": [
+          "$3^{\\sqrt{2}} > 3^{1,4}$",
+          "$3^{\\sqrt{2}} < 3^{1,4}$",
+          "равны",
+          "нельзя сравнить"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сравните $0{,}5^{3}$ и $0{,}5^{2}$:",
+        "hints": [],
+        "solution": "При основании меньше 1 функция убывает.",
+        "options": ["$0,5^3 < 0,5^2$", "$0,5^3 > 0,5^2$", "равны", "нельзя сравнить"]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "figure": {
+        "kind": "plot",
+        "x": [-3, 3],
+        "y": [-1, 9],
+        "functions": [
+          {
+            "expr": "2^x",
+            "label": "y = 2ˣ"
+          },
+          {
+            "expr": "0.5^x",
+            "label": "y = (1/2)ˣ"
+          }
+        ],
+        "axes": {
+          "x": "x",
+          "y": "y"
+        }
+      },
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Графики $y = 2^x$ и $y = \\left(\\dfrac{1}{2}\\right)^x$ симметричны относительно:",
+        "hints": [],
+        "solution": "$\\left(\\dfrac{1}{2}\\right)^x = 2^{-x}$.",
+        "options": ["оси $Oy$", "оси $Ox$", "прямой $y = x$", "начала координат"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения о $y = a^x$, $a > 0$, $a \\ne 1$.",
+        "hints": [],
+        "solution": "Свойства.",
+        "options": [
+          "график не пересекает ось $Ox$",
+          "ось $Ox$ — горизонтальная асимптота",
+          "функция монотонна",
+          "функция чётная",
+          "множество значений — все числа"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "medium",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие.",
+        "hints": [],
+        "solution": "Корень и степень.",
+        "options": ["$8^{2/3}$", "$27^{-1/3}$", "$32^{0,2}$", "$100^{1,5}$"],
+        "matches": ["4", "$\\dfrac{1}{3}$", "2", "1000"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "medium",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию.",
+        "hints": [],
+        "solution": "0,25 < 1 < 1,41 < 4.",
+        "options": ["$0{,}5^{2}$", "$1^{5}$", "$2^{0,5}$", "$2^{2}$"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "medium",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "При $0 < a < 1$ функция $y = a^x$ ___ на всей прямой.",
+        "hints": [],
+        "solution": "Свойство.",
+        "accepted": ["убывает"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [-3, -2, -1, 1, 2]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "plot",
+        "x": [-4, 3],
+        "y": [-4, 8],
+        "functions": [
+          {
+            "expr": "2^x + c"
+          }
+        ],
+        "axes": {
+          "x": "x",
+          "y": "y"
+        }
+      },
+      "answer": "c",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "По рисунку графика $y = 2^x + c$ найдите $c$ — уравнение горизонтальной асимптоты $y = c$.",
+        "hints": [],
+        "solution": "Сдвиг вдоль $Oy$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [-3, -2, 1, 2]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "plot",
+        "x": [-4, 3],
+        "y": [-4, 8],
+        "functions": [
+          {
+            "expr": "2^x + c"
+          }
+        ],
+        "axes": {
+          "x": "x",
+          "y": "y"
+        }
+      },
+      "answer": "1 + c",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "По рисунку графика $y = 2^x + c$ найдите ординату точки пересечения с осью $Oy$.",
+        "hints": [],
+        "solution": "$2^0 + c$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "medium",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "x^2",
+      "variables": ["x"],
+      "range": [1, 9]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Упростите $x^{1/2} \\cdot x^{3/2}$.",
+        "hints": [],
+        "solution": "Показатели складываются."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "a^2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Вычислите $\\left({{a}}^{\\sqrt{2}}\\right)^{\\sqrt{2}}$.",
+        "hints": [],
+        "solution": "$\\sqrt{2} \\cdot \\sqrt{2} = 2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 7]
+        }
+      ],
+      "constraints": [],
+      "answer": "a^2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Вычислите $\\dfrac{ {{a}}^{\\sqrt{3} + 1}}{ {{a}}^{\\sqrt{3} - 1}}$.",
+        "hints": [],
+        "solution": "Разность показателей 2."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [2, 3, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "0",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Вычислите $4^{ {{n}}/2} - 8^{ {{n}}/3}$.",
+        "hints": [],
+        "solution": "Оба равны $2^{n}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        }
+      ],
+      "constraints": [],
+      "answer": "2^(-k)",
+      "tolerance": {},
+      "decimals": 3
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите наименьшее значение $y = 2^{x^2 - {{k}}}$ (до сотых).",
+        "hints": [],
+        "solution": "Наименьшее при $x = 0$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        }
+      ],
+      "constraints": [],
+      "answer": "2^k",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите наибольшее значение $y = \\left(\\dfrac{1}{2}\\right)^{x^2 - {{k}}}$.",
+        "hints": [],
+        "solution": "Показатель наименьший при $x = 0$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [2, 5, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "(1 + p / 100)^2",
+      "tolerance": {},
+      "decimals": 3
+    },
+    "texts": {
+      "ru": {
+        "statement": "Население города растёт на {{p}} % в год. Во сколько раз оно вырастет за 2 года (до тысячных)?",
+        "hints": [],
+        "solution": "$(1 + p/100)^2$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Множество значений $y = 3^x - 2$:",
+        "hints": [],
+        "solution": "Сдвиг вниз на 2.",
+        "options": ["$(-2; +\\infty)$", "$(0; +\\infty)$", "$[-2; +\\infty)$", "все числа"]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решение неравенства $a^{\\sqrt{3}} > a^{\\sqrt{2}}$ относительно основания:",
+        "hints": [],
+        "solution": "Больший показатель — большее значение только при $a > 1$.",
+        "options": ["$a > 1$", "$0 < a < 1$", "$a > 0$", "нет решений"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные равенства при $a > 0$.",
+        "hints": [],
+        "solution": "Свойства степени.",
+        "options": [
+          "$a^{x} \\cdot a^{y} = a^{x + y}$",
+          "$(a^x)^y = a^{xy}$",
+          "$(ab)^x = a^x b^x$",
+          "$a^x + a^y = a^{x + y}$",
+          "$a^{x} \\cdot b^{y} = (ab)^{x + y}$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: функция и асимптота.",
+        "hints": [],
+        "solution": "Горизонтальные асимптоты.",
+        "options": ["$y = 2^x$", "$y = 2^x + 3$", "$y = 5 - 2^x$", "$y = 0{,}5^x - 1$"],
+        "matches": ["$y = 0$", "$y = 3$", "$y = 5$", "$y = -1$"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию.",
+        "hints": [],
+        "solution": "0,11 < 1 < 4,73 < 9.",
+        "options": ["$\\left(\\dfrac{1}{3}\\right)^{2}$", "$3^{0}$", "$3^{\\sqrt{2}}$", "$9^{1}$"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Число $e \\approx 2{,}718$ — основание ___ функции $y = e^x$.",
+        "hints": [],
+        "solution": "Экспонента.",
+        "accepted": ["экспоненциальной", "показательной"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "s",
+          "kind": "choice",
+          "values": [100000, 200000]
+        },
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [10, 20]
+        }
+      ],
+      "constraints": [],
+      "answer": "s * (1 + p / 100)^2",
+      "tolerance": {},
+      "unit": "тг"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Вклад {{s}} тг под {{p}} % годовых со сложными процентами. Сколько тенге будет через 2 года?",
+        "hints": [],
+        "solution": "$S(1 + p/100)^2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "figure": {
+        "kind": "plot",
+        "x": [-3, 3],
+        "y": [-1, 9],
+        "functions": [
+          {
+            "expr": "2^x",
+            "label": "y = 2ˣ"
+          },
+          {
+            "expr": "0.5^x",
+            "label": "y = (1/2)ˣ"
+          }
+        ],
+        "axes": {
+          "x": "x",
+          "y": "y"
+        }
+      },
+      "answer": "0",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "По рисунку графиков $2^x$ и $(1/2)^x$ найдите абсциссу их общей точки.",
+        "hints": [],
+        "solution": "Оба равны 1 при $x = 0$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "x",
+      "variables": ["x"],
+      "range": [1, 9]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Упростите $\\dfrac{x^{2/3} \\cdot x^{4/3}}{x}$.",
+        "hints": [],
+        "solution": "$x^{2/3 + 4/3 - 1}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 5, 7]
+        }
+      ],
+      "constraints": [],
+      "answer": "1",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Вычислите $\\left(\\sqrt[3]{ {{a}}^2}\\right)^{3/2} \\cdot {{a}}^{-1}$.",
+        "hints": [],
+        "solution": "$a^{2/3 \\cdot 3/2 - 1} = a^0$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [2, 3, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "b^2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Вычислите $\\dfrac{ {{b}}^{2x + 1}}{ {{b}}^{2x - 1}}$ при любом $x$.",
+        "hints": [],
+        "solution": "Разность показателей 2."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [64, 80, 160]
+        },
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        }
+      ],
+      "constraints": [],
+      "answer": "m / 2^n",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "г"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Радиоактивное вещество: за период полураспада масса уменьшается вдвое. Начальная масса {{m}} г. Сколько граммов останется через {{n}} периодов?",
+        "hints": [],
+        "solution": "$m \\cdot 2^{-n}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 4]
+        }
+      ],
+      "constraints": [],
+      "answer": "3^(k^2 / 4)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите наибольшее значение $y = 3^{ {{k}}x - x^2}$.",
+        "hints": [],
+        "solution": "Показатель максимален при $x = \\dfrac{ {{k}} }{2}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите наименьшее значение $y = 2^x + 2^{-x}$.",
+        "hints": [],
+        "solution": "Сумма взаимно обратных положительных чисел не меньше 2."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [3, 4, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько точек пересечения у графиков $y = 2^x$ и $y = {{k}}x$?",
+        "hints": [],
+        "solution": "Прямая с наклоном больше $e \\ln 2 \\approx 1{,}88$ пересекает экспоненту дважды."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Какое число больше: $2^{300}$ или $3^{200}$?",
+        "hints": [],
+        "solution": "$8^{100}$ и $9^{100}$.",
+        "options": ["$3^{200}$", "$2^{300}$", "равны", "нельзя сравнить"]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Функция $y = 2^{|x|}$:",
+        "hints": [],
+        "solution": "$|{-x}| = |x|$.",
+        "options": ["чётная", "нечётная", "ни чётная, ни нечётная", "периодическая"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные неравенства.",
+        "hints": [],
+        "solution": "Монотонность.",
+        "options": [
+          "$2^{\\sqrt{3}} > 2^{1,7}$",
+          "$0{,}3^{\\pi} < 0{,}3^{3}$",
+          "$5^{-0,5} < 1$",
+          "$\\left(\\dfrac{2}{3}\\right)^{-1} < 1$",
+          "$7^{0} > 7^{0,1}$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "hard",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие: функция и множество значений.",
+        "hints": [],
+        "solution": "Преобразования графика.",
+        "options": ["$y = 2^x + 1$", "$y = -3^x$", "$y = 4 - 2^{-x}$", "$y = 2^{x^2}$"],
+        "matches": ["$(1; +\\infty)$", "$(-\\infty; 0)$", "$(-\\infty; 4)$", "$[1; +\\infty)$"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "hard",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию.",
+        "hints": [],
+        "solution": "0,38 < 0,71 < 1 < 2,67.",
+        "options": [
+          "$2^{-\\sqrt{2}}$",
+          "$\\left(\\dfrac{1}{2}\\right)^{0,5}$",
+          "$1$",
+          "$2^{\\sqrt{2}}$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "hard",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Если $a^x = a^y$, $a > 0$, $a \\ne 1$, то $x ___ y$ (впишите знак).",
+        "hints": [],
+        "solution": "Монотонность даёт равенство показателей.",
+        "accepted": ["="]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "plot",
+        "x": [-3, 3],
+        "y": [-1, 9],
+        "functions": [
+          {
+            "expr": "a^x"
+          }
+        ],
+        "points": [
+          {
+            "x": 0,
+            "y": 1
+          },
+          {
+            "x": 1,
+            "y": "a",
+            "label": "A"
+          }
+        ],
+        "axes": {
+          "x": "x",
+          "y": "y"
+        }
+      },
+      "answer": "a^2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "По рисунку графика $y = a^x$ найдите значение функции в точке $x = 2$.",
+        "hints": [],
+        "solution": "$y(2) = a^2$, $a$ — ордината точки $A$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [-1, -2, -4]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "plot",
+        "x": [-4, 3],
+        "y": [-4, 8],
+        "functions": [
+          {
+            "expr": "2^x + c"
+          }
+        ],
+        "axes": {
+          "x": "x",
+          "y": "y"
+        }
+      },
+      "answer": "log2(-c)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "По рисунку графика $y = 2^x + c$ найдите абсциссу точки пересечения с осью $Ox$, если $c = {{c}}$ ($c < 0$).",
+        "hints": [],
+        "solution": "$2^x = -c$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "hard",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "x + 1",
+      "variables": ["x"],
+      "range": [1, 9]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Упростите $\\left(x^{1/3} + 1\\right)\\left(x^{2/3} - x^{1/3} + 1\\right)$.",
+        "hints": [],
+        "solution": "Сумма кубов."
+      }
+    }
+  }
+]
