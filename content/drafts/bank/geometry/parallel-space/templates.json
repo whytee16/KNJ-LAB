@@ -1,0 +1,1596 @@
+[
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [6, 8, 10, 12, 14]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "pyramid",
+        "n": 3,
+        "a": 4,
+        "h": 3.5,
+        "vertices": ["A", "B", "C", "D"],
+        "segments": [
+          {
+            "from": "M",
+            "to": "N"
+          }
+        ],
+        "points": [
+          {
+            "name": "M",
+            "on": ["D", "A"]
+          },
+          {
+            "name": "N",
+            "on": ["D", "C"]
+          }
+        ],
+        "edges": [
+          {
+            "from": "A",
+            "to": "C",
+            "s": "{{a}} см"
+          }
+        ]
+      },
+      "answer": "a / 2",
+      "tolerance": {},
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "В тетраэдре $ABCD$ точки $M$ и $N$ — середины рёбер $DA$ и $DC$, $AC = {{a}}$ см (см. рисунок). Найдите $MN$.",
+        "hints": [],
+        "solution": "$MN$ — средняя линия треугольника $ADC$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Прямая $a$ параллельна прямой $b$, лежащей в плоскости $\\alpha$, и $a$ не лежит в $\\alpha$. Как расположены $a$ и $\\alpha$?",
+        "hints": [],
+        "solution": "Признак параллельности прямой и плоскости.",
+        "options": [
+          "$a \\parallel \\alpha$",
+          "$a$ пересекает $\\alpha$",
+          "$a$ лежит в $\\alpha$",
+          "Нельзя определить"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Две пересекающиеся прямые одной плоскости соответственно параллельны двум прямым другой плоскости. Как расположены плоскости?",
+        "hints": [],
+        "solution": "Признак параллельности плоскостей.",
+        "options": ["Параллельны", "Пересекаются", "Совпадают всегда", "Перпендикулярны"]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Как расположены плоскости $ABC$ и $A_1B_1C_1$ в кубе?",
+        "hints": [],
+        "solution": "Плоскости противоположных граней куба параллельны.",
+        "options": ["Параллельны", "Пересекаются", "Перпендикулярны", "Совпадают"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Две плоскости, не имеющие общих точек, называются ___.",
+        "hints": [],
+        "solution": "Определение.",
+        "accepted": ["параллельными", "параллельные"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Если две параллельные плоскости пересечены третьей, то линии пересечения ___.",
+        "hints": [],
+        "solution": "Свойство параллельных плоскостей.",
+        "accepted": ["параллельны"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "easy",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сопоставьте утверждение и название.",
+        "hints": [],
+        "solution": "Основные теоремы темы.",
+        "options": [
+          "$a \\parallel b$, $b \\subset \\alpha$, $a \\not\\subset \\alpha$ ⇒ $a \\parallel \\alpha$",
+          "Две пересекающиеся прямые $\\alpha$ параллельны $\\beta$ ⇒ $\\alpha \\parallel \\beta$",
+          "$a \\parallel c$, $b \\parallel c$ ⇒ $a \\parallel b$",
+          "$\\alpha \\parallel \\beta$, $\\gamma$ пересекает обе ⇒ $a \\parallel b$"
+        ],
+        "matches": [
+          "Признак параллельности прямой и плоскости",
+          "Признак параллельности плоскостей",
+          "Транзитивность параллельности прямых",
+          "Свойство параллельных плоскостей"
+        ]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите рёбра куба $ABCDA_1B_1C_1D_1$, параллельные плоскости $ABCD$.",
+        "hints": [],
+        "solution": "$AB$ лежит в плоскости, $AA_1$ её пересекает.",
+        "options": ["$A_1B_1$", "$B_1C_1$", "$C_1D_1$", "$AA_1$", "$AB$"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [3, 5, 7, 9]
+        }
+      ],
+      "constraints": [],
+      "answer": "a",
+      "tolerance": {},
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Отрезки параллельных прямых между двумя параллельными плоскостями: один равен {{a}} см. Найдите другой.",
+        "hints": [],
+        "solution": "Отрезки параллельных прямых между параллельными плоскостями равны."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "4",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько рёбер куба параллельны плоскости $ABCD$ (и не лежат в ней)?",
+        "hints": [],
+        "solution": "Рёбра верхнего основания."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько плоскостей, параллельных данной, проходит через точку вне её?",
+        "hints": [],
+        "solution": "Теорема о единственности.",
+        "options": ["Одна", "Ни одной", "Две", "Бесконечно много"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "easy",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите в порядке, в каком строят сечение тетраэдра, параллельное грани $ABC$, через точку $M$ на $DA$:",
+        "hints": [],
+        "solution": "Используем признак параллельности плоскостей.",
+        "options": [
+          "Отметить точку $M$ на ребре $DA$",
+          "Провести $MN \\parallel AB$ в грани $DAB$",
+          "Провести $MK \\parallel AC$ в грани $DAC$",
+          "Соединить $N$ и $K$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [4, 6, 8, 10]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "pyramid",
+        "n": 4,
+        "a": 4,
+        "h": 4,
+        "points": [
+          {
+            "name": "M",
+            "on": ["S", "A"]
+          },
+          {
+            "name": "N",
+            "on": ["S", "B"]
+          }
+        ]
+      },
+      "answer": "a / 2",
+      "tolerance": {},
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "В пирамиде точки $M$ и $N$ — середины боковых рёбер $SA$ и $SB$, $AB = {{a}}$ см. Найдите $MN$.",
+        "hints": [],
+        "solution": "Средняя линия треугольника $SAB$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Прямая $a$ параллельна плоскости $\\alpha$. Как может быть расположена $a$ относительно прямых плоскости $\\alpha$?",
+        "hints": [],
+        "solution": "Общих точек с $\\alpha$ у $a$ нет.",
+        "options": [
+          "Параллельна или скрещивается",
+          "Только пересекает",
+          "Только параллельна",
+          "Только скрещивается"
+        ]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Через две параллельные прямые проходит ___ плоскость.",
+        "hints": [],
+        "solution": "Следствие из аксиом.",
+        "accepted": ["единственная", "одна"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [6, 8]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [7, 10]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [9, 12]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "pyramid",
+        "n": 3,
+        "a": 4,
+        "h": 3.5,
+        "vertices": ["A", "B", "C", "D"],
+        "segments": [],
+        "points": [
+          {
+            "name": "M",
+            "on": ["D", "A"]
+          },
+          {
+            "name": "N",
+            "on": ["D", "B"]
+          },
+          {
+            "name": "K",
+            "on": ["D", "C"]
+          }
+        ],
+        "section": ["M", "N", "K"]
+      },
+      "answer": "(a + b + c) / 2",
+      "tolerance": {},
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Через середины рёбер $DA$, $DB$, $DC$ тетраэдра проведено сечение (см. рисунок). $AB = {{a}}$, $BC = {{b}}$, $AC = {{c}}$ см. Найдите периметр сечения.",
+        "hints": [],
+        "solution": "Сечение — треугольник из средних линий."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [6, 8, 10]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [4, 6, 12]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "pyramid",
+        "n": 3,
+        "a": 4,
+        "h": 3.5,
+        "vertices": ["A", "B", "C", "D"],
+        "segments": [],
+        "points": [
+          {
+            "name": "M",
+            "on": ["A", "B"]
+          },
+          {
+            "name": "N",
+            "on": ["B", "C"]
+          },
+          {
+            "name": "K",
+            "on": ["C", "D"]
+          },
+          {
+            "name": "L",
+            "on": ["D", "A"]
+          }
+        ],
+        "section": ["M", "N", "K", "L"]
+      },
+      "answer": "a + b",
+      "tolerance": {},
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сечение тетраэдра проходит через середины рёбер $AB$, $BC$, $CD$, $DA$. $AC = {{a}}$ см, $BD = {{b}}$ см. Найдите периметр сечения.",
+        "hints": [],
+        "solution": "Сечение — параллелограмм со сторонами $AC/2$ и $BD/2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "q",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        },
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [6, 12, 15]
+        }
+      ],
+      "constraints": [],
+      "answer": "a * p / (p + q)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Плоскость, параллельная основанию пирамиды, делит высоту в отношении {{p}} : {{q}}, считая от вершины. Сторона основания {{a}} см. Найдите соответствующую сторону сечения.",
+        "hints": [],
+        "solution": "Сечение подобно основанию с коэффициентом $\\dfrac{p}{p + q}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "oa",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        },
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [2, 4, 6]
+        },
+        {
+          "name": "ab",
+          "kind": "choice",
+          "values": [3, 5, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "ab * (oa + d) / oa",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Стороны угла $O$ пересечены параллельными плоскостями: $\\alpha$ — в точках $A$ и $B$, $\\beta$ — в точках $A_1$ и $B_1$ ($A$ и $A_1$ на одной стороне, $A$ между $O$ и $A_1$). $OA = {{oa}}$, $AA_1 = {{d}}$, $AB = {{ab}}$. Найдите $A_1B_1$.",
+        "hints": [],
+        "solution": "Треугольники $OAB$ и $OA_1B_1$ подобны."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [12, 18, 24, 30]
+        }
+      ],
+      "constraints": [],
+      "answer": "p / 3",
+      "tolerance": {},
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Через точку $M$ на ребре $DA$ тетраэдра ($DM : MA = 1 : 2$) проведено сечение, параллельное грани $ABC$. Периметр $ABC$ {{p}} см. Найдите периметр сечения.",
+        "hints": [],
+        "solution": "Коэффициент подобия $DM/DA = 1/3$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Точки $M$ и $N$ — середины рёбер $AB$ и $AD$ тетраэдра $ABCD$. Как расположены прямая $MN$ и плоскость $BCD$?",
+        "hints": [],
+        "solution": "$MN \\parallel BD$ и $BD \\subset (BCD)$.",
+        "options": ["Параллельны", "Пересекаются", "Прямая лежит в плоскости", "Перпендикулярны"]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "pyramid",
+        "n": 4,
+        "a": 4,
+        "h": 4,
+        "points": [
+          {
+            "name": "M",
+            "on": ["S", "A"]
+          },
+          {
+            "name": "N",
+            "on": ["S", "B"]
+          }
+        ]
+      },
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Точки $M$, $N$ — середины $SA$ и $SB$ пирамиды $SABCD$ с основанием-параллелограммом. Как расположены $MN$ и $CD$?",
+        "hints": [],
+        "solution": "$MN \\parallel AB \\parallel CD$.",
+        "options": ["Параллельны", "Пересекаются", "Скрещиваются", "Совпадают"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Какие утверждения верны?",
+        "hints": [],
+        "solution": "Проверка утверждений.",
+        "options": [
+          "Две прямые, параллельные одной плоскости, могут пересекаться",
+          "Если плоскость параллельна каждой из двух пересекающихся прямых другой плоскости, плоскости параллельны",
+          "Отрезки параллельных прямых между параллельными плоскостями равны",
+          "Две прямые, параллельные одной плоскости, всегда параллельны",
+          "Две плоскости, параллельные одной прямой, параллельны"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "medium",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Тетраэдр, все рёбра 6 см. Сопоставьте сечение и периметр.",
+        "hints": [],
+        "solution": "Подобие и средние линии.",
+        "options": [
+          "Через середины трёх рёбер, выходящих из $D$",
+          "Через середины четырёх рёбер (параллельно $AC$ и $BD$)",
+          "Параллельно $ABC$, $DM : MA = 1 : 2$",
+          "Параллельно $ABC$, $DM : MA = 3 : 1$"
+        ],
+        "matches": ["9 см", "12 см", "6 см", "13,5 см"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "medium",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сечение пирамиды плоскостью, параллельной основанию, на расстоянии $x$ от вершины (высота $h$). Расположите по возрастанию площадь сечения при:",
+        "hints": [],
+        "solution": "Площадь $\\sim (x/h)^2$.",
+        "options": ["$x = h/4$", "$x = h/3$", "$x = h/2$", "$x = 3h/4$"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "medium",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сечение тетраэдра, проходящее через середины четырёх рёбер, является ___.",
+        "hints": [],
+        "solution": "Противоположные стороны — средние линии, параллельные одному ребру.",
+        "accepted": ["параллелограммом", "параллелограмм"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "s",
+          "kind": "choice",
+          "values": [16, 36, 48, 100]
+        }
+      ],
+      "constraints": [],
+      "answer": "s / 4",
+      "tolerance": {},
+      "unit": "см²"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Площадь основания пирамиды {{s}} см². Сечение параллельно основанию и проходит через середину высоты. Найдите площадь сечения.",
+        "hints": [],
+        "solution": "Коэффициент подобия $1/2$, площади — $1/4$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 4, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "a * sqrt(2) + 2 * a",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Через середины рёбер $AB$ и $BC$ куба с ребром {{a}} см проведена плоскость, параллельная $BB_1$. Найдите периметр сечения.",
+        "hints": [],
+        "solution": "Сечение — прямоугольник $\\dfrac{a\\sqrt2}{2} \\times a$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "medium",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "s * x^2 / h^2",
+      "variables": ["s", "x", "h"],
+      "range": [1, 10]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Плоскость, параллельная основанию пирамиды, делит высоту $h$ так, что расстояние от вершины равно $x$. Запишите площадь сечения через площадь основания $s$.",
+        "hints": [],
+        "solution": "Площади подобных фигур относятся как квадрат коэффициента."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Прямая $a$ параллельна плоскости $\\alpha$. Через $a$ проходит плоскость $\\beta$, пересекающая $\\alpha$ по прямой $b$. Как расположены $a$ и $b$?",
+        "hints": [],
+        "solution": "Свойство: линия пересечения параллельна $a$.",
+        "options": ["Параллельны", "Пересекаются", "Скрещиваются", "Совпадают"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "l",
+          "kind": "choice",
+          "values": [6, 9, 12]
+        },
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        },
+        {
+          "name": "s",
+          "kind": "choice",
+          "values": [36, 54, 72]
+        }
+      ],
+      "constraints": ["x < l"],
+      "answer": "s * (x / l)^2",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см²"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Плоскость, параллельная основанию пирамиды, отсекает от бокового ребра длиной {{l}} см отрезок {{x}} см, считая от вершины. Площадь основания {{s}} см². Найдите площадь сечения.",
+        "hints": [],
+        "solution": "Коэффициент подобия $x/l$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "s",
+          "kind": "choice",
+          "values": [9, 18, 27, 45]
+        }
+      ],
+      "constraints": [],
+      "answer": "s * 4 / 9",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "см²"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Две параллельные плоскости пересекают боковое ребро пирамиды, деля его на три равные части. Площадь основания {{s}} см². Найдите площадь большего сечения.",
+        "hints": [],
+        "solution": "Коэффициент $2/3$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "oa",
+          "kind": "choice",
+          "values": [2, 3, 5]
+        },
+        {
+          "name": "oa1",
+          "kind": "choice",
+          "values": [4, 6, 8]
+        },
+        {
+          "name": "ab",
+          "kind": "choice",
+          "values": [3, 5, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "ab * oa1 / oa",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Точка $O$ лежит между параллельными плоскостями. Прямые через $O$ пересекают плоскости в точках $A$, $B$ и $A_1$, $B_1$. $OA = {{oa}}$, $OA_1 = {{oa1}}$, $AB = {{ab}}$. Найдите $A_1B_1$.",
+        "hints": [],
+        "solution": "Треугольники $OAB$ и $OA_1B_1$ подобны."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [4, 6, 8, 12]
+        }
+      ],
+      "constraints": [],
+      "answer": "a^2 * sqrt(3) / 16",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см²"
+    },
+    "texts": {
+      "ru": {
+        "statement": "В правильной треугольной пирамиде со стороной основания {{a}} см через середину высоты проведено сечение, параллельное основанию. Найдите его площадь (см²).",
+        "hints": [],
+        "solution": "Сторона сечения $a/2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [4, 6, 8, 12]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "pyramid",
+        "n": 3,
+        "a": 4,
+        "h": 3.5,
+        "vertices": ["A", "B", "C", "D"],
+        "segments": [],
+        "points": [
+          {
+            "name": "M",
+            "on": ["D", "A"]
+          },
+          {
+            "name": "N",
+            "on": ["D", "B"]
+          },
+          {
+            "name": "K",
+            "on": ["D", "C"]
+          }
+        ],
+        "section": ["M", "N", "K"]
+      },
+      "answer": "a^2 * sqrt(3) / 16",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см²"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Ребро тетраэдра (все рёбра равны) {{a}} см. Найдите площадь сечения через середины рёбер $DA$, $DB$, $DC$ (см²).",
+        "hints": [],
+        "solution": "Правильный треугольник со стороной $a/2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 4, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "a^2 * sqrt(2) / 2",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см²"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Куб с ребром {{a}} см. Сечение проходит через середины рёбер $AB$, $AD$ и параллельно $AA_1$. Найдите площадь сечения (см²).",
+        "hints": [],
+        "solution": "Прямоугольник $\\dfrac{a\\sqrt2}{2} \\times a$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сечение треугольной призмы плоскостью, параллельной боковому ребру и проходящей через середины двух сторон основания, — это",
+        "hints": [],
+        "solution": "Две стороны сечения параллельны боковым рёбрам.",
+        "options": [
+          "Параллелограмм (прямоугольник для прямой призмы)",
+          "Треугольник",
+          "Трапеция",
+          "Пятиугольник"
+        ]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Точки $M$, $N$, $K$ — середины рёбер $SA$, $SB$, $SC$ четырёхугольной пирамиды $SABCD$. Что верно?",
+        "hints": [],
+        "solution": "Сечение проходит и через середину $SD$.",
+        "options": [
+          "$(MNK) \\parallel (ABC)$",
+          "$MN \\parallel CD$",
+          "Сечение пирамиды плоскостью $MNK$ — четырёхугольник",
+          "$MK$ пересекает $AC$",
+          "$NK$ скрещивается с $BC$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Площадь основания пирамиды 72. Сопоставьте отношение, в котором плоскость, параллельная основанию, делит боковое ребро (от вершины), и площадь сечения.",
+        "hints": [],
+        "solution": "Коэффициент $k = p/(p + q)$, $S = 72k^2$.",
+        "options": ["1 : 1", "1 : 2", "2 : 1", "1 : 5"],
+        "matches": ["18", "8", "32", "2"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Пирамида с площадью основания 36. Расположите по возрастанию площадь сечения, параллельного основанию, если оно делит высоту (от вершины) в отношении:",
+        "hints": [],
+        "solution": "1; 4; 9; 20,25.",
+        "options": ["1 : 5", "1 : 2", "1 : 1", "3 : 1"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Если прямая параллельна каждой из двух пересекающихся плоскостей, то она параллельна линии их ___.",
+        "hints": [],
+        "solution": "Теорема о прямой, параллельной двум плоскостям.",
+        "accepted": ["пересечения"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "l",
+          "kind": "choice",
+          "values": [10, 13]
+        },
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [3, 5, 8]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [7, 9, 12]
+        }
+      ],
+      "constraints": [],
+      "answer": "(a + b) / 2",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Отрезок $AB$ длиной {{l}} см не пересекает плоскость; расстояния от концов до плоскости {{a}} и {{b}} см. Найдите расстояние от середины $AB$ до плоскости.",
+        "hints": [],
+        "solution": "Средняя линия трапеции из перпендикуляров."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [3, 5, 9]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [7, 11, 15]
+        }
+      ],
+      "constraints": [],
+      "answer": "abs(a - b) / 2",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Концы отрезка лежат по разные стороны от плоскости на расстояниях {{a}} и {{b}} см. Найдите расстояние от середины отрезка до плоскости.",
+        "hints": [],
+        "solution": "Средняя линия, но с учётом разных сторон: $|a - b|/2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "q",
+          "kind": "choice",
+          "values": [3, 4, 5]
+        },
+        {
+          "name": "s",
+          "kind": "choice",
+          "values": [4, 8, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "s * (q / p)^2",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Плоскости $\\alpha \\parallel \\beta$. Точка $S$ вне их; лучи из $S$ пересекают $\\alpha$ в $A$, $B$, $C$, а $\\beta$ — в $A_1$, $B_1$, $C_1$. $SA : SA_1 = {{p}} : {{q}}$, площадь $ABC$ {{s}}. Найдите площадь $A_1B_1C_1$.",
+        "hints": [],
+        "solution": "Подобие с коэффициентом $q/p$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "(a + b) / 2",
+      "variables": ["a", "b"],
+      "range": [1, 10]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите расстояние от середины отрезка до плоскости, если концы находятся по одну сторону от неё на расстояниях $a$ и $b$.",
+        "hints": [],
+        "solution": "Средняя линия трапеции."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 4, 6, 8]
+        }
+      ],
+      "constraints": [],
+      "answer": "a^2 / 4",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см²"
+    },
+    "texts": {
+      "ru": {
+        "statement": "В тетраэдре $ABCD$, все рёбра которого равны {{a}} см, через середину $DA$ параллельно $DB$ и $AC$ проведено сечение. Найдите его площадь (см²).",
+        "hints": [],
+        "solution": "Квадрат со стороной $a/2$: противоположные рёбра правильного тетраэдра перпендикулярны."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "s",
+          "kind": "choice",
+          "values": [9, 27, 36, 81]
+        }
+      ],
+      "constraints": [],
+      "answer": "s * 4 / 9",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Пирамида с площадью основания {{s}} разделена двумя плоскостями, параллельными основанию, на три части, высоты которых равны. Найдите площадь среднего сечения (ближайшего к основанию).",
+        "hints": [],
+        "solution": "Коэффициент подобия $2/3$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 4, 9, 16]
+        }
+      ],
+      "constraints": [],
+      "answer": "1 / sqrt(k)",
+      "tolerance": {},
+      "decimals": 3
+    },
+    "texts": {
+      "ru": {
+        "statement": "На каком расстоянии от вершины (в долях высоты) нужно провести сечение, параллельное основанию, чтобы его площадь была в {{k}} раз меньше площади основания?",
+        "hints": [],
+        "solution": "$x/h = 1/\\sqrt k$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "s1",
+          "kind": "choice",
+          "values": [4, 9, 16]
+        },
+        {
+          "name": "s2",
+          "kind": "choice",
+          "values": [36, 64, 100]
+        },
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [6, 9, 12]
+        }
+      ],
+      "constraints": [],
+      "answer": "h * (1 - sqrt(s1 / s2))",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сечение пирамиды плоскостью, параллельной основанию, имеет площадь {{s1}}, основание — {{s2}}. Высота пирамиды {{h}}. Найдите расстояние от сечения до основания.",
+        "hints": [],
+        "solution": "$x = h\\sqrt{S_1/S_2}$ — от вершины."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 4, 6, 8]
+        }
+      ],
+      "constraints": [],
+      "answer": "a^2 * sqrt(3) / 8",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см²"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Куб с ребром {{a}} см. Найдите площадь сечения, проходящего через середины рёбер $AB$, $BC$ и $BB_1$ (см²).",
+        "hints": [],
+        "solution": "Правильный треугольник со стороной $\\dfrac{a\\sqrt2}{2}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "l",
+          "kind": "choice",
+          "values": [10, 12, 15]
+        },
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [3, 5, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "l * a / (a + b)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Отрезок $AB$ длиной {{l}} см пересекает плоскость в точке $O$, $A$ и $B$ удалены от плоскости на {{a}} и {{b}} см. Найдите $AO$.",
+        "hints": [],
+        "solution": "$AO : OB = a : b$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько плоскостей, параллельных двум данным скрещивающимся прямым, проходит через точку вне их?",
+        "hints": [],
+        "solution": "Плоскость задают две прямые через точку, параллельные данным.",
+        "options": ["Одна", "Ни одной", "Две", "Бесконечно много"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Даны скрещивающиеся прямые $a$ и $b$. Выберите верные утверждения.",
+        "hints": [],
+        "solution": "Параллельные плоскости через скрещивающиеся прямые.",
+        "options": [
+          "Существует единственная пара параллельных плоскостей, содержащих $a$ и $b$",
+          "Через $a$ проходит единственная плоскость, параллельная $b$",
+          "Любая прямая, параллельная $a$, либо скрещивается с $b$, либо пересекает её",
+          "Через $a$ проходит бесконечно много плоскостей, параллельных $b$",
+          "Прямая, параллельная $a$, может быть параллельна $b$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "hard",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сопоставьте сечение правильного тетраэдра с ребром 4 и его площадь.",
+        "hints": [],
+        "solution": "Подобие и средние линии.",
+        "options": [
+          "Через середины $DA$, $DB$, $DC$",
+          "Через середины четырёх рёбер (квадрат)",
+          "Параллельно $ABC$, $DM : MA = 3 : 1$",
+          "Грань $ABC$"
+        ],
+        "matches": ["$\\sqrt3$", "4", "$\\frac{9\\sqrt3}{4}$", "$4\\sqrt3$"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "hard",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Пирамида высотой 12 и площадью основания 144. Расположите по возрастанию площадь сечения, параллельного основанию, на расстоянии от основания:",
+        "hints": [],
+        "solution": "От вершины 3, 6, 8, 11: площади 9; 36; 64; 121.",
+        "options": ["9", "6", "4", "1"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "hard",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Параллельное проектирование сохраняет параллельность прямых и отношение длин отрезков, лежащих на одной или на ___ прямых.",
+        "hints": [],
+        "solution": "Свойства параллельной проекции.",
+        "accepted": ["параллельных"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        },
+        {
+          "name": "q",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        },
+        {
+          "name": "l",
+          "kind": "choice",
+          "values": [6, 12, 15]
+        }
+      ],
+      "constraints": [],
+      "answer": "l * p / (p + q)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "При параллельном проектировании отрезок $AB$ разделён точкой $C$ в отношении $AC : CB = {{p}} : {{q}}$. Проекция $A_1B_1 = {{l}}$ см. Найдите $A_1C_1$.",
+        "hints": [],
+        "solution": "Параллельная проекция сохраняет отношение отрезков на прямой."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "s",
+          "kind": "choice",
+          "values": [10, 20, 40]
+        },
+        {
+          "name": "s1",
+          "kind": "choice",
+          "values": [5, 8]
+        }
+      ],
+      "constraints": [],
+      "answer": "s1 / s",
+      "tolerance": {},
+      "decimals": 3
+    },
+    "texts": {
+      "ru": {
+        "statement": "Площадь треугольника {{s}} см², его параллельная проекция имеет площадь {{s1}} см². Найдите отношение площади проекции к площади исходной фигуры для квадрата, лежащего в той же плоскости.",
+        "hints": [],
+        "solution": "Параллельная проекция плоской фигуры меняет все площади в одно и то же число раз."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Может ли параллельной проекцией прямоугольного треугольника быть правильный треугольник?",
+        "hints": [],
+        "solution": "Любой треугольник можно спроектировать в любой треугольник.",
+        "options": [
+          "Да",
+          "Нет",
+          "Только если треугольник равнобедренный",
+          "Только при ортогональной проекции"
+        ]
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "hard",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "(a - b) / 2",
+      "variables": ["a", "b"],
+      "range": [1, 10]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите расстояние от середины отрезка до плоскости, если его концы лежат по разные стороны от неё на расстояниях $a$ и $b$, причём $a > b$.",
+        "hints": [],
+        "solution": "Разность расстояний пополам."
+      }
+    }
+  }
+]

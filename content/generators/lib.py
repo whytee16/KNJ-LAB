@@ -97,3 +97,10 @@ def plot_line(points, x, y, ax='t, с', ay='s, м', label=None):
     f = {"kind": "plot", "x": x, "y": y, "lines": [{"points": points}], "axes": {"x": ax, "y": ay}}
     if label: f["lines"][0]["label"] = label
     return f
+
+
+def sol(shape, **kw):
+    """3D figure for stereometry (kind 'solid', ADR-0014); None values are dropped."""
+    f = {"kind": "solid", "shape": shape}
+    f.update({k: v for k, v in kw.items() if v is not None})
+    return f

@@ -1,0 +1,1377 @@
+[
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько плоскостей можно провести через три точки, не лежащие на одной прямой?",
+        "hints": [],
+        "solution": "Аксиома: через три точки, не лежащие на одной прямой, проходит единственная плоскость.",
+        "options": ["Одну", "Ни одной", "Две", "Бесконечно много"]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "cube",
+        "a": 4,
+        "segments": [
+          {
+            "from": "A",
+            "to": "B"
+          },
+          {
+            "from": "C",
+            "to": "C₁"
+          }
+        ]
+      },
+      "correct": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Как расположены прямые $AB$ и $CC_1$ в кубе (см. рисунок)?",
+        "hints": [],
+        "solution": "Не лежат в одной плоскости и не пересекаются — скрещиваются.",
+        "options": ["Пересекаются", "Параллельны", "Скрещиваются", "Совпадают"]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "cube",
+        "a": 4,
+        "segments": [
+          {
+            "from": "A",
+            "to": "B"
+          },
+          {
+            "from": "D₁",
+            "to": "C₁"
+          }
+        ]
+      },
+      "correct": 1
+    },
+    "texts": {
+      "ru": {
+        "statement": "Как расположены прямые $AB$ и $D_1C_1$ в кубе (см. рисунок)?",
+        "hints": [],
+        "solution": "$AB \\parallel DC \\parallel D_1C_1$.",
+        "options": ["Пересекаются", "Параллельны", "Скрещиваются", "Совпадают"]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "cube",
+        "a": 4,
+        "segments": [
+          {
+            "from": "A",
+            "to": "A₁"
+          },
+          {
+            "from": "A₁",
+            "to": "D₁"
+          }
+        ]
+      },
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Как расположены прямые $AA_1$ и $A_1D_1$ в кубе (см. рисунок)?",
+        "hints": [],
+        "solution": "Имеют общую точку $A_1$.",
+        "options": ["Пересекаются", "Параллельны", "Скрещиваются", "Совпадают"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "12",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько рёбер у куба?",
+        "hints": [],
+        "solution": "4 ребра нижнего основания, 4 верхнего и 4 боковых."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [3, 4, 5, 6, 8]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * n",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько вершин у {{n}}-угольной призмы?",
+        "hints": [],
+        "solution": "По $n$ вершин в каждом основании."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [3, 4, 5, 6, 8]
+        }
+      ],
+      "constraints": [],
+      "answer": "n + 1",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько граней у {{n}}-угольной пирамиды?",
+        "hints": [],
+        "solution": "$n$ боковых граней и основание."
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Прямые, которые не лежат в одной плоскости, называются ___.",
+        "hints": [],
+        "solution": "Определение скрещивающихся прямых.",
+        "accepted": ["скрещивающимися", "скрещивающиеся"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Если две точки прямой лежат в плоскости, то и вся ___ лежит в этой плоскости.",
+        "hints": [],
+        "solution": "Аксиома стереометрии.",
+        "accepted": ["прямая"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "easy",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сопоставьте многогранник и число его рёбер.",
+        "hints": [],
+        "solution": "Рёбра: $3 + 3$, $12$, $3 \\cdot 3$, $4 + 4$.",
+        "options": ["Тетраэдр", "Куб", "Треугольная призма", "Четырёхугольная пирамида"],
+        "matches": ["6", "12", "9", "8"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Через какие фигуры можно провести единственную плоскость?",
+        "hints": [],
+        "solution": "Следствия из аксиом.",
+        "options": [
+          "Через прямую и не лежащую на ней точку",
+          "Через две пересекающиеся прямые",
+          "Через две параллельные прямые",
+          "Через две скрещивающиеся прямые",
+          "Через три точки одной прямой"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько общих точек могут иметь две различные плоскости, если они пересекаются?",
+        "hints": [],
+        "solution": "Плоскости пересекаются по прямой.",
+        "options": ["Бесконечно много — прямую", "Одну", "Две", "Три"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "easy",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию число граней:",
+        "hints": [],
+        "solution": "4, 5, 6, 8.",
+        "options": ["Тетраэдр", "Четырёхугольная пирамида", "Куб", "Шестиугольная призма"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [3, 4, 5, 6, 8]
+        }
+      ],
+      "constraints": [],
+      "answer": "3 * n",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько рёбер у {{n}}-угольной призмы?",
+        "hints": [],
+        "solution": "$n$ + $n$ рёбер оснований и $n$ боковых."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Как называется многогранник, у которого 4 грани — треугольники?",
+        "hints": [],
+        "solution": "Треугольная пирамида.",
+        "options": ["Тетраэдр", "Куб", "Призма", "Октаэдр"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [4, 5, 6, 8, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "n * (n - 1) / 2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько различных прямых можно провести через {{n}} точек, никакие три из которых не лежат на одной прямой?",
+        "hints": [],
+        "solution": "Каждая пара точек задаёт прямую: $C_n^2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [4, 5, 6, 7]
+        }
+      ],
+      "constraints": [],
+      "answer": "n * (n - 1) * (n - 2) / 6",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько различных плоскостей можно провести через {{n}} точек, никакие четыре из которых не лежат в одной плоскости?",
+        "hints": [],
+        "solution": "Каждая тройка точек задаёт плоскость: $C_n^3$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "4",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько рёбер куба скрещиваются с данным ребром?",
+        "hints": [],
+        "solution": "Из 11 других рёбер 3 параллельны, 4 пересекают данное, 4 скрещиваются."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "3",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько пар скрещивающихся рёбер у тетраэдра?",
+        "hints": [],
+        "solution": "Противоположные рёбра: $AB$ и $CD$, $AC$ и $BD$, $AD$ и $BC$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "pyramid",
+        "n": 3,
+        "a": 4,
+        "h": 3.5,
+        "vertices": ["A", "B", "C", "D"],
+        "segments": [
+          {
+            "from": "A",
+            "to": "D"
+          },
+          {
+            "from": "B",
+            "to": "C"
+          }
+        ]
+      },
+      "correct": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Как расположены прямые $AD$ и $BC$ в тетраэдре $ABCD$ (см. рисунок)?",
+        "hints": [],
+        "solution": "Противоположные рёбра тетраэдра скрещиваются.",
+        "options": ["Пересекаются", "Параллельны", "Скрещиваются", "Совпадают"]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "cube",
+        "a": 4,
+        "segments": [
+          {
+            "from": "M",
+            "to": "C₁"
+          },
+          {
+            "from": "A",
+            "to": "C"
+          }
+        ],
+        "points": [
+          {
+            "name": "M",
+            "on": ["A", "A₁"]
+          }
+        ]
+      },
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Точка $M$ — середина ребра $AA_1$ куба. Как расположены прямые $MC_1$ и $AC$ (см. рисунок)?",
+        "hints": [],
+        "solution": "Обе лежат в плоскости $AA_1C_1C$ и не параллельны.",
+        "options": ["Пересекаются", "Параллельны", "Скрещиваются", "Совпадают"]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "cube",
+        "a": 4,
+        "segments": [
+          {
+            "from": "B₁",
+            "to": "D₁"
+          },
+          {
+            "from": "A",
+            "to": "C"
+          }
+        ]
+      },
+      "correct": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Как расположены прямые $B_1D_1$ и $AC$ в кубе (см. рисунок)?",
+        "hints": [],
+        "solution": "Лежат в параллельных плоскостях оснований и не параллельны.",
+        "options": ["Пересекаются", "Параллельны", "Скрещиваются", "Совпадают"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения.",
+        "hints": [],
+        "solution": "Непересекающиеся прямые могут скрещиваться.",
+        "options": [
+          "Через две пересекающиеся прямые проходит единственная плоскость",
+          "Две прямые, параллельные третьей, параллельны",
+          "Если две плоскости имеют общую точку, они пересекаются по прямой",
+          "Две непересекающиеся прямые всегда параллельны",
+          "Через любые четыре точки проходит плоскость"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "medium",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Куб $ABCDA_1B_1C_1D_1$. Сопоставьте пару прямых и их расположение.",
+        "hints": [],
+        "solution": "Расположение рёбер и диагоналей куба.",
+        "options": ["$AB$ и $C_1D_1$", "$AB$ и $BB_1$", "$AB$ и $CC_1$", "$AC$ и $A_1C_1$"],
+        "matches": [
+          "Параллельны (через ребро $CD$)",
+          "Пересекаются",
+          "Скрещиваются",
+          "Параллельны (диагонали оснований)"
+        ]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [4, 5, 6, 8]
+        }
+      ],
+      "constraints": [],
+      "answer": "n * (n - 3)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько диагоналей у {{n}}-угольной призмы (отрезков, соединяющих вершины разных оснований и не лежащих в одной грани)?",
+        "hints": [],
+        "solution": "Из каждой вершины нижнего основания — $n - 3$ диагоналей."
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "medium",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Плоскость и прямая, не имеющие общих точек, называются ___.",
+        "hints": [],
+        "solution": "Прямая параллельна плоскости.",
+        "accepted": ["параллельными", "параллельные"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "medium",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию число рёбер многогранника:",
+        "hints": [],
+        "solution": "6, 8, 9, 12.",
+        "options": ["Тетраэдр", "Четырёхугольная пирамида", "Треугольная призма", "Куб"]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "cube",
+        "a": 4,
+        "segments": [],
+        "section": ["A", "C", "C₁", "A₁"]
+      },
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Какая фигура получается в сечении куба плоскостью $ACC_1$ (см. рисунок)?",
+        "hints": [],
+        "solution": "Сечение $AA_1C_1C$: стороны $a$ и $a\\sqrt2$.",
+        "options": ["Прямоугольник", "Квадрат", "Треугольник", "Трапеция"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [3, 4, 5, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "(n + 1) - 2 * n + (n + 1)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Проверьте формулу Эйлера для {{n}}-угольной пирамиды: найдите $В - Р + Г$.",
+        "hints": [],
+        "solution": "$В = n + 1$, $Р = 2n$, $Г = n + 1$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Прямая $a$ лежит в плоскости $\\alpha$, прямая $b$ пересекает $\\alpha$ в точке, не лежащей на $a$. Как расположены $a$ и $b$?",
+        "hints": [],
+        "solution": "Признак скрещивающихся прямых.",
+        "options": ["Скрещиваются", "Пересекаются", "Параллельны", "Совпадают"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "6",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "На сколько частей могут разбить пространство три плоскости, проходящие через одну прямую?",
+        "hints": [],
+        "solution": "Плоскости пучка делят пространство на 6 «клиньев»."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "4",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "На сколько частей разбивают пространство три попарно параллельные плоскости?",
+        "hints": [],
+        "solution": "Как три точки на прямой делят её на 4 части."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "8",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Наибольшее число частей, на которые три плоскости делят пространство.",
+        "hints": [],
+        "solution": "Как координатные плоскости — 8 октантов."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "28",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько прямых, проходящих через две вершины куба, существует?",
+        "hints": [],
+        "solution": "$C_8^2 = 28$, никакие три вершины куба не лежат на одной прямой."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "4",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько плоскостей проходят через три вершины тетраэдра?",
+        "hints": [],
+        "solution": "Это плоскости граней."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "cube",
+        "a": 4,
+        "segments": [
+          {
+            "from": "M",
+            "to": "N"
+          },
+          {
+            "from": "A₁",
+            "to": "C₁"
+          }
+        ],
+        "points": [
+          {
+            "name": "M",
+            "on": ["A", "B"]
+          },
+          {
+            "name": "N",
+            "on": ["B", "C"]
+          }
+        ]
+      },
+      "correct": 1
+    },
+    "texts": {
+      "ru": {
+        "statement": "Точки $M$ и $N$ — середины рёбер $AB$ и $BC$ куба. Как расположены прямые $MN$ и $A_1C_1$ (см. рисунок)?",
+        "hints": [],
+        "solution": "$MN \\parallel AC \\parallel A_1C_1$.",
+        "options": ["Пересекаются", "Параллельны", "Скрещиваются", "Совпадают"]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "cube",
+        "a": 4,
+        "segments": [
+          {
+            "from": "M",
+            "to": "N"
+          },
+          {
+            "from": "A₁",
+            "to": "D₁"
+          }
+        ],
+        "points": [
+          {
+            "name": "M",
+            "on": ["A", "B"]
+          },
+          {
+            "name": "N",
+            "on": ["C", "C₁"]
+          }
+        ]
+      },
+      "correct": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Точки $M$ и $N$ — середины рёбер $AB$ и $CC_1$ куба. Как расположены прямые $MN$ и $A_1D_1$ (см. рисунок)?",
+        "hints": [],
+        "solution": "Не лежат в одной плоскости.",
+        "options": ["Пересекаются", "Параллельны", "Скрещиваются", "Совпадают"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Какие многоугольники могут получиться в сечении куба плоскостью?",
+        "hints": [],
+        "solution": "У куба 6 граней — в сечении не больше 6 сторон.",
+        "options": [
+          "Треугольник",
+          "Шестиугольник",
+          "Пятиугольник",
+          "Семиугольник",
+          "Восьмиугольник"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сопоставьте многогранник и формулу Эйлера: найдите число граней.",
+        "hints": [],
+        "solution": "$Г = Р - В + 2$.",
+        "options": [
+          "$В = 8$, $Р = 12$",
+          "$В = 6$, $Р = 9$",
+          "$В = 7$, $Р = 12$",
+          "$В = 12$, $Р = 18$"
+        ],
+        "matches": ["6", "5", "7", "8"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию наибольшее число сторон сечения многогранника плоскостью:",
+        "hints": [],
+        "solution": "4, 5, 6, 8.",
+        "options": ["Тетраэдр", "Четырёхугольная пирамида", "Куб", "Шестиугольная призма"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Если две различные плоскости имеют общую точку, то они пересекаются по ___, проходящей через эту точку.",
+        "hints": [],
+        "solution": "Аксиома о пересечении плоскостей.",
+        "accepted": ["прямой"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "3",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "В тетраэдре $ABCD$ точки $M$, $N$, $K$ — середины рёбер $AB$, $BC$, $BD$. Сколько сторон у сечения плоскостью $MNK$?",
+        "hints": [],
+        "solution": "Плоскость отсекает вершину $B$ — треугольник."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 4, 6, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "3 * a * sqrt(2) / 2",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Ребро куба {{a}} см. Найдите периметр сечения куба плоскостью, проходящей через середины трёх рёбер, выходящих из одной вершины (см).",
+        "hints": [],
+        "solution": "Каждая сторона — средняя линия треугольника со сторонами $a$: $\\dfrac{a\\sqrt2}{2}$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Что можно сказать о трёх прямых, попарно пересекающихся и не проходящих через одну точку?",
+        "hints": [],
+        "solution": "Плоскость двух из них содержит две точки третьей.",
+        "options": [
+          "Они лежат в одной плоскости",
+          "Они скрещиваются",
+          "Такого не бывает",
+          "Они параллельны"
+        ]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "6",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько скрещивающихся с диагональю $AC$ основания рёбер имеет куб?",
+        "hints": [],
+        "solution": "Скрещиваются: $BB_1$, $DD_1$, $A_1B_1$, $B_1C_1$, $C_1D_1$, $D_1A_1$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [3, 4, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "(n^3 + 5 * n + 6) / 6",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "На сколько частей делят пространство {{n}} плоскостей общего положения?",
+        "hints": [],
+        "solution": "Формула $\\dfrac{n^3 + 5n + 6}{6}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "20",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько всего плоскостей проходит хотя бы через три вершины куба?",
+        "hints": [],
+        "solution": "6 граней, 6 диагональных сечений и 8 треугольников, отсекающих вершины."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "24",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько пар скрещивающихся прямых образуют рёбра куба?",
+        "hints": [],
+        "solution": "Каждое из 12 рёбер скрещивается с 4: $12 \\cdot 4 / 2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 4, 6]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "cube",
+        "a": 4,
+        "segments": [],
+        "section": ["A", "C", "D₁"]
+      },
+      "answer": "a^2 * sqrt(3) / 2",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см²"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Ребро куба {{a}} см. Найдите площадь сечения через вершины $A$, $C$ и $D_1$ (см²).",
+        "hints": [],
+        "solution": "Правильный треугольник со стороной $a\\sqrt2$: $S = \\dfrac{(a\\sqrt2)^2\\sqrt3}{4}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 4, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "6 * a * sqrt(2) / 2",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Ребро куба {{a}} см. Найдите периметр сечения куба плоскостью через середины шести рёбер (правильный шестиугольник), см.",
+        "hints": [],
+        "solution": "Сторона шестиугольника $\\dfrac{a\\sqrt2}{2}$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Точки $M$ и $N$ — середины рёбер $AA_1$ и $CC_1$ куба. Какая фигура получится в сечении плоскостью $BMN$?",
+        "hints": [],
+        "solution": "Плоскость проходит через $D_1$; все стороны равны $\\dfrac{a\\sqrt5}{2}$, диагонали разные.",
+        "options": ["Ромб $BMD_1N$", "Треугольник", "Квадрат", "Трапеция"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения о скрещивающихся прямых $a$ и $b$.",
+        "hints": [],
+        "solution": "Через каждую точку $a$ — своя такая прямая.",
+        "options": [
+          "Через $a$ проходит ровно одна плоскость, параллельная $b$",
+          "Существует единственный общий перпендикуляр",
+          "Прямая, пересекающая $a$ и параллельная $b$, может быть не единственной",
+          "Они лежат в одной плоскости",
+          "Угол между ними всегда 90°"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "hard",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сопоставьте сечение куба плоскостью и его вид.",
+        "hints": [],
+        "solution": "Типичные сечения куба.",
+        "options": [
+          "$A$, $C$, $D_1$",
+          "$A$, $C$, $C_1$",
+          "Середины трёх рёбер у вершины $B$",
+          "Середины шести рёбер"
+        ],
+        "matches": [
+          "Правильный треугольник со стороной $a\\sqrt2$",
+          "Прямоугольник",
+          "Правильный треугольник со стороной $\\frac{a\\sqrt2}{2}$",
+          "Правильный шестиугольник"
+        ]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "hard",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Ребро куба 2. Расположите сечения по возрастанию площади:",
+        "hints": [],
+        "solution": "≈0,87; ≈3,46; ≈5,20; ≈5,66.",
+        "options": [
+          "Через середины трёх рёбер у вершины",
+          "Через $A$, $C$, $D_1$",
+          "Правильный шестиугольник через середины рёбер",
+          "Диагональное $AA_1C_1C$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "hard",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Прямая, лежащая в плоскости, делит эту плоскость на две ___.",
+        "hints": [],
+        "solution": "Аналог деления пространства плоскостью на полупространства.",
+        "accepted": ["полуплоскости", "полуплоскость"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 4, 6, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * a",
+      "tolerance": {},
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Ребро тетраэдра (все рёбра равны) {{a}} см. Найдите периметр сечения через середины четырёх рёбер, параллельного двум противоположным рёбрам (см).",
+        "hints": [],
+        "solution": "Сечение — квадрат со стороной $a/2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 4, 6, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "a^2 / 4",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см²"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Все рёбра тетраэдра равны {{a}} см. Найдите площадь сечения через середины четырёх рёбер, параллельного двум противоположным рёбрам (см²).",
+        "hints": [],
+        "solution": "Квадрат со стороной $a/2$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько прямых, пересекающих каждую из трёх попарно скрещивающихся прямых, существует в общем случае?",
+        "hints": [],
+        "solution": "Через каждую точку первой прямой обычно проходит одна такая прямая.",
+        "options": ["Бесконечно много", "Одна", "Ни одной", "Три"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "4",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько диагоналей (не лежащих в гранях) у куба?",
+        "hints": [],
+        "solution": "Диагонали $AC_1$, $BD_1$, $CA_1$, $DB_1$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "12",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько диагоналей граней у куба?",
+        "hints": [],
+        "solution": "По 2 в каждой из 6 граней."
+      }
+    }
+  }
+]
