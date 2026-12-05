@@ -1,0 +1,1500 @@
+[
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [50, 100, 200, 500]
+        }
+      ],
+      "constraints": [],
+      "answer": "1000 / n",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "мкм"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Дифракционная решётка имеет {{n}} штрихов на 1 мм. Найдите её период (мкм).",
+        "hints": [],
+        "solution": "$d = 1/N$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [2, 4, 5, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "1000 / d",
+      "tolerance": {},
+      "decimals": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Период решётки {{d}} мкм. Сколько штрихов приходится на 1 мм?",
+        "hints": [],
+        "solution": "$N = 1/d$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "lam",
+          "kind": "choice",
+          "values": [400, 500, 600, 750]
+        }
+      ],
+      "constraints": [],
+      "answer": "3e8 / (lam * 1e-9) / 1e14",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "·10¹⁴ Гц"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Длина волны света в вакууме {{lam}} нм. Найдите частоту (·10¹⁴ Гц). $c = 3 \\cdot 10^8$ м/с.",
+        "hints": [],
+        "solution": "$\\nu = c/\\lambda$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "lam",
+          "kind": "choice",
+          "values": [450, 600, 750]
+        },
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [1.5, 1.6]
+        }
+      ],
+      "constraints": [],
+      "answer": "lam / n",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "нм"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Свет с длиной волны {{lam}} нм в вакууме входит в стекло ($n = {{n}}$). Найдите длину волны в стекле (нм).",
+        "hints": [],
+        "solution": "$\\lambda_n = \\lambda/n$, частота не меняется."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [1, 2, 3, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * k",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Разность хода двух когерентных волн {{k}} длин волн. Сколько это полуволн?",
+        "hints": [],
+        "solution": "Чётное число полуволн — максимум."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Какие волны называют когерентными?",
+        "hints": [],
+        "solution": "Только когерентные волны дают устойчивую интерференцию.",
+        "options": [
+          "Волны с одинаковой частотой и постоянной разностью фаз",
+          "Любые волны одинаковой амплитуды",
+          "Волны от двух лампочек",
+          "Волны разного цвета"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Чем объясняется радужная окраска мыльных плёнок?",
+        "hints": [],
+        "solution": "Отражение от двух поверхностей плёнки.",
+        "options": ["Интерференцией света", "Дисперсией в призме", "Поляризацией", "Фотоэффектом"]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Огибание волнами препятствий называют",
+        "hints": [],
+        "solution": "Заметна, когда размер препятствия сравним с длиной волны.",
+        "options": ["дифракцией", "интерференцией", "дисперсией", "поляризацией"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Наложение когерентных волн с устойчивым усилением и ослаблением называют ___.",
+        "hints": [],
+        "solution": "Условие максимума $\\Delta = k\\lambda$.",
+        "accepted": ["интерференцией", "интерференция"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "easy",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сопоставьте явление и пример.",
+        "hints": [],
+        "solution": "Волновые явления.",
+        "options": ["Интерференция", "Дифракция", "Дисперсия", "Поляризация"],
+        "matches": [
+          "Цвета мыльного пузыря",
+          "Радужные полосы на CD-диске от решётки дорожек",
+          "Радуга",
+          "Затемнение в поляроидных очках"
+        ]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Какие явления доказывают волновую природу света?",
+        "hints": [],
+        "solution": "Поляризация показывает, что свет — поперечная волна.",
+        "options": [
+          "Интерференция",
+          "Дифракция",
+          "Поляризация",
+          "Фотоэффект",
+          "Прямолинейное распространение в однородной среде"
+        ]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [2, 4, 5]
+        },
+        {
+          "name": "lam",
+          "kind": "choice",
+          "values": [400, 500, 600]
+        }
+      ],
+      "constraints": [],
+      "answer": "lam / 1000 / d",
+      "tolerance": {},
+      "decimals": 3
+    },
+    "texts": {
+      "ru": {
+        "statement": "Период решётки {{d}} мкм, свет {{lam}} нм. Найдите синус угла для максимума первого порядка.",
+        "hints": [],
+        "solution": "$d\\sin\\varphi = \\lambda$."
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "easy",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию длины волны цвета:",
+        "hints": [],
+        "solution": "Примерно 400, 470, 530, 700 нм.",
+        "options": ["Фиолетовый", "Синий", "Зелёный", "Красный"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Явление, доказывающее, что световые волны поперечные, — это ___.",
+        "hints": [],
+        "solution": "Продольные волны не поляризуются.",
+        "accepted": ["поляризация", "поляризацией"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "dl",
+          "kind": "choice",
+          "values": [1.2, 2.4, 3]
+        },
+        {
+          "name": "lam",
+          "kind": "choice",
+          "values": [400, 600]
+        }
+      ],
+      "constraints": [],
+      "answer": "dl * 1000 / lam",
+      "tolerance": {},
+      "decimals": 1
+    },
+    "texts": {
+      "ru": {
+        "statement": "Разность хода двух когерентных волн {{dl}} мкм, длина волны {{lam}} нм. Сколько длин волн укладывается в разности хода?",
+        "hints": [],
+        "solution": "Целое число — максимум."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [2, 3, 5]
+        },
+        {
+          "name": "lam",
+          "kind": "choice",
+          "values": [450, 550, 700]
+        }
+      ],
+      "constraints": ["d * 1000 / lam != floor(d * 1000 / lam)"],
+      "answer": "floor(d * 1000 / lam)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "На решётку с периодом {{d}} мкм падает свет {{lam}} нм. Найдите наибольший порядок максимума.",
+        "hints": [],
+        "solution": "$k_{max} \\le d/\\lambda$ (берём целую часть)."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "lam",
+          "kind": "choice",
+          "values": [400, 500, 600, 700]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * lam / 1000 / 0.5",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "мкм"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Максимум второго порядка виден под углом 30° к нормали; длина волны {{lam}} нм. Найдите период решётки (мкм).",
+        "hints": [],
+        "solution": "$d\\sin\\varphi = k\\lambda$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [2, 4, 5]
+        },
+        {
+          "name": "s",
+          "kind": "choice",
+          "values": [0.1, 0.12, 0.15]
+        }
+      ],
+      "constraints": [],
+      "answer": "d * s * 1000",
+      "tolerance": {},
+      "decimals": 0,
+      "unit": "нм"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решётка с периодом {{d}} мкм; максимум первого порядка виден под углом, синус которого {{s}}. Найдите длину волны (нм).",
+        "hints": [],
+        "solution": "$\\lambda = d\\sin\\varphi$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "dl",
+          "kind": "choice",
+          "values": [1, 1.5, 3]
+        },
+        {
+          "name": "lam",
+          "kind": "choice",
+          "values": [400, 500, 600]
+        }
+      ],
+      "constraints": [],
+      "answer": "dl * 1000 / lam",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Разность хода двух когерентных волн {{dl}} мкм, длина волны {{lam}} нм. Найдите отношение $\\Delta/\\lambda$; целое — максимум, полуцелое — минимум.",
+        "hints": [],
+        "solution": "Сравнить с целым числом длин волн."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [100, 200, 300]
+        },
+        {
+          "name": "lam",
+          "kind": "choice",
+          "values": [500, 600]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * lam * 1e-9 * n * 1000",
+      "tolerance": {},
+      "decimals": 3
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решётка {{n}} штрихов/мм, свет {{lam}} нм. Найдите синус угла максимума второго порядка.",
+        "hints": [],
+        "solution": "$\\sin\\varphi = k\\lambda/d$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [10, 20, 50]
+        },
+        {
+          "name": "l",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "lam",
+          "kind": "choice",
+          "values": [500, 600]
+        }
+      ],
+      "constraints": [],
+      "answer": "l * lam / 1000 / d * 100",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решётка с периодом {{d}} мкм на расстоянии {{l}} м от экрана; свет {{lam}} нм. Найдите расстояние от центрального до первого максимума (см). Углы малые.",
+        "hints": [],
+        "solution": "$x = L\\lambda/d$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [2, 3, 5]
+        },
+        {
+          "name": "lam",
+          "kind": "choice",
+          "values": [450, 550, 700]
+        }
+      ],
+      "constraints": ["d * 1000 / lam != floor(d * 1000 / lam)"],
+      "answer": "2 * floor(d * 1000 / lam) + 1",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько всего максимумов (вместе с центральным) даёт решётка с периодом {{d}} мкм для света {{lam}} нм?",
+        "hints": [],
+        "solution": "$2k_{max} + 1$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Что будет в точке, где разность хода когерентных волн равна $3\\lambda/2$?",
+        "hints": [],
+        "solution": "Нечётное число полуволн.",
+        "options": ["Минимум (ослабление)", "Максимум", "Ничего особенного", "Удвоение частоты"]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Какой цвет в спектре решётки отклоняется сильнее всего?",
+        "hints": [],
+        "solution": "$\\sin\\varphi \\sim \\lambda$ — у призмы наоборот.",
+        "options": ["Красный", "Фиолетовый", "Зелёный", "Все одинаково"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения об интерференции.",
+        "hints": [],
+        "solution": "Закон сохранения энергии не нарушается.",
+        "options": [
+          "Источники должны быть когерентными",
+          "В минимуме разность хода — нечётное число полуволн",
+          "Энергия перераспределяется, но сохраняется",
+          "Свет двух лампочек даёт устойчивую картину",
+          "В максимуме энергия возникает из ничего"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "medium",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решётка $d = 2$ мкм, свет 500 нм. Сопоставьте порядок максимума и синус угла.",
+        "hints": [],
+        "solution": "$\\sin\\varphi = k\\lambda/d$.",
+        "options": ["$k = 1$", "$k = 2$", "$k = 3$", "$k = 4$"],
+        "matches": ["0,25", "0,5", "0,75", "1 — не наблюдается"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "medium",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решётка 4 мкм, свет 500 нм. Расположите максимумы по возрастанию угла:",
+        "hints": [],
+        "solution": "Чем больше $k$, тем больше угол.",
+        "options": ["Центральный", "Первый", "Третий", "Седьмой"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "medium",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Устройство из большого числа параллельных щелей для разложения света в спектр называют дифракционной ___.",
+        "hints": [],
+        "solution": "Её характеристика — период $d$.",
+        "accepted": ["решёткой", "решеткой"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [0.5, 1, 2]
+        },
+        {
+          "name": "l",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "lam",
+          "kind": "choice",
+          "values": [500, 600]
+        }
+      ],
+      "constraints": [],
+      "answer": "l * lam * 1e-9 / (x * 1e-3) * 1000",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "мм"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расстояние между соседними интерференционными полосами {{x}} мм; расстояние до экрана {{l}} м, свет {{lam}} нм. Найдите расстояние между щелями (мм).",
+        "hints": [],
+        "solution": "$\\Delta x = \\dfrac{L\\lambda}{d}$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "medium",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "k * l / d",
+      "variables": ["k", "l", "d"],
+      "range": [1, 10]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите синус угла максимума порядка $k$ для решётки с периодом $d$ и длиной волны $l$.",
+        "hints": [],
+        "solution": "$d\\sin\\varphi = k\\lambda$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [1.33, 1.4]
+        },
+        {
+          "name": "lam",
+          "kind": "choice",
+          "values": [500, 600, 700]
+        }
+      ],
+      "constraints": [],
+      "answer": "lam / (2 * n)",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "нм"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Минимальная толщина мыльной плёнки ($n = {{n}}$), при которой отражённый свет {{lam}} нм ослаблен при нормальном падении (нм).",
+        "hints": [],
+        "solution": "С учётом потери полуволны при отражении: $2dn = \\lambda$ даёт минимум."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [1.25, 1.3, 1.38]
+        },
+        {
+          "name": "lam",
+          "kind": "choice",
+          "values": [500, 550, 600]
+        }
+      ],
+      "constraints": [],
+      "answer": "lam / (4 * n)",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "нм"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Просветляющая плёнка ($n = {{n}}$) на стекле гасит отражённый свет {{lam}} нм. Найдите её минимальную толщину (нм).",
+        "hints": [],
+        "solution": "$2dn = \\lambda/2$ (обе волны теряют полуволну)."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "d1",
+          "kind": "choice",
+          "values": [4, 8, 10]
+        },
+        {
+          "name": "d2",
+          "kind": "choice",
+          "values": [1, 2]
+        }
+      ],
+      "constraints": [],
+      "answer": "d1 / d2",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Две решётки: у первой период {{d1}} мкм, у второй {{d2}} мкм. Во сколько раз шире спектр первого порядка (по синусу) у второй?",
+        "hints": [],
+        "solution": "$\\sin\\varphi \\sim 1/d$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [2, 4, 5, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "(0.75 - 0.4) / d",
+      "tolerance": {},
+      "decimals": 3
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решётка с периодом {{d}} мкм освещена белым светом (400–750 нм). Найдите разность синусов углов красного и фиолетового краёв спектра первого порядка.",
+        "hints": [],
+        "solution": "$\\sin\\varphi = \\lambda/d$ для каждого края."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "l",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [10, 20]
+        },
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [10, 12, 14]
+        }
+      ],
+      "constraints": [],
+      "answer": "x / 100 / 2 * d / l * 1000",
+      "tolerance": {},
+      "decimals": 0,
+      "unit": "нм"
+    },
+    "texts": {
+      "ru": {
+        "statement": "На экране на расстоянии {{l}} м от решётки ($d = {{d}}$ мкм) расстояние между максимумами первого порядка (слева и справа) {{x}} см. Найдите длину волны (нм). Углы малые.",
+        "hints": [],
+        "solution": "$x_1 = L\\lambda/d$, расстояние между ними $2x_1$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "lam",
+          "kind": "choice",
+          "values": [400, 500, 600]
+        }
+      ],
+      "constraints": [],
+      "answer": "lam / 1000 / 0.5",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "мкм"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Свет падает нормально на решётку; угол между максимумами первого порядка слева и справа 60°. Длина волны {{lam}} нм. Найдите период (мкм).",
+        "hints": [],
+        "solution": "Каждый максимум — под 30°."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Почему центральный максимум решётки при белом свете — белый?",
+        "hints": [],
+        "solution": "Остальные максимумы разложены в спектр.",
+        "options": [
+          "Для всех длин волн при $k = 0$ разность хода равна нулю",
+          "Белый свет не дифрагирует",
+          "Решётка поглощает цветные лучи",
+          "Из-за дисперсии в стекле"
+        ]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Как увеличить расстояние между максимумами решётки на экране?",
+        "hints": [],
+        "solution": "$x = L\\lambda/d$.",
+        "options": [
+          "Взять решётку с меньшим периодом",
+          "Отодвинуть экран",
+          "Использовать красный свет вместо синего",
+          "Взять решётку с большим периодом",
+          "Использовать фиолетовый свет"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сопоставьте условие и результат интерференции (разность хода $\\Delta$).",
+        "hints": [],
+        "solution": "Чётное/нечётное число полуволн.",
+        "options": [
+          "$\\Delta = 0$",
+          "$\\Delta = \\lambda/2$",
+          "$\\Delta = 2\\lambda$",
+          "$\\Delta = 5\\lambda/2$"
+        ],
+        "matches": ["Центральный максимум", "Первый минимум", "Второй максимум", "Третий минимум"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию угла максимума первого порядка для решётки 2 мкм цвета:",
+        "hints": [],
+        "solution": "$\\sin\\varphi = \\lambda/d$.",
+        "options": ["Фиолетовый 400 нм", "Синий 480 нм", "Жёлтый 580 нм", "Красный 700 нм"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Нанесение тонкой плёнки на объектив для уменьшения отражения называют ___ оптики.",
+        "hints": [],
+        "solution": "Отражённые волны гасят друг друга.",
+        "accepted": ["просветлением", "просветление"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [0.5, 1]
+        },
+        {
+          "name": "lam",
+          "kind": "choice",
+          "values": [500, 600]
+        },
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        }
+      ],
+      "constraints": [],
+      "answer": "x * 1e-3 * d * 1e-3 / (lam * 1e-9)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "м"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Две щели на расстоянии {{d}} мм освещены светом {{lam}} нм. На каком расстоянии (м) от щелей поставить экран, чтобы полосы шли через {{x}} мм?",
+        "hints": [],
+        "solution": "$L = \\dfrac{\\Delta x \\cdot d}{\\lambda}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "l",
+          "kind": "choice",
+          "values": [1, 1.5, 3]
+        }
+      ],
+      "constraints": [],
+      "answer": "l * 1.33",
+      "tolerance": {},
+      "decimals": 3,
+      "unit": "мкм"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Разность хода двух лучей в воде ($n = 1{,}33$) равна геометрической разности {{l}} мкм. Найдите оптическую разность хода (мкм).",
+        "hints": [],
+        "solution": "$\\Delta_{опт} = n\\Delta$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [1.5, 2, 2.4]
+        }
+      ],
+      "constraints": [],
+      "answer": "d * 1000 / 3",
+      "tolerance": {},
+      "decimals": 0,
+      "unit": "нм"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Для решётки с периодом {{d}} мкм найдите наибольшую длину волны (нм), для которой ещё виден максимум третьего порядка.",
+        "hints": [],
+        "solution": "$\\sin\\varphi \\le 1$ ⇒ $\\lambda \\le d/3$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "x * d / l",
+      "variables": ["x", "d", "l"],
+      "range": [1, 10]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите длину волны по расстоянию $x$ от центра до первого максимума на экране на расстоянии $l$ от решётки с периодом $d$ (углы малые).",
+        "hints": [],
+        "solution": "$\\lambda = xd/L$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "w",
+          "kind": "choice",
+          "values": [5, 10, 20]
+        },
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [100, 300, 600]
+        }
+      ],
+      "constraints": [],
+      "answer": "w * n",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решётка шириной {{w}} мм имеет {{n}} штрихов/мм. Найдите её разрешающую способность в первом порядке.",
+        "hints": [],
+        "solution": "$R = kN$, $N$ — полное число штрихов."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "589 / 0.6",
+      "tolerance": {},
+      "decimals": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Какое наименьшее число штрихов должна иметь решётка, чтобы в первом порядке разрешить жёлтый дублет натрия (589,0 и 589,6 нм)?",
+        "hints": [],
+        "solution": "$N = \\dfrac{\\lambda}{k\\Delta\\lambda}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [300, 400]
+        },
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [1]
+        }
+      ],
+      "constraints": [],
+      "answer": "4 * 1.33 * d / (2 * k + 1)",
+      "tolerance": {},
+      "decimals": 0,
+      "unit": "нм"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Мыльная плёнка ($n = 1{,}33$) толщиной {{d}} нм освещена белым светом по нормали. Какая длина волны (нм) в видимой области максимально усилена при отражении (порядок {{k}})?",
+        "hints": [],
+        "solution": "$2dn = (k + \\tfrac12)\\lambda$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [0.5, 1]
+        },
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [5, 10, 12]
+        },
+        {
+          "name": "lam",
+          "kind": "choice",
+          "values": [500, 600]
+        }
+      ],
+      "constraints": [],
+      "answer": "(1.5 - 1) * t * 1000 / lam",
+      "tolerance": {},
+      "decimals": 1
+    },
+    "texts": {
+      "ru": {
+        "statement": "Щели Юнга на расстоянии {{d}} мм; одну щель закрыли стеклянной пластинкой ($n = 1{,}5$) толщиной {{t}} мкм. На сколько полос сместится картина (свет {{lam}} нм)?",
+        "hints": [],
+        "solution": "Добавочная разность хода $(n - 1)t$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "lam",
+          "kind": "choice",
+          "values": [400, 500, 600]
+        }
+      ],
+      "constraints": ["lam * 1e-9 * 5e5 + 0.5 < 1"],
+      "answer": "lam * 1e-9 * 5e5 + 0.5",
+      "tolerance": {},
+      "decimals": 3
+    },
+    "texts": {
+      "ru": {
+        "statement": "Свет {{lam}} нм падает на решётку (500 штрихов/мм) под углом $\\theta = 30°$ к нормали. Для максимума первого порядка $d(\\sin\\varphi - \\sin\\theta) = \\lambda$. Найдите $\\sin\\varphi$.",
+        "hints": [],
+        "solution": "$\\sin\\varphi = \\sin\\theta + \\lambda/d$, $d = 2$ мкм."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [1, 2, 5]
+        },
+        {
+          "name": "lam",
+          "kind": "choice",
+          "values": [500, 600]
+        }
+      ],
+      "constraints": [],
+      "answer": "lam * 1e-9 / (2 * a * 1e-4) * 1000",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "мм"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Воздушный клин между стеклянными пластинками; угол клина {{a}}·10⁻⁴ рад, свет {{lam}} нм. Найдите ширину интерференционной полосы (мм).",
+        "hints": [],
+        "solution": "$b = \\dfrac{\\lambda}{2\\alpha}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "lam",
+          "kind": "choice",
+          "values": [600, 660, 750]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * lam / 3",
+      "tolerance": {},
+      "decimals": 0,
+      "unit": "нм"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Спектры второго и третьего порядков решётки перекрываются. Какая длина волны третьего порядка (нм) совпадает с красной линией {{lam}} нм второго порядка?",
+        "hints": [],
+        "solution": "$2\\lambda_1 = 3\\lambda_2$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Почему в центре колец Ньютона в отражённом свете тёмное пятно?",
+        "hints": [],
+        "solution": "Разность хода $\\lambda/2$ при нулевой толщине.",
+        "options": [
+          "При отражении от стекла (более плотной среды) теряется полуволна",
+          "Толщина воздуха равна длине волны",
+          "Свет не доходит до центра",
+          "Стекло поглощает свет"
+        ]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения о разрешающей способности решётки.",
+        "hints": [],
+        "solution": "$R = kN$.",
+        "options": [
+          "Растёт с числом штрихов",
+          "Растёт с порядком спектра",
+          "Позволяет различать близкие линии",
+          "Не зависит от числа штрихов",
+          "Уменьшается с порядком спектра"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "hard",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сопоставьте учёного и вклад в волновую оптику.",
+        "hints": [],
+        "solution": "История волновой оптики.",
+        "options": ["Юнг", "Френель", "Гюйгенс", "Ньютон"],
+        "matches": [
+          "Опыт с двумя щелями",
+          "Теория дифракции (зоны)",
+          "Принцип вторичных волн",
+          "Кольца при отражении от линзы на пластине"
+        ]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "hard",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решётка 1 мкм. Расположите по возрастанию числа видимых максимумов для света:",
+        "hints": [],
+        "solution": "$2\\lfloor d/\\lambda\\rfloor + 1$: 3, 5, 7, 9.",
+        "options": ["700 нм", "450 нм", "320 нм (УФ, на фотоплёнке)", "240 нм (УФ, на фотоплёнке)"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "hard",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Каждая точка фронта волны является источником вторичных волн — это принцип Гюйгенса — ___.",
+        "hints": [],
+        "solution": "Френель добавил интерференцию вторичных волн.",
+        "accepted": ["Френеля"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [2, 3, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "(asin(0.7 / d) - asin(0.4 / d)) * 180 / pi",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Решётка с периодом {{d}} мкм. Найдите угловое расстояние (в градусах) между максимумами первого порядка для 400 и 700 нм.",
+        "hints": [],
+        "solution": "Разность углов $\\arcsin(\\lambda/d)$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [1, 4, 9]
+        },
+        {
+          "name": "lam",
+          "kind": "choice",
+          "values": [500, 600]
+        },
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [1, 2, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "sqrt(k * r * lam * 1e-9) * 1000",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "мм"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Радиус {{k}}-го тёмного кольца Ньютона в отражённом свете {{lam}} нм; радиус кривизны линзы {{r}} м. Найдите радиус кольца (мм).",
+        "hints": [],
+        "solution": "$r_k = \\sqrt{kR\\lambda}$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "hard",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "l / (4 * n)",
+      "variables": ["l", "n"],
+      "range": [1, 10]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите минимальную толщину просветляющей плёнки с показателем $n$ для длины волны $l$.",
+        "hints": [],
+        "solution": "$d = \\lambda/(4n)$."
+      }
+    }
+  }
+]

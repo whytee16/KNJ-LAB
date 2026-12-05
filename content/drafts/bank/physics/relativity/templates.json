@@ -1,0 +1,1425 @@
+[
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [1, 2, 5, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "m / 1000 * 9e16 / 1e13",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "·10¹³ Дж"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите энергию покоя тела массой {{m}} г (·10¹³ Дж). $c = 3 \\cdot 10^8$ м/с.",
+        "hints": [],
+        "solution": "$E_0 = mc^2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [0.6, 0.8, 0.28, 0.96]
+        }
+      ],
+      "constraints": [],
+      "answer": "sqrt(1 - b^2)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Корабль движется со скоростью {{b}}$c$. Найдите множитель $\\sqrt{1 - v^2/c^2}$.",
+        "hints": [],
+        "solution": "Множитель релятивистских эффектов."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "dm",
+          "kind": "choice",
+          "values": [1, 2, 5, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "dm * 1e-6 * 9e16 / 1e10",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "·10¹⁰ Дж"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Масса покоя частицы уменьшилась на {{dm}} мг в реакции. Сколько энергии выделилось (·10¹⁰ Дж)? $c = 3 \\cdot 10^8$ м/с.",
+        "hints": [],
+        "solution": "$\\Delta E = \\Delta mc^2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "e",
+          "kind": "choice",
+          "values": [9, 18, 45, 90]
+        }
+      ],
+      "constraints": [],
+      "answer": "e * 1e6 / 9e16 / 1e-11",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "·10⁻¹¹ кг"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Тело получило энергию {{e}} МДж. На сколько увеличилась его масса (·10⁻¹¹ кг)? $c = 3 \\cdot 10^8$ м/с.",
+        "hints": [],
+        "solution": "$\\Delta m = \\Delta E/c^2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [0.5, 0.8, 0.9]
+        }
+      ],
+      "constraints": [],
+      "answer": "1",
+      "tolerance": {},
+      "decimals": 1
+    },
+    "texts": {
+      "ru": {
+        "statement": "Космический корабль удаляется от Земли со скоростью {{b}}$c$ и посылает световой сигнал вперёд. С какой скоростью (в долях $c$) сигнал движется относительно Земли?",
+        "hints": [],
+        "solution": "Второй постулат: скорость света одинакова во всех ИСО."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Кто создал специальную теорию относительности?",
+        "hints": [],
+        "solution": "1905 год.",
+        "options": ["А. Эйнштейн", "И. Ньютон", "Дж. Максвелл", "Н. Бор"]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Что утверждает первый постулат СТО?",
+        "hints": [],
+        "solution": "Принцип относительности.",
+        "options": [
+          "Все физические законы одинаковы во всех инерциальных системах отсчёта",
+          "Скорость света зависит от скорости источника",
+          "Время абсолютно",
+          "Масса не зависит от энергии"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Как идут движущиеся часы с точки зрения неподвижного наблюдателя?",
+        "hints": [],
+        "solution": "Релятивистское замедление времени.",
+        "options": ["Медленнее", "Быстрее", "Так же", "Останавливаются"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Скорость света в вакууме одинакова во всех инерциальных системах отсчёта — это второй ___ СТО.",
+        "hints": [],
+        "solution": "Не зависит от движения источника и приёмника.",
+        "accepted": ["постулат"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "easy",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сопоставьте эффект и формулу.",
+        "hints": [],
+        "solution": "Формулы СТО.",
+        "options": [
+          "Замедление времени",
+          "Сокращение длины",
+          "Энергия покоя",
+          "Связь энергии и импульса"
+        ],
+        "matches": [
+          "$t = \\dfrac{t_0}{\\sqrt{1 - v^2/c^2}}$",
+          "$l = l_0\\sqrt{1 - v^2/c^2}$",
+          "$E_0 = mc^2$",
+          "$E^2 = (mc^2)^2 + (pc)^2$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения СТО.",
+        "hints": [],
+        "solution": "Следствия постулатов.",
+        "options": [
+          "Скорость света — предельная скорость передачи сигнала",
+          "Длина движущегося тела вдоль движения сокращается",
+          "Одновременность событий относительна",
+          "Время течёт одинаково во всех системах",
+          "Скорость света зависит от скорости источника"
+        ]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [0.1, 0.5, 0.6, 0.8]
+        }
+      ],
+      "constraints": [],
+      "answer": "3 * b",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "·10⁸ м/с"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Отношение скорости к скорости света {{b}}. Найдите скорость (·10⁸ м/с). $c = 3 \\cdot 10^8$ м/с.",
+        "hints": [],
+        "solution": "$v = \\beta c$."
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "easy",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию релятивистское сокращение длины при скорости:",
+        "hints": [],
+        "solution": "Чем ближе к $c$, тем сильнее эффект.",
+        "options": ["0,1c", "0,6c", "0,8c", "0,99c"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Формула $E = mc^2$ выражает связь массы и ___.",
+        "hints": [],
+        "solution": "Энергия покоя.",
+        "accepted": ["энергии", "энергия"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "9.1e-31 * 9e16 / 1e-14",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "·10⁻¹⁴ Дж"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите энергию покоя электрона (·10⁻¹⁴ Дж). $m = 9{,}1 \\cdot 10^{-31}$ кг, $c = 3 \\cdot 10^8$ м/с.",
+        "hints": [],
+        "solution": "$E_0 = mc^2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "t0",
+          "kind": "choice",
+          "values": [1, 2, 2.2]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [0.6, 0.8, 0.96]
+        }
+      ],
+      "constraints": [],
+      "answer": "t0 / sqrt(1 - b^2)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "мкс"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Собственное время жизни частицы {{t0}} мкс; она движется со скоростью {{b}}$c$. Найдите время жизни в лабораторной системе (мкс).",
+        "hints": [],
+        "solution": "$t = \\dfrac{t_0}{\\sqrt{1 - \\beta^2}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "l0",
+          "kind": "choice",
+          "values": [1, 2, 5, 10]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [0.6, 0.8, 0.96]
+        }
+      ],
+      "constraints": [],
+      "answer": "l0 * sqrt(1 - b^2)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "м"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Стержень длиной {{l0}} м в собственной системе движется вдоль своей длины со скоростью {{b}}$c$. Найдите его длину для неподвижного наблюдателя.",
+        "hints": [],
+        "solution": "$l = l_0\\sqrt{1 - \\beta^2}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [1.25, 2, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "sqrt(1 - 1 / k^2)",
+      "tolerance": {},
+      "decimals": 3
+    },
+    "texts": {
+      "ru": {
+        "statement": "При какой скорости (в долях $c$) длина тела сократится в {{k}} раза?",
+        "hints": [],
+        "solution": "$\\sqrt{1 - \\beta^2} = 1/k$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [1.25, 2, 3, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "sqrt(1 - 1 / k^2)",
+      "tolerance": {},
+      "decimals": 3
+    },
+    "texts": {
+      "ru": {
+        "statement": "Полная энергия частицы в {{k}} раза больше энергии покоя. Найдите скорость (в долях $c$).",
+        "hints": [],
+        "solution": "$E = \\dfrac{E_0}{\\sqrt{1 - \\beta^2}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [0.511, 938, 106]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [0.6, 0.8]
+        }
+      ],
+      "constraints": [],
+      "answer": "m / sqrt(1 - b^2)",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "МэВ"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Масса покоя частицы {{m}} МэВ/$c^2$, скорость {{b}}$c$. Найдите полную энергию (МэВ).",
+        "hints": [],
+        "solution": "$E = \\gamma mc^2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [0.511, 938, 106]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [0.6, 0.8]
+        }
+      ],
+      "constraints": [],
+      "answer": "m / sqrt(1 - b^2) - m",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "МэВ"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Масса покоя частицы {{m}} МэВ/$c^2$, скорость {{b}}$c$. Найдите кинетическую энергию (МэВ).",
+        "hints": [],
+        "solution": "$E_к = (\\gamma - 1)mc^2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "3.8e26 / 9e16 / 1e9",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "·10⁹ кг"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Солнце излучает мощность $3{,}8 \\cdot 10^{26}$ Вт. На сколько уменьшается его масса за секунду (·10⁹ кг)? $c = 3 \\cdot 10^8$ м/с.",
+        "hints": [],
+        "solution": "$\\Delta m = P t/c^2$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Две ракеты летят навстречу со скоростями $0{,}8c$ относительно Земли. Какова их относительная скорость по СТО?",
+        "hints": [],
+        "solution": "$u = \\dfrac{2v}{1 + v^2/c^2}$.",
+        "options": ["Меньше $c$ (около $0{,}98c$)", "$1{,}6c$", "Ровно $c$", "$0{,}8c$"]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Почему в обычной жизни не заметны релятивистские эффекты?",
+        "hints": [],
+        "solution": "При $v \\ll c$ множитель почти 1.",
+        "options": [
+          "Скорости много меньше скорости света",
+          "Часы неточные",
+          "Эффекты есть только в вакууме",
+          "Масса тел слишком велика"
+        ]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Мюоны рождаются в верхних слоях атмосферы и долетают до Земли. Выберите верные объяснения.",
+        "hints": [],
+        "solution": "Два взгляда на один эффект.",
+        "options": [
+          "В системе Земли их время жизни увеличено",
+          "В системе мюона толщина атмосферы сокращена",
+          "Это подтверждает СТО",
+          "Мюоны движутся быстрее света",
+          "Время жизни мюона не зависит от системы отсчёта"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "medium",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Частица с $\\beta = 0{,}6$ ($\\gamma = 1{,}25$). Сопоставьте.",
+        "hints": [],
+        "solution": "$\\gamma$ и $1/\\gamma$.",
+        "options": [
+          "Время жизни (собственное 4 мкс)",
+          "Длина (собственная 5 м)",
+          "Полная энергия ($E_0 = 100$ МэВ)",
+          "Кинетическая энергия ($E_0 = 100$ МэВ)"
+        ],
+        "matches": ["5 мкс", "4 м", "125 МэВ", "25 МэВ"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "medium",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию полную энергию протона (масса 938 МэВ/$c^2$) при скорости:",
+        "hints": [],
+        "solution": "$\\gamma$: 1; 1,25; 1,67; 3,57.",
+        "options": ["0", "0,6c", "0,8c", "0,96c"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "medium",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Величину $\\gamma = 1/\\sqrt{1 - v^2/c^2}$ называют лоренц-___.",
+        "hints": [],
+        "solution": "Всегда не меньше 1.",
+        "accepted": ["фактором", "фактор"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "t0",
+          "kind": "choice",
+          "values": [3, 6, 12]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [0.6, 0.8]
+        }
+      ],
+      "constraints": [],
+      "answer": "t0 / sqrt(1 - b^2)",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "лет"
+    },
+    "texts": {
+      "ru": {
+        "statement": "По часам космонавта полёт длился {{t0}} лет при скорости {{b}}$c$. Сколько лет прошло на Земле?",
+        "hints": [],
+        "solution": "$t = \\gamma t_0$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "medium",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "e - m * c^2",
+      "variables": ["e", "m", "c"],
+      "range": [1, 10]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите кинетическую энергию частицы через её полную энергию $e$, массу $m$ и скорость света $c$.",
+        "hints": [],
+        "solution": "$E_к = E - mc^2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "b1",
+          "kind": "choice",
+          "values": [0.5, 0.6, 0.8]
+        },
+        {
+          "name": "b2",
+          "kind": "choice",
+          "values": [0.5, 0.6, 0.9]
+        }
+      ],
+      "constraints": [],
+      "answer": "(b1 + b2) / (1 + b1 * b2)",
+      "tolerance": {},
+      "decimals": 3
+    },
+    "texts": {
+      "ru": {
+        "statement": "Две частицы летят навстречу со скоростями {{b1}}$c$ и {{b2}}$c$ относительно лаборатории. Найдите скорость одной относительно другой (в долях $c$).",
+        "hints": [],
+        "solution": "$u = \\dfrac{v_1 + v_2}{1 + v_1v_2/c^2}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "b1",
+          "kind": "choice",
+          "values": [0.5, 0.6]
+        },
+        {
+          "name": "b2",
+          "kind": "choice",
+          "values": [0.5, 0.8]
+        }
+      ],
+      "constraints": [],
+      "answer": "(b1 + b2) / (1 + b1 * b2)",
+      "tolerance": {},
+      "decimals": 3
+    },
+    "texts": {
+      "ru": {
+        "statement": "Ракета летит со скоростью {{b1}}$c$ и выпускает вперёд снаряд со скоростью {{b2}}$c$ относительно ракеты. Найдите скорость снаряда относительно Земли (в долях $c$).",
+        "hints": [],
+        "solution": "Релятивистское сложение скоростей."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [100, 511, 1022]
+        }
+      ],
+      "constraints": [],
+      "answer": "1 + u / 511",
+      "tolerance": {},
+      "decimals": 3
+    },
+    "texts": {
+      "ru": {
+        "statement": "Электрон ускорен разностью потенциалов {{u}} кВ. Найдите отношение его полной энергии к энергии покоя ($m_ec^2 = 511$ кэВ).",
+        "hints": [],
+        "solution": "$E = E_0 + eU$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [3, 6, 8, 12]
+        },
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [4, 5, 8]
+        }
+      ],
+      "constraints": [],
+      "answer": "sqrt(p^2 + m^2)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "МэВ"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Импульс частицы {{p}} МэВ/$c$, масса {{m}} МэВ/$c^2$. Найдите полную энергию (МэВ).",
+        "hints": [],
+        "solution": "$E^2 = (pc)^2 + (mc^2)^2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [0.6, 0.8, 0.96]
+        }
+      ],
+      "constraints": [],
+      "answer": "1 / sqrt(1 - b^2) - 1",
+      "tolerance": {},
+      "decimals": 3
+    },
+    "texts": {
+      "ru": {
+        "statement": "Какую работу (в долях $mc^2$) нужно совершить, чтобы разогнать частицу из покоя до скорости {{b}}$c$?",
+        "hints": [],
+        "solution": "$A = (\\gamma - 1)mc^2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "1 / 0.6 - 1 / 0.8",
+      "tolerance": {},
+      "decimals": 3
+    },
+    "texts": {
+      "ru": {
+        "statement": "Какую работу (в долях $mc^2$) нужно совершить, чтобы увеличить скорость частицы с 0,6$c$ до 0,8$c$?",
+        "hints": [],
+        "solution": "$\\gamma_2 - \\gamma_1 = 1{,}667 - 1{,}25$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "l0",
+          "kind": "choice",
+          "values": [1, 2, 5]
+        },
+        {
+          "name": "l",
+          "kind": "choice",
+          "values": [0.6, 0.8]
+        }
+      ],
+      "constraints": ["l < l0"],
+      "answer": "sqrt(1 - (l / l0)^2)",
+      "tolerance": {},
+      "decimals": 3
+    },
+    "texts": {
+      "ru": {
+        "statement": "Стержень длиной {{l0}} м в покое; при движении его длина {{l}} м. Найдите скорость (в долях $c$).",
+        "hints": [],
+        "solution": "$l/l_0 = \\sqrt{1 - \\beta^2}$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Классическая формула кинетической энергии $mv^2/2$ при $v = 0{,}8c$ даёт значение",
+        "hints": [],
+        "solution": "$0{,}32mc^2$ против $0{,}667mc^2$.",
+        "options": [
+          "меньше релятивистского",
+          "больше релятивистского",
+          "равное релятивистскому",
+          "отрицательное"
+        ]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения о массе и энергии.",
+        "hints": [],
+        "solution": "Масса фотона равна нулю.",
+        "options": [
+          "Масса покоя — инвариант",
+          "Энергия покоя пропорциональна массе",
+          "Масса системы может быть меньше суммы масс частей (энергия связи)",
+          "Энергия покоя фотона больше нуля",
+          "Масса покоя зависит от скорости"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сопоставьте скорость частицы и лоренц-фактор $\\gamma$.",
+        "hints": [],
+        "solution": "$\\gamma = 1/\\sqrt{1 - \\beta^2}$.",
+        "options": ["$0{,}6c$", "$0{,}8c$", "$0{,}96c$", "$0{,}28c$"],
+        "matches": ["1,25", "≈1,67", "≈3,57", "≈1,04"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию кинетическую энергию частицы массы $m$ при скорости:",
+        "hints": [],
+        "solution": "$(\\gamma - 1)mc^2$.",
+        "options": ["$0{,}28c$", "$0{,}6c$", "$0{,}8c$", "$0{,}96c$"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "События, одновременные в одной системе отсчёта, могут быть неодновременными в другой — это относительность ___.",
+        "hints": [],
+        "solution": "Следствие постоянства $c$.",
+        "accepted": ["одновременности"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [0.6, 0.8]
+        }
+      ],
+      "constraints": [],
+      "answer": "a^2 * sqrt(1 - b^2)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "м²"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Квадрат со стороной {{a}} м движется вдоль одной из сторон со скоростью {{b}}$c$. Найдите его площадь для неподвижного наблюдателя.",
+        "hints": [],
+        "solution": "Сокращается только сторона вдоль движения."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "ek",
+          "kind": "choice",
+          "values": [234.5, 469, 938, 1876]
+        }
+      ],
+      "constraints": [],
+      "answer": "1 + ek / 938",
+      "tolerance": {},
+      "decimals": 3
+    },
+    "texts": {
+      "ru": {
+        "statement": "Протон ($m_pc^2 = 938$ МэВ) имеет кинетическую энергию {{ek}} МэВ. Найдите $\\gamma$.",
+        "hints": [],
+        "solution": "$\\gamma = 1 + E_к/(mc^2)$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "(u + v) / (1 + u * v / c^2)",
+      "variables": ["u", "v", "c"],
+      "range": [1, 10]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите скорость сближения (по СТО) двух частиц, летящих навстречу со скоростями $u$ и $v$, при скорости света $c$.",
+        "hints": [],
+        "solution": "Релятивистский закон сложения скоростей."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [4, 8, 12]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [0.6, 0.8]
+        }
+      ],
+      "constraints": [],
+      "answer": "d / b * sqrt(1 - b^2)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "лет"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Космонавт летит к звезде на расстоянии {{d}} св. лет (в системе Земли) со скоростью {{b}}$c$. Сколько лет пройдёт по его часам?",
+        "hints": [],
+        "solution": "$t_0 = \\dfrac{d}{v}\\sqrt{1 - \\beta^2}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [3, 4, 8, 12]
+        },
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [4, 5, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "d / sqrt(d^2 + t^2)",
+      "tolerance": {},
+      "decimals": 3
+    },
+    "texts": {
+      "ru": {
+        "statement": "С какой скоростью (в долях $c$) должна лететь ракета, чтобы долететь до звезды на расстоянии {{d}} св. лет за {{t}} лет по часам экипажа?",
+        "hints": [],
+        "solution": "$\\dfrac{d}{v}\\sqrt{1 - \\beta^2} = t$ ⇒ $\\beta = \\dfrac{d}{\\sqrt{d^2 + t^2}}$ (в св. годах)."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [10, 15]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [0.99, 0.995, 0.998]
+        }
+      ],
+      "constraints": [],
+      "answer": "b * 3e8 * 2.2e-6 / sqrt(1 - b^2) / 1000",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "км"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Мюон ($\\tau_0 = 2{,}2$ мкс) рождается на высоте {{h}} км и летит вниз со скоростью {{b}}$c$. Какое расстояние (км) он пролетит за своё среднее время жизни в системе Земли? $c = 3 \\cdot 10^8$ м/с.",
+        "hints": [],
+        "solution": "$s = v\\gamma\\tau_0$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "sqrt(3)",
+      "tolerance": {},
+      "decimals": 3
+    },
+    "texts": {
+      "ru": {
+        "statement": "Кинетическая энергия частицы равна её энергии покоя. Во сколько раз её импульс больше $mc$?",
+        "hints": [],
+        "solution": "$\\gamma = 2$, $p = \\gamma m v = mc\\sqrt{\\gamma^2 - 1}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [0.6, 0.8, 0.96]
+        }
+      ],
+      "constraints": [],
+      "answer": "sqrt(2 + 2 / sqrt(1 - b^2))",
+      "tolerance": {},
+      "decimals": 3
+    },
+    "texts": {
+      "ru": {
+        "statement": "Частица массой $m$ движется со скоростью {{b}}$c$ и неупруго соударяется с такой же покоящейся. Найдите массу образовавшейся частицы (в единицах $m$).",
+        "hints": [],
+        "solution": "$M^2c^4 = E^2 - p^2c^2$, $E = (\\gamma + 1)mc^2$, $pc = \\gamma\\beta mc^2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [0.5, 1, 2, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "sqrt(p^2 + 0.511^2) - 0.511",
+      "tolerance": {},
+      "decimals": 3,
+      "unit": "МэВ"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Импульс электрона {{p}} МэВ/$c$ ($m_ec^2 = 0{,}511$ МэВ). Найдите его кинетическую энергию (МэВ).",
+        "hints": [],
+        "solution": "$E_к = \\sqrt{(pc)^2 + (mc^2)^2} - mc^2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [1, 2, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * m / 1000 * 9e16 / 1e13",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "·10¹³ Дж"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько энергии (·10¹³ Дж) выделится при аннигиляции {{m}} г вещества с таким же количеством антивещества? $c = 3 \\cdot 10^8$ м/с.",
+        "hints": [],
+        "solution": "Исчезает масса $2m$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Наблюдатель на Земле видит две одновременные вспышки на концах поезда. Что увидит пассажир в середине поезда, движущегося вперёд?",
+        "hints": [],
+        "solution": "Пассажир движется навстречу переднему сигналу.",
+        "options": [
+          "Сначала вспышку спереди",
+          "Сначала вспышку сзади",
+          "Обе одновременно",
+          "Не увидит ни одной"
+        ]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите факты, подтверждающие СТО.",
+        "hints": [],
+        "solution": "Экспериментальные основы.",
+        "options": [
+          "Увеличение времени жизни быстрых мюонов",
+          "Опыт Майкельсона — Морли",
+          "Поправки часов спутников навигации",
+          "Сложение скоростей света и источника",
+          "Отсутствие энергии у покоящихся тел"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "hard",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Частица с $\\gamma = 2$, масса $m$. Сопоставьте величину и значение.",
+        "hints": [],
+        "solution": "$p = mc\\sqrt{\\gamma^2 - 1}$.",
+        "options": ["$\\beta$", "Полная энергия", "Кинетическая энергия", "Импульс"],
+        "matches": ["$\\sqrt3/2$", "$2mc^2$", "$mc^2$", "$\\sqrt3\\,mc$"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "hard",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию импульс частицы массы $m$ при $\\gamma$:",
+        "hints": [],
+        "solution": "$p = mc\\sqrt{\\gamma^2 - 1}$.",
+        "options": ["1,25", "1,67", "2", "3"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "hard",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Опыт, показавший независимость скорости света от движения Земли, — опыт Майкельсона — ___.",
+        "hints": [],
+        "solution": "1887 год.",
+        "accepted": ["Морли"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [0.5, 0.6, 0.8, 0.9]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * b / (1 + b^2)",
+      "tolerance": {},
+      "decimals": 3
+    },
+    "texts": {
+      "ru": {
+        "statement": "Две ракеты удаляются от Земли в противоположных направлениях со скоростями {{b}}$c$. Какой будет скорость одной относительно другой (в долях $c$)?",
+        "hints": [],
+        "solution": "Релятивистское сложение."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "e",
+          "kind": "choice",
+          "values": [10, 20, 50]
+        }
+      ],
+      "constraints": [],
+      "answer": "(1 - sqrt(1 - (0.938 / e)^2)) * 1000",
+      "tolerance": {},
+      "decimals": 3,
+      "unit": "·10⁻³"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Протон ускорен до полной энергии {{e}} ГэВ ($m_pc^2 = 0{,}938$ ГэВ). Найдите $1 - \\beta$ (·10⁻³).",
+        "hints": [],
+        "solution": "$\\beta = \\sqrt{1 - 1/\\gamma^2}$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "hard",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "sqrt(p^2 * c^2 + m^2 * c^4)",
+      "variables": ["p", "m", "c"],
+      "range": [1, 10]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите полную энергию частицы через импульс $p$, массу $m$ и скорость света $c$.",
+        "hints": [],
+        "solution": "$E = \\sqrt{(pc)^2 + (mc^2)^2}$."
+      }
+    }
+  }
+]
