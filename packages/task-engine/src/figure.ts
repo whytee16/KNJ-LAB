@@ -80,6 +80,25 @@ export const figureSchema = z.discriminatedUnion('kind', [
       .array(z.object({ x: num, y: num, label: label.optional() }))
       .max(6)
       .default([]),
+    /** Vectors drawn as arrows from point to point (Г9.1); the label sits at the middle. */
+    arrows: z
+      .array(
+        z.object({ from: z.tuple([num, num]), to: z.tuple([num, num]), label: label.optional() }),
+      )
+      .max(4)
+      .default([]),
+    /**
+     * Shaded region under function `f` (an index into `functions`) between x = from and x = to,
+     * down to the x axis or, with `to_f`, down to another function (А11.2).
+     */
+    shade: z
+      .object({
+        f: z.number().int().min(0).max(2).default(0),
+        to_f: z.number().int().min(0).max(2).optional(),
+        from: num,
+        to: num,
+      })
+      .optional(),
     axes: labels(['x', 'y'] as const),
   }),
   z.object({
@@ -548,11 +567,14 @@ function plotPrims(
   });
   const lines = spec.lines.map((l) => l.points.map(([a, b]) => [n(a), n(b)] as Pt));
   const points = spec.points.map((p) => [n(p.x), n(p.y)] as Pt);
+  const ends = spec.arrows.flatMap((a) => [a.from, a.to].map(([u, v]) => [n(u), n(v)] as Pt));
   let y0: number;
   let y1: number;
   if (spec.y) [y0, y1] = [n(spec.y[0]), n(spec.y[1])];
   else {
-    const ys = [...curves.flatMap((c) => c.pts), ...lines.flat(), ...points].map((p) => p[1]);
+    const ys = [...curves.flatMap((c) => c.pts), ...lines.flat(), ...points, ...ends].map(
+      (p) => p[1],
+    );
     y0 = Math.min(0, ...ys);
     y1 = Math.max(0, ...ys);
     const pad = (y1 - y0 || 1) * 0.1;
@@ -596,6 +618,28 @@ function plotPrims(
       anchor: 'start',
     });
   const tones: Tone[] = ['accent', 'info', 'success'];
+  if (spec.shade) {
+    const sh = spec.shade;
+    const [a, b] = [n(sh.from), n(sh.to)];
+    if (!(b > a) || a < x0 || b > x1) throw new FigureError('shade must lie inside the x range');
+    const fn = (i: number) => {
+      const f = spec.functions[i];
+      if (!f) throw new FigureError(`shade: no function ${i}`);
+      return (x: number) => {
+        const y = evalNumber(f.expr, { ...params, x });
+        if (!Number.isFinite(y)) throw new FigureError('shade: the function is undefined there');
+        return y;
+      };
+    };
+    const top = fn(sh.f);
+    const low = sh.to_f === undefined ? () => 0 : fn(sh.to_f);
+    const xs = Array.from({ length: 81 }, (_, i) => a + ((b - a) * i) / 80);
+    const pts: Pt[] = [
+      ...xs.map((x) => [x, top(x)] as Pt),
+      ...xs.reverse().map((x) => [x, low(x)] as Pt),
+    ];
+    out.push({ t: 'poly', pts: pts.map(P), closed: true, fill: 'liquid' });
+  }
   // Curves are cut at the edges of the y range: a branch that leaves it starts a new piece.
   curves.forEach((c) => {
     let piece: Pt[] = [];
@@ -630,6 +674,22 @@ function plotPrims(
         anchor: 'end',
         tone: tones[(i + spec.functions.length) % 3],
       });
+  });
+  spec.arrows.forEach((ar, i) => {
+    const a = P([n(ar.from[0]), n(ar.from[1])]);
+    const b = P([n(ar.to[0]), n(ar.to[1])]);
+    if (Math.hypot(b[0] - a[0], b[1] - a[1]) < 1e-9) throw new FigureError('zero vector');
+    const tone = tones[i % 3];
+    out.push({ t: 'arrow', a, b, tone });
+    if (ar.label) {
+      // Beside the middle, on the left of the direction of the vector.
+      const l = Math.hypot(b[0] - a[0], b[1] - a[1]);
+      const m: Pt = [
+        (a[0] + b[0]) / 2 - ((b[1] - a[1]) / l) * 0.4,
+        (a[1] + b[1]) / 2 + ((b[0] - a[0]) / l) * 0.4,
+      ];
+      out.push({ t: 'text', at: m, s: L(ar.label)!, tone });
+    }
   });
   points.forEach((p, i) => {
     out.push({ t: 'dot', at: P(p), tone: 'ink' });

@@ -66,6 +66,48 @@ describe('figures', () => {
     expect(new Set(curves).size).toBe(2);
   });
 
+  it('plots draw vector arrows and shade the area under a curve', () => {
+    const plot = (extra: object, params: Record<string, number> = {}) =>
+      buildFigure(
+        figureSchema.parse({ kind: 'plot', x: [0, 4], functions: [{ expr: 'x^2' }], ...extra }),
+        params,
+        'ru',
+      ).prims;
+    const s = plot(
+      {
+        arrows: [{ from: [0, 0], to: ['a', 2], label: 'a⃗' }],
+        shade: { from: 1, to: 'b' },
+      },
+      { a: 3, b: 2 },
+    );
+    expect(s.filter((p) => p.t === 'arrow' && p.tone === 'accent')).toHaveLength(1);
+    expect(texts(s)).toContain('a⃗');
+    const fill = s.find((p) => p.t === 'poly' && p.fill === 'liquid') as {
+      pts: [number, number][];
+    };
+    expect(fill).toBeDefined();
+    // The shaded strip spans x from 1 to 2 of the 0…4 range (10 units wide box).
+    const xs = fill.pts.map((p) => p[0]);
+    expect(Math.min(...xs)).toBeCloseTo(2.5, 9);
+    expect(Math.max(...xs)).toBeCloseTo(5, 9);
+    // Between two functions; the shade is drawn under the curves.
+    const two = buildFigure(
+      figureSchema.parse({
+        kind: 'plot',
+        x: [0, 2],
+        functions: [{ expr: 'x' }, { expr: 'x^2' }],
+        shade: { f: 0, to_f: 1, from: 0, to: 1 },
+      }),
+      {},
+      'ru',
+    ).prims;
+    const polys = two.filter((p) => p.t === 'poly');
+    expect((polys[0] as { fill?: string }).fill).toBe('liquid');
+    expect(() => plot({ shade: { from: 3, to: 1 } })).toThrow(FigureError);
+    expect(() => plot({ shade: { from: 1, to: 2, f: 2 } })).toThrow(FigureError);
+    expect(() => plot({ arrows: [{ from: [1, 1], to: [1, 1] }] })).toThrow(FigureError);
+  });
+
   it('quadrilaterals, circles, plots and physics drawings build', () => {
     const specs = [
       { kind: 'quad', shape: 'trapezoid', a: 10, top: 6, h: 4, height: true, labels: { h: 'h' } },
