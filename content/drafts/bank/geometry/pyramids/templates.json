@@ -1,0 +1,1800 @@
+[
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [4, 6, 8, 10]
+        },
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [5, 7, 9]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "pyramid",
+        "n": 4,
+        "a": 4,
+        "h": 4,
+        "segments": [
+          {
+            "from": "S",
+            "to": "M",
+            "label": "{{k}} см"
+          }
+        ],
+        "points": [
+          {
+            "name": "M",
+            "on": ["B", "C"]
+          }
+        ],
+        "edges": [
+          {
+            "from": "A",
+            "to": "B",
+            "s": "{{a}} см"
+          }
+        ]
+      },
+      "answer": "2 * a * k",
+      "tolerance": {},
+      "unit": "см²"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сторона основания правильной четырёхугольной пирамиды {{a}} см, апофема {{k}} см (см. рисунок). Найдите площадь боковой поверхности.",
+        "hints": [],
+        "solution": "$S_{бок} = \\dfrac12 P k = \\dfrac12 \\cdot 4a \\cdot k$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [4, 6, 8, 10]
+        },
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [3, 4, 5, 12]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "pyramid",
+        "n": 4,
+        "a": 4,
+        "h": 4,
+        "segments": [
+          {
+            "from": "S",
+            "to": "O"
+          },
+          {
+            "from": "O",
+            "to": "M"
+          },
+          {
+            "from": "S",
+            "to": "M"
+          }
+        ],
+        "points": [
+          {
+            "name": "O",
+            "of": ["A", "B", "C", "D"]
+          },
+          {
+            "name": "M",
+            "on": ["B", "C"]
+          }
+        ]
+      },
+      "answer": "sqrt(h^2 + a^2 / 4)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сторона основания правильной четырёхугольной пирамиды {{a}} см, высота {{h}} см (см. рисунок). Найдите апофему.",
+        "hints": [],
+        "solution": "$SM = \\sqrt{SO^2 + OM^2}$, $OM = a/2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [3, 4, 5, 6, 8, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "n + 1",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько вершин у {{n}}-угольной пирамиды?",
+        "hints": [],
+        "solution": "$n$ вершин основания и вершина пирамиды."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [3, 4, 5, 6, 8, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * n",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько рёбер у {{n}}-угольной пирамиды?",
+        "hints": [],
+        "solution": "$n$ рёбер основания и $n$ боковых."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [3, 4, 5, 6, 8, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "n + 1",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько граней у {{n}}-угольной пирамиды?",
+        "hints": [],
+        "solution": "$n$ боковых граней и основание."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Какая пирамида называется правильной?",
+        "hints": [],
+        "solution": "Определение правильной пирамиды.",
+        "options": [
+          "В основании правильный многоугольник, вершина проектируется в его центр",
+          "Все грани — правильные треугольники",
+          "Все боковые рёбра перпендикулярны основанию",
+          "В основании квадрат"
+        ]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Высота боковой грани правильной пирамиды, проведённая из её вершины, называется ___.",
+        "hints": [],
+        "solution": "Определение.",
+        "accepted": ["апофемой", "апофема"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Площадь боковой поверхности правильной пирамиды равна половине произведения периметра основания на ___.",
+        "hints": [],
+        "solution": "$S_{бок} = \\dfrac12 P k$.",
+        "accepted": ["апофему"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "easy",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сопоставьте пирамиду и число её граней.",
+        "hints": [],
+        "solution": "У $n$-угольной пирамиды $n + 1$ грань.",
+        "options": ["Треугольная", "Четырёхугольная", "Шестиугольная", "Восьмиугольная"],
+        "matches": ["4", "5", "7", "9"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Что верно для правильной пирамиды?",
+        "hints": [],
+        "solution": "Апофема — гипотенуза треугольника $SOM$, она больше высоты.",
+        "options": [
+          "Боковые рёбра равны",
+          "Апофемы равны",
+          "Боковые грани — равные равнобедренные треугольники",
+          "Боковые грани всегда правильные треугольники",
+          "Высота равна апофеме"
+        ]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 4, 6, 8]
+        },
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [3, 5, 7]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "pyramid",
+        "n": 3,
+        "a": 4,
+        "h": 3.5,
+        "turn": -25
+      },
+      "answer": "3 * a * k / 2",
+      "tolerance": {},
+      "unit": "см²"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сторона основания правильной треугольной пирамиды {{a}} см, апофема {{k}} см. Найдите площадь боковой поверхности.",
+        "hints": [],
+        "solution": "$S_{бок} = \\dfrac12 \\cdot 3a \\cdot k$."
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "easy",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите многогранники по возрастанию числа граней.",
+        "hints": [],
+        "solution": "4; 5; 6; 7.",
+        "options": ["Тетраэдр", "Четырёхугольная пирамида", "Куб", "Шестиугольная пирамида"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [4, 6, 8, 10]
+        },
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [5, 7, 9]
+        }
+      ],
+      "constraints": [],
+      "answer": "a^2 + 2 * a * k",
+      "tolerance": {},
+      "unit": "см²"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сторона основания правильной четырёхугольной пирамиды {{a}} см, апофема {{k}} см. Найдите площадь полной поверхности.",
+        "hints": [],
+        "solution": "$S = a^2 + \\dfrac12 \\cdot 4a \\cdot k$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "pyramid",
+        "n": 4,
+        "a": 4,
+        "h": 4,
+        "segments": [
+          {
+            "from": "S",
+            "to": "O"
+          },
+          {
+            "from": "S",
+            "to": "M"
+          }
+        ],
+        "points": [
+          {
+            "name": "O",
+            "of": ["A", "B", "C", "D"]
+          },
+          {
+            "name": "M",
+            "on": ["B", "C"]
+          }
+        ]
+      },
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "В правильной пирамиде $SABCD$: $SO$ — высота, $M$ — середина $BC$ (см. рисунок). Какой отрезок — апофема?",
+        "hints": [],
+        "solution": "Апофема — высота боковой грани из вершины.",
+        "options": ["$SM$", "$SO$", "$SB$", "$OM$"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [6, 8, 10]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [2, 4]
+        },
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [3, 5]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "frustum",
+        "n": 4,
+        "a": 4,
+        "top": 2,
+        "h": 3
+      },
+      "answer": "2 * (a + b) * k",
+      "tolerance": {},
+      "unit": "см²"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Стороны оснований правильной четырёхугольной усечённой пирамиды {{a}} см и {{b}} см, апофема {{k}} см (см. рисунок). Найдите площадь боковой поверхности.",
+        "hints": [],
+        "solution": "$S_{бок} = \\dfrac12(P_1 + P_2)k$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 4, 6]
+        },
+        {
+          "name": "l",
+          "kind": "choice",
+          "values": [5, 6, 8, 10]
+        }
+      ],
+      "constraints": ["2 * l^2 > a^2"],
+      "figure": {
+        "kind": "solid",
+        "shape": "pyramid",
+        "n": 4,
+        "a": 4,
+        "h": 4,
+        "segments": [
+          {
+            "from": "S",
+            "to": "O"
+          },
+          {
+            "from": "O",
+            "to": "C"
+          }
+        ],
+        "points": [
+          {
+            "name": "O",
+            "of": ["A", "B", "C", "D"]
+          }
+        ]
+      },
+      "answer": "sqrt(l^2 - a^2 / 2)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сторона основания правильной четырёхугольной пирамиды {{a}} см, боковое ребро {{l}} см (см. рисунок). Найдите высоту пирамиды.",
+        "hints": [],
+        "solution": "$OC = \\dfrac{a\\sqrt2}{2}$, $SO = \\sqrt{l^2 - OC^2}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 4, 6]
+        },
+        {
+          "name": "l",
+          "kind": "choice",
+          "values": [5, 6, 8, 10]
+        }
+      ],
+      "constraints": ["2 * l > a"],
+      "answer": "sqrt(l^2 - a^2 / 4)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сторона основания правильной четырёхугольной пирамиды {{a}} см, боковое ребро {{l}} см. Найдите апофему.",
+        "hints": [],
+        "solution": "Апофема — высота равнобедренного треугольника $SBC$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [3, 6, 9]
+        },
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "pyramid",
+        "n": 3,
+        "a": 4,
+        "h": 3.5,
+        "turn": -25,
+        "segments": [
+          {
+            "from": "S",
+            "to": "O"
+          },
+          {
+            "from": "O",
+            "to": "M"
+          },
+          {
+            "from": "S",
+            "to": "M"
+          }
+        ],
+        "points": [
+          {
+            "name": "O",
+            "of": ["A", "B", "C"]
+          },
+          {
+            "name": "M",
+            "on": ["B", "C"]
+          }
+        ]
+      },
+      "answer": "sqrt(h^2 + a^2 / 12)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сторона основания правильной треугольной пирамиды {{a}}, высота {{h}} (см. рисунок). Найдите апофему.",
+        "hints": [],
+        "solution": "$OM = r = \\dfrac{a}{2\\sqrt3}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [3, 6, 9]
+        },
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        }
+      ],
+      "constraints": [],
+      "answer": "sqrt(h^2 + a^2 / 3)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сторона основания правильной треугольной пирамиды {{a}}, высота {{h}}. Найдите боковое ребро.",
+        "hints": [],
+        "solution": "$OA = R = \\dfrac{a}{\\sqrt3}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 4, 6]
+        },
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [3, 4, 8]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "pyramid",
+        "n": 6,
+        "a": 3,
+        "h": 3.5,
+        "turn": 15
+      },
+      "answer": "sqrt(h^2 + a^2)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сторона основания правильной шестиугольной пирамиды {{a}}, высота {{h}} (см. рисунок). Найдите боковое ребро.",
+        "hints": [],
+        "solution": "Радиус описанной окружности шестиугольника равен стороне."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 4, 6]
+        },
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [3, 4, 8]
+        }
+      ],
+      "constraints": [],
+      "answer": "sqrt(h^2 + 3 * a^2 / 4)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сторона основания правильной шестиугольной пирамиды {{a}}, высота {{h}}. Найдите апофему.",
+        "hints": [],
+        "solution": "$r = \\dfrac{a\\sqrt3}{2}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [4, 6, 8]
+        },
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        }
+      ],
+      "constraints": [],
+      "answer": "a^2 + 2 * a * sqrt(h^2 + a^2 / 4)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см²"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сторона основания правильной четырёхугольной пирамиды {{a}} см, высота {{h}} см. Найдите площадь полной поверхности (см²).",
+        "hints": [],
+        "solution": "Апофема $\\sqrt{h^2 + a^2/4}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [6, 8, 10]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [2, 4]
+        },
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [3, 4]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "frustum",
+        "n": 4,
+        "a": 4,
+        "top": 2,
+        "h": 3
+      },
+      "answer": "sqrt(h^2 + (a - b)^2 / 4)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Стороны оснований правильной четырёхугольной усечённой пирамиды {{a}} и {{b}}, высота {{h}} (см. рисунок). Найдите апофему.",
+        "hints": [],
+        "solution": "Проекция апофемы на основание $\\dfrac{a - b}{2}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [6, 8, 10]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [2, 4]
+        },
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [3, 4]
+        }
+      ],
+      "constraints": [],
+      "answer": "sqrt(h^2 + (a - b)^2 / 2)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Стороны оснований правильной четырёхугольной усечённой пирамиды {{a}} и {{b}}, высота {{h}}. Найдите боковое ребро.",
+        "hints": [],
+        "solution": "Проекция бокового ребра — разность полудиагоналей $\\dfrac{(a - b)\\sqrt2}{2}$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Все рёбра тетраэдра равны $a$. Чему равна площадь его полной поверхности?",
+        "hints": [],
+        "solution": "Четыре правильных треугольника по $\\dfrac{a^2\\sqrt3}{4}$.",
+        "options": [
+          "$a^2\\sqrt3$",
+          "$\\dfrac{a^2\\sqrt3}{4}$",
+          "$4a^2$",
+          "$\\dfrac{3a^2\\sqrt3}{4}$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Что верно для усечённой пирамиды?",
+        "hints": [],
+        "solution": "Продолжения боковых рёбер пересекаются в вершине полной пирамиды.",
+        "options": [
+          "Основания — подобные многоугольники",
+          "Боковые грани — трапеции",
+          "Основания лежат в параллельных плоскостях",
+          "Боковые грани — параллелограммы",
+          "Боковые рёбра параллельны"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "medium",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Правильная четырёхугольная пирамида: сторона основания 6, высота 4. Сопоставьте величину и значение.",
+        "hints": [],
+        "solution": "$\\sqrt{16 + 9}$; $2 \\cdot 6 \\cdot 5$; $60 + 36$; $\\sqrt{16 + 18}$.",
+        "options": [
+          "Апофема",
+          "Площадь боковой поверхности",
+          "Площадь полной поверхности",
+          "Боковое ребро"
+        ],
+        "matches": ["5", "60", "96", "$\\sqrt{34}$"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "medium",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Правильная четырёхугольная пирамида: сторона основания 6, высота 4. Расположите по возрастанию.",
+        "hints": [],
+        "solution": "3; 4; 5; $\\sqrt{34}$.",
+        "options": ["$OM$", "$SO$", "$SM$", "$SA$"]
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "medium",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "2 * a * k",
+      "variables": ["a", "k"],
+      "range": [1, 10]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите площадь боковой поверхности правильной четырёхугольной пирамиды со стороной основания $a$ и апофемой $k$.",
+        "hints": [],
+        "solution": "$\\dfrac12 \\cdot 4a \\cdot k$."
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "medium",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Боковые грани усечённой пирамиды — ___.",
+        "hints": [],
+        "solution": "Две стороны грани лежат в параллельных плоскостях оснований.",
+        "accepted": ["трапеции"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "l",
+          "kind": "choice",
+          "values": [4, 6, 10]
+        },
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [30, 45, 60]
+        }
+      ],
+      "constraints": [],
+      "answer": "l * cos(x * pi / 180) * sqrt(2)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Боковое ребро правильной четырёхугольной пирамиды {{l}} см образует с основанием угол {{x}}°. Найдите сторону основания.",
+        "hints": [],
+        "solution": "$OC = l\\cos\\varphi$ — половина диагонали, $a = OC\\sqrt2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 4, 6]
+        },
+        {
+          "name": "l",
+          "kind": "choice",
+          "values": [4, 5, 7]
+        }
+      ],
+      "constraints": ["2 * l > a"],
+      "answer": "3 * a / 2 * sqrt(l^2 - a^2 / 4)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см²"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сторона основания правильной треугольной пирамиды {{a}} см, боковое ребро {{l}} см. Найдите площадь боковой поверхности (см²).",
+        "hints": [],
+        "solution": "Апофема $\\sqrt{l^2 - a^2/4}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 4, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "a^2 * sqrt(3)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см²"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Все рёбра тетраэдра равны {{a}} см. Найдите площадь его полной поверхности (см²).",
+        "hints": [],
+        "solution": "$4 \\cdot \\dfrac{a^2\\sqrt3}{4}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        },
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [2, 4, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "3 * a * sqrt(h^2 + 3 * a^2 / 4)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сторона основания правильной шестиугольной пирамиды {{a}}, высота {{h}}. Найдите площадь боковой поверхности.",
+        "hints": [],
+        "solution": "$\\dfrac12 \\cdot 6a \\cdot k$, $k = \\sqrt{h^2 + \\dfrac{3a^2}{4}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [6, 8, 10]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [2, 4]
+        },
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [3, 4]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * (a + b) * sqrt(h^2 + (a - b)^2 / 4)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Стороны оснований правильной четырёхугольной усечённой пирамиды {{a}} и {{b}}, высота {{h}}. Найдите площадь боковой поверхности.",
+        "hints": [],
+        "solution": "Апофема $\\sqrt{h^2 + \\left(\\dfrac{a - b}{2}\\right)^2}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [6, 8, 10]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [2, 4]
+        },
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [3, 4]
+        }
+      ],
+      "constraints": [],
+      "answer": "a^2 + b^2 + 2 * (a + b) * sqrt(h^2 + (a - b)^2 / 4)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Стороны оснований правильной четырёхугольной усечённой пирамиды {{a}} и {{b}}, высота {{h}}. Найдите площадь полной поверхности.",
+        "hints": [],
+        "solution": "Добавляем площади обоих оснований."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [6, 9, 12]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [3]
+        },
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [2, 4]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "frustum",
+        "n": 3,
+        "a": 4,
+        "top": 2,
+        "h": 3,
+        "turn": -40
+      },
+      "answer": "sqrt(h^2 + (a - b)^2 / 12)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Стороны оснований правильной треугольной усечённой пирамиды {{a}} и {{b}}, высота {{h}}. Найдите апофему.",
+        "hints": [],
+        "solution": "Разность радиусов вписанных окружностей $\\dfrac{a - b}{2\\sqrt3}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [6, 8]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [4, 6]
+        },
+        {
+          "name": "l",
+          "kind": "choice",
+          "values": [6, 8, 10]
+        }
+      ],
+      "constraints": ["4 * l^2 > a^2 + b^2"],
+      "figure": {
+        "kind": "solid",
+        "shape": "pyramid",
+        "n": 4,
+        "a": 4,
+        "b": 3,
+        "h": 4
+      },
+      "answer": "sqrt(l^2 - (a^2 + b^2) / 4)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Основание пирамиды — прямоугольник со сторонами {{a}} и {{b}}, все боковые рёбра равны {{l}}. Найдите высоту пирамиды.",
+        "hints": [],
+        "solution": "Вершина проектируется в точку пересечения диагоналей."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Все боковые рёбра пирамиды равны. Куда проектируется её вершина?",
+        "hints": [],
+        "solution": "Равные наклонные — равные проекции.",
+        "options": [
+          "В центр окружности, описанной около основания",
+          "В центр вписанной окружности",
+          "В вершину основания",
+          "В точку пересечения медиан"
+        ]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "pyramid",
+        "n": 3,
+        "a": 4,
+        "b": 3,
+        "h": 4,
+        "apex": "circum"
+      },
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Основание пирамиды — прямоугольный треугольник, все боковые рёбра равны. Что верно?",
+        "hints": [],
+        "solution": "Центр описанной окружности прямоугольного треугольника — середина гипотенузы.",
+        "options": [
+          "Вершина проектируется в середину гипотенузы",
+          "Плоскость грани, содержащей гипотенузу, перпендикулярна основанию",
+          "Высота пирамиды лежит в этой грани",
+          "Вершина проектируется в вершину прямого угла",
+          "Все боковые грани равны"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Правильная четырёхугольная усечённая пирамида: стороны оснований 8 и 2, высота 4. Сопоставьте величину и значение.",
+        "hints": [],
+        "solution": "$\\sqrt{16 + 9}$; $2 \\cdot 10 \\cdot 5$; $100 + 64 + 4$; $\\sqrt{16 + 18}$.",
+        "options": [
+          "Апофема",
+          "Площадь боковой поверхности",
+          "Площадь полной поверхности",
+          "Боковое ребро"
+        ],
+        "matches": ["5", "100", "168", "$\\sqrt{34}$"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите шаги нахождения боковой поверхности правильной пирамиды по стороне основания и высоте.",
+        "hints": [],
+        "solution": "Стандартная схема.",
+        "options": [
+          "Найти радиус вписанной окружности основания $r$",
+          "Найти апофему $k = \\sqrt{h^2 + r^2}$",
+          "Найти периметр основания $P$",
+          "Вычислить $S = \\dfrac12 P k$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Если все боковые грани пирамиды наклонены к основанию под углом $\\varphi$, то $S_{бок} = S_{осн} / $ ___ $\\varphi$.",
+        "hints": [],
+        "solution": "Основание — проекция боковой поверхности.",
+        "accepted": ["cos", "косинус"]
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "2 * (a + b) * k",
+      "variables": ["a", "b", "k"],
+      "range": [1, 10]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите площадь боковой поверхности правильной четырёхугольной усечённой пирамиды со сторонами оснований $a$, $b$ и апофемой $k$.",
+        "hints": [],
+        "solution": "$\\dfrac12(4a + 4b)k$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "l",
+          "kind": "choice",
+          "values": [4, 6, 10]
+        },
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [30, 45, 60]
+        }
+      ],
+      "constraints": [],
+      "answer": "l * cos(x * pi / 180) * sqrt(3)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Боковое ребро правильной треугольной пирамиды {{l}} см образует с основанием угол {{x}}°. Найдите сторону основания.",
+        "hints": [],
+        "solution": "$R = l\\cos\\varphi$, $a = R\\sqrt3$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [6, 5, 8]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [8, 12, 6]
+        },
+        {
+          "name": "l",
+          "kind": "choice",
+          "values": [7, 9, 13]
+        }
+      ],
+      "constraints": ["4 * l^2 > a^2 + b^2"],
+      "figure": {
+        "kind": "solid",
+        "shape": "pyramid",
+        "n": 3,
+        "a": 4,
+        "b": 3,
+        "h": 4,
+        "apex": "circum"
+      },
+      "answer": "sqrt(l^2 - (a^2 + b^2) / 4)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Основание пирамиды — прямоугольный треугольник с катетами {{a}} и {{b}}, все боковые рёбра равны {{l}} (см. рисунок). Найдите высоту пирамиды.",
+        "hints": [],
+        "solution": "Вершина проектируется в середину гипотенузы, $R = \\dfrac{\\sqrt{a^2 + b^2}}{2}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [4, 6, 8]
+        },
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [30, 45, 60]
+        }
+      ],
+      "constraints": [],
+      "answer": "a * sqrt(3) / 4 * tan(x * pi / 180)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Основание пирамиды — ромб со стороной {{a}} и острым углом 60°, все боковые грани наклонены к основанию под углом {{x}}°. Найдите высоту пирамиды.",
+        "hints": [],
+        "solution": "$r = \\dfrac{a\\sin 60°}{2} = \\dfrac{a\\sqrt3}{4}$, $h = r\\operatorname{tg}\\varphi$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [3, 4, 6]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [2, 5]
+        },
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [4, 6]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "pyramid",
+        "n": 4,
+        "a": 4,
+        "b": 3,
+        "h": 4,
+        "apex": "vertex"
+      },
+      "answer": "(a * h + b * h + b * sqrt(h^2 + a^2) + a * sqrt(h^2 + b^2)) / 2",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Основание пирамиды $SABCD$ — прямоугольник, $AB = {{a}}$, $AD = {{b}}$, ребро $SA = {{h}}$ перпендикулярно основанию (см. рисунок). Найдите площадь боковой поверхности.",
+        "hints": [],
+        "solution": "Грани $SBC$ и $SCD$ прямоугольные (теорема о трёх перпендикулярах)."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [3, 4, 6]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [4, 5, 12]
+        }
+      ],
+      "constraints": [],
+      "answer": "sqrt(a^2 * b^2 + b^2 * c^2 + c^2 * a^2) / 2",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "В тетраэдре $DABC$ плоские углы при вершине $D$ прямые, $DA = {{a}}$, $DB = {{b}}$, $DC = {{c}}$. Найдите площадь грани $ABC$.",
+        "hints": [],
+        "solution": "«Теорема Пифагора» для прямоугольного тетраэдра: $S^2 = S_1^2 + S_2^2 + S_3^2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 4, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "a^2 * (1 + sqrt(3))",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см²"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Все рёбра правильной четырёхугольной пирамиды равны {{a}} см. Найдите площадь её полной поверхности (см²).",
+        "hints": [],
+        "solution": "Квадрат и четыре правильных треугольника."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [6, 8, 10]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [2, 4]
+        }
+      ],
+      "constraints": [],
+      "answer": "((a + b) / 2)^2",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Стороны оснований правильной четырёхугольной усечённой пирамиды {{a}} и {{b}}. Найдите площадь сечения, проходящего через середины боковых рёбер.",
+        "hints": [],
+        "solution": "Сторона сечения — средняя линия трапеции $\\dfrac{a + b}{2}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "s",
+          "kind": "choice",
+          "values": [36, 72, 90]
+        },
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "q",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        }
+      ],
+      "constraints": [],
+      "answer": "s * (1 - (p / (p + q))^2)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Площадь боковой поверхности пирамиды {{s}}. Плоскость, параллельная основанию, делит высоту в отношении {{p}} : {{q}}, считая от вершины. Найдите площадь боковой поверхности получившейся усечённой пирамиды.",
+        "hints": [],
+        "solution": "Отсечённая пирамида подобна данной с коэффициентом $\\dfrac{p}{p + q}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 4, 6]
+        },
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [30, 45, 60]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * sqrt(3) * k * cos(x * pi / 180)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Апофема правильной треугольной пирамиды {{k}}, боковые грани наклонены к основанию под углом {{x}}°. Найдите сторону основания.",
+        "hints": [],
+        "solution": "$r = k\\cos\\varphi$, $a = 2\\sqrt3 r$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Может ли у пирамиды быть ровно 2025 рёбер?",
+        "hints": [],
+        "solution": "У $n$-угольной пирамиды $2n$ рёбер — всегда чётное число.",
+        "options": ["Нет", "Да", "Только у правильной", "Только у усечённой"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Правильная шестиугольная пирамида. Что верно?",
+        "hints": [],
+        "solution": "$l^2 = h^2 + a^2 > a^2$.",
+        "options": [
+          "Боковое ребро больше стороны основания",
+          "Боковые грани не могут быть правильными треугольниками",
+          "Апофема больше высоты",
+          "Боковые грани могут быть правильными треугольниками",
+          "Боковое ребро может быть равно стороне основания"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "hard",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сопоставьте величину и формулу.",
+        "hints": [],
+        "solution": "Основные формулы темы.",
+        "options": [
+          "Боковая поверхность правильной пирамиды",
+          "Боковая поверхность правильной усечённой пирамиды",
+          "Боковая поверхность, если все грани наклонены под углом $\\varphi$",
+          "Площадь сечения, параллельного основанию, на расстоянии $x$ от вершины"
+        ],
+        "matches": [
+          "$\\dfrac12 P k$",
+          "$\\dfrac12 (P_1 + P_2) k$",
+          "$\\dfrac{S_{осн}}{\\cos\\varphi}$",
+          "$S_{осн} \\cdot \\dfrac{x^2}{h^2}$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "hard",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Правильная четырёхугольная усечённая пирамида: стороны оснований 8 и 2, высота 4. Расположите по возрастанию.",
+        "hints": [],
+        "solution": "2; 4; 5; $\\sqrt{34} \\approx 5{,}83$.",
+        "options": ["Сторона верхнего основания", "Высота", "Апофема", "Боковое ребро"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "hard",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Тетраэдр, у которого все рёбра равны, называется ___.",
+        "hints": [],
+        "solution": "Один из пяти правильных многогранников.",
+        "accepted": ["правильным"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "4",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько плоскостей симметрии у правильной четырёхугольной пирамиды?",
+        "hints": [],
+        "solution": "Две через диагонали основания и две через середины противоположных сторон."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "hard",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "sqrt(h^2 + (a - b)^2 / 4)",
+      "variables": ["h", "a", "b"],
+      "range": [1, 10]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите апофему правильной четырёхугольной усечённой пирамиды со сторонами оснований $a$, $b$ и высотой $h$.",
+        "hints": [],
+        "solution": "Проекция апофемы $\\dfrac{a - b}{2}$."
+      }
+    }
+  }
+]
