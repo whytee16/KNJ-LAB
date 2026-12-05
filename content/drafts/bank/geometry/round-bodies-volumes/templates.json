@@ -1,0 +1,1615 @@
+[
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [2, 3, 4, 5]
+        },
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [3, 5, 6, 10]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "cylinder",
+        "r": 2,
+        "h": 4,
+        "dims": {
+          "r": "{{r}}",
+          "h": "{{h}}"
+        }
+      },
+      "answer": "r^2 * h",
+      "tolerance": {},
+      "unit": "см³"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Радиус основания цилиндра {{r}} см, высота {{h}} см (см. рисунок). Найдите объём, делённый на $\\pi$.",
+        "hints": [],
+        "solution": "$V = \\pi r^2 h$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [2, 3, 4, 6]
+        },
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [3, 4, 5, 9]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "cone",
+        "r": 2,
+        "h": 4,
+        "dims": {
+          "r": "{{r}}",
+          "h": "{{h}}"
+        }
+      },
+      "answer": "r^2 * h / 3",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см³"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Радиус основания конуса {{r}} см, высота {{h}} см (см. рисунок). Найдите объём, делённый на $\\pi$.",
+        "hints": [],
+        "solution": "$V = \\dfrac13 \\pi r^2 h$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [1, 2, 3, 6]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "sphere",
+        "r": 3,
+        "dims": {
+          "r": "{{r}}"
+        }
+      },
+      "answer": "4 * r^3 / 3",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см³"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Радиус шара {{r}} см (см. рисунок). Найдите объём, делённый на $\\pi$.",
+        "hints": [],
+        "solution": "$V = \\dfrac43 \\pi R^3$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [36, 72, 144]
+        },
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [2, 3, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "v / r^2",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Объём цилиндра {{v}}$\\pi$ см³, радиус основания {{r}} см. Найдите высоту.",
+        "hints": [],
+        "solution": "$h = \\dfrac{V}{\\pi r^2}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [4, 6, 8, 12]
+        },
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [3, 5, 9]
+        }
+      ],
+      "constraints": [],
+      "answer": "(d / 2)^2 * h / 3",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см³"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Диаметр основания конуса {{d}} см, высота {{h}} см. Найдите объём, делённый на $\\pi$.",
+        "hints": [],
+        "solution": "$r = d/2$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Как соотносятся объёмы конуса и цилиндра с равными основаниями и высотами?",
+        "hints": [],
+        "solution": "$V_{кон} = \\dfrac13 V_{цил}$.",
+        "options": [
+          "Объём конуса втрое меньше",
+          "Объёмы равны",
+          "Объём конуса вдвое меньше",
+          "Объём конуса втрое больше"
+        ]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Объём шара пропорционален ___ радиуса.",
+        "hints": [],
+        "solution": "$V = \\dfrac43 \\pi R^3$.",
+        "accepted": ["кубу"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Объём конуса в ___ раза меньше объёма цилиндра с тем же основанием и той же высотой.",
+        "hints": [],
+        "solution": "$V = \\dfrac13 \\pi r^2 h$.",
+        "accepted": ["три", "3"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "easy",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сопоставьте тело и формулу объёма.",
+        "hints": [],
+        "solution": "Основные формулы.",
+        "options": ["Цилиндр", "Конус", "Шар", "Усечённый конус"],
+        "matches": [
+          "$\\pi r^2 h$",
+          "$\\dfrac13 \\pi r^2 h$",
+          "$\\dfrac43 \\pi R^3$",
+          "$\\dfrac13 \\pi h(r_1^2 + r_1r_2 + r_2^2)$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Какие утверждения верны?",
+        "hints": [],
+        "solution": "$4\\pi R^2$ — площадь сферы; объём цилиндра пропорционален высоте.",
+        "options": [
+          "Если радиус шара увеличить вдвое, объём увеличится в 8 раз",
+          "Объём цилиндра равен произведению площади основания на высоту",
+          "Объём конуса втрое меньше объёма цилиндра с теми же основанием и высотой",
+          "Объём шара равен $4\\pi R^2$",
+          "Если высоту цилиндра удвоить, объём увеличится в 4 раза"
+        ]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "easy",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите тела по возрастанию объёма.",
+        "hints": [],
+        "solution": "$9\\pi$; $12\\pi$; $36\\pi$; $45\\pi$.",
+        "options": [
+          "Конус: $r = 3$, $h = 3$",
+          "Цилиндр: $r = 2$, $h = 3$",
+          "Шар: $R = 3$",
+          "Цилиндр: $r = 3$, $h = 5$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [2, 3, 6, 12]
+        }
+      ],
+      "constraints": [],
+      "answer": "d^3 / 6",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см³"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Диаметр шара {{d}} см. Найдите объём шара, делённый на $\\pi$.",
+        "hints": [],
+        "solution": "$V = \\dfrac43 \\pi \\left(\\dfrac d2\\right)^3 = \\dfrac{\\pi d^3}{6}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        }
+      ],
+      "constraints": [],
+      "answer": "k^3",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Радиус шара увеличили в {{k}} раза. Во сколько раз увеличился объём?",
+        "hints": [],
+        "solution": "$V \\sim R^3$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 3, 4, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "k^2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Радиус основания цилиндра увеличили в {{k}} раза, высоту не меняли. Во сколько раз увеличился объём?",
+        "hints": [],
+        "solution": "$V \\sim r^2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [36, 288, 972]
+        }
+      ],
+      "constraints": [],
+      "answer": "cbrt(3 * v / 4)",
+      "tolerance": {},
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Объём шара {{v}}$\\pi$ см³. Найдите его радиус.",
+        "hints": [],
+        "solution": "$R^3 = \\dfrac{3V}{4\\pi}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 4, 6, 8]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "cylinder",
+        "r": 2,
+        "h": 4,
+        "vertices": ["O", "O₁", "A", "B", "A₁", "B₁"],
+        "section": ["A", "B", "B₁", "A₁"]
+      },
+      "answer": "a^3 / 4",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см³"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Осевое сечение цилиндра — квадрат со стороной {{a}} см (см. рисунок). Найдите объём, делённый на $\\pi$.",
+        "hints": [],
+        "solution": "$r = a/2$, $h = a$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "l",
+          "kind": "choice",
+          "values": [5, 10, 13]
+        },
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [3, 4, 6, 8]
+        }
+      ],
+      "constraints": ["h < l"],
+      "figure": {
+        "kind": "solid",
+        "shape": "cone",
+        "r": 2,
+        "h": 4,
+        "dims": {
+          "h": "{{h}}",
+          "l": "{{l}}"
+        }
+      },
+      "answer": "(l^2 - h^2) * h / 3",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см³"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Образующая конуса {{l}} см, высота {{h}} см (см. рисунок). Найдите объём, делённый на $\\pi$.",
+        "hints": [],
+        "solution": "$r^2 = l^2 - h^2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 4, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "a^3 * sqrt(3) / 24",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см³"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Осевое сечение конуса — правильный треугольник со стороной {{a}} см. Найдите объём, делённый на $\\pi$.",
+        "hints": [],
+        "solution": "$r = \\dfrac a2$, $h = \\dfrac{a\\sqrt3}{2}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r1",
+          "kind": "choice",
+          "values": [4, 5, 6]
+        },
+        {
+          "name": "r2",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        },
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [3, 4, 6]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "truncated_cone",
+        "r": 3,
+        "r2": 1.5,
+        "h": 3,
+        "vertices": ["O", "O₁", "A", "B", "A₁", "B₁"],
+        "segments": [
+          {
+            "from": "O",
+            "to": "B",
+            "label": "{{r1}}"
+          },
+          {
+            "from": "O₁",
+            "to": "B₁",
+            "label": "{{r2}}"
+          },
+          {
+            "from": "O",
+            "to": "O₁",
+            "label": "{{h}}"
+          }
+        ]
+      },
+      "answer": "h * (r1^2 + r1 * r2 + r2^2) / 3",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см³"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Радиусы оснований усечённого конуса {{r1}} и {{r2}} см, высота {{h}} см (см. рисунок). Найдите объём, делённый на $\\pi$.",
+        "hints": [],
+        "solution": "$V = \\dfrac13 \\pi h(r_1^2 + r_1r_2 + r_2^2)$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [3, 6, 9]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * r^3 / 3",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см³"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Радиус полушара {{r}} см. Найдите его объём, делённый на $\\pi$.",
+        "hints": [],
+        "solution": "Половина объёма шара."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "s",
+          "kind": "choice",
+          "values": [24, 36, 60]
+        },
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        }
+      ],
+      "constraints": [],
+      "answer": "r * s / 2",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см³"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Площадь боковой поверхности цилиндра {{s}}$\\pi$ см², радиус основания {{r}} см. Найдите объём, делённый на $\\pi$.",
+        "hints": [],
+        "solution": "$h = \\dfrac{s}{2r}$, $V = \\pi r^2 h$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "s",
+          "kind": "choice",
+          "values": [16, 36, 64, 100]
+        }
+      ],
+      "constraints": [],
+      "answer": "4 / 3 * (s / 4)^(3 / 2)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см³"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Площадь сферы {{s}}$\\pi$ см². Найдите объём шара, делённый на $\\pi$.",
+        "hints": [],
+        "solution": "$R = \\sqrt{s/4}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [2, 3, 6]
+        },
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [30, 45, 60]
+        }
+      ],
+      "constraints": [],
+      "answer": "r^3 * tan(x * pi / 180) / 3",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Радиус основания конуса {{r}}, образующая наклонена к основанию под углом {{x}}°. Найдите объём, делённый на $\\pi$.",
+        "hints": [],
+        "solution": "$h = r\\operatorname{tg}\\varphi$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r1",
+          "kind": "choice",
+          "values": [3, 4, 6]
+        },
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [8, 10, 12]
+        },
+        {
+          "name": "r2",
+          "kind": "choice",
+          "values": [2, 5, 8]
+        }
+      ],
+      "constraints": [],
+      "answer": "h * r1^2 / r2^2",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Вода в цилиндрическом сосуде с радиусом основания {{r1}} см стоит на высоте {{h}} см. Её перелили в цилиндрический сосуд радиуса {{r2}} см. На какой высоте будет уровень воды?",
+        "hints": [],
+        "solution": "Объём воды не меняется: $r_1^2 h_1 = r_2^2 h_2$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Как соотносятся объём шара и объём описанного около него цилиндра?",
+        "hints": [],
+        "solution": "$\\dfrac43\\pi R^3 : 2\\pi R^3 = \\dfrac23$.",
+        "options": [
+          "$V_{ш} = \\dfrac23 V_{ц}$",
+          "$V_{ш} = \\dfrac12 V_{ц}$",
+          "$V_{ш} = V_{ц}$",
+          "$V_{ш} = \\dfrac13 V_{ц}$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Цилиндр: $r = 2$, $h = 5$. Что верно?",
+        "hints": [],
+        "solution": "$\\pi \\cdot 4 \\cdot 5$; $2\\pi \\cdot 2 \\cdot 5$; $20\\pi + 8\\pi$.",
+        "options": [
+          "$V = 20\\pi$",
+          "$S_{бок} = 20\\pi$",
+          "$S_{полн} = 28\\pi$",
+          "$V = 10\\pi$",
+          "$S_{полн} = 24\\pi$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "medium",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Конус: $r = 3$, $h = 4$. Сопоставьте величину и значение.",
+        "hints": [],
+        "solution": "$\\dfrac13\\pi \\cdot 9 \\cdot 4$; $\\pi \\cdot 3 \\cdot 5$; $15\\pi + 9\\pi$.",
+        "options": [
+          "Объём",
+          "Площадь боковой поверхности",
+          "Площадь полной поверхности",
+          "Образующая"
+        ],
+        "matches": ["$12\\pi$", "$15\\pi$", "$24\\pi$", "5"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "medium",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Все размеры равны 1 ($r = h = R = 1$). Расположите тела по возрастанию объёма.",
+        "hints": [],
+        "solution": "$\\dfrac\\pi3$; $\\dfrac{2\\pi}{3}$; $\\pi$; $\\dfrac{4\\pi}{3}$.",
+        "options": ["Конус", "Полушар", "Цилиндр", "Шар"]
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "medium",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "r^2 * h / 3",
+      "variables": ["r", "h"],
+      "range": [1, 10]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите объём конуса, делённый на $\\pi$, через радиус основания $r$ и высоту $h$.",
+        "hints": [],
+        "solution": "$V = \\dfrac13 \\pi r^2 h$."
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "medium",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Объём шара равен двум ___ объёма описанного около него цилиндра.",
+        "hints": [],
+        "solution": "Теорема Архимеда.",
+        "accepted": ["третям"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [3, 5, 6]
+        },
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        }
+      ],
+      "constraints": [],
+      "answer": "h^2 * (r - h / 3)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Радиус шара {{r}}, высота шарового сегмента {{h}}. Найдите объём сегмента, делённый на $\\pi$.",
+        "hints": [],
+        "solution": "$V = \\pi h^2 \\left(R - \\dfrac h3\\right)$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [3, 5, 6]
+        },
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * r^2 * h / 3",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Радиус шара {{r}}, высота сегмента, на который опирается шаровой сектор, {{h}}. Найдите объём сектора, делённый на $\\pi$.",
+        "hints": [],
+        "solution": "$V = \\dfrac23 \\pi R^2 h$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [16, 24, 40, 64]
+        }
+      ],
+      "constraints": [],
+      "answer": "7 * v / 8",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Объём конуса {{v}}. Через середину высоты проведено сечение, параллельное основанию. Найдите объём получившегося усечённого конуса.",
+        "hints": [],
+        "solution": "Отсечённый конус подобен данному с $k = \\dfrac12$, его объём $\\dfrac V8$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 5]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [2, 4, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "b^2 * a",
+      "tolerance": {},
+      "unit": "см³"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Прямоугольник со сторонами {{a}} и {{b}} см вращается вокруг стороны {{a}} см. Найдите объём тела вращения, делённый на $\\pi$.",
+        "hints": [],
+        "solution": "Цилиндр: $r = b$, $h = a$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [3, 4, 6]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [2, 3, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "b^2 * a / 3",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см³"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Прямоугольный треугольник с катетами {{a}} и {{b}} см вращается вокруг катета {{a}} см. Найдите объём тела вращения, делённый на $\\pi$.",
+        "hints": [],
+        "solution": "Конус: $r = b$, $h = a$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [3, 6, 5]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [4, 8, 12]
+        }
+      ],
+      "constraints": [],
+      "answer": "a^2 * b^2 / (3 * sqrt(a^2 + b^2))",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см³"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Прямоугольный треугольник с катетами {{a}} и {{b}} см вращается вокруг гипотенузы. Найдите объём тела вращения, делённый на $\\pi$.",
+        "hints": [],
+        "solution": "Два конуса с общим радиусом $R = \\dfrac{ab}{c}$ и суммой высот $c$: $V = \\dfrac13\\pi R^2 c$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [8, 27, 64]
+        },
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        }
+      ],
+      "constraints": [],
+      "answer": "r * cbrt(n)",
+      "tolerance": {},
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "{{n}} одинаковых шаров радиуса {{r}} см переплавили в один шар. Найдите его радиус.",
+        "hints": [],
+        "solution": "Объём сохраняется: $R^3 = n r^3$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [5, 6, 10]
+        },
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        }
+      ],
+      "constraints": [],
+      "answer": "(r - d)^2 * (r - (r - d) / 3)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Шар радиуса {{r}} пересечён плоскостью на расстоянии {{d}} от центра. Найдите объём меньшей части, делённый на $\\pi$.",
+        "hints": [],
+        "solution": "Сегмент высотой $h = R - d$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Цилиндр, конус и полушар имеют радиус $R$ и высоту $R$. Как относятся их объёмы?",
+        "hints": [],
+        "solution": "$\\pi R^3$, $\\dfrac13\\pi R^3$, $\\dfrac23\\pi R^3$.",
+        "options": ["3 : 1 : 2", "1 : 1 : 1", "3 : 2 : 1", "2 : 1 : 3"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Шар вписан в цилиндр (высота цилиндра $2R$). Что верно?",
+        "hints": [],
+        "solution": "$\\dfrac23\\pi R^3 + \\dfrac43\\pi R^3 = 2\\pi R^3$; $4\\pi R^2 = 2\\pi R \\cdot 2R$.",
+        "options": [
+          "Объём шара равен $\\dfrac23$ объёма цилиндра",
+          "Площадь сферы равна боковой поверхности цилиндра",
+          "Объём конуса с тем же основанием и высотой плюс объём шара равен объёму цилиндра",
+          "Объём шара равен объёму цилиндра",
+          "Площадь сферы равна полной поверхности цилиндра"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Цилиндр: $r = 1$, $h = 2$. Сопоставьте тело и объём.",
+        "hints": [],
+        "solution": "Отношение 3 : 2 : 1 у Архимеда.",
+        "options": [
+          "Цилиндр",
+          "Вписанный шар",
+          "Конус с тем же основанием и высотой",
+          "Половина цилиндра"
+        ],
+        "matches": ["$2\\pi$", "$\\dfrac43\\pi$", "$\\dfrac23\\pi$", "$\\pi$"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите шаги нахождения объёма усечённого конуса как разности двух конусов.",
+        "hints": [],
+        "solution": "Подобие и формула объёма конуса.",
+        "options": [
+          "Достроить усечённый конус до полного",
+          "Найти высоту полного конуса из подобия",
+          "Найти объёмы большого и малого конусов",
+          "Вычесть меньший объём из большего"
+        ]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Часть шара, отсекаемая от него плоскостью, называется шаровым ___.",
+        "hints": [],
+        "solution": "Определение.",
+        "accepted": ["сегментом"]
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "h^2 * (r - h / 3)",
+      "variables": ["h", "r"],
+      "range": [1, 10]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите объём шарового сегмента высотой $h$ шара радиуса $r$, делённый на $\\pi$.",
+        "hints": [],
+        "solution": "$V = \\pi h^2(R - h/3)$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [2, 3, 5, 7]
+        }
+      ],
+      "constraints": [],
+      "answer": "3 * h",
+      "tolerance": {},
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Цилиндр и конус имеют равные основания и равные объёмы, высота цилиндра {{h}} см. Найдите высоту конуса.",
+        "hints": [],
+        "solution": "$\\pi r^2 h = \\dfrac13 \\pi r^2 H$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "l",
+          "kind": "choice",
+          "values": [4, 6, 10]
+        },
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [60, 90, 120]
+        }
+      ],
+      "constraints": [],
+      "answer": "(l * sin(x * pi / 360))^2 * l * cos(x * pi / 360) / 3",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Образующая конуса {{l}}, угол при вершине осевого сечения {{x}}°. Найдите объём, делённый на $\\pi$.",
+        "hints": [],
+        "solution": "$r = l\\sin\\dfrac\\alpha2$, $h = l\\cos\\dfrac\\alpha2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 4, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "a^3 / 4",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Правильный треугольник со стороной {{a}} вращается вокруг своей стороны. Найдите объём тела вращения, делённый на $\\pi$.",
+        "hints": [],
+        "solution": "Два конуса: $r = \\dfrac{a\\sqrt3}{2}$, сумма высот $a$: $V = \\dfrac13\\pi \\cdot \\dfrac{3a^2}{4} \\cdot a$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 4, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "a^3 / (3 * sqrt(2))",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Квадрат со стороной {{a}} вращается вокруг своей диагонали. Найдите объём тела вращения, делённый на $\\pi$.",
+        "hints": [],
+        "solution": "Два конуса с $r = h = \\dfrac{a}{\\sqrt2}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r1",
+          "kind": "choice",
+          "values": [4, 5, 6]
+        },
+        {
+          "name": "r2",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        },
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [30, 45, 60]
+        }
+      ],
+      "constraints": [],
+      "answer": "(r1 - r2) * tan(x * pi / 180) * (r1^2 + r1 * r2 + r2^2) / 3",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Радиусы оснований усечённого конуса {{r1}} и {{r2}}, образующая наклонена к большему основанию под углом {{x}}°. Найдите объём, делённый на $\\pi$.",
+        "hints": [],
+        "solution": "$h = (r_1 - r_2)\\operatorname{tg}\\varphi$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [5, 6, 10]
+        },
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [0, 1, 2]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [3, 4]
+        }
+      ],
+      "constraints": ["b < r"],
+      "answer": "r^2 * (b - a) - (b^3 - a^3) / 3",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Шар радиуса {{r}} пересечён двумя параллельными плоскостями по одну сторону от центра на расстояниях {{a}} и {{b}} от него. Найдите объём шарового слоя между ними, делённый на $\\pi$.",
+        "hints": [],
+        "solution": "Разность двух сегментов, или $\\int_a^b (R^2 - x^2)\\,dx$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [10, 25, 40, 50]
+        }
+      ],
+      "constraints": [],
+      "answer": "7 * v",
+      "tolerance": {},
+      "unit": "мл"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сосуд в форме конуса вершиной вниз наполнен водой до половины высоты, объём воды {{v}} мл. Сколько воды нужно долить, чтобы наполнить сосуд доверху?",
+        "hints": [],
+        "solution": "Объём заполненной части в $2^3 = 8$ раз меньше объёма сосуда."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [5, 6, 10]
+        },
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [3, 4]
+        }
+      ],
+      "constraints": [],
+      "answer": "4 / 3 * (r^2 - a^2)^(3 / 2)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Через центр шара радиуса {{r}} просверлено цилиндрическое отверстие радиуса {{a}} (ось проходит через центр). Найдите объём оставшейся части, делённый на $\\pi$.",
+        "hints": [],
+        "solution": "Ответ зависит только от высоты кольца $h = 2\\sqrt{R^2 - a^2}$: $V = \\dfrac{\\pi h^3}{6}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [2, 3, 5, 7]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * r",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Полушар и конус имеют общее основание радиуса {{r}} и равные объёмы. Найдите высоту конуса.",
+        "hints": [],
+        "solution": "$\\dfrac23\\pi r^3 = \\dfrac13\\pi r^2 h$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Шар радиуса $R$ и куб имеют равные объёмы. Чему равно ребро куба?",
+        "hints": [],
+        "solution": "$a^3 = \\dfrac43\\pi R^3$.",
+        "options": [
+          "$R\\sqrt[3]{\\dfrac{4\\pi}{3}}$",
+          "$R\\sqrt{\\dfrac{4\\pi}{3}}$",
+          "$\\dfrac{4\\pi R}{3}$",
+          "$2R$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Прямоугольный треугольник с катетами 3 и 4 вращают вокруг разных сторон. Что верно?",
+        "hints": [],
+        "solution": "$\\dfrac13\\pi \\cdot 16 \\cdot 3$; $\\dfrac13\\pi \\cdot 9 \\cdot 4$; $\\dfrac13\\pi \\cdot 2{,}4^2 \\cdot 5$.",
+        "options": [
+          "Вокруг катета 3: $V = 16\\pi$",
+          "Вокруг катета 4: $V = 12\\pi$",
+          "Вокруг гипотенузы: $V = 9{,}6\\pi$",
+          "Вокруг катета 3: $V = 12\\pi$",
+          "Вокруг гипотенузы: $V = 16\\pi$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "hard",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сопоставьте величину и формулу.",
+        "hints": [],
+        "solution": "Формулы для частей шара.",
+        "options": [
+          "Объём шарового сегмента",
+          "Объём шарового сектора",
+          "Объём шара",
+          "Площадь сферической части сегмента"
+        ],
+        "matches": [
+          "$\\pi h^2\\left(R - \\dfrac h3\\right)$",
+          "$\\dfrac23\\pi R^2 h$",
+          "$\\dfrac43\\pi R^3$",
+          "$2\\pi R h$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "hard",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Все размеры равны 1. Расположите тела по возрастанию объёма.",
+        "hints": [],
+        "solution": "$\\dfrac\\pi3$; $\\dfrac{2\\pi}{3}$; $\\pi$; $\\dfrac{4\\pi}{3}$.",
+        "options": [
+          "Конус ($r = h = 1$)",
+          "Шаровой сегмент высотой 1 шара радиуса 1",
+          "Цилиндр ($r = h = 1$)",
+          "Шар радиуса 1"
+        ]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "hard",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Площадь сферической поверхности шарового сегмента равна $2\\pi R h$, где $h$ — ___ сегмента.",
+        "hints": [],
+        "solution": "Формула Архимеда.",
+        "accepted": ["высота"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        },
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [4, 6, 9]
+        }
+      ],
+      "constraints": [],
+      "answer": "cbrt(r^2 * h / 4)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Конус с радиусом основания {{r}} и высотой {{h}} переплавили в шар. Найдите радиус шара.",
+        "hints": [],
+        "solution": "$\\dfrac43\\pi R^3 = \\dfrac13\\pi r^2 h$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "hard",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "h * (a^2 + a * b + b^2) / 3",
+      "variables": ["h", "a", "b"],
+      "range": [1, 10]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите объём усечённого конуса, делённый на $\\pi$, через радиусы оснований $a$, $b$ и высоту $h$.",
+        "hints": [],
+        "solution": "$V = \\dfrac13\\pi h(a^2 + ab + b^2)$."
+      }
+    }
+  }
+]

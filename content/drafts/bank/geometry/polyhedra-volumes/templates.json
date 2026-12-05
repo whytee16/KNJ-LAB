@@ -1,0 +1,1789 @@
+[
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 4, 5, 6]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "cube",
+        "a": 4,
+        "edges": [
+          {
+            "from": "A",
+            "to": "B",
+            "s": "{{a}}"
+          }
+        ]
+      },
+      "answer": "a^3",
+      "tolerance": {},
+      "unit": "см³"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Ребро куба {{a}} см (см. рисунок). Найдите его объём.",
+        "hints": [],
+        "solution": "$V = a^3$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 4, 5]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [3, 4, 6]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [5, 7, 10]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "cuboid",
+        "a": 5,
+        "b": 3,
+        "h": 4,
+        "edges": [
+          {
+            "from": "A",
+            "to": "B",
+            "s": "{{a}}"
+          },
+          {
+            "from": "B",
+            "to": "C",
+            "s": "{{b}}"
+          },
+          {
+            "from": "C",
+            "to": "C₁",
+            "s": "{{c}}"
+          }
+        ]
+      },
+      "answer": "a * b * c",
+      "tolerance": {},
+      "unit": "см³"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Измерения прямоугольного параллелепипеда {{a}}, {{b}} и {{c}} см (см. рисунок). Найдите его объём.",
+        "hints": [],
+        "solution": "$V = abc$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "s",
+          "kind": "choice",
+          "values": [6, 8, 12, 15]
+        },
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [3, 4, 5, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "s * h",
+      "tolerance": {},
+      "unit": "см³"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Площадь основания призмы {{s}} см², высота {{h}} см. Найдите объём призмы.",
+        "hints": [],
+        "solution": "$V = S h$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "s",
+          "kind": "choice",
+          "values": [6, 9, 12, 15]
+        },
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [2, 4, 5, 7]
+        }
+      ],
+      "constraints": [],
+      "answer": "s * h / 3",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см³"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Площадь основания пирамиды {{s}} см², высота {{h}} см. Найдите объём пирамиды.",
+        "hints": [],
+        "solution": "$V = \\dfrac13 S h$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 4, 6]
+        },
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [3, 5, 6, 9]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "pyramid",
+        "n": 4,
+        "a": 4,
+        "h": 4,
+        "segments": [
+          {
+            "from": "S",
+            "to": "O"
+          }
+        ],
+        "points": [
+          {
+            "name": "O",
+            "of": ["A", "B", "C", "D"]
+          }
+        ]
+      },
+      "answer": "a^2 * h / 3",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см³"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сторона основания правильной четырёхугольной пирамиды {{a}} см, высота {{h}} см (см. рисунок). Найдите объём.",
+        "hints": [],
+        "solution": "$V = \\dfrac13 a^2 h$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 4, 6]
+        },
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [3, 5, 10]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "prism",
+        "n": 3,
+        "a": 4,
+        "h": 5,
+        "turn": -40
+      },
+      "answer": "a^2 * sqrt(3) / 4 * h",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см³"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сторона основания правильной треугольной призмы {{a}} см, высота {{h}} см (см. рисунок). Найдите объём.",
+        "hints": [],
+        "solution": "$V = \\dfrac{a^2\\sqrt3}{4} h$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "По какой формуле находят объём пирамиды?",
+        "hints": [],
+        "solution": "Объём пирамиды втрое меньше объёма призмы с теми же основанием и высотой.",
+        "options": [
+          "$V = \\dfrac13 S h$",
+          "$V = S h$",
+          "$V = \\dfrac12 S h$",
+          "$V = \\dfrac23 S h$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Объём пирамиды равен одной ___ произведения площади основания на высоту.",
+        "hints": [],
+        "solution": "$V = \\dfrac13 S h$.",
+        "accepted": ["трети"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Объёмы подобных тел относятся как ___ коэффициента подобия.",
+        "hints": [],
+        "solution": "$V_1 : V_2 = k^3$.",
+        "accepted": ["куб", "кубы"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "easy",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сопоставьте тело и формулу объёма.",
+        "hints": [],
+        "solution": "Основные формулы.",
+        "options": ["Куб", "Прямоугольный параллелепипед", "Призма", "Пирамида"],
+        "matches": ["$a^3$", "$abc$", "$S h$", "$\\dfrac13 S h$"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Какие утверждения верны?",
+        "hints": [],
+        "solution": "Объёмы — как кубы коэффициента подобия.",
+        "options": [
+          "Объём призмы равен $S h$",
+          "Объём пирамиды втрое меньше объёма призмы с теми же основанием и высотой",
+          "Если ребро куба увеличить вдвое, объём увеличится в 8 раз",
+          "Объём пирамиды равен $\\dfrac12 S h$",
+          "Объёмы подобных тел относятся как квадраты коэффициента"
+        ]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "easy",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите тела по возрастанию объёма.",
+        "hints": [],
+        "solution": "4; 8; 10; 24.",
+        "options": [
+          "Пирамида: $S = 6$, $h = 2$",
+          "Куб с ребром 2",
+          "Призма: $S = 5$, $h = 2$",
+          "Параллелепипед $2 \\times 3 \\times 4$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 3, 4, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "k^3",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Ребро куба увеличили в {{k}} раза. Во сколько раз увеличился объём?",
+        "hints": [],
+        "solution": "$V \\sim a^3$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [8, 27, 64, 125, 216]
+        }
+      ],
+      "constraints": [],
+      "answer": "cbrt(v)",
+      "tolerance": {},
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Объём куба {{v}} см³. Найдите его ребро.",
+        "hints": [],
+        "solution": "$a = \\sqrt[3]{V}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [60, 120, 240]
+        },
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [5, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "v / (a * b)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Объём прямоугольного параллелепипеда {{v}} см³, стороны основания {{a}} и {{b}} см. Найдите высоту.",
+        "hints": [],
+        "solution": "$c = \\dfrac{V}{ab}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [3, 6, 9, 12]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "cube",
+        "a": 4,
+        "segments": [
+          {
+            "from": "A",
+            "to": "C₁"
+          }
+        ]
+      },
+      "answer": "(d / sqrt(3))^3",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см³"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Диагональ куба {{d}} см. Найдите его объём.",
+        "hints": [],
+        "solution": "$a = d/\\sqrt3$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "s",
+          "kind": "choice",
+          "values": [24, 54, 96, 150]
+        }
+      ],
+      "constraints": [],
+      "answer": "(s / 6)^(3 / 2)",
+      "tolerance": {},
+      "unit": "см³"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Площадь поверхности куба {{s}} см². Найдите его объём.",
+        "hints": [],
+        "solution": "$a^2 = s/6$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        },
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [3, 5, 6]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "prism",
+        "n": 6,
+        "a": 3,
+        "h": 5,
+        "turn": 30
+      },
+      "answer": "3 * sqrt(3) / 2 * a^2 * h",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см³"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сторона основания правильной шестиугольной призмы {{a}} см, высота {{h}} см (см. рисунок). Найдите объём.",
+        "hints": [],
+        "solution": "$S_{осн} = \\dfrac{3\\sqrt3}{2}a^2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 4, 5, 6]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "pyramid",
+        "n": 3,
+        "a": 4,
+        "h": 3.5,
+        "turn": -25,
+        "vertices": ["A", "B", "C", "D"]
+      },
+      "answer": "a^3 * sqrt(2) / 12",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см³"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Все рёбра тетраэдра равны {{a}} см (см. рисунок). Найдите его объём.",
+        "hints": [],
+        "solution": "$S = \\dfrac{a^2\\sqrt3}{4}$, $h = a\\sqrt{\\dfrac23}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 4, 6]
+        },
+        {
+          "name": "l",
+          "kind": "choice",
+          "values": [5, 6, 8]
+        }
+      ],
+      "constraints": ["2 * l^2 > a^2"],
+      "answer": "a^2 * sqrt(l^2 - a^2 / 2) / 3",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см³"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сторона основания правильной четырёхугольной пирамиды {{a}} см, боковое ребро {{l}} см. Найдите объём.",
+        "hints": [],
+        "solution": "$h = \\sqrt{l^2 - \\dfrac{a^2}{2}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [3, 6, 9]
+        },
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [2, 4, 5]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "pyramid",
+        "n": 3,
+        "a": 4,
+        "h": 3.5,
+        "turn": -25,
+        "segments": [
+          {
+            "from": "S",
+            "to": "O"
+          }
+        ],
+        "points": [
+          {
+            "name": "O",
+            "of": ["A", "B", "C"]
+          }
+        ]
+      },
+      "answer": "a^2 * h * sqrt(3) / 12",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см³"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сторона основания правильной треугольной пирамиды {{a}} см, высота {{h}} см (см. рисунок). Найдите объём.",
+        "hints": [],
+        "solution": "$V = \\dfrac13 \\cdot \\dfrac{a^2\\sqrt3}{4} \\cdot h$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [4, 6, 8]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [2, 3]
+        },
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [3, 4, 6]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "frustum",
+        "n": 4,
+        "a": 4,
+        "top": 2,
+        "h": 3
+      },
+      "answer": "h * (a^2 + a * b + b^2) / 3",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см³"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Стороны оснований правильной четырёхугольной усечённой пирамиды {{a}} и {{b}} см, высота {{h}} см (см. рисунок). Найдите объём.",
+        "hints": [],
+        "solution": "$V = \\dfrac h3(S_1 + S_2 + \\sqrt{S_1 S_2})$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [3, 5, 6]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [4, 8, 12]
+        },
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [2, 5, 10]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "prism",
+        "n": 3,
+        "a": 4,
+        "b": 3,
+        "h": 5
+      },
+      "answer": "a * b * h / 2",
+      "tolerance": {},
+      "unit": "см³"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Основание прямой призмы — прямоугольный треугольник с катетами {{a}} и {{b}} см, высота призмы {{h}} см. Найдите объём.",
+        "hints": [],
+        "solution": "$S_{осн} = \\dfrac{ab}{2}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [4, 6]
+        },
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [9, 10, 13]
+        }
+      ],
+      "constraints": ["d^2 > a^2 + b^2"],
+      "answer": "a * b * sqrt(d^2 - a^2 - b^2)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см³"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Стороны основания прямоугольного параллелепипеда {{a}} и {{b}} см, диагональ {{d}} см. Найдите объём.",
+        "hints": [],
+        "solution": "$c = \\sqrt{d^2 - a^2 - b^2}$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Высоту правильной четырёхугольной пирамиды увеличили в 3 раза, а сторону основания уменьшили в 3 раза. Как изменился объём?",
+        "hints": [],
+        "solution": "$V \\sim a^2 h$: $\\dfrac19 \\cdot 3 = \\dfrac13$.",
+        "options": [
+          "Уменьшился в 3 раза",
+          "Не изменился",
+          "Увеличился в 3 раза",
+          "Уменьшился в 9 раз"
+        ]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Какие утверждения верны?",
+        "hints": [],
+        "solution": "Объём зависит только от площади основания и высоты.",
+        "options": [
+          "Пирамиды с равными площадями оснований и равными высотами равновелики",
+          "Объём пирамиды $A_1ABD$ равен $\\dfrac16$ объёма куба",
+          "Треугольную призму можно разбить на три равновеликие пирамиды",
+          "Объём пирамиды зависит от положения вершины при той же высоте",
+          "Объём куба с ребром 2 равен 6"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "medium",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Куб с ребром 3. Сопоставьте величину и значение.",
+        "hints": [],
+        "solution": "$a^3$, $6a^2$, $a\\sqrt3$, $\\dfrac{a^3}{6}$.",
+        "options": ["Объём куба", "Площадь поверхности", "Диагональ", "Объём пирамиды $A_1ABD$"],
+        "matches": ["27", "54", "$3\\sqrt3$", "4,5"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "medium",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите тела по возрастанию объёма.",
+        "hints": [],
+        "solution": "$\\approx 0{,}94$; 1; 4; $3\\sqrt3 \\approx 5{,}2$.",
+        "options": [
+          "Тетраэдр с ребром 2",
+          "Куб с ребром 1",
+          "Правильная четырёхугольная пирамида: $a = 2$, $h = 3$",
+          "Правильная треугольная призма: $a = 2$, $h = 3$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "medium",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "h * (a^2 + a * b + b^2) / 3",
+      "variables": ["h", "a", "b"],
+      "range": [1, 10]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите объём правильной четырёхугольной усечённой пирамиды со сторонами оснований $a$, $b$ и высотой $h$.",
+        "hints": [],
+        "solution": "$S_1 = a^2$, $S_2 = b^2$, $\\sqrt{S_1S_2} = ab$."
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "medium",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Тела, имеющие равные объёмы, называются ___.",
+        "hints": [],
+        "solution": "Определение.",
+        "accepted": ["равновеликими"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [27, 54, 81]
+        },
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "q",
+          "kind": "choice",
+          "values": [1, 2]
+        }
+      ],
+      "constraints": [],
+      "answer": "v * (1 - (p / (p + q))^3)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Объём пирамиды {{v}}. Плоскость, параллельная основанию, делит высоту в отношении {{p}} : {{q}}, считая от вершины. Найдите объём получившейся усечённой пирамиды.",
+        "hints": [],
+        "solution": "Отсечённая пирамида подобна данной с коэффициентом $k = \\dfrac{p}{p + q}$, её объём $k^3 V$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 4, 6]
+        },
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [30, 45, 60]
+        }
+      ],
+      "constraints": [],
+      "answer": "a^3 * tan(x * pi / 180) / 6",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сторона основания правильной четырёхугольной пирамиды {{a}}, боковые грани наклонены к основанию под углом {{x}}°. Найдите объём.",
+        "hints": [],
+        "solution": "$h = \\dfrac a2 \\operatorname{tg}\\varphi$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 4, 6]
+        },
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [30, 45, 60]
+        }
+      ],
+      "constraints": [],
+      "answer": "a^3 * tan(x * pi / 180) / (3 * sqrt(2))",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сторона основания правильной четырёхугольной пирамиды {{a}}, боковые рёбра наклонены к основанию под углом {{x}}°. Найдите объём.",
+        "hints": [],
+        "solution": "$h = \\dfrac{a}{\\sqrt2}\\operatorname{tg}\\varphi$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 4, 5, 6]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "cube",
+        "a": 4,
+        "section": ["A₁", "B", "D"]
+      },
+      "answer": "a^3 / 6",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см³"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Ребро куба {{a}} см. Найдите объём пирамиды $A_1ABD$ (см. рисунок).",
+        "hints": [],
+        "solution": "$V = \\dfrac13 \\cdot \\dfrac{a^2}{2} \\cdot a$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 4, 5, 6]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "cube",
+        "a": 4,
+        "segments": [
+          {
+            "from": "C₁",
+            "to": "A"
+          },
+          {
+            "from": "C₁",
+            "to": "B"
+          },
+          {
+            "from": "C₁",
+            "to": "D"
+          }
+        ]
+      },
+      "answer": "a^3 / 3",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см³"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Ребро куба {{a}} см. Найдите объём пирамиды $C_1ABCD$.",
+        "hints": [],
+        "solution": "Основание — грань куба, высота — ребро."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [5, 6]
+        },
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [30, 45, 60]
+        },
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [2, 4]
+        }
+      ],
+      "constraints": [],
+      "answer": "a * b * sin(x * pi / 180) * h",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Основание прямого параллелепипеда — параллелограмм со сторонами {{a}} и {{b}} и углом {{x}}°, высота {{h}}. Найдите объём.",
+        "hints": [],
+        "solution": "$S_{осн} = ab\\sin\\varphi$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [3, 5, 6]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [4, 6, 9]
+        }
+      ],
+      "constraints": [],
+      "answer": "a * b * c / 6",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "В тетраэдре $DABC$ плоские углы при вершине $D$ прямые, $DA = {{a}}$, $DB = {{b}}$, $DC = {{c}}$. Найдите объём.",
+        "hints": [],
+        "solution": "Основание $DAB$, высота $DC$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "s",
+          "kind": "choice",
+          "values": [6, 10, 12]
+        },
+        {
+          "name": "l",
+          "kind": "choice",
+          "values": [4, 6, 8]
+        },
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [30, 45, 60]
+        }
+      ],
+      "constraints": [],
+      "answer": "s * l * sin(x * pi / 180)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Площадь основания наклонной призмы {{s}}, боковое ребро {{l}} наклонено к основанию под углом {{x}}°. Найдите объём.",
+        "hints": [],
+        "solution": "$h = l\\sin\\varphi$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Плоскость $A_1BD$ делит куб на две части. Как относятся их объёмы?",
+        "hints": [],
+        "solution": "$V_{A_1ABD} = \\dfrac{a^3}{6}$, остальное — $\\dfrac{5a^3}{6}$.",
+        "options": ["1 : 5", "1 : 3", "1 : 2", "1 : 1"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Тетраэдр с ребром $a$ (все рёбра равны). Что верно?",
+        "hints": [],
+        "solution": "Из куба отрезают четыре угловые пирамиды по $\\dfrac{c^3}{6}$.",
+        "options": [
+          "$V = \\dfrac{a^3\\sqrt2}{12}$",
+          "$h = a\\sqrt{\\dfrac23}$",
+          "Тетраэдр $ACB_1D_1$ в кубе с ребром $c$ имеет объём $\\dfrac{c^3}{3}$",
+          "$V = \\dfrac{a^3}{6}$",
+          "$V = \\dfrac{a^3\\sqrt3}{4}$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Правильная четырёхугольная пирамида со стороной основания 6. Сопоставьте высоту и объём.",
+        "hints": [],
+        "solution": "$V = \\dfrac13 \\cdot 36 \\cdot h = 12h$.",
+        "options": ["$h = 4$", "$h = 5$", "$h = 2$", "$h = 1$"],
+        "matches": ["48", "60", "24", "12"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите шаги нахождения объёма правильной пирамиды по стороне основания и боковому ребру.",
+        "hints": [],
+        "solution": "Стандартная схема.",
+        "options": [
+          "Найти радиус описанной окружности основания $R$",
+          "Найти высоту $h = \\sqrt{l^2 - R^2}$",
+          "Найти площадь основания",
+          "Вычислить $V = \\dfrac13 S h$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Если все линейные размеры тела увеличить в $k$ раз, его объём увеличится в $k$ в ___ степени.",
+        "hints": [],
+        "solution": "$V \\sim k^3$.",
+        "accepted": ["третьей", "3"]
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "a^3 * sqrt(2) / 12",
+      "variables": ["a"],
+      "range": [1, 10]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите объём тетраэдра, все рёбра которого равны $a$.",
+        "hints": [],
+        "solution": "$\\dfrac13 \\cdot \\dfrac{a^2\\sqrt3}{4} \\cdot a\\sqrt{\\dfrac23}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [4, 7, 14]
+        }
+      ],
+      "constraints": [],
+      "answer": "6 * (d / sqrt(14))^3",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Рёбра прямоугольного параллелепипеда относятся как 1 : 2 : 3, диагональ {{d}}. Найдите объём.",
+        "hints": [],
+        "solution": "$x^2 + 4x^2 + 9x^2 = d^2$, $V = 6x^3$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 4, 5, 6]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "cube",
+        "a": 4,
+        "segments": [
+          {
+            "from": "A",
+            "to": "C"
+          },
+          {
+            "from": "A",
+            "to": "B₁"
+          },
+          {
+            "from": "A",
+            "to": "D₁"
+          },
+          {
+            "from": "C",
+            "to": "B₁"
+          },
+          {
+            "from": "C",
+            "to": "D₁"
+          },
+          {
+            "from": "B₁",
+            "to": "D₁"
+          }
+        ]
+      },
+      "answer": "a^3 / 3",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см³"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Ребро куба {{a}} см. Найдите объём тетраэдра $ACB_1D_1$ (см. рисунок).",
+        "hints": [],
+        "solution": "Из куба отрезают четыре угловые пирамиды объёмом $\\dfrac{a^3}{6}$ каждая."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [4, 6, 9]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [2, 3]
+        },
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        }
+      ],
+      "constraints": [],
+      "answer": "h / 3 * sqrt(3) / 4 * (a^2 + a * b + b^2)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Стороны оснований правильной треугольной усечённой пирамиды {{a}} и {{b}}, высота {{h}}. Найдите объём.",
+        "hints": [],
+        "solution": "$S_1 = \\dfrac{a^2\\sqrt3}{4}$, $S_2 = \\dfrac{b^2\\sqrt3}{4}$, $\\sqrt{S_1S_2} = \\dfrac{ab\\sqrt3}{4}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 4, 6]
+        },
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [30, 45, 60]
+        }
+      ],
+      "constraints": [],
+      "answer": "a^2 * sqrt(3) / 2 * (a * sqrt(3) / 4 * tan(x * pi / 180)) / 3",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Основание пирамиды — ромб со стороной {{a}} и острым углом 60°, боковые грани наклонены к основанию под углом {{x}}°. Найдите объём.",
+        "hints": [],
+        "solution": "$S = \\dfrac{a^2\\sqrt3}{2}$, $r = \\dfrac{a\\sqrt3}{4}$, $h = r\\operatorname{tg}\\varphi$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [4, 6]
+        },
+        {
+          "name": "l",
+          "kind": "choice",
+          "values": [9, 10, 13]
+        }
+      ],
+      "constraints": ["l^2 > a^2 + b^2"],
+      "figure": {
+        "kind": "solid",
+        "shape": "pyramid",
+        "n": 4,
+        "a": 4,
+        "b": 3,
+        "h": 4,
+        "apex": "vertex",
+        "segments": [
+          {
+            "from": "S",
+            "to": "C"
+          }
+        ]
+      },
+      "answer": "a * b * sqrt(l^2 - a^2 - b^2) / 3",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Основание пирамиды $SABCD$ — прямоугольник $AB = {{a}}$, $AD = {{b}}$, ребро $SA$ перпендикулярно основанию, $SC = {{l}}$. Найдите объём.",
+        "hints": [],
+        "solution": "$SA = \\sqrt{SC^2 - AC^2}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        },
+        {
+          "name": "l",
+          "kind": "choice",
+          "values": [5, 6, 8]
+        }
+      ],
+      "constraints": ["l > a"],
+      "figure": {
+        "kind": "solid",
+        "shape": "pyramid",
+        "n": 6,
+        "a": 4,
+        "h": 3.5,
+        "turn": 15
+      },
+      "answer": "sqrt(3) / 2 * a^2 * sqrt(l^2 - a^2)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сторона основания правильной шестиугольной пирамиды {{a}}, боковое ребро {{l}}. Найдите объём.",
+        "hints": [],
+        "solution": "$h = \\sqrt{l^2 - a^2}$, $V = \\dfrac13 \\cdot \\dfrac{3\\sqrt3}{2}a^2 h$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 4, 5, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "a^3 * sqrt(2) / 3",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите объём правильного октаэдра с ребром {{a}}.",
+        "hints": [],
+        "solution": "Две правильные четырёхугольные пирамиды с высотой $\\dfrac{a}{\\sqrt2}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 4, 5, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "a^3 * sqrt(2) / 6",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Все рёбра правильной четырёхугольной пирамиды равны {{a}}. Найдите объём.",
+        "hints": [],
+        "solution": "$h = \\dfrac{a}{\\sqrt2}$, $V = \\dfrac13 a^2 h$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "48",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Через середины трёх рёбер куба, выходящих из одной вершины, проведена плоскость. Во сколько раз объём куба больше объёма отсечённой пирамиды?",
+        "hints": [],
+        "solution": "$V = \\dfrac16 \\left(\\dfrac a2\\right)^3 = \\dfrac{a^3}{48}$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Площадь боковой грани треугольной призмы $S$, расстояние от противолежащего ребра до этой грани $d$. Чему равен объём призмы?",
+        "hints": [],
+        "solution": "Призма — половина параллелепипеда с основанием-гранью и высотой $d$.",
+        "options": ["$\\dfrac12 S d$", "$S d$", "$\\dfrac13 S d$", "$2 S d$"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Площади поверхностей двух подобных пирамид относятся как 4 : 9. Что верно?",
+        "hints": [],
+        "solution": "$k = \\dfrac23$, $V$ — как $k^3$.",
+        "options": [
+          "Объёмы относятся как 8 : 27",
+          "Высоты относятся как 2 : 3",
+          "Периметры оснований относятся как 2 : 3",
+          "Объёмы относятся как 4 : 9",
+          "Объёмы относятся как 16 : 81"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "hard",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сопоставьте величину и формулу.",
+        "hints": [],
+        "solution": "Формулы объёма.",
+        "options": [
+          "Объём треугольной призмы через боковую грань",
+          "Объём наклонной призмы",
+          "Объём усечённой пирамиды",
+          "Объём тетраэдра через скрещивающиеся рёбра"
+        ],
+        "matches": [
+          "$\\dfrac12 S_{гр} d$",
+          "$S_\\perp l$",
+          "$\\dfrac h3(S_1 + S_2 + \\sqrt{S_1S_2})$",
+          "$\\dfrac16 a b d \\sin\\varphi$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "hard",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Куб с ребром 1. Расположите тела по возрастанию объёма.",
+        "hints": [],
+        "solution": "$\\dfrac1{48}$; $\\dfrac16$; $\\dfrac13$; $\\dfrac12$.",
+        "options": [
+          "Пирамида, отсечённая плоскостью через середины трёх рёбер из одной вершины",
+          "Пирамида $A_1ABD$",
+          "Тетраэдр $ACB_1D_1$",
+          "Призма $ABDA_1B_1D_1$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "hard",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Треугольную призму можно разбить на ___ равновеликие пирамиды.",
+        "hints": [],
+        "solution": "Так выводят формулу объёма пирамиды.",
+        "accepted": ["три", "3"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [4, 6]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [3, 5]
+        },
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [2, 4]
+        },
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [30, 60, 90]
+        }
+      ],
+      "constraints": [],
+      "answer": "a * b * d * sin(x * pi / 180) / 6",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Противоположные рёбра тетраэдра равны {{a}} и {{b}}, расстояние между ними {{d}}, угол между ними {{x}}°. Найдите объём тетраэдра.",
+        "hints": [],
+        "solution": "$V = \\dfrac16 a b d\\sin\\varphi$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "hard",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "a^2 * h / 3",
+      "variables": ["a", "h"],
+      "range": [1, 10]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите объём правильной четырёхугольной пирамиды со стороной основания $a$ и высотой $h$.",
+        "hints": [],
+        "solution": "$\\dfrac13 S h$."
+      }
+    }
+  }
+]
