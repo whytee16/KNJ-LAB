@@ -1,0 +1,1756 @@
+[
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 4, 6, 8]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "cube",
+        "a": 4,
+        "segments": [
+          {
+            "from": "A",
+            "to": "B"
+          }
+        ]
+      },
+      "answer": "a",
+      "tolerance": {},
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Ребро куба $ABCDA_1B_1C_1D_1$ равно {{a}} см. Найдите расстояние от вершины $A$ до плоскости $BCC_1$.",
+        "hints": [],
+        "solution": "$AB \\perp (BCC_1)$, расстояние равно $AB$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 4, 6, 8]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "cube",
+        "a": 4,
+        "segments": [
+          {
+            "from": "A",
+            "to": "C"
+          }
+        ]
+      },
+      "answer": "a * sqrt(2)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Ребро куба равно {{a}} см. Найдите расстояние от вершины $A$ до прямой $CC_1$ (см. рисунок).",
+        "hints": [],
+        "solution": "$AC \\perp CC_1$, расстояние равно диагонали грани $a\\sqrt2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 4, 6, 8]
+        }
+      ],
+      "constraints": [],
+      "answer": "a",
+      "tolerance": {},
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Ребро куба равно {{a}} см. Найдите расстояние между плоскостями $ABCD$ и $A_1B_1C_1D_1$.",
+        "hints": [],
+        "solution": "Боковое ребро перпендикулярно обеим плоскостям."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 4, 6, 8]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "cube",
+        "a": 4,
+        "segments": [
+          {
+            "from": "A",
+            "to": "A₁"
+          },
+          {
+            "from": "B",
+            "to": "C"
+          }
+        ]
+      },
+      "answer": "a",
+      "tolerance": {},
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Ребро куба равно {{a}} см. Найдите расстояние между скрещивающимися прямыми $AA_1$ и $BC$ (см. рисунок).",
+        "hints": [],
+        "solution": "$AB$ — общий перпендикуляр: $AB \\perp AA_1$, $AB \\perp BC$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Что называют расстоянием от точки до плоскости?",
+        "hints": [],
+        "solution": "Перпендикуляр короче любой наклонной.",
+        "options": [
+          "Длину перпендикуляра из точки к плоскости",
+          "Длину любой наклонной",
+          "Длину проекции наклонной",
+          "Расстояние до любой точки плоскости"
+        ]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расстояние между скрещивающимися прямыми — длина их общего ___.",
+        "hints": [],
+        "solution": "Определение.",
+        "accepted": ["перпендикуляра"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [3, 4, 5, 7]
+        }
+      ],
+      "constraints": [],
+      "answer": "d",
+      "tolerance": {},
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Прямая $a$ параллельна плоскости $\\alpha$, точка $A \\in a$ удалена от $\\alpha$ на {{d}} см. На каком расстоянии от $\\alpha$ находится другая точка $B$ прямой $a$?",
+        "hints": [],
+        "solution": "Все точки прямой, параллельной плоскости, равноудалены от неё."
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "easy",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сопоставьте расстояние и отрезок, длиной которого оно измеряется.",
+        "hints": [],
+        "solution": "Определения расстояний.",
+        "options": [
+          "От точки до плоскости",
+          "Между параллельными плоскостями",
+          "Между скрещивающимися прямыми",
+          "От прямой до параллельной ей плоскости"
+        ],
+        "matches": [
+          "Перпендикуляр из точки к плоскости",
+          "Перпендикуляр из точки одной плоскости к другой",
+          "Общий перпендикуляр",
+          "Перпендикуляр из точки прямой к плоскости"
+        ]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Куб с ребром $a$. В каких случаях расстояние равно $a$?",
+        "hints": [],
+        "solution": "Между $AA_1$ и $CC_1$ — $a\\sqrt2$, $AC_1 = a\\sqrt3$.",
+        "options": [
+          "От $A$ до плоскости $BCC_1$",
+          "Между прямыми $AB$ и $CC_1$",
+          "Между плоскостями $ABB_1$ и $DCC_1$",
+          "Между прямыми $AA_1$ и $CC_1$",
+          "От $A$ до $C_1$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [2, 3, 5, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * d",
+      "tolerance": {},
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расстояние между параллельными плоскостями {{d}} см. Отрезок с концами на этих плоскостях образует с ними угол 30°. Найдите длину отрезка.",
+        "hints": [],
+        "solution": "Катет против угла $30°$ равен половине гипотенузы."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "l",
+          "kind": "choice",
+          "values": [5, 10, 13]
+        },
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [3, 4, 6, 8]
+        }
+      ],
+      "constraints": ["p < l"],
+      "answer": "sqrt(l^2 - p^2)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Отрезок длиной {{l}} см соединяет точки двух параллельных плоскостей, его проекция на одну из них {{p}} см. Найдите расстояние между плоскостями.",
+        "hints": [],
+        "solution": "Теорема Пифагора."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько общих перпендикуляров у двух скрещивающихся прямых?",
+        "hints": [],
+        "solution": "Общий перпендикуляр скрещивающихся прямых существует и единственен.",
+        "options": ["Один", "Ни одного", "Два", "Бесконечно много"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "easy",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Куб с ребром 1. Расположите расстояния по возрастанию.",
+        "hints": [],
+        "solution": "$\\dfrac{1}{\\sqrt3} \\approx 0{,}58$; $\\dfrac{\\sqrt2}{2} \\approx 0{,}71$; 1; $\\sqrt3 \\approx 1{,}73$.",
+        "options": [
+          "От $A$ до плоскости $A_1BD$",
+          "От $A$ до прямой $BD$",
+          "От $A$ до $B$",
+          "От $A$ до $C_1$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 4, 6, 8]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "cube",
+        "a": 4,
+        "segments": [
+          {
+            "from": "A₁",
+            "to": "B"
+          },
+          {
+            "from": "B",
+            "to": "C"
+          }
+        ]
+      },
+      "answer": "a * sqrt(2)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Ребро куба равно {{a}} см. Найдите расстояние от вершины $A_1$ до прямой $BC$ (см. рисунок).",
+        "hints": [],
+        "solution": "$BC \\perp (ABB_1)$, значит $A_1B \\perp BC$."
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расстояние от прямой до параллельной ей плоскости равно расстоянию от ___ точки прямой до этой плоскости.",
+        "hints": [],
+        "solution": "Все точки прямой равноудалены от плоскости.",
+        "accepted": ["любой", "произвольной", "каждой"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 4, 6, 8]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "cube",
+        "a": 4,
+        "segments": [
+          {
+            "from": "A",
+            "to": "O"
+          }
+        ],
+        "points": [
+          {
+            "name": "O",
+            "of": ["A", "C"]
+          }
+        ],
+        "section": ["B", "B₁", "D₁", "D"]
+      },
+      "answer": "a * sqrt(2) / 2",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Ребро куба равно {{a}} см, $O$ — центр грани $ABCD$. Найдите расстояние от $A$ до плоскости $BB_1D_1D$ (см. рисунок).",
+        "hints": [],
+        "solution": "$AO \\perp BD$ и $AO \\perp BB_1$; $AO = \\dfrac{a\\sqrt2}{2}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 4, 6, 8]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "cube",
+        "a": 4,
+        "segments": [
+          {
+            "from": "A",
+            "to": "A₁"
+          },
+          {
+            "from": "B",
+            "to": "D"
+          }
+        ]
+      },
+      "answer": "a * sqrt(2) / 2",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Ребро куба равно {{a}} см. Найдите расстояние между скрещивающимися прямыми $AA_1$ и $BD$.",
+        "hints": [],
+        "solution": "$AO$ — общий перпендикуляр, $O$ — центр $ABCD$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 4, 6, 8]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "cube",
+        "a": 4,
+        "segments": [
+          {
+            "from": "B",
+            "to": "D₁"
+          },
+          {
+            "from": "A",
+            "to": "D₁"
+          }
+        ]
+      },
+      "answer": "a * sqrt(6) / 3",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Ребро куба равно {{a}} см. Найдите расстояние от вершины $A$ до диагонали $BD_1$ (см. рисунок).",
+        "hints": [],
+        "solution": "В прямоугольном треугольнике $ABD_1$ ($AB \\perp AD_1$) высота $\\dfrac{a \\cdot a\\sqrt2}{a\\sqrt3}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [4, 6, 8]
+        },
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "pyramid",
+        "n": 4,
+        "a": 4,
+        "h": 4,
+        "segments": [
+          {
+            "from": "S",
+            "to": "O"
+          },
+          {
+            "from": "O",
+            "to": "M"
+          },
+          {
+            "from": "S",
+            "to": "M"
+          }
+        ],
+        "points": [
+          {
+            "name": "O",
+            "of": ["A", "B", "C", "D"]
+          },
+          {
+            "name": "M",
+            "on": ["B", "C"]
+          }
+        ]
+      },
+      "answer": "h * a / sqrt(4 * h^2 + a^2)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "В правильной четырёхугольной пирамиде сторона основания {{a}}, высота {{h}}, $O$ — центр основания. Найдите расстояние от $O$ до плоскости боковой грани (см. рисунок).",
+        "hints": [],
+        "solution": "Это высота прямоугольного треугольника $SOM$ к гипотенузе: $\\dfrac{h \\cdot a/2}{\\sqrt{h^2 + a^2/4}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 4, 6, 8]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "pyramid",
+        "n": 3,
+        "a": 4,
+        "h": 3.5,
+        "turn": -25,
+        "vertices": ["A", "B", "C", "D"],
+        "segments": [
+          {
+            "from": "D",
+            "to": "O"
+          }
+        ],
+        "points": [
+          {
+            "name": "O",
+            "of": ["A", "B", "C"]
+          }
+        ]
+      },
+      "answer": "a * sqrt(2 / 3)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Все рёбра тетраэдра $ABCD$ равны {{a}} см. Найдите его высоту $DO$ (см. рисунок).",
+        "hints": [],
+        "solution": "$AO = \\dfrac{a}{\\sqrt3}$, $DO = \\sqrt{a^2 - \\dfrac{a^2}{3}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [3, 4, 6]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [4, 5, 8]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [2, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "a * b / sqrt(a^2 + b^2)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "В прямоугольном параллелепипеде $AB = {{a}}$, $AD = {{b}}$, $AA_1 = {{c}}$. Найдите расстояние между прямыми $AA_1$ и $BD$.",
+        "hints": [],
+        "solution": "Общий перпендикуляр — высота прямоугольного треугольника $ABD$ из $A$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [3, 4, 6]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [4, 5, 8]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [2, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "sqrt(a^2 + b^2)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "В прямоугольном параллелепипеде $AB = {{a}}$, $AD = {{b}}$, $AA_1 = {{c}}$. Найдите расстояние между прямыми $AA_1$ и $CC_1$.",
+        "hints": [],
+        "solution": "Прямые параллельны, расстояние — диагональ основания $AC$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "l",
+          "kind": "choice",
+          "values": [4, 6, 10]
+        },
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [30, 45, 60]
+        }
+      ],
+      "constraints": [],
+      "answer": "l * sin(x * pi / 180)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Отрезок длиной {{l}} см соединяет точки двух параллельных плоскостей и образует с ними угол {{x}}°. Найдите расстояние между плоскостями.",
+        "hints": [],
+        "solution": "$d = l\\sin\\varphi$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [3, 5, 6]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [4, 8, 12]
+        }
+      ],
+      "constraints": [],
+      "answer": "sqrt(a^2 + b^2)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Точка удалена от двух перпендикулярных плоскостей на {{a}} см и {{b}} см. Найдите расстояние от точки до линии пересечения плоскостей.",
+        "hints": [],
+        "solution": "Перпендикуляры к плоскостям и к линии пересечения лежат в одной плоскости и образуют прямоугольник."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "cube",
+        "a": 4,
+        "segments": [
+          {
+            "from": "A",
+            "to": "B"
+          },
+          {
+            "from": "C₁",
+            "to": "D₁"
+          }
+        ]
+      },
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Ребро куба $a$. Чему равно расстояние между прямыми $AB$ и $C_1D_1$?",
+        "hints": [],
+        "solution": "Прямые параллельны, $BC_1 \\perp AB$ и $BC_1 \\perp C_1D_1$.",
+        "options": ["$a\\sqrt2$", "$a$", "$a\\sqrt3$", "$\\dfrac{a\\sqrt2}{2}$"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Какие утверждения верны?",
+        "hints": [],
+        "solution": "Перпендикуляр — кратчайший отрезок.",
+        "options": [
+          "Расстояние от точки до плоскости — наименьшее из расстояний до точек плоскости",
+          "Общий перпендикуляр двух скрещивающихся прямых единственный",
+          "Расстояние между скрещивающимися прямыми равно расстоянию от одной из них до параллельной ей плоскости, содержащей другую",
+          "Расстояние между параллельными плоскостями зависит от выбора точки",
+          "Расстояние от точки до прямой больше расстояния до любой точки прямой"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "medium",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Куб с ребром 2. Сопоставьте расстояние и значение.",
+        "hints": [],
+        "solution": "Последнее — высота треугольника $ABD_1$.",
+        "options": [
+          "От $A$ до плоскости $BCC_1$",
+          "От $A$ до прямой $CC_1$",
+          "От $A$ до прямой $BD$",
+          "От $A$ до прямой $BD_1$"
+        ],
+        "matches": ["2", "$2\\sqrt2$", "$\\sqrt2$", "$\\dfrac{2\\sqrt6}{3}$"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "medium",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Правильная четырёхугольная пирамида: сторона основания 6, высота 4. Расположите по возрастанию.",
+        "hints": [],
+        "solution": "2,4; 4; 5; $\\sqrt{34} \\approx 5{,}83$.",
+        "options": [
+          "Расстояние от $O$ до боковой грани",
+          "Высота $SO$",
+          "Апофема $SM$",
+          "Боковое ребро $SA$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "medium",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "h * a / sqrt(4 * h^2 + a^2)",
+      "variables": ["h", "a"],
+      "range": [1, 10]
+    },
+    "texts": {
+      "ru": {
+        "statement": "В правильной четырёхугольной пирамиде высота $h$, сторона основания $a$. Запишите расстояние от центра основания до плоскости боковой грани.",
+        "hints": [],
+        "solution": "Высота треугольника $SOM$ к гипотенузе."
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "medium",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расстояние между параллельными плоскостями равно длине их общего ___.",
+        "hints": [],
+        "solution": "Определение.",
+        "accepted": ["перпендикуляра"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 4, 6, 8]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "cube",
+        "a": 4,
+        "segments": [],
+        "section": ["A₁", "B", "D"]
+      },
+      "answer": "a / sqrt(3)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Ребро куба равно {{a}} см. Найдите расстояние от вершины $A$ до плоскости $A_1BD$ (см. рисунок).",
+        "hints": [],
+        "solution": "Объём $AA_1BD$: $\\dfrac{a^3}{6} = \\dfrac13 \\cdot \\dfrac{a^2\\sqrt3}{2} \\cdot d$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 4, 6, 8]
+        }
+      ],
+      "constraints": [],
+      "answer": "a / sqrt(3)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Ребро куба равно {{a}} см. Найдите расстояние между плоскостями $A_1BD$ и $CB_1D_1$.",
+        "hints": [],
+        "solution": "Плоскости делят диагональ $AC_1 = a\\sqrt3$ на три равные части."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 4, 6, 8]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * a / sqrt(3)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Ребро куба равно {{a}} см. Найдите расстояние от вершины $C_1$ до плоскости $A_1BD$.",
+        "hints": [],
+        "solution": "Диагональ $AC_1 \\perp (A_1BD)$, от $A$ — треть диагонали, от $C_1$ — две трети."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [4, 6, 8]
+        },
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        }
+      ],
+      "constraints": [],
+      "answer": "a * h / sqrt(h^2 + a^2 / 4)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "В правильной четырёхугольной пирамиде $SABCD$ сторона основания {{a}}, высота {{h}}. Найдите расстояние от $A$ до плоскости $SBC$.",
+        "hints": [],
+        "solution": "$AD \\parallel (SBC)$, расстояние вдвое больше расстояния от $O$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 4, 6, 8]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "pyramid",
+        "n": 3,
+        "a": 4,
+        "h": 3.5,
+        "turn": -25,
+        "vertices": ["A", "B", "C", "D"],
+        "segments": [
+          {
+            "from": "M",
+            "to": "N"
+          }
+        ],
+        "points": [
+          {
+            "name": "M",
+            "on": ["A", "B"]
+          },
+          {
+            "name": "N",
+            "on": ["C", "D"]
+          }
+        ]
+      },
+      "answer": "a / sqrt(2)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Все рёбра тетраэдра $ABCD$ равны {{a}} см, $M$ и $N$ — середины $AB$ и $CD$. Найдите расстояние между прямыми $AB$ и $CD$ (см. рисунок).",
+        "hints": [],
+        "solution": "$MN$ — общий перпендикуляр: $MN = \\sqrt{CM^2 - CN^2} = \\sqrt{\\dfrac{3a^2}{4} - \\dfrac{a^2}{4}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [3, 6, 9]
+        },
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "r",
+          "expr": "a / (2 * sqrt(3))"
+        }
+      ],
+      "answer": "h * r / sqrt(h^2 + r^2)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "В правильной треугольной пирамиде сторона основания {{a}}, высота {{h}}. Найдите расстояние от центра основания до плоскости боковой грани.",
+        "hints": [],
+        "solution": "$r = \\dfrac{a}{2\\sqrt3}$; высота прямоугольного треугольника $SOM$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 4, 6, 8]
+        }
+      ],
+      "constraints": [],
+      "answer": "a * sqrt(3)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сторона основания правильной шестиугольной призмы $ABCDEFA_1B_1C_1D_1E_1F_1$ равна {{a}} см. Найдите расстояние между прямыми $AA_1$ и $CC_1$.",
+        "hints": [],
+        "solution": "Прямые параллельны; $AC = a\\sqrt3$ — малая диагональ шестиугольника."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [3, 5, 6]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [4, 8, 12]
+        }
+      ],
+      "constraints": [],
+      "answer": "a * b / sqrt(a^2 + b^2)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Основание прямой призмы $ABCA_1B_1C_1$ — прямоугольный треугольник с катетами $AC = {{a}}$, $BC = {{b}}$. Найдите расстояние между ребром $CC_1$ и гранью $AA_1B_1B$.",
+        "hints": [],
+        "solution": "Высота прямоугольного треугольника, проведённая к гипотенузе."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Ребро куба $a$. Чему равно расстояние между скрещивающимися диагоналями граней $AB_1$ и $BC_1$?",
+        "hints": [],
+        "solution": "Прямые лежат в параллельных плоскостях $AB_1D_1$ и $BC_1D$, расстояние между ними — треть диагонали.",
+        "options": [
+          "$\\dfrac{a}{\\sqrt3}$",
+          "$\\dfrac{a}{\\sqrt2}$",
+          "$a$",
+          "$\\dfrac{a\\sqrt3}{2}$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Все рёбра правильной четырёхугольной пирамиды равны $a$. Что верно?",
+        "hints": [],
+        "solution": "$h^2 = a^2 - \\dfrac{a^2}{2}$, $h = R$; апофема — высота правильного треугольника.",
+        "options": [
+          "Высота равна $\\dfrac{a}{\\sqrt2}$",
+          "Центр основания равноудалён от всех пяти вершин",
+          "Апофема равна $\\dfrac{a\\sqrt3}{2}$",
+          "Высота равна $a$",
+          "Апофема равна $\\dfrac{a}{2}$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Куб с ребром 3. Сопоставьте расстояние и значение.",
+        "hints": [],
+        "solution": "$\\dfrac{a}{\\sqrt3}$, $\\dfrac{2a}{\\sqrt3}$, $\\dfrac{a\\sqrt2}{2}$, $\\dfrac{a\\sqrt6}{3}$.",
+        "options": [
+          "От $A$ до плоскости $A_1BD$",
+          "От $C_1$ до плоскости $A_1BD$",
+          "От $A$ до прямой $BD$",
+          "От $A$ до прямой $BD_1$"
+        ],
+        "matches": ["$\\sqrt3$", "$2\\sqrt3$", "$\\dfrac{3\\sqrt2}{2}$", "$\\sqrt6$"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Куб с ребром 1. Расположите расстояния по возрастанию.",
+        "hints": [],
+        "solution": "$\\approx 0{,}58$; $\\approx 0{,}71$; $\\approx 0{,}82$; $\\approx 1{,}41$.",
+        "options": [
+          "От $A$ до плоскости $A_1BD$",
+          "Между прямыми $AA_1$ и $BD$",
+          "От $A$ до прямой $BD_1$",
+          "Между прямыми $AB$ и $C_1D_1$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Чтобы найти расстояние между скрещивающимися прямыми, через одну из них проводят плоскость, ___ другой прямой.",
+        "hints": [],
+        "solution": "Расстояние равно расстоянию от второй прямой до этой плоскости.",
+        "accepted": ["параллельную"]
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "a * sqrt(2 / 3)",
+      "variables": ["a"],
+      "range": [1, 10]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите высоту тетраэдра, все рёбра которого равны $a$.",
+        "hints": [],
+        "solution": "$h = \\sqrt{a^2 - \\dfrac{a^2}{3}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "l",
+          "kind": "choice",
+          "values": [10, 13, 15]
+        },
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [3, 5]
+        }
+      ],
+      "constraints": ["l > a + b"],
+      "answer": "sqrt(l^2 - (a + b)^2)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Отрезок $AB$ длиной {{l}} см пересекает плоскость, его концы удалены от неё на {{a}} см и {{b}} см. Найдите длину проекции отрезка на плоскость.",
+        "hints": [],
+        "solution": "Сумма перпендикуляров $a + b$ — катет, проекция — другой катет."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 4, 6, 8]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "cube",
+        "a": 4,
+        "segments": [
+          {
+            "from": "A",
+            "to": "B₁"
+          },
+          {
+            "from": "B",
+            "to": "C₁"
+          }
+        ]
+      },
+      "answer": "a / sqrt(3)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Ребро куба равно {{a}} см. Найдите расстояние между скрещивающимися прямыми $AB_1$ и $BC_1$ (см. рисунок).",
+        "hints": [],
+        "solution": "$AB_1 \\subset (AB_1D_1)$, $BC_1 \\subset (BC_1D)$, плоскости параллельны и делят $A_1C$ на три части."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 4, 6, 8]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "cube",
+        "a": 4,
+        "segments": [
+          {
+            "from": "B",
+            "to": "D₁"
+          },
+          {
+            "from": "A",
+            "to": "A₁"
+          }
+        ]
+      },
+      "answer": "a / sqrt(2)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Ребро куба равно {{a}} см. Найдите расстояние между диагональю $BD_1$ и ребром $AA_1$ (см. рисунок).",
+        "hints": [],
+        "solution": "$AA_1 \\parallel (BB_1D_1D)$; расстояние от $A$ до этой плоскости — $AO$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 4, 6, 8]
+        }
+      ],
+      "constraints": [],
+      "answer": "a / sqrt(6)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Ребро куба равно {{a}} см. Найдите расстояние между прямыми $BD_1$ и $AC$.",
+        "hints": [],
+        "solution": "$AC \\perp (BB_1D_1D)$ в точке $O$; искомое — расстояние от $O$ до $BD_1$ в прямоугольнике $BB_1D_1D$: $\\dfrac{a\\sqrt2}{2} \\cdot \\dfrac{a}{a\\sqrt3}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [6, 8]
+        },
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [3, 4]
+        }
+      ],
+      "constraints": [],
+      "answer": "a * h / sqrt(h^2 + a^2 / 4)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "В правильной четырёхугольной пирамиде $SABCD$ сторона основания {{a}}, высота {{h}}. Найдите расстояние между прямыми $AD$ и $SB$.",
+        "hints": [],
+        "solution": "$AD \\parallel (SBC)$, расстояние равно расстоянию от $A$ до $(SBC)$ — вдвое больше, чем от $O$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 4, 6, 8]
+        }
+      ],
+      "constraints": [],
+      "answer": "a * sqrt(2 / 3) / 2",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Все рёбра тетраэдра равны {{a}} см. Найдите расстояние от середины ребра $DA$ до плоскости $ABC$.",
+        "hints": [],
+        "solution": "Половина высоты тетраэдра."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 6]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [3, 4, 6]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [2, 6, 12]
+        }
+      ],
+      "constraints": [],
+      "answer": "1 / sqrt(1 / a^2 + 1 / b^2 + 1 / c^2)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "В прямоугольном параллелепипеде $AB = {{a}}$, $AD = {{b}}$, $AA_1 = {{c}}$. Найдите расстояние от $A$ до плоскости $A_1BD$.",
+        "hints": [],
+        "solution": "Для прямоугольного тетраэдра $\\dfrac{1}{d^2} = \\dfrac{1}{a^2} + \\dfrac{1}{b^2} + \\dfrac{1}{c^2}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        },
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [2, 4, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "sqrt(h^2 + 3 * a^2)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "В правильной шестиугольной призме $ABCDEFA_1B_1C_1D_1E_1F_1$ сторона основания {{a}}, высота {{h}}. Найдите расстояние от $A_1$ до прямой $CD$.",
+        "hints": [],
+        "solution": "$AC \\perp CD$, по теореме о трёх перпендикулярах $A_1C \\perp CD$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 4, 6, 8]
+        }
+      ],
+      "constraints": [],
+      "answer": "a * sqrt(3) / 2",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Все рёбра правильной треугольной призмы $ABCA_1B_1C_1$ равны {{a}} см. Найдите расстояние между прямыми $AA_1$ и $BC_1$.",
+        "hints": [],
+        "solution": "$AA_1 \\parallel (BCC_1)$, расстояние — высота основания."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Ребро куба $a$. Чему равно расстояние от вершины до диагонали куба, не проходящей через неё?",
+        "hints": [],
+        "solution": "Высота прямоугольного треугольника с катетами $a$ и $a\\sqrt2$.",
+        "options": [
+          "$\\dfrac{a\\sqrt6}{3}$",
+          "$\\dfrac{a\\sqrt3}{3}$",
+          "$\\dfrac{a\\sqrt2}{2}$",
+          "$a$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Все рёбра тетраэдра равны $a$. Что верно?",
+        "hints": [],
+        "solution": "$\\dfrac{a\\sqrt3}{2}$ — высота грани, а не тетраэдра.",
+        "options": [
+          "Расстояние между противоположными рёбрами равно $\\dfrac{a}{\\sqrt2}$",
+          "Высота равна $a\\sqrt{\\dfrac23}$",
+          "Существует точка, равноудалённая от всех граней",
+          "Высота равна $\\dfrac{a\\sqrt3}{2}$",
+          "Расстояние между противоположными рёбрами равно $a$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "hard",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сопоставьте задачу и способ решения.",
+        "hints": [],
+        "solution": "Основные приёмы.",
+        "options": [
+          "Расстояние между скрещивающимися прямыми",
+          "Расстояние от точки до плоскости грани пирамиды",
+          "Расстояние от точки до прямой в плоскости",
+          "Расстояние между параллельными плоскостями"
+        ],
+        "matches": [
+          "Расстояние от прямой до параллельной ей плоскости, содержащей другую",
+          "Метод объёмов: $d = 3V/S$",
+          "Высота треугольника: $d = 2S/a$",
+          "Перпендикуляр из любой точки одной плоскости к другой"
+        ]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "hard",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите шаги нахождения расстояния от $A$ до плоскости $A_1BD$ в кубе с ребром $a$ методом объёмов.",
+        "hints": [],
+        "solution": "Метод объёмов.",
+        "options": [
+          "Найти объём $V = \\dfrac{a^3}{6}$ пирамиды $A_1ABD$",
+          "Найти площадь треугольника $A_1BD$: $\\dfrac{a^2\\sqrt3}{2}$",
+          "Записать $V = \\dfrac13 S d$",
+          "Выразить $d = \\dfrac{3V}{S} = \\dfrac{a}{\\sqrt3}$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "hard",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "В методе объёмов $d = \\dfrac{3V}{S}$, где $S$ — площадь ___ пирамиды, лежащего в данной плоскости.",
+        "hints": [],
+        "solution": "Объём пирамиды $V = \\dfrac13 S h$.",
+        "accepted": ["основания"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [4, 6, 8]
+        },
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [30, 45, 60]
+        }
+      ],
+      "constraints": [],
+      "answer": "a / 2 * sin(x * pi / 180)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "В правильной четырёхугольной пирамиде сторона основания {{a}} см, боковые грани наклонены к основанию под углом {{x}}°. Найдите расстояние от центра основания до боковой грани.",
+        "hints": [],
+        "solution": "В треугольнике $SOM$: $OM = a/2$, расстояние $OM\\sin\\varphi$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "hard",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "a / sqrt(3)",
+      "variables": ["a"],
+      "range": [1, 10]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите расстояние от вершины $A$ куба с ребром $a$ до плоскости $A_1BD$.",
+        "hints": [],
+        "solution": "Треть диагонали куба."
+      }
+    }
+  }
+]

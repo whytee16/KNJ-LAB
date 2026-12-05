@@ -1,0 +1,1722 @@
+[
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 4, 6]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [3, 4, 6]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [5, 6, 12]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "cuboid",
+        "a": 5,
+        "b": 3,
+        "h": 4,
+        "segments": [
+          {
+            "from": "A",
+            "to": "C₁"
+          }
+        ],
+        "edges": [
+          {
+            "from": "A",
+            "to": "B",
+            "s": "{{a}}"
+          },
+          {
+            "from": "B",
+            "to": "C",
+            "s": "{{b}}"
+          },
+          {
+            "from": "C",
+            "to": "C₁",
+            "s": "{{c}}"
+          }
+        ]
+      },
+      "answer": "sqrt(a^2 + b^2 + c^2)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Измерения прямоугольного параллелепипеда {{a}}, {{b}} и {{c}} см (см. рисунок). Найдите его диагональ.",
+        "hints": [],
+        "solution": "$d^2 = a^2 + b^2 + c^2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 4, 5, 6]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "cube",
+        "a": 4,
+        "segments": [
+          {
+            "from": "A",
+            "to": "C₁"
+          }
+        ]
+      },
+      "answer": "a * sqrt(3)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Ребро куба {{a}} см. Найдите диагональ куба.",
+        "hints": [],
+        "solution": "$d = a\\sqrt3$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 4, 5]
+        },
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [4, 6, 7, 10]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "prism",
+        "n": 3,
+        "a": 4,
+        "h": 5,
+        "turn": -40,
+        "segments": []
+      },
+      "answer": "3 * a * h",
+      "tolerance": {},
+      "unit": "см²"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сторона основания правильной треугольной призмы {{a}} см, высота {{h}} см. Найдите площадь боковой поверхности.",
+        "hints": [],
+        "solution": "$S_{бок} = P h = 3ah$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 4, 5]
+        },
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [4, 6, 7, 10]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "prism",
+        "n": 4,
+        "a": 4,
+        "h": 5,
+        "segments": []
+      },
+      "answer": "2 * a^2 + 4 * a * h",
+      "tolerance": {},
+      "unit": "см²"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сторона основания правильной четырёхугольной призмы {{a}} см, высота {{h}} см. Найдите площадь полной поверхности.",
+        "hints": [],
+        "solution": "$S = 2a^2 + 4ah$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [5, 6, 7, 8, 9, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * n",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько вершин у {{n}}-угольной призмы?",
+        "hints": [],
+        "solution": "По $n$ вершин в каждом основании."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [5, 6, 7, 8, 9, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "3 * n",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько рёбер у {{n}}-угольной призмы?",
+        "hints": [],
+        "solution": "$n$ рёбер в каждом основании и $n$ боковых."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [5, 6, 7, 8, 9, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "n + 2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько граней у {{n}}-угольной призмы?",
+        "hints": [],
+        "solution": "$n$ боковых граней и два основания."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Как расположены боковые рёбра прямой призмы относительно оснований?",
+        "hints": [],
+        "solution": "Определение прямой призмы.",
+        "options": [
+          "Перпендикулярны",
+          "Параллельны",
+          "Наклонены под углом 45°",
+          "Лежат в основаниях"
+        ]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Параллелепипед, все грани которого — прямоугольники, называется ___.",
+        "hints": [],
+        "solution": "Определение.",
+        "accepted": ["прямоугольным"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Призма называется правильной, если она прямая, а в основании лежит правильный ___.",
+        "hints": [],
+        "solution": "Определение.",
+        "accepted": ["многоугольник"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "easy",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сопоставьте объект и форму его грани.",
+        "hints": [],
+        "solution": "Определения.",
+        "options": [
+          "Боковая грань прямой призмы",
+          "Боковая грань наклонной призмы",
+          "Грань куба",
+          "Основание правильной треугольной призмы"
+        ],
+        "matches": ["Прямоугольник", "Параллелограмм", "Квадрат", "Правильный треугольник"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Что верно для прямоугольного параллелепипеда?",
+        "hints": [],
+        "solution": "Все рёбра равны только у куба.",
+        "options": [
+          "Все диагонали равны",
+          "Противоположные грани равны",
+          "$d^2 = a^2 + b^2 + c^2$",
+          "Все рёбра равны",
+          "Диагонали перпендикулярны"
+        ]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "easy",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите многогранники по возрастанию числа рёбер.",
+        "hints": [],
+        "solution": "6; 8; 9; 12.",
+        "options": ["Тетраэдр", "Четырёхугольная пирамида", "Треугольная призма", "Куб"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 4, 5, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "6 * a^2",
+      "tolerance": {},
+      "unit": "см²"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Ребро куба {{a}} см. Найдите площадь его поверхности.",
+        "hints": [],
+        "solution": "Шесть квадратных граней."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [12, 15, 20, 24]
+        },
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [3, 5, 8]
+        }
+      ],
+      "constraints": [],
+      "answer": "p * h",
+      "tolerance": {},
+      "unit": "см²"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Периметр основания прямой призмы {{p}} см, высота {{h}} см. Найдите площадь боковой поверхности.",
+        "hints": [],
+        "solution": "$S_{бок} = P h$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        },
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [3, 5, 8]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "prism",
+        "n": 6,
+        "a": 3,
+        "h": 5,
+        "turn": 30,
+        "segments": [
+          {
+            "from": "A",
+            "to": "D₁"
+          },
+          {
+            "from": "A",
+            "to": "D"
+          }
+        ]
+      },
+      "answer": "sqrt(4 * a^2 + h^2)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сторона основания правильной шестиугольной призмы {{a}} см, высота {{h}} см. Найдите большую диагональ призмы (см. рисунок).",
+        "hints": [],
+        "solution": "Большая диагональ основания $AD = 2a$; $AD_1 = \\sqrt{4a^2 + h^2}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        },
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [3, 5, 8]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "prism",
+        "n": 6,
+        "a": 3,
+        "h": 5,
+        "turn": 30,
+        "segments": [
+          {
+            "from": "A",
+            "to": "C₁"
+          },
+          {
+            "from": "A",
+            "to": "C"
+          }
+        ]
+      },
+      "answer": "sqrt(3 * a^2 + h^2)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сторона основания правильной шестиугольной призмы {{a}} см, высота {{h}} см. Найдите меньшую диагональ призмы (см. рисунок).",
+        "hints": [],
+        "solution": "Меньшая диагональ основания $AC = a\\sqrt3$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 4, 6]
+        },
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [3, 5, 8]
+        }
+      ],
+      "constraints": [],
+      "answer": "3 * a * h + a^2 * sqrt(3) / 2",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см²"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сторона основания правильной треугольной призмы {{a}} см, высота {{h}} см. Найдите площадь полной поверхности (см²).",
+        "hints": [],
+        "solution": "$S = 3ah + 2 \\cdot \\dfrac{a^2\\sqrt3}{4}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [3, 5, 6]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [4, 7, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * (a * b + b * c + a * c)",
+      "tolerance": {},
+      "unit": "см²"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Измерения прямоугольного параллелепипеда {{a}}, {{b}} и {{c}} см. Найдите площадь его полной поверхности.",
+        "hints": [],
+        "solution": "$S = 2(ab + bc + ac)$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [3, 6, 9, 12]
+        }
+      ],
+      "constraints": [],
+      "answer": "d / sqrt(3)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Диагональ куба {{d}} см. Найдите ребро куба.",
+        "hints": [],
+        "solution": "$a = d/\\sqrt3$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 4, 5, 6]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "cube",
+        "a": 4,
+        "segments": [],
+        "section": ["A", "C", "C₁", "A₁"]
+      },
+      "answer": "a^2 * sqrt(2)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см²"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Ребро куба {{a}} см. Найдите площадь диагонального сечения $AA_1C_1C$ (см. рисунок).",
+        "hints": [],
+        "solution": "Прямоугольник $a \\times a\\sqrt2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "d1",
+          "kind": "choice",
+          "values": [6, 10, 12]
+        },
+        {
+          "name": "d2",
+          "kind": "choice",
+          "values": [8, 16, 24]
+        },
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [3, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * h * sqrt(d1^2 + d2^2)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см²"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Основание прямой призмы — ромб с диагоналями {{d1}} и {{d2}} см, высота призмы {{h}} см. Найдите площадь боковой поверхности (см²).",
+        "hints": [],
+        "solution": "Сторона ромба $\\dfrac12\\sqrt{d_1^2 + d_2^2}$, $S_{бок} = 4 \\cdot$ сторона $\\cdot h$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [3, 5, 6]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [4, 12, 8]
+        },
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [2, 5, 10]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "prism",
+        "n": 3,
+        "a": 4,
+        "b": 3,
+        "h": 5,
+        "segments": []
+      },
+      "answer": "(a + b + sqrt(a^2 + b^2)) * h + a * b",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см²"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Основание прямой призмы — прямоугольный треугольник с катетами {{a}} и {{b}} см, высота призмы {{h}} см (см. рисунок). Найдите площадь полной поверхности (см²).",
+        "hints": [],
+        "solution": "$S = Ph + 2 \\cdot \\dfrac{ab}{2}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        },
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [6, 7, 9, 10]
+        }
+      ],
+      "constraints": ["d^2 > 2 * a^2"],
+      "answer": "sqrt(d^2 - 2 * a^2)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Основание прямоугольного параллелепипеда — квадрат со стороной {{a}} см, диагональ параллелепипеда {{d}} см. Найдите его высоту.",
+        "hints": [],
+        "solution": "$d^2 = 2a^2 + c^2$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько диагоналей у четырёхугольной призмы (не считая диагоналей граней)?",
+        "hints": [],
+        "solution": "Из каждой вершины нижнего основания — одна диагональ.",
+        "options": ["4", "8", "2", "6"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Правильная шестиугольная призма. Что верно?",
+        "hints": [],
+        "solution": "Диагонали бывают двух длин.",
+        "options": [
+          "Все боковые грани — равные прямоугольники",
+          "Большие диагонали призмы равны",
+          "Основания параллельны",
+          "Все диагонали призмы равны",
+          "Боковые грани всегда квадраты"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "medium",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Куб с ребром 2. Сопоставьте величину и значение.",
+        "hints": [],
+        "solution": "$a\\sqrt3$, $a\\sqrt2$, $6a^2$, $a^2\\sqrt2$.",
+        "options": [
+          "Диагональ куба",
+          "Диагональ грани",
+          "Площадь поверхности",
+          "Площадь диагонального сечения"
+        ],
+        "matches": ["$2\\sqrt3$", "$2\\sqrt2$", "24", "$4\\sqrt2$"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "medium",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Правильная шестиугольная призма, сторона основания 1, высота 1. Расположите отрезки по возрастанию.",
+        "hints": [],
+        "solution": "1; $\\sqrt2$; 2; $\\sqrt5$.",
+        "options": [
+          "Боковое ребро",
+          "Диагональ боковой грани",
+          "Меньшая диагональ призмы",
+          "Большая диагональ призмы"
+        ]
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "medium",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "2 * (a * b + b * c + a * c)",
+      "variables": ["a", "b", "c"],
+      "range": [1, 10]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите площадь полной поверхности прямоугольного параллелепипеда с измерениями $a$, $b$, $c$.",
+        "hints": [],
+        "solution": "Три пары равных граней."
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "medium",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Площадь боковой поверхности прямой призмы равна произведению периметра основания на ___.",
+        "hints": [],
+        "solution": "$S_{бок} = Ph$.",
+        "accepted": ["высоту"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "l",
+          "kind": "choice",
+          "values": [4, 5, 8, 10]
+        },
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [12, 15, 18]
+        }
+      ],
+      "constraints": [],
+      "answer": "p * l",
+      "tolerance": {},
+      "unit": "см²"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Боковое ребро наклонной призмы {{l}} см, периметр перпендикулярного сечения {{p}} см. Найдите площадь боковой поверхности.",
+        "hints": [],
+        "solution": "$S_{бок} = P_{\\perp} \\cdot l$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [4, 6, 8]
+        },
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [30, 45, 60]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * sqrt(2) * d^2 * sin(x * pi / 180) * cos(x * pi / 180)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см²"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Диагональ правильной четырёхугольной призмы {{d}} см образует с плоскостью основания угол {{x}}°. Найдите площадь боковой поверхности (см²).",
+        "hints": [],
+        "solution": "$h = d\\sin\\varphi$, $a = \\dfrac{d\\cos\\varphi}{\\sqrt2}$, $S_{бок} = 4ah$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 4, 6]
+        },
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [3, 4, 6]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "prism",
+        "n": 3,
+        "a": 4,
+        "h": 5,
+        "turn": -40,
+        "segments": [],
+        "section": ["A", "B", "C₁"]
+      },
+      "answer": "a / 2 * sqrt(h^2 + 3 * a^2 / 4)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см²"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сторона основания правильной треугольной призмы $ABCA_1B_1C_1$ {{a}} см, высота {{h}} см. Найдите площадь сечения $ABC_1$ (см², см. рисунок).",
+        "hints": [],
+        "solution": "Высота сечения $C_1M$ ($M$ — середина $AB$): $\\sqrt{h^2 + \\dfrac{3a^2}{4}}$ по теореме о трёх перпендикулярах."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 4, 5, 6]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "cube",
+        "a": 4,
+        "segments": [],
+        "points": [
+          {
+            "name": "M",
+            "on": ["C", "C₁"]
+          }
+        ],
+        "section": ["B", "D", "M"]
+      },
+      "answer": "a^2 * sqrt(6) / 4",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см²"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Ребро куба {{a}} см, $M$ — середина $CC_1$. Найдите площадь сечения $BDM$ (см², см. рисунок).",
+        "hints": [],
+        "solution": "$BD = a\\sqrt2$, высота $MO = \\sqrt{\\dfrac{a^2}{2} + \\dfrac{a^2}{4}} = \\dfrac{a\\sqrt3}{2}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [5, 6, 8]
+        },
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [2, 4, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "sqrt(a^2 + b^2 - a * b + h^2)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Основание прямого параллелепипеда — параллелограмм со сторонами {{a}} и {{b}} см и углом 60°, высота {{h}} см. Найдите меньшую диагональ параллелепипеда.",
+        "hints": [],
+        "solution": "Меньшая диагональ основания — по теореме косинусов с углом $60°$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [5, 6, 8]
+        },
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [2, 4, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "sqrt(a^2 + b^2 + a * b + h^2)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Основание прямого параллелепипеда — параллелограмм со сторонами {{a}} и {{b}} см и углом 60°, высота {{h}} см. Найдите большую диагональ параллелепипеда.",
+        "hints": [],
+        "solution": "Большая диагональ основания — против угла $120°$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [3, 6]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [4, 8]
+        },
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [30, 45, 60]
+        }
+      ],
+      "constraints": [],
+      "answer": "sqrt(a^2 + b^2) * tan(x * pi / 180)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Стороны основания прямоугольного параллелепипеда {{a}} и {{b}} см, диагональ образует с основанием угол {{x}}°. Найдите высоту.",
+        "hints": [],
+        "solution": "$h = \\sqrt{a^2 + b^2} \\cdot \\operatorname{tg}\\varphi$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        },
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [3, 5, 7]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "prism",
+        "n": 6,
+        "a": 3,
+        "h": 5,
+        "turn": 30,
+        "segments": [],
+        "section": ["A", "D", "D₁", "A₁"]
+      },
+      "answer": "2 * a * h",
+      "tolerance": {},
+      "unit": "см²"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сторона основания правильной шестиугольной призмы {{a}} см, высота {{h}} см. Найдите площадь большего диагонального сечения.",
+        "hints": [],
+        "solution": "Прямоугольник $AD \\times h = 2a \\cdot h$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Может ли у призмы быть ровно 100 рёбер?",
+        "hints": [],
+        "solution": "Число рёбер призмы $3n$, а 100 не делится на 3.",
+        "options": ["Нет", "Да", "Только у наклонной", "Только у правильной"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Что верно для любого параллелепипеда?",
+        "hints": [],
+        "solution": "Равные диагонали — у прямоугольного параллелепипеда.",
+        "options": [
+          "Диагонали пересекаются в одной точке и делятся ею пополам",
+          "Противоположные грани параллельны и равны",
+          "Сумма квадратов диагоналей равна сумме квадратов всех рёбер",
+          "Все диагонали равны",
+          "Все грани — прямоугольники"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Правильная треугольная призма: сторона основания 2, высота 3. Сопоставьте величину и значение.",
+        "hints": [],
+        "solution": "$3ah$, $\\dfrac{a^2\\sqrt3}{4}$, $\\sqrt{a^2 + h^2}$.",
+        "options": [
+          "Площадь боковой поверхности",
+          "Площадь основания",
+          "Площадь полной поверхности",
+          "Диагональ боковой грани"
+        ],
+        "matches": ["18", "$\\sqrt3$", "$18 + 2\\sqrt3$", "$\\sqrt{13}$"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Куб с ребром 1, $M$ — середина $CC_1$. Расположите площади сечений по возрастанию.",
+        "hints": [],
+        "solution": "$\\dfrac{\\sqrt6}{4} \\approx 0{,}61$; $\\dfrac{\\sqrt3}{2} \\approx 0{,}87$; 1; $\\sqrt2 \\approx 1{,}41$.",
+        "options": ["$BDM$", "$A_1BD$", "Грань $ABCD$", "$AA_1C_1C$"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Площадь боковой поверхности наклонной призмы равна произведению периметра перпендикулярного сечения на боковое ___.",
+        "hints": [],
+        "solution": "$S_{бок} = P_\\perp l$.",
+        "accepted": ["ребро"]
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "sqrt(4 * a^2 + h^2)",
+      "variables": ["a", "h"],
+      "range": [1, 10]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите большую диагональ правильной шестиугольной призмы со стороной основания $a$ и высотой $h$.",
+        "hints": [],
+        "solution": "Большая диагональ основания $2a$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "s",
+          "kind": "choice",
+          "values": [24, 54, 96, 150]
+        }
+      ],
+      "constraints": [],
+      "answer": "sqrt(s / 2)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Площадь поверхности куба {{s}} см². Найдите его диагональ.",
+        "hints": [],
+        "solution": "$a^2 = s/6$, $d^2 = 3a^2 = s/2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "60",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Диагональ прямоугольного параллелепипеда образует с двумя его рёбрами углы 60° и 45°. Найдите угол между диагональю и третьим ребром, выходящим из той же вершины (в градусах).",
+        "hints": [],
+        "solution": "$\\cos^2\\alpha + \\cos^2\\beta + \\cos^2\\gamma = 1$: $\\cos^2\\gamma = 1 - \\dfrac14 - \\dfrac12 = \\dfrac14$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [3, 4]
+        },
+        {
+          "name": "q",
+          "kind": "choice",
+          "values": [5, 6]
+        },
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [7, 8]
+        },
+        {
+          "name": "l",
+          "kind": "choice",
+          "values": [5, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "(p + q + r) * l",
+      "tolerance": {},
+      "unit": "см²"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расстояния между боковыми рёбрами наклонной треугольной призмы {{p}}, {{q}} и {{r}} см, боковое ребро {{l}} см. Найдите площадь боковой поверхности.",
+        "hints": [],
+        "solution": "Расстояния — стороны перпендикулярного сечения."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 4, 6]
+        },
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [3, 5, 7]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "prism",
+        "n": 4,
+        "a": 4,
+        "h": 5,
+        "segments": [],
+        "section": ["B", "D", "C₁"]
+      },
+      "answer": "a * sqrt(2) / 2 * sqrt(h^2 + a^2 / 2)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см²"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сторона основания правильной четырёхугольной призмы {{a}} см, высота {{h}} см. Найдите площадь сечения $BDC_1$ (см², см. рисунок).",
+        "hints": [],
+        "solution": "$BD = a\\sqrt2$, $C_1O \\perp BD$, $C_1O = \\sqrt{h^2 + \\dfrac{a^2}{2}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 4, 5, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "3 * sqrt(3) * a^2 / 4",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см²"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Ребро куба {{a}} см. Найдите площадь сечения, проходящего через середины шести рёбер (правильный шестиугольник, см²).",
+        "hints": [],
+        "solution": "Сторона шестиугольника $\\dfrac{a\\sqrt2}{2}$, $S = \\dfrac{3\\sqrt3}{2} \\cdot \\dfrac{a^2}{2}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        },
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [2, 4, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "sqrt(3 * a^2 + h^2)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Основание прямой призмы — ромб со стороной {{a}} см и острым углом 60°, высота {{h}} см. Найдите большую диагональ призмы.",
+        "hints": [],
+        "solution": "Большая диагональ ромба $a\\sqrt3$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        },
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [2, 3, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "asin(a * sqrt(3) / 2 / sqrt(a^2 + h^2)) * 180 / pi",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "В правильной треугольной призме $ABCA_1B_1C_1$ сторона основания {{a}}, высота {{h}}. Найдите угол между диагональю $AB_1$ и плоскостью $AA_1C_1C$ (в градусах).",
+        "hints": [],
+        "solution": "Проекция $B_1$ на грань — середина $K$ ребра $A_1C_1$; $\\sin\\varphi = \\dfrac{B_1K}{AB_1}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [2, 4, 6, 8]
+        }
+      ],
+      "constraints": [],
+      "answer": "d^2 * (sqrt(2) + 1 / 2)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см²"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Диагональ прямоугольного параллелепипеда {{d}} см образует с основанием угол 30°, а с одной из боковых граней — угол 45°. Найдите площадь полной поверхности (см²).",
+        "hints": [],
+        "solution": "$c = \\dfrac d2$, $b = \\dfrac{d}{\\sqrt2}$, $a = \\sqrt{d^2 - c^2 - b^2} = \\dfrac d2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "f",
+          "kind": "choice",
+          "values": [5, 6, 7, 8, 10, 12]
+        }
+      ],
+      "constraints": [],
+      "answer": "3 * (f - 2)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "У призмы {{f}} граней. Сколько у неё рёбер?",
+        "hints": [],
+        "solution": "Призма $n$-угольная, $n = f - 2$, рёбер $3n$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Какая призма может иметь все грани квадратами?",
+        "hints": [],
+        "solution": "Основания должны быть квадратами.",
+        "options": [
+          "Только правильная четырёхугольная с высотой, равной стороне основания (куб)",
+          "Любая правильная призма с $h = a$",
+          "Правильная треугольная с $h = a$",
+          "Никакая"
+        ]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Правильная шестиугольная призма, сторона основания $a$, высота $a$. Что верно?",
+        "hints": [],
+        "solution": "Площадь основания $\\dfrac{3\\sqrt3}{2}a^2$.",
+        "options": [
+          "Большая диагональ равна $a\\sqrt5$",
+          "Меньшая диагональ равна $2a$",
+          "Площадь боковой поверхности $6a^2$",
+          "Большая диагональ равна $2a$",
+          "Площадь основания $a^2\\sqrt3$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "hard",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сопоставьте сечение куба и его форму.",
+        "hints": [],
+        "solution": "Типичные сечения куба.",
+        "options": [
+          "Через три вершины, соседние с одной вершиной",
+          "Через два противоположных ребра",
+          "Через середины шести рёбер",
+          "Параллельно грани"
+        ],
+        "matches": [
+          "Правильный треугольник",
+          "Прямоугольник",
+          "Правильный шестиугольник",
+          "Квадрат"
+        ]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "hard",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите шаги нахождения полной поверхности прямой призмы.",
+        "hints": [],
+        "solution": "Стандартный порядок.",
+        "options": [
+          "Найти периметр основания $P$",
+          "Вычислить боковую поверхность $Ph$",
+          "Найти площадь основания",
+          "Сложить: $S = Ph + 2S_{осн}$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "hard",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сумма квадратов диагоналей параллелепипеда равна сумме квадратов всех его ___.",
+        "hints": [],
+        "solution": "Обобщение свойства параллелограмма.",
+        "accepted": ["рёбер", "ребер"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "l",
+          "kind": "choice",
+          "values": [4, 6, 10]
+        },
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [30, 45, 60]
+        }
+      ],
+      "constraints": [],
+      "answer": "l * sin(x * pi / 180)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Боковое ребро наклонной призмы {{l}} см образует с плоскостью основания угол {{x}}°. Найдите высоту призмы.",
+        "hints": [],
+        "solution": "$h = l\\sin\\varphi$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "hard",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "3 * a * h + sqrt(3) / 2 * a^2",
+      "variables": ["a", "h"],
+      "range": [1, 10]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите площадь полной поверхности правильной треугольной призмы со стороной основания $a$ и высотой $h$.",
+        "hints": [],
+        "solution": "$3ah + 2 \\cdot \\dfrac{a^2\\sqrt3}{4}$."
+      }
+    }
+  }
+]
