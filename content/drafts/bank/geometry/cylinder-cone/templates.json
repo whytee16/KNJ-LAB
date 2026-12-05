@@ -1,0 +1,1700 @@
+[
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [2, 3, 4, 5]
+        },
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [3, 5, 6, 10]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "cylinder",
+        "r": 2,
+        "h": 4,
+        "dims": {
+          "r": "{{r}}",
+          "h": "{{h}}"
+        }
+      },
+      "answer": "2 * r * h",
+      "tolerance": {},
+      "unit": "см²"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Радиус основания цилиндра {{r}} см, высота {{h}} см (см. рисунок). Найдите площадь боковой поверхности, делённую на $\\pi$.",
+        "hints": [],
+        "solution": "$S_{бок} = 2\\pi r h$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [2, 3, 4, 5]
+        },
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [3, 5, 6, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * r * (r + h)",
+      "tolerance": {},
+      "unit": "см²"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Радиус основания цилиндра {{r}} см, высота {{h}} см. Найдите площадь полной поверхности, делённую на $\\pi$.",
+        "hints": [],
+        "solution": "$S = 2\\pi r^2 + 2\\pi r h$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [3, 5, 6, 8]
+        },
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [4, 12, 8, 6]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "cone",
+        "r": 2,
+        "h": 4,
+        "dims": {
+          "r": "{{r}}",
+          "h": "{{h}}"
+        }
+      },
+      "answer": "sqrt(r^2 + h^2)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Радиус основания конуса {{r}} см, высота {{h}} см (см. рисунок). Найдите образующую.",
+        "hints": [],
+        "solution": "$l = \\sqrt{r^2 + h^2}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [2, 3, 4, 5]
+        },
+        {
+          "name": "l",
+          "kind": "choice",
+          "values": [6, 7, 9, 10]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "cone",
+        "r": 2,
+        "h": 4,
+        "dims": {
+          "r": "{{r}}",
+          "l": "{{l}}"
+        }
+      },
+      "answer": "r * l",
+      "tolerance": {},
+      "unit": "см²"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Радиус основания конуса {{r}} см, образующая {{l}} см (см. рисунок). Найдите площадь боковой поверхности, делённую на $\\pi$.",
+        "hints": [],
+        "solution": "$S_{бок} = \\pi r l$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [2, 3, 4, 5]
+        },
+        {
+          "name": "l",
+          "kind": "choice",
+          "values": [6, 7, 9, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "r * (r + l)",
+      "tolerance": {},
+      "unit": "см²"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Радиус основания конуса {{r}} см, образующая {{l}} см. Найдите площадь полной поверхности, делённую на $\\pi$.",
+        "hints": [],
+        "solution": "$S = \\pi r^2 + \\pi r l$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [2, 3, 4, 5]
+        },
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [3, 5, 6, 10]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "cylinder",
+        "r": 2,
+        "h": 4,
+        "vertices": ["O", "O₁", "A", "B", "A₁", "B₁"],
+        "section": ["A", "B", "B₁", "A₁"]
+      },
+      "answer": "2 * r * h",
+      "tolerance": {},
+      "unit": "см²"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Радиус основания цилиндра {{r}} см, высота {{h}} см. Найдите площадь осевого сечения $ABB_1A_1$ (см. рисунок).",
+        "hints": [],
+        "solution": "Осевое сечение — прямоугольник $2r \\times h$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Какая фигура — осевое сечение цилиндра?",
+        "hints": [],
+        "solution": "Две образующие и два диаметра оснований.",
+        "options": ["Прямоугольник", "Круг", "Трапеция", "Треугольник"]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Какая фигура — осевое сечение конуса?",
+        "hints": [],
+        "solution": "Две образующие и диаметр основания.",
+        "options": ["Равнобедренный треугольник", "Прямоугольник", "Круг", "Трапеция"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Отрезок, соединяющий вершину конуса с точкой окружности основания, называется ___.",
+        "hints": [],
+        "solution": "Определение.",
+        "accepted": ["образующей", "образующая"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Развёртка боковой поверхности цилиндра — это ___.",
+        "hints": [],
+        "solution": "Стороны: длина окружности основания и высота.",
+        "accepted": ["прямоугольник"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "easy",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сопоставьте тело и его осевое сечение.",
+        "hints": [],
+        "solution": "Осевые сечения тел вращения.",
+        "options": ["Цилиндр", "Конус", "Усечённый конус", "Цилиндр с высотой, равной диаметру"],
+        "matches": [
+          "Прямоугольник",
+          "Равнобедренный треугольник",
+          "Равнобедренная трапеция",
+          "Квадрат"
+        ]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Что верно для конуса?",
+        "hints": [],
+        "solution": "Образующая — гипотенуза, она больше высоты; развёртка — сектор.",
+        "options": [
+          "Все образующие равны",
+          "Высота перпендикулярна основанию",
+          "Все осевые сечения равны",
+          "Образующая равна высоте",
+          "Развёртка боковой поверхности — прямоугольник"
+        ]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "easy",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите величины по возрастанию (цилиндр).",
+        "hints": [],
+        "solution": "$\\pi$; $2\\pi$; $4\\pi$; $6\\pi$.",
+        "options": [
+          "Площадь основания при $r = 1$",
+          "Боковая поверхность при $r = 1$, $h = 1$",
+          "Полная поверхность при $r = 1$, $h = 1$",
+          "Боковая поверхность при $r = 1$, $h = 3$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [10, 12, 15, 20]
+        },
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [3, 4, 7]
+        }
+      ],
+      "constraints": [],
+      "answer": "c * h",
+      "tolerance": {},
+      "unit": "см²"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Длина окружности основания цилиндра {{c}} см, высота {{h}} см. Найдите площадь боковой поверхности.",
+        "hints": [],
+        "solution": "Развёртка — прямоугольник $C \\times h$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        },
+        {
+          "name": "l",
+          "kind": "choice",
+          "values": [6, 8, 10, 12]
+        }
+      ],
+      "constraints": ["r < l"],
+      "answer": "360 * r / l",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Радиус основания конуса {{r}} см, образующая {{l}} см. Найдите угол развёртки его боковой поверхности (в градусах).",
+        "hints": [],
+        "solution": "Длина дуги сектора $2\\pi r = \\dfrac{\\alpha}{360°} \\cdot 2\\pi l$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [10, 13, 15]
+        },
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [6, 8, 12]
+        }
+      ],
+      "constraints": ["h < d"],
+      "figure": {
+        "kind": "solid",
+        "shape": "cylinder",
+        "r": 2,
+        "h": 4,
+        "vertices": ["O", "O₁", "A", "B", "A₁", "B₁"],
+        "section": ["A", "B", "B₁", "A₁"],
+        "segments": [
+          {
+            "from": "A",
+            "to": "B₁"
+          }
+        ]
+      },
+      "answer": "sqrt(d^2 - h^2) / 2",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Диагональ осевого сечения цилиндра {{d}} см, высота {{h}} см (см. рисунок). Найдите радиус основания.",
+        "hints": [],
+        "solution": "По теореме Пифагора $2r = \\sqrt{d^2 - h^2}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "q",
+          "kind": "choice",
+          "values": [16, 36, 64, 100]
+        }
+      ],
+      "constraints": [],
+      "answer": "q",
+      "tolerance": {},
+      "unit": "см²"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Осевое сечение цилиндра — квадрат площадью {{q}} см². Найдите площадь боковой поверхности цилиндра, делённую на $\\pi$.",
+        "hints": [],
+        "solution": "$h = 2r$, $q = 4r^2$, $S_{бок} = 2\\pi r \\cdot 2r = \\pi q$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "l",
+          "kind": "choice",
+          "values": [4, 6, 10, 12]
+        },
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [30, 45, 60]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "cone",
+        "r": 2,
+        "h": 4,
+        "vertices": ["O", "S", "A", "B"],
+        "segments": [
+          {
+            "from": "S",
+            "to": "O"
+          },
+          {
+            "from": "S",
+            "to": "B"
+          }
+        ],
+        "angles": [
+          {
+            "at": "B",
+            "from": "O",
+            "to": "S",
+            "s": "{{x}}°"
+          }
+        ]
+      },
+      "answer": "l * sin(x * pi / 180)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Образующая конуса {{l}} см наклонена к основанию под углом {{x}}° (см. рисунок). Найдите высоту конуса.",
+        "hints": [],
+        "solution": "$h = l\\sin\\varphi$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 4, 6, 8, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "a^2 / 2",
+      "tolerance": {},
+      "unit": "см²"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Осевое сечение конуса — правильный треугольник со стороной {{a}} см. Найдите площадь боковой поверхности, делённую на $\\pi$.",
+        "hints": [],
+        "solution": "$l = a$, $r = a/2$, $S_{бок} = \\pi r l$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [3, 5, 6]
+        },
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [4, 12, 8]
+        }
+      ],
+      "constraints": [],
+      "answer": "r * (r + sqrt(r^2 + h^2))",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см²"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Радиус основания конуса {{r}} см, высота {{h}} см. Найдите площадь полной поверхности, делённую на $\\pi$.",
+        "hints": [],
+        "solution": "$l = \\sqrt{r^2 + h^2}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r1",
+          "kind": "choice",
+          "values": [5, 6, 8]
+        },
+        {
+          "name": "r2",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        },
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [3, 4, 6]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "truncated_cone",
+        "r": 3,
+        "r2": 1.5,
+        "h": 3,
+        "vertices": ["O", "O₁", "A", "B", "A₁", "B₁"],
+        "segments": [
+          {
+            "from": "O",
+            "to": "B",
+            "label": "{{r1}}"
+          },
+          {
+            "from": "O₁",
+            "to": "B₁",
+            "label": "{{r2}}"
+          },
+          {
+            "from": "O",
+            "to": "O₁",
+            "label": "{{h}}"
+          }
+        ]
+      },
+      "answer": "sqrt(h^2 + (r1 - r2)^2)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Радиусы оснований усечённого конуса {{r1}} и {{r2}} см, высота {{h}} см (см. рисунок). Найдите образующую.",
+        "hints": [],
+        "solution": "В осевом сечении — прямоугольная трапеция-половина: катеты $h$ и $r_1 - r_2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r1",
+          "kind": "choice",
+          "values": [5, 6, 8]
+        },
+        {
+          "name": "r2",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        },
+        {
+          "name": "l",
+          "kind": "choice",
+          "values": [5, 7, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "(r1 + r2) * l",
+      "tolerance": {},
+      "unit": "см²"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Радиусы оснований усечённого конуса {{r1}} и {{r2}} см, образующая {{l}} см. Найдите площадь боковой поверхности, делённую на $\\pi$.",
+        "hints": [],
+        "solution": "$S_{бок} = \\pi(r_1 + r_2)l$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [5, 10, 13]
+        },
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [3, 4, 6]
+        },
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [3, 4, 5]
+        }
+      ],
+      "constraints": ["d < r"],
+      "answer": "2 * h * sqrt(r^2 - d^2)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см²"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Радиус основания цилиндра {{r}} см, высота {{h}} см. Сечение, параллельное оси, проходит на расстоянии {{d}} см от неё. Найдите площадь сечения.",
+        "hints": [],
+        "solution": "Сечение — прямоугольник: хорда $2\\sqrt{r^2 - d^2}$ на высоту."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [5, 10, 13]
+        },
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [4, 6, 12]
+        },
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [3, 4, 5]
+        }
+      ],
+      "constraints": ["d < r"],
+      "answer": "sqrt(r^2 - d^2) * sqrt(h^2 + d^2)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Радиус основания конуса {{r}}, высота {{h}}. Сечение через вершину пересекает основание по хорде, удалённой от центра на {{d}}. Найдите площадь сечения.",
+        "hints": [],
+        "solution": "Половина хорды $\\sqrt{r^2 - d^2}$, высота сечения $\\sqrt{h^2 + d^2}$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько образующих у цилиндра?",
+        "hints": [],
+        "solution": "Через каждую точку окружности основания проходит образующая.",
+        "options": ["Бесконечно много", "Две", "Одна", "Четыре"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Что верно для цилиндра?",
+        "hints": [],
+        "solution": "Образующая цилиндра равна высоте.",
+        "options": [
+          "Образующие параллельны и равны",
+          "Ось перпендикулярна основаниям",
+          "Сечение, параллельное основанию, — круг, равный основанию",
+          "Осевое сечение — круг",
+          "Образующая больше высоты"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "medium",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Конус: радиус основания 3, высота 4. Сопоставьте величину и значение.",
+        "hints": [],
+        "solution": "$\\pi \\cdot 3 \\cdot 5$; $15\\pi + 9\\pi$; $\\dfrac12 \\cdot 6 \\cdot 4$.",
+        "options": [
+          "Образующая",
+          "Площадь боковой поверхности",
+          "Площадь полной поверхности",
+          "Площадь осевого сечения"
+        ],
+        "matches": ["5", "$15\\pi$", "$24\\pi$", "12"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "medium",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Конус: радиус основания 3, высота 4. Расположите величины по возрастанию.",
+        "hints": [],
+        "solution": "3; 4; 5; 6.",
+        "options": ["Радиус", "Высота", "Образующая", "Диаметр основания"]
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "medium",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "r * sqrt(r^2 + h^2)",
+      "variables": ["r", "h"],
+      "range": [1, 10]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите площадь боковой поверхности конуса, делённую на $\\pi$, через радиус $r$ и высоту $h$.",
+        "hints": [],
+        "solution": "$l = \\sqrt{r^2 + h^2}$."
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "medium",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Площадь боковой поверхности конуса равна произведению $\\pi$, радиуса основания и ___.",
+        "hints": [],
+        "solution": "$S_{бок} = \\pi r l$.",
+        "accepted": ["образующей"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [4, 6, 8, 10]
+        },
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [30, 45, 60]
+        }
+      ],
+      "constraints": [],
+      "answer": "d^2 * sin(x * pi / 180) * cos(x * pi / 180)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см²"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Диагональ осевого сечения цилиндра {{d}} см наклонена к основанию под углом {{x}}°. Найдите площадь боковой поверхности, делённую на $\\pi$.",
+        "hints": [],
+        "solution": "$h = d\\sin\\varphi$, $2r = d\\cos\\varphi$, $S = 2\\pi r h$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [60, 90, 120, 180, 240]
+        },
+        {
+          "name": "l",
+          "kind": "choice",
+          "values": [6, 9, 12]
+        }
+      ],
+      "constraints": [],
+      "answer": "l * x / 360",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Развёртка боковой поверхности конуса — сектор с углом {{x}}° и радиусом {{l}} см. Найдите радиус основания конуса.",
+        "hints": [],
+        "solution": "$r = l \\cdot \\dfrac{\\alpha}{360°}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "l",
+          "kind": "choice",
+          "values": [2, 4, 6, 8]
+        }
+      ],
+      "constraints": [],
+      "answer": "3 * l^2 / 4",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см²"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Развёртка боковой поверхности конуса — полукруг радиуса {{l}} см. Найдите площадь полной поверхности конуса, делённую на $\\pi$.",
+        "hints": [],
+        "solution": "$r = l/2$; $S = \\pi r(r + l) = \\pi \\cdot \\dfrac l2 \\cdot \\dfrac{3l}{2}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "l",
+          "kind": "choice",
+          "values": [4, 6, 10]
+        },
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [60, 90, 120]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "cone",
+        "r": 2,
+        "h": 4,
+        "vertices": ["O", "S", "A", "B"],
+        "section": ["A", "B", "S"]
+      },
+      "answer": "l^2 * sin(x * pi / 360)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см²"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Образующая конуса {{l}} см, угол при вершине осевого сечения {{x}}°. Найдите площадь боковой поверхности, делённую на $\\pi$.",
+        "hints": [],
+        "solution": "$r = l\\sin\\dfrac{\\alpha}{2}$, $S = \\pi r l$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [2, 3, 4, 5]
+        },
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [3, 5, 7]
+        }
+      ],
+      "constraints": [],
+      "answer": "r * sqrt(2) * h",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см²"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Радиус основания цилиндра {{r}} см, высота {{h}} см. Сечение, параллельное оси, отсекает от окружности основания дугу 90°. Найдите площадь сечения.",
+        "hints": [],
+        "solution": "Хорда, стягивающая дугу $90°$, равна $r\\sqrt2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r1",
+          "kind": "choice",
+          "values": [5, 6, 8]
+        },
+        {
+          "name": "r2",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        },
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [3, 4, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "(r1 + r2) * h",
+      "tolerance": {},
+      "unit": "см²"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Радиусы оснований усечённого конуса {{r1}} и {{r2}} см, высота {{h}} см. Найдите площадь осевого сечения.",
+        "hints": [],
+        "solution": "Трапеция с основаниями $2r_1$, $2r_2$ и высотой $h$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r1",
+          "kind": "choice",
+          "values": [5, 6, 8]
+        },
+        {
+          "name": "r2",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        },
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [3, 4, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "r1^2 + r2^2 + (r1 + r2) * sqrt(h^2 + (r1 - r2)^2)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см²"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Радиусы оснований усечённого конуса {{r1}} и {{r2}} см, высота {{h}} см. Найдите площадь полной поверхности, делённую на $\\pi$.",
+        "hints": [],
+        "solution": "$S = \\pi r_1^2 + \\pi r_2^2 + \\pi(r_1 + r_2) l$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [3, 4, 6]
+        },
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [6, 8, 12]
+        },
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        }
+      ],
+      "constraints": ["x < h"],
+      "answer": "(r * x / h)^2",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Радиус основания конуса {{r}}, высота {{h}}. Сечение, параллельное основанию, проходит на расстоянии {{x}} от вершины. Найдите площадь сечения, делённую на $\\pi$.",
+        "hints": [],
+        "solution": "Радиус сечения $\\dfrac{r x}{h}$ — из подобия."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Какая фигура — развёртка боковой поверхности конуса?",
+        "hints": [],
+        "solution": "Радиус сектора — образующая, дуга — окружность основания.",
+        "options": ["Круговой сектор", "Прямоугольник", "Круг", "Треугольник"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Какие тела получаются вращением?",
+        "hints": [],
+        "solution": "Вокруг гипотенузы получаются два конуса с общим основанием.",
+        "options": [
+          "Конус — прямоугольного треугольника вокруг катета",
+          "Цилиндр — прямоугольника вокруг стороны",
+          "Усечённый конус — прямоугольной трапеции вокруг боковой стороны, перпендикулярной основаниям",
+          "Конус — прямоугольного треугольника вокруг гипотенузы",
+          "Цилиндр — квадрата вокруг диагонали"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Образующая конуса 6. Сопоставьте радиус основания и угол развёртки.",
+        "hints": [],
+        "solution": "$\\alpha = 360° \\cdot r/l$.",
+        "options": ["$r = 1$", "$r = 2$", "$r = 3$", "$r = 4{,}5$"],
+        "matches": ["$60°$", "$120°$", "$180°$", "$270°$"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите шаги нахождения полной поверхности конуса по радиусу и высоте.",
+        "hints": [],
+        "solution": "Стандартная схема.",
+        "options": [
+          "Найти образующую $l = \\sqrt{r^2 + h^2}$",
+          "Найти $S_{бок} = \\pi r l$",
+          "Найти $S_{осн} = \\pi r^2$",
+          "Сложить $S = S_{бок} + S_{осн}$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Угол развёртки конуса равен $360°$, умноженным на отношение радиуса основания к ___.",
+        "hints": [],
+        "solution": "$\\alpha = 360° \\cdot \\dfrac{r}{l}$.",
+        "accepted": ["образующей"]
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "(a + b) * sqrt(h^2 + (a - b)^2)",
+      "variables": ["a", "b", "h"],
+      "range": [1, 10]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Радиусы оснований усечённого конуса $a$ и $b$, высота $h$. Запишите площадь его боковой поверхности, делённую на $\\pi$.",
+        "hints": [],
+        "solution": "$l = \\sqrt{h^2 + (a - b)^2}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "s",
+          "kind": "choice",
+          "values": [24, 36, 60, 120]
+        },
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [2, 3, 4, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "s / (2 * h)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Площадь боковой поверхности цилиндра равна {{s}}$\\pi$ см², высота {{h}} см. Найдите радиус основания.",
+        "hints": [],
+        "solution": "$2\\pi r h = s\\pi$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [2, 4, 6]
+        },
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [3, 5, 8]
+        }
+      ],
+      "constraints": [],
+      "answer": "r * sqrt(2) / 2 * sqrt(h^2 + r^2 / 2)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Радиус основания конуса {{r}}, высота {{h}}. Сечение через вершину отсекает от окружности основания дугу 90°. Найдите площадь сечения.",
+        "hints": [],
+        "solution": "Хорда $r\\sqrt2$ удалена от центра на $\\dfrac{r}{\\sqrt2}$; высота сечения $\\sqrt{h^2 + \\dfrac{r^2}{2}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [2, 3, 4, 6]
+        },
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [3, 5, 7]
+        }
+      ],
+      "constraints": [],
+      "answer": "r * sqrt(3) * h",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см²"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Радиус основания цилиндра {{r}} см, высота {{h}} см. Сечение, параллельное оси, отсекает от окружности основания дугу 120°. Найдите площадь сечения.",
+        "hints": [],
+        "solution": "Хорда, стягивающая дугу $120°$, равна $r\\sqrt3$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        }
+      ],
+      "constraints": [],
+      "answer": "acos(1 / k) * 180 / pi",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Площадь боковой поверхности конуса в {{k}} раза больше площади основания. Найдите угол между образующей и основанием (в градусах).",
+        "hints": [],
+        "solution": "$\\pi r l = k \\pi r^2$, $l = k r$, $\\cos\\varphi = r/l$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r1",
+          "kind": "choice",
+          "values": [5, 6, 8]
+        },
+        {
+          "name": "r2",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        },
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [30, 45, 60]
+        }
+      ],
+      "constraints": [],
+      "answer": "(r1 - r2) * tan(x * pi / 180)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Радиусы оснований усечённого конуса {{r1}} и {{r2}} см, образующая наклонена к большему основанию под углом {{x}}°. Найдите высоту.",
+        "hints": [],
+        "solution": "$h = (r_1 - r_2)\\operatorname{tg}\\varphi$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r1",
+          "kind": "choice",
+          "values": [4, 5, 6]
+        },
+        {
+          "name": "r2",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        }
+      ],
+      "constraints": [],
+      "answer": "(r1 + r2) * sqrt(2 * (r1^2 + r2^2))",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см²"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Диагонали осевого сечения усечённого конуса перпендикулярны, радиусы оснований {{r1}} и {{r2}} см. Найдите площадь боковой поверхности, делённую на $\\pi$.",
+        "hints": [],
+        "solution": "В равнобедренной трапеции с перпендикулярными диагоналями высота равна средней линии: $h = r_1 + r_2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 3, 4, 6]
+        },
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        }
+      ],
+      "constraints": [],
+      "answer": "k * r / 2",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Площадь боковой поверхности цилиндра в {{k}} раз больше площади его основания. Радиус {{r}} см. Найдите высоту.",
+        "hints": [],
+        "solution": "$2\\pi r h = k\\pi r^2$, $h = \\dfrac{kr}{2}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [3, 6, 5]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [4, 8, 12]
+        }
+      ],
+      "constraints": [],
+      "answer": "a * b * (a + b) / sqrt(a^2 + b^2)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см²"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Прямоугольный треугольник с катетами {{a}} и {{b}} см вращается вокруг гипотенузы. Найдите площадь поверхности тела вращения, делённую на $\\pi$.",
+        "hints": [],
+        "solution": "Два конуса с общим основанием радиуса $R = \\dfrac{ab}{c}$ и образующими $a$, $b$: $S = \\pi R(a + b)$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [90, 120, 180]
+        },
+        {
+          "name": "l",
+          "kind": "choice",
+          "values": [6, 12]
+        }
+      ],
+      "constraints": [],
+      "answer": "l * x / 360 * (l + l * x / 360)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Развёртка боковой поверхности конуса — сектор с углом {{x}}° и радиусом {{l}}. Найдите площадь полной поверхности конуса, делённую на $\\pi$.",
+        "hints": [],
+        "solution": "$r = \\dfrac{l\\alpha}{360°}$, $S = \\pi r(r + l)$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Может ли осевое сечение конуса быть тупоугольным треугольником?",
+        "hints": [],
+        "solution": "Если $r > h$, угол при вершине больше $90°$.",
+        "options": ["Да", "Нет", "Только у усечённого конуса", "Только при $h = r$"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Угол при вершине осевого сечения конуса 120°. Что верно?",
+        "hints": [],
+        "solution": "Площадь сечения $\\dfrac12 l^2 \\sin\\beta$ наибольшая при $\\beta = 90°$.",
+        "options": [
+          "Осевое сечение не имеет наибольшей площади среди сечений через вершину",
+          "Образующая вдвое больше высоты",
+          "Радиус основания равен $h\\sqrt3$",
+          "Осевое сечение имеет наибольшую площадь среди сечений через вершину",
+          "Радиус основания равен высоте"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "hard",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сопоставьте вращаемую фигуру и тело вращения.",
+        "hints": [],
+        "solution": "Тела вращения.",
+        "options": [
+          "Прямоугольник вокруг стороны",
+          "Прямоугольный треугольник вокруг катета",
+          "Прямоугольная трапеция вокруг меньшей боковой стороны",
+          "Полукруг вокруг диаметра"
+        ],
+        "matches": ["Цилиндр", "Конус", "Усечённый конус", "Шар"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "hard",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Образующая конуса 10. Расположите по возрастанию площади боковой поверхности конусы с углом при вершине осевого сечения:",
+        "hints": [],
+        "solution": "$S = \\pi l^2 \\sin\\dfrac{\\alpha}{2}$ растёт с $\\alpha$.",
+        "options": ["30°", "60°", "90°", "120°"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "hard",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Если угол при вершине осевого сечения конуса больше $90°$, наибольшую площадь среди сечений через вершину имеет сечение с прямым углом между ___.",
+        "hints": [],
+        "solution": "$S = \\dfrac12 l^2 \\sin\\beta$.",
+        "accepted": ["образующими"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [5, 6, 8]
+        },
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [4, 6]
+        },
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [8, 10, 12]
+        }
+      ],
+      "constraints": ["m > h", "m^2 - h^2 < 4 * r^2"],
+      "answer": "sqrt(r^2 - (m^2 - h^2) / 4)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Радиус основания цилиндра {{r}}, высота {{h}}. Отрезок длиной {{m}} соединяет точки окружностей верхнего и нижнего оснований. Найдите расстояние от отрезка до оси цилиндра.",
+        "hints": [],
+        "solution": "Проекция отрезка на основание — хорда $\\sqrt{m^2 - h^2}$; расстояние от оси — расстояние от центра до хорды."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "hard",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "r * (r + l)",
+      "variables": ["r", "l"],
+      "range": [1, 10]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите площадь полной поверхности конуса, делённую на $\\pi$, через радиус $r$ и образующую $l$.",
+        "hints": [],
+        "solution": "$\\pi r^2 + \\pi r l$."
+      }
+    }
+  }
+]

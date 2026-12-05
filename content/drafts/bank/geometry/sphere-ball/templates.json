@@ -1,0 +1,1552 @@
+[
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [2, 3, 4, 5, 6]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "sphere",
+        "r": 3,
+        "dims": {
+          "r": "{{r}}"
+        }
+      },
+      "answer": "4 * r^2",
+      "tolerance": {},
+      "unit": "см²"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Радиус сферы {{r}} см (см. рисунок). Найдите площадь сферы, делённую на $\\pi$.",
+        "hints": [],
+        "solution": "$S = 4\\pi R^2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [5, 10, 13]
+        },
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [3, 4, 5, 6]
+        }
+      ],
+      "constraints": ["d < r"],
+      "answer": "sqrt(r^2 - d^2)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Радиус шара {{r}} см. Сечение проведено на расстоянии {{d}} см от центра. Найдите радиус сечения.",
+        "hints": [],
+        "solution": "$r_{сеч} = \\sqrt{R^2 - d^2}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [5, 6, 10]
+        },
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        }
+      ],
+      "constraints": ["d < r"],
+      "answer": "r^2 - d^2",
+      "tolerance": {},
+      "unit": "см²"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Радиус шара {{r}} см. Сечение проведено на расстоянии {{d}} см от центра. Найдите площадь сечения, делённую на $\\pi$.",
+        "hints": [],
+        "solution": "$S = \\pi(R^2 - d^2)$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [2, 3, 5, 7]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "sphere",
+        "r": 3,
+        "dims": {
+          "r": "{{r}}"
+        }
+      },
+      "answer": "r^2",
+      "tolerance": {},
+      "unit": "см²"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Радиус шара {{r}} см. Найдите площадь большого круга, делённую на $\\pi$.",
+        "hints": [],
+        "solution": "Радиус большого круга равен радиусу шара."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "q",
+          "kind": "choice",
+          "values": [4, 9, 16, 25, 36]
+        }
+      ],
+      "constraints": [],
+      "answer": "sqrt(q)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сфера задана уравнением $(x - 1)^2 + (y + 2)^2 + z^2 = {{q}}$. Найдите её радиус.",
+        "hints": [],
+        "solution": "$R^2 = q$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Какая фигура получается в сечении шара плоскостью?",
+        "hints": [],
+        "solution": "Любое сечение шара плоскостью — круг.",
+        "options": ["Круг", "Квадрат", "Эллипс", "Кольцо"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сечение шара плоскостью, проходящей через центр, называется большим ___.",
+        "hints": [],
+        "solution": "Определение.",
+        "accepted": ["кругом"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Касательная плоскость к сфере перпендикулярна ___, проведённому в точку касания.",
+        "hints": [],
+        "solution": "Свойство касательной плоскости.",
+        "accepted": ["радиусу"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "easy",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сопоставьте расстояние $d$ от центра сферы радиуса $R$ до плоскости и их взаимное расположение.",
+        "hints": [],
+        "solution": "Сравниваем $d$ и $R$.",
+        "options": ["$0 < d < R$", "$d = R$", "$d > R$", "$d = 0$"],
+        "matches": [
+          "Пересекаются по окружности",
+          "Плоскость касается сферы",
+          "Общих точек нет",
+          "Сечение — большая окружность"
+        ]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Что верно для шара?",
+        "hints": [],
+        "solution": "Большой круг — наибольшее сечение.",
+        "options": [
+          "Все большие круги равны",
+          "Любые два больших круга пересекаются",
+          "Сечение проходит через центр — это большой круг",
+          "Сечение, удалённое от центра, больше большого круга",
+          "Касательная плоскость имеет со сферой две общие точки"
+        ]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [2, 4, 6, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "d^2",
+      "tolerance": {},
+      "unit": "см²"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Диаметр сферы {{d}} см. Найдите площадь сферы, делённую на $\\pi$.",
+        "hints": [],
+        "solution": "$S = 4\\pi R^2 = \\pi d^2$."
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "easy",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Радиус шара 5. Расположите сечения по возрастанию площади, если расстояние от центра:",
+        "hints": [],
+        "solution": "$9\\pi$; $16\\pi$; $24\\pi$; $25\\pi$.",
+        "options": ["$d = 4$", "$d = 3$", "$d = 1$", "$d = 0$"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "s",
+          "kind": "choice",
+          "values": [16, 36, 64, 100]
+        }
+      ],
+      "constraints": [],
+      "answer": "sqrt(s / 4)",
+      "tolerance": {},
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Площадь сферы {{s}}$\\pi$ см². Найдите её радиус.",
+        "hints": [],
+        "solution": "$4R^2 = s$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько общих точек у сферы и касательной плоскости?",
+        "hints": [],
+        "solution": "Определение касательной плоскости.",
+        "options": ["Одна", "Две", "Ни одной", "Бесконечно много"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [2, 4]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [2, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "sqrt(a^2 + b^2 + c^2)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сфера задана уравнением $(x - {{a}})^2 + (y - {{b}})^2 + (z - {{c}})^2 = 1$. Найдите расстояние от её центра до начала координат.",
+        "hints": [],
+        "solution": "Центр $({{a}}; {{b}}; {{c}})$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [3, 5, 8]
+        },
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [4, 12, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "sqrt(r^2 + d^2)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Радиус сечения шара {{r}} см, расстояние от центра шара до сечения {{d}} см. Найдите радиус шара.",
+        "hints": [],
+        "solution": "$R^2 = r^2 + d^2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "q",
+          "kind": "choice",
+          "values": [9, 16, 25]
+        },
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [6, 10, 13]
+        }
+      ],
+      "constraints": ["q < r^2"],
+      "answer": "sqrt(r^2 - q)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Площадь сечения шара {{q}}$\\pi$ см², радиус шара {{r}} см. Найдите расстояние от центра до плоскости сечения.",
+        "hints": [],
+        "solution": "$d^2 = R^2 - r_{сеч}^2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [10, 13]
+        },
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [8, 12]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [5, 6]
+        }
+      ],
+      "constraints": ["a < r"],
+      "answer": "sqrt(r^2 - b^2) - sqrt(r^2 - a^2)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Шар радиуса {{r}} см пересечён двумя параллельными плоскостями по одну сторону от центра, радиусы сечений {{a}} и {{b}} см. Найдите расстояние между плоскостями.",
+        "hints": [],
+        "solution": "Расстояния от центра $\\sqrt{R^2 - r^2}$, их разность."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [10, 13]
+        },
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [8, 12]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [5, 6]
+        }
+      ],
+      "constraints": ["a < r"],
+      "answer": "sqrt(r^2 - b^2) + sqrt(r^2 - a^2)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Шар радиуса {{r}} см пересечён двумя параллельными плоскостями по разные стороны от центра, радиусы сечений {{a}} и {{b}} см. Найдите расстояние между плоскостями.",
+        "hints": [],
+        "solution": "Расстояния от центра складываются."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [3, 5, 6]
+        },
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [7, 10, 13]
+        }
+      ],
+      "constraints": ["m > r"],
+      "answer": "sqrt(m^2 - r^2)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Точка удалена от центра шара радиуса {{r}} см на {{m}} см. Найдите длину отрезка касательной из этой точки до точки касания.",
+        "hints": [],
+        "solution": "Радиус в точку касания перпендикулярен касательной."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        },
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [4, 6, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "r * sqrt(1 - 1 / k^2)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Радиус сечения шара в {{k}} раза меньше радиуса шара $R = {{r}}$ см. Найдите расстояние от центра до сечения.",
+        "hints": [],
+        "solution": "$d = \\sqrt{R^2 - R^2/k^2}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [4, 9, 16, 25]
+        }
+      ],
+      "constraints": [],
+      "answer": "sqrt(m)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Площади поверхностей двух шаров относятся как {{m}} : 1. Найдите отношение их радиусов.",
+        "hints": [],
+        "solution": "Площади относятся как квадраты радиусов."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 3, 4, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "k^2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Радиус шара увеличили в {{k}} раза. Во сколько раз увеличилась площадь его поверхности?",
+        "hints": [],
+        "solution": "$S \\sim R^2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [4, 7, 11]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "a2",
+          "expr": "2 * a"
+        }
+      ],
+      "answer": "sqrt(c + a^2 + 4)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сфера задана уравнением $x^2 + y^2 + z^2 - {{a2}}x + 4y = {{c}}$. Найдите её радиус.",
+        "hints": [],
+        "solution": "Выделяем квадраты: $(x - {{a}})^2 + (y + 2)^2 + z^2 = {{c}} + {{a}}^2 + 4$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Как соотносятся радиус большого круга и радиус шара?",
+        "hints": [],
+        "solution": "Большой круг проходит через центр.",
+        "options": [
+          "Равны",
+          "Радиус круга вдвое меньше",
+          "Радиус круга вдвое больше",
+          "Зависит от положения сечения"
+        ]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Что верно для касательной плоскости к сфере?",
+        "hints": [],
+        "solution": "Касательная плоскость имеет со сферой одну общую точку.",
+        "options": [
+          "Она перпендикулярна радиусу в точку касания",
+          "Расстояние от центра до неё равно радиусу",
+          "Сфера лежит по одну сторону от неё",
+          "Она проходит через центр сферы",
+          "Она пересекает шар по кругу"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "medium",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Шар радиуса 5. Сопоставьте величину и значение.",
+        "hints": [],
+        "solution": "$\\sqrt{25 - 9}$, $\\sqrt{25 - 16}$, $R$, $4R^2$.",
+        "options": [
+          "Радиус сечения на расстоянии 3 от центра",
+          "Радиус сечения на расстоянии 4 от центра",
+          "Радиус большого круга",
+          "Площадь сферы, делённая на $\\pi$"
+        ],
+        "matches": ["4", "3", "5", "100"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "medium",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Шар радиуса 13. Расположите сечения по возрастанию радиуса, если расстояние от центра:",
+        "hints": [],
+        "solution": "5; $\\sqrt{69} \\approx 8{,}3$; 12; 13.",
+        "options": ["$d = 12$", "$d = 10$", "$d = 5$", "$d = 0$"]
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "medium",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "pi * d^2",
+      "variables": ["d"],
+      "range": [1, 10]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите площадь сферы через её диаметр $d$.",
+        "hints": [],
+        "solution": "$4\\pi \\left(\\dfrac d2\\right)^2$."
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "medium",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Площадь сферы равна учетверённой площади её большого ___.",
+        "hints": [],
+        "solution": "$4\\pi R^2 = 4 \\cdot \\pi R^2$.",
+        "accepted": ["круга"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [5, 10, 13]
+        },
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [6, 8, 10]
+        }
+      ],
+      "constraints": ["m < 2 * r"],
+      "answer": "sqrt(r^2 - m^2 / 4)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Точки $A$ и $B$ лежат на сфере радиуса {{r}} см, $AB = {{m}}$ см. Найдите расстояние от центра сферы до прямой $AB$.",
+        "hints": [],
+        "solution": "$OAB$ — равнобедренный треугольник, высота к основанию."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [3, 4, 5, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "sqrt(r^2 - 4)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сфера радиуса {{r}} касается всех сторон прямоугольного треугольника с катетами 6 и 8. Найдите расстояние от центра сферы до плоскости треугольника.",
+        "hints": [],
+        "solution": "Окружность касания вписана в треугольник: $r_{вп} = \\dfrac{6 + 8 - 10}{2} = 2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [5, 6, 8]
+        },
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [4, 6]
+        }
+      ],
+      "constraints": ["2 * r^2 > a^2"],
+      "answer": "sqrt(r^2 - a^2 / 2)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сфера радиуса {{r}} проходит через вершины квадрата со стороной {{a}}. Найдите расстояние от центра сферы до плоскости квадрата.",
+        "hints": [],
+        "solution": "Сечение — окружность, описанная около квадрата, радиус $\\dfrac{a\\sqrt2}{2}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [30, 45, 60]
+        },
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [2, 4, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "r^2 * cos(x * pi / 180)^2",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см²"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Через конец радиуса шара проведена плоскость под углом {{x}}° к радиусу. Радиус шара {{r}} см. Найдите площадь сечения, делённую на $\\pi$.",
+        "hints": [],
+        "solution": "Радиус сечения $R\\cos\\varphi$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [2, 4, 6, 8]
+        }
+      ],
+      "constraints": [],
+      "answer": "r * sqrt(3) / 2",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Площадь сечения шара радиуса {{r}} равна четверти площади большого круга. Найдите расстояние от центра до сечения.",
+        "hints": [],
+        "solution": "Радиус сечения $R/2$, $d = \\sqrt{R^2 - R^2/4}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [3, 5, 6]
+        },
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [4, 8, 12]
+        }
+      ],
+      "constraints": [],
+      "answer": "sqrt(r^2 + m^2)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Плоскость касается сферы радиуса {{r}} в точке $A$, точка $B$ плоскости удалена от $A$ на {{m}}. Найдите расстояние от $B$ до центра сферы.",
+        "hints": [],
+        "solution": "$OA \\perp AB$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        },
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [4, 5, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "sqrt(r^2 - c^2)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сфера с центром $(0; 0; {{c}})$ и радиусом {{r}} пересекает плоскость $Oxy$. Найдите радиус окружности пересечения.",
+        "hints": [],
+        "solution": "Расстояние от центра до плоскости $Oxy$ равно $|c|$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 4, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "a * sqrt(3 / (2 * pi))",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Площадь сферы равна площади поверхности куба с ребром {{a}}. Найдите радиус сферы.",
+        "hints": [],
+        "solution": "$4\\pi R^2 = 6a^2$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько сфер проходит через четыре точки, не лежащие в одной плоскости?",
+        "hints": [],
+        "solution": "Центр — точка, равноудалённая от четырёх точек; она единственна.",
+        "options": ["Одна", "Ни одной", "Две", "Бесконечно много"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Что верно для сечений шара?",
+        "hints": [],
+        "solution": "$r^2 = R^2 - d^2$.",
+        "options": [
+          "Площадь сечения убывает с ростом расстояния до центра",
+          "Сечения, равноудалённые от центра, равны",
+          "Центр сечения — основание перпендикуляра из центра шара",
+          "Большой круг не является сечением шара",
+          "Любые два сечения шара пересекаются"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сопоставьте уравнение сферы и её радиус.",
+        "hints": [],
+        "solution": "В третьем: $x^2 + y^2 + (z - 2)^2 = 25$.",
+        "options": [
+          "$x^2 + y^2 + z^2 = 9$",
+          "$(x - 1)^2 + y^2 + z^2 = 16$",
+          "$x^2 + y^2 + z^2 - 4z = 21$",
+          "$x^2 + y^2 + z^2 = 2$"
+        ],
+        "matches": ["3", "4", "5", "$\\sqrt2$"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите шаги нахождения радиуса сечения шара.",
+        "hints": [],
+        "solution": "Прямоугольный треугольник $OO_1A$.",
+        "options": [
+          "Опустить перпендикуляр $OO_1$ из центра на плоскость",
+          "Отметить $O_1$ — центр сечения",
+          "Взять точку $A$ на окружности сечения",
+          "Найти $r = O_1A = \\sqrt{R^2 - d^2}$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Через любые четыре точки, не лежащие в одной плоскости, проходит ровно одна ___.",
+        "hints": [],
+        "solution": "Центр равноудалён от четырёх точек.",
+        "accepted": ["сфера"]
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "r^2 - d^2",
+      "variables": ["r", "d"],
+      "range": [1, 10]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите площадь сечения шара радиуса $r$, удалённого от центра на $d$, делённую на $\\pi$.",
+        "hints": [],
+        "solution": "$\\pi(R^2 - d^2)$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "s",
+          "kind": "choice",
+          "values": [36, 64, 100]
+        },
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [1, 2]
+        }
+      ],
+      "constraints": [],
+      "answer": "s / 4 - d^2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Площадь сферы {{s}}$\\pi$. Найдите площадь сечения шара на расстоянии {{d}} от центра, делённую на $\\pi$.",
+        "hints": [],
+        "solution": "$R^2 = s/4$, $S_{сеч} = \\pi(R^2 - d^2)$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [1, 2, 3, 4]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "r1",
+          "expr": "4 * k"
+        },
+        {
+          "name": "r2",
+          "expr": "3 * k"
+        },
+        {
+          "name": "m",
+          "expr": "k"
+        }
+      ],
+      "answer": "5 * k",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Два параллельных сечения шара по одну сторону от центра имеют радиусы {{r1}} и {{r2}}, расстояние между ними {{m}}. Найдите радиус шара.",
+        "hints": [],
+        "solution": "Пусть $d$ — расстояние до большего сечения: ${{r1}}^2 + d^2 = {{r2}}^2 + (d + {{m}})^2$, откуда $d = 3k$ и $R = 5k$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [3, 4, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "sqrt(r^2 - 2.4^2)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сфера радиуса {{r}} касается всех сторон ромба с диагоналями 6 и 8. Найдите расстояние от центра сферы до плоскости ромба.",
+        "hints": [],
+        "solution": "Сторона ромба 5, радиус вписанной окружности $\\dfrac{6 \\cdot 8}{4 \\cdot 5} = 2{,}4$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [5, 6, 8]
+        }
+      ],
+      "constraints": [],
+      "answer": "sqrt(r^2 - 16)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сфера радиуса {{r}} касается всех сторон треугольника со сторонами 13, 14 и 15. Найдите расстояние от центра сферы до плоскости треугольника.",
+        "hints": [],
+        "solution": "$S = 84$, $p = 21$, $r_{вп} = 4$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [5, 6, 10]
+        },
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [5, 6, 8]
+        }
+      ],
+      "constraints": ["m < 2 * r"],
+      "answer": "2 * asin(m / (2 * r)) * 180 / pi",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Точки $A$ и $B$ лежат на сфере радиуса {{r}}, $AB = {{m}}$. Найдите угол $AOB$, где $O$ — центр (в градусах).",
+        "hints": [],
+        "solution": "$\\sin\\dfrac{\\angle AOB}{2} = \\dfrac{m}{2R}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [5, 7, 10]
+        },
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        }
+      ],
+      "constraints": ["a^2 + b^2 < r^2"],
+      "answer": "2 * sqrt(r^2 - a^2 - b^2)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Шар радиуса {{r}} пересечён двумя перпендикулярными плоскостями, удалёнными от центра на {{a}} и {{b}}. Найдите длину общей хорды сечений.",
+        "hints": [],
+        "solution": "Расстояние от центра до прямой пересечения плоскостей $\\sqrt{a^2 + b^2}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [3, 6, 9]
+        },
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [1, 2, 4]
+        }
+      ],
+      "constraints": [],
+      "answer": "sqrt(d^2 + a^2 / 3)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сфера проходит через вершины правильного треугольника со стороной {{a}}, её центр удалён от плоскости треугольника на {{d}}. Найдите радиус сферы.",
+        "hints": [],
+        "solution": "Сечение — описанная окружность, $R_{\\triangle} = \\dfrac{a}{\\sqrt3}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [3, 5, 6]
+        },
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [4, 8, 12]
+        }
+      ],
+      "constraints": [],
+      "answer": "sqrt(r^2 + m^2) - r",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Плоскость касается шара радиуса {{r}} в точке $A$, точка $B$ плоскости удалена от $A$ на {{m}}. Отрезок $OB$ пересекает сферу в точке $C$. Найдите $BC$.",
+        "hints": [],
+        "solution": "$OB = \\sqrt{R^2 + m^2}$, $BC = OB - R$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r1",
+          "kind": "choice",
+          "values": [5, 6]
+        },
+        {
+          "name": "r2",
+          "kind": "choice",
+          "values": [5, 8]
+        },
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [6, 10]
+        }
+      ],
+      "constraints": ["d < r1 + r2", "d > abs(r1 - r2)"],
+      "answer": "sqrt(r1^2 - ((d^2 + r1^2 - r2^2) / (2 * d))^2)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сферы радиусов {{r1}} и {{r2}} пересекаются, расстояние между их центрами {{d}}. Найдите радиус окружности пересечения.",
+        "hints": [],
+        "solution": "Расстояние от первого центра до плоскости окружности $x = \\dfrac{d^2 + R_1^2 - R_2^2}{2d}$, радиус $\\sqrt{R_1^2 - x^2}$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько сфер радиуса $R$ проходит через две точки, расстояние между которыми меньше $2R$?",
+        "hints": [],
+        "solution": "Центры лежат на окружности в плоскости, перпендикулярной отрезку через его середину.",
+        "options": ["Бесконечно много", "Одна", "Две", "Ни одной"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сфера: $x^2 + y^2 + z^2 + 2x - 4y = 4$. Что верно?",
+        "hints": [],
+        "solution": "$(x + 1)^2 + (y - 2)^2 + z^2 = 9$; для $O$: $0 < 4$.",
+        "options": [
+          "Центр $(-1; 2; 0)$",
+          "Радиус равен 3",
+          "Начало координат лежит внутри шара",
+          "Центр $(1; -2; 0)$",
+          "Радиус равен 2"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "hard",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Шар радиуса $R$. Сопоставьте расстояние от центра до плоскости и сечение.",
+        "hints": [],
+        "solution": "$S = \\pi(R^2 - d^2)$.",
+        "options": ["$d = 0$", "$d = R/2$", "$d = \\dfrac{R\\sqrt3}{2}$", "$d = R$"],
+        "matches": [
+          "Большой круг",
+          "$\\dfrac34$ большого круга",
+          "$\\dfrac14$ большого круга",
+          "Точка касания"
+        ]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "hard",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите шаги приведения уравнения сферы к виду $(x - a)^2 + (y - b)^2 + (z - c)^2 = R^2$.",
+        "hints": [],
+        "solution": "Выделение полного квадрата.",
+        "options": [
+          "Сгруппировать слагаемые с $x$, $y$, $z$",
+          "Выделить полные квадраты",
+          "Перенести числа в правую часть",
+          "Прочитать центр и $R^2$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "hard",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Множество точек пространства, удалённых от данной точки на данное расстояние, называется ___.",
+        "hints": [],
+        "solution": "Определение.",
+        "accepted": ["сферой", "сфера"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [21, 44, 69, 96]
+        }
+      ],
+      "constraints": [],
+      "answer": "(sqrt(1 + p / 100) - 1) * 100",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "%"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Площадь сферы увеличилась на {{p}}%. На сколько процентов увеличился её радиус?",
+        "hints": [],
+        "solution": "$S \\sim R^2$, $R$ растёт в $\\sqrt{1 + p/100}$ раз."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "hard",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "4 * q",
+      "variables": ["q"],
+      "range": [1, 10]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Площадь большого круга шара равна $q$. Запишите площадь сферы.",
+        "hints": [],
+        "solution": "$4\\pi R^2 = 4 \\cdot \\pi R^2$."
+      }
+    }
+  }
+]
