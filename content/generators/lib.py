@@ -104,3 +104,25 @@ def sol(shape, **kw):
     f = {"kind": "solid", "shape": shape}
     f.update({k: v for k, v in kw.items() if v is not None})
     return f
+
+
+def _fig(kind, kw):
+    f = {"kind": kind}
+    f.update({k: v for k, v in kw.items() if v is not None})
+    return f
+
+
+def cons(points, **kw):
+    """Plane construction (ADR-0015). points: [(name, x, y)] or (name, x, y, True) for a hidden helper."""
+    pts = [{"name": p[0], "at": [p[1], p[2]], **({"hidden": True} if len(p) > 3 and p[3] else {})} for p in points]
+    return _fig('construction', {"points": pts, **kw})
+
+
+def field(**kw):
+    """Charges and fields (ADR-0015): uniform, charges, wires, conductors, vectors, points."""
+    return _fig('field', kw)
+
+
+def optics(setup, **kw):
+    """Ray optics (ADR-0015): setup refraction | mirror | lens."""
+    return _fig('optics', {"setup": setup, **kw})
