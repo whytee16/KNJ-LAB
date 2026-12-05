@@ -1,6 +1,10 @@
 import { z } from 'zod';
 import { evalNumber } from './expr.ts';
 import { substitute, type EngineLocale } from './format.ts';
+import { FigureError, label, labels, num, type Prim, type Pt, type Tone } from './figure-base.ts';
+import { solidPrims, solidSchema } from './figure-solid.ts';
+
+export { FigureError, type Prim, type Pt, type Tone };
 
 /**
  * Figures of tasks (ADR-0012): a declarative description in the template spec. Numbers are
@@ -8,18 +12,6 @@ import { substitute, type EngineLocale } from './format.ts';
  * server resolves them for the drawn params and lays the figure out into plain primitives; the
  * browser only draws them. A figure shows what the statement gives, never the answer.
  */
-const num = z.union([z.number(), z.string().min(1).max(200)]);
-const label = z.string().max(40);
-const labels = <K extends string>(keys: readonly K[]) =>
-  z
-    .object(
-      Object.fromEntries(keys.map((k) => [k, label.optional()])) as Record<
-        K,
-        z.ZodOptional<typeof label>
-      >,
-    )
-    .default({} as never);
-
 export const figureSchema = z.discriminatedUnion('kind', [
   z.object({
     kind: z.literal('right_triangle'),
@@ -135,27 +127,14 @@ export const figureSchema = z.discriminatedUnion('kind', [
     ammeter: z.boolean().default(false),
     voltmeter: z.enum(['none', 'total', 'first']).default('none'),
   }),
+  solidSchema,
 ]);
 export type FigureSpec = z.infer<typeof figureSchema>;
 
-export type Pt = [number, number];
-export type Tone = 'ink' | 'muted' | 'accent' | 'info' | 'success' | 'liquid';
-/** Drawing primitives in figure units, y up. */
-export type Prim =
-  | { t: 'line'; a: Pt; b: Pt; dash?: boolean; tone?: Tone; width?: number }
-  | { t: 'poly'; pts: Pt[]; closed?: boolean; fill?: Tone; tone?: Tone; dash?: boolean }
-  | { t: 'circle'; c: Pt; r: number; fill?: Tone; tone?: Tone }
-  | { t: 'arc'; c: Pt; r: number; a0: number; a1: number; tone?: Tone }
-  | { t: 'mark'; at: Pt; u: Pt; v: Pt; size: number }
-  | { t: 'arrow'; a: Pt; b: Pt; tone?: Tone }
-  | { t: 'text'; at: Pt; s: string; anchor?: 'start' | 'middle' | 'end'; tone?: Tone }
-  | { t: 'dot'; at: Pt; tone?: Tone };
 export interface FigureScene {
   kind: FigureSpec['kind'];
   prims: Prim[];
 }
-
-export class FigureError extends Error {}
 
 const add = (p: Pt, q: Pt): Pt => [p[0] + q[0], p[1] + q[1]];
 const sub = (p: Pt, q: Pt): Pt => [p[0] - q[0], p[1] - q[1]];
@@ -525,6 +504,9 @@ export function buildFigure(
       break;
     case 'scale':
       prims.push(...scalePrims(spec, n, L));
+      break;
+    case 'solid':
+      prims.push(...solidPrims(spec, n, L));
       break;
   }
   return { kind: spec.kind, prims };
