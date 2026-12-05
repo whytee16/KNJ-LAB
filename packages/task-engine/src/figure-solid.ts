@@ -50,6 +50,11 @@ export const solidSchema = z.object({
   n: z.number().int().min(3).max(8).default(4),
   /** Polyhedra: oblique projection (default) or the view from slightly above, as for round bodies. */
   view: z.enum(['oblique', 'front']).optional(),
+  /**
+   * Turn of the base about the vertical axis, degrees (counter-clockwise from above). Helps when a
+   * vertex projects onto an edge, e.g. a regular tetrahedron reads best with turn = −25.
+   */
+  turn: z.number().min(-180).max(180).default(0),
   /** Where the pyramid apex stands: over the centre of the base, over the first vertex, over the circumcentre. */
   apex: z.enum(['center', 'vertex', 'circum']).default('center'),
   /**
@@ -181,6 +186,11 @@ function polyhedron(spec: SolidSpec, n: (v: string | number) => number): Body {
     const b = spec.b === undefined ? undefined : positive(n(spec.b), 'b');
     if (b !== undefined && spec.n > 4) throw new FigureError('b needs n = 3 or 4');
     base = basePolygon(spec.n, a, b);
+  }
+  if (spec.turn) {
+    const t = (spec.turn * Math.PI) / 180;
+    const [c, s] = [Math.cos(t), Math.sin(t)];
+    base = base.map(([x, y]) => [x * c - y * s, x * s + y * c, 0] as V3);
   }
   const k = base.length;
   const h =

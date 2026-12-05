@@ -65,6 +65,14 @@ describe('solid figures', () => {
     expect(texts(ps)).toEqual(expect.arrayContaining(['O', 'M', 'h', 'φ']));
   });
 
+  it('the base can be turned; the turned tetrahedron hides one base edge', () => {
+    const plain = scene({ shape: 'pyramid', n: 3, a: 4, h: 3 });
+    const turned = scene({ shape: 'pyramid', n: 3, a: 4, h: 3, turn: -25 });
+    expect(edges(turned)).toHaveLength(6);
+    expect(edges(turned).filter((l) => l.dash)).toHaveLength(1);
+    expect(edges(turned)[0]!.a).not.toEqual(edges(plain)[0]!.a);
+  });
+
   it('own vertex names are used', () => {
     const ps = scene({
       shape: 'prism',

@@ -3,7 +3,7 @@ E, M, S, H = 'easy', 'medium', 'sufficient', 'hard'
 
 
 def tetra(segs=(), points=None, section=None, edges=None):
-    return sol('pyramid', n=3, a=4, h=3.5, vertices=['A', 'B', 'C', 'D'],
+    return sol('pyramid', n=3, a=4, h=3.5, turn=-25, vertices=['A', 'B', 'C', 'D'],
                segments=[{"from": a, "to": b} for a, b in segs], points=points, section=section, edges=edges)
 
 

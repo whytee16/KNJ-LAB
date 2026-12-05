@@ -9,7 +9,7 @@ def cube(*segs, points=None, section=None):
 
 
 def tetra(*segs, points=None):
-    return sol('pyramid', n=3, a=4, h=3.5, vertices=['A', 'B', 'C', 'D'], segments=[{"from": a, "to": b} for a, b in segs], points=points)
+    return sol('pyramid', n=3, a=4, h=3.5, turn=-25, vertices=['A', 'B', 'C', 'D'], segments=[{"from": a, "to": b} for a, b in segs], points=points)
 
 
 T = []
