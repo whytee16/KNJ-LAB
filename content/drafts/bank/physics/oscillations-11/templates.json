@@ -1,0 +1,1576 @@
+[
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [10, 20, 30, 50]
+        },
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [10, 20, 40, 60]
+        }
+      ],
+      "constraints": [],
+      "answer": "t / n",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "с"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Маятник совершил {{n}} колебаний за {{t}} с. Найдите период.",
+        "hints": [],
+        "solution": "$T = t/N$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [0.1, 0.2, 0.5, 2, 4]
+        }
+      ],
+      "constraints": [],
+      "answer": "1 / t",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "Гц"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Период колебаний {{t}} с. Найдите частоту.",
+        "hints": [],
+        "solution": "$\\nu = 1/T$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "l",
+          "kind": "choice",
+          "values": [0.25, 1, 2.25, 4]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * sqrt(l)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "с"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите период математического маятника длиной {{l}} м. $g = 10$ м/с², Считайте $\\pi^2 \\approx 10$. (т. е. $2\\pi/\\sqrt{g} \\approx 2$).",
+        "hints": [],
+        "solution": "$T = 2\\pi\\sqrt{l/g} \\approx 2\\sqrt l$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [0.1, 0.4, 1]
+        },
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [10, 40, 100]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * 3.14 * sqrt(m / k)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "с"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите период пружинного маятника: масса {{m}} кг, жёсткость {{k}} Н/м. Считайте $\\pi \\approx 3{,}14$.",
+        "hints": [],
+        "solution": "$T = 2\\pi\\sqrt{m/k}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 5, 8]
+        },
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [0.5, 1, 2]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "plot",
+        "x": [0, "2.2 * t"],
+        "y": ["-1.4 * a", "1.4 * a"],
+        "functions": [
+          {
+            "expr": "a * cos(2 * pi * x / t)",
+            "label": "x(t)"
+          }
+        ],
+        "axes": {
+          "x": "t, с",
+          "y": "x, см"
+        }
+      },
+      "answer": "1 / t",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "Гц"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Колебания описываются законом $x = {{a}}\\cos(2\\pi t/{{t}})$ (см), график — на рисунке. Найдите частоту колебаний.",
+        "hints": [],
+        "solution": "$\\nu = 1/T$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "От чего НЕ зависит период математического маятника (малые колебания)?",
+        "hints": [],
+        "solution": "$T = 2\\pi\\sqrt{l/g}$.",
+        "options": [
+          "От массы груза",
+          "От длины нити",
+          "От ускорения свободного падения",
+          "От места на Земле"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Какие колебания называют гармоническими?",
+        "hints": [],
+        "solution": "$x = A\\cos(\\omega t + \\varphi_0)$.",
+        "options": [
+          "Происходящие по закону синуса или косинуса",
+          "Любые затухающие",
+          "Происходящие с переменным периодом",
+          "Только колебания маятника"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Что происходит при резонансе?",
+        "hints": [],
+        "solution": "Частота внешней силы совпадает с собственной.",
+        "options": [
+          "Резко растёт амплитуда вынужденных колебаний",
+          "Колебания прекращаются",
+          "Период уменьшается вдвое",
+          "Масса растёт"
+        ]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Наибольшее отклонение тела от положения равновесия называют ___ колебаний.",
+        "hints": [],
+        "solution": "Обозначение $A$.",
+        "accepted": ["амплитудой", "амплитуда"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "easy",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие между величиной и единицей.",
+        "hints": [],
+        "solution": "Единицы колебаний.",
+        "options": ["Период", "Частота", "Циклическая частота", "Амплитуда смещения"],
+        "matches": ["с", "Гц", "рад/с", "м"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Груз на пружине колеблется без трения. Выберите верные утверждения.",
+        "hints": [],
+        "solution": "Свойства гармонических колебаний.",
+        "options": [
+          "В положении равновесия скорость максимальна",
+          "В крайних точках ускорение максимально",
+          "Полная механическая энергия сохраняется",
+          "В положении равновесия ускорение максимально",
+          "Период зависит от амплитуды"
+        ]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "w",
+          "kind": "choice",
+          "values": [3.14, 6.28, 10, 31.4]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * 3.14 / w",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "с"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Циклическая частота {{w}} рад/с. Найдите период. Считайте $\\pi \\approx 3{,}14$.",
+        "hints": [],
+        "solution": "$T = 2\\pi/\\omega$."
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "easy",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию период математического маятника с длиной нити:",
+        "hints": [],
+        "solution": "$T \\sim \\sqrt l$: 1, 2, 3, 4 с.",
+        "options": ["0,25 м", "1 м", "2,25 м", "4 м"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Колебания, амплитуда которых уменьшается со временем из-за трения, называют ___.",
+        "hints": [],
+        "solution": "Энергия уходит во внутреннюю.",
+        "accepted": ["затухающими", "затухающие"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "nu",
+          "kind": "choice",
+          "values": [2, 5, 10, 50]
+        },
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [2, 10, 30]
+        }
+      ],
+      "constraints": [],
+      "answer": "nu * t",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Частота колебаний {{nu}} Гц. Сколько колебаний совершится за {{t}} с?",
+        "hints": [],
+        "solution": "$N = \\nu t$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 4, 5]
+        },
+        {
+          "name": "w",
+          "kind": "choice",
+          "values": [2, 5, 10, 20]
+        }
+      ],
+      "constraints": [],
+      "answer": "a * w",
+      "tolerance": {},
+      "unit": "см/с"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Тело колеблется по закону $x = {{a}}\\cos({{w}}t)$ (см). Найдите максимальную скорость (см/с).",
+        "hints": [],
+        "solution": "$v_{max} = A\\omega$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 4, 5]
+        },
+        {
+          "name": "w",
+          "kind": "choice",
+          "values": [2, 5, 10, 20]
+        }
+      ],
+      "constraints": [],
+      "answer": "a / 100 * w^2",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "м/с²"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Тело колеблется по закону $x = {{a}}\\cos({{w}}t)$ (см). Найдите максимальное ускорение (м/с²).",
+        "hints": [],
+        "solution": "$a_{max} = A\\omega^2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [1, 2, 3, 4]
+        }
+      ],
+      "constraints": [],
+      "answer": "t^2 / 4",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "м"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Какой должна быть длина математического маятника, чтобы его период был {{t}} с? $g = 10$ м/с², Считайте $\\pi^2 \\approx 10$..",
+        "hints": [],
+        "solution": "$l = \\dfrac{gT^2}{4\\pi^2}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [0.1, 0.2, 0.5, 1]
+        },
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [0.5, 1, 2]
+        }
+      ],
+      "constraints": [],
+      "answer": "4 * 10 * m / t^2",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "Н/м"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Груз массой {{m}} кг на пружине колеблется с периодом {{t}} с. Найдите жёсткость. Считайте $\\pi^2 \\approx 10$..",
+        "hints": [],
+        "solution": "$k = \\dfrac{4\\pi^2m}{T^2}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 4, 5]
+        },
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [0.5, 1, 2]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "plot",
+        "x": [0, "2.2 * t"],
+        "y": ["-1.4 * a", "1.4 * a"],
+        "functions": [
+          {
+            "expr": "a * cos(2 * pi * x / t)",
+            "label": "x(t)"
+          }
+        ],
+        "axes": {
+          "x": "t, с",
+          "y": "x, см"
+        }
+      },
+      "answer": "2 * 3.14 * a / t",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "см/с"
+    },
+    "texts": {
+      "ru": {
+        "statement": "По графику $x(t)$ (см. рисунок) с амплитудой {{a}} см и периодом {{t}} с найдите максимальную скорость (см/с). Считайте $\\pi \\approx 3{,}14$.",
+        "hints": [],
+        "solution": "$v_{max} = A\\omega = \\dfrac{2\\pi A}{T}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [20, 50, 100, 200]
+        },
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 5, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "k * (a / 100)^2 / 2 * 1000",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "мДж"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Энергия колебаний пружинного маятника жёсткостью {{k}} Н/м с амплитудой {{a}} см. Ответ в мДж.",
+        "hints": [],
+        "solution": "$W = \\dfrac{kA^2}{2}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [4, 9, 16, 2]
+        }
+      ],
+      "constraints": [],
+      "answer": "sqrt(k)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Во сколько раз изменится период пружинного маятника, если массу груза увеличить в {{k}} раз?",
+        "hints": [],
+        "solution": "$T \\sim \\sqrt m$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Как изменится период математического маятника на Луне ($g$ в 6 раз меньше)?",
+        "hints": [],
+        "solution": "$T \\sim 1/\\sqrt g$.",
+        "options": [
+          "Увеличится в $\\sqrt6$ раз",
+          "Уменьшится в $\\sqrt6$ раз",
+          "Увеличится в 6 раз",
+          "Не изменится"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Как изменится период пружинного маятника на Луне?",
+        "hints": [],
+        "solution": "$T = 2\\pi\\sqrt{m/k}$ не зависит от $g$.",
+        "options": [
+          "Не изменится",
+          "Увеличится в $\\sqrt6$ раз",
+          "Уменьшится",
+          "Увеличится в 6 раз"
+        ]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Тело колеблется по закону $x = 0{,}1\\cos(4t)$ (м). Выберите верные утверждения.",
+        "hints": [],
+        "solution": "$a_{max} = A\\omega^2 = 1{,}6$ м/с².",
+        "options": [
+          "Амплитуда 0,1 м",
+          "Циклическая частота 4 рад/с",
+          "Максимальная скорость 0,4 м/с",
+          "Период 4 с",
+          "Максимальное ускорение 0,4 м/с²"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "medium",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Колебания $x = 0{,}05\\cos(10t)$ (м). Установите соответствие.",
+        "hints": [],
+        "solution": "$v_{max} = A\\omega$, $a_{max} = A\\omega^2$.",
+        "options": [
+          "Амплитуда",
+          "Циклическая частота",
+          "Максимальная скорость",
+          "Максимальное ускорение"
+        ],
+        "matches": ["0,05 м", "10 рад/с", "0,5 м/с", "5 м/с²"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "medium",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию период пружинного маятника ($k = 40$ Н/м) с массой груза:",
+        "hints": [],
+        "solution": "$T \\sim \\sqrt m$.",
+        "options": ["0,1 кг", "0,4 кг", "0,9 кг", "1,6 кг"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "medium",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Колебания под действием периодической внешней силы называют ___.",
+        "hints": [],
+        "solution": "Их частота равна частоте силы.",
+        "accepted": ["вынужденными", "вынужденные"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [0.4, 1, 2, 4]
+        }
+      ],
+      "constraints": [],
+      "answer": "t / 4",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "с"
+    },
+    "texts": {
+      "ru": {
+        "statement": "За какое время после прохождения положения равновесия тело впервые окажется в крайней точке, если период {{t}} с?",
+        "hints": [],
+        "solution": "Четверть периода."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "medium",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "2 * pi * a / t",
+      "variables": ["a", "t"],
+      "range": [1, 10]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите максимальную скорость тела, колеблющегося с амплитудой $a$ и периодом $t$.",
+        "hints": [],
+        "solution": "$v_{max} = 2\\pi A/T$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "l",
+          "kind": "choice",
+          "values": [0.5, 1, 2]
+        },
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * 3.14 * sqrt(l / (10 + a))",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "с"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Математический маятник длиной {{l}} м в лифте, движущемся с ускорением {{a}} м/с² вверх. Найдите период. $g = 10$ м/с², Считайте $\\pi \\approx 3{,}14$.",
+        "hints": [],
+        "solution": "$g_{эф} = g + a$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [1, 2.5, 4, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * 3.14 * sqrt(x / 100 / 10)",
+      "tolerance": {},
+      "decimals": 3,
+      "unit": "с"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Груз на пружине растягивает её в равновесии на {{x}} см. Найдите период вертикальных колебаний. $g = 10$ м/с², Считайте $\\pi \\approx 3{,}14$.",
+        "hints": [],
+        "solution": "$mg = kx_0$ ⇒ $T = 2\\pi\\sqrt{x_0/g}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [40, 100]
+        },
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [0.1, 0.4]
+        },
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [5, 10]
+        },
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [3, 4]
+        }
+      ],
+      "constraints": ["x < a"],
+      "answer": "sqrt(k / m) * sqrt(a^2 - x^2)",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "см/с"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Пружинный маятник: $k = {{k}}$ Н/м, $m = {{m}}$ кг, амплитуда {{a}} см. Найдите скорость груза в момент, когда смещение {{x}} см (см/с).",
+        "hints": [],
+        "solution": "Энергия: $\\dfrac{mv^2}{2} = \\dfrac{k(A^2 - x^2)}{2}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [50, 100, 200]
+        },
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [0.2, 0.5, 1]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * 3.14 * sqrt(m / (k / 2))",
+      "tolerance": {},
+      "decimals": 3,
+      "unit": "с"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Две пружины жёсткостью {{k}} Н/м каждая соединены последовательно, на них груз {{m}} кг. Найдите период. Считайте $\\pi \\approx 3{,}14$.",
+        "hints": [],
+        "solution": "Последовательно $k_{общ} = k/2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n1",
+          "kind": "choice",
+          "values": [20, 30]
+        },
+        {
+          "name": "n2",
+          "kind": "choice",
+          "values": [10, 15, 40]
+        },
+        {
+          "name": "l",
+          "kind": "choice",
+          "values": [0.5, 1]
+        }
+      ],
+      "constraints": [],
+      "answer": "l * (n1 / n2)^2",
+      "tolerance": {},
+      "decimals": 3,
+      "unit": "м"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Два маятника: за одно время первый совершил {{n1}} колебаний, второй {{n2}}. Длина первого {{l}} м. Найдите длину второго.",
+        "hints": [],
+        "solution": "$T \\sim \\sqrt l$, $T \\sim 1/N$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "1 / 6",
+      "tolerance": {},
+      "decimals": 3
+    },
+    "texts": {
+      "ru": {
+        "statement": "В какой момент (в долях периода) после прохождения крайней точки смещение станет равно половине амплитуды? Ответ: $t/T$.",
+        "hints": [],
+        "solution": "$\\cos(2\\pi t/T) = 1/2$, $2\\pi t/T = \\pi/3$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Как меняется кинетическая энергия при гармонических колебаниях с периодом $T$?",
+        "hints": [],
+        "solution": "$E_к \\sim \\sin^2\\omega t$.",
+        "options": [
+          "Периодически с периодом $T/2$",
+          "С периодом $T$",
+          "С периодом $2T$",
+          "Не меняется"
+        ]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Маятник часов отстаёт. Что поможет исправить ход?",
+        "hints": [],
+        "solution": "Нужно уменьшить $T = 2\\pi\\sqrt{l/g}$.",
+        "options": [
+          "Укоротить маятник",
+          "Перенести часы ближе к полюсу (больше $g$)",
+          "Поднять грузик маятника выше по стержню",
+          "Удлинить маятник",
+          "Утяжелить груз, не меняя длины"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Груз $m = 0{,}1$ кг на пружине $k = 10$ Н/м, амплитуда 0,1 м. Установите соответствие.",
+        "hints": [],
+        "solution": "$\\omega = \\sqrt{k/m}$.",
+        "options": [
+          "Циклическая частота",
+          "Максимальная скорость",
+          "Полная энергия",
+          "Максимальная сила упругости"
+        ],
+        "matches": ["10 рад/с", "1 м/с", "0,05 Дж", "1 Н"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Маятник 1 м в лифте ($g = 10$ м/с²). Расположите по возрастанию период:",
+        "hints": [],
+        "solution": "$g_{эф}$: 15, 10, 8, 5.",
+        "options": [
+          "Ускорение 5 м/с² вверх",
+          "Покой",
+          "Ускорение 2 м/с² вниз",
+          "Ускорение 5 м/с² вниз"
+        ]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Фаза колебаний — величина под знаком синуса или косинуса, она определяет ___ колеблющегося тела в данный момент.",
+        "hints": [],
+        "solution": "$\\varphi = \\omega t + \\varphi_0$.",
+        "accepted": ["состояние", "положение"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [0.5, 0.8, 1]
+        },
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [1, 1.5]
+        }
+      ],
+      "constraints": [],
+      "answer": "v * t",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "м"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Ведро с водой несут на коромысле; собственный период колебаний ведра {{t}} с. При какой длине шага (м) вода сильнее всего расплёскивается, если скорость {{v}} м/с?",
+        "hints": [],
+        "solution": "Резонанс: время шага равно собственному периоду."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 5]
+        },
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [0.5, 2]
+        },
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [3, 5, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "4 * a * n",
+      "tolerance": {},
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Тело колеблется с амплитудой {{a}} см и периодом {{t}} с. Какой путь (см) оно пройдёт за {{n}} полных колебаний?",
+        "hints": [],
+        "solution": "За период путь $4A$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "am",
+          "kind": "choice",
+          "values": [2, 5, 10]
+        },
+        {
+          "name": "vm",
+          "kind": "choice",
+          "values": [0.5, 1]
+        }
+      ],
+      "constraints": [],
+      "answer": "vm^2 / am * 100",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Ускорение колеблющегося тела в крайней точке {{am}} м/с², максимальная скорость {{vm}} м/с. Найдите амплитуду (см).",
+        "hints": [],
+        "solution": "$v = A\\omega$, $a = A\\omega^2$ ⇒ $A = v^2/a$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "2 * pi * sqrt(l / (10 + a))",
+      "variables": ["l", "a"],
+      "range": [1, 10]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите период математического маятника длиной $l$ в лифте с ускорением $a$ вверх ($g = 10$).",
+        "hints": [],
+        "solution": "$g_{эф} = g + a$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "l",
+          "kind": "choice",
+          "values": [0.4, 1, 2.5]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * 3.14 * sqrt(l / 10) / 4",
+      "tolerance": {},
+      "decimals": 3,
+      "unit": "с"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Шарик на нити длиной {{l}} м отклонили на малый угол и отпустили. Через какое минимальное время его скорость будет максимальной? $g = 10$ м/с², Считайте $\\pi \\approx 3{,}14$.",
+        "hints": [],
+        "solution": "Через четверть периода — в положении равновесия."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [5, 10]
+        },
+        {
+          "name": "mb",
+          "kind": "choice",
+          "values": [0.5, 1]
+        },
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [100, 400]
+        },
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [200, 400]
+        }
+      ],
+      "constraints": [],
+      "answer": "(m / 1000 * v / (m / 1000 + mb)) * sqrt((m / 1000 + mb) / k) * 100",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Пуля массой {{m}} г застревает в бруске массой {{mb}} кг на пружине жёсткостью {{k}} Н/м (горизонтально, без трения). Скорость пули {{v}} м/с. Найдите амплитуду колебаний (см).",
+        "hints": [],
+        "solution": "Скорость после удара $u$, $A = u/\\omega$, $\\omega = \\sqrt{k/(m + M)}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [20, 50, 100]
+        },
+        {
+          "name": "s",
+          "kind": "choice",
+          "values": [0.5, 1, 2]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * 3.14 * sqrt(m / 1000 / (1000 * 10 * s * 1e-4))",
+      "tolerance": {},
+      "decimals": 3,
+      "unit": "с"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Ареометр массой {{m}} г с трубкой сечением {{s}} см² плавает в воде. Найдите период малых вертикальных колебаний. $g = 10$ м/с², $\\rho = 1000$ кг/м³, Считайте $\\pi \\approx 3{,}14$.",
+        "hints": [],
+        "solution": "Возвращающая сила $\\rho gSx$ — «жёсткость» $k = \\rho gS$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "l",
+          "kind": "choice",
+          "values": [20, 40, 80]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * 3.14 * sqrt(l / 100 / (2 * 10))",
+      "tolerance": {},
+      "decimals": 3,
+      "unit": "с"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Жидкость в U-образной трубке, длина всего столба {{l}} см. Найдите период колебаний уровня. $g = 10$ м/с², Считайте $\\pi \\approx 3{,}14$.",
+        "hints": [],
+        "solution": "Масса $\\rho Sl$, возвращающая сила $2\\rho gSx$: $T = 2\\pi\\sqrt{l/(2g)}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "l",
+          "kind": "choice",
+          "values": [0.4, 1, 1.6, 2.5]
+        }
+      ],
+      "constraints": [],
+      "answer": "sqrt(2 * 10 * l * 0.5)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "м/с"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Математический маятник длиной {{l}} м отклонили на угол 60° и отпустили. Найдите скорость в нижней точке. $g = 10$ м/с².",
+        "hints": [],
+        "solution": "$h = l(1 - \\cos 60°) = l/2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "l",
+          "kind": "choice",
+          "values": [0.5, 1]
+        },
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [5, 10, 15]
+        }
+      ],
+      "constraints": [],
+      "answer": "l * 1000 * (1 - (1 - d / 1440)^2)",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "мм"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Маятник часов длиной {{l}} м. На сколько миллиметров нужно укоротить его, чтобы часы, отстающие на {{d}} мин в сутки, шли точно? Сутки — 1440 мин.",
+        "hints": [],
+        "solution": "Период надо уменьшить в $1 - \\Delta/1440$ раз, длину — в квадрат этого."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "phi",
+          "kind": "choice",
+          "values": [45, 90, 120, 180]
+        }
+      ],
+      "constraints": [],
+      "answer": "phi / 360",
+      "tolerance": {},
+      "decimals": 3
+    },
+    "texts": {
+      "ru": {
+        "statement": "Две частицы колеблются с одинаковой частотой; разность фаз {{phi}}°. Через какую долю периода вторая повторит положение первой?",
+        "hints": [],
+        "solution": "Сдвиг по фазе $\\Delta\\varphi = 2\\pi\\Delta t/T$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Как изменится период колебаний груза на пружине, если пружину разрезать пополам и подвесить груз к одной половине?",
+        "hints": [],
+        "solution": "Жёсткость половины $2k$.",
+        "options": [
+          "Уменьшится в $\\sqrt2$ раз",
+          "Увеличится в $\\sqrt2$ раз",
+          "Уменьшится вдвое",
+          "Не изменится"
+        ]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения о резонансе.",
+        "hints": [],
+        "solution": "Резонансная кривая.",
+        "options": [
+          "Амплитуда максимальна при совпадении частот",
+          "Чем меньше трение, тем острее резонанс",
+          "Резонанс может разрушить мост",
+          "При резонансе частота вынужденных колебаний равна нулю",
+          "Резонанс невозможен в механике"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "hard",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Груз на пружине: $x = A\\cos\\omega t$. Установите соответствие: момент → величина, равная нулю.",
+        "hints": [],
+        "solution": "Фазы гармонического колебания.",
+        "options": ["$t = 0$", "$t = T/4$", "$t = T/2$", "$t = 3T/4$"],
+        "matches": [
+          "Скорость (в крайней точке справа)",
+          "Смещение (равновесие, движение влево)",
+          "Скорость (в крайней точке слева)",
+          "Ускорение (равновесие, движение вправо)"
+        ]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "hard",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию период колебаний груза массой $m$ на системе пружин жёсткостью $k$:",
+        "hints": [],
+        "solution": "$k_{общ}$: $2k$, $k$, $k/2$, $k/3$.",
+        "options": ["Две параллельно", "Одна", "Две последовательно", "Три последовательно"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "hard",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Если сила, возвращающая тело к равновесию, пропорциональна смещению, колебания будут ___.",
+        "hints": [],
+        "solution": "$ma = -kx$.",
+        "accepted": ["гармоническими", "гармонические"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 5, 10]
+        },
+        {
+          "name": "w",
+          "kind": "choice",
+          "values": [10, 50, 100]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * w / 1000 / (a / 100)^2",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "Н/м"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Груз на пружине совершает колебания с амплитудой {{a}} см и полной энергией {{w}} мДж. Найдите жёсткость пружины.",
+        "hints": [],
+        "solution": "$W = kA^2/2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [0.1, 0.5, 1]
+        },
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 5]
+        },
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [0.5, 1, 2]
+        }
+      ],
+      "constraints": [],
+      "answer": "m * 4 * 10 / t^2 * (a / 100)^2 / 2 * 1000",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "мДж"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Пружинный маятник массой {{m}} кг колеблется с амплитудой {{a}} см и периодом {{t}} с. Найдите полную энергию (мДж). Считайте $\\pi^2 \\approx 10$.",
+        "hints": [],
+        "solution": "$k = 4\\pi^2m/T^2$, $W = kA^2/2$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "hard",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "v^2 / a",
+      "variables": ["v", "a"],
+      "range": [1, 10]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите амплитуду колебаний через максимальную скорость $v$ и максимальное ускорение $a$.",
+        "hints": [],
+        "solution": "$A = v_{max}^2/a_{max}$."
+      }
+    }
+  }
+]

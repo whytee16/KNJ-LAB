@@ -1,0 +1,1663 @@
+[
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "im",
+          "kind": "choice",
+          "values": [1.41, 2.82, 5, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "im / 1.41",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "А"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Амплитуда переменного тока {{im}} А. Найдите действующее значение силы тока. Считайте $\\sqrt2 \\approx 1{,}41$.",
+        "hints": [],
+        "solution": "$I = I_m/\\sqrt2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [12, 36, 127, 220]
+        }
+      ],
+      "constraints": [],
+      "answer": "u * 1.41",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "В"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Действующее напряжение в сети {{u}} В. Найдите амплитуду напряжения. Считайте $\\sqrt2 \\approx 1{,}41$.",
+        "hints": [],
+        "solution": "$U_m = U\\sqrt2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n1",
+          "kind": "choice",
+          "values": [500, 1000, 2000]
+        },
+        {
+          "name": "n2",
+          "kind": "choice",
+          "values": [50, 100, 250]
+        },
+        {
+          "name": "u1",
+          "kind": "choice",
+          "values": [220, 110]
+        }
+      ],
+      "constraints": [],
+      "answer": "u1 * n2 / n1",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "В"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Трансформатор: в первичной обмотке {{n1}} витков, во вторичной {{n2}}. Напряжение на входе {{u1}} В. Найдите напряжение на выходе.",
+        "hints": [],
+        "solution": "$\\dfrac{U_1}{U_2} = \\dfrac{N_1}{N_2}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "nu",
+          "kind": "choice",
+          "values": [50, 100, 200, 500]
+        }
+      ],
+      "constraints": [],
+      "answer": "1000 / nu",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "мс"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Частота переменного тока {{nu}} Гц. Найдите период (мс).",
+        "hints": [],
+        "solution": "$T = 1/\\nu$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "l",
+          "kind": "choice",
+          "values": [10, 40, 100]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [1, 4, 10, 25]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * 3.14 * sqrt(l * 1e-3 * c * 1e-6) * 1000",
+      "tolerance": {},
+      "decimals": 3,
+      "unit": "мс"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите период свободных колебаний в контуре: $L = {{l}}$ мГн, $C = {{c}}$ мкФ. Ответ в мс. Считайте $\\pi \\approx 3{,}14$.",
+        "hints": [],
+        "solution": "Формула Томсона $T = 2\\pi\\sqrt{LC}$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Какой прибор повышает или понижает переменное напряжение?",
+        "hints": [],
+        "solution": "Работает на электромагнитной индукции.",
+        "options": ["Трансформатор", "Конденсатор", "Реостат", "Амперметр"]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Какую частоту имеет переменный ток в промышленной сети Казахстана?",
+        "hints": [],
+        "solution": "Стандартная частота сети — 50 Гц.",
+        "options": ["50 Гц", "60 Гц", "100 Гц", "220 Гц"]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Почему трансформатор не работает на постоянном токе?",
+        "hints": [],
+        "solution": "Нужна переменная составляющая потока.",
+        "options": [
+          "Магнитный поток не меняется — нет ЭДС индукции во вторичной обмотке",
+          "Постоянный ток слишком слабый",
+          "Сердечник размагничивается",
+          "Обмотки перегреваются мгновенно"
+        ]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Колебательный контур состоит из катушки и ___.",
+        "hints": [],
+        "solution": "LC-контур.",
+        "accepted": ["конденсатора", "конденсатор"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "easy",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие между величиной и формулой.",
+        "hints": [],
+        "solution": "Основные формулы темы.",
+        "options": [
+          "Период контура",
+          "Действующее значение тока",
+          "Индуктивное сопротивление",
+          "Ёмкостное сопротивление"
+        ],
+        "matches": ["$2\\pi\\sqrt{LC}$", "$I_m/\\sqrt2$", "$\\omega L$", "$1/(\\omega C)$"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения об идеальном колебательном контуре.",
+        "hints": [],
+        "solution": "Аналогия с пружинным маятником.",
+        "options": [
+          "Энергия переходит из электрического поля в магнитное и обратно",
+          "Полная энергия сохраняется",
+          "Когда заряд конденсатора максимален, ток равен нулю",
+          "Период не зависит от ёмкости",
+          "Когда ток максимален, заряд тоже максимален"
+        ]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "im",
+          "kind": "choice",
+          "values": [2, 3, 5]
+        },
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [10, 20, 40]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "plot",
+        "x": [0, "2.2 * p"],
+        "y": ["-1.4 * im", "1.4 * im"],
+        "functions": [
+          {
+            "expr": "im * sin(2 * pi * x / p)",
+            "label": "i(t)"
+          }
+        ],
+        "axes": {
+          "x": "t, мс",
+          "y": "i, А"
+        }
+      },
+      "answer": "1000 / p",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "Гц"
+    },
+    "texts": {
+      "ru": {
+        "statement": "По графику (см. рисунок) ток меняется по закону $i = {{im}}\\sin(2\\pi t/{{p}})$, $t$ в мс. Найдите частоту тока (Гц).",
+        "hints": [],
+        "solution": "$\\nu = 1/T$, $T$ — в секундах."
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "easy",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию периода колебаний контуры с катушкой 10 мГн и ёмкостью:",
+        "hints": [],
+        "solution": "$T \\sim \\sqrt C$.",
+        "options": ["1 мкФ", "4 мкФ", "9 мкФ", "25 мкФ"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Трансформатор, у которого напряжение на выходе меньше, чем на входе, называют ___.",
+        "hints": [],
+        "solution": "$k > 1$.",
+        "accepted": ["понижающим", "понижающий"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 5, 10, 20]
+        },
+        {
+          "name": "u1",
+          "kind": "choice",
+          "values": [220, 380, 1000]
+        }
+      ],
+      "constraints": [],
+      "answer": "u1 / k",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "В"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Коэффициент трансформации {{k}}, напряжение на первичной обмотке {{u1}} В. Найдите напряжение на вторичной.",
+        "hints": [],
+        "solution": "$k = U_1/U_2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "l",
+          "kind": "choice",
+          "values": [10, 50, 100, 200]
+        },
+        {
+          "name": "nu",
+          "kind": "choice",
+          "values": [50, 100, 500]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * 3.14 * nu * l / 1000",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "Ом"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите индуктивное сопротивление катушки {{l}} мГн при частоте {{nu}} Гц. Считайте $\\pi \\approx 3{,}14$.",
+        "hints": [],
+        "solution": "$X_L = 2\\pi\\nu L$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [1, 10, 20, 50]
+        },
+        {
+          "name": "nu",
+          "kind": "choice",
+          "values": [50, 100, 500]
+        }
+      ],
+      "constraints": [],
+      "answer": "1 / (2 * 3.14 * nu * c * 1e-6)",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "Ом"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите ёмкостное сопротивление конденсатора {{c}} мкФ при частоте {{nu}} Гц. Считайте $\\pi \\approx 3{,}14$.",
+        "hints": [],
+        "solution": "$X_C = \\dfrac{1}{2\\pi\\nu C}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [1, 10, 20, 50]
+        },
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [10, 50, 100]
+        }
+      ],
+      "constraints": [],
+      "answer": "c * u^2 / 2 / 1000",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "мДж"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Конденсатор ёмкостью {{c}} мкФ заряжен до {{u}} В и подключён к катушке. Найдите максимальную энергию магнитного поля катушки (мДж).",
+        "hints": [],
+        "solution": "Вся энергия $CU^2/2$ переходит в катушку."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [1, 4, 10]
+        },
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [10, 20, 50]
+        },
+        {
+          "name": "l",
+          "kind": "choice",
+          "values": [10, 40, 100]
+        }
+      ],
+      "constraints": [],
+      "answer": "u * sqrt(c * 1e-6 / (l * 1e-3))",
+      "tolerance": {},
+      "decimals": 3,
+      "unit": "А"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Контур: $C = {{c}}$ мкФ, максимальное напряжение {{u}} В, $L = {{l}}$ мГн. Найдите максимальную силу тока.",
+        "hints": [],
+        "solution": "$\\dfrac{CU_m^2}{2} = \\dfrac{LI_m^2}{2}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "im",
+          "kind": "choice",
+          "values": [2, 3, 5]
+        },
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [10, 20, 40]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "plot",
+        "x": [0, "2.2 * p"],
+        "y": ["-1.4 * im", "1.4 * im"],
+        "functions": [
+          {
+            "expr": "im * sin(2 * pi * x / p)",
+            "label": "i(t)"
+          }
+        ],
+        "axes": {
+          "x": "t, мс",
+          "y": "i, А"
+        }
+      },
+      "answer": "im / 1.41",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "А"
+    },
+    "texts": {
+      "ru": {
+        "statement": "По графику (см. рисунок) амплитуда тока {{im}} А. Найдите действующее значение тока. Считайте $\\sqrt2 \\approx 1{,}41$.",
+        "hints": [],
+        "solution": "$I = I_m/\\sqrt2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [10, 20, 50, 100]
+        },
+        {
+          "name": "im",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        }
+      ],
+      "constraints": [],
+      "answer": "im^2 * r / 2",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "Вт"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Через резистор {{r}} Ом течёт переменный ток с амплитудой {{im}} А. Найдите среднюю мощность.",
+        "hints": [],
+        "solution": "$P = I^2R = \\dfrac{I_m^2R}{2}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [4, 9, 16, 25]
+        }
+      ],
+      "constraints": [],
+      "answer": "sqrt(k)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Во сколько раз изменится период колебаний в контуре, если ёмкость увеличить в {{k}} раз?",
+        "hints": [],
+        "solution": "$T \\sim \\sqrt C$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Как изменится индуктивное сопротивление катушки при увеличении частоты тока вдвое?",
+        "hints": [],
+        "solution": "$X_L = \\omega L$.",
+        "options": ["Увеличится вдвое", "Уменьшится вдвое", "Не изменится", "Увеличится в 4 раза"]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Как изменится ёмкостное сопротивление при увеличении частоты тока вдвое?",
+        "hints": [],
+        "solution": "$X_C = 1/(\\omega C)$.",
+        "options": ["Уменьшится вдвое", "Увеличится вдвое", "Не изменится", "Уменьшится в 4 раза"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Напряжение в сети меняется по закону $u = 311\\cos(100\\pi t)$ (В). Выберите верные утверждения.",
+        "hints": [],
+        "solution": "$\\omega = 100\\pi$, $\\nu = 50$ Гц.",
+        "options": [
+          "Амплитуда напряжения 311 В",
+          "Частота 50 Гц",
+          "Действующее напряжение около 220 В",
+          "Период 0,1 с",
+          "Циклическая частота 50 рад/с"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "medium",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Ток $i = 4\\sin(200\\pi t)$ (А). Установите соответствие.",
+        "hints": [],
+        "solution": "Чтение уравнения колебаний.",
+        "options": ["Амплитуда тока", "Циклическая частота", "Частота", "Период"],
+        "matches": ["4 А", "$200\\pi$ рад/с", "100 Гц", "0,01 с"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "medium",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию ёмкостное сопротивление конденсатора 10 мкФ при частоте:",
+        "hints": [],
+        "solution": "$X_C \\sim 1/\\nu$.",
+        "options": ["1000 Гц", "500 Гц", "100 Гц", "50 Гц"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "medium",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Значение силы переменного тока, равное силе постоянного тока с тем же тепловым действием, называют ___.",
+        "hints": [],
+        "solution": "$I = I_m/\\sqrt2$.",
+        "accepted": ["действующим", "действующее", "эффективным"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "nu",
+          "kind": "choice",
+          "values": [1, 5, 10]
+        },
+        {
+          "name": "l",
+          "kind": "choice",
+          "values": [1, 10, 25]
+        }
+      ],
+      "constraints": [],
+      "answer": "1 / (4 * 10 * (nu * 1000)^2 * l * 1e-3) * 1e9",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "нФ"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Контур настроен на частоту {{nu}} кГц, индуктивность {{l}} мГн. Найдите ёмкость (нФ). Считайте $\\pi^2 \\approx 10$.",
+        "hints": [],
+        "solution": "$C = \\dfrac{1}{4\\pi^2\\nu^2L}$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "medium",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "q / sqrt(l * c)",
+      "variables": ["q", "l", "c"],
+      "range": [1, 10]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите максимальную силу тока в контуре через максимальный заряд $q$, индуктивность $l$ и ёмкость $c$.",
+        "hints": [],
+        "solution": "$I_m = q_m\\omega = q_m/\\sqrt{LC}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "u1",
+          "kind": "choice",
+          "values": [220, 380]
+        },
+        {
+          "name": "u2",
+          "kind": "choice",
+          "values": [12, 36, 110]
+        },
+        {
+          "name": "i2",
+          "kind": "choice",
+          "values": [2, 5, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "u2 * i2 / u1",
+      "tolerance": {},
+      "decimals": 3,
+      "unit": "А"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Трансформатор понижает напряжение с {{u1}} В до {{u2}} В; ток во вторичной обмотке {{i2}} А. Найдите ток в первичной (КПД 100 %).",
+        "hints": [],
+        "solution": "$U_1I_1 = U_2I_2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "u1",
+          "kind": "choice",
+          "values": [220]
+        },
+        {
+          "name": "i1",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "u2",
+          "kind": "choice",
+          "values": [12, 24]
+        },
+        {
+          "name": "i2",
+          "kind": "choice",
+          "values": [15, 16]
+        }
+      ],
+      "constraints": ["u2 * i2 < u1 * i1"],
+      "answer": "u2 * i2 / (u1 * i1) * 100",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "%"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Трансформатор: $U_1 = {{u1}}$ В, $I_1 = {{i1}}$ А, $U_2 = {{u2}}$ В, $I_2 = {{i2}}$ А. Найдите КПД (%).",
+        "hints": [],
+        "solution": "$\\eta = \\dfrac{U_2I_2}{U_1I_1}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "qm",
+          "kind": "choice",
+          "values": [10, 20, 50]
+        },
+        {
+          "name": "w",
+          "kind": "choice",
+          "values": [100, 500, 1000, 2000]
+        }
+      ],
+      "constraints": [],
+      "answer": "qm * w / 1000",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "мА"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Заряд конденсатора в контуре меняется по закону $q = {{qm}}\\cos({{w}}t)$ (мкКл). Найдите амплитуду силы тока (мА).",
+        "hints": [],
+        "solution": "$I_m = q_m\\omega$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "l",
+          "kind": "choice",
+          "values": [10, 40, 100]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [1, 4, 10]
+        },
+        {
+          "name": "im",
+          "kind": "choice",
+          "values": [10, 50, 100]
+        }
+      ],
+      "constraints": [],
+      "answer": "im / 1000 * sqrt(l * 1e-3 / (c * 1e-6))",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "В"
+    },
+    "texts": {
+      "ru": {
+        "statement": "В контуре $L = {{l}}$ мГн, $C = {{c}}$ мкФ, максимальный ток {{im}} мА. Найдите максимальное напряжение на конденсаторе.",
+        "hints": [],
+        "solution": "$U_m = I_m\\sqrt{L/C}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [100, 500, 1000]
+        },
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [10, 35, 110]
+        },
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [5, 10, 20]
+        }
+      ],
+      "constraints": [],
+      "answer": "(p / u)^2 * r / 1000",
+      "tolerance": {},
+      "decimals": 3,
+      "unit": "кВт"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Линия передаёт мощность {{p}} кВт при напряжении {{u}} кВ; сопротивление линии {{r}} Ом. Найдите потери мощности в линии (кВт).",
+        "hints": [],
+        "solution": "$I = P/U$, $\\Delta P = I^2R$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 5, 10, 20]
+        }
+      ],
+      "constraints": [],
+      "answer": "k^2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Во сколько раз уменьшатся потери в линии, если напряжение передачи увеличить в {{k}} раз (передаваемая мощность та же)?",
+        "hints": [],
+        "solution": "$\\Delta P = \\dfrac{P^2R}{U^2}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "l",
+          "kind": "choice",
+          "values": [10, 40, 100]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [1, 4, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "1 / (2 * 3.14 * sqrt(l * 1e-3 * c * 1e-6))",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "Гц"
+    },
+    "texts": {
+      "ru": {
+        "statement": "В контуре $L = {{l}}$ мГн, $C = {{c}}$ мкФ. При какой частоте (Гц) наступит резонанс? Считайте $\\pi \\approx 3{,}14$.",
+        "hints": [],
+        "solution": "$\\nu_0 = \\dfrac{1}{2\\pi\\sqrt{LC}}$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Через какую часть периода после того, как заряд конденсатора максимален, энергия магнитного поля станет максимальной?",
+        "hints": [],
+        "solution": "Через четверть периода конденсатор разрядится.",
+        "options": ["$T/4$", "$T/2$", "$T$", "$T/8$"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Как уменьшают потери энергии при передаче электроэнергии на большие расстояния?",
+        "hints": [],
+        "solution": "$\\Delta P = I^2R$.",
+        "options": [
+          "Повышают напряжение трансформатором",
+          "Увеличивают сечение проводов",
+          "Используют провода из металла с малым удельным сопротивлением",
+          "Понижают напряжение в линии",
+          "Увеличивают силу тока в линии"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Контур $L = 0{,}1$ Гн, $C = 10$ мкФ, $U_m = 100$ В. Установите соответствие.",
+        "hints": [],
+        "solution": "$\\omega = 1/\\sqrt{LC}$, $W = CU^2/2$.",
+        "options": [
+          "Циклическая частота",
+          "Энергия контура",
+          "Максимальный заряд",
+          "Максимальный ток"
+        ],
+        "matches": ["1000 рад/с", "0,05 Дж", "1 мКл", "1 А"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию частоты свободных колебаний контуры ($L$ в мГн, $C$ в мкФ):",
+        "hints": [],
+        "solution": "$LC$: 1000, 400, 40, 1.",
+        "options": [
+          "$L = 100$, $C = 10$",
+          "$L = 40$, $C = 10$",
+          "$L = 10$, $C = 4$",
+          "$L = 1$, $C = 1$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Резкое возрастание амплитуды тока при совпадении частоты внешнего напряжения с собственной частотой контура называют электрическим ___.",
+        "hints": [],
+        "solution": "$\\omega = 1/\\sqrt{LC}$.",
+        "accepted": ["резонансом", "резонанс"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "um",
+          "kind": "choice",
+          "values": [10, 20, 50]
+        },
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [10, 20]
+        },
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [5, 10, 25]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "plot",
+        "x": [0, "2.2 * p"],
+        "y": ["-1.4 * um", "1.4 * um"],
+        "functions": [
+          {
+            "expr": "um * cos(2 * pi * x / p)",
+            "label": "u(t)"
+          }
+        ],
+        "axes": {
+          "x": "t, мс",
+          "y": "u, В"
+        }
+      },
+      "answer": "um^2 / (2 * r)",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "Вт"
+    },
+    "texts": {
+      "ru": {
+        "statement": "По графику (см. рисунок) напряжение $u = {{um}}\\cos(2\\pi t/{{p}})$, $t$ в мс, приложено к резистору {{r}} Ом. Найдите среднюю мощность.",
+        "hints": [],
+        "solution": "$P = \\dfrac{U_m^2}{2R}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "w",
+          "kind": "choice",
+          "values": [1, 5, 10]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [1, 10, 20]
+        }
+      ],
+      "constraints": [],
+      "answer": "sqrt(w / 1000 / (c * 1e-6))",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "В"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Энергия контура {{w}} мДж, ёмкость {{c}} мкФ. Найдите напряжение на конденсаторе в момент, когда энергия поровну распределена между катушкой и конденсатором.",
+        "hints": [],
+        "solution": "$\\dfrac{CU^2}{2} = \\dfrac{W}{2}$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "u / (sqrt(2) * r)",
+      "variables": ["u", "r"],
+      "range": [1, 10]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите действующее значение тока при амплитуде напряжения $u$ на резисторе $r$.",
+        "hints": [],
+        "solution": "$I = \\dfrac{U_m}{\\sqrt2R}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [30, 40, 60]
+        },
+        {
+          "name": "xl",
+          "kind": "choice",
+          "values": [50, 80, 100]
+        },
+        {
+          "name": "xc",
+          "kind": "choice",
+          "values": [20, 40]
+        }
+      ],
+      "constraints": [],
+      "answer": "sqrt(r^2 + (xl - xc)^2)",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "Ом"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Последовательная цепь: $R = {{r}}$ Ом, $X_L = {{xl}}$ Ом, $X_C = {{xc}}$ Ом. Найдите полное сопротивление.",
+        "hints": [],
+        "solution": "$Z = \\sqrt{R^2 + (X_L - X_C)^2}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [30, 40]
+        },
+        {
+          "name": "xl",
+          "kind": "choice",
+          "values": [70, 100]
+        },
+        {
+          "name": "xc",
+          "kind": "choice",
+          "values": [30, 40]
+        },
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [100, 220]
+        }
+      ],
+      "constraints": [],
+      "answer": "u / sqrt(r^2 + (xl - xc)^2)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "А"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Последовательная цепь: $R = {{r}}$ Ом, $X_L = {{xl}}$ Ом, $X_C = {{xc}}$ Ом, действующее напряжение {{u}} В. Найдите действующий ток.",
+        "hints": [],
+        "solution": "$I = U/Z$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [30, 40, 60]
+        },
+        {
+          "name": "xl",
+          "kind": "choice",
+          "values": [50, 80, 100]
+        },
+        {
+          "name": "xc",
+          "kind": "choice",
+          "values": [20, 40]
+        }
+      ],
+      "constraints": [],
+      "answer": "r / sqrt(r^2 + (xl - xc)^2)",
+      "tolerance": {},
+      "decimals": 3
+    },
+    "texts": {
+      "ru": {
+        "statement": "Цепь $R = {{r}}$ Ом, $X_L = {{xl}}$ Ом, $X_C = {{xc}}$ Ом. Найдите коэффициент мощности $\\cos\\varphi$.",
+        "hints": [],
+        "solution": "$\\cos\\varphi = R/Z$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "dc",
+          "kind": "choice",
+          "values": [3, 8, 15, 24]
+        },
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 3]
+        }
+      ],
+      "constraints": [],
+      "answer": "dc / (k^2 - 1)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "мкФ"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Ёмкость контура увеличили на {{dc}} мкФ, и период вырос в {{k}} раз. Найдите начальную ёмкость (мкФ).",
+        "hints": [],
+        "solution": "$\\dfrac{C + \\Delta C}{C} = k^2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "l",
+          "kind": "choice",
+          "values": [10, 40]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [1, 10]
+        },
+        {
+          "name": "qm",
+          "kind": "choice",
+          "values": [10, 50, 100]
+        }
+      ],
+      "constraints": [],
+      "answer": "qm * 1e-6 * sqrt(3) / 2 / sqrt(l * 1e-3 * c * 1e-6) * 1000",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "мА"
+    },
+    "texts": {
+      "ru": {
+        "statement": "В контуре $L = {{l}}$ мГн, $C = {{c}}$ мкФ, максимальный заряд {{qm}} мкКл. Найдите силу тока, когда заряд равен половине максимального (мА).",
+        "hints": [],
+        "solution": "$\\dfrac{q_m^2}{2C} = \\dfrac{q^2}{2C} + \\dfrac{Li^2}{2}$ ⇒ $i = \\dfrac{\\sqrt3}{2}\\dfrac{q_m}{\\sqrt{LC}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "u1",
+          "kind": "choice",
+          "values": [220]
+        },
+        {
+          "name": "u2",
+          "kind": "choice",
+          "values": [12, 24, 36]
+        },
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [0.2, 0.5, 1]
+        },
+        {
+          "name": "rn",
+          "kind": "choice",
+          "values": [2, 5, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "u2 * rn / (rn + r)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "В"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Трансформатор понижает {{u1}} В до {{u2}} В; вторичная обмотка сопротивлением {{r}} Ом питает нагрузку {{rn}} Ом. ЭДС во вторичной обмотке {{u2}} В. Найдите напряжение на нагрузке.",
+        "hints": [],
+        "solution": "$I = \\dfrac{\\mathcal E_2}{R_н + r}$, $U = IR_н$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [10, 50, 100]
+        },
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [5, 10, 20]
+        },
+        {
+          "name": "q",
+          "kind": "choice",
+          "values": [2, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "sqrt(p * 1e6 * r / (q / 100)) / 1000",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "кВ"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Электростанция передаёт мощность {{p}} МВт по линии сопротивлением {{r}} Ом. При каком наименьшем напряжении (кВ) потери не превысят {{q}} %?",
+        "hints": [],
+        "solution": "$\\dfrac{P^2R}{U^2} \\le \\eta P$ ⇒ $U \\ge \\sqrt{PR/\\eta}$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Конденсатор и лампа соединены последовательно и подключены к переменному напряжению. Как изменится накал лампы, если увеличить частоту?",
+        "hints": [],
+        "solution": "$X_C$ уменьшается — ток растёт.",
+        "options": ["Увеличится", "Уменьшится", "Не изменится", "Лампа погаснет"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "В последовательной RLC-цепи наступил резонанс. Выберите верные утверждения.",
+        "hints": [],
+        "solution": "При резонансе $Z = R$, ток максимален.",
+        "options": [
+          "$X_L = X_C$",
+          "Полное сопротивление равно $R$",
+          "Ток совпадает по фазе с напряжением",
+          "Ток минимален",
+          "Напряжение на резисторе равно нулю"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "hard",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сопоставьте элемент цепи переменного тока и сдвиг фаз тока относительно напряжения на нём.",
+        "hints": [],
+        "solution": "Векторные диаграммы.",
+        "options": ["Резистор", "Катушка", "Конденсатор", "RLC при резонансе (вся цепь)"],
+        "matches": [
+          "Сдвига нет",
+          "Ток отстаёт на $\\pi/2$",
+          "Ток опережает на $\\pi/2$",
+          "Сдвига нет во всей цепи"
+        ]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "hard",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Цепь: $R = 40$ Ом, $X_C = 30$ Ом. Расположите по возрастанию полное сопротивление при $X_L$, равном:",
+        "hints": [],
+        "solution": "$Z$: 40; 50; ≈64; ≈80,6.",
+        "options": ["30 Ом", "0 Ом", "80 Ом", "100 Ом"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "hard",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Отношение активной мощности к произведению действующих значений тока и напряжения называют коэффициентом ___.",
+        "hints": [],
+        "solution": "$\\cos\\varphi = P/(UI)$.",
+        "accepted": ["мощности"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "im",
+          "kind": "choice",
+          "values": [2, 3, 5]
+        },
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [10, 20]
+        },
+        {
+          "name": "l",
+          "kind": "choice",
+          "values": [10, 50, 100]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "plot",
+        "x": [0, "2.2 * p"],
+        "y": ["-1.4 * im", "1.4 * im"],
+        "functions": [
+          {
+            "expr": "im * sin(2 * pi * x / p)",
+            "label": "i(t)"
+          }
+        ],
+        "axes": {
+          "x": "t, мс",
+          "y": "i, А"
+        }
+      },
+      "answer": "im * 2 * 3.14 / (p / 1000) * l / 1000",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "В"
+    },
+    "texts": {
+      "ru": {
+        "statement": "По графику (см. рисунок) ток $i = {{im}}\\sin(2\\pi t/{{p}})$, $t$ в мс, течёт через катушку {{l}} мГн. Найдите амплитуду напряжения на катушке. Считайте $\\pi \\approx 3{,}14$.",
+        "hints": [],
+        "solution": "$U_m = I_m\\omega L$, $\\omega = 2\\pi/T$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [1, 3, 8, 15]
+        }
+      ],
+      "constraints": [],
+      "answer": "sqrt(k / (k + 1))",
+      "tolerance": {},
+      "decimals": 3
+    },
+    "texts": {
+      "ru": {
+        "statement": "В контуре энергия конденсатора в {{k}} раз больше энергии катушки. Найдите отношение заряда к максимальному заряду.",
+        "hints": [],
+        "solution": "$W_C = \\dfrac{k}{k+1}W$, $q \\sim \\sqrt{W_C}$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "hard",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "sqrt(r^2 + (x - y)^2)",
+      "variables": ["r", "x", "y"],
+      "range": [1, 10]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите полное сопротивление последовательной цепи с сопротивлением $r$, индуктивным $x$ и ёмкостным $y$ сопротивлениями.",
+        "hints": [],
+        "solution": "$Z = \\sqrt{R^2 + (X_L - X_C)^2}$."
+      }
+    }
+  }
+]
