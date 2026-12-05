@@ -1,0 +1,1912 @@
+[
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 4, 6, 8, 10]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "cube",
+        "a": 4,
+        "inner": {
+          "shape": "sphere",
+          "r": 2
+        },
+        "edges": [
+          {
+            "from": "A",
+            "to": "B",
+            "s": "{{a}} см"
+          }
+        ]
+      },
+      "answer": "a / 2",
+      "tolerance": {},
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Ребро куба {{a}} см, в куб вписан шар (см. рисунок). Найдите радиус шара.",
+        "hints": [],
+        "solution": "Диаметр вписанного шара равен ребру куба."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [1, 2, 3, 5]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "cube",
+        "a": 4,
+        "inner": {
+          "shape": "sphere",
+          "r": 2,
+          "vertices": ["O", "K"]
+        },
+        "segments": [
+          {
+            "from": "O",
+            "to": "K",
+            "label": "{{r}} см"
+          }
+        ]
+      },
+      "answer": "2 * r",
+      "tolerance": {},
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Радиус шара, вписанного в куб, {{r}} см (см. рисунок). Найдите ребро куба.",
+        "hints": [],
+        "solution": "$a = 2r$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 4, 6, 10]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "sphere",
+        "r": 3.46,
+        "inner": {
+          "shape": "cube",
+          "a": 4,
+          "vertices": ["A", "B", "C", "D", "A₁", "B₁", "C₁", "D₁"]
+        },
+        "edges": [
+          {
+            "from": "A",
+            "to": "B",
+            "s": "{{a}} см"
+          }
+        ]
+      },
+      "answer": "a * sqrt(3) / 2",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Ребро куба {{a}} см, около куба описан шар (см. рисунок). Найдите радиус шара.",
+        "hints": [],
+        "solution": "Диаметр описанного шара равен диагонали куба $a\\sqrt3$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [2, 3, 4, 5]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "cylinder",
+        "r": 2,
+        "h": 4,
+        "dims": {
+          "r": "{{r}} см"
+        },
+        "inner": {
+          "shape": "sphere",
+          "r": 2
+        }
+      },
+      "answer": "2 * r",
+      "tolerance": {},
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Радиус основания цилиндра {{r}} см, в цилиндр вписан шар (см. рисунок). Найдите высоту цилиндра.",
+        "hints": [],
+        "solution": "Высота цилиндра равна диаметру шара."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [1, 2, 3, 4]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "cylinder",
+        "r": 2,
+        "h": 4,
+        "inner": {
+          "shape": "sphere",
+          "r": 2
+        }
+      },
+      "answer": "2 * r^3",
+      "tolerance": {},
+      "unit": "см³"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Шар радиуса {{r}} см вписан в цилиндр. Найдите объём цилиндра, делённый на $\\pi$.",
+        "hints": [],
+        "solution": "$r_ц = r$, $h = 2r$, $V = \\pi r^2 \\cdot 2r$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Когда в цилиндр можно вписать шар?",
+        "hints": [],
+        "solution": "Шар касается обоих оснований и боковой поверхности: $h = 2r$.",
+        "options": [
+          "Когда осевое сечение цилиндра — квадрат",
+          "Когда высота цилиндра равна радиусу основания",
+          "Когда осевое сечение — прямоугольник со сторонами 1 : 3",
+          "В любой цилиндр"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Где лежит центр шара, описанного около правильной пирамиды?",
+        "hints": [],
+        "solution": "Центр равноудалён от вершин основания, значит, лежит на перпендикуляре к основанию через центр описанной окружности.",
+        "options": [
+          "На прямой, содержащей высоту пирамиды",
+          "В середине бокового ребра",
+          "В вершине основания",
+          "В центре боковой грани"
+        ]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Шар называется вписанным в многогранник, если он касается всех его ___.",
+        "hints": [],
+        "solution": "Определение.",
+        "accepted": ["граней"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Шар называется описанным около многогранника, если все ___ многогранника лежат на сфере.",
+        "hints": [],
+        "solution": "Определение.",
+        "accepted": ["вершины"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "easy",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сопоставьте комбинацию тел и связь размеров ($a$ — ребро куба, $r$ — радиус основания цилиндра).",
+        "hints": [],
+        "solution": "Диаметр шара — ребро или диагональ куба; высота цилиндра — диаметр шара.",
+        "options": [
+          "Шар вписан в куб",
+          "Шар описан около куба",
+          "Шар вписан в цилиндр",
+          "Цилиндр вписан в куб"
+        ],
+        "matches": [
+          "$R = \\dfrac a2$",
+          "$R = \\dfrac{a\\sqrt3}{2}$",
+          "$R = r$",
+          "$r = \\dfrac a2$, $h = a$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Какие утверждения верны?",
+        "hints": [],
+        "solution": "Шар вписан в цилиндр только при $h = 2r$; около наклонной призмы шар не описать.",
+        "options": [
+          "В любой куб можно вписать шар",
+          "Около любого куба можно описать шар",
+          "Около любой правильной пирамиды можно описать шар",
+          "В любой цилиндр можно вписать шар",
+          "Около любой призмы можно описать шар"
+        ]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "easy",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Куб с ребром 2. Расположите величины по возрастанию.",
+        "hints": [],
+        "solution": "$1$; $\\sqrt2$; $\\sqrt3$; $2$.",
+        "options": [
+          "Радиус вписанного шара",
+          "Радиус шара, касающегося всех рёбер",
+          "Радиус описанного шара",
+          "Ребро куба"
+        ]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 4, 6, 8, 10]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "cube",
+        "a": 4,
+        "inner": {
+          "shape": "cylinder",
+          "r": 2,
+          "h": 4
+        },
+        "edges": [
+          {
+            "from": "A",
+            "to": "B",
+            "s": "{{a}} см"
+          }
+        ]
+      },
+      "answer": "a / 2",
+      "tolerance": {},
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Цилиндр вписан в куб с ребром {{a}} см (см. рисунок). Найдите радиус основания цилиндра.",
+        "hints": [],
+        "solution": "Основание цилиндра — круг, вписанный в квадрат со стороной $a$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [30, 45, 60, 90, 100]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "cylinder",
+        "r": 2,
+        "h": 4,
+        "inner": {
+          "shape": "cone",
+          "r": 2,
+          "h": 4
+        }
+      },
+      "answer": "v / 3",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см³"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Конус и цилиндр имеют общее основание, вершина конуса — центр верхнего основания цилиндра (см. рисунок). Объём цилиндра {{v}} см³. Найдите объём конуса.",
+        "hints": [],
+        "solution": "$V_{кон} = \\dfrac13 V_{ц}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [4, 6]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [4, 12]
+        }
+      ],
+      "constraints": [],
+      "answer": "sqrt(a^2 + b^2 + c^2) / 2",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Шар описан около прямоугольного параллелепипеда с измерениями {{a}}, {{b}} и {{c}} см. Найдите радиус шара.",
+        "hints": [],
+        "solution": "Диаметр шара равен диагонали параллелепипеда."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [8, 27, 64, 216, 30]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "cube",
+        "a": 4,
+        "inner": {
+          "shape": "sphere",
+          "r": 2
+        }
+      },
+      "answer": "v / 6",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см³"
+    },
+    "texts": {
+      "ru": {
+        "statement": "В куб объёмом {{v}} см³ вписан шар. Найдите объём шара, делённый на $\\pi$.",
+        "hints": [],
+        "solution": "$V = \\dfrac43\\pi\\left(\\dfrac a2\\right)^3 = \\dfrac{\\pi a^3}{6}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [1, 2, 3, 4]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "sphere",
+        "r": 3.46,
+        "inner": {
+          "shape": "cube",
+          "a": 4,
+          "vertices": ["A", "B", "C", "D", "A₁", "B₁", "C₁", "D₁"]
+        },
+        "edges": [
+          {
+            "from": "A",
+            "to": "B",
+            "s": "{{a}} см"
+          }
+        ]
+      },
+      "answer": "sqrt(3) * a^3 / 2",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см³"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Шар описан около куба с ребром {{a}} см. Найдите объём шара, делённый на $\\pi$.",
+        "hints": [],
+        "solution": "$R = \\dfrac{a\\sqrt3}{2}$, $V = \\dfrac43\\pi R^3 = \\dfrac{\\sqrt3}{2}\\pi a^3$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "s",
+          "kind": "choice",
+          "values": [24, 54, 96, 150]
+        }
+      ],
+      "constraints": [],
+      "answer": "s / 6",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см²"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Площадь поверхности куба {{s}} см². Найдите площадь вписанной в него сферы, делённую на $\\pi$.",
+        "hints": [],
+        "solution": "$a^2 = \\dfrac s6$, $R = \\dfrac a2$, $S = 4\\pi R^2 = \\pi a^2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [2, 4, 6, 10]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "sphere",
+        "r": 3,
+        "dims": {
+          "r": "{{r}} см"
+        },
+        "inner": {
+          "shape": "cone",
+          "r": 2.6,
+          "h": 4.5,
+          "z": -1.5
+        }
+      },
+      "answer": "r * sqrt(3) / 2",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Осевое сечение конуса — правильный треугольник, около конуса описан шар радиуса {{r}} см (см. рисунок). Найдите радиус основания конуса.",
+        "hints": [],
+        "solution": "Сторона правильного треугольника, вписанного в окружность радиуса $R$, равна $R\\sqrt3$; радиус основания — её половина."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [5, 10, 13]
+        },
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [6, 8, 10]
+        }
+      ],
+      "constraints": ["h < 2 * r"],
+      "figure": {
+        "kind": "solid",
+        "shape": "sphere",
+        "r": 3,
+        "dims": {
+          "r": "{{r}} см"
+        },
+        "inner": {
+          "shape": "cylinder",
+          "r": 2,
+          "h": 4.47
+        }
+      },
+      "answer": "sqrt(r^2 - h^2 / 4)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Цилиндр высотой {{h}} см вписан в шар радиуса {{r}} см (см. рисунок). Найдите радиус основания цилиндра.",
+        "hints": [],
+        "solution": "$r_ц^2 + \\left(\\dfrac h2\\right)^2 = R^2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [1, 2, 3, 5]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "cylinder",
+        "r": 2,
+        "h": 4,
+        "inner": {
+          "shape": "sphere",
+          "r": 2
+        }
+      },
+      "answer": "6 * r^2",
+      "tolerance": {},
+      "unit": "см²"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Цилиндр описан около шара радиуса {{r}} см. Найдите площадь полной поверхности цилиндра, делённую на $\\pi$.",
+        "hints": [],
+        "solution": "$S = 2\\pi r^2 + 2\\pi r \\cdot 2r = 6\\pi r^2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [2, 3, 4, 6]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "cylinder",
+        "r": 2,
+        "h": 4,
+        "inner": {
+          "shape": "prism",
+          "n": 3,
+          "a": 3.46,
+          "h": 4,
+          "turn": -40
+        }
+      },
+      "answer": "r * sqrt(3)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Правильная треугольная призма вписана в цилиндр радиуса {{r}} см (см. рисунок). Найдите сторону основания призмы.",
+        "hints": [],
+        "solution": "Сторона правильного треугольника, вписанного в окружность радиуса $r$, равна $r\\sqrt3$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [2, 3, 5, 7]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "cylinder",
+        "r": 2,
+        "h": 4,
+        "inner": {
+          "shape": "prism",
+          "n": 4,
+          "a": 2.83,
+          "h": 4,
+          "turn": 20
+        }
+      },
+      "answer": "r * sqrt(2)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Правильная четырёхугольная призма вписана в цилиндр радиуса {{r}} см. Найдите сторону основания призмы.",
+        "hints": [],
+        "solution": "Диагональ квадрата равна диаметру основания: $a\\sqrt2 = 2r$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Как относится объём куба к объёму вписанного в него шара?",
+        "hints": [],
+        "solution": "$a^3 : \\dfrac{\\pi a^3}{6}$.",
+        "options": ["$6 : \\pi$", "$3 : \\pi$", "$8 : \\pi$", "$4 : 3$"]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "cone",
+        "r": 2,
+        "h": 4,
+        "inner": {
+          "shape": "pyramid",
+          "n": 4,
+          "a": 2.83,
+          "h": 4,
+          "turn": 20
+        }
+      },
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Правильная четырёхугольная пирамида вписана в конус (см. рисунок). Сторона основания пирамиды $a$. Чему равен радиус основания конуса?",
+        "hints": [],
+        "solution": "Радиус описанной около квадрата окружности — половина диагонали.",
+        "options": ["$\\dfrac{a\\sqrt2}{2}$", "$\\dfrac a2$", "$a\\sqrt2$", "$a$"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Шар радиуса $R$ вписан в цилиндр. Что верно?",
+        "hints": [],
+        "solution": "Шар касается оснований и боковой поверхности.",
+        "options": [
+          "Высота цилиндра равна $2R$",
+          "Радиус основания цилиндра равен $R$",
+          "Осевое сечение цилиндра — квадрат",
+          "Высота цилиндра равна $R$",
+          "Осевое сечение цилиндра — правильный треугольник"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "medium",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Куб с ребром 2. Сопоставьте величину и значение.",
+        "hints": [],
+        "solution": "Половина ребра, половина диагонали куба, половина диагонали грани.",
+        "options": [
+          "Радиус вписанного шара",
+          "Радиус описанного шара",
+          "Радиус шара, касающегося всех рёбер",
+          "Объём вписанного шара"
+        ],
+        "matches": ["1", "$\\sqrt3$", "$\\sqrt2$", "$\\dfrac{4\\pi}{3}$"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "medium",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите шаги нахождения радиуса шара, описанного около правильной пирамиды.",
+        "hints": [],
+        "solution": "Центр шара равноудалён от вершины и от вершин основания.",
+        "options": [
+          "Найти радиус $r$ окружности, описанной около основания",
+          "Заметить, что центр шара лежит на высоте пирамиды",
+          "Составить уравнение $R^2 = r^2 + (h - R)^2$",
+          "Решить уравнение относительно $R$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "medium",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "sqrt(a^2 + b^2 + c^2) / 2",
+      "variables": ["a", "b", "c"],
+      "range": [1, 10]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите радиус шара, описанного около прямоугольного параллелепипеда с измерениями $a$, $b$, $c$.",
+        "hints": [],
+        "solution": "Диаметр — диагональ параллелепипеда."
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "medium",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Центр шара, вписанного в правильную пирамиду, лежит на её ___.",
+        "hints": [],
+        "solution": "Центр равноудалён от боковых граней.",
+        "accepted": ["высоте"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [3, 5, 6]
+        },
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [4, 8, 12]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "cone",
+        "r": 3,
+        "h": 4,
+        "dims": {
+          "r": "{{r}} см",
+          "h": "{{h}} см"
+        },
+        "inner": {
+          "shape": "sphere",
+          "r": 1.5,
+          "z": 1.5
+        }
+      },
+      "answer": "r * h / (r + sqrt(r^2 + h^2))",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Радиус основания конуса {{r}} см, высота {{h}} см, в конус вписан шар (см. рисунок). Найдите радиус шара.",
+        "hints": [],
+        "solution": "В осевом сечении — окружность, вписанная в равнобедренный треугольник: $\\rho = \\dfrac{S}{p} = \\dfrac{rh}{r + l}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [3, 4, 6]
+        },
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [4, 6, 8]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "sphere",
+        "r": 3,
+        "inner": {
+          "shape": "cone",
+          "r": 2.83,
+          "h": 4,
+          "z": -1,
+          "dims": {
+            "r": "{{r}} см",
+            "h": "{{h}} см"
+          }
+        }
+      },
+      "answer": "(r^2 + h^2) / (2 * h)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Около конуса с радиусом основания {{r}} см и высотой {{h}} см описан шар (см. рисунок). Найдите радиус шара.",
+        "hints": [],
+        "solution": "Центр на оси: $R^2 = r^2 + (h - R)^2$, откуда $R = \\dfrac{r^2 + h^2}{2h}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 4, 6]
+        },
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "sphere",
+        "r": 3,
+        "inner": {
+          "shape": "pyramid",
+          "n": 4,
+          "a": 4,
+          "h": 4,
+          "z": -1
+        }
+      },
+      "answer": "(a^2 / 2 + h^2) / (2 * h)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Около правильной четырёхугольной пирамиды со стороной основания {{a}} см и высотой {{h}} см описан шар (см. рисунок). Найдите его радиус.",
+        "hints": [],
+        "solution": "Радиус окружности около основания $\\dfrac{a}{\\sqrt2}$; $R^2 = \\dfrac{a^2}{2} + (h - R)^2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [6, 8, 12]
+        },
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [3, 4, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "a * h / (a + sqrt(a^2 + 4 * h^2))",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "В правильную четырёхугольную пирамиду со стороной основания {{a}} см и высотой {{h}} см вписан шар. Найдите его радиус.",
+        "hints": [],
+        "solution": "Сечение через высоту и апофемы — равнобедренный треугольник с основанием $a$ и высотой $h$; радиус вписанной окружности $\\dfrac{ah}{a + \\sqrt{a^2 + 4h^2}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [4, 6, 8]
+        },
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [6, 9, 12]
+        },
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        }
+      ],
+      "constraints": ["x < r"],
+      "figure": {
+        "kind": "solid",
+        "shape": "cone",
+        "r": 3,
+        "h": 4,
+        "inner": {
+          "shape": "cylinder",
+          "r": 1.5,
+          "h": 2,
+          "z": 0
+        }
+      },
+      "answer": "h * (1 - x / r)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "В конус с радиусом основания {{r}} см и высотой {{h}} см вписан цилиндр радиуса {{x}} см: нижнее основание на основании конуса (см. рисунок). Найдите высоту цилиндра.",
+        "hints": [],
+        "solution": "Из подобия: $\\dfrac{h - h_ц}{h} = \\dfrac{x}{r}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [1, 2, 3, 4]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "cone",
+        "r": 2.6,
+        "h": 4.5,
+        "inner": {
+          "shape": "sphere",
+          "r": 1.5,
+          "z": 1.5
+        }
+      },
+      "answer": "3 * r",
+      "tolerance": {},
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Осевое сечение конуса — правильный треугольник, в конус вписан шар радиуса {{r}} см (см. рисунок). Найдите высоту конуса.",
+        "hints": [],
+        "solution": "Центр вписанной окружности правильного треугольника делит высоту в отношении $2 : 1$: $h = 3r$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "sphere",
+        "r": 3.46,
+        "inner": {
+          "shape": "cube",
+          "a": 4
+        }
+      },
+      "answer": "3",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Во сколько раз площадь сферы, описанной около куба, больше площади сферы, вписанной в этот куб?",
+        "hints": [],
+        "solution": "$R^2 : r^2 = \\dfrac{3a^2}{4} : \\dfrac{a^2}{4} = 3$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [3, 6, 9]
+        },
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [2, 4, 8]
+        }
+      ],
+      "constraints": [],
+      "answer": "sqrt(a^2 / 3 + h^2 / 4)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Правильная треугольная призма со стороной основания {{a}} см и высотой {{h}} см вписана в шар. Найдите радиус шара.",
+        "hints": [],
+        "solution": "Центр шара — середина отрезка между центрами оснований: $R^2 = \\dfrac{a^2}{3} + \\dfrac{h^2}{4}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        },
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [3, 5, 10]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "cylinder",
+        "r": 2,
+        "h": 4,
+        "dims": {
+          "r": "{{r}} см",
+          "h": "{{h}} см"
+        },
+        "inner": {
+          "shape": "prism",
+          "n": 4,
+          "a": 2.83,
+          "h": 4,
+          "turn": 20
+        }
+      },
+      "answer": "2 * r^2 * h",
+      "tolerance": {},
+      "unit": "см³"
+    },
+    "texts": {
+      "ru": {
+        "statement": "В цилиндр с радиусом основания {{r}} см и высотой {{h}} см вписана правильная четырёхугольная призма (см. рисунок). Найдите объём призмы.",
+        "hints": [],
+        "solution": "Сторона основания $r\\sqrt2$, площадь основания $2r^2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        },
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [2, 4, 6]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "sphere",
+        "r": 3,
+        "inner": {
+          "shape": "cylinder",
+          "r": 2,
+          "h": 4.47
+        }
+      },
+      "answer": "4 * r^2 + h^2",
+      "tolerance": {},
+      "unit": "см²"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Около цилиндра с радиусом основания {{r}} см и высотой {{h}} см описан шар. Найдите площадь сферы, делённую на $\\pi$.",
+        "hints": [],
+        "solution": "$R^2 = r^2 + \\dfrac{h^2}{4}$, $S = 4\\pi R^2$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Шар вписан в цилиндр. Как относится площадь сферы к площади полной поверхности цилиндра?",
+        "hints": [],
+        "solution": "$4\\pi R^2 : 6\\pi R^2$.",
+        "options": ["2 : 3", "1 : 1", "1 : 2", "3 : 4"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Какие утверждения о правильной пирамиде верны?",
+        "hints": [],
+        "solution": "Центр описанного шара может лежать вне пирамиды (низкая пирамида), центры совпадают не всегда.",
+        "options": [
+          "Около неё всегда можно описать шар",
+          "В неё всегда можно вписать шар",
+          "Центры вписанного и описанного шаров лежат на её высоте",
+          "Центр описанного шара всегда лежит внутри пирамиды",
+          "Центры вписанного и описанного шаров всегда совпадают"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Конус: $r = 3$, $h = 4$. Сопоставьте величину и значение.",
+        "hints": [],
+        "solution": "$\\dfrac{rh}{r + l} = \\dfrac{12}{8}$; $\\dfrac{r^2 + h^2}{2h} = \\dfrac{25}{8}$.",
+        "options": [
+          "Образующая",
+          "Радиус вписанного шара",
+          "Радиус описанного шара",
+          "Объём конуса"
+        ],
+        "matches": ["5", "$\\dfrac32$", "$\\dfrac{25}{8}$", "$12\\pi$"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Куб с ребром $a$. Расположите тела по возрастанию объёма.",
+        "hints": [],
+        "solution": "$\\dfrac{\\pi}{6}a^3 \\approx 0{,}52a^3$; $\\dfrac{\\pi}{4}a^3 \\approx 0{,}79a^3$; $a^3$; $\\dfrac{\\sqrt3\\pi}{2}a^3 \\approx 2{,}72a^3$.",
+        "options": [
+          "Шар, вписанный в куб",
+          "Цилиндр, вписанный в куб",
+          "Куб",
+          "Шар, описанный около куба"
+        ]
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "(r^2 + h^2) / (2 * h)",
+      "variables": ["r", "h"],
+      "range": [1, 10]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите радиус шара, описанного около конуса с радиусом основания $r$ и высотой $h$.",
+        "hints": [],
+        "solution": "$R^2 = r^2 + (h - R)^2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [3, 6, 12]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "pyramid",
+        "n": 3,
+        "a": 4.9,
+        "h": 4,
+        "turn": -25,
+        "inner": {
+          "shape": "sphere",
+          "r": 1,
+          "z": 1
+        }
+      },
+      "answer": "a * sqrt(6) / 12",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Все рёбра правильной треугольной пирамиды равны {{a}} см, в неё вписан шар (см. рисунок). Найдите радиус шара.",
+        "hints": [],
+        "solution": "Высота тетраэдра $\\dfrac{a\\sqrt6}{3}$, центр делит её в отношении $3 : 1$: $r = \\dfrac{h}{4}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 4, 6, 8]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "sphere",
+        "r": 3,
+        "inner": {
+          "shape": "pyramid",
+          "n": 3,
+          "a": 4.9,
+          "h": 4,
+          "z": -1,
+          "turn": -25
+        }
+      },
+      "answer": "a * sqrt(6) / 4",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Все рёбра правильной треугольной пирамиды равны {{a}} см, около неё описан шар (см. рисунок). Найдите радиус шара.",
+        "hints": [],
+        "solution": "$R = \\dfrac34 h = \\dfrac34 \\cdot \\dfrac{a\\sqrt6}{3}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [1, 2, 3, 6]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "sphere",
+        "r": 3,
+        "inner": {
+          "shape": "cylinder",
+          "r": 2,
+          "h": 4.47
+        }
+      },
+      "answer": "4 * r^3 / (3 * sqrt(3))",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см³"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите наибольший объём цилиндра, вписанного в шар радиуса {{r}} см, делённый на $\\pi$.",
+        "hints": [],
+        "solution": "$V(h) = \\pi\\left(R^2 - \\dfrac{h^2}{4}\\right)h$, $V' = 0$ при $h = \\dfrac{2R}{\\sqrt3}$; $V_{max} = \\dfrac{4\\pi R^3}{3\\sqrt3}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [1, 3, 6, 9]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "sphere",
+        "r": 3,
+        "inner": {
+          "shape": "cone",
+          "r": 2.83,
+          "h": 4,
+          "z": -1
+        }
+      },
+      "answer": "32 * r^3 / 81",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см³"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите наибольший объём конуса, вписанного в шар радиуса {{r}} см, делённый на $\\pi$.",
+        "hints": [],
+        "solution": "Для высоты $h$: $r_к^2 = h(2R - h)$, $V = \\dfrac\\pi3 h^2(2R - h)$; максимум при $h = \\dfrac{4R}{3}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [4, 8, 9]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [1, 2]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "truncated_cone",
+        "r": 4,
+        "r2": 1,
+        "h": 4,
+        "inner": {
+          "shape": "sphere",
+          "r": 2
+        }
+      },
+      "answer": "sqrt(a * b)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "В усечённый конус с радиусами оснований {{a}} и {{b}} см вписан шар (см. рисунок). Найдите радиус шара.",
+        "hints": [],
+        "solution": "В осевом сечении — описанная трапеция: образующая $a + b$, высота $\\sqrt{(a + b)^2 - (a - b)^2} = 2\\sqrt{ab}$, радиус — половина высоты."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [3, 6, 9]
+        },
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [3, 4, 9]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "cone",
+        "r": 3,
+        "h": 4,
+        "inner": {
+          "shape": "cylinder",
+          "r": 1.5,
+          "h": 2,
+          "z": 0
+        }
+      },
+      "answer": "4 * r^2 * h / 27",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см³"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите наибольший объём цилиндра, вписанного в конус с радиусом основания {{r}} см и высотой {{h}} см, делённый на $\\pi$.",
+        "hints": [],
+        "solution": "Радиус цилиндра $x$: высота $h\\left(1 - \\dfrac xr\\right)$, $V = \\pi x^2 h\\left(1 - \\dfrac xr\\right)$; максимум при $x = \\dfrac{2r}{3}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [1, 2, 3, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "r * sqrt(2)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Шар радиуса {{r}} см вписан в цилиндр, около цилиндра описан другой шар. Найдите радиус описанного шара.",
+        "hints": [],
+        "solution": "Осевое сечение цилиндра — квадрат со стороной $2r$, радиус описанного шара — половина его диагонали."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [5, 6, 10]
+        },
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [3, 4, 8]
+        }
+      ],
+      "constraints": ["h < b"],
+      "figure": {
+        "kind": "solid",
+        "shape": "sphere",
+        "r": 3,
+        "inner": {
+          "shape": "pyramid",
+          "n": 4,
+          "a": 4,
+          "h": 4,
+          "z": -1
+        }
+      },
+      "answer": "b^2 / (2 * h)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Боковое ребро правильной четырёхугольной пирамиды {{b}} см, высота {{h}} см. Найдите радиус описанного шара.",
+        "hints": [],
+        "solution": "В сечении через высоту и боковое ребро: $b^2 = 2R \\cdot h$ (катет — среднее пропорциональное)."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        },
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [4, 6, 8]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "cone",
+        "r": 3,
+        "h": 4,
+        "inner": {
+          "shape": "cube",
+          "a": 2.06,
+          "z": 0
+        }
+      },
+      "answer": "r * h * sqrt(2) / (h + r * sqrt(2))",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "В конус с радиусом основания {{r}} см и высотой {{h}} см вписан куб: нижняя грань на основании конуса, вершины верхней — на боковой поверхности (см. рисунок). Найдите ребро куба.",
+        "hints": [],
+        "solution": "Половина диагонали верхней грани $\\dfrac{x}{\\sqrt2} = r\\left(1 - \\dfrac xh\\right)$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Когда около прямой призмы можно описать шар?",
+        "hints": [],
+        "solution": "Центр шара — середина отрезка между центрами окружностей, описанных около оснований.",
+        "options": [
+          "Когда около её основания можно описать окружность",
+          "Когда в её основание можно вписать окружность",
+          "Только когда призма правильная",
+          "Когда высота равна стороне основания"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Когда в прямую призму можно вписать шар?",
+        "hints": [],
+        "solution": "Шар касается обоих оснований ($h = 2r$) и всех боковых граней.",
+        "options": [
+          "Когда в основание можно вписать окружность, а высота равна её диаметру",
+          "Когда около основания можно описать окружность",
+          "Когда призма правильная",
+          "Когда все рёбра призмы равны"
+        ]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2, 3]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Около каких тел всегда можно описать шар?",
+        "hints": [],
+        "solution": "Около наклонной призмы описать шар нельзя: её боковые грани — не вписанные параллелограммы.",
+        "options": [
+          "Правильная пирамида",
+          "Прямая треугольная призма",
+          "Произвольный тетраэдр",
+          "Прямоугольный параллелепипед",
+          "Наклонная призма"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "hard",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Правильный тетраэдр с ребром $a$. Сопоставьте величину и значение.",
+        "hints": [],
+        "solution": "$R = \\dfrac34 h$, $r = \\dfrac14 h$; шар у рёбер — половина расстояния между скрещивающимися рёбрами.",
+        "options": [
+          "Высота",
+          "Радиус описанного шара",
+          "Радиус вписанного шара",
+          "Радиус шара, касающегося рёбер"
+        ],
+        "matches": [
+          "$\\dfrac{a\\sqrt6}{3}$",
+          "$\\dfrac{a\\sqrt6}{4}$",
+          "$\\dfrac{a\\sqrt6}{12}$",
+          "$\\dfrac{a\\sqrt2}{4}$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "hard",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите шаги нахождения наибольшего объёма цилиндра, вписанного в шар радиуса $R$.",
+        "hints": [],
+        "solution": "Исследование функции на отрезке $0 < h < 2R$.",
+        "options": [
+          "Выразить радиус цилиндра через высоту: $r^2 = R^2 - \\dfrac{h^2}{4}$",
+          "Записать объём как функцию $V(h)$",
+          "Найти производную и её нули",
+          "Проверить, что найденная точка — максимум"
+        ]
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "hard",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "2 * r / sqrt(3)",
+      "variables": ["r"],
+      "range": [1, 10]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите ребро куба, вписанного в шар радиуса $r$.",
+        "hints": [],
+        "solution": "Диагональ куба $a\\sqrt3 = 2r$."
+      }
+    }
+  }
+]

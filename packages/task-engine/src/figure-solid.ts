@@ -374,7 +374,8 @@ export function solidPrims(
     if (i.vertices) {
       const ib = ROUND.has(i.shape) ? roundBody(full, n) : polyhedron(full, n);
       for (const [k, v] of ib.pts) {
-        if (pts.has(k)) throw new FigureError(`duplicate point ${k}`);
+        // Unprinted default names of a round body (O, A of a ball) give way to the inner ones.
+        if (pts.has(k) && body.shown.includes(k)) throw new FigureError(`duplicate point ${k}`);
         pts.set(k, [v[0], v[1], v[2] + dz]);
       }
     }
