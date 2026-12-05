@@ -1,0 +1,1716 @@
+[
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "cube",
+        "a": 4,
+        "segments": [
+          {
+            "from": "A",
+            "to": "A₁"
+          },
+          {
+            "from": "B",
+            "to": "C"
+          }
+        ]
+      },
+      "answer": "90",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите угол между прямыми $AA_1$ и $BC$ куба $ABCDA_1B_1C_1D_1$ (в градусах, см. рисунок).",
+        "hints": [],
+        "solution": "$BC \\parallel B_1C_1$, а $AA_1 \\perp$ плоскости $A_1B_1C_1$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "cube",
+        "a": 4,
+        "segments": [
+          {
+            "from": "A",
+            "to": "B₁"
+          },
+          {
+            "from": "D",
+            "to": "C"
+          }
+        ]
+      },
+      "answer": "45",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите угол между прямыми $AB_1$ и $DC$ куба (в градусах, см. рисунок).",
+        "hints": [],
+        "solution": "$DC \\parallel AB$, угол $B_1AB$ — между стороной и диагональю квадрата."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "cube",
+        "a": 4,
+        "segments": [
+          {
+            "from": "A₁",
+            "to": "C₁"
+          },
+          {
+            "from": "B",
+            "to": "D"
+          }
+        ]
+      },
+      "answer": "90",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите угол между прямыми $A_1C_1$ и $BD$ куба (в градусах).",
+        "hints": [],
+        "solution": "$A_1C_1 \\parallel AC$, диагонали квадрата перпендикулярны."
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Угол между наклонной и плоскостью — это угол между наклонной и её ___ на эту плоскость.",
+        "hints": [],
+        "solution": "Определение.",
+        "accepted": ["проекцией"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Угол между прямой, перпендикулярной плоскости, и этой плоскостью равен ___ градусам.",
+        "hints": [],
+        "solution": "По определению.",
+        "accepted": ["90", "девяноста"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "l",
+          "kind": "choice",
+          "values": [4, 6, 10, 12, 18]
+        }
+      ],
+      "constraints": [],
+      "answer": "l / 2",
+      "tolerance": {},
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Наклонная длиной {{l}} см образует с плоскостью угол 30°. Найдите расстояние от её конца до плоскости.",
+        "hints": [],
+        "solution": "Катет против угла 30° равен половине гипотенузы."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "l",
+          "kind": "choice",
+          "values": [4, 6, 10, 14]
+        }
+      ],
+      "constraints": [],
+      "answer": "l / 2",
+      "tolerance": {},
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Наклонная длиной {{l}} см образует с плоскостью угол 60°. Найдите длину её проекции.",
+        "hints": [],
+        "solution": "Проекция прилежит к углу 60°: $p = l \\cos 60°$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [3, 5, 7, 9]
+        }
+      ],
+      "constraints": [],
+      "answer": "h",
+      "tolerance": {},
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Точка удалена от плоскости на {{h}} см. Наклонная из неё образует с плоскостью угол 45°. Найдите длину проекции наклонной.",
+        "hints": [],
+        "solution": "Прямоугольный треугольник равнобедренный."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Чем измеряется двугранный угол?",
+        "hints": [],
+        "solution": "Линейный угол образован перпендикулярами к ребру, проведёнными в гранях из одной точки.",
+        "options": [
+          "Своим линейным углом",
+          "Углом между любыми двумя прямыми граней",
+          "Углом между ребром и гранью",
+          "Площадью грани"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "easy",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сопоставьте угол и его возможные значения.",
+        "hints": [],
+        "solution": "Углы между прямыми берут не больше $90°$.",
+        "options": [
+          "Двугранный угол",
+          "Угол между пересекающимися прямыми",
+          "Угол между параллельными прямыми",
+          "Угол между прямой, перпендикулярной плоскости, и этой плоскостью"
+        ],
+        "matches": ["$(0°; 180°)$", "$(0°; 90°]$", "$0°$", "$90°$"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2, 3]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Куб $ABCDA_1B_1C_1D_1$. Между какими прямыми угол равен 90°?",
+        "hints": [],
+        "solution": "Для $AB_1$ и $CD$ угол $45°$.",
+        "options": [
+          "$AA_1$ и $BC$",
+          "$AB$ и $CC_1$",
+          "$AC$ и $BD$",
+          "$AB$ и $B_1C_1$",
+          "$AB_1$ и $CD$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "s",
+          "kind": "choice",
+          "values": [8, 12, 20, 30]
+        }
+      ],
+      "constraints": [],
+      "answer": "s / 2",
+      "tolerance": {},
+      "unit": "см²"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Площадь многоугольника {{s}} см², угол между его плоскостью и плоскостью проекции 60°. Найдите площадь ортогональной проекции.",
+        "hints": [],
+        "solution": "$S_{пр} = S \\cos \\varphi$."
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "easy",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Куб $ABCDA_1B_1C_1D_1$. Расположите углы по возрастанию.",
+        "hints": [],
+        "solution": "$\\approx 35{,}3°$; $45°$; $60°$ (треугольник $AB_1C$ правильный); $90°$.",
+        "options": [
+          "Между $A_1C$ и плоскостью $ABCD$",
+          "Между $AB$ и $AC$",
+          "Между $AB_1$ и $AC$",
+          "Между $AA_1$ и $BD$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "cube",
+        "a": 4,
+        "segments": [
+          {
+            "from": "B₁",
+            "to": "D"
+          },
+          {
+            "from": "B",
+            "to": "D"
+          }
+        ]
+      },
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Какой угол в кубе равен углу между диагональю $B_1D$ и плоскостью $ABCD$ (см. рисунок)?",
+        "hints": [],
+        "solution": "$DB$ — проекция $DB_1$ на плоскость основания.",
+        "options": ["$\\angle B_1DB$", "$\\angle B_1DA$", "$\\angle DB_1B$", "$\\angle B_1DC$"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [30, 40, 50, 60, 70, 80]
+        }
+      ],
+      "constraints": [],
+      "answer": "x",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Прямая $a$ параллельна прямой $c$, а угол между $c$ и прямой $b$ равен {{x}}°. Найдите угол между $a$ и $b$.",
+        "hints": [],
+        "solution": "Угол между прямыми не меняется при замене одной из них параллельной."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "cube",
+        "a": 4,
+        "segments": [
+          {
+            "from": "A",
+            "to": "C₁"
+          },
+          {
+            "from": "A",
+            "to": "C"
+          }
+        ],
+        "angles": [
+          {
+            "at": "A",
+            "from": "C",
+            "to": "C₁",
+            "s": "φ"
+          }
+        ]
+      },
+      "answer": "atan(1 / sqrt(2)) * 180 / pi",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите угол $\\varphi$ между диагональю $AC_1$ куба и плоскостью основания (в градусах, см. рисунок).",
+        "hints": [],
+        "solution": "$\\operatorname{tg}\\varphi = \\dfrac{CC_1}{AC} = \\dfrac{1}{\\sqrt2}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [3, 4, 6]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [4, 5, 8]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [2, 5, 7]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "cuboid",
+        "a": 5,
+        "b": 3,
+        "h": 4,
+        "segments": [
+          {
+            "from": "A",
+            "to": "C₁"
+          },
+          {
+            "from": "A",
+            "to": "C"
+          }
+        ],
+        "angles": [
+          {
+            "at": "A",
+            "from": "C",
+            "to": "C₁",
+            "s": "φ"
+          }
+        ]
+      },
+      "answer": "atan(c / sqrt(a^2 + b^2)) * 180 / pi",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Измерения прямоугольного параллелепипеда: $AB = {{a}}$, $BC = {{b}}$, $AA_1 = {{c}}$. Найдите угол $\\varphi$ между диагональю $AC_1$ и плоскостью основания (в градусах, см. рисунок).",
+        "hints": [],
+        "solution": "$\\operatorname{tg}\\varphi = \\dfrac{c}{\\sqrt{a^2 + b^2}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "l",
+          "kind": "choice",
+          "values": [4, 6, 8, 10]
+        },
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [2, 3, 5]
+        }
+      ],
+      "constraints": ["p < l"],
+      "answer": "acos(p / l) * 180 / pi",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Наклонная длиной {{l}} см имеет проекцию {{p}} см. Найдите угол между наклонной и плоскостью (в градусах).",
+        "hints": [],
+        "solution": "$\\cos\\varphi = \\dfrac{p}{l}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 4, 6]
+        },
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [1, 2, 3, 4]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "pyramid",
+        "n": 4,
+        "a": 4,
+        "h": 4,
+        "segments": [
+          {
+            "from": "S",
+            "to": "O"
+          },
+          {
+            "from": "O",
+            "to": "M"
+          },
+          {
+            "from": "S",
+            "to": "M"
+          }
+        ],
+        "points": [
+          {
+            "name": "O",
+            "of": ["A", "B", "C", "D"]
+          },
+          {
+            "name": "M",
+            "on": ["B", "C"]
+          }
+        ],
+        "angles": [
+          {
+            "at": "M",
+            "from": "O",
+            "to": "S",
+            "s": "φ"
+          }
+        ]
+      },
+      "answer": "atan(2 * h / a) * 180 / pi",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "В правильной четырёхугольной пирамиде сторона основания {{a}}, высота {{h}}. Найдите угол $\\varphi$ между боковой гранью и основанием (в градусах, см. рисунок).",
+        "hints": [],
+        "solution": "$OM = a/2$ — проекция апофемы $SM$; $\\operatorname{tg}\\varphi = \\dfrac{h}{a/2}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 4, 6]
+        },
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [1, 2, 3, 4]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "pyramid",
+        "n": 4,
+        "a": 4,
+        "h": 4,
+        "segments": [
+          {
+            "from": "S",
+            "to": "O"
+          },
+          {
+            "from": "O",
+            "to": "C"
+          }
+        ],
+        "points": [
+          {
+            "name": "O",
+            "of": ["A", "B", "C", "D"]
+          }
+        ],
+        "angles": [
+          {
+            "at": "C",
+            "from": "O",
+            "to": "S",
+            "s": "φ"
+          }
+        ]
+      },
+      "answer": "atan(h * sqrt(2) / a) * 180 / pi",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "В правильной четырёхугольной пирамиде сторона основания {{a}}, высота {{h}}. Найдите угол $\\varphi$ между боковым ребром и основанием (в градусах, см. рисунок).",
+        "hints": [],
+        "solution": "$OC = \\dfrac{a\\sqrt2}{2}$, $\\operatorname{tg}\\varphi = \\dfrac{h}{OC}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [2, 3, 5, 7]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * h",
+      "tolerance": {},
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Высота правильной четырёхугольной пирамиды {{h}} см, боковые грани наклонены к основанию под углом 45°. Найдите сторону основания.",
+        "hints": [],
+        "solution": "При угле $45°$ высота равна половине стороны: $h = a/2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "s",
+          "kind": "choice",
+          "values": [10, 12, 20, 24]
+        },
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [30, 45, 60]
+        }
+      ],
+      "constraints": [],
+      "answer": "s * cos(x * pi / 180)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см²"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Площадь треугольника {{s}} см², угол между его плоскостью и плоскостью проекции {{x}}°. Найдите площадь ортогональной проекции (см²).",
+        "hints": [],
+        "solution": "$S_{пр} = S \\cos \\varphi$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [30, 45, 60, 90]
+        },
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [4, 6, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "d * sin(x * pi / 180)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Точка на грани двугранного угла величиной {{x}}° удалена от ребра на {{d}} см. Найдите расстояние от точки до другой грани.",
+        "hints": [],
+        "solution": "Перпендикуляр к другой грани лежит в плоскости линейного угла: $d \\sin\\varphi$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "cube",
+        "a": 4,
+        "segments": [],
+        "section": ["A₁", "B", "C", "D₁"]
+      },
+      "answer": "45",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите угол между плоскостями $ABC$ и $A_1BC$ куба (в градусах, см. рисунок).",
+        "hints": [],
+        "solution": "$AB \\perp BC$, $A_1B \\perp BC$ — линейный угол $A_1BA = 45°$."
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Какие утверждения верны?",
+        "hints": [],
+        "solution": "Угол с проекцией — наименьший из углов с прямыми плоскости; угол между прямыми не больше $90°$.",
+        "options": [
+          "Угол между прямой и плоскостью не больше 90°",
+          "Плоскость линейного угла перпендикулярна ребру двугранного угла",
+          "Все линейные углы одного двугранного угла равны",
+          "Угол между скрещивающимися прямыми может быть тупым",
+          "Угол между наклонной и плоскостью больше угла между наклонной и любой прямой плоскости"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "medium",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Куб $ABCDA_1B_1C_1D_1$. Сопоставьте пару прямых и угол между ними.",
+        "hints": [],
+        "solution": "$BC_1 \\parallel AD_1$, треугольник $AB_1D_1$ правильный.",
+        "options": ["$AB$ и $C_1D_1$", "$AB_1$ и $CD$", "$AB_1$ и $BC_1$", "$AA_1$ и $BD$"],
+        "matches": ["$0°$", "$45°$", "$60°$", "$90°$"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "medium",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Правильная четырёхугольная пирамида со стороной основания $a$. Расположите по возрастанию угла между боковой гранью и основанием.",
+        "hints": [],
+        "solution": "$\\operatorname{tg}\\varphi = 2h/a$ растёт вместе с $h$.",
+        "options": ["$h = a/4$", "$h = a/2$", "$h = a$", "$h = 2a$"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "medium",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Площадь ортогональной проекции многоугольника равна его площади, умноженной на ___ угла между плоскостями.",
+        "hints": [],
+        "solution": "$S_{пр} = S \\cos\\varphi$.",
+        "accepted": ["косинус"]
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "medium",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "sqrt(a^2 + b^2 + c^2)",
+      "variables": ["a", "b", "c"],
+      "range": [1, 10]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите длину диагонали прямоугольного параллелепипеда с измерениями $a$, $b$, $c$.",
+        "hints": [],
+        "solution": "Дважды теорема Пифагора."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Чему равен угол между плоскостями $ABCD$ и $BB_1D_1D$ куба?",
+        "hints": [],
+        "solution": "Плоскость $BB_1D_1D$ проходит через $BB_1 \\perp (ABCD)$.",
+        "options": ["90°", "45°", "60°", "0°"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [3, 6, 9]
+        },
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "pyramid",
+        "n": 3,
+        "a": 4,
+        "h": 3.5,
+        "turn": -25,
+        "segments": [
+          {
+            "from": "S",
+            "to": "O"
+          },
+          {
+            "from": "O",
+            "to": "M"
+          },
+          {
+            "from": "S",
+            "to": "M"
+          }
+        ],
+        "points": [
+          {
+            "name": "O",
+            "of": ["A", "B", "C"]
+          },
+          {
+            "name": "M",
+            "on": ["B", "C"]
+          }
+        ],
+        "angles": [
+          {
+            "at": "M",
+            "from": "O",
+            "to": "S",
+            "s": "φ"
+          }
+        ]
+      },
+      "answer": "atan(2 * sqrt(3) * h / a) * 180 / pi",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "В правильной треугольной пирамиде сторона основания {{a}}, высота {{h}}. Найдите угол $\\varphi$ между боковой гранью и основанием (в градусах, см. рисунок).",
+        "hints": [],
+        "solution": "$OM = r = \\dfrac{a}{2\\sqrt3}$, $\\operatorname{tg}\\varphi = \\dfrac{h}{r}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [3, 6, 9]
+        },
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        }
+      ],
+      "constraints": [],
+      "answer": "atan(sqrt(3) * h / a) * 180 / pi",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "В правильной треугольной пирамиде сторона основания {{a}}, высота {{h}}. Найдите угол между боковым ребром и основанием (в градусах).",
+        "hints": [],
+        "solution": "$R = \\dfrac{a}{\\sqrt3}$, $\\operatorname{tg}\\varphi = \\dfrac{h}{R}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "acos(1 / sqrt(3)) * 180 / pi",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Все рёбра тетраэдра равны. Найдите угол между ребром и плоскостью грани, которой оно не принадлежит, но с которой имеет общую вершину (в градусах).",
+        "hints": [],
+        "solution": "Проекция ребра — радиус $R = a/\\sqrt3$, $\\cos\\varphi = 1/\\sqrt3$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "acos(1 / 3) * 180 / pi",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Все рёбра тетраэдра равны. Найдите двугранный угол при ребре (в градусах).",
+        "hints": [],
+        "solution": "Линейный угол — между двумя высотами граней $\\dfrac{a\\sqrt3}{2}$, $\\cos\\varphi = \\dfrac{r}{h_{гр}} = \\dfrac13$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "cube",
+        "a": 4,
+        "segments": [
+          {
+            "from": "A₁",
+            "to": "O"
+          },
+          {
+            "from": "A",
+            "to": "O"
+          }
+        ],
+        "points": [
+          {
+            "name": "O",
+            "of": ["A", "C"]
+          }
+        ],
+        "section": ["A₁", "B", "D"],
+        "angles": [
+          {
+            "at": "O",
+            "from": "A",
+            "to": "A₁",
+            "s": "φ"
+          }
+        ]
+      },
+      "answer": "atan(sqrt(2)) * 180 / pi",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите угол $\\varphi$ между плоскостями $A_1BD$ и $ABCD$ куба, $O$ — центр основания (в градусах, см. рисунок).",
+        "hints": [],
+        "solution": "$AO \\perp BD$, $A_1O \\perp BD$; $\\operatorname{tg}\\varphi = \\dfrac{AA_1}{AO} = \\sqrt2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "cube",
+        "a": 4,
+        "segments": [
+          {
+            "from": "A₁",
+            "to": "B"
+          },
+          {
+            "from": "B₁",
+            "to": "C"
+          }
+        ]
+      },
+      "answer": "60",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите угол между прямыми $A_1B$ и $B_1C$ куба (в градусах).",
+        "hints": [],
+        "solution": "$A_1B \\parallel D_1C$; треугольник $B_1CD_1$ правильный."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "cube",
+        "a": 4,
+        "segments": [
+          {
+            "from": "A",
+            "to": "C"
+          },
+          {
+            "from": "B₁",
+            "to": "D"
+          }
+        ]
+      },
+      "answer": "90",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите угол между прямыми $AC$ и $B_1D$ куба (в градусах).",
+        "hints": [],
+        "solution": "$AC \\perp BD$ и $AC \\perp BB_1$, значит $AC \\perp (BB_1D_1D)$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [30, 45, 60]
+        }
+      ],
+      "constraints": [],
+      "answer": "84 * cos(x * pi / 180)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см²"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Треугольник со сторонами 13, 14 и 15 см ортогонально проектируется на плоскость, образующую с его плоскостью угол {{x}}°. Найдите площадь проекции (см²).",
+        "hints": [],
+        "solution": "По формуле Герона $S = 84$; $S_{пр} = S\\cos\\varphi$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [30, 45, 60]
+        },
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [3, 4, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "d / sin(x * pi / 180)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Точка на одной грани двугранного угла величиной {{x}}° удалена от другой грани на {{d}} см. Найдите расстояние от точки до ребра.",
+        "hints": [],
+        "solution": "В плоскости линейного угла: $d = m\\sin\\varphi$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Все боковые грани пирамиды наклонены к основанию под одним углом. Куда проектируется вершина?",
+        "hints": [],
+        "solution": "Равные углы — равные расстояния от проекции вершины до сторон основания.",
+        "options": [
+          "В центр вписанной в основание окружности",
+          "В центр описанной около основания окружности",
+          "В вершину основания",
+          "В середину стороны основания"
+        ]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Правильная четырёхугольная пирамида. Что верно?",
+        "hints": [],
+        "solution": "$\\operatorname{tg} = h/(a/2)$ для грани и $h/(a/\\sqrt2)$ для ребра.",
+        "options": [
+          "Боковые рёбра наклонены к основанию под равными углами",
+          "Боковые грани наклонены к основанию под равными углами",
+          "Угол между боковой гранью и основанием больше угла между боковым ребром и основанием",
+          "Угол между боковым ребром и основанием больше угла между гранью и основанием",
+          "Двугранный угол при основании прямой"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Правильная четырёхугольная пирамида со стороной основания 2. Сопоставьте высоту и угол между боковой гранью и основанием.",
+        "hints": [],
+        "solution": "$\\operatorname{tg}\\varphi = h$, так как $a/2 = 1$.",
+        "options": ["$h = 1$", "$h = \\sqrt3$", "$h = \\dfrac{1}{\\sqrt3}$", "$h = \\sqrt2$"],
+        "matches": ["$45°$", "$60°$", "$30°$", "$\\approx 54{,}7°$"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Куб $ABCDA_1B_1C_1D_1$. Расположите углы по возрастанию.",
+        "hints": [],
+        "solution": "$\\approx 35{,}3°$; $\\approx 54{,}7°$; $60°$; $90°$.",
+        "options": [
+          "Между диагональю $AC_1$ и плоскостью $ABCD$",
+          "Между плоскостями $A_1BD$ и $ABCD$",
+          "Между прямыми $AB_1$ и $BC_1$",
+          "Между прямыми $AC$ и $B_1D$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Если все боковые рёбра пирамиды наклонены к основанию под одним углом, вершина проектируется в центр ___ окружности.",
+        "hints": [],
+        "solution": "Равные наклонные — равные проекции.",
+        "accepted": ["описанной"]
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "2 * h / a",
+      "variables": ["h", "a"],
+      "range": [1, 10]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите тангенс угла между боковой гранью правильной четырёхугольной пирамиды и основанием через высоту $h$ и сторону основания $a$.",
+        "hints": [],
+        "solution": "Проекция апофемы равна $a/2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [3, 4, 6]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [2, 4, 5]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [3, 5, 7]
+        }
+      ],
+      "constraints": [],
+      "answer": "asin(b / sqrt(a^2 + b^2 + c^2)) * 180 / pi",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Измерения прямоугольного параллелепипеда: $AB = {{a}}$, $BC = {{b}}$, $AA_1 = {{c}}$. Найдите угол между диагональю $AC_1$ и плоскостью $AA_1B_1B$ (в градусах).",
+        "hints": [],
+        "solution": "Проекция $C_1$ на грань — $B_1$; $\\sin\\varphi = \\dfrac{B_1C_1}{AC_1}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "cube",
+        "a": 4,
+        "segments": [
+          {
+            "from": "A",
+            "to": "C₁"
+          }
+        ],
+        "section": ["A₁", "B", "D"]
+      },
+      "answer": "90",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите угол между диагональю куба $AC_1$ и плоскостью $A_1BD$ (в градусах).",
+        "hints": [],
+        "solution": "$AC_1 \\perp BD$ и $AC_1 \\perp A_1B$ по теореме о трёх перпендикулярах."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "acos(1 / 3) * 180 / pi",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите угол между плоскостями $A_1BD$ и $C_1BD$ куба (в градусах).",
+        "hints": [],
+        "solution": "Линейный угол $A_1OC_1$, $O$ — центр основания: $A_1O = C_1O = a\\sqrt{3/2}$, $A_1C_1 = a\\sqrt2$, $\\cos = \\dfrac13$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [3, 6, 9, 12]
+        },
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [30, 45, 60]
+        }
+      ],
+      "constraints": [],
+      "answer": "a / (2 * sqrt(3)) * tan(x * pi / 180)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "В правильной треугольной пирамиде сторона основания {{a}}, боковые грани наклонены к основанию под углом {{x}}°. Найдите высоту пирамиды.",
+        "hints": [],
+        "solution": "$h = r \\operatorname{tg}\\varphi$, $r = \\dfrac{a}{2\\sqrt3}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 4, 6]
+        },
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [30, 45, 60]
+        }
+      ],
+      "constraints": [],
+      "answer": "3 * sqrt(3) / 2 * a^2 * cos(x * pi / 180)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см²"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Правильный шестиугольник со стороной {{a}} см ортогонально проектируется на плоскость под углом {{x}}°. Найдите площадь проекции (см²).",
+        "hints": [],
+        "solution": "$S = \\dfrac{3\\sqrt3}{2}a^2$, $S_{пр} = S\\cos\\varphi$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [60, 90, 120]
+        },
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [2, 3, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "d / sin(x * pi / 360)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Точка внутри двугранного угла величиной {{x}}° удалена от обеих граней на {{d}} см. Найдите расстояние от точки до ребра.",
+        "hints": [],
+        "solution": "Точка лежит на биссекторе линейного угла: $d = m \\sin\\dfrac{\\varphi}{2}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "pyramid",
+        "n": 3,
+        "a": 4,
+        "h": 3.5,
+        "turn": -25,
+        "vertices": ["A", "B", "C", "D"],
+        "segments": [
+          {
+            "from": "A",
+            "to": "B"
+          },
+          {
+            "from": "C",
+            "to": "D"
+          }
+        ]
+      },
+      "answer": "90",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Все рёбра тетраэдра $ABCD$ равны. Найдите угол между прямыми $AB$ и $CD$ (в градусах).",
+        "hints": [],
+        "solution": "Проекция $D$ — центр $ABC$, $CO \\perp AB$; по теореме о трёх перпендикулярах $CD \\perp AB$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "45",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Все рёбра правильной четырёхугольной пирамиды равны. Найдите угол между боковым ребром и основанием (в градусах).",
+        "hints": [],
+        "solution": "$R = \\dfrac{a\\sqrt2}{2}$, $h = \\sqrt{a^2 - R^2} = R$."
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Какие утверждения о кубе $ABCDA_1B_1C_1D_1$ верны?",
+        "hints": [],
+        "solution": "Угол диагонали с гранью $\\approx 35{,}3°$, плоскости $A_1BD$ и $CB_1D_1$ параллельны.",
+        "options": [
+          "Диагональ $AC_1$ перпендикулярна плоскости $A_1BD$",
+          "Угол между $AB_1$ и $BC_1$ равен 60°",
+          "Угол между соседними гранями равен 90°",
+          "Угол между диагональю куба и гранью равен 45°",
+          "Плоскости $A_1BD$ и $CB_1D_1$ перпендикулярны"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "hard",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Все рёбра тетраэдра равны. Сопоставьте угол и значение.",
+        "hints": [],
+        "solution": "$\\cos = \\dfrac13$ и $\\cos = \\dfrac{1}{\\sqrt3}$.",
+        "options": [
+          "Между скрещивающимися рёбрами",
+          "Между рёбрами с общей вершиной",
+          "Двугранный угол при ребре",
+          "Между ребром и гранью"
+        ],
+        "matches": ["$90°$", "$60°$", "$\\approx 70{,}5°$", "$\\approx 54{,}7°$"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "hard",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите шаги построения линейного угла двугранного угла при ребре $BC$ правильной пирамиды $SABC$.",
+        "hints": [],
+        "solution": "Обе медианы равнобедренных треугольников — высоты.",
+        "options": [
+          "Отметить середину $M$ ребра $BC$",
+          "Провести $AM \\perp BC$ в плоскости основания",
+          "Провести $SM \\perp BC$ в грани $SBC$",
+          "Угол $SMA$ — линейный угол"
+        ]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "hard",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Угол между наклонной и плоскостью — наименьший из углов, которые наклонная образует с ___ этой плоскости.",
+        "hints": [],
+        "solution": "Свойство угла между прямой и плоскостью.",
+        "accepted": ["прямыми"]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Многоугольник площади $S$ проектируется на плоскость под углом $\\varphi$. Какая формула верна для площади проекции?",
+        "hints": [],
+        "solution": "Теорема о площади ортогональной проекции.",
+        "options": [
+          "$S\\cos\\varphi$",
+          "$S\\sin\\varphi$",
+          "$S / \\cos\\varphi$",
+          "$S\\operatorname{tg}\\varphi$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 4, 6]
+        },
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [30, 45, 60]
+        }
+      ],
+      "constraints": [],
+      "answer": "a^2 / cos(x * pi / 180)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см²"
+    },
+    "texts": {
+      "ru": {
+        "statement": "В правильной четырёхугольной пирамиде сторона основания {{a}} см, боковые грани наклонены к основанию под углом {{x}}°. Найдите площадь боковой поверхности (см²).",
+        "hints": [],
+        "solution": "Основание — проекция боковой поверхности: $S_{бок} = \\dfrac{S_{осн}}{\\cos\\varphi}$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "hard",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "s / c",
+      "variables": ["s", "c"],
+      "range": [0.2, 0.9]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Все боковые грани пирамиды наклонены к основанию под углом $\\varphi$, $c = \\cos\\varphi$. Запишите площадь боковой поверхности через площадь основания $s$.",
+        "hints": [],
+        "solution": "Основание — ортогональная проекция боковой поверхности."
+      }
+    }
+  }
+]
