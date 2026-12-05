@@ -3,6 +3,7 @@ import { evalNumber } from './expr.ts';
 import { substitute, type EngineLocale } from './format.ts';
 import { FigureError, label, labels, num, type Prim, type Pt, type Tone } from './figure-base.ts';
 import { constructionPrims, constructionSchema } from './figure-construction.ts';
+import { fieldPrims, fieldSchema } from './figure-field.ts';
 import { solidPrims, solidSchema } from './figure-solid.ts';
 
 export { FigureError, type Prim, type Pt, type Tone };
@@ -149,6 +150,7 @@ export const figureSchema = z.discriminatedUnion('kind', [
   }),
   solidSchema,
   constructionSchema,
+  fieldSchema,
 ]);
 export type FigureSpec = z.infer<typeof figureSchema>;
 
@@ -531,6 +533,9 @@ export function buildFigure(
       break;
     case 'construction':
       prims.push(...constructionPrims(spec, n, L));
+      break;
+    case 'field':
+      prims.push(...fieldPrims(spec, n, L));
       break;
   }
   return { kind: spec.kind, prims };
