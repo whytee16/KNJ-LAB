@@ -1,0 +1,1854 @@
+[
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        },
+        {
+          "name": "y",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        },
+        {
+          "name": "z",
+          "kind": "choice",
+          "values": [2, 4, 5]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "axes",
+        "points": [
+          {
+            "name": "A",
+            "at": ["x", "y", "z"],
+            "drop": true
+          }
+        ]
+      },
+      "answer": "-x",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "При симметрии относительно начала координат точку $A({{x}}; {{y}}; {{z}})$ переходит в точку $B$ (см. рисунок). Найдите абсциссу точки $B$.",
+        "hints": [],
+        "solution": "Центральная симметрия относительно $O$: $(x; y; z) \\to (-x; -y; -z)$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        },
+        {
+          "name": "y",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        },
+        {
+          "name": "z",
+          "kind": "choice",
+          "values": [2, 4, 5]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "axes",
+        "points": [
+          {
+            "name": "A",
+            "at": ["x", "y", "z"],
+            "drop": true
+          }
+        ]
+      },
+      "answer": "-z",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "При симметрии относительно плоскости $Oxy$ точку $A({{x}}; {{y}}; {{z}})$ переходит в точку $B$ (см. рисунок). Найдите аппликату точки $B$.",
+        "hints": [],
+        "solution": "Относительно плоскости $Oxy$ меняется знак только аппликаты."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        },
+        {
+          "name": "y",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        },
+        {
+          "name": "z",
+          "kind": "choice",
+          "values": [2, 4, 5]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "axes",
+        "points": [
+          {
+            "name": "A",
+            "at": ["x", "y", "z"],
+            "drop": true
+          }
+        ]
+      },
+      "answer": "-y",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "При симметрии относительно оси $Oz$ точку $A({{x}}; {{y}}; {{z}})$ переходит в точку $B$ (см. рисунок). Найдите ординату точки $B$.",
+        "hints": [],
+        "solution": "Относительно оси $Oz$: $(x; y; z) \\to (-x; -y; z)$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        },
+        {
+          "name": "y",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        },
+        {
+          "name": "z",
+          "kind": "choice",
+          "values": [2, 4, 5]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [-3, -1, 2, 3]
+        }
+      ],
+      "constraints": [],
+      "answer": "z + c",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Параллельный перенос на вектор $\\vec p(1; -2; {{c}})$ переводит точку $A({{x}}; {{y}}; {{z}})$ в точку $B$. Найдите аппликату точки $B$.",
+        "hints": [],
+        "solution": "При переносе к координатам прибавляются координаты вектора."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        },
+        {
+          "name": "y",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        },
+        {
+          "name": "z",
+          "kind": "choice",
+          "values": [2, 4, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "-x + y + z",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "При симметрии относительно плоскости $Oyz$ точку $A({{x}}; {{y}}; {{z}})$ переходит в точку $B$. Найдите сумму координат точки $B$.",
+        "hints": [],
+        "solution": "Относительно плоскости $Oyz$ меняется знак абсциссы."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Какая координата меняет знак при симметрии относительно плоскости $Oxz$?",
+        "hints": [],
+        "solution": "Плоскость $Oxz$ задаётся уравнением $y = 0$.",
+        "options": ["Ордината", "Абсцисса", "Аппликата", "Все три"]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Какое преобразование не является движением?",
+        "hints": [],
+        "solution": "Гомотетия с $|k| \\ne 1$ меняет расстояния.",
+        "options": [
+          "Гомотетия с коэффициентом 2",
+          "Центральная симметрия",
+          "Параллельный перенос",
+          "Поворот вокруг прямой"
+        ]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Преобразование пространства, сохраняющее расстояния между точками, называется ___.",
+        "hints": [],
+        "solution": "Определение.",
+        "accepted": ["движением"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Симметрию относительно плоскости называют также ___ симметрией.",
+        "hints": [],
+        "solution": "Плоскость — как зеркало.",
+        "accepted": ["зеркальной"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "easy",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сопоставьте преобразование и образ точки $(x; y; z)$.",
+        "hints": [],
+        "solution": "Меняют знак координаты, не лежащие в плоскости (на оси) симметрии.",
+        "options": [
+          "Симметрия относительно начала координат",
+          "Симметрия относительно плоскости $Oxy$",
+          "Симметрия относительно оси $Ox$",
+          "Перенос на вектор $(1; 0; 0)$"
+        ],
+        "matches": ["$(-x; -y; -z)$", "$(x; y; -z)$", "$(x; -y; -z)$", "$(x + 1; y; z)$"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Что сохраняет любое движение?",
+        "hints": [],
+        "solution": "Движение переводит фигуру в равную ей, но может сдвинуть и повернуть её.",
+        "options": [
+          "Расстояния между точками",
+          "Углы между прямыми",
+          "Объёмы тел",
+          "Координаты всех точек",
+          "Направление каждого вектора"
+        ]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "easy",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Точки отразили относительно плоскости $Oxy$. Расположите исходные точки по возрастанию аппликаты их образов.",
+        "hints": [],
+        "solution": "Аппликаты образов: $-3$; $-1$; $2$; $5$.",
+        "options": ["$A(0; 0; 3)$", "$B(0; 0; 1)$", "$C(0; 0; -2)$", "$D(0; 0; -5)$"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 3, 4, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "k^2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Тело подвергли подобию с коэффициентом {{k}}. Во сколько раз увеличилась площадь его поверхности?",
+        "hints": [],
+        "solution": "Площади подобных тел относятся как $k^2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [2, 3, 5]
+        },
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 3]
+        }
+      ],
+      "constraints": [],
+      "answer": "v * k^3",
+      "tolerance": {},
+      "unit": "см³"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Объём тела {{v}} см³. Найдите объём тела, подобного ему с коэффициентом {{k}}.",
+        "hints": [],
+        "solution": "Объёмы подобных тел относятся как $k^3$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "cube",
+        "a": 4
+      },
+      "answer": "9",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько плоскостей симметрии у куба (см. рисунок)?",
+        "hints": [],
+        "solution": "3 плоскости параллельны граням, 6 проходят через противоположные рёбра."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        },
+        {
+          "name": "y",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        },
+        {
+          "name": "z",
+          "kind": "choice",
+          "values": [2, 4, 5]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "axes",
+        "points": [
+          {
+            "name": "A",
+            "at": ["x", "y", "z"],
+            "drop": true
+          }
+        ]
+      },
+      "answer": "2 * sqrt(x^2 + y^2 + z^2)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите расстояние между точкой $A({{x}}; {{y}}; {{z}})$ и её образом при симметрии относительно начала координат (см. рисунок).",
+        "hints": [],
+        "solution": "Расстояние равно $2 \\cdot OA$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        },
+        {
+          "name": "y",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        },
+        {
+          "name": "z",
+          "kind": "choice",
+          "values": [2, 4, 5]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "axes",
+        "points": [
+          {
+            "name": "A",
+            "at": ["x", "y", "z"],
+            "drop": true
+          }
+        ]
+      },
+      "answer": "2 * z",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите расстояние между точкой $A({{x}}; {{y}}; {{z}})$ и её образом при симметрии относительно плоскости $Oxy$ (см. рисунок).",
+        "hints": [],
+        "solution": "Расстояние равно удвоенному расстоянию до плоскости: $2|z|$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        },
+        {
+          "name": "y",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        },
+        {
+          "name": "z",
+          "kind": "choice",
+          "values": [2, 4, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * sqrt(x^2 + y^2)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите расстояние между точкой $A({{x}}; {{y}}; {{z}})$ и её образом при симметрии относительно оси $Oz$.",
+        "hints": [],
+        "solution": "Расстояние до оси $Oz$ равно $\\sqrt{x^2 + y^2}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "x1",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "y1",
+          "kind": "choice",
+          "values": [1, 3]
+        },
+        {
+          "name": "z1",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "x2",
+          "kind": "choice",
+          "values": [3, 4, 5]
+        },
+        {
+          "name": "y2",
+          "kind": "choice",
+          "values": [2, 4]
+        },
+        {
+          "name": "z2",
+          "kind": "choice",
+          "values": [3, 5, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * x2 - x1",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Точка $B$ симметрична точке $A({{x1}}; {{y1}}; {{z1}})$ относительно точки $M({{x2}}; {{y2}}; {{z2}})$. Найдите абсциссу точки $B$.",
+        "hints": [],
+        "solution": "$M$ — середина $AB$: $x_B = 2x_M - x_A$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "x1",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "y1",
+          "kind": "choice",
+          "values": [1, 3]
+        },
+        {
+          "name": "z1",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "x2",
+          "kind": "choice",
+          "values": [3, 4, 5]
+        },
+        {
+          "name": "y2",
+          "kind": "choice",
+          "values": [2, 4]
+        },
+        {
+          "name": "z2",
+          "kind": "choice",
+          "values": [3, 5, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "y2 - y1",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Параллельный перенос переводит точку $A({{x1}}; {{y1}}; {{z1}})$ в точку $B({{x2}}; {{y2}}; {{z2}})$. Найдите ординату образа начала координат.",
+        "hints": [],
+        "solution": "Вектор переноса $\\overrightarrow{AB}$; образ начала координат имеет его координаты."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [8, 27, 64, 125]
+        }
+      ],
+      "constraints": [],
+      "answer": "cbrt(n)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Объём одного куба в {{n}} раз больше объёма другого. Во сколько раз ребро первого куба больше ребра второго?",
+        "hints": [],
+        "solution": "Кубы подобны: $k^3 = n$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [4, 9, 16, 25]
+        }
+      ],
+      "constraints": [],
+      "answer": "m^(3 / 2)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Площади поверхностей двух подобных тел относятся как {{m}} : 1. Во сколько раз объём большего тела больше?",
+        "hints": [],
+        "solution": "$k^2 = m$, $\\dfrac{V_1}{V_2} = k^3$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [27, 54, 81, 108]
+        },
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [1, 2]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "pyramid",
+        "n": 4,
+        "a": 4,
+        "h": 4,
+        "points": [
+          {
+            "name": "K",
+            "on": ["S", "A"],
+            "t": "1 / (k + 1)"
+          },
+          {
+            "name": "L",
+            "on": ["S", "B"],
+            "t": "1 / (k + 1)"
+          },
+          {
+            "name": "M",
+            "on": ["S", "C"],
+            "t": "1 / (k + 1)"
+          },
+          {
+            "name": "N",
+            "on": ["S", "D"],
+            "t": "1 / (k + 1)"
+          }
+        ],
+        "section": ["K", "L", "M", "N"]
+      },
+      "answer": "v / (k + 1)^3",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см³"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Объём пирамиды {{v}} см³. Плоскость, параллельная основанию, делит высоту в отношении 1 : {{k}}, считая от вершины (см. рисунок). Найдите объём отсечённой пирамиды.",
+        "hints": [],
+        "solution": "Отсечённая пирамида подобна данной с $k = \\dfrac{1}{k + 1}$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "cube",
+        "a": 4
+      },
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько осей симметрии у куба?",
+        "hints": [],
+        "solution": "3 оси проходят через центры противоположных граней, 6 — через середины противоположных рёбер.",
+        "options": ["9", "3", "4", "12"]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "У какого тела есть центр симметрии?",
+        "hints": [],
+        "solution": "Центр симметрии куба — точка пересечения его диагоналей.",
+        "options": ["Куб", "Правильный тетраэдр", "Правильная четырёхугольная пирамида", "Конус"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Какие тела имеют центр симметрии?",
+        "hints": [],
+        "solution": "У пирамид и конуса центра симметрии нет.",
+        "options": ["Шар", "Куб", "Прямоугольный параллелепипед", "Конус", "Правильный тетраэдр"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "medium",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сопоставьте симметрию и образ точки $A(1; 2; 3)$.",
+        "hints": [],
+        "solution": "Знак сохраняют координаты, лежащие в плоскости или на оси симметрии.",
+        "options": [
+          "Относительно начала координат",
+          "Относительно плоскости $Oxy$",
+          "Относительно плоскости $Oyz$",
+          "Относительно оси $Oy$"
+        ],
+        "matches": ["$(-1; -2; -3)$", "$(1; 2; -3)$", "$(-1; 2; 3)$", "$(-1; 2; -3)$"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "medium",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Куб подвергли подобию. Расположите величины по возрастанию.",
+        "hints": [],
+        "solution": "$2$; $4$; $8$; $27$.",
+        "options": [
+          "Отношение рёбер при $k = 2$",
+          "Отношение площадей граней при $k = 2$",
+          "Отношение объёмов при $k = 2$",
+          "Отношение объёмов при $k = 3$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "medium",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "2 * m - x",
+      "variables": ["m", "x"],
+      "range": [1, 10]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите абсциссу образа точки с абсциссой $x$ при симметрии относительно точки с абсциссой $m$.",
+        "hints": [],
+        "solution": "Центр симметрии — середина отрезка."
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "medium",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Если при симметрии относительно точки $O$ фигура переходит в себя, то $O$ называют ___ симметрии фигуры.",
+        "hints": [],
+        "solution": "Определение.",
+        "accepted": ["центром"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        },
+        {
+          "name": "y",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        },
+        {
+          "name": "z",
+          "kind": "choice",
+          "values": [2, 4, 5]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "axes",
+        "points": [
+          {
+            "name": "A",
+            "at": ["x", "y", "z"],
+            "drop": true
+          }
+        ]
+      },
+      "answer": "-y",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Поворот на 90° вокруг оси $Oz$ (против часовой стрелки, если смотреть с положительного направления оси) переводит точку $A({{x}}; {{y}}; {{z}})$ в точку $B$ (см. рисунок). Найдите абсциссу точки $B$.",
+        "hints": [],
+        "solution": "Поворот на 90° вокруг $Oz$: $(x; y; z) \\to (-y; x; z)$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        },
+        {
+          "name": "y",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        },
+        {
+          "name": "z",
+          "kind": "choice",
+          "values": [2, 4, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "-z",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Поворот на 90° вокруг оси $Ox$ (против часовой стрелки, если смотреть с положительного направления оси) переводит точку $A({{x}}; {{y}}; {{z}})$ в точку $B$. Найдите ординату точки $B$.",
+        "hints": [],
+        "solution": "Поворот на 90° вокруг $Ox$: $(x; y; z) \\to (x; -z; y)$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        },
+        {
+          "name": "y",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        },
+        {
+          "name": "z",
+          "kind": "choice",
+          "values": [2, 4, 5]
+        },
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [0.5, 2, 3]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "axes",
+        "points": [
+          {
+            "name": "A",
+            "at": ["x", "y", "z"],
+            "drop": true
+          }
+        ]
+      },
+      "answer": "k * sqrt(x^2 + y^2 + z^2)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Гомотетия с центром в начале координат и коэффициентом {{k}} переводит точку $A({{x}}; {{y}}; {{z}})$ в точку $B$. Найдите длину $OB$.",
+        "hints": [],
+        "solution": "$OB = |k| \\cdot OA$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        },
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [-2, 2, 3]
+        }
+      ],
+      "constraints": [],
+      "answer": "(abs(k) * a)^3",
+      "tolerance": {},
+      "unit": "см³"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Куб с ребром {{a}} см подвергли гомотетии с коэффициентом {{k}}. Найдите объём образа.",
+        "hints": [],
+        "solution": "Ребро образа $|k|a$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "x1",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "y1",
+          "kind": "choice",
+          "values": [1, 3]
+        },
+        {
+          "name": "z1",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "x2",
+          "kind": "choice",
+          "values": [3, 4, 5]
+        },
+        {
+          "name": "y2",
+          "kind": "choice",
+          "values": [2, 4]
+        },
+        {
+          "name": "z2",
+          "kind": "choice",
+          "values": [3, 5, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * z2 - z1",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Точка $M({{x2}}; {{y2}}; {{z2}})$ — середина отрезка $AB$, $A({{x1}}; {{y1}}; {{z1}})$. Найдите аппликату точки $B$.",
+        "hints": [],
+        "solution": "$B$ — образ $A$ при симметрии относительно $M$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "y",
+          "kind": "choice",
+          "values": [1, 3]
+        },
+        {
+          "name": "z1",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        },
+        {
+          "name": "z2",
+          "kind": "choice",
+          "values": [5, 7, 9]
+        }
+      ],
+      "constraints": [],
+      "answer": "(z1 + z2) / 2",
+      "tolerance": {},
+      "decimals": 1
+    },
+    "texts": {
+      "ru": {
+        "statement": "Точки $A({{x}}; {{y}}; {{z1}})$ и $B({{x}}; {{y}}; {{z2}})$ симметричны относительно плоскости, параллельной $Oxy$. Найдите расстояние от этой плоскости до плоскости $Oxy$.",
+        "hints": [],
+        "solution": "Плоскость проходит через середину $AB$: $z = \\dfrac{z_1 + z_2}{2}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [4, 6, 9]
+        },
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [5, 10, 16]
+        }
+      ],
+      "constraints": [],
+      "answer": "v * (b / a)^3",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см³"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Два цилиндра подобны, радиусы их оснований {{a}} и {{b}} см. Объём меньшего {{v}} см³. Найдите объём большего.",
+        "hints": [],
+        "solution": "Коэффициент подобия $\\dfrac ba$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [3, 4, 5, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "n + 1",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько плоскостей симметрии у правильной {{n}}-угольной призмы, высота которой не равна стороне основания?",
+        "hints": [],
+        "solution": "$n$ плоскостей проходят через ось призмы, ещё одна — через середины боковых рёбер."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [3, 4, 5, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "n",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько плоскостей симметрии у правильной {{n}}-угольной пирамиды?",
+        "hints": [],
+        "solution": "Все плоскости симметрии проходят через высоту пирамиды и ось симметрии основания."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Чем является композиция симметрий относительно двух параллельных плоскостей?",
+        "hints": [],
+        "solution": "Перенос на вектор, перпендикулярный плоскостям, длиной в удвоенное расстояние между ними.",
+        "options": [
+          "Параллельным переносом",
+          "Поворотом",
+          "Центральной симметрией",
+          "Зеркальной симметрией"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Чем является композиция симметрий относительно двух перпендикулярных плоскостей?",
+        "hints": [],
+        "solution": "Это поворот на 180° вокруг линии пересечения плоскостей.",
+        "options": [
+          "Симметрией относительно прямой их пересечения",
+          "Параллельным переносом",
+          "Центральной симметрией",
+          "Тождественным преобразованием"
+        ]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Что верно для гомотетии с коэффициентом $k$ ($k \\ne 0$)?",
+        "hints": [],
+        "solution": "Площади умножаются на $k^2$; движение — только при $|k| = 1$.",
+        "options": [
+          "Расстояния умножаются на $|k|$",
+          "Объёмы умножаются на $|k|^3$",
+          "Плоскость переходит в параллельную ей плоскость или в себя",
+          "Гомотетия — движение при любом $k$",
+          "Площади умножаются на $|k|$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сопоставьте поворот на 180° и образ точки $A(1; 2; 3)$.",
+        "hints": [],
+        "solution": "Поворот на 180° вокруг оси — симметрия относительно этой оси.",
+        "options": [
+          "Вокруг оси $Ox$",
+          "Вокруг оси $Oy$",
+          "Вокруг оси $Oz$",
+          "Центральная симметрия относительно $O$"
+        ],
+        "matches": ["$(1; -2; -3)$", "$(-1; 2; -3)$", "$(-1; -2; 3)$", "$(-1; -2; -3)$"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите шаги построения точки, симметричной данной относительно плоскости.",
+        "hints": [],
+        "solution": "Плоскость симметрии перпендикулярна отрезку и делит его пополам.",
+        "options": [
+          "Провести через точку прямую, перпендикулярную плоскости",
+          "Найти точку пересечения прямой с плоскостью",
+          "Отложить за плоскостью отрезок, равный расстоянию от точки до плоскости",
+          "Отметить конец отрезка — образ точки"
+        ]
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "v * k^3",
+      "variables": ["v", "k"],
+      "range": [1, 10]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите объём тела, подобного телу объёма $v$, с коэффициентом подобия $k$.",
+        "hints": [],
+        "solution": "$V' = k^3 V$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        },
+        {
+          "name": "y",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        },
+        {
+          "name": "z",
+          "kind": "choice",
+          "values": [2, 4, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "y",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите абсциссу образа точки $A({{x}}; {{y}}; {{z}})$ при симметрии относительно плоскости $x = y$.",
+        "hints": [],
+        "solution": "Плоскость $x = y$ — биссекторная: при симметрии абсцисса и ордината меняются местами."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        },
+        {
+          "name": "y",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        },
+        {
+          "name": "z",
+          "kind": "choice",
+          "values": [2, 4, 5]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [-1, 1, 3, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * c - z",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите аппликату образа точку $A({{x}}; {{y}}; {{z}})$ при симметрии относительно плоскости $z = {{c}}$.",
+        "hints": [],
+        "solution": "Плоскость делит отрезок пополам: $\\dfrac{z + z'}{2} = c$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [1, 3, 5]
+        },
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        },
+        {
+          "name": "y",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        },
+        {
+          "name": "z",
+          "kind": "choice",
+          "values": [2, 4, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * b - y",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Прямая $l$ параллельна оси $Oz$ и проходит через точку $(a; b; 0)$, где $a = {{a}}$, $b = {{b}}$. Найдите ординату образа точки $A({{x}}; {{y}}; {{z}})$ при симметрии относительно прямой $l$.",
+        "hints": [],
+        "solution": "Симметрия относительно $l$: $(x; y; z) \\to (2a - x; 2b - y; z)$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "f",
+          "kind": "choice",
+          "values": [30, 60, 90, 180]
+        },
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [2, 4]
+        },
+        {
+          "name": "y",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        }
+      ],
+      "constraints": [],
+      "answer": "x * cos(f * pi / 180) - y * sin(f * pi / 180)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Поворот вокруг оси $Oz$ на {{f}}° (против часовой стрелки, если смотреть с положительного направления оси) переводит точку $A({{x}}; {{y}}; 0)$ в точку $B$. Найдите абсциссу точки $B$.",
+        "hints": [],
+        "solution": "$x' = x\\cos\\varphi - y\\sin\\varphi$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "x1",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "y1",
+          "kind": "choice",
+          "values": [1, 3]
+        },
+        {
+          "name": "z1",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "x2",
+          "kind": "choice",
+          "values": [3, 4, 5]
+        },
+        {
+          "name": "y2",
+          "kind": "choice",
+          "values": [2, 4]
+        },
+        {
+          "name": "z2",
+          "kind": "choice",
+          "values": [3, 5, 6]
+        },
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [-1, 2, 3]
+        }
+      ],
+      "constraints": [],
+      "answer": "x1 + k * (x2 - x1)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Гомотетия с центром $M({{x1}}; {{y1}}; {{z1}})$ и коэффициентом {{k}} переводит точку $A({{x2}}; {{y2}}; {{z2}})$ в точку $B$. Найдите абсциссу точки $B$.",
+        "hints": [],
+        "solution": "$\\overrightarrow{MB} = k\\overrightarrow{MA}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        },
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [54, 108, 216]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "pyramid",
+        "n": 4,
+        "a": 4,
+        "h": 4,
+        "points": [
+          {
+            "name": "K",
+            "on": ["S", "A"],
+            "t": "m / (m + n)"
+          },
+          {
+            "name": "L",
+            "on": ["S", "B"],
+            "t": "m / (m + n)"
+          },
+          {
+            "name": "M",
+            "on": ["S", "C"],
+            "t": "m / (m + n)"
+          },
+          {
+            "name": "N",
+            "on": ["S", "D"],
+            "t": "m / (m + n)"
+          }
+        ],
+        "section": ["K", "L", "M", "N"]
+      },
+      "answer": "v * (1 - (m / (m + n))^3)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см³"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Плоскость, параллельная основанию пирамиды, делит боковые рёбра в отношении {{m}} : {{n}}, считая от вершины (см. рисунок). Объём пирамиды {{v}} см³. Найдите объём получившейся усечённой пирамиды.",
+        "hints": [],
+        "solution": "Отсечённая пирамида подобна данной с коэффициентом $\\dfrac{m}{m + n}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [2, 3, 5]
+        },
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [4, 9, 16]
+        }
+      ],
+      "constraints": [],
+      "answer": "v * k^(3 / 2)",
+      "tolerance": {},
+      "unit": "см³"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Объём шара {{v}} см³. Площадь сферы другого шара в {{k}} раз больше. Найдите объём второго шара.",
+        "hints": [],
+        "solution": "Шары подобны: $\\dfrac{R_2}{R_1} = \\sqrt k$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [27, 54, 81, 108]
+        }
+      ],
+      "constraints": [],
+      "answer": "7 * v / 27",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см³"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Две плоскости, параллельные основанию конуса, делят его высоту на три равные части. Объём конуса {{v}} см³. Найдите объём средней части.",
+        "hints": [],
+        "solution": "Отсекаемые конусы: $\\dfrac{V}{27}$ и $\\dfrac{8V}{27}$; средняя часть $\\dfrac{7V}{27}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "pyramid",
+        "n": 3,
+        "a": 4,
+        "h": 3.27,
+        "turn": -25
+      },
+      "answer": "6",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько плоскостей симметрии у правильного тетраэдра (см. рисунок)?",
+        "hints": [],
+        "solution": "Каждая проходит через ребро и середину противоположного ребра; рёбер 6."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Какая композиция даёт центральную симметрию относительно точки $O$?",
+        "hints": [],
+        "solution": "$(x; y; z) \\to (x; y; -z) \\to (-x; -y; -z)$.",
+        "options": [
+          "Симметрия относительно плоскости через $O$, затем поворот на 180° вокруг перпендикулярной ей прямой через $O$",
+          "Два параллельных переноса",
+          "Две симметрии относительно параллельных плоскостей",
+          "Гомотетия с $k = 2$, затем перенос"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Какое движение имеет ровно одну неподвижную точку?",
+        "hints": [],
+        "solution": "Зеркальная симметрия оставляет на месте плоскость, поворот — ось, перенос — ни одной точки.",
+        "options": [
+          "Центральная симметрия",
+          "Зеркальная симметрия",
+          "Параллельный перенос на ненулевой вектор",
+          "Поворот вокруг прямой"
+        ]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "cube",
+        "a": 4
+      },
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Какие преобразования переводят куб $ABCDA_1B_1C_1D_1$ в себя (см. рисунок)?",
+        "hints": [],
+        "solution": "Ось поворота и плоскость симметрии должны проходить через центр куба.",
+        "options": [
+          "Симметрия относительно центра куба",
+          "Симметрия относительно плоскости $AA_1C_1C$",
+          "Поворот на 90° вокруг прямой через центры граней $ABCD$ и $A_1B_1C_1D_1$",
+          "Поворот на 90° вокруг прямой $AA_1$",
+          "Симметрия относительно плоскости $ABC$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "hard",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Куб с ребром 2 подвергли подобию с коэффициентом 3. Сопоставьте величину образа и значение.",
+        "hints": [],
+        "solution": "Длины умножаются на 3, площади — на 9.",
+        "options": ["Ребро", "Площадь грани", "Площадь поверхности", "Диагональ"],
+        "matches": ["6", "36", "216", "$6\\sqrt3$"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "hard",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Куб объёма 8 подвергли разным преобразованиям. Расположите образы по возрастанию объёма.",
+        "hints": [],
+        "solution": "$1$; $8$; $64$; $216$.",
+        "options": [
+          "Гомотетия с $k = \\dfrac12$",
+          "Поворот на 90° вокруг оси",
+          "Гомотетия с $k = -2$",
+          "Подобие с $k = 3$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "hard",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "2 * c - z",
+      "variables": ["c", "z"],
+      "range": [1, 10]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите аппликату образа точки с аппликатой $z$ при симметрии относительно плоскости $z = c$.",
+        "hints": [],
+        "solution": "Плоскость $z = c$ — серединная для отрезка."
+      }
+    }
+  }
+]
