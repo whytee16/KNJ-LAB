@@ -1,0 +1,1517 @@
+[
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [20, 30, 45, 60, 70]
+        }
+      ],
+      "constraints": [],
+      "answer": "90 - a",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Луч падает на плоское зеркало под углом {{a}}° к поверхности зеркала. Найдите угол отражения (от нормали).",
+        "hints": [],
+        "solution": "Угол падения отсчитывают от нормали: $90° - \\alpha$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [1.25, 1.33, 1.5, 2, 2.4]
+        }
+      ],
+      "constraints": [],
+      "answer": "3 / n",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "·10⁸ м/с"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Абсолютный показатель преломления среды {{n}}. Найдите скорость света в ней (·10⁸ м/с). $c = 3 \\cdot 10^8$ м/с.",
+        "hints": [],
+        "solution": "$v = c/n$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "f",
+          "kind": "choice",
+          "values": [10, 20, 25, 50]
+        }
+      ],
+      "constraints": [],
+      "answer": "100 / f",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "дптр"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Фокусное расстояние линзы {{f}} см. Найдите оптическую силу (дптр).",
+        "hints": [],
+        "solution": "$D = 1/F$, $F$ — в метрах."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [2, 4, 5, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "100 / d",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Оптическая сила линзы {{d}} дптр. Найдите фокусное расстояние (см).",
+        "hints": [],
+        "solution": "$F = 1/D$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [2, 4, 5]
+        },
+        {
+          "name": "hh",
+          "kind": "choice",
+          "values": [6, 10, 20]
+        }
+      ],
+      "constraints": [],
+      "answer": "hh / h",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Предмет высотой {{h}} см даёт изображение высотой {{hh}} см. Найдите увеличение линзы.",
+        "hints": [],
+        "solution": "$\\Gamma = H/h$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Каким будет изображение в плоском зеркале?",
+        "hints": [],
+        "solution": "Изображение симметрично предмету относительно зеркала.",
+        "options": [
+          "Мнимое, прямое, равное предмету",
+          "Действительное, перевёрнутое",
+          "Мнимое, уменьшенное",
+          "Действительное, увеличенное"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Какая линза в воздухе является собирающей?",
+        "hints": [],
+        "solution": "Середина толще краёв.",
+        "options": ["Двояковыпуклая", "Двояковогнутая", "Плосковогнутая", "Любая"]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Что происходит со светом при переходе из воздуха в стекло под углом?",
+        "hints": [],
+        "solution": "Стекло оптически плотнее воздуха.",
+        "options": [
+          "Он преломляется, приближаясь к нормали",
+          "Он преломляется, удаляясь от нормали",
+          "Он не меняет направления",
+          "Он полностью отражается"
+        ]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Угол падения равен углу ___.",
+        "hints": [],
+        "solution": "Закон отражения.",
+        "accepted": ["отражения"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "easy",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие между величиной и единицей.",
+        "hints": [],
+        "solution": "Единицы темы.",
+        "options": [
+          "Оптическая сила",
+          "Фокусное расстояние",
+          "Показатель преломления",
+          "Угол падения"
+        ],
+        "matches": ["дптр", "м", "безразмерная", "градус"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения о законах отражения.",
+        "hints": [],
+        "solution": "Рассеянное отражение подчиняется тем же законам.",
+        "options": [
+          "Падающий луч, отражённый луч и нормаль лежат в одной плоскости",
+          "Угол отражения равен углу падения",
+          "Законы справедливы и для неровных поверхностей в каждой точке",
+          "Угол отражения вдвое больше угла падения",
+          "Отражённый луч всегда идёт по нормали"
+        ]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [0.5, 1, 1.5, 2, 3]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * d",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "м"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Человек стоит на расстоянии {{d}} м от плоского зеркала. Найдите расстояние между человеком и его изображением.",
+        "hints": [],
+        "solution": "Изображение — на таком же расстоянии за зеркалом."
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "easy",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию оптической силы линзы с фокусным расстоянием:",
+        "hints": [],
+        "solution": "$D$: 1, 2, 4, 10 дптр.",
+        "options": ["1 м", "50 см", "25 см", "10 см"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Изображение, образованное пересечением продолжений лучей, называют ___.",
+        "hints": [],
+        "solution": "Его нельзя получить на экране.",
+        "accepted": ["мнимым", "мнимое"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "d1",
+          "kind": "choice",
+          "values": [2, 4, 5]
+        },
+        {
+          "name": "d2",
+          "kind": "choice",
+          "values": [-2, 1, 3, -1]
+        }
+      ],
+      "constraints": [],
+      "answer": "d1 + d2",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "дптр"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Оптические силы двух тонких линз, сложенных вплотную, {{d1}} и {{d2}} дптр. Найдите оптическую силу системы.",
+        "hints": [],
+        "solution": "Оптические силы складываются."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [1.5, 1.6, 2]
+        },
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [30, 45, 60]
+        }
+      ],
+      "constraints": [],
+      "answer": "sin(a * pi / 180) / n",
+      "tolerance": {},
+      "decimals": 3
+    },
+    "texts": {
+      "ru": {
+        "statement": "Луч падает из воздуха на стекло ($n = {{n}}$) под углом {{a}}°. Найдите синус угла преломления.",
+        "hints": [],
+        "solution": "$\\sin\\alpha = n\\sin\\beta$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [1.25, 1.5, 2, 2.5]
+        }
+      ],
+      "constraints": [],
+      "answer": "1 / n",
+      "tolerance": {},
+      "decimals": 3
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите предельный угол полного отражения для среды с $n = {{n}}$ на границе с воздухом. Ответ — синус угла.",
+        "hints": [],
+        "solution": "$\\sin\\alpha_0 = 1/n$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [30, 40, 60]
+        },
+        {
+          "name": "f",
+          "kind": "choice",
+          "values": [10, 20]
+        }
+      ],
+      "constraints": ["d > f"],
+      "answer": "d * f / (d - f)",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Предмет на расстоянии {{d}} см от собирающей линзы с фокусным расстоянием {{f}} см. Найдите расстояние до изображения.",
+        "hints": [],
+        "solution": "$\\dfrac1F = \\dfrac1d + \\dfrac1f$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [30, 40, 60]
+        },
+        {
+          "name": "f",
+          "kind": "choice",
+          "values": [10, 20]
+        }
+      ],
+      "constraints": ["d > f"],
+      "answer": "f / (d - f)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Предмет на расстоянии {{d}} см от собирающей линзы ($F = {{f}}$ см). Найдите увеличение.",
+        "hints": [],
+        "solution": "$\\Gamma = f/d = F/(d - F)$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [20, 25, 50]
+        },
+        {
+          "name": "ff",
+          "kind": "choice",
+          "values": [20, 50, 100]
+        }
+      ],
+      "constraints": [],
+      "answer": "100 / d + 100 / ff",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "дптр"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Изображение предмета получено на экране на расстоянии {{ff}} см от линзы; предмет — на расстоянии {{d}} см. Найдите оптическую силу (дптр).",
+        "hints": [],
+        "solution": "$D = \\dfrac1d + \\dfrac1f$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [20, 30, 40]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [5, 10, 15]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * b",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Луч падает на плоское зеркало под углом {{a}}°. Зеркало повернули на {{b}}°. На сколько градусов повернулся отражённый луч?",
+        "hints": [],
+        "solution": "Отражённый луч поворачивается на удвоенный угол."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [1.5, 1.6, 2.4]
+        }
+      ],
+      "constraints": [],
+      "answer": "n / 1.33",
+      "tolerance": {},
+      "decimals": 3
+    },
+    "texts": {
+      "ru": {
+        "statement": "Свет переходит из воды ($n = 1{,}33$) в стекло ($n = {{n}}$). Найдите относительный показатель преломления.",
+        "hints": [],
+        "solution": "$n_{21} = n_2/n_1$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Предмет находится между фокусом и собирающей линзой. Какое изображение?",
+        "hints": [],
+        "solution": "Лупа.",
+        "options": [
+          "Мнимое, прямое, увеличенное",
+          "Действительное, перевёрнутое, увеличенное",
+          "Действительное, уменьшенное",
+          "Изображения нет"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Какое изображение всегда даёт рассеивающая линза для действительного предмета?",
+        "hints": [],
+        "solution": "Свойство рассеивающей линзы.",
+        "options": [
+          "Мнимое, прямое, уменьшенное",
+          "Действительное, перевёрнутое",
+          "Мнимое, увеличенное",
+          "Действительное, равное"
+        ]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Где применяется полное внутреннее отражение?",
+        "hints": [],
+        "solution": "Нужен переход в оптически менее плотную среду под большим углом.",
+        "options": [
+          "Световоды (оптоволокно)",
+          "Призмы в биноклях",
+          "Блеск бриллиантов",
+          "Плоское зеркало с серебряным слоем",
+          "Рассеивающая линза"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "medium",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Собирающая линза $F$. Сопоставьте положение предмета и изображение.",
+        "hints": [],
+        "solution": "Построение изображений.",
+        "options": ["$d > 2F$", "$d = 2F$", "$F < d < 2F$", "$d < F$"],
+        "matches": [
+          "Действительное, уменьшенное",
+          "Действительное, равное",
+          "Действительное, увеличенное",
+          "Мнимое, увеличенное"
+        ]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "medium",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите среды по возрастанию скорости света в них:",
+        "hints": [],
+        "solution": "$v = c/n$.",
+        "options": [
+          "Алмаз ($n = 2{,}42$)",
+          "Стекло ($n = 1{,}5$)",
+          "Вода ($n = 1{,}33$)",
+          "Воздух ($n \\approx 1$)"
+        ]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "medium",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Если свет идёт из оптически более плотной среды в менее плотную под углом больше предельного, наблюдается полное ___ отражение.",
+        "hints": [],
+        "solution": "$\\sin\\alpha_0 = n_2/n_1$.",
+        "accepted": ["внутреннее"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [20, 30, 40, 50]
+        }
+      ],
+      "constraints": [],
+      "answer": "(90 + a) / 2",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Высота солнца над горизонтом {{a}}°. Под каким углом к горизонту нужно поставить плоское зеркало, чтобы отражённые лучи шли вертикально вниз в колодец? Ответ — острый угол.",
+        "hints": [],
+        "solution": "Нормаль делит пополам угол между падающим и отражённым лучами."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "medium",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "d * f / (d - f)",
+      "variables": ["d", "f"],
+      "range": [1, 10]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите расстояние до изображения в собирающей линзе с фокусом $f$ для предмета на расстоянии $d$.",
+        "hints": [],
+        "solution": "Формула тонкой линзы."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [1.4, 1.5]
+        },
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [20, 30, 40]
+        }
+      ],
+      "constraints": ["n * sin(a * pi / 180) < 1"],
+      "answer": "n * sin(a * pi / 180)",
+      "tolerance": {},
+      "decimals": 3
+    },
+    "texts": {
+      "ru": {
+        "statement": "Луч переходит из стекла ($n = {{n}}$) в воздух под углом {{a}}°. Найдите синус угла преломления.",
+        "hints": [],
+        "solution": "$n\\sin\\alpha = \\sin\\beta$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "f",
+          "kind": "choice",
+          "values": [10, 20]
+        },
+        {
+          "name": "ff",
+          "kind": "choice",
+          "values": [20, 30, 60]
+        }
+      ],
+      "constraints": [],
+      "answer": "f * ff / (f + ff)",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Мнимое изображение в собирающей линзе ($F = {{f}}$ см) получено на расстоянии {{ff}} см от линзы. Найдите расстояние до предмета.",
+        "hints": [],
+        "solution": "$\\dfrac1F = \\dfrac1d - \\dfrac1f$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "f",
+          "kind": "choice",
+          "values": [10, 20, 30]
+        },
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [10, 20, 30, 60]
+        }
+      ],
+      "constraints": [],
+      "answer": "d * f / (d + f)",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Рассеивающая линза ($F = -{{f}}$ см), предмет на расстоянии {{d}} см. Найдите расстояние до мнимого изображения.",
+        "hints": [],
+        "solution": "$-\\dfrac1F = \\dfrac1d - \\dfrac1f$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        },
+        {
+          "name": "l",
+          "kind": "choice",
+          "values": [45, 90, 100]
+        }
+      ],
+      "constraints": [],
+      "answer": "k * l / (k + 1)^2",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Изображение на экране в {{k}} раз больше предмета; расстояние предмет — экран {{l}} см. Найдите фокусное расстояние линзы.",
+        "hints": [],
+        "solution": "$f = kd$, $d + f = L$, $F = \\dfrac{df}{d + f}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [1, 1.5, 2, 3]
+        }
+      ],
+      "constraints": [],
+      "answer": "h / 1.33",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "м"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Глубина бассейна {{h}} м. Какой кажется глубина при взгляде сверху по вертикали? $n = 1{,}33$.",
+        "hints": [],
+        "solution": "При малых углах $h' = h/n$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [150, 160, 170, 180]
+        }
+      ],
+      "constraints": [],
+      "answer": "h / 2",
+      "tolerance": {},
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Человек ростом {{h}} см. Какой наименьшей высоты (см) должно быть вертикальное зеркало, чтобы он видел себя целиком?",
+        "hints": [],
+        "solution": "Половина роста — подобные треугольники."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [1.5, 1.73]
+        },
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [30, 45, 60]
+        }
+      ],
+      "constraints": [],
+      "answer": "180 - a - asin(sin(a * pi / 180) / n) * 180 / pi",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Луч падает на стеклянную пластинку ($n = {{n}}$) под углом {{a}}°. Найдите угол между отражённым и преломлённым лучами.",
+        "hints": [],
+        "solution": "$180° - \\alpha - \\beta$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Почему ложка в стакане воды кажется «сломанной»?",
+        "hints": [],
+        "solution": "Лучи от погружённой части меняют направление.",
+        "options": [
+          "Из-за преломления света на границе вода — воздух",
+          "Из-за отражения от стенок",
+          "Из-за дисперсии",
+          "Из-за дифракции"
+        ]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Близорукость: выберите верные утверждения.",
+        "hints": [],
+        "solution": "Дальнозоркость — наоборот.",
+        "options": [
+          "Изображение фокусируется перед сетчаткой",
+          "Корректируется рассеивающими линзами",
+          "Оптическая сила очков отрицательна",
+          "Корректируется собирающими линзами",
+          "Изображение фокусируется за сетчаткой"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сопоставьте прибор и особенность изображения.",
+        "hints": [],
+        "solution": "Оптические приборы.",
+        "options": ["Лупа", "Фотоаппарат", "Проектор", "Плоское зеркало"],
+        "matches": [
+          "Мнимое, увеличенное",
+          "Действительное, уменьшенное",
+          "Действительное, увеличенное",
+          "Мнимое, равное"
+        ]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию предельный угол полного отражения на границе с воздухом:",
+        "hints": [],
+        "solution": "$\\sin\\alpha_0 = 1/n$.",
+        "options": [
+          "Алмаз ($n = 2{,}42$)",
+          "Стекло ($n = 1{,}5$)",
+          "Вода ($n = 1{,}33$)",
+          "Лёд ($n = 1{,}31$)"
+        ]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Разложение белого света призмой в спектр называют ___.",
+        "hints": [],
+        "solution": "Показатель преломления зависит от частоты.",
+        "accepted": ["дисперсией", "дисперсия"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [30, 45, 60, 90]
+        }
+      ],
+      "constraints": [],
+      "answer": "360 / a - 1",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Два плоских зеркала образуют угол {{a}}°. Сколько изображений предмета между ними получится?",
+        "hints": [],
+        "solution": "$N = \\dfrac{360°}{\\alpha} - 1$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [20, 25, 40, 50]
+        }
+      ],
+      "constraints": [],
+      "answer": "-100 / d",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "дптр"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Близорукий человек ясно видит без очков на расстоянии до {{d}} см. Какая оптическая сила очков (дптр) нужна, чтобы видеть удалённые предметы?",
+        "hints": [],
+        "solution": "Очки дают мнимое изображение бесконечно далёкого предмета на расстоянии $d$: $D = -1/d$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "f * b / (f + b)",
+      "variables": ["f", "b"],
+      "range": [1, 10]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите расстояние до предмета, если собирающая линза с фокусом $f$ даёт мнимое изображение на расстоянии $b$.",
+        "hints": [],
+        "solution": "$\\dfrac1d = \\dfrac1F + \\dfrac1f$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        },
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [1.5, 1.6]
+        },
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [30, 45, 60]
+        }
+      ],
+      "constraints": [],
+      "answer": "h * 10 * sin((a - asin(sin(a * pi / 180) / n) * 180 / pi) * pi / 180) / cos(asin(sin(a * pi / 180) / n))",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "мм"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Луч падает на плоскопараллельную стеклянную пластинку толщиной {{h}} см ($n = {{n}}$) под углом {{a}}°. Найдите боковое смещение луча (мм).",
+        "hints": [],
+        "solution": "$x = \\dfrac{h\\sin(\\alpha - \\beta)}{\\cos\\beta}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [0.5, 1, 2, 3]
+        }
+      ],
+      "constraints": [],
+      "answer": "h * tan(asin(1 / 1.33))",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "м"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Точечный источник на глубине {{h}} м под водой ($n = 1{,}33$). Найдите радиус светлого круга на поверхности (м).",
+        "hints": [],
+        "solution": "На краю круга — полное отражение: $R = h\\operatorname{tg}\\alpha_0$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "l",
+          "kind": "choice",
+          "values": [40, 60, 100, 120]
+        }
+      ],
+      "constraints": [],
+      "answer": "l / 4",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расстояние от предмета до экрана {{l}} см. При каком наибольшем фокусном расстоянии собирающей линзы (см) можно получить чёткое изображение на экране?",
+        "hints": [],
+        "solution": "$d + f = L$ имеет решение при $L \\ge 4F$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "f1",
+          "kind": "choice",
+          "values": [10]
+        },
+        {
+          "name": "f2",
+          "kind": "choice",
+          "values": [10, 20]
+        },
+        {
+          "name": "l",
+          "kind": "choice",
+          "values": [60, 80]
+        },
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [20, 30]
+        }
+      ],
+      "constraints": ["l - d * f1 / (d - f1) > f2"],
+      "answer": "((l - d * f1 / (d - f1)) * f2) / ((l - d * f1 / (d - f1)) - f2)",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Две собирающие линзы ($F_1 = {{f1}}$ см и $F_2 = {{f2}}$ см) на расстоянии {{l}} см. Предмет на расстоянии {{d}} см перед первой. Где (см за второй линзой) окажется изображение?",
+        "hints": [],
+        "solution": "Изображение первой линзы — предмет для второй."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "s",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        }
+      ],
+      "constraints": [],
+      "answer": "h * tan(asin(sin(atan(s / h)) / 1.33))",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "м"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Высота столба {{h}} м, его тень от солнца {{s}} м. Какой будет тень от того же столба, если он стоит в воде глубиной больше его высоты? Найдите длину тени на дне. $n = 1{,}33$.",
+        "hints": [],
+        "solution": "Угол падения $\\alpha$: $\\operatorname{tg}\\alpha = s/h$; в воде $\\sin\\beta = \\sin\\alpha/n$; тень $h\\operatorname{tg}\\beta$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        },
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [2, 3, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "x * k / (k - 1)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Изображение предмета в собирающей линзе в {{k}} раз больше и действительное; если предмет сдвинуть на {{x}} см, изображение станет равным предмету. Найдите фокусное расстояние (см).",
+        "hints": [],
+        "solution": "$d_1 = F(1 + 1/k)$, $d_2 = 2F$; $d_2 - d_1 = F(1 - 1/k) = x$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [1.33, 1.5, 1.73]
+        }
+      ],
+      "constraints": [],
+      "answer": "atan(n) * 180 / pi",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Пучок света падает из воздуха на стекло ($n = {{n}}$) под углом Брюстера (отражённый и преломлённый лучи перпендикулярны). Найдите угол падения (°).",
+        "hints": [],
+        "solution": "$\\alpha + \\beta = 90°$ ⇒ $\\operatorname{tg}\\alpha = n$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Как изменится фокусное расстояние стеклянной собирающей линзы при погружении в воду?",
+        "hints": [],
+        "solution": "Уменьшается относительный показатель преломления.",
+        "options": ["Увеличится", "Уменьшится", "Не изменится", "Линза станет рассеивающей"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения о дисперсии в стеклянной призме.",
+        "hints": [],
+        "solution": "Нормальная дисперсия.",
+        "options": [
+          "Фиолетовые лучи отклоняются сильнее красных",
+          "Показатель преломления для фиолетового света больше",
+          "Скорость красного света в стекле больше",
+          "Красные лучи отклоняются сильнее всего",
+          "В вакууме скорость фиолетового света меньше"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "hard",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сопоставьте явление и его объяснение.",
+        "hints": [],
+        "solution": "Оптические явления.",
+        "options": ["Радуга", "Мираж", "Блеск алмаза", "Сломанная ложка в воде"],
+        "matches": [
+          "Дисперсия в каплях",
+          "Преломление в слоях воздуха разной плотности",
+          "Полное внутреннее отражение",
+          "Преломление на плоской границе"
+        ]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "hard",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию показатель преломления стекла для света:",
+        "hints": [],
+        "solution": "Нормальная дисперсия.",
+        "options": ["Красного", "Жёлтого", "Зелёного", "Фиолетового"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "hard",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Принцип, согласно которому свет идёт по пути, требующему наименьшего времени, называют принципом ___.",
+        "hints": [],
+        "solution": "Из него следуют законы отражения и преломления.",
+        "accepted": ["Ферма"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [10, 20, 50]
+        },
+        {
+          "name": "dd",
+          "kind": "choice",
+          "values": [2, 5, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "(100 / (100 / d + dd)) / d",
+      "tolerance": {},
+      "decimals": 3
+    },
+    "texts": {
+      "ru": {
+        "statement": "Предмет на расстоянии {{d}} см от рассеивающей линзы с оптической силой −{{dd}} дптр. Найдите увеличение.",
+        "hints": [],
+        "solution": "$f = \\dfrac{1}{1/d + |D|}$, $\\Gamma = f/d$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "f",
+          "kind": "choice",
+          "values": [10, 20]
+        },
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [30, 40, 60]
+        }
+      ],
+      "constraints": ["d > f"],
+      "answer": "v * (f / (d - f))^2",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см/с"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Предмет на главной оптической оси собирающей линзы ($F = {{f}}$ см) движется к линзе со скоростью {{v}} см/с. Найдите скорость изображения (см/с) в момент, когда $d = {{d}}$ см.",
+        "hints": [],
+        "solution": "$v_{изобр} = v\\Gamma^2$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "hard",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "h / sqrt(n^2 - 1)",
+      "variables": ["h", "n"],
+      "range": [2, 9]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите радиус светлого круга на поверхности воды от источника на глубине $h$ при показателе преломления $n$.",
+        "hints": [],
+        "solution": "$R = h\\operatorname{tg}\\alpha_0 = \\dfrac{h}{\\sqrt{n^2 - 1}}$."
+      }
+    }
+  }
+]

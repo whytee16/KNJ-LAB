@@ -1,0 +1,1592 @@
+[
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "nu",
+          "kind": "choice",
+          "values": [2, 5, 10, 50]
+        },
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [10, 20, 340]
+        }
+      ],
+      "constraints": [],
+      "answer": "v / nu",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "м"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Волна с частотой {{nu}} Гц распространяется со скоростью {{v}} м/с. Найдите длину волны.",
+        "hints": [],
+        "solution": "$\\lambda = v/\\nu$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "lam",
+          "kind": "choice",
+          "values": [0.5, 2, 4, 6]
+        },
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [0.5, 1, 2]
+        }
+      ],
+      "constraints": [],
+      "answer": "lam / t",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "м/с"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Длина волны {{lam}} м, период {{t}} с. Найдите скорость волны.",
+        "hints": [],
+        "solution": "$v = \\lambda/T$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "nu",
+          "kind": "choice",
+          "values": [1, 3, 30, 100, 150]
+        }
+      ],
+      "constraints": [],
+      "answer": "300 / nu",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "м"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Радиостанция работает на частоте {{nu}} МГц. Найдите длину волны. $c = 3 \\cdot 10^8$ м/с.",
+        "hints": [],
+        "solution": "$\\lambda = c/\\nu$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [1, 2, 3, 4]
+        }
+      ],
+      "constraints": [],
+      "answer": "340 * t / 2",
+      "tolerance": {},
+      "unit": "м"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Эхо от скалы вернулось через {{t}} с. Скорость звука 340 м/с. Найдите расстояние до скалы.",
+        "hints": [],
+        "solution": "Звук прошёл путь туда и обратно."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 5]
+        },
+        {
+          "name": "lam",
+          "kind": "choice",
+          "values": [1, 2, 4]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "plot",
+        "x": [0, "2.2 * lam"],
+        "y": ["-1.4 * a", "1.4 * a"],
+        "functions": [
+          {
+            "expr": "a * sin(2 * pi * x / lam)",
+            "label": "y(x)"
+          }
+        ],
+        "axes": {
+          "x": "x, м",
+          "y": "y, см"
+        }
+      },
+      "answer": "lam",
+      "tolerance": {},
+      "unit": "м"
+    },
+    "texts": {
+      "ru": {
+        "statement": "На рисунке — «моментальный снимок» поперечной волны. Определите по графику длину волны.",
+        "hints": [],
+        "solution": "Расстояние между соседними гребнями."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "В какой волне частицы колеблются вдоль направления распространения?",
+        "hints": [],
+        "solution": "Звук в воздухе — продольная волна.",
+        "options": ["В продольной", "В поперечной", "В электромагнитной", "В любой"]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Какие волны могут распространяться в вакууме?",
+        "hints": [],
+        "solution": "Механическим волнам нужна среда.",
+        "options": ["Электромагнитные", "Звуковые", "Волны на воде", "Любые механические"]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Чем определяется высота звука?",
+        "hints": [],
+        "solution": "Громкость — амплитудой.",
+        "options": ["Частотой колебаний", "Амплитудой", "Скоростью звука", "Длительностью"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расстояние между ближайшими точками волны, колеблющимися в одинаковой фазе, называют длиной ___.",
+        "hints": [],
+        "solution": "$\\lambda = vT$.",
+        "accepted": ["волны"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "easy",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие между диапазоном и примером.",
+        "hints": [],
+        "solution": "Шкала электромагнитных волн.",
+        "options": [
+          "Радиоволны",
+          "Инфракрасное излучение",
+          "Видимый свет",
+          "Рентгеновское излучение"
+        ],
+        "matches": ["Связь, телевидение", "Тепловизор", "Зрение", "Снимок костей"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения об электромагнитных волнах.",
+        "hints": [],
+        "solution": "Предсказаны Максвеллом, открыты Герцем.",
+        "options": [
+          "Распространяются в вакууме со скоростью $3 \\cdot 10^8$ м/с",
+          "Являются поперечными",
+          "Переносят энергию",
+          "Это продольные волны",
+          "Не могут распространяться в вакууме"
+        ]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [10, 20]
+        },
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [5, 10, 20]
+        },
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        }
+      ],
+      "constraints": [],
+      "answer": "v * t / n",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "м"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Поплавок за {{t}} с совершил {{n}} колебаний на волне со скоростью {{v}} м/с. Найдите длину волны.",
+        "hints": [],
+        "solution": "$T = t/N$, $\\lambda = vT$."
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "easy",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию длины волны:",
+        "hints": [],
+        "solution": "Шкала электромагнитных волн.",
+        "options": ["Рентгеновское излучение", "Ультрафиолет", "Видимый свет", "Радиоволны"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Человек слышит звук с частотой примерно от 16 Гц до 20 ___.",
+        "hints": [],
+        "solution": "Ниже — инфразвук, выше — ультразвук.",
+        "accepted": ["кГц", "килогерц"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [2, 3, 5, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "340 * t / 1000",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "км"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Человек слышит гром через {{t}} с после вспышки молнии. Скорость звука 340 м/с. На каком расстоянии (км) была молния?",
+        "hints": [],
+        "solution": "Свет доходит почти мгновенно."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 5]
+        },
+        {
+          "name": "lam",
+          "kind": "choice",
+          "values": [1, 2, 4]
+        },
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [4, 8, 20]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "plot",
+        "x": [0, "2.2 * lam"],
+        "y": ["-1.4 * a", "1.4 * a"],
+        "functions": [
+          {
+            "expr": "a * sin(2 * pi * x / lam)",
+            "label": "y(x)"
+          }
+        ],
+        "axes": {
+          "x": "x, м",
+          "y": "y, см"
+        }
+      },
+      "answer": "v / lam",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "Гц"
+    },
+    "texts": {
+      "ru": {
+        "statement": "По рисунку «моментального снимка» волны $y = {{a}}\\sin(2\\pi x/{{lam}})$ (см); скорость волны {{v}} м/с. Найдите частоту.",
+        "hints": [],
+        "solution": "$\\nu = v/\\lambda$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "nu",
+          "kind": "choice",
+          "values": [200, 500, 1000]
+        }
+      ],
+      "constraints": [],
+      "answer": "1480 / 340",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Звук частотой {{nu}} Гц переходит из воздуха (340 м/с) в воду (1480 м/с). Во сколько раз увеличится длина волны?",
+        "hints": [],
+        "solution": "Частота не меняется, $\\lambda \\sim v$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "l",
+          "kind": "choice",
+          "values": [1, 4, 10]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [25, 100, 400]
+        }
+      ],
+      "constraints": [],
+      "answer": "3e8 * 2 * 3.14 * sqrt(l * 1e-6 * c * 1e-12)",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "м"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Колебательный контур радиоприёмника: $L = {{l}}$ мкГн, $C = {{c}}$ пФ. На какую длину волны (м) он настроен? $c = 3 \\cdot 10^8$ м/с, Считайте $\\pi \\approx 3{,}14$.",
+        "hints": [],
+        "solution": "$\\lambda = c \\cdot 2\\pi\\sqrt{LC}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "phi",
+          "kind": "choice",
+          "values": [90, 180, 270]
+        },
+        {
+          "name": "lam",
+          "kind": "choice",
+          "values": [2, 4, 8]
+        }
+      ],
+      "constraints": [],
+      "answer": "lam * phi / 360",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "м"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Разность фаз двух точек волны {{phi}}°, длина волны {{lam}} м. Найдите расстояние между точками.",
+        "hints": [],
+        "solution": "$\\Delta x = \\lambda\\dfrac{\\Delta\\varphi}{2\\pi}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [10, 50, 200, 400]
+        }
+      ],
+      "constraints": [],
+      "answer": "3e8 * t * 1e-6 / 2 / 1000",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "км"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Радиолокатор принял отражённый сигнал через {{t}} мкс. Найдите расстояние до цели (км). $c = 3 \\cdot 10^8$ м/с.",
+        "hints": [],
+        "solution": "$s = ct/2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [0.1, 0.4, 1, 2]
+        }
+      ],
+      "constraints": [],
+      "answer": "1500 * t / 2",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "м"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Эхолот получил отражённый от дна ультразвук через {{t}} с. Скорость звука в воде 1500 м/с. Найдите глубину.",
+        "hints": [],
+        "solution": "Туда и обратно."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        },
+        {
+          "name": "lam",
+          "kind": "choice",
+          "values": [4, 6, 9, 12]
+        }
+      ],
+      "constraints": [],
+      "answer": "lam / t",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "м/с"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Лодка качается на волнах с периодом {{t}} с; расстояние между гребнями {{lam}} м. Найдите скорость волн.",
+        "hints": [],
+        "solution": "$v = \\lambda/T$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Как изменяется частота звука при переходе из воздуха в воду?",
+        "hints": [],
+        "solution": "Частоту задаёт источник.",
+        "options": ["Не изменяется", "Увеличивается", "Уменьшается", "Становится равной нулю"]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Что определяет громкость звука?",
+        "hints": [],
+        "solution": "Высота — частотой.",
+        "options": ["Амплитуда колебаний", "Частота колебаний", "Скорость звука", "Длина волны"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите свойства, общие для механических и электромагнитных волн.",
+        "hints": [],
+        "solution": "Механическим волнам нужна среда.",
+        "options": [
+          "Отражение",
+          "Интерференция",
+          "Дифракция",
+          "Распространение в вакууме",
+          "Одинаковая скорость в воздухе"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "medium",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Волна: $\\lambda = 4$ м, $v = 2$ м/с, амплитуда 5 см. Установите соответствие.",
+        "hints": [],
+        "solution": "$T = \\lambda/v$, путь точки — $4A$.",
+        "options": [
+          "Период",
+          "Частота",
+          "Путь колеблющейся точки за период",
+          "Путь волны за период"
+        ],
+        "matches": ["2 с", "0,5 Гц", "20 см", "4 м"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "medium",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию скорости звука в среде:",
+        "hints": [],
+        "solution": "Около 340, 1480 и 5000 м/с.",
+        "options": ["Воздух", "Вода", "Сталь"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "medium",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Электромагнитные волны теоретически предсказал ___, а экспериментально открыл Герц.",
+        "hints": [],
+        "solution": "Около 1864 и 1888 годов.",
+        "accepted": ["Максвелл", "Максвеллом", "Дж. Максвелл"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "2 * 3.84e8 / 3e8",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "с"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сигнал от Земли до Луны ($3{,}84 \\cdot 10^8$ м) и обратно. Сколько секунд он идёт? $c = 3 \\cdot 10^8$ м/с.",
+        "hints": [],
+        "solution": "$t = 2s/c$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "medium",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "2 * pi * v * sqrt(l * c)",
+      "variables": ["l", "c", "v"],
+      "range": [1, 10]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите длину волны, на которую настроен контур с индуктивностью $l$ и ёмкостью $c$ (скорость света $v$).",
+        "hints": [],
+        "solution": "$\\lambda = vT = 2\\pi v\\sqrt{LC}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [4, 9, 16, 25]
+        }
+      ],
+      "constraints": [],
+      "answer": "sqrt(k)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Ёмкость контура приёмника увеличили в {{k}} раз. Во сколько раз изменится длина принимаемой волны?",
+        "hints": [],
+        "solution": "$\\lambda \\sim \\sqrt C$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "lam",
+          "kind": "choice",
+          "values": [30, 60, 300]
+        },
+        {
+          "name": "l",
+          "kind": "choice",
+          "values": [1, 10, 25]
+        }
+      ],
+      "constraints": [],
+      "answer": "(lam / 3e8)^2 / (4 * 10 * l * 1e-6) * 1e12",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "пФ"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Приёмник настроен на волну {{lam}} м, индуктивность контура {{l}} мкГн. Найдите ёмкость (пФ). $c = 3 \\cdot 10^8$ м/с, $\\pi^2 \\approx 10$.",
+        "hints": [],
+        "solution": "$C = \\dfrac{\\lambda^2}{4\\pi^2c^2L}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "l",
+          "kind": "choice",
+          "values": [255, 510, 1020, 1530]
+        }
+      ],
+      "constraints": [],
+      "answer": "l / 340 - l / 5100",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "с"
+    },
+    "texts": {
+      "ru": {
+        "statement": "По стальному рельсу длиной {{l}} м ударили молотком. Человек на другом конце слышит два звука: по рельсу (5100 м/с) и по воздуху (340 м/с). Через сколько секунд после первого звука придёт второй?",
+        "hints": [],
+        "solution": "$\\Delta t = \\dfrac{l}{v_в} - \\dfrac{l}{v_с}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [0.5, 1, 2]
+        },
+        {
+          "name": "nu",
+          "kind": "choice",
+          "values": [5, 10, 50]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * d * nu",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "м/с"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Две точки на луче волны находятся на расстоянии {{d}} м и колеблются в противофазе (ближайшие такие точки). Частота {{nu}} Гц. Найдите скорость волны.",
+        "hints": [],
+        "solution": "$d = \\lambda/2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [500, 1000, 2000, 5000]
+        }
+      ],
+      "constraints": [],
+      "answer": "3e8 / n / 2 / 1000",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "км"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Радиолокатор посылает {{n}} импульсов в секунду. На какой наибольшей дальности (км) он работает однозначно? $c = 3 \\cdot 10^8$ м/с.",
+        "hints": [],
+        "solution": "Импульс должен вернуться до посылки следующего: $s = \\dfrac{c}{2n}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 5]
+        },
+        {
+          "name": "lam",
+          "kind": "choice",
+          "values": [1, 2, 4]
+        },
+        {
+          "name": "nu",
+          "kind": "choice",
+          "values": [2, 5, 10]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "plot",
+        "x": [0, "2.2 * lam"],
+        "y": ["-1.4 * a", "1.4 * a"],
+        "functions": [
+          {
+            "expr": "a * sin(2 * pi * x / lam)",
+            "label": "y(x)"
+          }
+        ],
+        "axes": {
+          "x": "x, м",
+          "y": "y, см"
+        }
+      },
+      "answer": "2 * 3.14 * nu * a / 100",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "м/с"
+    },
+    "texts": {
+      "ru": {
+        "statement": "По рисунку «моментального снимка» волны $y = {{a}}\\sin(2\\pi x/{{lam}})$ (см) с частотой {{nu}} Гц найдите максимальную скорость частиц среды (м/с). Считайте $\\pi \\approx 3{,}14$.",
+        "hints": [],
+        "solution": "$v_{max} = A\\omega$ — не путать со скоростью волны."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Почему для радиосвязи с подводными лодками используют очень длинные волны?",
+        "hints": [],
+        "solution": "Короткие волны сильно затухают в проводящей воде.",
+        "options": [
+          "Они слабее поглощаются морской водой",
+          "Они распространяются быстрее света",
+          "Они не отражаются",
+          "Их легче получить"
+        ]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Что происходит при амплитудной модуляции в радиопередатчике?",
+        "hints": [],
+        "solution": "Детектирование — обратный процесс.",
+        "options": [
+          "Амплитуда высокочастотных колебаний меняется со звуковой частотой",
+          "Несущая частота остаётся высокой",
+          "Звуковой сигнал переносится высокочастотной волной",
+          "Частота несущей становится звуковой",
+          "Модуляция не нужна для передачи речи"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сопоставьте этап радиосвязи и устройство.",
+        "hints": [],
+        "solution": "Принцип радиосвязи.",
+        "options": [
+          "Создание несущих колебаний",
+          "Наложение звукового сигнала",
+          "Выделение звукового сигнала",
+          "Преобразование тока в звук"
+        ],
+        "matches": ["Генератор", "Модулятор", "Детектор", "Громкоговоритель"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию частоты:",
+        "hints": [],
+        "solution": "Частота растёт, длина волны убывает.",
+        "options": ["Длинные радиоволны", "УКВ", "Инфракрасное излучение", "Гамма-излучение"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Процесс выделения низкочастотного сигнала из модулированных колебаний называют ___.",
+        "hints": [],
+        "solution": "Его выполняет детектор.",
+        "accepted": ["детектированием", "детектирование", "демодуляцией"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "v1",
+          "kind": "choice",
+          "values": [340, 1500]
+        },
+        {
+          "name": "v2",
+          "kind": "choice",
+          "values": [1480, 5000]
+        },
+        {
+          "name": "lam",
+          "kind": "choice",
+          "values": [0.5, 1, 2]
+        }
+      ],
+      "constraints": [],
+      "answer": "lam * v2 / v1",
+      "tolerance": {},
+      "decimals": 3,
+      "unit": "м"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Волна переходит из среды со скоростью {{v1}} м/с в среду со скоростью {{v2}} м/с; длина волны в первой среде {{lam}} м. Найдите длину волны во второй.",
+        "hints": [],
+        "solution": "Частота сохраняется."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "t1",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "t2",
+          "kind": "choice",
+          "values": [3, 4, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "340 * (t1 + t2) / 2",
+      "tolerance": {},
+      "decimals": 0,
+      "unit": "м"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Человек стоит между двумя скалами и слышит первое эхо через {{t1}} с, второе через {{t2}} с. Найдите расстояние между скалами (м). Скорость звука 340 м/с.",
+        "hints": [],
+        "solution": "Расстояния до скал $vt_1/2$ и $vt_2/2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r1",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "r2",
+          "kind": "choice",
+          "values": [4, 5, 10]
+        },
+        {
+          "name": "i",
+          "kind": "choice",
+          "values": [10, 100]
+        }
+      ],
+      "constraints": [],
+      "answer": "i * (r1 / r2)^2",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "Вт/м²"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Интенсивность волны от точечного источника на расстоянии {{r1}} м равна {{i}} Вт/м². Найдите её на расстоянии {{r2}} м.",
+        "hints": [],
+        "solution": "$I \\sim 1/r^2$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "c * t / 2",
+      "variables": ["c", "t"],
+      "range": [1, 10]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите расстояние до цели радиолокатора, если отражённый сигнал вернулся через время $t$ (скорость света $c$).",
+        "hints": [],
+        "solution": "$s = ct/2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [2, 4, 6]
+        },
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        }
+      ],
+      "constraints": [],
+      "answer": "340 * d / h",
+      "tolerance": {},
+      "decimals": 0,
+      "unit": "м/с"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Самолёт летит горизонтально на высоте {{h}} км. Наблюдатель услышал звук, испущенный самолётом прямо над его головой, когда самолёт удалился от этой точки на {{d}} км. Найдите скорость самолёта (м/с). Скорость звука 340 м/с.",
+        "hints": [],
+        "solution": "Звук шёл по вертикали $t = h/v_{зв}$, за это время самолёт пролетел $d$: $v = d/t$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "l",
+          "kind": "choice",
+          "values": [2, 10, 50]
+        },
+        {
+          "name": "c1",
+          "kind": "choice",
+          "values": [10, 20]
+        },
+        {
+          "name": "c2",
+          "kind": "choice",
+          "values": [200, 500]
+        }
+      ],
+      "constraints": [],
+      "answer": "3e8 * 2 * 3.14 * sqrt(l * 1e-6 * c2 * 1e-12)",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "м"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Контур приёмника: катушка {{l}} мкГн, ёмкость меняется от {{c1}} до {{c2}} пФ. Найдите наибольшую длину принимаемой волны (м). $c = 3 \\cdot 10^8$ м/с, Считайте $\\pi \\approx 3{,}14$.",
+        "hints": [],
+        "solution": "$\\lambda_{max} = 2\\pi c\\sqrt{LC_{max}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "l",
+          "kind": "choice",
+          "values": [0.5, 1, 1.2]
+        },
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [1, 2, 3, 4]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * l / n",
+      "tolerance": {},
+      "decimals": 3,
+      "unit": "м"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Стоячая волна на струне длиной {{l}} м с закреплёнными концами; на струне {{n}} пучностей. Найдите длину волны.",
+        "hints": [],
+        "solution": "$l = n\\lambda/2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "nu",
+          "kind": "choice",
+          "values": [110, 220, 440]
+        },
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [2, 3, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "nu * n",
+      "tolerance": {},
+      "unit": "Гц"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Основная частота струны {{nu}} Гц. Найдите частоту {{n}}-й гармоники.",
+        "hints": [],
+        "solution": "$\\nu_n = n\\nu_1$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "l",
+          "kind": "choice",
+          "values": [0.5, 0.65, 1]
+        },
+        {
+          "name": "nu",
+          "kind": "choice",
+          "values": [110, 220, 330]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * l * nu",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "м/с"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Струна длиной {{l}} м даёт основной тон {{nu}} Гц. Найдите скорость волны в струне.",
+        "hints": [],
+        "solution": "$\\lambda_1 = 2l$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [10, 50, 100]
+        },
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [10, 50, 100]
+        }
+      ],
+      "constraints": [],
+      "answer": "p * 1000 / (4 * 3.14 * (r * 1000)^2) * 1e6",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "мкВт/м²"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Мощность радиопередатчика {{p}} кВт излучается равномерно во все стороны. Найдите интенсивность (мкВт/м²) на расстоянии {{r}} км. Считайте $\\pi \\approx 3{,}14$.",
+        "hints": [],
+        "solution": "$I = \\dfrac{P}{4\\pi r^2}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [10, 20, 30]
+        },
+        {
+          "name": "phi",
+          "kind": "choice",
+          "values": [45, 60, 90]
+        },
+        {
+          "name": "nu",
+          "kind": "choice",
+          "values": [50, 100]
+        }
+      ],
+      "constraints": [],
+      "answer": "d / 100 * 360 / phi * nu",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "м/с"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Две точки на расстоянии {{d}} см вдоль луча; разность фаз их колебаний {{phi}}°. Частота {{nu}} Гц. Найдите скорость волны.",
+        "hints": [],
+        "solution": "$\\lambda = d \\cdot 360°/\\Delta\\varphi$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Как изменится длина волны, на которую настроен приёмник, если в катушку вдвинуть железный сердечник?",
+        "hints": [],
+        "solution": "$L$ растёт, $\\lambda = 2\\pi c\\sqrt{LC}$.",
+        "options": ["Увеличится", "Уменьшится", "Не изменится", "Станет равной нулю"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения о стоячей волне на струне с закреплёнными концами.",
+        "hints": [],
+        "solution": "Стоячая волна — наложение встречных волн.",
+        "options": [
+          "На концах — узлы",
+          "Расстояние между соседними узлами $\\lambda/2$",
+          "Энергия не переносится вдоль струны",
+          "Все точки колеблются с одинаковой амплитудой",
+          "На концах — пучности"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "hard",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Струна 1 м, скорость волны 200 м/с. Установите соответствие: гармоника → частота.",
+        "hints": [],
+        "solution": "$\\nu_n = nv/(2l)$.",
+        "options": ["Основной тон", "Вторая гармоника", "Третья гармоника", "Четвёртая гармоника"],
+        "matches": ["100 Гц", "200 Гц", "300 Гц", "400 Гц"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "hard",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию длины волны при скорости 340 м/с и частоте:",
+        "hints": [],
+        "solution": "0,1; 0,2; 0,5; 1 м.",
+        "options": ["3400 Гц", "1700 Гц", "680 Гц", "340 Гц"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "hard",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Изменение воспринимаемой частоты волны при движении источника или приёмника называют эффектом ___.",
+        "hints": [],
+        "solution": "Приближение — частота выше.",
+        "accepted": ["Доплера", "Допплера"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3]
+        },
+        {
+          "name": "lam",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [2, 4]
+        },
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [1, 2, 5]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "plot",
+        "x": [0, "2.2 * lam"],
+        "y": ["-1.4 * a", "1.4 * a"],
+        "functions": [
+          {
+            "expr": "a * sin(2 * pi * x / lam)",
+            "label": "y(x)"
+          }
+        ],
+        "axes": {
+          "x": "x, м",
+          "y": "y, см"
+        }
+      },
+      "answer": "4 * a * v / lam * t",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "По рисунку «моментального снимка» волны $y = {{a}}\\sin(2\\pi x/{{lam}})$ (см), скорость волны {{v}} м/с. Какое расстояние (см) пройдёт частица среды за {{t}} с?",
+        "hints": [],
+        "solution": "Число периодов $t\\nu$, путь $4A$ за период."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "nu",
+          "kind": "choice",
+          "values": [400, 500, 680]
+        },
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [17, 20, 34]
+        }
+      ],
+      "constraints": [],
+      "answer": "nu * 340 / (340 - u)",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "Гц"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сирена с частотой {{nu}} Гц приближается к наблюдателю со скоростью {{u}} м/с. Какую частоту он слышит? Скорость звука 340 м/с.",
+        "hints": [],
+        "solution": "$\\nu' = \\nu\\dfrac{v}{v - u}$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "hard",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "n * v / (2 * l)",
+      "variables": ["n", "v", "l"],
+      "range": [1, 10]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите частоту $n$-й гармоники струны длиной $l$ при скорости волны $v$.",
+        "hints": [],
+        "solution": "$\\nu_n = \\dfrac{nv}{2l}$."
+      }
+    }
+  }
+]
