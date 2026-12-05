@@ -1,0 +1,1620 @@
+[
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "l",
+          "kind": "choice",
+          "values": [0.1, 0.2, 0.5]
+        },
+        {
+          "name": "i",
+          "kind": "choice",
+          "values": [2, 5, 10]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [0.1, 0.2, 0.5]
+        }
+      ],
+      "constraints": [],
+      "answer": "b * i * l",
+      "tolerance": {},
+      "decimals": 3,
+      "unit": "Н"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Проводник длиной {{l}} м с током {{i}} А расположен перпендикулярно линиям однородного магнитного поля с индукцией {{b}} Тл. Найдите силу Ампера.",
+        "hints": [],
+        "solution": "$F_A = BIl\\sin\\alpha$, $\\sin 90° = 1$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "l",
+          "kind": "choice",
+          "values": [0.2, 0.5]
+        },
+        {
+          "name": "i",
+          "kind": "choice",
+          "values": [2, 4, 5]
+        },
+        {
+          "name": "f",
+          "kind": "choice",
+          "values": [0.1, 0.2, 0.4]
+        }
+      ],
+      "constraints": [],
+      "answer": "f / (i * l)",
+      "tolerance": {},
+      "decimals": 3,
+      "unit": "Тл"
+    },
+    "texts": {
+      "ru": {
+        "statement": "На проводник длиной {{l}} м с током {{i}} А, перпендикулярный полю, действует сила {{f}} Н. Найдите индукцию поля.",
+        "hints": [],
+        "solution": "$B = \\dfrac{F}{Il}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [0.1, 0.2, 0.5]
+        },
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [1, 2, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "1.6e-19 * v * 1e6 * b / 1e-14",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "·10⁻¹⁴ Н"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Протон влетает в магнитное поле с индукцией {{b}} Тл перпендикулярно линиям со скоростью {{v}} $\\cdot 10^6$ м/с. Найдите силу Лоренца в единицах $10^{-14}$ Н. $e = 1{,}6 \\cdot 10^{-19}$ Кл.",
+        "hints": [],
+        "solution": "$F_Л = qvB$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "i",
+          "kind": "choice",
+          "values": [2, 4, 10]
+        },
+        {
+          "name": "l",
+          "kind": "choice",
+          "values": [0.2, 0.5]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [0.1, 0.4]
+        }
+      ],
+      "constraints": [],
+      "answer": "b * i * l * 0.5",
+      "tolerance": {},
+      "decimals": 3,
+      "unit": "Н"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Проводник с током {{i}} А длиной {{l}} м расположен под углом 30° к линиям поля {{b}} Тл. Найдите силу Ампера. Считайте $\\sin 30° = 0{,}5$, $\\sin 60° \\approx 0{,}87$.",
+        "hints": [],
+        "solution": "$F_A = BIl\\sin 30°$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "s",
+          "kind": "choice",
+          "values": [10, 50, 100, 200]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [0.1, 0.2, 0.5]
+        }
+      ],
+      "constraints": [],
+      "answer": "b * s * 1e-4 * 1000",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "мВб"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите магнитный поток через рамку площадью {{s}} см², перпендикулярную линиям поля {{b}} Тл. Ответ в мВб.",
+        "hints": [],
+        "solution": "$\\Phi = BS$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Что действует на заряженную частицу, движущуюся в магнитном поле?",
+        "hints": [],
+        "solution": "Сила Ампера — на проводник с током.",
+        "options": ["Сила Лоренца", "Сила Ампера", "Сила Архимеда", "Сила Кулона со стороны поля"]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Какое правило определяет направление силы Ампера?",
+        "hints": [],
+        "solution": "Линии поля входят в ладонь, четыре пальца — по току.",
+        "options": [
+          "Правило левой руки",
+          "Правило правой руки",
+          "Правило буравчика",
+          "Правило Ленца"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Как направлены линии магнитного поля прямого тока?",
+        "hints": [],
+        "solution": "Направление — по правилу буравчика.",
+        "options": [
+          "По концентрическим окружностям вокруг провода",
+          "Вдоль провода",
+          "От провода",
+          "К проводу"
+        ]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Единица магнитной индукции в СИ — ___.",
+        "hints": [],
+        "solution": "1 Тл = 1 Н/(А·м).",
+        "accepted": ["тесла", "Тл"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "easy",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие между величиной и формулой.",
+        "hints": [],
+        "solution": "Формулы темы.",
+        "options": ["Сила Ампера", "Сила Лоренца", "Магнитный поток", "Радиус орбиты частицы"],
+        "matches": ["$BIl\\sin\\alpha$", "$qvB\\sin\\alpha$", "$BS\\cos\\alpha$", "$mv/(qB)$"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения о силе Лоренца.",
+        "hints": [],
+        "solution": "Сила Лоренца меняет только направление скорости.",
+        "options": [
+          "Она перпендикулярна скорости частицы",
+          "Она не совершает работы",
+          "Она равна нулю, если частица движется вдоль линий поля",
+          "Она увеличивает модуль скорости",
+          "Она действует на неподвижный заряд"
+        ]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [1, 2, 5, 10]
+        },
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [1, 2, 4]
+        }
+      ],
+      "constraints": [],
+      "answer": "1.6e-19 * v * 1e6 * b * 1e-3 / 1e-15",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "·10⁻¹⁵ Н"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Электрон движется в поле {{b}} мТл перпендикулярно линиям со скоростью {{v}} $\\cdot 10^6$ м/с. Найдите силу Лоренца в единицах $10^{-15}$ Н. $e = 1{,}6 \\cdot 10^{-19}$ Кл.",
+        "hints": [],
+        "solution": "$F = evB$."
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "easy",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию силу Ампера на проводник 0,5 м с током 2 А в поле 0,2 Тл при угле между проводником и полем:",
+        "hints": [],
+        "solution": "$F \\sim \\sin\\alpha$: 0; 0,1; ≈ 0,17; 0,2 Н.",
+        "options": ["0°", "30°", "60°", "90°"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Магнитное поле создаётся движущимися электрическими ___.",
+        "hints": [],
+        "solution": "Опыт Эрстеда.",
+        "accepted": ["зарядами", "заряды", "токами"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "f",
+          "kind": "choice",
+          "values": [1, 2, 5]
+        },
+        {
+          "name": "s",
+          "kind": "choice",
+          "values": [50, 100, 200]
+        }
+      ],
+      "constraints": [],
+      "answer": "f * 1e-3 / (s * 1e-4)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "Тл"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Магнитный поток через контур {{f}} мВб, площадь {{s}} см², поле перпендикулярно контуру. Найдите индукцию.",
+        "hints": [],
+        "solution": "$B = \\Phi/S$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [0.1, 0.2, 0.5]
+        },
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [1, 2, 4]
+        }
+      ],
+      "constraints": [],
+      "answer": "1.67e-27 * v * 1e6 / (1.6e-19 * b) * 100",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Протон влетает в поле {{b}} Тл перпендикулярно линиям со скоростью {{v}} $\\cdot 10^6$ м/с. Найдите радиус окружности (см). Масса протона $1{,}67 \\cdot 10^{-27}$ кг, $e = 1{,}6 \\cdot 10^{-19}$ Кл.",
+        "hints": [],
+        "solution": "$qvB = \\dfrac{mv^2}{R}$, $R = \\dfrac{mv}{qB}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [1, 2, 5, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * 3.14 * 9.1e-31 / (1.6e-19 * b * 1e-3) * 1e9",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "нс"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Электрон движется по окружности в поле {{b}} мТл. Найдите период обращения (нс). $e = 1{,}6 \\cdot 10^{-19}$ Кл, $m_e = 9{,}1 \\cdot 10^{-31}$ кг. Считайте $\\pi \\approx 3{,}14$.",
+        "hints": [],
+        "solution": "$T = \\dfrac{2\\pi m}{qB}$ — от скорости не зависит."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [10, 20, 50]
+        },
+        {
+          "name": "l",
+          "kind": "choice",
+          "values": [0.1, 0.2]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [0.1, 0.5]
+        }
+      ],
+      "constraints": [],
+      "answer": "m / 1000 * 10 / (b * l)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "А"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Проводник массой {{m}} г и длиной {{l}} м лежит горизонтально в горизонтальном магнитном поле {{b}} Тл, перпендикулярном проводнику. Какой ток нужен, чтобы сила Ампера уравновесила силу тяжести? $g = 10$ м/с².",
+        "hints": [],
+        "solution": "$BIl = mg$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "l",
+          "kind": "choice",
+          "values": [0.2, 0.5]
+        },
+        {
+          "name": "i",
+          "kind": "choice",
+          "values": [5, 10]
+        },
+        {
+          "name": "s",
+          "kind": "choice",
+          "values": [10, 20, 50]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [0.1, 0.2]
+        }
+      ],
+      "constraints": [],
+      "answer": "b * i * l * s / 100",
+      "tolerance": {},
+      "decimals": 3,
+      "unit": "Дж"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите работу силы Ампера при перемещении проводника длиной {{l}} м с током {{i}} А на {{s}} см в поле {{b}} Тл перпендикулярно полю и проводнику.",
+        "hints": [],
+        "solution": "$A = F_As = BIls$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "s",
+          "kind": "choice",
+          "values": [50, 100, 200]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [0.2, 0.4, 1]
+        }
+      ],
+      "constraints": [],
+      "answer": "b * s * 1e-4 * 0.5 * 1000",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "мВб"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Рамка площадью {{s}} см² находится в поле {{b}} Тл; нормаль к рамке составляет угол 60° с линиями поля. Найдите поток в мВб. Считайте $\\cos 60° = 0{,}5$.",
+        "hints": [],
+        "solution": "$\\Phi = BS\\cos\\alpha$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [10, 20, 50]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [0.2, 0.5, 1]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * 1.6e-19 * b * r / 100 / 6.64e-27 / 1e6",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "·10⁶ м/с"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Альфа-частица ($q = 2e$, $m = 6{,}64 \\cdot 10^{-27}$ кг) движется по окружности радиусом {{r}} см в поле {{b}} Тл. Найдите её скорость в единицах $10^6$ м/с. $e = 1{,}6 \\cdot 10^{-19}$ Кл.",
+        "hints": [],
+        "solution": "$v = \\dfrac{qBR}{m}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        },
+        {
+          "name": "q",
+          "kind": "choice",
+          "values": [2, 4, 8]
+        }
+      ],
+      "constraints": [],
+      "answer": "k / q",
+      "tolerance": {},
+      "decimals": 3
+    },
+    "texts": {
+      "ru": {
+        "statement": "Во сколько раз изменится радиус окружности заряженной частицы в магнитном поле, если её скорость увеличить в {{k}} раза, а индукцию — в {{q}} раза?",
+        "hints": [],
+        "solution": "$R = \\dfrac{mv}{qB}$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Как изменится период обращения заряженной частицы в магнитном поле при увеличении её скорости (без релятивистских эффектов)?",
+        "hints": [],
+        "solution": "$T = 2\\pi m/(qB)$.",
+        "options": ["Не изменится", "Увеличится", "Уменьшится", "Станет равным нулю"]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Два параллельных проводника с токами одного направления…",
+        "hints": [],
+        "solution": "Опыт Ампера.",
+        "options": [
+          "притягиваются",
+          "отталкиваются",
+          "не взаимодействуют",
+          "поворачиваются перпендикулярно"
+        ]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Заряженная частица влетает в однородное магнитное поле перпендикулярно линиям. Выберите верные утверждения.",
+        "hints": [],
+        "solution": "Сила Лоренца — центростремительная.",
+        "options": [
+          "Частица движется по окружности",
+          "Модуль скорости не меняется",
+          "Кинетическая энергия не меняется",
+          "Частица ускоряется вдоль поля",
+          "Траектория — прямая"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "medium",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Частица в поле $B$ по окружности радиусом $R$. Установите соответствие: изменение → новый радиус.",
+        "hints": [],
+        "solution": "$R = mv/(qB)$.",
+        "options": ["Скорость ×2", "Индукция ×2", "Заряд ×4", "Масса ×3"],
+        "matches": ["$2R$", "$R/2$", "$R/4$", "$3R$"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "medium",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Частицы с одинаковой скоростью в одном поле. Расположите по возрастанию радиус траектории:",
+        "hints": [],
+        "solution": "$R \\sim m/q$: электрон ≪ протон (1) < альфа (2) < O⁺ (16).",
+        "options": [
+          "Электрон",
+          "Протон",
+          "Альфа-частица (2e, 4 а. е. м.)",
+          "Ион ¹⁶O⁺ (e, 16 а. е. м.)"
+        ]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "medium",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сила Ампера, действующая на рамку с током в магнитном поле, создаёт вращающий ___.",
+        "hints": [],
+        "solution": "На этом основан электродвигатель.",
+        "accepted": ["момент"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [5, 10]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [4, 8]
+        },
+        {
+          "name": "i",
+          "kind": "choice",
+          "values": [1, 2, 5]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [0.1, 0.2]
+        }
+      ],
+      "constraints": [],
+      "answer": "b * i * a * c * 1e-4 * 1000",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "мН·м"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Прямоугольная рамка {{a}} × {{c}} см с током {{i}} А находится в поле {{b}} Тл, плоскость рамки параллельна линиям поля. Найдите максимальный вращающий момент (мН·м).",
+        "hints": [],
+        "solution": "$M = BIS$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "medium",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "m * v / q",
+      "variables": ["m", "v", "q"],
+      "range": [1, 10]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите радиус окружности частицы с массой $m$, зарядом $q$ и скоростью $v$ в поле с индукцией 1 Тл.",
+        "hints": [],
+        "solution": "$R = mv/(qB)$, $B = 1$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [100, 400, 900]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [1, 2, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "sqrt(2 * 9.1e-31 * 1.6e-19 * u) / (1.6e-19 * b * 1e-3) * 1000",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "мм"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Электрон, ускоренный разностью потенциалов {{u}} В, влетает в поле {{b}} мТл перпендикулярно линиям. Найдите радиус траектории (мм). $e = 1{,}6 \\cdot 10^{-19}$ Кл, $m_e = 9{,}1 \\cdot 10^{-31}$ кг.",
+        "hints": [],
+        "solution": "$v = \\sqrt{2eU/m}$, $R = \\dfrac{mv}{eB} = \\dfrac{\\sqrt{2meU}}{eB}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [10, 20, 50]
+        },
+        {
+          "name": "l",
+          "kind": "choice",
+          "values": [0.1, 0.2]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [0.1, 0.2]
+        },
+        {
+          "name": "i",
+          "kind": "choice",
+          "values": [2, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "b * i * l / (m / 1000 * 10)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Проводник массой {{m}} г длиной {{l}} м подвешен горизонтально на двух нитях в вертикальном поле {{b}} Тл. По нему пустили ток {{i}} А. Найдите тангенс угла отклонения нитей от вертикали. $g = 10$ м/с².",
+        "hints": [],
+        "solution": "$\\operatorname{tg}\\alpha = \\dfrac{BIl}{mg}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [0.1, 0.2]
+        },
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [1, 2, 4]
+        },
+        {
+          "name": "qm",
+          "kind": "choice",
+          "values": [1, 4.8, 9.6]
+        }
+      ],
+      "constraints": [],
+      "answer": "v * 1e5 * 0.5 / (qm * 1e7 * b) * 1000",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "мм"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Частица влетает в поле {{b}} Тл под углом 30° к линиям со скоростью {{v}} $\\cdot 10^5$ м/с. Удельный заряд $q/m = {{qm}} \\cdot 10^7$ Кл/кг. Найдите радиус винтовой линии (мм). Считайте $\\sin 30° = 0{,}5$, $\\sin 60° \\approx 0{,}87$.",
+        "hints": [],
+        "solution": "Радиус определяется перпендикулярной составляющей: $R = \\dfrac{mv\\sin\\alpha}{qB}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [0.1, 0.2]
+        },
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "qm",
+          "kind": "choice",
+          "values": [4.8, 9.6]
+        }
+      ],
+      "constraints": [],
+      "answer": "v * 1e5 * 0.5 * 2 * 3.14 / (qm * 1e7 * b) * 1000",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "мм"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Частица влетает в поле {{b}} Тл под углом 60° к линиям со скоростью {{v}} $\\cdot 10^5$ м/с; $q/m = {{qm}} \\cdot 10^7$ Кл/кг. Найдите шаг винтовой линии (мм). Считайте $\\cos 60° = 0{,}5$, $\\pi \\approx 3{,}14$.",
+        "hints": [],
+        "solution": "$h = v\\cos\\alpha \\cdot T$, $T = \\dfrac{2\\pi m}{qB}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "e",
+          "kind": "choice",
+          "values": [1, 2, 5, 10]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [2, 5, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "e * 1000 / (b * 1e-3) / 1000",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "км/с"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Частица движется прямолинейно в скрещенных перпендикулярных полях: электрическом {{e}} кВ/м и магнитном {{b}} мТл. Найдите её скорость (км/с).",
+        "hints": [],
+        "solution": "Фильтр скоростей: $qE = qvB$, $v = E/B$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "l",
+          "kind": "choice",
+          "values": [0.2, 0.5]
+        },
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [0.1, 0.2]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [0.2, 0.5]
+        },
+        {
+          "name": "mu",
+          "kind": "choice",
+          "values": [0.1, 0.2]
+        }
+      ],
+      "constraints": [],
+      "answer": "mu * m * 10 / (b * l)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "А"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Стержень длиной {{l}} м и массой {{m}} кг лежит на горизонтальных рельсах в вертикальном поле {{b}} Тл, коэффициент трения {{mu}}. При каком наименьшем токе он сдвинется? $g = 10$ м/с².",
+        "hints": [],
+        "solution": "$BIl = \\mu mg$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Протон и электрон влетают в одно поле с одинаковыми скоростями перпендикулярно линиям. Чем отличаются их траектории?",
+        "hints": [],
+        "solution": "$R \\sim m$, знак заряда разный.",
+        "options": [
+          "Радиус у протона больше, закручиваются в разные стороны",
+          "Радиусы равны",
+          "Радиус у электрона больше",
+          "Закручиваются в одну сторону"
+        ]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Частица влетает в однородное магнитное поле под острым углом к линиям. Выберите верные утверждения.",
+        "hints": [],
+        "solution": "Движения вдоль и поперёк поля независимы.",
+        "options": [
+          "Траектория — винтовая линия",
+          "Составляющая скорости вдоль поля постоянна",
+          "Модуль скорости постоянен",
+          "Траектория — окружность в плоскости поля",
+          "Частица останавливается"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Электрон в поле 1 мТл, $e/m \\approx 1{,}76 \\cdot 10^{11}$ Кл/кг. Установите соответствие: скорость → радиус орбиты.",
+        "hints": [],
+        "solution": "$R = \\dfrac{v}{(e/m)B}$.",
+        "options": [
+          "$1{,}76 \\cdot 10^6$ м/с",
+          "$3{,}52 \\cdot 10^6$ м/с",
+          "$8{,}8 \\cdot 10^6$ м/с",
+          "$1{,}76 \\cdot 10^7$ м/с"
+        ],
+        "matches": ["1 см", "2 см", "5 см", "10 см"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Ионы с одинаковой кинетической энергией и зарядом $e$ в масс-спектрометре. Расположите по возрастанию радиуса траектории ионы с массой:",
+        "hints": [],
+        "solution": "$R = \\sqrt{2mE}/(qB) \\sim \\sqrt m$.",
+        "options": ["1 а. е. м.", "4 а. е. м.", "9 а. е. м.", "16 а. е. м."]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Прибор для разделения ионов по массам с помощью магнитного поля называют масс-___.",
+        "hints": [],
+        "solution": "Радиус траектории зависит от массы.",
+        "accepted": ["спектрометром", "спектрометр", "спектрограф"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "i1",
+          "kind": "choice",
+          "values": [1, 5, 10]
+        },
+        {
+          "name": "i2",
+          "kind": "choice",
+          "values": [2, 5, 10]
+        },
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [1, 5, 10]
+        },
+        {
+          "name": "l",
+          "kind": "choice",
+          "values": [1, 2]
+        }
+      ],
+      "constraints": [],
+      "answer": "2e-7 * i1 * i2 * l / (r / 100) * 1e6",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "мкН"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Два длинных параллельных провода с токами {{i1}} и {{i2}} А на расстоянии {{r}} см. Найдите силу взаимодействия на {{l}} м длины (мкН). $\\mu_0 = 4\\pi \\cdot 10^{-7}$ Гн/м.",
+        "hints": [],
+        "solution": "$F = \\dfrac{\\mu_0I_1I_2l}{2\\pi r}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "i",
+          "kind": "choice",
+          "values": [1, 5, 10, 20]
+        },
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [1, 2, 5, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "2e-7 * i / (r / 100) * 1e6",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "мкТл"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите индукцию поля прямого провода с током {{i}} А на расстоянии {{r}} см (мкТл). $\\mu_0 = 4\\pi \\cdot 10^{-7}$ Гн/м.",
+        "hints": [],
+        "solution": "$B = \\dfrac{\\mu_0I}{2\\pi r}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [1000, 2000]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [0.2, 0.5]
+        },
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [10, 20]
+        }
+      ],
+      "constraints": [],
+      "answer": "1.6e-19 * b^2 * (r / 100)^2 / (2 * u) / 1.66e-27",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "а. е. м."
+    },
+    "texts": {
+      "ru": {
+        "statement": "Ион с зарядом $e$ ускорен напряжением {{u}} В и движется в поле {{b}} Тл по окружности радиусом {{r}} см. Найдите его массу в а. е. м. ($1$ а. е. м. $= 1{,}66 \\cdot 10^{-27}$ кг, $e = 1{,}6 \\cdot 10^{-19}$ Кл).",
+        "hints": [],
+        "solution": "$m = \\dfrac{qB^2R^2}{2U}$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "e / b",
+      "variables": ["e", "b"],
+      "range": [1, 10]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите скорость частицы, прошедшей без отклонения фильтр скоростей с полями $e$ (электрическое) и $b$ (магнитное).",
+        "hints": [],
+        "solution": "$qE = qvB$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [1, 4, 10]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [0.1, 0.2, 0.5]
+        }
+      ],
+      "constraints": [],
+      "answer": "sqrt(2 * 1.67e-27 * 1.6e-19 * u * 1000) / (1.6e-19 * b) * 100",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "см"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Протон, ускоренный напряжением {{u}} кВ, влетает в поле {{b}} Тл перпендикулярно линиям. Найдите радиус траектории (см). $m_p = 1{,}67 \\cdot 10^{-27}$ кг, $e = 1{,}6 \\cdot 10^{-19}$ Кл.",
+        "hints": [],
+        "solution": "$R = \\dfrac{\\sqrt{2meU}}{eB}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [1, 2, 5]
+        },
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [1, 2, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "1.76e11 * b * 1e-3 * d / 100 / 1e6",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "·10⁶ м/с"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Электрон влетает в область поля {{b}} мТл шириной {{d}} см перпендикулярно её границе и линиям поля. При какой наименьшей скорости он пролетит область насквозь? Ответ в единицах $10^6$ м/с. $e/m = 1{,}76 \\cdot 10^{11}$ Кл/кг.",
+        "hints": [],
+        "solution": "Нужно $R > d$: $v > \\dfrac{eBd}{m}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [20, 50, 100]
+        },
+        {
+          "name": "l",
+          "kind": "choice",
+          "values": [0.2, 0.5]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [0.2, 0.5]
+        }
+      ],
+      "constraints": [],
+      "answer": "m / 1000 * 10 * 0.58 / (b * l)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "А"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Стержень массой {{m}} г скользит без трения по наклонным рельсам с углом 30°, расстояние между рельсами {{l}} м, поле {{b}} Тл вертикально. Какой ток удержит стержень в покое? Считайте $\\operatorname{tg} 30° \\approx 0{,}58$, $g = 10$ м/с².",
+        "hints": [],
+        "solution": "Сила Ампера горизонтальна: $BIl\\cos\\alpha = mg\\sin\\alpha$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [1.5, 2, 3]
+        }
+      ],
+      "constraints": [],
+      "answer": "k^2",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Частица массой $m$ и зарядом $q$ движется по окружности в поле $B$. Во сколько раз увеличится её кинетическая энергия, если радиус траектории станет больше в {{k}} раза (поле то же)?",
+        "hints": [],
+        "solution": "$v \\sim R$, $E \\sim v^2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "1",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Протон и альфа-частица ($q = 2e$, $m = 4m_p$) влетают в одно поле с одинаковой кинетической энергией. Найдите отношение радиусов $R_\\alpha/R_p$.",
+        "hints": [],
+        "solution": "$R = \\dfrac{\\sqrt{2mE}}{qB}$: $\\dfrac{\\sqrt 4}{2} = 1$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "1.41",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Протон и альфа-частица ускорены одной разностью потенциалов. Найдите отношение радиусов $R_\\alpha/R_p$ в одном поле. Считайте $\\sqrt 2 \\approx 1{,}41$.",
+        "hints": [],
+        "solution": "$R = \\dfrac{1}{B}\\sqrt{\\dfrac{2mU}{q}}$: $\\sqrt{\\dfrac{4}{2}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [10, 50, 100]
+        },
+        {
+          "name": "s",
+          "kind": "choice",
+          "values": [10, 20]
+        },
+        {
+          "name": "i",
+          "kind": "choice",
+          "values": [0.1, 0.5]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [0.1, 0.2]
+        }
+      ],
+      "constraints": [],
+      "answer": "n * b * i * s * 1e-4 * 0.5 * 1000",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "мН·м"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Рамка из {{n}} витков площадью {{s}} см² с током {{i}} А в поле {{b}} Тл. Найдите вращающий момент, если нормаль к рамке составляет 30° с полем (мН·м). Считайте $\\sin 30° = 0{,}5$, $\\sin 60° \\approx 0{,}87$.",
+        "hints": [],
+        "solution": "$M = NBIS\\sin\\alpha$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Частица движется в однородном магнитном поле по окружности, её скорость медленно уменьшается из-за потерь. Что происходит с траекторией?",
+        "hints": [],
+        "solution": "$R \\sim v$.",
+        "options": [
+          "Скручивается в спираль к центру",
+          "Радиус растёт",
+          "Траектория остаётся той же окружностью",
+          "Частица вылетает по касательной"
+        ]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите устройства, основанные на действии магнитного поля на ток или движущиеся заряды.",
+        "hints": [],
+        "solution": "Сила Ампера и сила Лоренца.",
+        "options": ["Электродвигатель", "Масс-спектрометр", "Циклотрон", "Конденсатор", "Термометр"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "hard",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Частица с $q/m = 10^8$ Кл/кг в поле 0,1 Тл. Установите соответствие: скорость → радиус.",
+        "hints": [],
+        "solution": "$R = \\dfrac{v}{(q/m)B} = v \\cdot 10^{-7}$ м.",
+        "options": ["$10^5$ м/с", "$2 \\cdot 10^5$ м/с", "$5 \\cdot 10^5$ м/с", "$10^6$ м/с"],
+        "matches": ["1 см", "2 см", "5 см", "10 см"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "hard",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Частицы с одинаковой скоростью в одном поле. Расположите по возрастанию период обращения:",
+        "hints": [],
+        "solution": "$T = 2\\pi m/(qB) \\sim m/q$: электрон ≪ протон (1) < альфа (2) < O⁺ (16).",
+        "options": [
+          "Электрон",
+          "Протон",
+          "Альфа-частица (2e, 4 а. е. м.)",
+          "Ион ¹⁶O⁺ (e, 16 а. е. м.)"
+        ]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "hard",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Ускоритель, в котором частицы движутся по раскручивающейся спирали в постоянном магнитном поле, называется ___.",
+        "hints": [],
+        "solution": "Период обращения не зависит от скорости.",
+        "accepted": ["циклотроном", "циклотрон"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [0.5, 1, 1.5, 2]
+        }
+      ],
+      "constraints": [],
+      "answer": "9.58e7 * b / (2 * 3.14) / 1e6",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "МГц"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите частоту обращения протона в циклотроне с полем {{b}} Тл (МГц). $q/m = 9{,}58 \\cdot 10^7$ Кл/кг, $\\pi \\approx 3{,}14$.",
+        "hints": [],
+        "solution": "$\\nu = \\dfrac{qB}{2\\pi m}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [0.5, 1]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [1, 1.5]
+        }
+      ],
+      "constraints": [],
+      "answer": "(1.6e-19 * b * r)^2 / (2 * 1.67e-27) / 1.6e-13",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "МэВ"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите наибольшую кинетическую энергию протонов в циклотроне радиусом {{r}} м с полем {{b}} Тл (МэВ). $m_p = 1{,}67 \\cdot 10^{-27}$ кг, $e = 1{,}6 \\cdot 10^{-19}$ Кл, 1 МэВ $= 1{,}6 \\cdot 10^{-13}$ Дж.",
+        "hints": [],
+        "solution": "$E = \\dfrac{(qBR)^2}{2m}$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "hard",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "2 * pi * m / (q * b)",
+      "variables": ["m", "q", "b"],
+      "range": [1, 10]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите период обращения частицы с массой $m$ и зарядом $q$ в поле $b$.",
+        "hints": [],
+        "solution": "$T = 2\\pi m/(qB)$."
+      }
+    }
+  }
+]

@@ -1,0 +1,1767 @@
+[
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "df",
+          "kind": "choice",
+          "values": [2, 5, 10, 20]
+        },
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [1, 2, 5, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "df / t",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "В"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Магнитный поток через контур равномерно изменился на {{df}} мВб за {{t}} мс. Найдите ЭДС индукции.",
+        "hints": [],
+        "solution": "$\\mathcal E = \\left|\\dfrac{\\Delta\\Phi}{\\Delta t}\\right|$; мВб/мс = В."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [100, 200, 500]
+        },
+        {
+          "name": "df",
+          "kind": "choice",
+          "values": [1, 2, 5]
+        },
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [0.1, 0.2, 0.5]
+        }
+      ],
+      "constraints": [],
+      "answer": "n * df * 1e-3 / t",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "В"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Катушка из {{n}} витков; поток через каждый виток изменился на {{df}} мВб за {{t}} с. Найдите ЭДС индукции.",
+        "hints": [],
+        "solution": "$\\mathcal E = N\\dfrac{\\Delta\\Phi}{\\Delta t}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "l",
+          "kind": "choice",
+          "values": [0.2, 0.5, 1]
+        },
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [2, 5, 10]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [0.1, 0.2, 0.5]
+        }
+      ],
+      "constraints": [],
+      "answer": "b * l * v",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "В"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Проводник длиной {{l}} м движется со скоростью {{v}} м/с перпендикулярно линиям поля {{b}} Тл. Найдите ЭДС индукции.",
+        "hints": [],
+        "solution": "$\\mathcal E = Blv$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "l",
+          "kind": "choice",
+          "values": [10, 20, 50, 100]
+        },
+        {
+          "name": "i",
+          "kind": "choice",
+          "values": [1, 2, 4]
+        }
+      ],
+      "constraints": [],
+      "answer": "l * i^2 / 2",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "мДж"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Индуктивность катушки {{l}} мГн, ток {{i}} А. Найдите энергию магнитного поля (мДж).",
+        "hints": [],
+        "solution": "$W = \\dfrac{LI^2}{2}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "l",
+          "kind": "choice",
+          "values": [10, 20, 50]
+        },
+        {
+          "name": "di",
+          "kind": "choice",
+          "values": [1, 2, 5]
+        },
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [1, 5, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "l * di / t",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "В"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Ток в катушке индуктивностью {{l}} мГн равномерно изменился на {{di}} А за {{t}} мс. Найдите ЭДС самоиндукции.",
+        "hints": [],
+        "solution": "$\\mathcal E_{si} = L\\dfrac{\\Delta I}{\\Delta t}$; мГн·А/мс = В."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "В каком случае в замкнутом контуре возникает индукционный ток?",
+        "hints": [],
+        "solution": "Закон Фарадея.",
+        "options": [
+          "При изменении магнитного потока через контур",
+          "При постоянном магнитном поле",
+          "При наличии заряда на контуре",
+          "При нагревании контура"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Как направлен индукционный ток по правилу Ленца?",
+        "hints": [],
+        "solution": "Правило Ленца — следствие закона сохранения энергии.",
+        "options": [
+          "Его поле препятствует изменению потока",
+          "Его поле усиливает изменение потока",
+          "Всегда по часовой стрелке",
+          "Вдоль линий поля"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Единица индуктивности в СИ —",
+        "hints": [],
+        "solution": "1 Гн = 1 Вб/А.",
+        "options": ["генри", "тесла", "вебер", "фарад"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Явление возникновения ЭДС в катушке при изменении тока в ней самой называют ___.",
+        "hints": [],
+        "solution": "$\\mathcal E = -L\\,\\Delta I/\\Delta t$.",
+        "accepted": ["самоиндукцией", "самоиндукция"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "easy",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Установите соответствие между величиной и единицей.",
+        "hints": [],
+        "solution": "Единицы темы.",
+        "options": ["Магнитный поток", "Индуктивность", "ЭДС индукции", "Индукция поля"],
+        "matches": ["Вб", "Гн", "В", "Тл"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите способы получить индукционный ток в катушке, замкнутой на гальванометр.",
+        "hints": [],
+        "solution": "Нужно изменение потока.",
+        "options": [
+          "Вдвигать в неё магнит",
+          "Менять ток в соседней катушке",
+          "Поворачивать катушку в поле магнита",
+          "Держать магнит неподвижно внутри",
+          "Нагреть катушку"
+        ]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "f",
+          "kind": "choice",
+          "values": [2, 5, 10]
+        },
+        {
+          "name": "i",
+          "kind": "choice",
+          "values": [1, 2, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "f / i",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "мГн"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Магнитный поток через рамку {{f}} мВб, ток в рамке {{i}} А создаёт этот поток сам. Найдите индуктивность рамки (мГн).",
+        "hints": [],
+        "solution": "$L = \\Phi/I$."
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "easy",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию ЭДС индукции при изменении потока на 10 мВб за время:",
+        "hints": [],
+        "solution": "0,01; 0,1; 1; 10 В.",
+        "options": ["1 с", "0,1 с", "10 мс", "1 мс"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Открытие электромагнитной индукции принадлежит английскому физику ___.",
+        "hints": [],
+        "solution": "1831 год.",
+        "accepted": ["Фарадею", "Фарадей", "Майклу Фарадею"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "f",
+          "kind": "choice",
+          "values": [4, 6, 10]
+        },
+        {
+          "name": "t1",
+          "kind": "choice",
+          "values": [2, 4, 5]
+        },
+        {
+          "name": "t2",
+          "kind": "choice",
+          "values": [2, 5]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "plot",
+        "x": [0, "(2 * t1 + t2) * 1.1"],
+        "y": [0, "f * 1.4"],
+        "lines": [
+          {
+            "points": [
+              [0, 0],
+              ["t1", "f"],
+              ["2 * t1", "f"],
+              ["2 * t1 + t2", 0]
+            ],
+            "label": "Φ(t)"
+          }
+        ],
+        "axes": {
+          "x": "t, мс",
+          "y": "Φ, мВб"
+        }
+      },
+      "answer": "f / t1",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "В"
+    },
+    "texts": {
+      "ru": {
+        "statement": "По графику (см. рисунок) поток через контур вырос от 0 до {{f}} мВб за {{t1}} мс. Найдите ЭДС индукции на этом участке.",
+        "hints": [],
+        "solution": "$\\mathcal E = \\Delta\\Phi/\\Delta t$ — наклон графика."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "s",
+          "kind": "choice",
+          "values": [10, 50, 100]
+        },
+        {
+          "name": "b1",
+          "kind": "choice",
+          "values": [0.1, 0.2]
+        },
+        {
+          "name": "b2",
+          "kind": "choice",
+          "values": [0.5, 0.8]
+        },
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [10, 20, 50]
+        }
+      ],
+      "constraints": [],
+      "answer": "(b2 - b1) * s * 1e-4 / (t * 1e-3) * 1000",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "мВ"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Индукция поля, перпендикулярного рамке площадью {{s}} см², равномерно выросла с {{b1}} до {{b2}} Тл за {{t}} мс. Найдите ЭДС индукции (мВ).",
+        "hints": [],
+        "solution": "$\\mathcal E = \\dfrac{S\\Delta B}{\\Delta t}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [0.5, 1, 2, 5]
+        },
+        {
+          "name": "df",
+          "kind": "choice",
+          "values": [1, 5, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "df / r",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "мКл"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Рамка сопротивлением {{r}} Ом; поток через неё изменился на {{df}} мВб. Какой заряд (мКл) прошёл по рамке?",
+        "hints": [],
+        "solution": "$q = I\\Delta t = \\dfrac{\\Delta\\Phi}{R}$ — не зависит от времени."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "l",
+          "kind": "choice",
+          "values": [0.2, 0.5]
+        },
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [2, 5, 10]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [0.2, 0.5]
+        },
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [0.5, 1, 2]
+        }
+      ],
+      "constraints": [],
+      "answer": "b * l * v / r",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "А"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Проводник длиной {{l}} м скользит по рельсам со скоростью {{v}} м/с в поле {{b}} Тл; рельсы замкнуты резистором {{r}} Ом. Найдите ток.",
+        "hints": [],
+        "solution": "$I = \\dfrac{Blv}{R}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "f",
+          "kind": "choice",
+          "values": [4, 6, 10]
+        },
+        {
+          "name": "t1",
+          "kind": "choice",
+          "values": [2, 4]
+        },
+        {
+          "name": "t2",
+          "kind": "choice",
+          "values": [2, 5, 8]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "plot",
+        "x": [0, "(2 * t1 + t2) * 1.1"],
+        "y": [0, "f * 1.4"],
+        "lines": [
+          {
+            "points": [
+              [0, 0],
+              ["t1", "f"],
+              ["2 * t1", "f"],
+              ["2 * t1 + t2", 0]
+            ],
+            "label": "Φ(t)"
+          }
+        ],
+        "axes": {
+          "x": "t, мс",
+          "y": "Φ, мВб"
+        }
+      },
+      "answer": "f / t2",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "В"
+    },
+    "texts": {
+      "ru": {
+        "statement": "По графику (см. рисунок) найдите модуль ЭДС индукции на последнем участке, где поток падает от {{f}} мВб до нуля за {{t2}} мс.",
+        "hints": [],
+        "solution": "Наклон убывающего участка."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "l",
+          "kind": "choice",
+          "values": [20, 50, 100]
+        },
+        {
+          "name": "i1",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "i2",
+          "kind": "choice",
+          "values": [4, 6]
+        },
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [2, 5, 10]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "plot",
+        "x": [0, "t * 1.3"],
+        "y": [0, "max(i1, i2) * 1.4"],
+        "lines": [
+          {
+            "points": [
+              [0, "i1"],
+              ["t", "i2"]
+            ],
+            "label": "I(t)"
+          }
+        ],
+        "axes": {
+          "x": "t, мс",
+          "y": "I, А"
+        }
+      },
+      "answer": "l * abs(i2 - i1) / t",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "В"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Ток в катушке {{l}} мГн равномерно меняется (см. график) от {{i1}} до {{i2}} А за {{t}} мс. Найдите модуль ЭДС самоиндукции.",
+        "hints": [],
+        "solution": "$\\mathcal E = L\\left|\\dfrac{\\Delta I}{\\Delta t}\\right|$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "w",
+          "kind": "choice",
+          "values": [10, 20, 50, 100]
+        },
+        {
+          "name": "i",
+          "kind": "choice",
+          "values": [1, 2, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * w / i^2",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "мГн"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Энергия магнитного поля катушки {{w}} мДж при токе {{i}} А. Найдите индуктивность (мГн).",
+        "hints": [],
+        "solution": "$L = 2W/I^2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "l",
+          "kind": "choice",
+          "values": [20, 30, 40]
+        },
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [200, 250]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [30, 50]
+        }
+      ],
+      "constraints": [],
+      "answer": "b * 1e-6 * l * v * 1000",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "мВ"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Самолёт с размахом крыльев {{l}} м летит горизонтально со скоростью {{v}} м/с; вертикальная составляющая поля Земли {{b}} мкТл. Найдите разность потенциалов между концами крыльев (мВ).",
+        "hints": [],
+        "solution": "$U = B_\\perp lv$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Магнит вдвигают в кольцо северным полюсом. Как ведёт себя лёгкое алюминиевое кольцо?",
+        "hints": [],
+        "solution": "Правило Ленца: кольцо препятствует приближению.",
+        "options": [
+          "Отталкивается от магнита",
+          "Притягивается",
+          "Не реагирует",
+          "Нагревается и плавится"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Почему при размыкании цепи с мощным электромагнитом проскакивает искра?",
+        "hints": [],
+        "solution": "$\\mathcal E = L\\,\\Delta I/\\Delta t$ велика при малом $\\Delta t$.",
+        "options": [
+          "Из-за ЭДС самоиндукции при резком спаде тока",
+          "Из-за статического электричества",
+          "Из-за нагрева контактов",
+          "Из-за ёмкости проводов"
+        ]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "От чего зависит ЭДС индукции в контуре?",
+        "hints": [],
+        "solution": "Закон Фарадея.",
+        "options": [
+          "От скорости изменения потока",
+          "От числа витков",
+          "От площади контура (при меняющемся $B$)",
+          "От сопротивления контура",
+          "От материала провода"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "medium",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Катушка $L = 0{,}2$ Гн. Установите соответствие: ток → энергия поля.",
+        "hints": [],
+        "solution": "$W = LI^2/2$.",
+        "options": ["1 А", "2 А", "3 А", "5 А"],
+        "matches": ["0,1 Дж", "0,4 Дж", "0,9 Дж", "2,5 Дж"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "medium",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию ЭДС индукции в проводнике 0,5 м в поле 0,4 Тл при скорости движения:",
+        "hints": [],
+        "solution": "$\\mathcal E = Blv$: 0,2; 0,4; 1; 2 В.",
+        "options": ["1 м/с", "2 м/с", "5 м/с", "10 м/с"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "medium",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Вихревые индукционные токи в массивных проводниках называют токами ___.",
+        "hints": [],
+        "solution": "Из-за них сердечники трансформаторов делают из пластин.",
+        "accepted": ["Фуко"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "l0",
+          "kind": "choice",
+          "values": [10, 20]
+        },
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 3]
+        }
+      ],
+      "constraints": [],
+      "answer": "k^2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Индуктивность катушки {{l0}} мГн. Как изменится она (во сколько раз), если число витков увеличить в {{k}} раза при той же длине?",
+        "hints": [],
+        "solution": "$L \\sim N^2$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "medium",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "b * l * v",
+      "variables": ["b", "l", "v"],
+      "range": [1, 10]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите ЭДС индукции в проводнике длиной $l$, движущемся со скоростью $v$ перпендикулярно полю $b$.",
+        "hints": [],
+        "solution": "$\\mathcal E = Blv$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [5, 10, 20]
+        },
+        {
+          "name": "l",
+          "kind": "choice",
+          "values": [0.2, 0.5]
+        },
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [0.5, 1]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [0.5, 1]
+        }
+      ],
+      "constraints": [],
+      "answer": "m / 1000 * 10 * r / (b * l)^2",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "м/с"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Проводник массой {{m}} г и длиной {{l}} м скользит без трения по вертикальным рельсам, замкнутым резистором {{r}} Ом, в горизонтальном поле {{b}} Тл. Найдите установившуюся скорость падения. $g = 10$ м/с².",
+        "hints": [],
+        "solution": "$mg = BIl$, $I = \\dfrac{Blv}{R}$ ⇒ $v = \\dfrac{mgR}{B^2l^2}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "l",
+          "kind": "choice",
+          "values": [0.2, 0.5]
+        },
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [2, 5]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [0.2, 0.5, 1]
+        },
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [0.5, 1, 2]
+        }
+      ],
+      "constraints": [],
+      "answer": "(b * l)^2 * v / r",
+      "tolerance": {},
+      "decimals": 3,
+      "unit": "Н"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Проводник длиной {{l}} м движется по рельсам со скоростью {{v}} м/с в поле {{b}} Тл; цепь замкнута на {{r}} Ом. Какую силу нужно прикладывать, чтобы скорость была постоянной?",
+        "hints": [],
+        "solution": "$F = BIl = \\dfrac{B^2l^2v}{R}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "s",
+          "kind": "choice",
+          "values": [10, 50, 100]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [0.1, 0.2, 0.5]
+        },
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [10, 50, 100]
+        }
+      ],
+      "constraints": [],
+      "answer": "b * s * 1e-4 / (t * 1e-3) * 1000",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "мВ"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Рамку площадью {{s}} см² в поле {{b}} Тл повернули из положения, перпендикулярного полю, на 90° за {{t}} мс. Найдите среднюю ЭДС (мВ).",
+        "hints": [],
+        "solution": "Поток изменился от $BS$ до 0."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "s",
+          "kind": "choice",
+          "values": [50, 100, 200]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [0.1, 0.2]
+        },
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [0.5, 1, 2]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * b * s * 1e-4 / r * 1000",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "мКл"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Рамку площадью {{s}} см² в поле {{b}} Тл повернули на 180° (из положения, перпендикулярного полю). Сопротивление рамки {{r}} Ом. Какой заряд прошёл (мКл)?",
+        "hints": [],
+        "solution": "$\\Delta\\Phi = 2BS$, $q = \\Delta\\Phi/R$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "l",
+          "kind": "choice",
+          "values": [20, 50, 100]
+        },
+        {
+          "name": "i1",
+          "kind": "choice",
+          "values": [4, 5, 6]
+        },
+        {
+          "name": "i2",
+          "kind": "choice",
+          "values": [1, 2]
+        }
+      ],
+      "constraints": [],
+      "answer": "l * (i1^2 - i2^2) / 2",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "мДж"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Ток в катушке {{l}} мГн уменьшился с {{i1}} до {{i2}} А. На сколько мДж уменьшилась энергия поля?",
+        "hints": [],
+        "solution": "$\\Delta W = \\dfrac{L(I_1^2 - I_2^2)}{2}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "l",
+          "kind": "choice",
+          "values": [0.2, 0.5, 1]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [0.1, 0.2]
+        },
+        {
+          "name": "w",
+          "kind": "choice",
+          "values": [10, 20, 50]
+        }
+      ],
+      "constraints": [],
+      "answer": "b * w * l^2 / 2 * 1000",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "мВ"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Стержень длиной {{l}} м вращается в плоскости, перпендикулярной полю {{b}} Тл, вокруг оси через конец с угловой скоростью {{w}} рад/с. Найдите ЭДС между концами (мВ).",
+        "hints": [],
+        "solution": "Средняя скорость $\\omega l/2$: $\\mathcal E = \\dfrac{B\\omega l^2}{2}$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Лампа включена последовательно с катушкой с железным сердечником. Что происходит при замыкании ключа?",
+        "hints": [],
+        "solution": "ЭДС самоиндукции препятствует нарастанию тока.",
+        "options": [
+          "Лампа загорается постепенно",
+          "Лампа загорается мгновенно",
+          "Лампа вспыхивает и гаснет",
+          "Лампа не горит"
+        ]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Проводник движется по рельсам в магнитном поле, цепь замкнута. Выберите верные утверждения.",
+        "hints": [],
+        "solution": "Правило Ленца.",
+        "options": [
+          "На проводник действует тормозящая сила Ампера",
+          "Механическая работа переходит в тепло в резисторе",
+          "Ток пропорционален скорости",
+          "Сила Ампера разгоняет проводник",
+          "Ток не зависит от скорости"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Рельсы: $l = 0{,}5$ м, $B = 0{,}4$ Тл, $R = 2$ Ом, $v = 5$ м/с. Установите соответствие.",
+        "hints": [],
+        "solution": "$\\mathcal E = Blv$, $I = \\mathcal E/R$, $F = BIl$, $P = I^2R$.",
+        "options": ["ЭДС", "Ток", "Сила Ампера", "Тепловая мощность"],
+        "matches": ["1 В", "0,5 А", "0,1 Н", "0,5 Вт"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию заряд, прошедший по рамке сопротивлением 1 Ом, при изменении потока:",
+        "hints": [],
+        "solution": "$q = \\Delta\\Phi/R$.",
+        "options": ["1 мВб", "3 мВб", "5 мВб", "20 мВб"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Индуктивность длинной катушки пропорциональна ___ числа витков.",
+        "hints": [],
+        "solution": "$L = \\mu\\mu_0N^2S/l$.",
+        "accepted": ["квадрату"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [500, 1000]
+        },
+        {
+          "name": "l",
+          "kind": "choice",
+          "values": [10, 20, 50]
+        },
+        {
+          "name": "s",
+          "kind": "choice",
+          "values": [5, 10, 20]
+        }
+      ],
+      "constraints": [],
+      "answer": "4 * 3.14e-7 * n^2 * s * 1e-4 / (l / 100) * 1000",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "мГн"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите индуктивность соленоида (мГн): {{n}} витков, длина {{l}} см, площадь сечения {{s}} см², без сердечника. $\\mu_0 = 4\\pi \\cdot 10^{-7}$ Гн/м, $\\pi \\approx 3{,}14$.",
+        "hints": [],
+        "solution": "$L = \\dfrac{\\mu_0N^2S}{l}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "l",
+          "kind": "choice",
+          "values": [10, 20, 50]
+        },
+        {
+          "name": "e",
+          "kind": "choice",
+          "values": [1, 2, 5]
+        },
+        {
+          "name": "w",
+          "kind": "choice",
+          "values": [10, 40, 90]
+        }
+      ],
+      "constraints": [],
+      "answer": "sqrt(2 * w / l) * l / e",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "мс"
+    },
+    "texts": {
+      "ru": {
+        "statement": "В катушке {{l}} мГн ток равномерно нарастает от нуля так, что ЭДС самоиндукции {{e}} В. Через сколько миллисекунд энергия поля достигнет {{w}} мДж?",
+        "hints": [],
+        "solution": "$I = \\sqrt{2W/L}$, $t = LI/\\mathcal E$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [5, 10, 20]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [0.1, 0.5]
+        },
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [1, 2, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "b * a / 100 * v * 1000",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "мВ"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Квадратная рамка со стороной {{a}} см вдвигается в область поля {{b}} Тл с постоянной скоростью {{v}} м/с (сторона перпендикулярна скорости). Найдите ЭДС (мВ) во время вхождения.",
+        "hints": [],
+        "solution": "Работает только сторона в поле: $\\mathcal E = Bav$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "10 * m * r",
+      "variables": ["m", "r"],
+      "range": [1, 10]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите установившуюся скорость проводника массой $m$, падающего по вертикальным рельсам в поле 1 Тл при длине проводника 1 м и сопротивлении цепи $r$ ($g = 10$).",
+        "hints": [],
+        "solution": "$v = mgR/(B^2l^2)$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [5, 10, 20]
+        },
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [0.1, 0.5, 1]
+        },
+        {
+          "name": "rr",
+          "kind": "choice",
+          "values": [0.1, 0.5, 1]
+        }
+      ],
+      "constraints": [],
+      "answer": "3.14 * (r / 100)^2 * k / rr * 1000",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "мА"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Индукция поля, перпендикулярного кольцу радиусом {{r}} см, растёт со скоростью {{k}} Тл/с. Сопротивление кольца {{rr}} Ом. Найдите индукционный ток (мА). $\\pi \\approx 3{,}14$.",
+        "hints": [],
+        "solution": "$\\mathcal E = \\pi r^2\\dfrac{\\Delta B}{\\Delta t}$, $I = \\mathcal E/R$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [10, 20, 50]
+        },
+        {
+          "name": "l",
+          "kind": "choice",
+          "values": [0.2, 0.5]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [0.5, 1]
+        },
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [2, 4]
+        }
+      ],
+      "constraints": [],
+      "answer": "m / 1000 * v^2 / 2 * 1000",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "мДж"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Проводник массой {{m}} г, длиной {{l}} м скользит без трения по горизонтальным рельсам в вертикальном поле {{b}} Тл; цепь {{r}} Ом. Начальная скорость {{v}} м/с. Какое количество теплоты выделится до остановки (мДж)?",
+        "hints": [],
+        "solution": "Вся кинетическая энергия переходит в тепло."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [5, 10, 20]
+        },
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [1, 2, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "m / 1000 * 10 * v * 1000",
+      "tolerance": {},
+      "unit": "мВт"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Проводник массой {{m}} г скользит по рельсам в поле, установившаяся скорость падения {{v}} м/с (вертикальные рельсы, $g = 10$ м/с²). Найдите тепловую мощность в цепи (мВт).",
+        "hints": [],
+        "solution": "При постоянной скорости вся мощность силы тяжести уходит в тепло: $P = mgv$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [50, 100, 200]
+        },
+        {
+          "name": "s",
+          "kind": "choice",
+          "values": [50, 100]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [0.1, 0.2]
+        },
+        {
+          "name": "nu",
+          "kind": "choice",
+          "values": [10, 50]
+        }
+      ],
+      "constraints": [],
+      "answer": "n * b * s * 1e-4 * 2 * 3.14 * nu",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "В"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Рамка из {{n}} витков площадью {{s}} см² вращается в поле {{b}} Тл с частотой {{nu}} об/с вокруг оси, перпендикулярной полю. Найдите амплитуду ЭДС. $\\pi \\approx 3{,}14$.",
+        "hints": [],
+        "solution": "$\\mathcal E_{max} = NBS\\omega$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "l",
+          "kind": "choice",
+          "values": [10, 50, 100, 200]
+        },
+        {
+          "name": "i",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        }
+      ],
+      "constraints": [],
+      "answer": "l * i^2 / 2",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "мДж"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Катушку {{l}} мГн с током {{i}} А замкнули на резистор. Какое количество теплоты (мДж) выделится в резисторе?",
+        "hints": [],
+        "solution": "Вся энергия поля $LI^2/2$ переходит в тепло."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 5, 10, 20]
+        },
+        {
+          "name": "e",
+          "kind": "choice",
+          "values": [10, 50, 100]
+        }
+      ],
+      "constraints": [],
+      "answer": "e / k",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "мГн"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Две катушки на общем сердечнике: при изменении тока в первой со скоростью {{k}} А/с во второй возникает ЭДС {{e}} мВ. Найдите взаимную индуктивность (мГн).",
+        "hints": [],
+        "solution": "$\\mathcal E_2 = M\\dfrac{\\Delta I_1}{\\Delta t}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "l",
+          "kind": "choice",
+          "values": [0.5, 1]
+        },
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [4, 10]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [0.2, 0.5]
+        }
+      ],
+      "constraints": [],
+      "answer": "b * l * v * 0.5",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "В"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Проводник длиной {{l}} м движется со скоростью {{v}} м/с под углом 30° к линиям поля {{b}} Тл (проводник перпендикулярен и полю, и скорости). Найдите ЭДС. Считайте $\\sin 30° = 0{,}5$.",
+        "hints": [],
+        "solution": "$\\mathcal E = Blv\\sin\\alpha$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Магнит падает внутри длинной медной трубы. Как он движется по сравнению со свободным падением?",
+        "hints": [],
+        "solution": "Правило Ленца, токи Фуко.",
+        "options": [
+          "Медленнее: вихревые токи тормозят его",
+          "Быстрее",
+          "Так же",
+          "Останавливается сразу"
+        ]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения о самоиндукции.",
+        "hints": [],
+        "solution": "Без ферромагнетика $L$ — константа катушки.",
+        "options": [
+          "ЭДС самоиндукции пропорциональна скорости изменения тока",
+          "Катушка препятствует изменению тока",
+          "Энергия поля катушки $LI^2/2$",
+          "Самоиндукция возникает при постоянном токе",
+          "Индуктивность зависит от силы тока (без сердечника)"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "hard",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Рамка 100 витков, $S = 100$ см², $B = 0{,}1$ Тл. Установите соответствие: угловая скорость → амплитуда ЭДС.",
+        "hints": [],
+        "solution": "$\\mathcal E_{max} = NBS\\omega = 0{,}1\\omega$.",
+        "options": ["10 рад/с", "50 рад/с", "100 рад/с", "314 рад/с"],
+        "matches": ["1 В", "5 В", "10 В", "31,4 В"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "hard",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию энергию поля:",
+        "hints": [],
+        "solution": "0,5; 1; 4; 4,5 Дж.",
+        "options": [
+          "L = 1 Гн, I = 1 А",
+          "L = 0,5 Гн, I = 2 А",
+          "L = 2 Гн, I = 2 А",
+          "L = 1 Гн, I = 3 А"
+        ]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "hard",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Закон электромагнитной индукции: ЭДС индукции равна скорости изменения магнитного ___ со знаком минус.",
+        "hints": [],
+        "solution": "$\\mathcal E = -\\Phi'$.",
+        "accepted": ["потока"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 5]
+        },
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [1, 2, 4]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * a * t",
+      "tolerance": {},
+      "unit": "мВ"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Поток через контур меняется по закону $\\Phi = {{a}}t^2$ (мВб, $t$ в секундах). Найдите ЭДС в момент $t = {{t}}$ с (мВ).",
+        "hints": [],
+        "solution": "$\\mathcal E = |\\Phi'(t)| = 2at$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "f",
+          "kind": "choice",
+          "values": [2, 5, 10]
+        },
+        {
+          "name": "w",
+          "kind": "choice",
+          "values": [10, 50, 100]
+        }
+      ],
+      "constraints": [],
+      "answer": "f * w",
+      "tolerance": {},
+      "unit": "мВ"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Поток через рамку $\\Phi = {{f}}\\cos({{w}}t)$ (мВб). Найдите амплитуду ЭДС (мВ).",
+        "hints": [],
+        "solution": "$\\mathcal E = \\Phi_0\\omega\\sin\\omega t$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "hard",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "n * b * w",
+      "variables": ["n", "b", "w"],
+      "range": [1, 10]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите амплитуду ЭДС в рамке из $n$ витков с площадью 1 м², вращающейся с угловой скоростью $w$ в поле $b$.",
+        "hints": [],
+        "solution": "$\\mathcal E_{max} = NBS\\omega$."
+      }
+    }
+  }
+]
