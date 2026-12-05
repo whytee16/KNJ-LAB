@@ -1,0 +1,1484 @@
+[
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "th",
+          "kind": "choice",
+          "values": [2, 5, 8]
+        },
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [1, 2, 3, 4]
+        }
+      ],
+      "constraints": [],
+      "answer": "1 / 2^k",
+      "tolerance": {},
+      "decimals": 4
+    },
+    "texts": {
+      "ru": {
+        "statement": "Период полураспада {{th}} сут. Какая доля ядер останется через {{k}} периода(-ов)?",
+        "hints": [],
+        "solution": "$N = N_0 \\cdot 2^{-t/T}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [8, 16, 32, 64]
+        },
+        {
+          "name": "th",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        },
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [3, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "n / 2^(t / th)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "·10⁶"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Было {{n}}·10⁶ радиоактивных ядер, период полураспада {{th}} ч. Сколько (·10⁶) останется через {{t}} ч?",
+        "hints": [],
+        "solution": "$N = N_0 \\cdot 2^{-t/T}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "z",
+          "kind": "choice",
+          "values": [13, 26, 79, 92]
+        },
+        {
+          "name": "nn",
+          "kind": "choice",
+          "values": [14, 30, 118, 146]
+        }
+      ],
+      "constraints": ["nn >= z", "nn <= 1.6 * z"],
+      "answer": "z + nn",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Ядро содержит {{z}} протонов и {{nn}} нейтронов. Найдите его массовое число.",
+        "hints": [],
+        "solution": "$A = Z + N$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "92",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько протонов в ядре урана $^{238}_{92}U$?",
+        "hints": [],
+        "solution": "Зарядовое число $Z$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [4, 8, 10]
+        },
+        {
+          "name": "th",
+          "kind": "choice",
+          "values": [2, 3, 5, 8]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "plot",
+        "x": [0, "4.2 * th"],
+        "y": [0, "n * 1.2"],
+        "functions": [
+          {
+            "expr": "n * 2^(-x / th)",
+            "label": "N(t)"
+          }
+        ],
+        "axes": {
+          "x": "t, сут",
+          "y": "N, ·10⁶"
+        }
+      },
+      "answer": "th",
+      "tolerance": {},
+      "unit": "сут"
+    },
+    "texts": {
+      "ru": {
+        "statement": "По графику $N(t)$ (см. рисунок) найдите период полураспада (сут).",
+        "hints": [],
+        "solution": "Время, за которое $N$ уменьшается вдвое."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Что такое альфа-частица?",
+        "hints": [],
+        "solution": "Два протона и два нейтрона.",
+        "options": ["Ядро гелия $^4_2He$", "Электрон", "Фотон", "Нейтрон"]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Какое излучение имеет наибольшую проникающую способность?",
+        "hints": [],
+        "solution": "Гамма-кванты — фотоны высокой энергии.",
+        "options": ["Гамма", "Альфа", "Бета", "Все одинаково"]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Кто предложил планетарную модель атома по результатам опыта с альфа-частицами?",
+        "hints": [],
+        "solution": "1911 год.",
+        "options": ["Э. Резерфорд", "Дж. Томсон", "Н. Бор", "М. Кюри"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Частицы, из которых состоит ядро (протоны и нейтроны), называют ___.",
+        "hints": [],
+        "solution": "Массовое число $A$ — число нуклонов.",
+        "accepted": ["нуклонами", "нуклоны"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "easy",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сопоставьте излучение и его природу.",
+        "hints": [],
+        "solution": "Виды излучения.",
+        "options": ["Альфа", "Бета-минус", "Гамма", "Нейтронное"],
+        "matches": ["Ядра гелия", "Электроны", "Фотоны", "Нейтроны"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения о ядре.",
+        "hints": [],
+        "solution": "Ядро в $10^4$–$10^5$ раз меньше атома.",
+        "options": [
+          "Почти вся масса атома сосредоточена в ядре",
+          "Ядро заряжено положительно",
+          "Нуклоны удерживают ядерные силы",
+          "Размер ядра сравним с размером атома",
+          "В ядре есть электроны"
+        ]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "e2",
+          "kind": "choice",
+          "values": [-1.51, -3.4, -0.85]
+        },
+        {
+          "name": "e1",
+          "kind": "choice",
+          "values": [-13.6, -3.4]
+        }
+      ],
+      "constraints": ["e2 > e1"],
+      "answer": "e2 - e1",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "эВ"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Атом водорода переходит с уровня с энергией {{e2}} эВ на уровень {{e1}} эВ. Найдите энергию испущенного фотона (эВ).",
+        "hints": [],
+        "solution": "Второй постулат Бора: $h\\nu = E_m - E_n$."
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "easy",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию проникающую способность излучения:",
+        "hints": [],
+        "solution": "Альфа задерживает лист бумаги.",
+        "options": ["Альфа", "Бета", "Гамма"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Самопроизвольное превращение одних ядер в другие с испусканием частиц называют ___.",
+        "hints": [],
+        "solution": "Открыта Беккерелем в 1896 году.",
+        "accepted": ["радиоактивностью", "радиоактивность", "радиоактивным распадом"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "235 - 92",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько нейтронов в ядре $^{235}_{92}U$?",
+        "hints": [],
+        "solution": "$N = A - Z$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [226, 232, 238]
+        },
+        {
+          "name": "z",
+          "kind": "choice",
+          "values": [88, 90, 92]
+        }
+      ],
+      "constraints": [],
+      "answer": "a - 4",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Ядро $^{A}_{Z}X$ испытывает альфа-распад: $A = {{a}}$, $Z = {{z}}$. Найдите массовое число продукта.",
+        "hints": [],
+        "solution": "Альфа-распад: $A - 4$, $Z - 2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "z",
+          "kind": "choice",
+          "values": [88, 90, 92]
+        }
+      ],
+      "constraints": [],
+      "answer": "z - 4 + 1",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Ядро с $Z = {{z}}$ испытывает два альфа- и один бета-минус-распад. Найдите зарядовое число продукта.",
+        "hints": [],
+        "solution": "Альфа: $Z - 2$; бета-минус: $Z + 1$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [6, 10, 24]
+        },
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [50, 75, 87.5]
+        }
+      ],
+      "constraints": [],
+      "answer": "t / log2(100 / (100 - p))",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "сут"
+    },
+    "texts": {
+      "ru": {
+        "statement": "За {{t}} сут распалось {{p}} % ядер. Найдите период полураспада (сут).",
+        "hints": [],
+        "solution": "$2^{-t/T} = 1 - p$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "dm",
+          "kind": "choice",
+          "values": [0.03, 0.1, 0.5, 1.8]
+        }
+      ],
+      "constraints": [],
+      "answer": "dm * 931.5",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "МэВ"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите энергию связи ядра (МэВ), если дефект масс {{dm}} а. е. м. 1 а. е. м. соответствует 931,5 МэВ.",
+        "hints": [],
+        "solution": "$E_{св} = \\Delta m c^2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "e",
+          "kind": "choice",
+          "values": [28.3, 492, 1784]
+        },
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [4, 56, 238]
+        }
+      ],
+      "constraints": ["e / a > 6", "e / a < 9"],
+      "answer": "e / a",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "МэВ/нуклон"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Энергия связи ядра {{e}} МэВ, массовое число {{a}}. Найдите удельную энергию связи (МэВ/нуклон).",
+        "hints": [],
+        "solution": "$\\varepsilon = E_{св}/A$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [4, 8, 16]
+        },
+        {
+          "name": "th",
+          "kind": "choice",
+          "values": [2, 3, 5]
+        },
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 3]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "plot",
+        "x": [0, "4.2 * th"],
+        "y": [0, "n * 1.2"],
+        "functions": [
+          {
+            "expr": "n * 2^(-x / th)",
+            "label": "N(t)"
+          }
+        ],
+        "axes": {
+          "x": "t, сут",
+          "y": "N, ·10⁶"
+        }
+      },
+      "answer": "n / 2^k",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "·10⁶"
+    },
+    "texts": {
+      "ru": {
+        "statement": "По графику $N(t)$ (см. рисунок) найдите, сколько ядер (·10⁶) останется через {{k}} периода полураспада.",
+        "hints": [],
+        "solution": "Каждый период — вдвое меньше."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [3, 4, 5]
+        },
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [1, 2]
+        }
+      ],
+      "constraints": ["m > n"],
+      "answer": "13.6 * (1 / n^2 - 1 / m^2)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "эВ"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Атом водорода: $E_n = -13{,}6/n^2$ эВ. Найдите энергию фотона (эВ) при переходе с уровня {{m}} на уровень {{n}}.",
+        "hints": [],
+        "solution": "Формула Бора."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Какая частица испускается при бета-минус-распаде?",
+        "hints": [],
+        "solution": "$n \\to p + e^- + \\tilde\\nu$.",
+        "options": ["Электрон (и антинейтрино)", "Позитрон", "Протон", "Ядро гелия"]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Какая реакция идёт в недрах Солнца?",
+        "hints": [],
+        "solution": "Протон-протонный цикл.",
+        "options": [
+          "Термоядерный синтез гелия из водорода",
+          "Деление урана",
+          "Альфа-распад",
+          "Горение углерода"
+        ]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите законы сохранения, выполняющиеся в ядерных реакциях.",
+        "hints": [],
+        "solution": "Масса покоя может уменьшаться — выделяется энергия.",
+        "options": [
+          "Электрического заряда",
+          "Массового числа",
+          "Энергии",
+          "Массы покоя частиц",
+          "Числа протонов"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "medium",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сопоставьте вид распада и изменение ядра.",
+        "hints": [],
+        "solution": "Правила смещения.",
+        "options": ["Альфа", "Бета-минус", "Бета-плюс", "Гамма"],
+        "matches": [
+          "$A - 4$, $Z - 2$",
+          "$A$ то же, $Z + 1$",
+          "$A$ то же, $Z - 1$",
+          "$A$ и $Z$ не меняются"
+        ]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "medium",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию энергию фотона при переходе в атоме водорода:",
+        "hints": [],
+        "solution": "1,89; 2,55; 10,2; 12,09 эВ.",
+        "options": ["3 → 2", "4 → 2", "2 → 1", "3 → 1"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "medium",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Разность между суммой масс нуклонов и массой ядра называют дефектом ___.",
+        "hints": [],
+        "solution": "$\\Delta m = Zm_p + Nm_n - M_я$.",
+        "accepted": ["масс", "массы"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "14 + 4 - 17",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Ядерная реакция: $^{14}_7N + ^4_2He \\to ^{17}_8O + X$. Найдите массовое число частицы X.",
+        "hints": [],
+        "solution": "Сохранение $A$: X — протон."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "medium",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "n * 2^(-t / p)",
+      "variables": ["n", "t", "p"],
+      "range": [1, 10]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите число оставшихся ядер через начальное $n$, время $t$ и период полураспада $p$.",
+        "hints": [],
+        "solution": "Закон радиоактивного распада."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [8, 16, 100]
+        },
+        {
+          "name": "th",
+          "kind": "choice",
+          "values": [2, 4, 8]
+        },
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [8, 16]
+        }
+      ],
+      "constraints": [],
+      "answer": "m * (1 - 2^(-t / th))",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "г"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Масса изотопа {{m}} г, период полураспада {{th}} сут. Какая масса (г) распадётся за {{t}} сут?",
+        "hints": [],
+        "solution": "Распалось $m_0(1 - 2^{-t/T})$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [25, 12.5, 6.25, 1]
+        }
+      ],
+      "constraints": [],
+      "answer": "log2(100 / p)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Через сколько периодов полураспада останется {{p}} % ядер?",
+        "hints": [],
+        "solution": "$2^{-k} = p$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "(4.032 - 4.002) * 931.5",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "МэВ"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Суммарная масса двух свободных протонов и двух нейтронов 4,032 а. е. м., масса ядра гелия $^4_2He$ 4,002 а. е. м. Найдите энергию связи ядра (МэВ). 1 а. е. м. соответствует 931,5 МэВ.",
+        "hints": [],
+        "solution": "$E_{св} = \\Delta mc^2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [1, 2, 5, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "m / 235 * 6e23 * 200 * 1.6e-13 / 1e10",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "·10¹⁰ Дж"
+    },
+    "texts": {
+      "ru": {
+        "statement": "В реакции деления урана выделяется около 200 МэВ на ядро. Сколько энергии (·10¹⁰ Дж) даст деление всех ядер в {{m}} г урана-235? $N_A = 6 \\cdot 10^{23}$ моль⁻¹, 1 МэВ $= 1{,}6 \\cdot 10^{-13}$ Дж.",
+        "hints": [],
+        "solution": "$E = \\dfrac{m}{M}N_A \\cdot 200$ МэВ."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [1, 2, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "m / 235 * 6e23 * 200 * 1.6e-13 / 3e7",
+      "tolerance": {},
+      "decimals": 0,
+      "unit": "кг"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько (кг) угля с удельной теплотой сгорания 30 МДж/кг заменяет деление {{m}} г урана-235 (200 МэВ на ядро)? $N_A = 6 \\cdot 10^{23}$, 1 МэВ $= 1{,}6 \\cdot 10^{-13}$ Дж.",
+        "hints": [],
+        "solution": "$m_{угля} = E/q$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "dm",
+          "kind": "choice",
+          "values": [3.5, 10.1, 18.9, 20.2]
+        }
+      ],
+      "constraints": [],
+      "answer": "dm * 1e-3 * 931.5",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "МэВ"
+    },
+    "texts": {
+      "ru": {
+        "statement": "В ядерной реакции сумма масс продуктов на {{dm}}·10⁻³ а. е. м. меньше суммы масс исходных частиц. Найдите энергетический выход (МэВ). 1 а. е. м. соответствует 931,5 МэВ.",
+        "hints": [],
+        "solution": "$Q = \\Delta mc^2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [4, 8]
+        },
+        {
+          "name": "th",
+          "kind": "choice",
+          "values": [2, 3, 5]
+        },
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [50, 25, 12.5]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "plot",
+        "x": [0, "4.2 * th"],
+        "y": [0, "n * 1.2"],
+        "functions": [
+          {
+            "expr": "n * 2^(-x / th)",
+            "label": "N(t)"
+          }
+        ],
+        "axes": {
+          "x": "t, сут",
+          "y": "N, ·10⁶"
+        }
+      },
+      "answer": "th * log2(100 / p)",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "сут"
+    },
+    "texts": {
+      "ru": {
+        "statement": "По графику $N(t)$ (см. рисунок) найдите время (сут), за которое останется {{p}} % ядер.",
+        "hints": [],
+        "solution": "$t = T\\log_2(N_0/N)$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Почему энергия выделяется и при делении тяжёлых, и при синтезе лёгких ядер?",
+        "hints": [],
+        "solution": "Кривая удельной энергии связи.",
+        "options": [
+          "Удельная энергия связи максимальна у ядер средней массы (около железа)",
+          "Всегда выделяется энергия",
+          "Из-за кулоновского отталкивания",
+          "Из-за радиоактивности"
+        ]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите условия цепной реакции деления.",
+        "hints": [],
+        "solution": "Термоядерный синтез — другое условие.",
+        "options": [
+          "Масса урана не меньше критической",
+          "Коэффициент размножения нейтронов не меньше 1",
+          "Наличие замедлителя для тепловых нейтронов в реакторе",
+          "Высокая температура в миллионы градусов",
+          "Отсутствие нейтронов"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сопоставьте элемент ядерного реактора и назначение.",
+        "hints": [],
+        "solution": "Устройство реактора.",
+        "options": [
+          "Тепловыделяющие элементы",
+          "Замедлитель",
+          "Управляющие стержни",
+          "Теплоноситель"
+        ],
+        "matches": [
+          "Содержат ядерное топливо",
+          "Снижает скорость нейтронов",
+          "Поглощают нейтроны",
+          "Отводит тепло"
+        ]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию удельную энергию связи ядер:",
+        "hints": [],
+        "solution": "Около 1,1; 7,1; 7,6; 8,8 МэВ/нуклон.",
+        "options": ["$^2_1H$", "$^4_2He$", "$^{238}_{92}U$", "$^{56}_{26}Fe$"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Отношение числа нейтронов в данном поколении к числу в предыдущем называют коэффициентом ___ нейтронов.",
+        "hints": [],
+        "solution": "$k \\ge 1$ — цепная реакция идёт.",
+        "accepted": ["размножения"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        }
+      ],
+      "constraints": [],
+      "answer": "1240 / (13.6 * (1 - 1 / n^2))",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "нм"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Атом водорода поглотил фотон и перешёл из основного состояния на уровень {{n}}. Найдите длину волны фотона (нм). $E_n = -13{,}6/n^2$ эВ, $hc \\approx 1240$ эВ·нм.",
+        "hints": [],
+        "solution": "$\\lambda = hc/\\Delta E$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [3, 4, 5, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "n * (n - 1) / 2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько разных линий может испустить атом водорода, возбуждённый на уровень {{n}}?",
+        "hints": [],
+        "solution": "Число пар уровней."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "d * c^2 / a",
+      "variables": ["d", "a", "c"],
+      "range": [1, 10]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите удельную энергию связи через дефект масс $d$, массовое число $a$ и скорость света $c$.",
+        "hints": [],
+        "solution": "$\\varepsilon = \\Delta mc^2/A$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [4, 8, 16, 32]
+        },
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [12, 24, 40]
+        }
+      ],
+      "constraints": [],
+      "answer": "t / log2(k)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "сут"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Активность препарата уменьшилась в {{k}} раз за {{t}} сут. Найдите период полураспада (сут).",
+        "hints": [],
+        "solution": "$A \\sim N$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "(7.056 - 7.014) * 931.5 / 7",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "МэВ/нуклон"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Суммарная масса трёх свободных протонов и четырёх нейтронов 7,056 а. е. м., масса ядра лития $^7_3Li$ 7,014 а. е. м. Найдите удельную энергию связи (МэВ/нуклон). 1 а. е. м. соответствует 931,5 МэВ.",
+        "hints": [],
+        "solution": "$\\varepsilon = \\Delta mc^2/A$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "(5.030 - 5.011) * 931.5",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "МэВ"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Реакция синтеза $^2_1H + ^3_1H \\to ^4_2He + ^1_0n$: масса исходных ядер 5,030 а. е. м., продуктов 5,011 а. е. м. Найдите энергетический выход (МэВ) и сравните с делением урана (200 МэВ на 235 нуклонов). Ответ — выход реакции. 1 а. е. м. соответствует 931,5 МэВ.",
+        "hints": [],
+        "solution": "Выход на нуклон у синтеза больше, чем у деления."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [500, 1000]
+        },
+        {
+          "name": "eta",
+          "kind": "choice",
+          "values": [25, 30, 33]
+        }
+      ],
+      "constraints": [],
+      "answer": "p * 1e6 * 86400 / (eta / 100) / (200 * 1.6e-13) / 6e23 * 0.235",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "кг"
+    },
+    "texts": {
+      "ru": {
+        "statement": "АЭС мощностью {{p}} МВт с КПД {{eta}} %. Сколько урана-235 (кг) расходуется в сутки (200 МэВ на деление)? $N_A = 6 \\cdot 10^{23}$, 1 МэВ $= 1{,}6 \\cdot 10^{-13}$ Дж.",
+        "hints": [],
+        "solution": "$m = \\dfrac{Pt}{\\eta \\cdot 200\\,\\text{МэВ}} \\cdot \\dfrac{M}{N_A}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [50, 25, 12.5, 70]
+        }
+      ],
+      "constraints": [],
+      "answer": "5730 * log2(100 / p)",
+      "tolerance": {},
+      "decimals": 0,
+      "unit": "лет"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Возраст находки по углероду-14 ($T = 5730$ лет): доля C-14 составляет {{p}} % от исходной. Найдите возраст (лет).",
+        "hints": [],
+        "solution": "$t = T\\log_2(N_0/N)$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "2 * (238 - 206) / 4 - (92 - 82)",
+      "tolerance": {},
+      "decimals": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сколько альфа- и бета-распадов происходит при превращении $^{238}_{92}U$ в $^{206}_{82}Pb$? Найдите число бета-распадов.",
+        "hints": [],
+        "solution": "$n_α = 32/4 = 8$, $Z$: $92 - 16 + n_β = 82$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [3, 4, 5, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "1240 / (13.6 * (1 / 4 - 1 / m^2))",
+      "tolerance": {},
+      "decimals": 0,
+      "unit": "нм"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Атом водорода излучает фотон при переходе с уровня {{m}} на 2 (серия Бальмера). Найдите длину волны (нм). $hc \\approx 1240$ эВ·нм.",
+        "hints": [],
+        "solution": "$\\Delta E = 13{,}6(1/4 - 1/m^2)$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Почему для синтеза лёгких ядер нужна температура в миллионы кельвинов?",
+        "hints": [],
+        "solution": "Ядерные силы действуют на малых расстояниях.",
+        "options": [
+          "Ядрам надо преодолеть кулоновское отталкивание",
+          "Чтобы ядра распались",
+          "Чтобы появились нейтроны",
+          "Чтобы выделилось излучение"
+        ]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения о радиоактивном распаде.",
+        "hints": [],
+        "solution": "Статистический закон.",
+        "options": [
+          "Распад отдельного ядра — случайное событие",
+          "Период полураспада не зависит от температуры",
+          "Активность пропорциональна числу нераспавшихся ядер",
+          "За два периода полураспада распадаются все ядра",
+          "Период полураспада зависит от массы образца"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "hard",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сопоставьте реакцию и недостающую частицу X.",
+        "hints": [],
+        "solution": "Сохранение $A$ и $Z$.",
+        "options": [
+          "$^{9}_4Be + ^4_2He \\to ^{12}_6C + X$",
+          "$^{7}_3Li + ^1_1H \\to ^4_2He + X$",
+          "$^{14}_7N + ^4_2He \\to ^{17}_8O + X$",
+          "$^{14}_6C \\to ^{14}_7N + X$"
+        ],
+        "matches": ["Нейтрон", "Альфа-частица", "Протон", "Электрон"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "hard",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию длину волны линий серии Бальмера при переходе с уровня:",
+        "hints": [],
+        "solution": "Чем выше уровень, тем больше энергия и меньше длина волны.",
+        "options": ["6", "5", "4", "3"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "hard",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Средняя энергия связи на один нуклон максимальна у ядер элементов вблизи ___.",
+        "hints": [],
+        "solution": "Около 8,8 МэВ/нуклон.",
+        "accepted": ["железа", "железо"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [10, 20, 100]
+        },
+        {
+          "name": "th",
+          "kind": "choice",
+          "values": [3, 5, 8]
+        },
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [4, 10, 12]
+        }
+      ],
+      "constraints": [],
+      "answer": "m * 2^(-t / th)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "мг"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Препарат массой {{m}} мг с периодом полураспада {{th}} ч. Сколько миллиграммов останется через {{t}} ч?",
+        "hints": [],
+        "solution": "Закон распада для массы."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "e",
+          "kind": "choice",
+          "values": [4.78, 4.6]
+        }
+      ],
+      "constraints": [],
+      "answer": "e * 4 / 222 * 1000",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "кэВ"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Покоящееся ядро радия ($A = 226$) испускает альфа-частицу с энергией {{e}} МэВ. Найдите энергию отдачи ядра радона ($A = 222$) в кэВ.",
+        "hints": [],
+        "solution": "Импульсы равны: $E_R = E_α m_α/m_R$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "hard",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "p * log(k) / log(2)",
+      "variables": ["p", "k"],
+      "range": [2, 10]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите время, за которое число ядер уменьшится в $k$ раз, при периоде полураспада $p$.",
+        "hints": [],
+        "solution": "$t = T\\log_2 k$."
+      }
+    }
+  }
+]

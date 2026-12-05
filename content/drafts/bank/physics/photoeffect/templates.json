@@ -1,0 +1,1544 @@
+[
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "nu",
+          "kind": "choice",
+          "values": [4, 5, 6, 7.5]
+        }
+      ],
+      "constraints": [],
+      "answer": "6.6 * nu / 10",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "·10⁻¹⁹ Дж"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите энергию фотона частотой {{nu}}·10¹⁴ Гц (·10⁻¹⁹ Дж). $h = 6{,}6 \\cdot 10^{-34}$ Дж·с.",
+        "hints": [],
+        "solution": "$E = h\\nu$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "nu",
+          "kind": "choice",
+          "values": [4, 5, 6, 7.5, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "0.414 * nu",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "эВ"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите энергию фотона частотой {{nu}}·10¹⁴ Гц (эВ). $h = 4{,}14 \\cdot 10^{-15}$ эВ·с.",
+        "hints": [],
+        "solution": "$E = h\\nu$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [1.8, 2.3, 4.5]
+        },
+        {
+          "name": "e",
+          "kind": "choice",
+          "values": [5, 6, 7]
+        }
+      ],
+      "constraints": [],
+      "answer": "e - a",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "эВ"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Работа выхода {{a}} эВ, энергия фотона {{e}} эВ. Найдите максимальную кинетическую энергию фотоэлектронов (эВ).",
+        "hints": [],
+        "solution": "$E_к = h\\nu - A$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "e",
+          "kind": "choice",
+          "values": [1, 2, 2.5, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "1.6 * e",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "·10⁻¹⁹ Дж"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Энергия {{e}} эВ выразите в джоулях (·10⁻¹⁹ Дж). 1 эВ $= 1{,}6 \\cdot 10^{-19}$ Дж.",
+        "hints": [],
+        "solution": "Перевод единиц."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2.07, 2.3, 4.14, 4.5]
+        }
+      ],
+      "constraints": [],
+      "answer": "a / 0.414",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "·10¹⁴ Гц"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Работа выхода {{a}} эВ. Найдите красную границу фотоэффекта (·10¹⁴ Гц). $h = 4{,}14 \\cdot 10^{-15}$ эВ·с.",
+        "hints": [],
+        "solution": "$\\nu_0 = A/h$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Кто объяснил законы фотоэффекта на основе гипотезы о квантах света?",
+        "hints": [],
+        "solution": "Нобелевская премия 1921 года.",
+        "options": ["А. Эйнштейн", "М. Планк", "А. Столетов", "Г. Герц"]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "От чего зависит максимальная кинетическая энергия фотоэлектронов?",
+        "hints": [],
+        "solution": "Второй закон фотоэффекта.",
+        "options": [
+          "От частоты света",
+          "От интенсивности света",
+          "От площади катода",
+          "От времени освещения"
+        ]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "От чего зависит число фотоэлектронов, вылетающих за секунду?",
+        "hints": [],
+        "solution": "Первый закон: ток насыщения ∝ интенсивности.",
+        "options": ["От интенсивности света", "Только от частоты", "От работы выхода", "Ни от чего"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Наименьшая частота света, при которой ещё возможен фотоэффект, — это ___ граница фотоэффекта.",
+        "hints": [],
+        "solution": "$\\nu_0 = A/h$.",
+        "accepted": ["красная"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "easy",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сопоставьте величину и единицу.",
+        "hints": [],
+        "solution": "Единицы квантовой физики.",
+        "options": ["Энергия фотона", "Постоянная Планка", "Частота", "Импульс фотона"],
+        "matches": ["Дж", "Дж·с", "Гц", "кг·м/с"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения о фотоне.",
+        "hints": [],
+        "solution": "Свойства фотона.",
+        "options": [
+          "Движется со скоростью света",
+          "Масса покоя равна нулю",
+          "Обладает импульсом",
+          "Имеет электрический заряд",
+          "Может покоиться"
+        ]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "e",
+          "kind": "choice",
+          "values": [1.55, 2, 2.48, 3.1]
+        }
+      ],
+      "constraints": [],
+      "answer": "1240 / e",
+      "tolerance": {},
+      "decimals": 0,
+      "unit": "нм"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите длину волны (нм) фотона с энергией {{e}} эВ. Используйте $hc \\approx 1240$ эВ·нм.",
+        "hints": [],
+        "solution": "$\\lambda = hc/E$."
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "easy",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию энергию фотонов:",
+        "hints": [],
+        "solution": "$E = h\\nu$.",
+        "options": ["Радиоволны", "Инфракрасные", "Видимые", "Рентгеновские"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Наименьшая энергия, необходимая электрону для вылета из металла, называется работой ___.",
+        "hints": [],
+        "solution": "Обозначение $A$.",
+        "accepted": ["выхода"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n0",
+          "kind": "choice",
+          "values": [5, 6, 8, 10]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "plot",
+        "x": [0, "n0 + 7"],
+        "y": [0, 3],
+        "lines": [
+          {
+            "points": [
+              ["n0", 0],
+              ["n0 + 6", 2.484]
+            ],
+            "label": "Eк(ν)"
+          }
+        ],
+        "axes": {
+          "x": "ν, ·10¹⁴ Гц",
+          "y": "Eк, эВ"
+        }
+      },
+      "answer": "n0",
+      "tolerance": {},
+      "unit": "·10¹⁴ Гц"
+    },
+    "texts": {
+      "ru": {
+        "statement": "По графику $E_к(\\nu)$ (см. рисунок) найдите красную границу фотоэффекта (·10¹⁴ Гц).",
+        "hints": [],
+        "solution": "Точка пересечения прямой с осью частот."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "l0",
+          "kind": "choice",
+          "values": [275, 310, 496, 540]
+        }
+      ],
+      "constraints": [],
+      "answer": "1240 / l0",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "эВ"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Красная граница фотоэффекта {{l0}} нм. Найдите работу выхода (эВ). $hc \\approx 1240$ эВ·нм.",
+        "hints": [],
+        "solution": "$A = hc/\\lambda_0$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [1.9, 2.3, 2.5]
+        },
+        {
+          "name": "lam",
+          "kind": "choice",
+          "values": [200, 250, 300, 400]
+        }
+      ],
+      "constraints": ["1240 / lam > a"],
+      "answer": "1240 / lam - a",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "эВ"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Металл с работой выхода {{a}} эВ освещается светом {{lam}} нм. Найдите максимальную кинетическую энергию электронов (эВ). $hc \\approx 1240$ эВ·нм.",
+        "hints": [],
+        "solution": "$E_к = hc/\\lambda - A$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [0.5, 1.2, 2, 3.5]
+        }
+      ],
+      "constraints": [],
+      "answer": "u",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "эВ"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Задерживающее напряжение {{u}} В. Найдите максимальную кинетическую энергию фотоэлектронов (эВ).",
+        "hints": [],
+        "solution": "$eU_з = E_к$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "e",
+          "kind": "choice",
+          "values": [4, 5, 6]
+        },
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [1.9, 2.3, 3.7]
+        }
+      ],
+      "constraints": [],
+      "answer": "e - a",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "В"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Фотон с энергией {{e}} эВ выбивает электрон из металла с работой выхода {{a}} эВ. Найдите задерживающее напряжение.",
+        "hints": [],
+        "solution": "$U_з = (h\\nu - A)/e$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n0",
+          "kind": "choice",
+          "values": [5, 6, 8, 10]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "plot",
+        "x": [0, "n0 + 7"],
+        "y": [0, 3],
+        "lines": [
+          {
+            "points": [
+              ["n0", 0],
+              ["n0 + 6", 2.484]
+            ],
+            "label": "Eк(ν)"
+          }
+        ],
+        "axes": {
+          "x": "ν, ·10¹⁴ Гц",
+          "y": "Eк, эВ"
+        }
+      },
+      "answer": "0.414 * n0",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "эВ"
+    },
+    "texts": {
+      "ru": {
+        "statement": "По графику $E_к(\\nu)$ (см. рисунок) найдите работу выхода металла (эВ). $h = 4{,}14 \\cdot 10^{-15}$ эВ·с.",
+        "hints": [],
+        "solution": "$A = h\\nu_0$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "lam",
+          "kind": "choice",
+          "values": [400, 500, 600, 660]
+        }
+      ],
+      "constraints": [],
+      "answer": "6.6e-34 / (lam * 1e-9) / 1e-27",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "·10⁻²⁷ кг·м/с"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите импульс фотона с длиной волны {{lam}} нм (·10⁻²⁷ кг·м/с). $h = 6{,}6 \\cdot 10^{-34}$ Дж·с.",
+        "hints": [],
+        "solution": "$p = h/\\lambda$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [1, 5, 10]
+        },
+        {
+          "name": "lam",
+          "kind": "choice",
+          "values": [500, 630, 660]
+        }
+      ],
+      "constraints": [],
+      "answer": "p * 1e-3 * lam * 1e-9 / (6.6e-34 * 3e8) / 1e15",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "·10¹⁵"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Лазер мощностью {{p}} мВт излучает свет {{lam}} нм. Сколько фотонов (·10¹⁵) он испускает за секунду? $h = 6{,}6 \\cdot 10^{-34}$ Дж·с, $c = 3 \\cdot 10^8$ м/с.",
+        "hints": [],
+        "solution": "$N = \\dfrac{P\\lambda}{hc}$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Как изменится максимальная кинетическая энергия фотоэлектронов при увеличении интенсивности света вдвое (частота та же)?",
+        "hints": [],
+        "solution": "Зависит только от частоты.",
+        "options": ["Не изменится", "Увеличится вдвое", "Уменьшится", "Увеличится в 4 раза"]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Что показывает наклон графика $E_к(\\nu)$?",
+        "hints": [],
+        "solution": "$E_к = h\\nu - A$.",
+        "options": ["Постоянную Планка", "Работу выхода", "Заряд электрона", "Скорость света"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения о графике $E_к(\\nu)$ для разных металлов.",
+        "hints": [],
+        "solution": "Работа выхода разная, $h$ — одна.",
+        "options": [
+          "Прямые параллельны",
+          "Прямые пересекают ось частот в разных точках",
+          "Наклон равен $h$",
+          "Наклон зависит от металла",
+          "Все прямые проходят через начало координат"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "medium",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Металл: $A = 2$ эВ. Сопоставьте энергию фотона и $E_к$ фотоэлектронов.",
+        "hints": [],
+        "solution": "$E_к = h\\nu - A$.",
+        "options": ["1,5 эВ", "2,5 эВ", "3 эВ", "4 эВ"],
+        "matches": ["Фотоэффекта нет", "0,5 эВ", "1 эВ", "2 эВ"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "medium",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию красную границу фотоэффекта (частоту) металлов с работой выхода:",
+        "hints": [],
+        "solution": "$\\nu_0 = A/h$.",
+        "options": ["Цезий 1,9 эВ", "Натрий 2,3 эВ", "Цинк 4,2 эВ", "Платина 5,3 эВ"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "medium",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Явление вырывания электронов из вещества под действием света называют ___.",
+        "hints": [],
+        "solution": "Исследован Столетовым.",
+        "accepted": ["фотоэффектом", "фотоэффект", "внешним фотоэффектом"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [3, 5, 6, 8]
+        }
+      ],
+      "constraints": [],
+      "answer": "9.1e-31 * (v * 1e5)^2 / 2 / 1.6e-19",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "эВ"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Максимальная скорость фотоэлектронов {{v}}·10⁵ м/с. Найдите их кинетическую энергию (эВ). $m_e = 9{,}1 \\cdot 10^{-31}$ кг, 1 эВ $= 1{,}6 \\cdot 10^{-19}$ Дж.",
+        "hints": [],
+        "solution": "$E_к = mv^2/2$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "medium",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "(w - a) / e",
+      "variables": ["w", "a", "e"],
+      "range": [1, 10]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите задерживающее напряжение через энергию фотона $w$, работу выхода $a$ и заряд электрона $e$.",
+        "hints": [],
+        "solution": "$U_з = \\dfrac{h\\nu - A}{e}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [1.9, 2.3]
+        },
+        {
+          "name": "lam",
+          "kind": "choice",
+          "values": [250, 300, 400]
+        }
+      ],
+      "constraints": ["1240 / lam > a"],
+      "answer": "sqrt(2 * (1240 / lam - a) * 1.6e-19 / 9.1e-31) / 1e5",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "·10⁵ м/с"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Металл с работой выхода {{a}} эВ освещается светом {{lam}} нм. Найдите максимальную скорость фотоэлектронов (·10⁵ м/с). $hc \\approx 1240$ эВ·нм, $m_e = 9{,}1 \\cdot 10^{-31}$ кг, 1 эВ $= 1{,}6 \\cdot 10^{-19}$ Дж.",
+        "hints": [],
+        "solution": "$v = \\sqrt{2E_к/m}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n1",
+          "kind": "choice",
+          "values": [6, 8]
+        },
+        {
+          "name": "n2",
+          "kind": "choice",
+          "values": [10, 12, 15]
+        },
+        {
+          "name": "u1",
+          "kind": "choice",
+          "values": [0.5, 1]
+        }
+      ],
+      "constraints": [],
+      "answer": "0.414 * (n2 - n1)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "В"
+    },
+    "texts": {
+      "ru": {
+        "statement": "При освещении светом с частотой {{n1}}·10¹⁴ Гц задерживающее напряжение {{u1}} В, а при {{n2}}·10¹⁴ Гц — больше на $\\Delta U$. Найдите $\\Delta U$ (В). $h = 4{,}14 \\cdot 10^{-15}$ эВ·с.",
+        "hints": [],
+        "solution": "$e\\Delta U = h\\Delta\\nu$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n0",
+          "kind": "choice",
+          "values": [5, 6]
+        },
+        {
+          "name": "nu",
+          "kind": "choice",
+          "values": [8, 10, 11]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "plot",
+        "x": [0, "n0 + 7"],
+        "y": [0, 3],
+        "lines": [
+          {
+            "points": [
+              ["n0", 0],
+              ["n0 + 6", 2.484]
+            ],
+            "label": "Eк(ν)"
+          }
+        ],
+        "axes": {
+          "x": "ν, ·10¹⁴ Гц",
+          "y": "Eк, эВ"
+        }
+      },
+      "answer": "0.414 * (nu - n0)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "эВ"
+    },
+    "texts": {
+      "ru": {
+        "statement": "По графику $E_к(\\nu)$ (см. рисунок) найдите максимальную кинетическую энергию фотоэлектронов (эВ) при частоте {{nu}}·10¹⁴ Гц. $h = 4{,}14 \\cdot 10^{-15}$ эВ·с.",
+        "hints": [],
+        "solution": "$E_к = h(\\nu - \\nu_0)$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [3, 6, 15, 30]
+        }
+      ],
+      "constraints": [],
+      "answer": "p / 3e8 / 1e-8",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "·10⁻⁸ Н"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Пучок света мощностью {{p}} Вт падает по нормали на поверхность и полностью поглощается. Найдите силу давления (·10⁻⁸ Н). $c = 3 \\cdot 10^8$ м/с.",
+        "hints": [],
+        "solution": "$F = P/c$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [3, 6, 15, 30]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * p / 3e8 / 1e-8",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "·10⁻⁸ Н"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Пучок света мощностью {{p}} Вт падает по нормали на зеркало и полностью отражается. Найдите силу давления (·10⁻⁸ Н). $c = 3 \\cdot 10^8$ м/с.",
+        "hints": [],
+        "solution": "При отражении импульс меняется вдвое: $F = 2P/c$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "l1",
+          "kind": "choice",
+          "values": [400, 500]
+        },
+        {
+          "name": "l2",
+          "kind": "choice",
+          "values": [200, 248, 310]
+        }
+      ],
+      "constraints": [],
+      "answer": "1240 / l2 - 1240 / l1",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "эВ"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Длина волны света уменьшилась с {{l1}} до {{l2}} нм. На сколько (эВ) выросла максимальная кинетическая энергия фотоэлектронов? $hc \\approx 1240$ эВ·нм.",
+        "hints": [],
+        "solution": "Работа выхода сократится."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [1, 2, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "6.6e-34 / (9.1e-31 * v * 1e6) * 1e9",
+      "tolerance": {},
+      "decimals": 3,
+      "unit": "нм"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Какую длину волны (нм) должен иметь фотон, чтобы его импульс был равен импульсу электрона со скоростью {{v}}·10⁶ м/с? $h = 6{,}6 \\cdot 10^{-34}$ Дж·с, $m_e = 9{,}1 \\cdot 10^{-31}$ кг.",
+        "hints": [],
+        "solution": "$\\lambda = h/(mv)$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Почему волновая теория не смогла объяснить существование красной границы?",
+        "hints": [],
+        "solution": "Квантовая гипотеза: порция $h\\nu$.",
+        "options": [
+          "По ней энергия волны зависит от интенсивности, а не от частоты",
+          "Свет не является волной",
+          "Металлы не проводят ток",
+          "Электроны не имеют массы"
+        ]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите верные утверждения о корпускулярно-волновом дуализме.",
+        "hints": [],
+        "solution": "Гипотеза де Бройля.",
+        "options": [
+          "Свет проявляет и волновые, и корпускулярные свойства",
+          "Электрон может дифрагировать",
+          "Длина волны частицы $\\lambda = h/p$",
+          "Волновые свойства есть только у света",
+          "Фотоны имеют заряд"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сопоставьте учёного и вклад.",
+        "hints": [],
+        "solution": "История квантовой физики.",
+        "options": ["Планк", "Эйнштейн", "Столетов", "де Бройль"],
+        "matches": [
+          "Гипотеза квантов излучения",
+          "Уравнение фотоэффекта",
+          "Экспериментальные законы фотоэффекта",
+          "Волны материи"
+        ]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию импульс фотона с длиной волны:",
+        "hints": [],
+        "solution": "$p = h/\\lambda$.",
+        "options": ["700 нм", "500 нм", "300 нм", "100 нм"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Длину волны частицы $\\lambda = h/p$ называют длиной волны де ___.",
+        "hints": [],
+        "solution": "1924 год.",
+        "accepted": ["Бройля"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [1, 2, 5]
+        },
+        {
+          "name": "lam",
+          "kind": "choice",
+          "values": [500, 600]
+        },
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [1, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "p * t * lam * 1e-9 / (6.6e-34 * 3e8) / 1e18",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "·10¹⁸"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Мощность излучения источника {{p}} Вт, длина волны {{lam}} нм. Сколько фотонов (·10¹⁸) он испускает за {{t}} с? $h = 6{,}6 \\cdot 10^{-34}$ Дж·с, $c = 3 \\cdot 10^8$ м/с.",
+        "hints": [],
+        "solution": "$N = \\dfrac{Pt\\lambda}{hc}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "i",
+          "kind": "choice",
+          "values": [1.6, 3.2, 8, 16]
+        }
+      ],
+      "constraints": [],
+      "answer": "i * 1e-6 / 1.6e-19 / 1e13",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "·10¹³"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Ток насыщения фотоэлемента {{i}} мкА. Сколько электронов (·10¹³) вылетает за секунду? $e = 1{,}6 \\cdot 10^{-19}$ Кл.",
+        "hints": [],
+        "solution": "$N = I/e$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "h * c / l",
+      "variables": ["h", "c", "l"],
+      "range": [1, 10]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите энергию фотона через постоянную $h$, скорость света $c$ и длину волны $l$.",
+        "hints": [],
+        "solution": "$E = hc/\\lambda$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "l1",
+          "kind": "choice",
+          "values": [400]
+        },
+        {
+          "name": "l2",
+          "kind": "choice",
+          "values": [300]
+        },
+        {
+          "name": "u1",
+          "kind": "choice",
+          "values": [1]
+        },
+        {
+          "name": "u2",
+          "kind": "choice",
+          "values": [2.03]
+        }
+      ],
+      "constraints": [],
+      "answer": "1.6e-19 * (u2 - u1) / (3e8 / (l2 * 1e-9) - 3e8 / (l1 * 1e-9)) / 1e-34",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "·10⁻³⁴ Дж·с"
+    },
+    "texts": {
+      "ru": {
+        "statement": "При освещении металла светом {{l1}} нм задерживающее напряжение {{u1}} В, при {{l2}} нм — {{u2}} В. Найдите постоянную Планка (·10⁻³⁴ Дж·с). $c = 3 \\cdot 10^8$ м/с, $e = 1{,}6 \\cdot 10^{-19}$ Кл.",
+        "hints": [],
+        "solution": "$h = \\dfrac{e(U_2 - U_1)}{\\nu_2 - \\nu_1}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2.3, 3.7, 4.5]
+        },
+        {
+          "name": "lam",
+          "kind": "choice",
+          "values": [150, 200, 248]
+        }
+      ],
+      "constraints": ["1240 / lam > a"],
+      "answer": "1240 / lam - a",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "В"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Работа выхода {{a}} эВ. Свет {{lam}} нм. Какое наименьшее задерживающее напряжение нужно подать? $hc \\approx 1240$ эВ·нм.",
+        "hints": [],
+        "solution": "$U_з = (hc/\\lambda - A)/e$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2.3, 4.5]
+        },
+        {
+          "name": "lam",
+          "kind": "choice",
+          "values": [200, 248]
+        }
+      ],
+      "constraints": ["1240 / lam > a"],
+      "answer": "1240 / lam - a",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "В"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Уединённый металлический шарик (работа выхода {{a}} эВ) освещают светом {{lam}} нм. До какого потенциала (В) он зарядится?",
+        "hints": [],
+        "solution": "Электроны вылетают, пока $e\\varphi < E_к$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [10, 50, 100, 150]
+        }
+      ],
+      "constraints": [],
+      "answer": "6.6e-34 / sqrt(2 * 9.1e-31 * 1.6e-19 * u) * 1e9",
+      "tolerance": {},
+      "decimals": 4,
+      "unit": "нм"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Электрон ускорен разностью потенциалов {{u}} В. Найдите его длину волны де Бройля (нм). $h = 6{,}6 \\cdot 10^{-34}$, $m = 9{,}1 \\cdot 10^{-31}$ кг, $e = 1{,}6 \\cdot 10^{-19}$ Кл.",
+        "hints": [],
+        "solution": "$\\lambda = \\dfrac{h}{\\sqrt{2meU}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "lam",
+          "kind": "choice",
+          "values": [5, 10, 20, 70]
+        }
+      ],
+      "constraints": [],
+      "answer": "lam + 2.43",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "пм"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Фотон с длиной волны {{lam}} пм рассеивается на свободном электроне под углом 90°. Найдите длину волны после рассеяния (пм). Комптоновская длина волны 2,43 пм.",
+        "hints": [],
+        "solution": "$\\Delta\\lambda = \\lambda_C(1 - \\cos\\theta)$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "s",
+          "kind": "choice",
+          "values": [10, 100, 1000]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * 1400 * s / 3e8 * 1e6",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "мкН"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Солнечная постоянная 1400 Вт/м². Найдите силу светового давления (мкН) на зеркальный парус площадью {{s}} м², перпендикулярный лучам. $c = 3 \\cdot 10^8$ м/с.",
+        "hints": [],
+        "solution": "$F = 2IS/c$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "e",
+          "kind": "choice",
+          "values": [5, 6, 8]
+        },
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2.3, 4.5]
+        }
+      ],
+      "constraints": ["e > a"],
+      "answer": "1.226 / sqrt(e - a)",
+      "tolerance": {},
+      "decimals": 3,
+      "unit": "нм"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Фотон с энергией {{e}} эВ выбивает электрон из металла с работой выхода {{a}} эВ. Найдите длину волны де Бройля электрона (нм). $\\lambda = \\dfrac{1{,}226}{\\sqrt{E_к}}$ нм ($E_к$ в эВ).",
+        "hints": [],
+        "solution": "Сначала $E_к = h\\nu - A$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "При облучении катода фотоэлемента светом частота увеличилась, а интенсивность (мощность) осталась прежней. Как изменится ток насыщения?",
+        "hints": [],
+        "solution": "При той же мощности $N = P/(h\\nu)$ уменьшается.",
+        "options": [
+          "Уменьшится — фотонов стало меньше",
+          "Увеличится",
+          "Не изменится",
+          "Станет равным нулю"
+        ]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Выберите законы фотоэффекта, которые не объясняет волновая теория.",
+        "hints": [],
+        "solution": "Объясняются квантами.",
+        "options": [
+          "Существование красной границы",
+          "Независимость $E_к$ от интенсивности",
+          "Безынерционность фотоэффекта",
+          "Рост тока насыщения с интенсивностью",
+          "Отражение света от металла"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "hard",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сопоставьте величину и выражение для фотона частоты $\\nu$.",
+        "hints": [],
+        "solution": "Свойства фотона.",
+        "options": ["Энергия", "Импульс", "Масса покоя", "Скорость в вакууме"],
+        "matches": ["$h\\nu$", "$h\\nu/c$", "0", "$c$"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "hard",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите по возрастанию длину волны де Бройля при одинаковой скорости:",
+        "hints": [],
+        "solution": "$\\lambda = h/(mv)$: чем меньше масса, тем больше длина волны.",
+        "options": ["Альфа-частица", "Протон", "Мюон", "Электрон"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "hard",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Изменение длины волны рентгеновского излучения при рассеянии на электронах называют эффектом ___.",
+        "hints": [],
+        "solution": "Подтверждает наличие импульса у фотона.",
+        "accepted": ["Комптона"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n0",
+          "kind": "choice",
+          "values": [5, 6, 8, 10]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "plot",
+        "x": [0, "n0 + 7"],
+        "y": [0, 3],
+        "lines": [
+          {
+            "points": [
+              ["n0", 0],
+              ["n0 + 6", 2.484]
+            ],
+            "label": "Eк(ν)"
+          }
+        ],
+        "axes": {
+          "x": "ν, ·10¹⁴ Гц",
+          "y": "Eк, эВ"
+        }
+      },
+      "answer": "3e8 / (n0 * 1e14) * 1e9",
+      "tolerance": {},
+      "decimals": 0,
+      "unit": "нм"
+    },
+    "texts": {
+      "ru": {
+        "statement": "По графику $E_к(\\nu)$ (см. рисунок) найдите длину волны (нм) красной границы. $c = 3 \\cdot 10^8$ м/с.",
+        "hints": [],
+        "solution": "$\\lambda_0 = c/\\nu_0$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "e",
+          "kind": "choice",
+          "values": [4, 5, 8]
+        },
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [1.9, 2.3, 3.7]
+        }
+      ],
+      "constraints": [],
+      "answer": "(e - a) / e",
+      "tolerance": {},
+      "decimals": 3
+    },
+    "texts": {
+      "ru": {
+        "statement": "Какую долю энергии фотона ({{e}} эВ) составляет кинетическая энергия электрона, вылетевшего из металла с работой выхода {{a}} эВ?",
+        "hints": [],
+        "solution": "$\\dfrac{h\\nu - A}{h\\nu}$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "hard",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "h / (m * v)",
+      "variables": ["h", "m", "v"],
+      "range": [1, 10]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите длину волны де Бройля частицы массой $m$, движущейся со скоростью $v$ (постоянная Планка $h$).",
+        "hints": [],
+        "solution": "$\\lambda = h/(mv)$."
+      }
+    }
+  }
+]
