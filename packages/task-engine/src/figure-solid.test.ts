@@ -125,6 +125,28 @@ describe('solid figures', () => {
     );
   });
 
+  it('an inner body is drawn in the accent colour, centred, its named points usable', () => {
+    const ps = scene({
+      shape: 'cube',
+      a: 4,
+      inner: { shape: 'sphere', r: 2, vertices: ['O', 'K'] },
+      segments: [{ from: 'O', to: 'K', label: 'r' }],
+    });
+    // The cube in the view from slightly above: 12 edges, the ball as a circle at the centre.
+    expect(edges(ps)).toHaveLength(12);
+    const ball = ps.find((p) => p.t === 'circle') as Extract<Prim, { t: 'circle' }>;
+    expect(ball.tone).toBe('accent');
+    expect(ball.c[1]).toBeCloseTo(2, 9);
+    expect(texts(ps)).toEqual(expect.arrayContaining(['O', 'K', 'r', 'A']));
+    // A cone in a cylinder of the same height: no shift, unnamed inner vertices are not printed.
+    const cone = scene({ shape: 'cylinder', r: 2, h: 5, inner: { shape: 'cone', r: 2, h: 5 } });
+    expect(texts(cone)).toEqual([]);
+    expect(accents(cone).length).toBeGreaterThan(1);
+    expect(() =>
+      scene({ shape: 'cube', a: 2, inner: { shape: 'cube', a: 1, vertices: ['A'] } }),
+    ).toThrow(FigureError);
+  });
+
   it('a template with a solid figure validates over its params', () => {
     const r = validateTemplate(
       {

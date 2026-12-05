@@ -52,9 +52,11 @@ export const solidSchema = z.object({
   view: z.enum(['oblique', 'front']).optional(),
   /**
    * Turn of the base about the vertical axis, degrees (counter-clockwise from above). Helps when a
-   * vertex projects onto an edge, e.g. a regular tetrahedron reads best with turn = −25.
+   * vertex projects onto an edge, e.g. a regular tetrahedron reads best with turn = −25. Default:
+   * 0 in the oblique projection, 25 in the view from slightly above (else the front face hides the
+   * side ones).
    */
-  turn: z.number().min(-180).max(180).default(0),
+  turn: z.number().min(-180).max(180).optional(),
   /** Where the pyramid apex stands: over the centre of the base, over the first vertex, over the circumcentre. */
   apex: z.enum(['center', 'vertex', 'circum']).default('center'),
   /**
@@ -86,8 +88,30 @@ export const solidSchema = z.object({
   dims: labels(['r', 'h', 'l'] as const),
   /** Axes: length of each axis (default — a little beyond the points). */
   size: num.optional(),
+  /**
+   * A second body inside (or around) the first, drawn in the accent colour: a ball in a cube, a
+   * cone in a cylinder, a cube in a ball. Both are drawn in the view from slightly above. By default
+   * the vertical centres coincide; `z` is the height of the inner base (of the centre of a ball)
+   * above the outer base (above the centre of an outer ball). Inner vertex names are printed and
+   * can be used by points and segments only when given in `vertices`.
+   */
+  inner: z
+    .object({
+      shape: z.enum(['cube', 'cuboid', 'prism', 'pyramid', 'cylinder', 'cone', 'sphere']),
+      a: num.optional(),
+      b: num.optional(),
+      h: num.optional(),
+      r: num.optional(),
+      n: z.number().int().min(3).max(8).default(4),
+      turn: z.number().min(-180).max(180).optional(),
+      vertices: z.array(label).max(16).optional(),
+      dims: labels(['r', 'h', 'l'] as const),
+      z: num.optional(),
+    })
+    .optional(),
 });
 export type SolidSpec = z.infer<typeof solidSchema>;
+type InnerSpec = NonNullable<SolidSpec['inner']>;
 
 type V3 = [number, number, number];
 const sub3 = (p: V3, q: V3): V3 => [p[0] - q[0], p[1] - q[1], p[2] - q[2]];
@@ -187,8 +211,9 @@ function polyhedron(spec: SolidSpec, n: (v: string | number) => number): Body {
     if (b !== undefined && spec.n > 4) throw new FigureError('b needs n = 3 or 4');
     base = basePolygon(spec.n, a, b);
   }
-  if (spec.turn) {
-    const t = (spec.turn * Math.PI) / 180;
+  const turn = spec.turn ?? (spec.view === 'front' || spec.inner ? 25 : 0);
+  if (turn) {
+    const t = (turn * Math.PI) / 180;
     const [c, s] = [Math.cos(t), Math.sin(t)];
     base = base.map(([x, y]) => [x * c - y * s, x * s + y * c, 0] as V3);
   }
@@ -277,13 +302,54 @@ function roundBody(spec: SolidSpec, n: (v: string | number) => number): Body {
   return { pts, faces, edges: [], shown: names ? [...pts.keys()] : [] };
 }
 
+/** Height of the vertical centre above the base (a ball: its centre is the origin). */
+function zCentre(spec: SolidSpec | InnerSpec, n: (v: string | number) => number) {
+  if (spec.shape === 'sphere' || spec.shape === 'axes') return 0;
+  const h = spec.shape === 'cube' ? spec.a : spec.h;
+  return positive(h === undefined ? undefined : n(h), spec.shape === 'cube' ? 'a' : 'h') / 2;
+}
+
+/** The inner body as a full spec, drawn from slightly above. */
+const innerSpec = (i: InnerSpec): SolidSpec => ({
+  ...i,
+  kind: 'solid',
+  view: 'front',
+  apex: 'center',
+  points: [],
+  segments: [],
+  edges: [],
+  angles: [],
+});
+
+const shiftPrim = (p: Prim, dz: number): Prim => {
+  const s = (q: Pt): Pt => [q[0], q[1] + dz];
+  const tone = (t: Prim & { tone?: string }) =>
+    !t.tone || t.tone === 'ink' ? { tone: 'accent' as const } : {};
+  switch (p.t) {
+    case 'line':
+      return { ...p, a: s(p.a), b: s(p.b), ...tone(p) };
+    case 'poly':
+      return { ...p, pts: p.pts.map(s), ...tone(p) };
+    case 'circle':
+    case 'arc':
+      return { ...p, c: s(p.c), ...tone(p) };
+    case 'arrow':
+      return { ...p, a: s(p.a), b: s(p.b) };
+    case 'mark':
+    case 'text':
+    case 'dot':
+      return { ...p, at: s(p.at) };
+  }
+};
+
 export function solidPrims(
   spec: SolidSpec,
   n: (v: string | number) => number,
   L: (s: string | undefined) => string | undefined,
+  names = true,
 ): Prim[] {
   const round = ROUND.has(spec.shape);
-  const view = round ? 'front' : (spec.view ?? 'oblique');
+  const view = round || spec.inner ? 'front' : (spec.view ?? 'oblique');
   const [qa, qb] = view === 'front' ? [0, 0.35] : [0.5 * Math.SQRT1_2, 0.5 * Math.SQRT1_2];
   const P = (v: V3): Pt => [v[0] + qa * v[1], v[2] + qb * v[1]];
   /** Points towards the viewer: the projection direction reversed. */
@@ -295,6 +361,24 @@ export function solidPrims(
     body = { pts: o, faces: [], edges: [], shown: [...o.keys()] };
   } else body = round ? roundBody(spec, n) : polyhedron(spec, n);
   const { pts } = body;
+  if (!names) body.shown = [];
+
+  // The inner body: drawn on its own, shifted up; its named vertices join the outer ones.
+  let innerPrims: Prim[] = [];
+  if (spec.inner) {
+    if (spec.shape === 'axes') throw new FigureError('axes take no inner body');
+    const i = spec.inner;
+    const dz = i.z !== undefined ? n(i.z) : zCentre(spec, n) - zCentre(i, n);
+    const full = innerSpec(i);
+    innerPrims = solidPrims(full, n, L, !!i.vertices).map((p) => shiftPrim(p, dz));
+    if (i.vertices) {
+      const ib = ROUND.has(i.shape) ? roundBody(full, n) : polyhedron(full, n);
+      for (const [k, v] of ib.pts) {
+        if (pts.has(k)) throw new FigureError(`duplicate point ${k}`);
+        pts.set(k, [v[0], v[1], v[2] + dz]);
+      }
+    }
+  }
 
   // Extra points, in order: each may refer to the ones before it.
   const extra: string[] = [];
@@ -425,6 +509,7 @@ export function solidPrims(
     }
   }
 
+  out.push(...innerPrims);
   for (const s of spec.segments) {
     const a = get(s.from);
     const b = get(s.to);

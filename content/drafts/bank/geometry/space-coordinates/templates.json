@@ -1,0 +1,1974 @@
+[
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        },
+        {
+          "name": "y",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        },
+        {
+          "name": "z",
+          "kind": "choice",
+          "values": [2, 4, 5]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "axes",
+        "points": [
+          {
+            "name": "A",
+            "at": ["x", "y", "z"],
+            "drop": true
+          }
+        ]
+      },
+      "answer": "sqrt(x^2 + y^2 + z^2)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите расстояние от точки $A({{x}}; {{y}}; {{z}})$ до начала координат (см. рисунок).",
+        "hints": [],
+        "solution": "$|OA| = \\sqrt{x^2 + y^2 + z^2}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "x1",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "y1",
+          "kind": "choice",
+          "values": [1, 3]
+        },
+        {
+          "name": "z1",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "x2",
+          "kind": "choice",
+          "values": [3, 4, 5]
+        },
+        {
+          "name": "y2",
+          "kind": "choice",
+          "values": [2, 4]
+        },
+        {
+          "name": "z2",
+          "kind": "choice",
+          "values": [3, 5, 6]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "axes",
+        "points": [
+          {
+            "name": "A",
+            "at": ["x1", "y1", "z1"],
+            "drop": false
+          },
+          {
+            "name": "B",
+            "at": ["x2", "y2", "z2"],
+            "drop": false
+          }
+        ],
+        "segments": [
+          {
+            "from": "A",
+            "to": "B"
+          }
+        ]
+      },
+      "answer": "sqrt((x2 - x1)^2 + (y2 - y1)^2 + (z2 - z1)^2)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите расстояние между точками $A({{x1}}; {{y1}}; {{z1}})$ и $B({{x2}}; {{y2}}; {{z2}})$ (см. рисунок).",
+        "hints": [],
+        "solution": "$AB = \\sqrt{\\Delta x^2 + \\Delta y^2 + \\Delta z^2}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "x1",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "y1",
+          "kind": "choice",
+          "values": [1, 3]
+        },
+        {
+          "name": "z1",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "x2",
+          "kind": "choice",
+          "values": [3, 4, 5]
+        },
+        {
+          "name": "y2",
+          "kind": "choice",
+          "values": [2, 4]
+        },
+        {
+          "name": "z2",
+          "kind": "choice",
+          "values": [3, 5, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "(x1 + x2) / 2",
+      "tolerance": {},
+      "decimals": 1
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите абсциссу середины отрезка $AB$, если $A({{x1}}; {{y1}}; {{z1}})$, $B({{x2}}; {{y2}}; {{z2}})$.",
+        "hints": [],
+        "solution": "Координата середины — полусумма координат концов."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "x1",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "y1",
+          "kind": "choice",
+          "values": [1, 3]
+        },
+        {
+          "name": "z1",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "x2",
+          "kind": "choice",
+          "values": [3, 4, 5]
+        },
+        {
+          "name": "y2",
+          "kind": "choice",
+          "values": [2, 4]
+        },
+        {
+          "name": "z2",
+          "kind": "choice",
+          "values": [3, 5, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "z2 - z1",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите третью координату вектора $\\overrightarrow{AB}$, если $A({{x1}}; {{y1}}; {{z1}})$, $B({{x2}}; {{y2}}; {{z2}})$.",
+        "hints": [],
+        "solution": "Из координат конца вычитают координаты начала."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a1",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        },
+        {
+          "name": "a2",
+          "kind": "choice",
+          "values": [-1, 2]
+        },
+        {
+          "name": "a3",
+          "kind": "choice",
+          "values": [0, 2, 4]
+        }
+      ],
+      "constraints": [],
+      "answer": "sqrt(a1^2 + a2^2 + a3^2)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите длину вектора $\\vec a({{a1}}; {{a2}}; {{a3}})$.",
+        "hints": [],
+        "solution": "$|\\vec a| = \\sqrt{a_1^2 + a_2^2 + a_3^2}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a1",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        },
+        {
+          "name": "a2",
+          "kind": "choice",
+          "values": [-1, 2]
+        },
+        {
+          "name": "a3",
+          "kind": "choice",
+          "values": [0, 2, 4]
+        },
+        {
+          "name": "b1",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "b2",
+          "kind": "choice",
+          "values": [1, 3]
+        },
+        {
+          "name": "b3",
+          "kind": "choice",
+          "values": [-2, 1, 2]
+        }
+      ],
+      "constraints": [],
+      "answer": "a1 * b1 + a2 * b2 + a3 * b3",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите скалярное произведение векторов $\\vec a({{a1}}; {{a2}}; {{a3}})$ и $\\vec b({{b1}}; {{b2}}; {{b3}})$.",
+        "hints": [],
+        "solution": "$\\vec a \\cdot \\vec b = a_1b_1 + a_2b_2 + a_3b_3$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Где лежит точка $(0; y; 0)$?",
+        "hints": [],
+        "solution": "Две координаты равны нулю.",
+        "options": ["На оси $Oy$", "На оси $Ox$", "В плоскости $Oxz$", "На оси $Oz$"]
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Где лежит точка $(x; y; 0)$?",
+        "hints": [],
+        "solution": "Аппликата равна нулю.",
+        "options": ["В плоскости $Oxy$", "В плоскости $Oyz$", "На оси $Oz$", "В плоскости $Oxz$"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Ненулевые векторы перпендикулярны, если их скалярное произведение равно ___.",
+        "hints": [],
+        "solution": "$\\cos 90° = 0$.",
+        "accepted": ["нулю", "0"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "easy",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Проекция точки $A(x; y; z)$ на плоскость $Oxy$ имеет координаты $(x; y;$ ___ $)$.",
+        "hints": [],
+        "solution": "Аппликата обнуляется.",
+        "accepted": ["0"]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "easy",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сопоставьте точку и её положение.",
+        "hints": [],
+        "solution": "Нулевые координаты определяют положение.",
+        "options": ["$(0; 0; 5)$", "$(3; 0; 0)$", "$(2; 3; 0)$", "$(0; 4; 1)$"],
+        "matches": ["Ось $Oz$", "Ось $Ox$", "Плоскость $Oxy$", "Плоскость $Oyz$"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "easy",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Точка $A(2; -3; 4)$. Что верно?",
+        "hints": [],
+        "solution": "До оси $Oz$: $\\sqrt{x^2 + y^2}$.",
+        "options": [
+          "Её проекция на $Oxy$ — $(2; -3; 0)$",
+          "Расстояние до плоскости $Oxy$ равно 4",
+          "Расстояние до оси $Oz$ равно $\\sqrt{13}$",
+          "Расстояние до плоскости $Oxy$ равно 2",
+          "Её проекция на ось $Oz$ — $(0; 0; 2)$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "easy",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите точки по возрастанию расстояния до начала координат.",
+        "hints": [],
+        "solution": "3; 7; 9; 11.",
+        "options": ["$(1; 2; 2)$", "$(2; 3; 6)$", "$(1; 4; 8)$", "$(2; 6; 9)$"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        },
+        {
+          "name": "y",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        },
+        {
+          "name": "z",
+          "kind": "choice",
+          "values": [2, 4, 5]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "axes",
+        "points": [
+          {
+            "name": "A",
+            "at": ["x", "y", "z"],
+            "drop": true
+          }
+        ]
+      },
+      "answer": "z",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите расстояние от точки $A({{x}}; {{y}}; {{z}})$ до плоскости $Oxy$ (см. рисунок).",
+        "hints": [],
+        "solution": "Расстояние до $Oxy$ равно $|z|$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a1",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        },
+        {
+          "name": "a2",
+          "kind": "choice",
+          "values": [-1, 2]
+        },
+        {
+          "name": "a3",
+          "kind": "choice",
+          "values": [0, 2, 4]
+        },
+        {
+          "name": "b1",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "b2",
+          "kind": "choice",
+          "values": [1, 3]
+        },
+        {
+          "name": "b3",
+          "kind": "choice",
+          "values": [-2, 1, 2]
+        }
+      ],
+      "constraints": [],
+      "answer": "a1 + b1",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите первую координату вектора $\\vec a + \\vec b$, если $\\vec a({{a1}}; {{a2}}; {{a3}})$, $\\vec b({{b1}}; {{b2}}; {{b3}})$.",
+        "hints": [],
+        "solution": "Координаты суммы складываются."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a1",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        },
+        {
+          "name": "a2",
+          "kind": "choice",
+          "values": [-1, 2]
+        },
+        {
+          "name": "a3",
+          "kind": "choice",
+          "values": [0, 2, 4]
+        },
+        {
+          "name": "b1",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "b2",
+          "kind": "choice",
+          "values": [1, 3]
+        },
+        {
+          "name": "b3",
+          "kind": "choice",
+          "values": [-2, 1, 2]
+        }
+      ],
+      "constraints": ["(a2 * b3 - a3 * b2)^2 + (a3 * b1 - a1 * b3)^2 + (a1 * b2 - a2 * b1)^2 > 0"],
+      "answer": "acos((a1 * b1 + a2 * b2 + a3 * b3) / (sqrt(a1^2 + a2^2 + a3^2) * sqrt(b1^2 + b2^2 + b3^2))) * 180 / pi",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите угол между векторами $\\vec a({{a1}}; {{a2}}; {{a3}})$ и $\\vec b({{b1}}; {{b2}}; {{b3}})$ (в градусах).",
+        "hints": [],
+        "solution": "$\\cos\\varphi = \\dfrac{\\vec a \\cdot \\vec b}{|\\vec a||\\vec b|}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        },
+        {
+          "name": "q",
+          "kind": "choice",
+          "values": [-1, 2]
+        },
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [-2, 1, 3]
+        },
+        {
+          "name": "s",
+          "kind": "choice",
+          "values": [1, 2]
+        }
+      ],
+      "constraints": [],
+      "answer": "-(p * r + q * s)",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "При каком $m$ векторы $\\vec a(m; {{p}}; {{q}})$ и $\\vec b(1; {{r}}; {{s}})$ перпендикулярны?",
+        "hints": [],
+        "solution": "$m + pr + qs = 0$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [-4, 3, 5, 8]
+        }
+      ],
+      "constraints": [],
+      "answer": "a / 2",
+      "tolerance": {},
+      "decimals": 1
+    },
+    "texts": {
+      "ru": {
+        "statement": "Векторы $\\vec a(2; {{a}}; 6)$ и $\\vec b(1; y; 3)$ коллинеарны. Найдите $y$.",
+        "hints": [],
+        "solution": "Координаты пропорциональны с коэффициентом 2."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        },
+        {
+          "name": "y",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        },
+        {
+          "name": "z",
+          "kind": "choice",
+          "values": [2, 4, 5]
+        }
+      ],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "axes",
+        "points": [
+          {
+            "name": "A",
+            "at": ["x", "y", "z"],
+            "drop": true
+          }
+        ]
+      },
+      "answer": "sqrt(y^2 + z^2)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите расстояние от точки $A({{x}}; {{y}}; {{z}})$ до оси $Ox$ (см. рисунок).",
+        "hints": [],
+        "solution": "Расстояние до оси $Ox$ равно $\\sqrt{y^2 + z^2}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "x1",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "y1",
+          "kind": "choice",
+          "values": [1, 3]
+        },
+        {
+          "name": "z1",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "x2",
+          "kind": "choice",
+          "values": [3, 4, 5]
+        },
+        {
+          "name": "y2",
+          "kind": "choice",
+          "values": [2, 4]
+        },
+        {
+          "name": "z2",
+          "kind": "choice",
+          "values": [3, 5, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "(x2^2 + y2^2 + z2^2 - x1^2 - y1^2 - z1^2) / (2 * (x2 - x1))",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "На оси $Ox$ найдите абсциссу точки, равноудалённой от $A({{x1}}; {{y1}}; {{z1}})$ и $B({{x2}}; {{y2}}; {{z2}})$.",
+        "hints": [],
+        "solution": "Приравниваем квадраты расстояний от $(x; 0; 0)$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m1",
+          "kind": "choice",
+          "values": [2, 3, 5]
+        },
+        {
+          "name": "m2",
+          "kind": "choice",
+          "values": [1, 4]
+        },
+        {
+          "name": "m3",
+          "kind": "choice",
+          "values": [0, 2]
+        },
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        },
+        {
+          "name": "y",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        },
+        {
+          "name": "z",
+          "kind": "choice",
+          "values": [2, 4, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * m1 - x",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "Точка $M({{m1}}; {{m2}}; {{m3}})$ — середина отрезка $AB$, $A({{x}}; {{y}}; {{z}})$. Найдите первую координату точки $B$.",
+        "hints": [],
+        "solution": "$x_B = 2x_M - x_A$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a1",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        },
+        {
+          "name": "a2",
+          "kind": "choice",
+          "values": [-1, 2]
+        },
+        {
+          "name": "a3",
+          "kind": "choice",
+          "values": [0, 2, 4]
+        },
+        {
+          "name": "b1",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "b2",
+          "kind": "choice",
+          "values": [1, 3]
+        },
+        {
+          "name": "b3",
+          "kind": "choice",
+          "values": [-2, 1, 2]
+        }
+      ],
+      "constraints": [],
+      "answer": "sqrt((2 * a1 - b1)^2 + (2 * a2 - b2)^2 + (2 * a3 - b3)^2)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите длину вектора $2\\vec a - \\vec b$, если $\\vec a({{a1}}; {{a2}}; {{a3}})$, $\\vec b({{b1}}; {{b2}}; {{b3}})$.",
+        "hints": [],
+        "solution": "Сначала координаты $2\\vec a - \\vec b$, затем длина."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "x1",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "y1",
+          "kind": "choice",
+          "values": [1, 3]
+        },
+        {
+          "name": "z1",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "x2",
+          "kind": "choice",
+          "values": [3, 4, 5]
+        },
+        {
+          "name": "y2",
+          "kind": "choice",
+          "values": [2, 4]
+        },
+        {
+          "name": "z2",
+          "kind": "choice",
+          "values": [3, 5, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "z1 + 7 - z2",
+      "tolerance": {}
+    },
+    "texts": {
+      "ru": {
+        "statement": "$ABCD$ — параллелограмм, $A({{x1}}; {{y1}}; {{z1}})$, $B({{x2}}; {{y2}}; {{z2}})$, $C(0; 1; 7)$. Найдите третью координату точки $D$.",
+        "hints": [],
+        "solution": "$\\vec D = \\vec A + \\vec C - \\vec B$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [2, 3, 4, 5]
+        },
+        {
+          "name": "q",
+          "kind": "choice",
+          "values": [2, 4, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "p * q / 2",
+      "tolerance": {},
+      "decimals": 1
+    },
+    "texts": {
+      "ru": {
+        "statement": "$|\\vec a| = {{p}}$, $|\\vec b| = {{q}}$, угол между векторами 60°. Найдите $\\vec a \\cdot \\vec b$.",
+        "hints": [],
+        "solution": "$\\vec a \\cdot \\vec b = |\\vec a||\\vec b|\\cos 60°$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Какой вектор перпендикулярен вектору $(1; 2; 3)$?",
+        "hints": [],
+        "solution": "$3 + 0 - 3 = 0$.",
+        "options": ["$(3; 0; -1)$", "$(1; 1; 1)$", "$(2; 4; 6)$", "$(0; 1; 1)$"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "medium",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Вектор $\\vec a(1; 2; 2)$. Что верно?",
+        "hints": [],
+        "solution": "$2 - 2 + 0 = 0$.",
+        "options": [
+          "$|\\vec a| = 3$",
+          "Единичный вектор того же направления — $\\left(\\dfrac13; \\dfrac23; \\dfrac23\\right)$",
+          "$\\vec a \\perp (2; -1; 0)$",
+          "$|\\vec a| = 5$",
+          "$\\vec a$ коллинеарен $(2; 4; 5)$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "medium",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "$\\vec a(1; 2; 3)$, $\\vec b(2; 0; -1)$. Сопоставьте выражение и результат.",
+        "hints": [],
+        "solution": "Покоординатные действия.",
+        "options": [
+          "$\\vec a + \\vec b$",
+          "$\\vec a - \\vec b$",
+          "$\\vec a \\cdot \\vec b$",
+          "$2\\vec a$"
+        ],
+        "matches": ["$(3; 2; 2)$", "$(-1; 2; 4)$", "$-1$", "$(2; 4; 6)$"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "medium",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите шаги нахождения угла между векторами.",
+        "hints": [],
+        "solution": "Формула косинуса угла.",
+        "options": [
+          "Найти скалярное произведение",
+          "Найти длины векторов",
+          "Вычислить $\\cos\\varphi = \\dfrac{\\vec a \\cdot \\vec b}{|\\vec a||\\vec b|}$",
+          "Найти $\\varphi$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "medium",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "sqrt(x^2 + y^2 + z^2)",
+      "variables": ["x", "y", "z"],
+      "range": [1, 10]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите расстояние от точки $(x; y; z)$ до начала координат.",
+        "hints": [],
+        "solution": "Диагональ прямоугольного параллелепипеда."
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "medium",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Координаты середины отрезка равны полусуммам координат его ___.",
+        "hints": [],
+        "solution": "$M = \\dfrac{A + B}{2}$.",
+        "accepted": ["концов"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "cube",
+        "a": 4,
+        "segments": [
+          {
+            "from": "A",
+            "to": "C₁"
+          },
+          {
+            "from": "B",
+            "to": "D₁"
+          }
+        ]
+      },
+      "answer": "acos(1 / 3) * 180 / pi",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Куб $ABCDA_1B_1C_1D_1$ с ребром 1 расположен так, что $A(0; 0; 0)$, $B(1; 0; 0)$, $D(0; 1; 0)$, $A_1(0; 0; 1)$. Найдите угол между диагоналями $AC_1$ и $BD_1$ (в градусах, см. рисунок).",
+        "hints": [],
+        "solution": "$\\overrightarrow{AC_1}(1; 1; 1)$, $\\overrightarrow{BD_1}(-1; 1; 1)$, $\\cos = \\dfrac13$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "figure": {
+        "kind": "solid",
+        "shape": "cube",
+        "a": 4,
+        "segments": [
+          {
+            "from": "A",
+            "to": "B₁"
+          },
+          {
+            "from": "B",
+            "to": "C₁"
+          }
+        ]
+      },
+      "answer": "60",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Куб $ABCDA_1B_1C_1D_1$ с ребром 1 расположен так, что $A(0; 0; 0)$, $B(1; 0; 0)$, $D(0; 1; 0)$, $A_1(0; 0; 1)$. Найдите угол между прямыми $AB_1$ и $BC_1$ (в градусах).",
+        "hints": [],
+        "solution": "$\\overrightarrow{AB_1}(1; 0; 1)$, $\\overrightarrow{BC_1}(0; 1; 1)$, $\\cos = \\dfrac12$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [2, 4, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "sqrt(a^2 * b^2 + b^2 * c^2 + c^2 * a^2) / 2",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите площадь треугольника с вершинами $({{a}}; 0; 0)$, $(0; {{b}}; 0)$, $(0; 0; {{c}})$.",
+        "hints": [],
+        "solution": "«Теорема Пифагора» для прямоугольного тетраэдра."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        },
+        {
+          "name": "y",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        },
+        {
+          "name": "z",
+          "kind": "choice",
+          "values": [2, 4, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "acos(z / sqrt(x^2 + y^2 + z^2)) * 180 / pi",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите угол между вектором $({{x}}; {{y}}; {{z}})$ и осью $Oz$ (в градусах).",
+        "hints": [],
+        "solution": "$\\cos\\gamma = \\dfrac{z}{|\\vec a|}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "x1",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "y1",
+          "kind": "choice",
+          "values": [1, 3]
+        },
+        {
+          "name": "z1",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "x2",
+          "kind": "choice",
+          "values": [3, 4, 5]
+        },
+        {
+          "name": "y2",
+          "kind": "choice",
+          "values": [2, 4]
+        },
+        {
+          "name": "z2",
+          "kind": "choice",
+          "values": [3, 5, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "sqrt((x2 - x1)^2 + (y2 - y1)^2 + (z2 - z1)^2) / 2",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Отрезок $AB$ — диаметр сферы, $A({{x1}}; {{y1}}; {{z1}})$, $B({{x2}}; {{y2}}; {{z2}})$. Найдите радиус сферы.",
+        "hints": [],
+        "solution": "$R = \\dfrac{AB}{2}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "q",
+          "kind": "choice",
+          "values": [1, 3]
+        },
+        {
+          "name": "x1",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "y1",
+          "kind": "choice",
+          "values": [1, 3]
+        },
+        {
+          "name": "z1",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "x2",
+          "kind": "choice",
+          "values": [3, 4, 5]
+        },
+        {
+          "name": "y2",
+          "kind": "choice",
+          "values": [2, 4]
+        },
+        {
+          "name": "z2",
+          "kind": "choice",
+          "values": [3, 5, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "(q * x1 + p * x2) / (p + q)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Точка $C$ делит отрезок $AB$ в отношении $AC : CB = {{p}} : {{q}}$, $A({{x1}}; {{y1}}; {{z1}})$, $B({{x2}}; {{y2}}; {{z2}})$. Найдите первую координату $C$.",
+        "hints": [],
+        "solution": "$x_C = \\dfrac{q x_A + p x_B}{p + q}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        },
+        {
+          "name": "q",
+          "kind": "choice",
+          "values": [2, 5]
+        },
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [60, 90, 120]
+        }
+      ],
+      "constraints": [],
+      "answer": "sqrt(p^2 + q^2 + 2 * p * q * cos(x * pi / 180))",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "$|\\vec a| = {{p}}$, $|\\vec b| = {{q}}$, угол между ними {{x}}°. Найдите $|\\vec a + \\vec b|$.",
+        "hints": [],
+        "solution": "$|\\vec a + \\vec b|^2 = a^2 + b^2 + 2ab\\cos\\varphi$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        },
+        {
+          "name": "q",
+          "kind": "choice",
+          "values": [-2, 2, 4]
+        }
+      ],
+      "constraints": [],
+      "answer": "-p * q / 2",
+      "tolerance": {},
+      "decimals": 1
+    },
+    "texts": {
+      "ru": {
+        "statement": "При каком $m$ векторы $(1; m; {{p}})$ и $(m; 1; {{q}})$ перпендикулярны?",
+        "hints": [],
+        "solution": "$m + m + pq = 0$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Лежат ли точки $A(1; 2; 3)$, $B(3; 4; 5)$, $C(5; 6; 7)$ на одной прямой?",
+        "hints": [],
+        "solution": "$\\overrightarrow{AB}(2; 2; 2)$, $\\overrightarrow{AC}(4; 4; 4)$ — коллинеарны.",
+        "options": ["Да", "Нет", "Только две из них", "Нельзя определить"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Куб $ABCDA_1B_1C_1D_1$ с ребром 1 расположен так, что $A(0; 0; 0)$, $B(1; 0; 0)$, $D(0; 1; 0)$, $A_1(0; 0; 1)$. Что верно?",
+        "hints": [],
+        "solution": "$(1; 1; 1) \\cdot (-1; 1; 0) = 0$; $B_1(1; 0; 1)$.",
+        "options": [
+          "$C_1(1; 1; 1)$",
+          "Центр куба — $(0{,}5; 0{,}5; 0{,}5)$",
+          "$AC_1 \\perp BD$",
+          "$AC_1 \\parallel BD_1$",
+          "$B_1(1; 0; 0)$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Точка $A(3; 4; 12)$. Сопоставьте расстояние и значение.",
+        "hints": [],
+        "solution": "$\\sqrt{9 + 16 + 144}$, $\\sqrt{9 + 16}$, $|z|$, $\\sqrt{16 + 144}$.",
+        "options": ["До начала координат", "До оси $Oz$", "До плоскости $Oxy$", "До оси $Ox$"],
+        "matches": ["13", "5", "12", "$4\\sqrt{10}$"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Куб с ребром 1. Расположите углы между прямыми по возрастанию.",
+        "hints": [],
+        "solution": "$45°$; $\\approx 54{,}7°$; $60°$; $\\approx 70{,}5°$.",
+        "options": ["$AB$ и $AC$", "$AB$ и $AC_1$", "$AB_1$ и $BC_1$", "$AC_1$ и $BD_1$"]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Векторы коллинеарны, если их соответствующие координаты ___.",
+        "hints": [],
+        "solution": "$\\vec b = k\\vec a$.",
+        "accepted": ["пропорциональны"]
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "sqrt(a^2 * b^2 + b^2 * c^2 + c^2 * a^2) / 2",
+      "variables": ["a", "b", "c"],
+      "range": [1, 10]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите площадь треугольника с вершинами $(a; 0; 0)$, $(0; b; 0)$, $(0; 0; c)$.",
+        "hints": [],
+        "solution": "$S^2 = S_1^2 + S_2^2 + S_3^2$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "sufficient",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "x1",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "y1",
+          "kind": "choice",
+          "values": [1, 3]
+        },
+        {
+          "name": "z1",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "x2",
+          "kind": "choice",
+          "values": [3, 4, 5]
+        },
+        {
+          "name": "y2",
+          "kind": "choice",
+          "values": [2, 4]
+        },
+        {
+          "name": "z2",
+          "kind": "choice",
+          "values": [3, 5, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "asin(abs(z2 - z1) / sqrt((x2 - x1)^2 + (y2 - y1)^2 + (z2 - z1)^2)) * 180 / pi",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите угол между прямой $AB$ и плоскостью $Oxy$, если $A({{x1}}; {{y1}}; {{z1}})$, $B({{x2}}; {{y2}}; {{z2}})$ (в градусах).",
+        "hints": [],
+        "solution": "$\\sin\\varphi = \\dfrac{|\\Delta z|}{AB}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [-4, 1, 5]
+        },
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        },
+        {
+          "name": "y",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        },
+        {
+          "name": "z",
+          "kind": "choice",
+          "values": [2, 4, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "abs(2 * x - y + 2 * z + d) / 3",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Плоскость задана уравнением $2x - y + 2z + {{d}} = 0$. Найдите расстояние от точки $M({{x}}; {{y}}; {{z}})$ до неё.",
+        "hints": [],
+        "solution": "$\\rho = \\dfrac{|ax_0 + by_0 + cz_0 + d|}{\\sqrt{a^2 + b^2 + c^2}}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "60",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите угол между плоскостями $x + y = 1$ и $y + z = 2$ (в градусах).",
+        "hints": [],
+        "solution": "Нормали $(1; 1; 0)$ и $(0; 1; 1)$: $\\cos = \\dfrac12$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [],
+      "constraints": [],
+      "answer": "asin(1 / sqrt(3)) * 180 / pi",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Куб $ABCDA_1B_1C_1D_1$ с ребром 1 расположен так, что $A(0; 0; 0)$, $B(1; 0; 0)$, $D(0; 1; 0)$, $A_1(0; 0; 1)$. Найдите угол между диагональю $B_1D$ и плоскостью $ABC$ (в градусах).",
+        "hints": [],
+        "solution": "$\\overrightarrow{DB_1}(1; -1; 1)$, нормаль $(0; 0; 1)$, $\\sin\\varphi = \\dfrac{1}{\\sqrt3}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "x1",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "y1",
+          "kind": "choice",
+          "values": [1, 3]
+        },
+        {
+          "name": "z1",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "x2",
+          "kind": "choice",
+          "values": [3, 4, 5]
+        },
+        {
+          "name": "y2",
+          "kind": "choice",
+          "values": [2, 4]
+        },
+        {
+          "name": "z2",
+          "kind": "choice",
+          "values": [3, 5, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "sqrt((x1 - 2 * x2)^2 + (y1 + 1 - 2 * y2)^2 + (z1 + 7 - 2 * z2)^2)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "$ABCD$ — параллелограмм, $A({{x1}}; {{y1}}; {{z1}})$, $B({{x2}}; {{y2}}; {{z2}})$, $C(0; 1; 7)$. Найдите длину диагонали $BD$.",
+        "hints": [],
+        "solution": "$D = A + C - B$, $\\overrightarrow{BD} = A + C - 2B$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 6]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [3, 6]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [2, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "1 / sqrt(1 / a^2 + 1 / b^2 + 1 / c^2)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Плоскость отсекает на осях отрезки {{a}}, {{b}}, {{c}}: $\\dfrac xa + \\dfrac yb + \\dfrac zc = 1$. Найдите расстояние от начала координат до плоскости.",
+        "hints": [],
+        "solution": "Нормаль $\\left(\\dfrac1a; \\dfrac1b; \\dfrac1c\\right)$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "b1",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        },
+        {
+          "name": "b2",
+          "kind": "choice",
+          "values": [2, 4]
+        },
+        {
+          "name": "c1",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "c3",
+          "kind": "choice",
+          "values": [2, 3]
+        }
+      ],
+      "constraints": [],
+      "answer": "sqrt((b1^2 + b2^2) * (c1^2 + c3^2) - (b1 * c1)^2) / 2",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите площадь треугольника $ABC$: $A(0; 0; 0)$, $B({{b1}}; {{b2}}; 0)$, $C({{c1}}; 0; {{c3}})$.",
+        "hints": [],
+        "solution": "$S = \\dfrac12\\sqrt{AB^2 \\cdot AC^2 - (\\overrightarrow{AB} \\cdot \\overrightarrow{AC})^2}$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "x1",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "y1",
+          "kind": "choice",
+          "values": [1, 3]
+        },
+        {
+          "name": "z1",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "x2",
+          "kind": "choice",
+          "values": [3, 4, 5]
+        },
+        {
+          "name": "y2",
+          "kind": "choice",
+          "values": [2, 4]
+        },
+        {
+          "name": "z2",
+          "kind": "choice",
+          "values": [3, 5, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "(x2^2 + y2^2 + z2^2 - x1^2 - y1^2 - z1^2) / (2 * (z2 - z1))",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "На оси $Oz$ найдите аппликату точки, равноудалённой от $A({{x1}}; {{y1}}; {{z1}})$ и $B({{x2}}; {{y2}}; {{z2}})$.",
+        "hints": [],
+        "solution": "Приравниваем квадраты расстояний от $(0; 0; z)$."
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [3, 4, 5]
+        },
+        {
+          "name": "q",
+          "kind": "choice",
+          "values": [4, 6]
+        },
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [2, 5, 7]
+        }
+      ],
+      "constraints": [],
+      "answer": "(p^2 + q^2 - m^2) / 2",
+      "tolerance": {},
+      "decimals": 1
+    },
+    "texts": {
+      "ru": {
+        "statement": "$|\\vec a| = {{p}}$, $|\\vec b| = {{q}}$, $|\\vec a - \\vec b| = {{m}}$. Найдите $\\vec a \\cdot \\vec b$.",
+        "hints": [],
+        "solution": "$|\\vec a - \\vec b|^2 = a^2 + b^2 - 2\\vec a \\cdot \\vec b$."
+      }
+    }
+  },
+  {
+    "type": "single_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "ru": {
+        "statement": "Какой вектор — нормаль плоскости $2x - 3y + z = 5$?",
+        "hints": [],
+        "solution": "Коэффициенты при $x$, $y$, $z$.",
+        "options": ["$(2; -3; 1)$", "$(2; 3; 1)$", "$(5; 0; 0)$", "$(1; -3; 2)$"]
+      }
+    }
+  },
+  {
+    "type": "multi_choice",
+    "difficulty": "hard",
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Плоскость $x + 2y + 2z = 6$. Что верно?",
+        "hints": [],
+        "solution": "$\\rho = \\dfrac{6}{\\sqrt{1 + 4 + 4}} = 2$.",
+        "options": [
+          "Проходит через $(6; 0; 0)$",
+          "Вектор нормали $(1; 2; 2)$",
+          "Расстояние от начала координат равно 2",
+          "Проходит через начало координат",
+          "Расстояние от начала координат равно 6"
+        ]
+      }
+    }
+  },
+  {
+    "type": "matching",
+    "difficulty": "hard",
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Сопоставьте уравнение и фигуру.",
+        "hints": [],
+        "solution": "Уравнения фигур в координатах.",
+        "options": ["$z = 0$", "$x = 0$", "$x = 0$, $y = 0$", "$x^2 + y^2 + z^2 = 1$"],
+        "matches": ["Плоскость $Oxy$", "Плоскость $Oyz$", "Ось $Oz$", "Сфера радиуса 1"]
+      }
+    }
+  },
+  {
+    "type": "ordering",
+    "difficulty": "hard",
+    "spec": {
+      "type": "ordering",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Расположите шаги нахождения расстояния от точки до плоскости по формуле.",
+        "hints": [],
+        "solution": "Формула расстояния.",
+        "options": [
+          "Записать уравнение в виде $ax + by + cz + d = 0$",
+          "Подставить координаты точки в левую часть",
+          "Взять модуль результата",
+          "Разделить на $\\sqrt{a^2 + b^2 + c^2}$"
+        ]
+      }
+    }
+  },
+  {
+    "type": "cloze_word",
+    "difficulty": "hard",
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "ru": {
+        "statement": "Вектор $(a; b; c)$ из уравнения плоскости $ax + by + cz + d = 0$ называется вектором ___.",
+        "hints": [],
+        "solution": "Он перпендикулярен плоскости.",
+        "accepted": ["нормали"]
+      }
+    }
+  },
+  {
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a1",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        },
+        {
+          "name": "a2",
+          "kind": "choice",
+          "values": [-1, 2]
+        },
+        {
+          "name": "a3",
+          "kind": "choice",
+          "values": [0, 2, 4]
+        },
+        {
+          "name": "b1",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "b2",
+          "kind": "choice",
+          "values": [1, 3]
+        },
+        {
+          "name": "b3",
+          "kind": "choice",
+          "values": [-2, 1, 2]
+        }
+      ],
+      "constraints": [],
+      "answer": "(a1 * b1 + a2 * b2 + a3 * b3) / sqrt(b1^2 + b2^2 + b3^2)",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "ru": {
+        "statement": "Найдите проекцию вектора $\\vec a({{a1}}; {{a2}}; {{a3}})$ на направление вектора $\\vec b({{b1}}; {{b2}}; {{b3}})$ (скалярную).",
+        "hints": [],
+        "solution": "$\\text{пр}_{\\vec b}\\vec a = \\dfrac{\\vec a \\cdot \\vec b}{|\\vec b|}$."
+      }
+    }
+  },
+  {
+    "type": "formula",
+    "difficulty": "hard",
+    "spec": {
+      "type": "formula",
+      "params": [],
+      "constraints": [],
+      "answer": "abs(2 * x - y + 2 * z) / 3",
+      "variables": ["x", "y", "z"],
+      "range": [1, 10]
+    },
+    "texts": {
+      "ru": {
+        "statement": "Запишите расстояние от точки $(x; y; z)$ до плоскости $2x - y + 2z = 0$.",
+        "hints": [],
+        "solution": "$\\sqrt{4 + 1 + 4} = 3$."
+      }
+    }
+  }
+]
