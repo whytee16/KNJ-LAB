@@ -288,3 +288,27 @@ def in_angle(u, r=2):
 def oc(name, r, deg, hidden=False):
     """Point on the circle of radius r about (0, 0) at the polar angle deg (a number or an expression)."""
     return (name, f'({r}) * cos(({deg}) * pi / 180)', f'({r}) * sin(({deg}) * pi / 180)') + ((True,) if hidden else ())
+
+
+def rng(*v):
+    """Axis range covering 0 and the given expressions with a margin of 1."""
+    v = ", ".join(map(str, v))
+    return [f"min(0, {v}) - 1", f"max(0, {v}) + 1"]
+
+
+def eqr(xs, ys):
+    """Ranges with one scale on both axes (the plot is 7 : 5)."""
+    (x0, x1), (y0, y1) = rng(*xs), rng(*ys)
+    w = f'max(({x1}) - ({x0}), (({y1}) - ({y0})) * 1.4)'
+    return [x0, f'{x0} + {w}'], [y0, f'{y0} + {w} / 1.4']
+
+
+def vplot(xs, ys, arrows=(), lines=(), points=(), equal=True, functions=()):
+    """Coordinate plot (kind plot) sized to cover 0 and the given coordinates; arrows: (from, to, label)."""
+    x, y = eqr(xs, ys) if equal else (rng(*xs), rng(*ys))
+    f = {"kind": "plot", "x": x, "y": y, "axes": {"x": 'x', "y": 'y'},
+         "arrows": [{"from": a, "to": b, **({"label": l} if l else {})} for a, b, l in arrows]}
+    if functions: f["functions"] = [{"expr": e} for e in functions]
+    if lines: f["lines"] = [{"points": pts} for pts in lines]
+    if points: f["points"] = [{"x": x, "y": y, **({"label": l} if l else {})} for x, y, l in points]
+    return f

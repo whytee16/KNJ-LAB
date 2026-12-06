@@ -174,7 +174,43 @@
       ],
       "constraints": [],
       "answer": "(b + d) / 2",
-      "tolerance": {}
+      "tolerance": {},
+      "figure": {
+        "kind": "plot",
+        "x": [
+          "min(0, a, c) - 1",
+          "min(0, a, c) - 1 + max((max(0, a, c) + 1) - (min(0, a, c) - 1), ((max(0, b, d) + 1) - (min(0, b, d) - 1)) * 1.4)"
+        ],
+        "y": [
+          "min(0, b, d) - 1",
+          "min(0, b, d) - 1 + max((max(0, a, c) + 1) - (min(0, a, c) - 1), ((max(0, b, d) + 1) - (min(0, b, d) - 1)) * 1.4) / 1.4"
+        ],
+        "axes": {
+          "x": "x",
+          "y": "y"
+        },
+        "arrows": [],
+        "lines": [
+          {
+            "points": [
+              ["a", "b"],
+              ["c", "d"]
+            ]
+          }
+        ],
+        "points": [
+          {
+            "x": "a",
+            "y": "b",
+            "label": "A"
+          },
+          {
+            "x": "c",
+            "y": "d",
+            "label": "B"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -208,7 +244,43 @@
         }
       ],
       "answer": "sqrt(a^2 + b^2)",
-      "tolerance": {}
+      "tolerance": {},
+      "figure": {
+        "kind": "plot",
+        "x": [
+          "min(0, a) - 1",
+          "min(0, a) - 1 + max((max(0, a) + 1) - (min(0, a) - 1), ((max(0, b) + 1) - (min(0, b) - 1)) * 1.4)"
+        ],
+        "y": [
+          "min(0, b) - 1",
+          "min(0, b) - 1 + max((max(0, a) + 1) - (min(0, a) - 1), ((max(0, b) + 1) - (min(0, b) - 1)) * 1.4) / 1.4"
+        ],
+        "axes": {
+          "x": "x",
+          "y": "y"
+        },
+        "arrows": [],
+        "lines": [
+          {
+            "points": [
+              [0, 0],
+              ["a", "b"]
+            ]
+          }
+        ],
+        "points": [
+          {
+            "x": 0,
+            "y": 0,
+            "label": "O"
+          },
+          {
+            "x": "a",
+            "y": "b",
+            "label": "A"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -383,7 +455,41 @@
       "constraints": [],
       "answer": "(y - b) / x",
       "tolerance": {},
-      "decimals": 2
+      "decimals": 2,
+      "figure": {
+        "kind": "plot",
+        "x": [
+          "min(0, x) - 1",
+          "min(0, x) - 1 + max((max(0, x) + 1) - (min(0, x) - 1), ((max(0, b, y) + 1) - (min(0, b, y) - 1)) * 1.4)"
+        ],
+        "y": [
+          "min(0, b, y) - 1",
+          "min(0, b, y) - 1 + max((max(0, x) + 1) - (min(0, x) - 1), ((max(0, b, y) + 1) - (min(0, b, y) - 1)) * 1.4) / 1.4"
+        ],
+        "axes": {
+          "x": "x",
+          "y": "y"
+        },
+        "arrows": [],
+        "lines": [
+          {
+            "points": [
+              [0, "b"],
+              ["x", "y"]
+            ]
+          }
+        ],
+        "points": [
+          {
+            "x": 0,
+            "y": "b"
+          },
+          {
+            "x": "x",
+            "y": "y"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -457,7 +563,35 @@
       ],
       "constraints": [],
       "answer": "2 * m - a",
-      "tolerance": {}
+      "tolerance": {},
+      "figure": {
+        "kind": "plot",
+        "x": [
+          "min(0, a, m) - 1",
+          "min(0, a, m) - 1 + max((max(0, a, m) + 1) - (min(0, a, m) - 1), ((max(0, b, n) + 1) - (min(0, b, n) - 1)) * 1.4)"
+        ],
+        "y": [
+          "min(0, b, n) - 1",
+          "min(0, b, n) - 1 + max((max(0, a, m) + 1) - (min(0, a, m) - 1), ((max(0, b, n) + 1) - (min(0, b, n) - 1)) * 1.4) / 1.4"
+        ],
+        "axes": {
+          "x": "x",
+          "y": "y"
+        },
+        "arrows": [],
+        "points": [
+          {
+            "x": "a",
+            "y": "b",
+            "label": "A"
+          },
+          {
+            "x": "m",
+            "y": "n",
+            "label": "M"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -599,7 +733,41 @@
       "constraints": [],
       "answer": "(y - b) / x",
       "tolerance": {},
-      "decimals": 2
+      "decimals": 2,
+      "figure": {
+        "kind": "plot",
+        "x": [
+          "min(0, x) - 1",
+          "min(0, x) - 1 + max((max(0, x) + 1) - (min(0, x) - 1), ((max(0, b, y) + 1) - (min(0, b, y) - 1)) * 1.4)"
+        ],
+        "y": [
+          "min(0, b, y) - 1",
+          "min(0, b, y) - 1 + max((max(0, x) + 1) - (min(0, x) - 1), ((max(0, b, y) + 1) - (min(0, b, y) - 1)) * 1.4) / 1.4"
+        ],
+        "axes": {
+          "x": "x",
+          "y": "y"
+        },
+        "arrows": [],
+        "lines": [
+          {
+            "points": [
+              [0, "b"],
+              ["x", "y"]
+            ]
+          }
+        ],
+        "points": [
+          {
+            "x": 0,
+            "y": "b"
+          },
+          {
+            "x": "x",
+            "y": "y"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -633,7 +801,33 @@
         }
       ],
       "answer": "a + b + sqrt(a^2 + b^2)",
-      "tolerance": {}
+      "tolerance": {},
+      "figure": {
+        "kind": "plot",
+        "x": [
+          "min(0, a) - 1",
+          "min(0, a) - 1 + max((max(0, a) + 1) - (min(0, a) - 1), ((max(0, b) + 1) - (min(0, b) - 1)) * 1.4)"
+        ],
+        "y": [
+          "min(0, b) - 1",
+          "min(0, b) - 1 + max((max(0, a) + 1) - (min(0, a) - 1), ((max(0, b) + 1) - (min(0, b) - 1)) * 1.4) / 1.4"
+        ],
+        "axes": {
+          "x": "x",
+          "y": "y"
+        },
+        "arrows": [],
+        "lines": [
+          {
+            "points": [
+              [0, 0],
+              ["a", 0],
+              [0, "b"],
+              [0, 0]
+            ]
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -796,7 +990,41 @@
         }
       ],
       "answer": "sqrt(a^2 + b^2)",
-      "tolerance": {}
+      "tolerance": {},
+      "figure": {
+        "kind": "plot",
+        "x": [
+          "min(0, a) - 1",
+          "min(0, a) - 1 + max((max(0, a) + 1) - (min(0, a) - 1), ((max(0, b) + 1) - (min(0, b) - 1)) * 1.4)"
+        ],
+        "y": [
+          "min(0, b) - 1",
+          "min(0, b) - 1 + max((max(0, a) + 1) - (min(0, a) - 1), ((max(0, b) + 1) - (min(0, b) - 1)) * 1.4) / 1.4"
+        ],
+        "axes": {
+          "x": "x",
+          "y": "y"
+        },
+        "arrows": [],
+        "lines": [
+          {
+            "points": [
+              [0, 0],
+              ["a", "b"]
+            ]
+          }
+        ],
+        "points": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": "a",
+            "y": "b"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -830,7 +1058,49 @@
       ],
       "constraints": [],
       "answer": "a + c",
-      "tolerance": {}
+      "tolerance": {},
+      "figure": {
+        "kind": "plot",
+        "x": [
+          "min(0, a, c, a + c) - 1",
+          "min(0, a, c, a + c) - 1 + max((max(0, a, c, a + c) + 1) - (min(0, a, c, a + c) - 1), ((max(0, b) + 1) - (min(0, b) - 1)) * 1.4)"
+        ],
+        "y": [
+          "min(0, b) - 1",
+          "min(0, b) - 1 + max((max(0, a, c, a + c) + 1) - (min(0, a, c, a + c) - 1), ((max(0, b) + 1) - (min(0, b) - 1)) * 1.4) / 1.4"
+        ],
+        "axes": {
+          "x": "x",
+          "y": "y"
+        },
+        "arrows": [],
+        "lines": [
+          {
+            "points": [
+              ["a", "b"],
+              [0, 0],
+              ["c", 0]
+            ]
+          }
+        ],
+        "points": [
+          {
+            "x": 0,
+            "y": 0,
+            "label": "A"
+          },
+          {
+            "x": "a",
+            "y": "b",
+            "label": "B"
+          },
+          {
+            "x": "c",
+            "y": 0,
+            "label": "D"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -935,7 +1205,42 @@
         }
       ],
       "answer": "sqrt(a^2 + b^2)",
-      "tolerance": {}
+      "tolerance": {},
+      "figure": {
+        "kind": "plot",
+        "x": [
+          "min(0, a) - 1",
+          "min(0, a) - 1 + max((max(0, a) + 1) - (min(0, a) - 1), ((max(0, b) + 1) - (min(0, b) - 1)) * 1.4)"
+        ],
+        "y": [
+          "min(0, b) - 1",
+          "min(0, b) - 1 + max((max(0, a) + 1) - (min(0, a) - 1), ((max(0, b) + 1) - (min(0, b) - 1)) * 1.4) / 1.4"
+        ],
+        "axes": {
+          "x": "x",
+          "y": "y"
+        },
+        "arrows": [],
+        "lines": [
+          {
+            "points": [
+              [0, 0],
+              ["a", "b"]
+            ]
+          }
+        ],
+        "points": [
+          {
+            "x": 0,
+            "y": 0,
+            "label": "O"
+          },
+          {
+            "x": "a",
+            "y": "b"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -1038,7 +1343,33 @@
       ],
       "constraints": [],
       "answer": "a * abs(q) / 2",
-      "tolerance": {}
+      "tolerance": {},
+      "figure": {
+        "kind": "plot",
+        "x": [
+          "min(0, a, p) - 1",
+          "min(0, a, p) - 1 + max((max(0, a, p) + 1) - (min(0, a, p) - 1), ((max(0, q) + 1) - (min(0, q) - 1)) * 1.4)"
+        ],
+        "y": [
+          "min(0, q) - 1",
+          "min(0, q) - 1 + max((max(0, a, p) + 1) - (min(0, a, p) - 1), ((max(0, q) + 1) - (min(0, q) - 1)) * 1.4) / 1.4"
+        ],
+        "axes": {
+          "x": "x",
+          "y": "y"
+        },
+        "arrows": [],
+        "lines": [
+          {
+            "points": [
+              [0, 0],
+              ["a", 0],
+              ["p", "q"],
+              [0, 0]
+            ]
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -1068,7 +1399,56 @@
       "constraints": [],
       "answer": "sqrt((a / 2)^2 + b^2)",
       "tolerance": {},
-      "decimals": 2
+      "decimals": 2,
+      "figure": {
+        "kind": "plot",
+        "x": [
+          "min(0, a) - 1",
+          "min(0, a) - 1 + max((max(0, a) + 1) - (min(0, a) - 1), ((max(0, b) + 1) - (min(0, b) - 1)) * 1.4)"
+        ],
+        "y": [
+          "min(0, b) - 1",
+          "min(0, b) - 1 + max((max(0, a) + 1) - (min(0, a) - 1), ((max(0, b) + 1) - (min(0, b) - 1)) * 1.4) / 1.4"
+        ],
+        "axes": {
+          "x": "x",
+          "y": "y"
+        },
+        "arrows": [],
+        "lines": [
+          {
+            "points": [
+              [0, 0],
+              ["a", 0],
+              [0, "b"],
+              [0, 0]
+            ]
+          },
+          {
+            "points": [
+              [0, "b"],
+              ["a / 2", 0]
+            ]
+          }
+        ],
+        "points": [
+          {
+            "x": 0,
+            "y": 0,
+            "label": "A"
+          },
+          {
+            "x": "a",
+            "y": 0,
+            "label": "B"
+          },
+          {
+            "x": 0,
+            "y": "b",
+            "label": "C"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -1231,7 +1611,48 @@
       "constraints": [],
       "answer": "2 * sqrt((m - a)^2 + (n - b)^2)",
       "tolerance": {},
-      "decimals": 2
+      "decimals": 2,
+      "figure": {
+        "kind": "plot",
+        "x": [
+          "min(0, a, 2 * m - a) - 1",
+          "min(0, a, 2 * m - a) - 1 + max((max(0, a, 2 * m - a) + 1) - (min(0, a, 2 * m - a) - 1), ((max(0, b, 2 * n - b) + 1) - (min(0, b, 2 * n - b) - 1)) * 1.4)"
+        ],
+        "y": [
+          "min(0, b, 2 * n - b) - 1",
+          "min(0, b, 2 * n - b) - 1 + max((max(0, a, 2 * m - a) + 1) - (min(0, a, 2 * m - a) - 1), ((max(0, b, 2 * n - b) + 1) - (min(0, b, 2 * n - b) - 1)) * 1.4) / 1.4"
+        ],
+        "axes": {
+          "x": "x",
+          "y": "y"
+        },
+        "arrows": [],
+        "lines": [
+          {
+            "points": [
+              ["a", "b"],
+              ["2 * m - a", "2 * n - b"]
+            ]
+          }
+        ],
+        "points": [
+          {
+            "x": "a",
+            "y": "b",
+            "label": "A"
+          },
+          {
+            "x": "m",
+            "y": "n",
+            "label": "M"
+          },
+          {
+            "x": "2 * m - a",
+            "y": "2 * n - b",
+            "label": "B"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -1338,7 +1759,34 @@
       "constraints": [],
       "answer": "abs(3 * x + 4 * y + c) / 5",
       "tolerance": {},
-      "decimals": 2
+      "decimals": 2,
+      "figure": {
+        "kind": "plot",
+        "x": [
+          "min(0, x, x + 3, x - 3) - 1",
+          "min(0, x, x + 3, x - 3) - 1 + max((max(0, x, x + 3, x - 3) + 1) - (min(0, x, x + 3, x - 3) - 1), ((max(0, y, -(3 * x + c) / 4) + 1) - (min(0, y, -(3 * x + c) / 4) - 1)) * 1.4)"
+        ],
+        "y": [
+          "min(0, y, -(3 * x + c) / 4) - 1",
+          "min(0, y, -(3 * x + c) / 4) - 1 + max((max(0, x, x + 3, x - 3) + 1) - (min(0, x, x + 3, x - 3) - 1), ((max(0, y, -(3 * x + c) / 4) + 1) - (min(0, y, -(3 * x + c) / 4) - 1)) * 1.4) / 1.4"
+        ],
+        "axes": {
+          "x": "x",
+          "y": "y"
+        },
+        "arrows": [],
+        "functions": [
+          {
+            "expr": "-(3 * x + c) / 4"
+          }
+        ],
+        "points": [
+          {
+            "x": "x",
+            "y": "y"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -1377,7 +1825,33 @@
       ],
       "constraints": [],
       "answer": "abs(a * d - b * c) / 2",
-      "tolerance": {}
+      "tolerance": {},
+      "figure": {
+        "kind": "plot",
+        "x": [
+          "min(0, a, c) - 1",
+          "min(0, a, c) - 1 + max((max(0, a, c) + 1) - (min(0, a, c) - 1), ((max(0, b, d) + 1) - (min(0, b, d) - 1)) * 1.4)"
+        ],
+        "y": [
+          "min(0, b, d) - 1",
+          "min(0, b, d) - 1 + max((max(0, a, c) + 1) - (min(0, a, c) - 1), ((max(0, b, d) + 1) - (min(0, b, d) - 1)) * 1.4) / 1.4"
+        ],
+        "axes": {
+          "x": "x",
+          "y": "y"
+        },
+        "arrows": [],
+        "lines": [
+          {
+            "points": [
+              [0, 0],
+              ["a", "b"],
+              ["c", "d"],
+              [0, 0]
+            ]
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -1430,7 +1904,33 @@
       ],
       "constraints": [],
       "answer": "a / 3",
-      "tolerance": {}
+      "tolerance": {},
+      "figure": {
+        "kind": "plot",
+        "x": [
+          "min(0, a) - 1",
+          "min(0, a) - 1 + max((max(0, a) + 1) - (min(0, a) - 1), ((max(0, b) + 1) - (min(0, b) - 1)) * 1.4)"
+        ],
+        "y": [
+          "min(0, b) - 1",
+          "min(0, b) - 1 + max((max(0, a) + 1) - (min(0, a) - 1), ((max(0, b) + 1) - (min(0, b) - 1)) * 1.4) / 1.4"
+        ],
+        "axes": {
+          "x": "x",
+          "y": "y"
+        },
+        "arrows": [],
+        "lines": [
+          {
+            "points": [
+              [0, 0],
+              ["a", 0],
+              [0, "b"],
+              [0, 0]
+            ]
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -1583,7 +2083,28 @@
       ],
       "constraints": [],
       "answer": "abs(a - b) / 5",
-      "tolerance": {}
+      "tolerance": {},
+      "figure": {
+        "kind": "plot",
+        "x": ["min(0, 3, -3) - 1", "max(0, 3, -3) + 1"],
+        "y": [
+          "min(0, -a / 4, -b / 4, -(a + 9) / 4, -(b + 9) / 4) - 1",
+          "max(0, -a / 4, -b / 4, -(a + 9) / 4, -(b + 9) / 4) + 1"
+        ],
+        "axes": {
+          "x": "x",
+          "y": "y"
+        },
+        "arrows": [],
+        "functions": [
+          {
+            "expr": "-(3 * x + a) / 4"
+          },
+          {
+            "expr": "-(3 * x + b) / 4"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
