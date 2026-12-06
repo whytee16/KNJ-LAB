@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Loads automatically prepared drafts from content/drafts into the database, marked `ai_draft`.
-// Existing topics, lab texts and their templates are never overwritten. Publishing stays blocked
+// Existing topics, lab texts and their templates are never overwritten; the one exception is a figure
+// added to a template that is still an untouched draft (see below). Publishing stays blocked
 // until a reviewer confirms in the studio that a teacher checked the text (mark_content_reviewed).
 //   DATABASE_URL=postgresql://... node --experimental-strip-types scripts/import-drafts.ts
 import { readdirSync, readFileSync, existsSync, statSync } from 'node:fs';
@@ -41,7 +42,8 @@ type TemplateDraft = {
   texts: Record<string, unknown>;
 };
 
-const root = join(import.meta.dirname, '..', 'content', 'drafts');
+// DRAFTS_ROOT points the importer at another folder (tests).
+const root = process.env.DRAFTS_ROOT ?? join(import.meta.dirname, '..', 'content', 'drafts');
 const url = process.env.DATABASE_URL;
 if (!url) {
   console.error('DATABASE_URL is not set');
@@ -157,6 +159,7 @@ try {
       if (templates.length && topicId) {
         // Every template has a stable key: a second run adds only templates that are new.
         let created = 0;
+        let figures = 0;
         const [maxPos] = labId
           ? await tx<
               { p: number }[]
@@ -170,7 +173,22 @@ try {
             values (${topicId}, ${t.type}::public.task_type, ${t.difficulty}::public.difficulty, ${tx.json(t.spec as never)}, 'ai_draft', ${key})
             on conflict (draft_key) do nothing
             returning id`;
-          if (!tpl) continue;
+          if (!tpl) {
+            // A figure added to the draft later reaches the database only while the template is an
+            // untouched draft: still ai_draft, not published, no figure yet and the rest of the spec
+            // exactly as imported. Anything a teacher has edited or checked is left alone.
+            const fig = (t.spec as { figure?: unknown }).figure;
+            if (fig) {
+              const done = await tx`
+                update public.task_templates
+                   set spec = ${tx.json(t.spec as never)}, updated_at = now()
+                 where draft_key = ${key} and content_origin = 'ai_draft' and status = 'draft'
+                   and not spec ? 'figure'
+                   and spec = ${tx.json(t.spec as never)}::jsonb - 'figure'`;
+              figures += done.count;
+            }
+            continue;
+          }
           created++;
           for (const [locale, texts] of Object.entries(t.texts))
             await tx`insert into public.task_template_texts (template_id, locale, texts)
@@ -179,7 +197,8 @@ try {
             await tx`insert into public.lab_tasks (lab_id, template_id, position) values (${labId}, ${tpl.id}, ${++position})`;
         }
         console.log(
-          `${name}: ${created} templates created (ai_draft, draft), ${templates.length - created} already there`,
+          `${name}: ${created} templates created (ai_draft, draft), ${templates.length - created} already there` +
+            (figures ? `, ${figures} figures added` : ''),
         );
       } else if (templates.length) console.log(`${name}: templates skipped (no topic)`);
     }

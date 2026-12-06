@@ -1,0 +1,96 @@
+// Importer check against the local database (pnpm db:start):
+//   DATABASE_URL=postgresql://postgres:postgres@127.0.0.1:54322/postgres pnpm test:import
+// A figure added to a draft later reaches an untouched template once; a template a teacher has
+// edited, checked or published keeps what it has.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import postgres from 'postgres';
+
+const url = process.env.DATABASE_URL;
+const slug = 'zz-import-figure-test';
+
+test(
+  'a later figure reaches only untouched drafts',
+  { skip: !url && 'DATABASE_URL is not set' },
+  async () => {
+    const sql = postgres(url!, { max: 1, onnotice: () => {} });
+    const root = mkdtempSync(join(tmpdir(), 'drafts-'));
+    const dir = join(root, 'bank', 'geometry', slug);
+    mkdirSync(dir, { recursive: true });
+    const template = (k: number, figure?: object) => ({
+      type: 'number',
+      difficulty: 'easy',
+      spec: {
+        type: 'number',
+        params: [{ name: 'a', kind: 'int', min: 3, max: 9 }],
+        answer: `a * ${k}`,
+        ...(figure ? { figure } : {}),
+      },
+      texts: { ru: { statement: `Сторона {{a}} см. Найдите ${k}a.`, hints: [], solution: 'x' } },
+    });
+    const fig = { kind: 'right_triangle', a: 'a', b: 4, labels: { a: '{{a}} см' } };
+    const write = (withFigure: boolean) =>
+      writeFileSync(
+        join(dir, 'templates.json'),
+        JSON.stringify([1, 2, 3].map((k) => template(k, withFigure ? fig : undefined))),
+      );
+    const run = () =>
+      execFileSync(
+        process.execPath,
+        [
+          '--experimental-strip-types',
+          '--no-warnings',
+          join(import.meta.dirname, 'import-drafts.ts'),
+        ],
+        { env: { ...process.env, DRAFTS_ROOT: root }, encoding: 'utf8' },
+      );
+    const figures = async () =>
+      (
+        await sql<{ key: string; has: boolean }[]>`
+        select draft_key as key, spec ? 'figure' as has from public.task_templates
+        where draft_key like ${`bank/geometry/${slug}#%`} order by draft_key`
+      ).map((r) => r.has);
+    try {
+      await sql`delete from public.topics where slug = ${slug}`;
+      writeFileSync(
+        join(dir, 'topic.json'),
+        JSON.stringify({
+          slug,
+          subject: 'geometry',
+          locale: 'ru',
+          title: 'Проверка импорта',
+          summary: 's',
+          objectives: [],
+          theory: 't',
+          mistakes: [],
+        }),
+      );
+      write(false);
+      run();
+      assert.deepEqual(await figures(), [false, false, false]);
+
+      // #2: a teacher changed the answer; #3: a reviewer checked it.
+      await sql`update public.task_templates set spec = jsonb_set(spec, '{answer}', '"a * 20"')
+              where draft_key = ${`bank/geometry/${slug}#2`}`;
+      await sql`update public.task_templates set content_origin = 'ai_reviewed'
+              where draft_key = ${`bank/geometry/${slug}#3`}`;
+
+      write(true);
+      assert.match(run(), /1 figures added/);
+      assert.deepEqual(await figures(), [true, false, false]);
+      // A second run changes nothing.
+      assert.doesNotMatch(run(), /figures added/);
+      const [one] = await sql<{ n: number }[]>`
+      select count(*)::int as n from public.task_templates where draft_key like ${`bank/geometry/${slug}#%`}`;
+      assert.equal(one!.n, 3);
+    } finally {
+      await sql`delete from public.topics where slug = ${slug}`;
+      await sql.end();
+      rmSync(root, { recursive: true, force: true });
+    }
+  },
+);
