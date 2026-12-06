@@ -122,7 +122,82 @@
       "constraints": [],
       "answer": "a * sqrt(2)",
       "tolerance": {},
-      "decimals": 2
+      "decimals": 2,
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "A",
+            "at": [0, 0]
+          },
+          {
+            "name": "B",
+            "at": [0, "a"]
+          },
+          {
+            "name": "C",
+            "at": ["a", "a"]
+          },
+          {
+            "name": "D",
+            "at": ["a", 0]
+          }
+        ],
+        "segments": [
+          {
+            "from": "A",
+            "to": "B",
+            "label": "{{a}}"
+          },
+          {
+            "from": "B",
+            "to": "C"
+          },
+          {
+            "from": "C",
+            "to": "D"
+          },
+          {
+            "from": "D",
+            "to": "A"
+          },
+          {
+            "from": "A",
+            "to": "C",
+            "label": "?"
+          }
+        ],
+        "angles": [
+          {
+            "at": "A",
+            "from": "D",
+            "to": "B",
+            "right": true
+          }
+        ],
+        "ticks": [
+          {
+            "from": "A",
+            "to": "B",
+            "n": 1
+          },
+          {
+            "from": "B",
+            "to": "C",
+            "n": 1
+          },
+          {
+            "from": "C",
+            "to": "D",
+            "n": 1
+          },
+          {
+            "from": "D",
+            "to": "A",
+            "n": 1
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -165,7 +240,61 @@
         }
       ],
       "answer": "c",
-      "tolerance": {}
+      "tolerance": {},
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "A",
+            "at": [0, 0]
+          },
+          {
+            "name": "B",
+            "at": [0, "a"]
+          },
+          {
+            "name": "C",
+            "at": ["b", "a"]
+          },
+          {
+            "name": "D",
+            "at": ["b", 0]
+          }
+        ],
+        "segments": [
+          {
+            "from": "A",
+            "to": "B",
+            "label": "{{a}}"
+          },
+          {
+            "from": "B",
+            "to": "C"
+          },
+          {
+            "from": "C",
+            "to": "D"
+          },
+          {
+            "from": "D",
+            "to": "A",
+            "label": "{{b}}"
+          },
+          {
+            "from": "A",
+            "to": "C",
+            "label": "?"
+          }
+        ],
+        "angles": [
+          {
+            "at": "A",
+            "from": "D",
+            "to": "B",
+            "right": true
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -354,7 +483,18 @@
       ],
       "answer": "b",
       "tolerance": {},
-      "unit": "м"
+      "unit": "м",
+      "figure": {
+        "kind": "right_triangle",
+        "a": "a",
+        "b": "b",
+        "labels": {
+          "a": "{{a}} м",
+          "b": "?",
+          "c": "{{c}} м"
+        },
+        "vertices": ["A", "B", "C"]
+      }
     },
     "texts": {
       "ru": {
@@ -418,7 +558,74 @@
       ],
       "constraints": ["sqrt((d / 2)^2 + (e / 2)^2) == floor(sqrt((d / 2)^2 + (e / 2)^2))"],
       "answer": "sqrt((d / 2)^2 + (e / 2)^2)",
-      "tolerance": {}
+      "tolerance": {},
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "A",
+            "at": ["-(e) / 2", 0]
+          },
+          {
+            "name": "B",
+            "at": [0, "(d) / 2"]
+          },
+          {
+            "name": "C",
+            "at": ["(e) / 2", 0]
+          },
+          {
+            "name": "D",
+            "at": [0, "-(d) / 2"]
+          },
+          {
+            "name": "O",
+            "at": [0, 0],
+            "hidden": true
+          }
+        ],
+        "segments": [
+          {
+            "from": "A",
+            "to": "B",
+            "label": "?"
+          },
+          {
+            "from": "B",
+            "to": "C"
+          },
+          {
+            "from": "C",
+            "to": "D"
+          },
+          {
+            "from": "D",
+            "to": "A"
+          },
+          {
+            "from": "A",
+            "to": "C",
+            "label": "{{e}}",
+            "dash": true,
+            "at": 0.75
+          },
+          {
+            "from": "B",
+            "to": "D",
+            "label": "{{d}}",
+            "dash": true,
+            "at": 0.25
+          }
+        ],
+        "angles": [
+          {
+            "at": "O",
+            "from": "C",
+            "to": "B",
+            "right": true
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -461,7 +668,71 @@
         }
       ],
       "answer": "b",
-      "tolerance": {}
+      "tolerance": {},
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "A",
+            "at": [0, 0]
+          },
+          {
+            "name": "C",
+            "at": ["2 * a", 0]
+          },
+          {
+            "name": "B",
+            "at": ["a", "b"]
+          },
+          {
+            "name": "H",
+            "at": ["a", 0],
+            "hidden": true
+          }
+        ],
+        "segments": [
+          {
+            "from": "A",
+            "to": "B",
+            "label": "{{c}}"
+          },
+          {
+            "from": "B",
+            "to": "C"
+          },
+          {
+            "from": "C",
+            "to": "A",
+            "label": "2 · {{a}}"
+          },
+          {
+            "from": "B",
+            "to": "H",
+            "label": "?",
+            "dash": true
+          }
+        ],
+        "ticks": [
+          {
+            "from": "A",
+            "to": "B",
+            "n": 1
+          },
+          {
+            "from": "B",
+            "to": "C",
+            "n": 1
+          }
+        ],
+        "angles": [
+          {
+            "at": "H",
+            "from": "C",
+            "to": "B",
+            "right": true
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -486,7 +757,78 @@
       "constraints": [],
       "answer": "a * sqrt(3) / 2",
       "tolerance": {},
-      "decimals": 2
+      "decimals": 2,
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "A",
+            "at": [0, 0]
+          },
+          {
+            "name": "B",
+            "at": ["a", 0]
+          },
+          {
+            "name": "C",
+            "at": [
+              "((a)^2 + (a)^2 - (a)^2) / (2 * (a))",
+              "sqrt((a)^2 - (((a)^2 + (a)^2 - (a)^2) / (2 * (a)))^2)"
+            ]
+          },
+          {
+            "name": "H",
+            "at": ["a / 2", 0],
+            "hidden": true
+          }
+        ],
+        "segments": [
+          {
+            "from": "A",
+            "to": "B",
+            "label": "{{a}}"
+          },
+          {
+            "from": "B",
+            "to": "C"
+          },
+          {
+            "from": "C",
+            "to": "A"
+          },
+          {
+            "from": "C",
+            "to": "H",
+            "label": "?",
+            "dash": true
+          }
+        ],
+        "ticks": [
+          {
+            "from": "A",
+            "to": "B",
+            "n": 1
+          },
+          {
+            "from": "B",
+            "to": "C",
+            "n": 1
+          },
+          {
+            "from": "C",
+            "to": "A",
+            "n": 1
+          }
+        ],
+        "angles": [
+          {
+            "at": "H",
+            "from": "B",
+            "to": "C",
+            "right": true
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -529,7 +871,60 @@
         }
       ],
       "answer": "2 * (a + b)",
-      "tolerance": {}
+      "tolerance": {},
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "A",
+            "at": [0, 0]
+          },
+          {
+            "name": "B",
+            "at": [0, "a"]
+          },
+          {
+            "name": "C",
+            "at": ["b", "a"]
+          },
+          {
+            "name": "D",
+            "at": ["b", 0]
+          }
+        ],
+        "segments": [
+          {
+            "from": "A",
+            "to": "B",
+            "label": "{{a}}"
+          },
+          {
+            "from": "B",
+            "to": "C"
+          },
+          {
+            "from": "C",
+            "to": "D"
+          },
+          {
+            "from": "D",
+            "to": "A"
+          },
+          {
+            "from": "A",
+            "to": "C",
+            "label": "{{c}}"
+          }
+        ],
+        "angles": [
+          {
+            "at": "A",
+            "from": "D",
+            "to": "B",
+            "right": true
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -729,7 +1124,61 @@
         }
       ],
       "answer": "c",
-      "tolerance": {}
+      "tolerance": {},
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "A",
+            "at": [0, 0]
+          },
+          {
+            "name": "B",
+            "at": [0, "a"]
+          },
+          {
+            "name": "C",
+            "at": ["b", "a"]
+          },
+          {
+            "name": "D",
+            "at": ["b", 0]
+          }
+        ],
+        "segments": [
+          {
+            "from": "A",
+            "to": "B",
+            "label": "{{a}} м"
+          },
+          {
+            "from": "B",
+            "to": "C"
+          },
+          {
+            "from": "C",
+            "to": "D"
+          },
+          {
+            "from": "D",
+            "to": "A",
+            "label": "{{b}} м"
+          },
+          {
+            "from": "A",
+            "to": "C",
+            "label": "?"
+          }
+        ],
+        "angles": [
+          {
+            "at": "A",
+            "from": "D",
+            "to": "B",
+            "right": true
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -772,7 +1221,90 @@
         }
       ],
       "answer": "b",
-      "tolerance": {}
+      "tolerance": {},
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "A",
+            "at": [0, 0]
+          },
+          {
+            "name": "B",
+            "at": ["((2 * a + 4) - (4)) / 2", "b"]
+          },
+          {
+            "name": "C",
+            "at": ["((2 * a + 4) + (4)) / 2", "b"]
+          },
+          {
+            "name": "D",
+            "at": ["2 * a + 4", 0]
+          },
+          {
+            "name": "H",
+            "at": ["a", 0],
+            "hidden": true
+          }
+        ],
+        "segments": [
+          {
+            "from": "A",
+            "to": "B",
+            "label": "{{c}}"
+          },
+          {
+            "from": "B",
+            "to": "C",
+            "label": "4"
+          },
+          {
+            "from": "C",
+            "to": "D"
+          },
+          {
+            "from": "D",
+            "to": "A",
+            "label": "2 · {{a}} + 4"
+          },
+          {
+            "from": "B",
+            "to": "H",
+            "label": "?",
+            "dash": true
+          }
+        ],
+        "parallel": [
+          {
+            "from": "A",
+            "to": "D"
+          },
+          {
+            "from": "B",
+            "to": "C"
+          }
+        ],
+        "ticks": [
+          {
+            "from": "A",
+            "to": "B",
+            "n": 1
+          },
+          {
+            "from": "C",
+            "to": "D",
+            "n": 1
+          }
+        ],
+        "angles": [
+          {
+            "at": "H",
+            "from": "D",
+            "to": "B",
+            "right": true
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -833,7 +1365,59 @@
         }
       ],
       "answer": "b",
-      "tolerance": {}
+      "tolerance": {},
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "M",
+            "at": [0, "a"]
+          },
+          {
+            "name": "H",
+            "at": [0, 0]
+          },
+          {
+            "name": "K",
+            "at": ["b", 0]
+          },
+          {
+            "name": "L",
+            "at": [-2, 0],
+            "hidden": true
+          }
+        ],
+        "segments": [
+          {
+            "from": "M",
+            "to": "H",
+            "label": "{{a}}"
+          },
+          {
+            "from": "M",
+            "to": "K",
+            "label": "{{c}}"
+          },
+          {
+            "from": "H",
+            "to": "K",
+            "label": "?"
+          }
+        ],
+        "lines": [
+          {
+            "through": ["L", "K"]
+          }
+        ],
+        "angles": [
+          {
+            "at": "H",
+            "from": "K",
+            "to": "M",
+            "right": true
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -896,7 +1480,64 @@
       ],
       "answer": "a * b / c",
       "tolerance": {},
-      "decimals": 2
+      "decimals": 2,
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "C",
+            "at": [0, 0]
+          },
+          {
+            "name": "A",
+            "at": ["b", 0]
+          },
+          {
+            "name": "B",
+            "at": [0, "a"]
+          },
+          {
+            "name": "H",
+            "at": ["a * a * b / c^2", "a * b * b / c^2"]
+          }
+        ],
+        "segments": [
+          {
+            "from": "C",
+            "to": "A",
+            "label": "{{b}}"
+          },
+          {
+            "from": "A",
+            "to": "B"
+          },
+          {
+            "from": "B",
+            "to": "C",
+            "label": "{{a}}"
+          },
+          {
+            "from": "C",
+            "to": "H",
+            "label": "?",
+            "dash": true
+          }
+        ],
+        "angles": [
+          {
+            "at": "C",
+            "from": "A",
+            "to": "B",
+            "right": true
+          },
+          {
+            "at": "H",
+            "from": "B",
+            "to": "C",
+            "right": true
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -984,7 +1625,70 @@
       ],
       "answer": "c / 2",
       "tolerance": {},
-      "decimals": 1
+      "decimals": 1,
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "C",
+            "at": [0, 0]
+          },
+          {
+            "name": "A",
+            "at": ["b", 0]
+          },
+          {
+            "name": "B",
+            "at": [0, "a"]
+          },
+          {
+            "name": "M",
+            "at": ["b / 2", "a / 2"]
+          }
+        ],
+        "segments": [
+          {
+            "from": "C",
+            "to": "A",
+            "label": "{{b}}"
+          },
+          {
+            "from": "A",
+            "to": "B"
+          },
+          {
+            "from": "B",
+            "to": "C",
+            "label": "{{a}}"
+          },
+          {
+            "from": "C",
+            "to": "M",
+            "label": "?",
+            "dash": true
+          }
+        ],
+        "angles": [
+          {
+            "at": "C",
+            "from": "A",
+            "to": "B",
+            "right": true
+          }
+        ],
+        "ticks": [
+          {
+            "from": "A",
+            "to": "M",
+            "n": 1
+          },
+          {
+            "from": "M",
+            "to": "B",
+            "n": 1
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -1027,7 +1731,74 @@
         }
       ],
       "answer": "2 * b",
-      "tolerance": {}
+      "tolerance": {},
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "A",
+            "at": ["-(2 * a) / 2", 0]
+          },
+          {
+            "name": "B",
+            "at": [0, "(2 * b) / 2"]
+          },
+          {
+            "name": "C",
+            "at": ["(2 * a) / 2", 0]
+          },
+          {
+            "name": "D",
+            "at": [0, "-(2 * b) / 2"]
+          },
+          {
+            "name": "O",
+            "at": [0, 0],
+            "hidden": true
+          }
+        ],
+        "segments": [
+          {
+            "from": "A",
+            "to": "B",
+            "label": "{{c}}"
+          },
+          {
+            "from": "B",
+            "to": "C"
+          },
+          {
+            "from": "C",
+            "to": "D"
+          },
+          {
+            "from": "D",
+            "to": "A"
+          },
+          {
+            "from": "A",
+            "to": "C",
+            "label": "2 · {{a}}",
+            "dash": true,
+            "at": 0.75
+          },
+          {
+            "from": "B",
+            "to": "D",
+            "label": "?",
+            "dash": true,
+            "at": 0.25
+          }
+        ],
+        "angles": [
+          {
+            "at": "O",
+            "from": "C",
+            "to": "B",
+            "right": true
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -1199,7 +1970,50 @@
       ],
       "answer": "c",
       "tolerance": {},
-      "unit": "км"
+      "unit": "км",
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "O",
+            "at": [0, 0]
+          },
+          {
+            "name": "N",
+            "at": [0, "a"]
+          },
+          {
+            "name": "K",
+            "at": ["b", "a"]
+          }
+        ],
+        "segments": [
+          {
+            "from": "O",
+            "to": "N",
+            "label": "{{a}} км"
+          },
+          {
+            "from": "N",
+            "to": "K",
+            "label": "{{b}} км"
+          },
+          {
+            "from": "O",
+            "to": "K",
+            "label": "?",
+            "dash": true
+          }
+        ],
+        "angles": [
+          {
+            "at": "N",
+            "from": "O",
+            "to": "K",
+            "right": true
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -1242,7 +2056,17 @@
         }
       ],
       "answer": "a + b + c",
-      "tolerance": {}
+      "tolerance": {},
+      "figure": {
+        "kind": "right_triangle",
+        "a": "a",
+        "b": "b",
+        "labels": {
+          "a": "{{a}}",
+          "c": "{{c}}"
+        },
+        "vertices": ["A", "B", "C"]
+      }
     },
     "texts": {
       "ru": {
@@ -1290,7 +2114,68 @@
       "constraints": [],
       "answer": "sqrt(min(p, q) * (p + q))",
       "tolerance": {},
-      "decimals": 2
+      "decimals": 2,
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "A",
+            "at": [0, 0]
+          },
+          {
+            "name": "B",
+            "at": ["p + q", 0]
+          },
+          {
+            "name": "H",
+            "at": ["p", 0]
+          },
+          {
+            "name": "C",
+            "at": ["p", "sqrt(p * q)"]
+          }
+        ],
+        "segments": [
+          {
+            "from": "A",
+            "to": "C",
+            "label": "?"
+          },
+          {
+            "from": "C",
+            "to": "B"
+          },
+          {
+            "from": "A",
+            "to": "H",
+            "label": "{{p}}"
+          },
+          {
+            "from": "H",
+            "to": "B",
+            "label": "{{q}}"
+          },
+          {
+            "from": "C",
+            "to": "H",
+            "dash": true
+          }
+        ],
+        "angles": [
+          {
+            "at": "C",
+            "from": "A",
+            "to": "B",
+            "right": true
+          },
+          {
+            "at": "H",
+            "from": "B",
+            "to": "C",
+            "right": true
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -1491,7 +2376,68 @@
         }
       ],
       "answer": "(a + b - c) / 2",
-      "tolerance": {}
+      "tolerance": {},
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "C",
+            "at": [0, 0]
+          },
+          {
+            "name": "A",
+            "at": ["b", 0]
+          },
+          {
+            "name": "B",
+            "at": [0, "a"]
+          },
+          {
+            "name": "O",
+            "at": ["(a + b - c) / 2", "(a + b - c) / 2"]
+          },
+          {
+            "name": "K",
+            "at": ["(a + b - c) / 2", 0],
+            "hidden": true
+          }
+        ],
+        "segments": [
+          {
+            "from": "C",
+            "to": "A",
+            "label": "{{b}}"
+          },
+          {
+            "from": "A",
+            "to": "B"
+          },
+          {
+            "from": "B",
+            "to": "C",
+            "label": "{{a}}"
+          },
+          {
+            "from": "O",
+            "to": "K",
+            "label": "?"
+          }
+        ],
+        "angles": [
+          {
+            "at": "C",
+            "from": "A",
+            "to": "B",
+            "right": true
+          }
+        ],
+        "circles": [
+          {
+            "at": "O",
+            "r": "(a + b - c) / 2"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -1633,7 +2579,55 @@
         }
       ],
       "answer": "b",
-      "tolerance": {}
+      "tolerance": {},
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "O",
+            "at": [0, 0]
+          },
+          {
+            "name": "P",
+            "at": ["c", 0]
+          },
+          {
+            "name": "K",
+            "at": ["a * a / c", "a * b / c"]
+          }
+        ],
+        "segments": [
+          {
+            "from": "O",
+            "to": "K",
+            "label": "{{a}}"
+          },
+          {
+            "from": "O",
+            "to": "P",
+            "label": "{{c}}"
+          },
+          {
+            "from": "P",
+            "to": "K",
+            "label": "?"
+          }
+        ],
+        "angles": [
+          {
+            "at": "K",
+            "from": "O",
+            "to": "P",
+            "right": true
+          }
+        ],
+        "circles": [
+          {
+            "at": "O",
+            "r": "a"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {

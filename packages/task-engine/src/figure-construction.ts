@@ -22,7 +22,16 @@ export const constructionSchema = z.object({
     .min(1)
     .max(10),
   segments: z
-    .array(z.object({ from: ref, to: ref, label: label.optional(), dash: z.boolean().optional() }))
+    .array(
+      z.object({
+        from: ref,
+        to: ref,
+        label: label.optional(),
+        dash: z.boolean().optional(),
+        /** Where the label sits along the segment, from `from` (0) to `to` (1): crossing diagonals. */
+        at: z.number().min(0.1).max(0.9).optional(),
+      }),
+    )
     .max(8)
     .default([]),
   /** A ray from a point through another, drawn a little past the figure. */
@@ -119,9 +128,9 @@ export function constructionPrims(
     return l < size * 0.02 ? add(p, [d * 0.7, d * 0.7]) : add(p, mul(v, d / l));
   };
   /** Left of the direction a → b, at the middle. */
-  const beside = (a: Pt, b: Pt, d: number): Pt => {
+  const beside = (a: Pt, b: Pt, d: number, t = 0.5): Pt => {
     const u = unit(sub(b, a));
-    return add(mul(add(a, b), 0.5), [-u[1] * d, u[0] * d]);
+    return add(add(a, mul(sub(b, a), t)), [-u[1] * d, u[0] * d]);
   };
 
   const out: Prim[] = rings.map(({ c, r }): Prim => ({ t: 'circle', c, r, tone: 'ink' }));
@@ -148,8 +157,9 @@ export function constructionPrims(
     if (s.label) {
       // On the outer side of the segment, away from the centre of the figure. Points on one line
       // (a tie) get the label below, while their names go above.
-      const left = beside(a, b, g);
-      const right = beside(b, a, g);
+      const t = s.at ?? 0.5;
+      const left = beside(a, b, g, t);
+      const right = beside(b, a, g, 1 - t);
       const below = left[1] < right[1] ? left : right;
       const dl = Math.hypot(...sub(left, centre));
       const dr = Math.hypot(...sub(right, centre));

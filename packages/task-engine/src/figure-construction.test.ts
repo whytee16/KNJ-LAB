@@ -63,6 +63,25 @@ describe('plane constructions', () => {
     expect(count(ps, 'poly')).toBe(2);
   });
 
+  it('a label can sit off the middle, so crossing diagonals keep their labels apart', () => {
+    const ps = scene({
+      points: [
+        { name: 'A', at: [-4, 0] },
+        { name: 'C', at: [4, 0] },
+        { name: 'B', at: [0, 3] },
+        { name: 'D', at: [0, -3] },
+      ],
+      segments: [
+        { from: 'A', to: 'C', label: '8', at: 0.75 },
+        { from: 'B', to: 'D', label: '6', at: 0.25 },
+      ],
+    });
+    const at = (s: string) =>
+      (ps.find((p) => p.t === 'text' && p.s === s) as { at: [number, number] }).at;
+    expect(at('8')[0]).toBeGreaterThan(1.5);
+    expect(at('6')[1]).toBeGreaterThan(1);
+  });
+
   it('unknown or coinciding points fail', () => {
     const pts = [
       { name: 'A', at: [0, 0] },

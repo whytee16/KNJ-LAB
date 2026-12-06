@@ -205,10 +205,12 @@ def tri3(names, a, b, c, dx=0, dy=0, flip=False):
     return [(A, shift(0, dx), shift(0, dy)), (B, shift(c, dx), shift(0, dy)), (C, shift(x, dx), shift(y, dy))]
 
 
-def seg(a, b, label=None, dash=False):
+def seg(a, b, label=None, dash=False, at=None):
+    """Segment ab; `at` moves its label along it (0..1 from a), e.g. on crossing diagonals."""
     d = {"from": a, "to": b}
     if label: d["label"] = label
     if dash: d["dash"] = True
+    if at is not None: d["at"] = at
     return d
 
 
@@ -260,3 +262,13 @@ def pgram(a, b, u, names='ABCD', extra=()):
 def trap4(a, t, h, extra=()):
     """Isosceles trapezoid ABCD: AD = a on the x-axis from (0, 0), BC = t at the height h."""
     return [('A', 0, 0), ('B', f'(({a}) - ({t})) / 2', h), ('C', f'(({a}) + ({t})) / 2', h), ('D', a, 0)] + list(extra)
+
+
+def rect4(w, h, extra=()):
+    """Rectangle ABCD: A = (0, 0), B = (0, h), C = (w, h), D = (w, 0)."""
+    return [('A', 0, 0), ('B', 0, h), ('C', w, h), ('D', w, 0)] + list(extra)
+
+
+def rhomb(d, e, extra=()):
+    """Rhombus by its diagonals: AC = e (horizontal), BD = d (vertical), O the hidden centre."""
+    return [('A', f'-({e}) / 2', 0), ('B', 0, f'({d}) / 2'), ('C', f'({e}) / 2', 0), ('D', 0, f'-({d}) / 2'), ('O', 0, 0, True)] + list(extra)

@@ -1,4 +1,5 @@
 from lib import *
+from lib import _e
 E, M, S, H = 'easy', 'medium', 'sufficient', 'hard'
 
 
@@ -7,7 +8,7 @@ def tri(a, b, c, la=None, lb=None, lc=None, v=('A', 'B', 'C')):
     return {"kind": "triangle", "a": a, "b": b, "c": c, "labels": labels, "vertices": list(v)}
 
 
-ABC = [C('a', [4, 5, 6]), C('b', [6, 7, 8]), C('c', [7, 9, 10]), C('k', [2, 3])]
+ABC = [C('a', [4, 5, 6]), C('b', [6, 7, 8]), C('c', [7, 8, 9]), C('k', [2, 3])]
 
 T = []
 T += [
@@ -58,7 +59,7 @@ T += [
  num(S, 'В треугольнике $ABC$ $DE \\parallel AC$, площадь $DBE$ равна {{s}}, $BD : DA = 1 : {{k}}$. Найдите площадь $ABC$.', 's * (k + 1)^2', '', 'Коэффициент $k + 1$.', [C('s', [2, 3, 5]), C('k', [1, 2])]),
  num(S, 'Две хорды пересекаются: одна делится на отрезки {{a}} и {{b}}, другая на отрезки {{c}} и $x$. Найдите $x$.', 'a * b / c', '', 'Подобие треугольников: $ab = cx$.', [C('a', [2, 3, 4]), C('b', [6, 8]), C('c', [3, 4])], decimals=2),
  ch(S, 'Периметры подобных треугольников относятся как 2 : 3. Как относятся радиусы вписанных окружностей?', ['2 : 3', '4 : 9', '1 : 1', '8 : 27'], 0, 'Все линейные размеры — как $k$.'),
- num(S, 'Из точки вне окружности проведены касательная {{t}} и секущая с внешней частью {{p}}. Найдите всю секущую.', 't^2 / p', '', '$t^2 = p \\cdot q$.', [C('t', [4, 6, 8]), C('p', [2, 4])]),
+ num(S, 'Из точки вне окружности проведены касательная {{t}} и секущая с внешней частью {{p}}. Найдите всю секущую.', 't^2 / p', '', '$t^2 = p \\cdot q$.', [C('t', [6, 8, 10]), C('p', [2, 4])]),
  formula(S, 'Запишите высоту к гипотенузе через отрезки гипотенузы $p$ и $q$.', 'sqrt(p * q)', ['p', 'q'], 'Среднее пропорциональное.', rng=(1, 9)),
 ]
 T += [
@@ -78,6 +79,74 @@ T += [
  num(H, 'Две секущие из точки: внешняя часть первой {{p}}, вся {{q}}; внешняя часть второй {{r}}. Найдите всю вторую.', 'p * q / r', '', '$p \\cdot q = r \\cdot x$.', [C('p', [2, 3, 4]), C('q', [9, 12]), C('r', [3, 6])], decimals=2),
  formula(H, 'Запишите сторону квадрата, вписанного в прямоугольный треугольник с катетами $a$ и $b$ (вершина в прямом угле).', 'a * b / (a + b)', ['a', 'b'], 'Подобие.', rng=(1, 9)),
 ]
+# Stage Р3: figures by template index (0-based).
+S1 = ['A₁', 'B₁', 'C₁']
+
+
+def pair(a, b, c, k, lab, lab1, names=S1):
+    """Triangle ABC (BC = a, AC = b, AB = c) and the similar one scaled by k to its right; equal angles marked."""
+    t1 = tri3('ABC', a, b, c)
+    t2 = tri3(names, f'{_e(k)} * {_e(a)}', f'{_e(k)} * {_e(b)}', f'{_e(k)} * {_e(c)}', dx=f'1.4 * {_e(c)} + 1')
+    A1, B1, C1 = names
+    return cons(t1 + t2, segments=poly('A', 'B', 'C', labels=lab) + poly(A1, B1, C1, labels=lab1),
+                angles=[ang('A', 'B', 'C'), ang('B', 'C', 'A', arcs=2), ang(A1, B1, C1), ang(B1, C1, A1, arcs=2)])
+
+
+def on(p, q, f):
+    """Point dividing pq at the fraction f from p (coordinates as expressions)."""
+    (x1, y1), (x2, y2) = p, q
+    return f'{_e(x1)} + ({_e(x2)} - {_e(x1)}) * {_e(f)}', f'{_e(y1)} + ({_e(y2)} - {_e(y1)}) * {_e(f)}'
+
+
+def shadow(hh, hs, ht, H, lh, ls, lt, lH):
+    """A pole of the height hh with the shadow hs, and an object of the height H with the shadow ht."""
+    return cons([('P', 0, 0, True), ('Q', 0, hh, True), ('S', hs, 0, True), ('T', f'{_e(hs)} + 3', 0, True), ('U', f'{_e(hs)} + 3', H, True),
+                 ('V', f'{_e(hs)} + 3 + {_e(ht)}', 0, True)],
+                segments=[seg('P', 'Q', lh), seg('P', 'S', ls), seg('Q', 'S', dash=True), seg('T', 'U', lH), seg('T', 'V', lt), seg('U', 'V', dash=True)],
+                angles=[ang('P', 'S', 'Q', right=True), ang('T', 'V', 'U', right=True)])
+
+
+TB = [('A', 0, 0), ('C', 6, 0), ('B', 2, 5)]
+B5, A5, C5 = (2, 5), (0, 0), (6, 0)
+R43, D43 = '(t^2 / p - p) / 2', '(t^2 / p + p) / 2'
+c31 = tri3('ABC', 'a', 'b', 'c')
+D31 = on(('c', 0), (c31[2][1], c31[2][2]), 'c / (b + c)')
+s49 = 'a * b / (a + b)'
+
+figs(T, {
+ 0: pair('a', 'b', 'c', 'k', {('A', 'B'): '{{c}}'}, {('A₁', 'B₁'): '?'}),
+ 1: pair('1.2 * c', '0.9 * c', 'c', 'k', {('A', 'B'): '{{c}}'}, {('A₁', 'B₁'): '{{d}}'}),
+ 15: cons(TB + [('M', *on(B5, A5, 'p / (p + q)')), ('N', *on(B5, C5, 'p / (p + q)'))],
+          segments=[seg('B', 'M', '{{p}}'), seg('M', 'A', '{{q}}'), seg('A', 'C', '{{c}}'), seg('B', 'C'), seg('M', 'N', '?')],
+          parallel=[{"from": 'M', "to": 'N'}, {"from": 'A', "to": 'C'}]),
+ 18: shadow('h', 's', 't', 'h * t / s', '{{h}} м', '{{s}} м', '{{t}} м', '?'),
+ 19: cons(TB + [('M', 1, 2.5), ('N', 4, 2.5)], segments=poly('A', 'B', 'C') + [seg('M', 'N')],
+          ticks=[tick('A', 'M'), tick('M', 'B'), tick('B', 'N', 2), tick('N', 'C', 2)]),
+ 26: pair('b', '0.8 * (a + b)', 'a', 'd / a', {('A', 'B'): '{{a}}', ('B', 'C'): '{{b}}'}, {('D', 'E'): '{{d}}', ('E', 'F'): '?'}, names=['D', 'E', 'F']),
+ 30: cons([('A', 0, 0), ('B', 'p + q', 0), ('H', 'p', 0), ('C', 'p', 'sqrt(p * q)')],
+          segments=[seg('A', 'C'), seg('C', 'B', '?'), seg('A', 'H', '{{p}}'), seg('H', 'B', '{{q}}'), seg('C', 'H', dash=True)],
+          angles=[ang('C', 'A', 'B', right=True), ang('H', 'B', 'C', right=True)]),
+ 31: cons(c31 + [('D', *D31)], segments=poly('A', 'B', 'C', labels={('A', 'B'): '{{c}}', ('A', 'C'): '{{b}}'}) + [seg('A', 'D', dash=True), seg('B', 'D', '?')],
+          angles=[ang('A', 'B', 'D'), ang('A', 'D', 'C')]),
+ 32: cons(trap4('a', 't', '0.6 * a', [('O', 'a / 2', '0.6 * a * a / (a + t)')]), segments=poly('A', 'B', 'C', 'D', labels={('A', 'D'): '{{a}}', ('B', 'C'): '{{t}}'}) + [seg('A', 'C'), seg('B', 'D')],
+          parallel=[{"from": 'A', "to": 'D'}, {"from": 'B', "to": 'C'}]),
+ 40: cons(TB + [('D', *on(B5, A5, '1 / (k + 1)')), ('E', *on(B5, C5, '1 / (k + 1)'))], segments=poly('A', 'B', 'C') + [seg('D', 'E')],
+          parallel=[{"from": 'D', "to": 'E'}, {"from": 'A', "to": 'C'}]),
+ 43: cons([('O', 0, 0, True), ('S', D43, 0), ('N', R43, 0, True), ('F', f'-{_e(R43)}', 0, True), ('K', f'{_e(R43)}^2 / {_e(D43)}', f'{_e(R43)} * t / {_e(D43)}')],
+          segments=[seg('S', 'N', '{{p}}'), seg('S', 'F', '?'), seg('S', 'K', '{{t}}'), seg('O', 'K', dash=True)],
+          angles=[ang('K', 'O', 'S', right=True)], circles=[{"at": 'O', "r": R43}]),
+ 45: cons(TB + [('M', 4 / 3, 10 / 3), ('N', 10 / 3, 10 / 3), ('K', 2 / 3, 5 / 3), ('L', 14 / 3, 5 / 3)], segments=poly('A', 'B', 'C') + [seg('M', 'N'), seg('K', 'L')],
+          ticks=[tick('B', 'M'), tick('M', 'K'), tick('K', 'A')], parallel=[{"from": 'M', "to": 'N'}, {"from": 'A', "to": 'C'}]),
+ 47: cons(trap4('a', 't', '0.6 * a', [('K', '(a - t) * a / (2 * (a + t))', '0.6 * a * a / (a + t)'), ('L', 'a - (a - t) * a / (2 * (a + t))', '0.6 * a * a / (a + t)')]),
+          segments=poly('A', 'B', 'C', 'D', labels={('A', 'D'): '{{a}}', ('B', 'C'): '{{t}}'}) + [seg('A', 'C', dash=True), seg('B', 'D', dash=True), seg('K', 'L', '?')],
+          parallel=[{"from": 'A', "to": 'D'}, {"from": 'B', "to": 'C'}]),
+ 48: shadow('h', 's', 't', 'h * t / s', '{{h}} м', '{{s}} м', '{{t}} м', '?'),
+ 49: cons([('C', 0, 0), ('A', 'b', 0), ('B', 0, 'a'), ('K', s49, 0, True), ('M', s49, s49, True), ('L', 0, s49, True)],
+          segments=poly('C', 'A', 'B', labels={('C', 'A'): '{{b}}', ('C', 'B'): '{{a}}'}) + [seg('K', 'M', '?'), seg('M', 'L')], angles=[ang('C', 'A', 'B', right=True)]),
+ 55: cons([('A', 0, 0), ('B', 8, 0), ('C', 3, 5), ('M', 5.5, 2.5), ('N', 1.5, 2.5), ('O', 11 / 3, 5 / 3)],
+          segments=poly('A', 'B', 'C') + [seg('A', 'M', '{{m}}', at=0.85), seg('A', 'O', '?'), seg('B', 'N')],
+          ticks=[tick('B', 'M'), tick('M', 'C'), tick('C', 'N', 2), tick('N', 'A', 2)]),
+})
 topic = {"slug": "similar-triangles", "subject": "geometry", "locale": "ru",
  "title": "Подобие треугольников",
  "summary": "Подобные треугольники, коэффициент подобия, признаки подобия, отношение периметров и площадей, пропорциональные отрезки в прямоугольном треугольнике и окружности.",

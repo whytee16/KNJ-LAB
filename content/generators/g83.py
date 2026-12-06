@@ -82,6 +82,57 @@ T += [
  num(H, 'Найдите диагональ прямоугольного параллелепипеда с рёбрами {{a}}, {{b}}, {{d}} (до сотых).', 'sqrt(a^2 + b^2 + d^2)', '', '$d^2 = a^2 + b^2 + c^2$.', [C('a', [1, 2, 3]), C('b', [2, 4]), C('d', [2, 6])], decimals=2),
  formula(H, 'Запишите радиус вписанной окружности прямоугольного треугольника через катеты $a$, $b$ и гипотенузу $c$.', '(a + b - c) / 2', ['a', 'b', 'c'], 'Формула.', rng=(1, 9)),
 ]
+# Stage Р3: figures by template index (0-based).
+Q4 = poly('A', 'B', 'C', 'D')
+RA = ang('A', 'D', 'B', right=True)
+# Right triangle with legs CB = a (vertical), CA = b (horizontal); H the foot of the altitude from C.
+LEGS = [('C', 0, 0), ('A', 'b', 0), ('B', 0, 'a')]
+RC = ang('C', 'A', 'B', right=True)
+
+
+def legs(extra=(), segs=(), la='{{a}}', lb='{{b}}', lc=None, **kw):
+    return cons(LEGS + list(extra), segments=poly('C', 'A', 'B', labels={('C', 'B'): la, ('C', 'A'): lb, ('A', 'B'): lc}) + list(segs), **kw)
+
+
+def box(la, lb, ld, extra=(), segs=()):
+    return cons(rect4('b', 'a', extra), segments=poly('A', 'B', 'C', 'D', labels={('A', 'B'): la, ('A', 'D'): lb}) + [seg('A', 'C', ld)] + list(segs), angles=[RA])
+
+
+figs(T, {
+ 2: cons(rect4('a', 'a'), segments=poly('A', 'B', 'C', 'D', labels={('A', 'B'): '{{a}}'}) + [seg('A', 'C', '?')],
+         angles=[RA], ticks=[tick('A', 'B'), tick('B', 'C'), tick('C', 'D'), tick('D', 'A')]),
+ 3: box('{{a}}', '{{b}}', '?'),
+ 11: rt(la='{{a}} м', lb='?', lc='{{c}} м'),
+ 14: cons(rhomb('d', 'e'), segments=poly('A', 'B', 'C', 'D', labels={('A', 'B'): '?'}) + [seg('A', 'C', '{{e}}', dash=True, at=0.75), seg('B', 'D', '{{d}}', dash=True, at=0.25)],
+          angles=[ang('O', 'C', 'B', right=True)]),
+ 15: cons([('A', 0, 0), ('C', '2 * a', 0), ('B', 'a', 'b'), ('H', 'a', 0, True)],
+          segments=poly('A', 'B', 'C', labels={('A', 'B'): '{{c}}', ('A', 'C'): '2 · {{a}}'}) + [seg('B', 'H', '?', dash=True)],
+          ticks=[tick('A', 'B'), tick('B', 'C')], angles=[ang('H', 'C', 'B', right=True)]),
+ 16: cons(tri3('ABC', 'a', 'a', 'a') + [('H', 'a / 2', 0, True)], segments=poly('A', 'B', 'C', labels={('A', 'B'): '{{a}}'}) + [seg('C', 'H', '?', dash=True)],
+          ticks=[tick('A', 'B'), tick('B', 'C'), tick('C', 'A')], angles=[ang('H', 'B', 'C', right=True)]),
+ 17: box('{{a}}', None, '{{c}}'),
+ 25: box('{{a}} м', '{{b}} м', '?'),
+ 26: cons(trap4('2 * a + 4', 4, 'b', [('H', 'a', 0, True)]),
+          segments=poly('A', 'B', 'C', 'D', labels={('A', 'D'): '2 · {{a}} + 4', ('B', 'C'): '4', ('A', 'B'): '{{c}}'}) + [seg('B', 'H', '?', dash=True)],
+          parallel=[{"from": 'A', "to": 'D'}, {"from": 'B', "to": 'C'}], ticks=[tick('A', 'B'), tick('C', 'D')], angles=[ang('H', 'D', 'B', right=True)]),
+ 28: cons([('M', 0, 'a'), ('H', 0, 0), ('K', 'b', 0), ('L', -2, 0, True)],
+          segments=[seg('M', 'H', '{{a}}'), seg('M', 'K', '{{c}}'), seg('H', 'K', '?')], lines=[{"through": ['L', 'K']}],
+          angles=[ang('H', 'K', 'M', right=True)]),
+ 30: legs([('H', 'a * a * b / c^2', 'a * b * b / c^2')], [seg('C', 'H', '?', dash=True)], angles=[RC, ang('H', 'B', 'C', right=True)]),
+ 32: legs([('M', 'b / 2', 'a / 2')], [seg('C', 'M', '?', dash=True)], angles=[RC], ticks=[tick('A', 'M'), tick('M', 'B')]),
+ 33: cons(rhomb('2 * b', '2 * a'), segments=poly('A', 'B', 'C', 'D', labels={('A', 'B'): '{{c}}'}) + [seg('A', 'C', '2 · {{a}}', dash=True, at=0.75), seg('B', 'D', '?', dash=True, at=0.25)],
+          angles=[ang('O', 'C', 'B', right=True)]),
+ 40: cons([('O', 0, 0), ('N', 0, 'a'), ('K', 'b', 'a')], segments=[seg('O', 'N', '{{a}} км'), seg('N', 'K', '{{b}} км'), seg('O', 'K', '?', dash=True)],
+          angles=[ang('N', 'O', 'K', right=True)]),
+ 41: rt(la='{{a}}', lc='{{c}}'),
+ 43: cons([('A', 0, 0), ('B', 'p + q', 0), ('H', 'p', 0), ('C', 'p', 'sqrt(p * q)')],
+          segments=[seg('A', 'C', '?'), seg('C', 'B'), seg('A', 'H', '{{p}}'), seg('H', 'B', '{{q}}'), seg('C', 'H', dash=True)],
+          angles=[ang('C', 'A', 'B', right=True), ang('H', 'B', 'C', right=True)]),
+ 49: legs([('O', '(a + b - c) / 2', '(a + b - c) / 2'), ('K', '(a + b - c) / 2', 0, True)], [seg('O', 'K', '?')],
+          angles=[RC], circles=[{"at": 'O', "r": '(a + b - c) / 2'}]),
+ 55: cons([('O', 0, 0), ('P', 'c', 0), ('K', 'a * a / c', 'a * b / c')], segments=[seg('O', 'K', '{{a}}'), seg('O', 'P', '{{c}}'), seg('P', 'K', '?')],
+          angles=[ang('K', 'O', 'P', right=True)], circles=[{"at": 'O', "r": 'a'}]),
+})
 topic = {"slug": "pythagorean-theorem", "subject": "geometry", "locale": "ru",
  "title": "Теорема Пифагора",
  "summary": "Теорема Пифагора и обратная к ней, пифагоровы тройки, вычисления в прямоугольниках, ромбах, равнобедренных треугольниках и трапециях.",

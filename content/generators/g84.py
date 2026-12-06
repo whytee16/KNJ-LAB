@@ -1,4 +1,5 @@
 from lib import *
+from lib import _e
 E, M, S, H = 'easy', 'medium', 'sufficient', 'hard'
 
 
@@ -86,6 +87,67 @@ T += [
  num(H, 'В прямоугольном треугольнике высота к гипотенузе делит её на отрезки {{p}} и {{q}}. Найдите площадь.', '(p + q) * sqrt(p * q) / 2', '', '$h = \\sqrt{pq}$.', [C('p', [1, 2, 4]), C('q', [4, 8, 9])], cons=['sqrt(p * q) == floor(sqrt(p * q))']),
  formula(H, 'Запишите площадь треугольника через полупериметр $p$ и радиус вписанной окружности $r$.', 'p * r', ['p', 'r'], '$S = pr$.', rng=(1, 9)),
 ]
+# Stage Р3: figures by template index (0-based).
+Q4 = poly('A', 'B', 'C', 'D')
+RA = ang('A', 'D', 'B', right=True)
+PAR = [{"from": 'A', "to": 'D'}, {"from": 'B', "to": 'C'}]
+SIDES4 = [tick('A', 'B'), tick('B', 'C'), tick('C', 'D'), tick('D', 'A')]
+
+
+def base_h(a, h, la, lh, extra=(), segs=(), **kw):
+    """Triangle ABC with the base AC = a and the height BH = h."""
+    pts = [('A', 0, 0), ('C', a, 0), ('B', f'0.35 * {_e(a)}', h), ('H', f'0.35 * {_e(a)}', 0, True)] + list(extra)
+    return cons(pts, segments=poly('A', 'B', 'C', labels={('A', 'C'): la}) + [seg('B', 'H', lh, dash=True)] + list(segs),
+                angles=[ang('H', 'C', 'B', right=True)], **kw)
+
+
+def rlegs(la, lb, extra=(), segs=(), **kw):
+    """Right triangle: C = (0, 0), CA = b along x, CB = a up."""
+    return cons([('C', 0, 0), ('A', 'b', 0), ('B', 0, 'a')] + list(extra),
+                segments=poly('C', 'A', 'B', labels={('C', 'B'): la, ('C', 'A'): lb}) + list(segs), angles=[ang('C', 'A', 'B', right=True)], **kw)
+
+
+def diag4(pts, ld, le, extra_segs=()):
+    """Quadrilateral ABCD with the diagonals AC (label le) and BD (label ld) crossing at a right angle in O."""
+    return cons(pts, segments=Q4 + [seg('A', 'C', le, dash=True, at=0.75), seg('B', 'D', ld, dash=True, at=0.25)] + list(extra_segs),
+                angles=[ang('O', 'C', 'B', right=True)])
+
+
+figs(T, {
+ 0: cons(rect4('b', 'a'), segments=poly('A', 'B', 'C', 'D', labels={('A', 'B'): '{{a}}', ('A', 'D'): '{{b}}'}), angles=[RA]),
+ 1: cons(rect4('a', 'a'), segments=poly('A', 'B', 'C', 'D', labels={('A', 'D'): '{{a}}'}), angles=[RA], ticks=SIDES4),
+ 3: base_h('a', 'h', '{{a}}', '{{h}}'),
+ 4: rlegs('{{a}}', '{{b}}'),
+ 12: diag4(rhomb('d', 'e'), '{{d}}', '{{e}}'),
+ 17: cons(pgram('a', 'b', 30), segments=poly('A', 'B', 'C', 'D', labels={('A', 'D'): '{{a}}', ('A', 'B'): '{{b}}'}), angles=[ang('A', 'D', 'B', '30°')]),
+ 18: cons(trap4('a', 't', 'h', [('H', '(a - t) / 2', 0, True)]),
+          segments=poly('A', 'B', 'C', 'D', labels={('A', 'D'): '{{a}}', ('B', 'C'): '{{t}}'}) + [seg('B', 'H', '?', dash=True)],
+          parallel=PAR, angles=[ang('H', 'D', 'B', right=True)]),
+ 26: rlegs('{{a}}', '?'),
+ 28: cons(pgram('a', 'a', 30), segments=poly('A', 'B', 'C', 'D', labels={('A', 'D'): '{{a}}'}), ticks=SIDES4, angles=[ang('A', 'D', 'B', '30°')]),
+ 30: cons(tri3('ABC', 'a', 'a', 'a'), segments=poly('A', 'B', 'C', labels={('A', 'B'): '{{a}}'}), ticks=[tick('A', 'B'), tick('B', 'C'), tick('C', 'A')]),
+ 31: cons([('A', 0, 0), ('C', 'b', 0), ('B', 'b / 2', 'sqrt(c^2 - b^2 / 4)')], segments=poly('A', 'B', 'C', labels={('A', 'B'): '{{c}}', ('A', 'C'): '{{b}}'}),
+          ticks=[tick('A', 'B'), tick('B', 'C')]),
+ 32: cons(trap4('a', 't', 'sqrt(25 - (a - t)^2 / 4)'), segments=poly('A', 'B', 'C', 'D', labels={('A', 'D'): '{{a}}', ('B', 'C'): '{{t}}', ('A', 'B'): '{{c}}'}),
+          parallel=PAR, ticks=[tick('A', 'B'), tick('C', 'D')]),
+ 33: diag4(rhomb('2 * s / d', 'd'), None, '{{d}}', [seg('A', 'B', '?')]),
+ 34: cons([('A', 0, 0), ('C', 8, 0), ('B', 3, 5), ('M', 1.5, 2.5), ('N', 5.5, 2.5)], segments=poly('A', 'B', 'C') + [seg('M', 'N')],
+          ticks=[tick('A', 'M'), tick('M', 'B'), tick('B', 'N', 2), tick('N', 'C', 2)]),
+ 40: cons([('A', 0, 0), ('C', '2 * (k + 1)', 0), ('B', 'k + 1.5', 5), ('D', 2, 0)], segments=poly('A', 'B', 'C') + [seg('B', 'D')]),
+ 45: cons(trap4(6, 2, 3.5, [('O', 3, 2.625)]), segments=Q4 + [seg('A', 'C'), seg('B', 'D')], parallel=PAR),
+ 46: cons(tri3('ABC', 'a', 'b', 'c'), segments=poly('A', 'B', 'C', labels={('B', 'C'): '{{a}}', ('A', 'C'): '{{b}}', ('A', 'B'): '{{c}}'})),
+ 47: diag4([('A', '-e * 0.4', 0), ('B', 0, 'd * 0.65'), ('C', 'e * 0.6', 0), ('D', 0, 'd * -0.35'), ('O', 0, 0, True)], '{{d}}', '{{e}}'),
+ 48: cons(pgram(7, 4, 60, extra=[('K', 1, 1.732), ('L', 5.5, 3.464), ('M', 8, 1.732), ('N', 3.5, 0)]),
+          segments=Q4 + poly('K', 'L', 'M', 'N', dash=True), ticks=[tick('A', 'K'), tick('K', 'B'), tick('B', 'L', 2), tick('L', 'C', 2)]),
+ 49: cons([('A', 0, 0), ('B', 8, 0), ('C', 3, 5), ('K', 5.5, 2.5), ('L', 1.5, 2.5), ('M', 4, 0), ('O', 11 / 3, 5 / 3)],
+          segments=poly('A', 'B', 'C') + [seg('A', 'K', dash=True), seg('B', 'L', dash=True), seg('C', 'M', dash=True)],
+          ticks=[tick('A', 'M'), tick('M', 'B'), tick('B', 'K', 2), tick('K', 'C', 2), tick('C', 'L', 3), tick('L', 'A', 3)]),
+ 56: cons([('O', 0, 0, True), ('A', 'r', 0), ('B', 0, 'r'), ('C', '-r', 0), ('D', 0, '-r'), ('P', 0, 0)],
+          segments=Q4 + [seg('P', 'A', '{{r}}')], circles=[{"at": 'P', "r": 'r'}]),
+ 58: cons([('A', 0, 0), ('B', 'p + q', 0), ('H', 'p', 0), ('C', 'p', 'sqrt(p * q)')],
+          segments=[seg('A', 'C'), seg('C', 'B'), seg('A', 'H', '{{p}}'), seg('H', 'B', '{{q}}'), seg('C', 'H', dash=True)],
+          angles=[ang('C', 'A', 'B', right=True), ang('H', 'B', 'C', right=True)]),
+})
 topic = {"slug": "polygon-areas", "subject": "geometry", "locale": "ru",
  "title": "Площади многоугольников",
  "summary": "Площадь прямоугольника, параллелограмма, треугольника, ромба и трапеции; свойства площадей, равновеликие фигуры, формула Герона.",
