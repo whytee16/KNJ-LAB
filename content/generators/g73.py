@@ -79,6 +79,58 @@ T += [
  num(H, 'В равнобедренном треугольнике угол между высотой к боковой стороне и основанием {{u}}°. Найдите угол при вершине.', '2 * u', '°', 'Угол при основании $90° - {{u}}°$, угол при вершине $180° - 2(90° - {{u}}°) = 2 \\cdot {{u}}°$.', [C('u', [20, 25, 35])]),
  formula(H, 'Запишите угол между биссектрисами углов при основании через угол при вершине $x$.', '90 + x / 2', ['x'], 'Формула $90° + x/2$.', rng=(1, 179)),
 ]
+
+# Stage Р3: figures by template index (0-based).
+def isob(base, extra=(), R=3):
+    """Isosceles triangle ABC with the base AC on the x-axis and the base angle `base` (degrees)."""
+    return [('A', -R, 0), ('C', R, 0), ('B', 0, f'{R} * tan(({base}) * pi / 180)')] + list(extra)
+
+
+def sides(s='s', q='q'):
+    """Isosceles triangle by its lateral side s and base q (AB = BC = s, AC = q)."""
+    return [('A', 0, 0), ('C', q, 0), ('B', f'{q} / 2', f'sqrt({s}^2 - ({q})^2 / 4)')]
+
+
+LEGS = [tick('A', 'B'), tick('B', 'C')]
+TRI = poly('A', 'B', 'C')
+apex = lambda u: f'(180 - ({u})) / 2'
+
+
+def bis_a(u):
+    """D on BC with AD the bisector of the base angle A (apex angle u, R = 3)."""
+    b = apex(u)
+    L = f'(1 / cos(({b}) * pi / 180))'
+    t = f'({L} / ({L} + 2))'
+    return ('D', f'3 * {t}', f'3 * tan(({b}) * pi / 180) * (1 - {t})')
+
+
+figs(T, {
+ 2: cons(isob('u'), segments=TRI, ticks=LEGS, angles=[ang('A', 'C', 'B', '{{u}}°'), ang('C', 'B', 'A', '?')]),
+ 4: cons(sides() + [('M', 'q / 2', 0)], segments=[seg('A', 'B'), seg('B', 'C'), seg('A', 'M', '?'), seg('M', 'C'), seg('B', 'M')], ticks=LEGS),
+ 11: cons(isob(apex('u'), [('H', 0, 0)]), segments=TRI + [seg('B', 'H')], ticks=LEGS,
+          angles=[ang('B', 'A', 'H', '?'), ang('H', 'C', 'B', right=True)]),
+ 14: cons(isob(60), segments=poly('A', 'B', 'C', labels={('A', 'B'): '{{a}}'}), ticks=LEGS + [tick('A', 'C')]),
+ 15: cons(sides('a', 'q'), segments=poly('A', 'B', 'C', labels={('A', 'C'): '{{q}}', ('A', 'B'): '?'}), ticks=LEGS),
+ 16: cons(sides(), segments=poly('A', 'B', 'C', labels={('A', 'C'): '?', ('A', 'B'): '{{s}}'}), ticks=LEGS),
+ 17: cons(isob(apex('u')), segments=TRI, ticks=LEGS, angles=[ang('B', 'A', 'C', '{{u}}°'), ang('A', 'C', 'B', '?')]),
+ 18: cons(isob('u'), segments=TRI, ticks=LEGS, angles=[ang('A', 'C', 'B', '{{u}}°'), ang('B', 'A', 'C', '?')]),
+ 26: cons(isob(53.13, [('M', 0, 0)]), segments=TRI + [seg('B', 'M', '{{m}}')], ticks=LEGS + [tick('A', 'M', 2), tick('M', 'C', 2)]),
+ 28: cons(isob('u / 2', [('E', '1.8', '4.8 * tan((u / 2) * pi / 180)')]), segments=TRI + [seg('B', 'E', dash=True)], ticks=LEGS,
+          angles=[ang('B', 'C', 'E', '{{u}}°'), ang('A', 'C', 'B', '?')]),
+ 30: cons(isob(apex('u')), segments=TRI, ticks=LEGS, angles=[ang('B', 'A', 'C', '{{u}}°'), ang('A', 'C', 'B', '?')]),
+ 33: cons(isob(apex('2 * u'), [('D', 0, 0)]), segments=TRI + [seg('B', 'D')], ticks=LEGS,
+          angles=[ang('B', 'A', 'D', '{{u}}°'), ang('D', 'B', 'C', '?')]),
+ 34: cons(isob(apex('u'), [bis_a('u')]), segments=TRI + [seg('A', 'D')], ticks=LEGS,
+          angles=[ang('B', 'A', 'C', '{{u}}°'), ang('A', 'C', 'D', None), ang('A', 'D', 'B', None), ang('D', 'A', 'C', '?')]),
+ 43: cons(isob('180 - u', [('E', 5, 0)]), segments=TRI + [seg('C', 'E', dash=True)], ticks=LEGS,
+          angles=[ang('C', 'B', 'E', '{{u}}°'), ang('B', 'A', 'C', '?')]),
+ 45: cons(isob(72, [bis_a(36)]), segments=TRI + [seg('A', 'D')], ticks=LEGS,
+          angles=[ang('B', 'A', 'C', '36°'), ang('A', 'C', 'D', None), ang('A', 'D', 'B', None), ang('D', 'B', 'A', '?')]),
+ 47: cons(isob(apex('u'), [('D', '-3 + 6 * cos(u * pi / 180)', '6 * sin(u * pi / 180)')]), segments=TRI + [seg('A', 'D')],
+          ticks=LEGS + [tick('A', 'D', 2), tick('A', 'C', 2)], angles=[ang('B', 'A', 'C', '{{u}}°'), ang('A', 'C', 'D', '?')]),
+ 49: cons(isob(apex('u'), [('O', 0, f"3 * tan(({apex('u')}) * pi / 360)")]), segments=TRI + [seg('A', 'O'), seg('C', 'O')], ticks=LEGS,
+          angles=[ang('B', 'A', 'C', '{{u}}°'), ang('A', 'C', 'O'), ang('A', 'O', 'B'), ang('O', 'A', 'C', '?')]),
+})
 topic = {"slug": "isosceles-triangle", "subject": "geometry", "locale": "ru",
  "title": "Равнобедренный треугольник. Медиана, биссектриса, высота",
  "summary": "Равнобедренный и равносторонний треугольники, свойства и признаки, медиана, биссектриса и высота треугольника.",

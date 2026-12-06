@@ -72,6 +72,56 @@ T += [
  num(H, 'В трапеции $ABCD$ ($AD \\parallel BC$) $\\angle A = {{u}}°$. Найдите $\\angle B$.', '180 - u', '°', 'Односторонние углы.', [C('u', [40, 65, 75])]),
  formula(H, 'Точка $M$ между параллельными прямыми, отрезки к ним образуют углы $x$ и $y$. Запишите угол при $M$.', 'x + y', ['x', 'y'], 'Через $M$ проводим параллельную прямую.', rng=(1, 89)),
 ]
+
+# Stage Р3: figures by template index (0-based).
+def par(u, angles, names=('a', 'b', 'c')):
+    """Lines a (y = 0) and b (y = 3.5) cut by c at the angle u: P on a, Q on b. Hidden helpers:
+    _a1/_a2 (left/right on a), _b1/_b2 (on b), _r (c below a), _s (c above b)."""
+    q = f'3.5 * cos(({u}) * pi / 180) / sin(({u}) * pi / 180)'
+    lo, hi = f'min(0, {q}) - 4', f'max(0, {q}) + 4'
+    pts = [('P', 0, 0, True), ('Q', q, 3.5, True), ('_a1', lo, 0, True), ('_a2', hi, 0, True),
+           ('_b1', lo, 3.5, True), ('_b2', hi, 3.5, True),
+           ('_r', f'-({q})', -3.5, True), ('_s', f'2 * ({q})', 7, True)]
+    return cons(pts, lines=[{"through": ['_a1', '_a2'], "label": names[0]}, {"through": ['_b1', '_b2'], "label": names[1]},
+                            {"through": ['P', 'Q'], "label": names[2]}],
+                parallel=[{"from": '_a1', "to": 'P'}, {"from": '_b1', "to": 'Q'}], angles=angles)
+
+
+def strip(pts, segs, angles):
+    """Parallel lines a (y = 3) and b (y = 0) with points between and on them."""
+    xs = ', '.join(str(p[1]) for p in pts)
+    lo, hi = f'min({xs}) - 2.5', f'max({xs}) + 2.5'
+    return cons([('_a1', lo, 4, True), ('_a2', hi, 4, True), ('_b1', lo, 0, True), ('_b2', hi, 0, True)] + pts,
+                lines=[{"through": ['_a1', '_a2'], "label": 'a'}, {"through": ['_b1', '_b2'], "label": 'b'}],
+                parallel=[{"from": '_a1', "to": '_a2'}, {"from": '_b1', "to": '_b2'}], segments=segs, angles=angles)
+
+
+cot = lambda u: f'cos(({u}) * pi / 180) / sin(({u}) * pi / 180)'
+U = '{{u}}°'
+figs(T, {
+ 0: par('u', [ang('P', '_a2', 'Q', U), ang('Q', '_b1', 'P', '?')]),
+ 1: par('u', [ang('P', '_a2', 'Q', U), ang('Q', '_b2', '_s', '?')]),
+ 2: par('u', [ang('P', '_a2', 'Q', U), ang('Q', '_b2', 'P', '?')]),
+ 3: par('u', [ang('P', '_a2', 'Q', U)]),
+ 11: par('(180 - d) / 2', [ang('P', '_a2', 'Q'), ang('Q', '_b2', 'P', arcs=2)]),
+ 15: par('180 / (k + 1)', [ang('P', '_a2', 'Q'), ang('Q', '_b2', 'P', arcs=2)]),
+ 16: par('s / 2', [ang('P', '_a2', 'Q'), ang('Q', '_b1', 'P')]),
+ 18: par('u', [ang('P', '_a2', 'Q', U)]),
+ 19: par('u', [ang('P', '_a2', 'Q', U)]),
+ 28: par('(180 - d) / 2', [ang('P', '_a2', 'Q'), ang('Q', '_b2', 'P', arcs=2)]),
+ 30: strip([('M', 0, 2), ('A', f"-2 * {cot('u')}", 4), ('B', f"-2 * {cot('w')}", 0)], [seg('M', 'A'), seg('M', 'B')],
+           [ang('A', '_a2', 'M', U), ang('B', '_b2', 'M', '{{w}}°'), ang('M', 'A', 'B', '?')]),
+ 31: par('180 / (k + 1)', [ang('P', '_a2', 'Q'), ang('Q', '_b2', 'P', arcs=2)]),
+ 34: strip([('S', 0, 4), ('X', f"-4 * {cot('u')}", 0), ('Y', f"4 * {cot('w')}", 0)], [seg('S', 'X'), seg('S', 'Y')],
+           [ang('X', '_b2', 'S', U), ang('Y', 'S', '_b1', '{{w}}°'), ang('S', 'X', 'Y', '?')]),
+ 45: strip([('M', 0, 2), ('A', f"-2 * {cot('u')}", 4), ('B', f"-2 * {cot('v - u')}", 0)], [seg('M', 'A'), seg('M', 'B')],
+           [ang('A', '_a2', 'M', U), ang('M', 'A', 'B', '{{v}}°'), ang('B', '_b2', 'M', '?')]),
+ 47: strip([('A', 0, 0), ('B', 1, 4), ('O', 0.5, 2), ('C', 3, 4), ('D', -2, 0)],
+           [seg('A', 'B'), seg('O', 'C', '{{a}}'), seg('O', 'D', '?')], []),
+ 58: cons([('A', 0, 0), ('D', 7, 0), ('B', '3 * cos(u * pi / 180)', '3 * sin(u * pi / 180)'), ('C', '3 * cos(u * pi / 180) + 3', '3 * sin(u * pi / 180)')],
+          segments=poly('A', 'B', 'C', 'D'), parallel=[{"from": 'A', "to": 'D'}, {"from": 'B', "to": 'C'}],
+          angles=[ang('A', 'D', 'B', U), ang('B', 'A', 'C', '?')]),
+})
 topic = {"slug": "parallel-lines", "subject": "geometry", "locale": "ru",
  "title": "Параллельные прямые. Углы при секущей",
  "summary": "Параллельные прямые, аксиома параллельных, накрест лежащие, соответственные и односторонние углы, признаки и свойства параллельности.",

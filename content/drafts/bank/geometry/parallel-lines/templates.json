@@ -14,7 +14,90 @@
       "constraints": [],
       "answer": "u",
       "tolerance": {},
-      "unit": "°"
+      "unit": "°",
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "P",
+            "at": [0, 0],
+            "hidden": true
+          },
+          {
+            "name": "Q",
+            "at": ["3.5 * cos((u) * pi / 180) / sin((u) * pi / 180)", 3.5],
+            "hidden": true
+          },
+          {
+            "name": "_a1",
+            "at": ["min(0, 3.5 * cos((u) * pi / 180) / sin((u) * pi / 180)) - 4", 0],
+            "hidden": true
+          },
+          {
+            "name": "_a2",
+            "at": ["max(0, 3.5 * cos((u) * pi / 180) / sin((u) * pi / 180)) + 4", 0],
+            "hidden": true
+          },
+          {
+            "name": "_b1",
+            "at": ["min(0, 3.5 * cos((u) * pi / 180) / sin((u) * pi / 180)) - 4", 3.5],
+            "hidden": true
+          },
+          {
+            "name": "_b2",
+            "at": ["max(0, 3.5 * cos((u) * pi / 180) / sin((u) * pi / 180)) + 4", 3.5],
+            "hidden": true
+          },
+          {
+            "name": "_r",
+            "at": ["-(3.5 * cos((u) * pi / 180) / sin((u) * pi / 180))", -3.5],
+            "hidden": true
+          },
+          {
+            "name": "_s",
+            "at": ["2 * (3.5 * cos((u) * pi / 180) / sin((u) * pi / 180))", 7],
+            "hidden": true
+          }
+        ],
+        "lines": [
+          {
+            "through": ["_a1", "_a2"],
+            "label": "a"
+          },
+          {
+            "through": ["_b1", "_b2"],
+            "label": "b"
+          },
+          {
+            "through": ["P", "Q"],
+            "label": "c"
+          }
+        ],
+        "parallel": [
+          {
+            "from": "_a1",
+            "to": "P"
+          },
+          {
+            "from": "_b1",
+            "to": "Q"
+          }
+        ],
+        "angles": [
+          {
+            "at": "P",
+            "from": "_a2",
+            "to": "Q",
+            "s": "{{u}}°"
+          },
+          {
+            "at": "Q",
+            "from": "_b1",
+            "to": "P",
+            "s": "?"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -39,7 +122,90 @@
       "constraints": [],
       "answer": "u",
       "tolerance": {},
-      "unit": "°"
+      "unit": "°",
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "P",
+            "at": [0, 0],
+            "hidden": true
+          },
+          {
+            "name": "Q",
+            "at": ["3.5 * cos((u) * pi / 180) / sin((u) * pi / 180)", 3.5],
+            "hidden": true
+          },
+          {
+            "name": "_a1",
+            "at": ["min(0, 3.5 * cos((u) * pi / 180) / sin((u) * pi / 180)) - 4", 0],
+            "hidden": true
+          },
+          {
+            "name": "_a2",
+            "at": ["max(0, 3.5 * cos((u) * pi / 180) / sin((u) * pi / 180)) + 4", 0],
+            "hidden": true
+          },
+          {
+            "name": "_b1",
+            "at": ["min(0, 3.5 * cos((u) * pi / 180) / sin((u) * pi / 180)) - 4", 3.5],
+            "hidden": true
+          },
+          {
+            "name": "_b2",
+            "at": ["max(0, 3.5 * cos((u) * pi / 180) / sin((u) * pi / 180)) + 4", 3.5],
+            "hidden": true
+          },
+          {
+            "name": "_r",
+            "at": ["-(3.5 * cos((u) * pi / 180) / sin((u) * pi / 180))", -3.5],
+            "hidden": true
+          },
+          {
+            "name": "_s",
+            "at": ["2 * (3.5 * cos((u) * pi / 180) / sin((u) * pi / 180))", 7],
+            "hidden": true
+          }
+        ],
+        "lines": [
+          {
+            "through": ["_a1", "_a2"],
+            "label": "a"
+          },
+          {
+            "through": ["_b1", "_b2"],
+            "label": "b"
+          },
+          {
+            "through": ["P", "Q"],
+            "label": "c"
+          }
+        ],
+        "parallel": [
+          {
+            "from": "_a1",
+            "to": "P"
+          },
+          {
+            "from": "_b1",
+            "to": "Q"
+          }
+        ],
+        "angles": [
+          {
+            "at": "P",
+            "from": "_a2",
+            "to": "Q",
+            "s": "{{u}}°"
+          },
+          {
+            "at": "Q",
+            "from": "_b2",
+            "to": "_s",
+            "s": "?"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -64,7 +230,90 @@
       "constraints": [],
       "answer": "180 - u",
       "tolerance": {},
-      "unit": "°"
+      "unit": "°",
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "P",
+            "at": [0, 0],
+            "hidden": true
+          },
+          {
+            "name": "Q",
+            "at": ["3.5 * cos((u) * pi / 180) / sin((u) * pi / 180)", 3.5],
+            "hidden": true
+          },
+          {
+            "name": "_a1",
+            "at": ["min(0, 3.5 * cos((u) * pi / 180) / sin((u) * pi / 180)) - 4", 0],
+            "hidden": true
+          },
+          {
+            "name": "_a2",
+            "at": ["max(0, 3.5 * cos((u) * pi / 180) / sin((u) * pi / 180)) + 4", 0],
+            "hidden": true
+          },
+          {
+            "name": "_b1",
+            "at": ["min(0, 3.5 * cos((u) * pi / 180) / sin((u) * pi / 180)) - 4", 3.5],
+            "hidden": true
+          },
+          {
+            "name": "_b2",
+            "at": ["max(0, 3.5 * cos((u) * pi / 180) / sin((u) * pi / 180)) + 4", 3.5],
+            "hidden": true
+          },
+          {
+            "name": "_r",
+            "at": ["-(3.5 * cos((u) * pi / 180) / sin((u) * pi / 180))", -3.5],
+            "hidden": true
+          },
+          {
+            "name": "_s",
+            "at": ["2 * (3.5 * cos((u) * pi / 180) / sin((u) * pi / 180))", 7],
+            "hidden": true
+          }
+        ],
+        "lines": [
+          {
+            "through": ["_a1", "_a2"],
+            "label": "a"
+          },
+          {
+            "through": ["_b1", "_b2"],
+            "label": "b"
+          },
+          {
+            "through": ["P", "Q"],
+            "label": "c"
+          }
+        ],
+        "parallel": [
+          {
+            "from": "_a1",
+            "to": "P"
+          },
+          {
+            "from": "_b1",
+            "to": "Q"
+          }
+        ],
+        "angles": [
+          {
+            "at": "P",
+            "from": "_a2",
+            "to": "Q",
+            "s": "{{u}}°"
+          },
+          {
+            "at": "Q",
+            "from": "_b2",
+            "to": "P",
+            "s": "?"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -88,7 +337,84 @@
       ],
       "constraints": [],
       "answer": "4",
-      "tolerance": {}
+      "tolerance": {},
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "P",
+            "at": [0, 0],
+            "hidden": true
+          },
+          {
+            "name": "Q",
+            "at": ["3.5 * cos((u) * pi / 180) / sin((u) * pi / 180)", 3.5],
+            "hidden": true
+          },
+          {
+            "name": "_a1",
+            "at": ["min(0, 3.5 * cos((u) * pi / 180) / sin((u) * pi / 180)) - 4", 0],
+            "hidden": true
+          },
+          {
+            "name": "_a2",
+            "at": ["max(0, 3.5 * cos((u) * pi / 180) / sin((u) * pi / 180)) + 4", 0],
+            "hidden": true
+          },
+          {
+            "name": "_b1",
+            "at": ["min(0, 3.5 * cos((u) * pi / 180) / sin((u) * pi / 180)) - 4", 3.5],
+            "hidden": true
+          },
+          {
+            "name": "_b2",
+            "at": ["max(0, 3.5 * cos((u) * pi / 180) / sin((u) * pi / 180)) + 4", 3.5],
+            "hidden": true
+          },
+          {
+            "name": "_r",
+            "at": ["-(3.5 * cos((u) * pi / 180) / sin((u) * pi / 180))", -3.5],
+            "hidden": true
+          },
+          {
+            "name": "_s",
+            "at": ["2 * (3.5 * cos((u) * pi / 180) / sin((u) * pi / 180))", 7],
+            "hidden": true
+          }
+        ],
+        "lines": [
+          {
+            "through": ["_a1", "_a2"],
+            "label": "a"
+          },
+          {
+            "through": ["_b1", "_b2"],
+            "label": "b"
+          },
+          {
+            "through": ["P", "Q"],
+            "label": "c"
+          }
+        ],
+        "parallel": [
+          {
+            "from": "_a1",
+            "to": "P"
+          },
+          {
+            "from": "_b1",
+            "to": "Q"
+          }
+        ],
+        "angles": [
+          {
+            "at": "P",
+            "from": "_a2",
+            "to": "Q",
+            "s": "{{u}}°"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -253,7 +579,107 @@
       "constraints": [],
       "answer": "(180 - d) / 2",
       "tolerance": {},
-      "unit": "°"
+      "unit": "°",
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "P",
+            "at": [0, 0],
+            "hidden": true
+          },
+          {
+            "name": "Q",
+            "at": ["3.5 * cos(((180 - d) / 2) * pi / 180) / sin(((180 - d) / 2) * pi / 180)", 3.5],
+            "hidden": true
+          },
+          {
+            "name": "_a1",
+            "at": [
+              "min(0, 3.5 * cos(((180 - d) / 2) * pi / 180) / sin(((180 - d) / 2) * pi / 180)) - 4",
+              0
+            ],
+            "hidden": true
+          },
+          {
+            "name": "_a2",
+            "at": [
+              "max(0, 3.5 * cos(((180 - d) / 2) * pi / 180) / sin(((180 - d) / 2) * pi / 180)) + 4",
+              0
+            ],
+            "hidden": true
+          },
+          {
+            "name": "_b1",
+            "at": [
+              "min(0, 3.5 * cos(((180 - d) / 2) * pi / 180) / sin(((180 - d) / 2) * pi / 180)) - 4",
+              3.5
+            ],
+            "hidden": true
+          },
+          {
+            "name": "_b2",
+            "at": [
+              "max(0, 3.5 * cos(((180 - d) / 2) * pi / 180) / sin(((180 - d) / 2) * pi / 180)) + 4",
+              3.5
+            ],
+            "hidden": true
+          },
+          {
+            "name": "_r",
+            "at": [
+              "-(3.5 * cos(((180 - d) / 2) * pi / 180) / sin(((180 - d) / 2) * pi / 180))",
+              -3.5
+            ],
+            "hidden": true
+          },
+          {
+            "name": "_s",
+            "at": [
+              "2 * (3.5 * cos(((180 - d) / 2) * pi / 180) / sin(((180 - d) / 2) * pi / 180))",
+              7
+            ],
+            "hidden": true
+          }
+        ],
+        "lines": [
+          {
+            "through": ["_a1", "_a2"],
+            "label": "a"
+          },
+          {
+            "through": ["_b1", "_b2"],
+            "label": "b"
+          },
+          {
+            "through": ["P", "Q"],
+            "label": "c"
+          }
+        ],
+        "parallel": [
+          {
+            "from": "_a1",
+            "to": "P"
+          },
+          {
+            "from": "_b1",
+            "to": "Q"
+          }
+        ],
+        "angles": [
+          {
+            "at": "P",
+            "from": "_a2",
+            "to": "Q"
+          },
+          {
+            "at": "Q",
+            "from": "_b2",
+            "to": "P",
+            "arcs": 2
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -332,7 +758,107 @@
       "constraints": [],
       "answer": "180 * k / (k + 1)",
       "tolerance": {},
-      "unit": "°"
+      "unit": "°",
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "P",
+            "at": [0, 0],
+            "hidden": true
+          },
+          {
+            "name": "Q",
+            "at": ["3.5 * cos((180 / (k + 1)) * pi / 180) / sin((180 / (k + 1)) * pi / 180)", 3.5],
+            "hidden": true
+          },
+          {
+            "name": "_a1",
+            "at": [
+              "min(0, 3.5 * cos((180 / (k + 1)) * pi / 180) / sin((180 / (k + 1)) * pi / 180)) - 4",
+              0
+            ],
+            "hidden": true
+          },
+          {
+            "name": "_a2",
+            "at": [
+              "max(0, 3.5 * cos((180 / (k + 1)) * pi / 180) / sin((180 / (k + 1)) * pi / 180)) + 4",
+              0
+            ],
+            "hidden": true
+          },
+          {
+            "name": "_b1",
+            "at": [
+              "min(0, 3.5 * cos((180 / (k + 1)) * pi / 180) / sin((180 / (k + 1)) * pi / 180)) - 4",
+              3.5
+            ],
+            "hidden": true
+          },
+          {
+            "name": "_b2",
+            "at": [
+              "max(0, 3.5 * cos((180 / (k + 1)) * pi / 180) / sin((180 / (k + 1)) * pi / 180)) + 4",
+              3.5
+            ],
+            "hidden": true
+          },
+          {
+            "name": "_r",
+            "at": [
+              "-(3.5 * cos((180 / (k + 1)) * pi / 180) / sin((180 / (k + 1)) * pi / 180))",
+              -3.5
+            ],
+            "hidden": true
+          },
+          {
+            "name": "_s",
+            "at": [
+              "2 * (3.5 * cos((180 / (k + 1)) * pi / 180) / sin((180 / (k + 1)) * pi / 180))",
+              7
+            ],
+            "hidden": true
+          }
+        ],
+        "lines": [
+          {
+            "through": ["_a1", "_a2"],
+            "label": "a"
+          },
+          {
+            "through": ["_b1", "_b2"],
+            "label": "b"
+          },
+          {
+            "through": ["P", "Q"],
+            "label": "c"
+          }
+        ],
+        "parallel": [
+          {
+            "from": "_a1",
+            "to": "P"
+          },
+          {
+            "from": "_b1",
+            "to": "Q"
+          }
+        ],
+        "angles": [
+          {
+            "at": "P",
+            "from": "_a2",
+            "to": "Q"
+          },
+          {
+            "at": "Q",
+            "from": "_b2",
+            "to": "P",
+            "arcs": 2
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -357,7 +883,88 @@
       "constraints": [],
       "answer": "s / 2",
       "tolerance": {},
-      "unit": "°"
+      "unit": "°",
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "P",
+            "at": [0, 0],
+            "hidden": true
+          },
+          {
+            "name": "Q",
+            "at": ["3.5 * cos((s / 2) * pi / 180) / sin((s / 2) * pi / 180)", 3.5],
+            "hidden": true
+          },
+          {
+            "name": "_a1",
+            "at": ["min(0, 3.5 * cos((s / 2) * pi / 180) / sin((s / 2) * pi / 180)) - 4", 0],
+            "hidden": true
+          },
+          {
+            "name": "_a2",
+            "at": ["max(0, 3.5 * cos((s / 2) * pi / 180) / sin((s / 2) * pi / 180)) + 4", 0],
+            "hidden": true
+          },
+          {
+            "name": "_b1",
+            "at": ["min(0, 3.5 * cos((s / 2) * pi / 180) / sin((s / 2) * pi / 180)) - 4", 3.5],
+            "hidden": true
+          },
+          {
+            "name": "_b2",
+            "at": ["max(0, 3.5 * cos((s / 2) * pi / 180) / sin((s / 2) * pi / 180)) + 4", 3.5],
+            "hidden": true
+          },
+          {
+            "name": "_r",
+            "at": ["-(3.5 * cos((s / 2) * pi / 180) / sin((s / 2) * pi / 180))", -3.5],
+            "hidden": true
+          },
+          {
+            "name": "_s",
+            "at": ["2 * (3.5 * cos((s / 2) * pi / 180) / sin((s / 2) * pi / 180))", 7],
+            "hidden": true
+          }
+        ],
+        "lines": [
+          {
+            "through": ["_a1", "_a2"],
+            "label": "a"
+          },
+          {
+            "through": ["_b1", "_b2"],
+            "label": "b"
+          },
+          {
+            "through": ["P", "Q"],
+            "label": "c"
+          }
+        ],
+        "parallel": [
+          {
+            "from": "_a1",
+            "to": "P"
+          },
+          {
+            "from": "_b1",
+            "to": "Q"
+          }
+        ],
+        "angles": [
+          {
+            "at": "P",
+            "from": "_a2",
+            "to": "Q"
+          },
+          {
+            "at": "Q",
+            "from": "_b1",
+            "to": "P"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -407,7 +1014,84 @@
       "constraints": [],
       "answer": "max(u, 180 - u)",
       "tolerance": {},
-      "unit": "°"
+      "unit": "°",
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "P",
+            "at": [0, 0],
+            "hidden": true
+          },
+          {
+            "name": "Q",
+            "at": ["3.5 * cos((u) * pi / 180) / sin((u) * pi / 180)", 3.5],
+            "hidden": true
+          },
+          {
+            "name": "_a1",
+            "at": ["min(0, 3.5 * cos((u) * pi / 180) / sin((u) * pi / 180)) - 4", 0],
+            "hidden": true
+          },
+          {
+            "name": "_a2",
+            "at": ["max(0, 3.5 * cos((u) * pi / 180) / sin((u) * pi / 180)) + 4", 0],
+            "hidden": true
+          },
+          {
+            "name": "_b1",
+            "at": ["min(0, 3.5 * cos((u) * pi / 180) / sin((u) * pi / 180)) - 4", 3.5],
+            "hidden": true
+          },
+          {
+            "name": "_b2",
+            "at": ["max(0, 3.5 * cos((u) * pi / 180) / sin((u) * pi / 180)) + 4", 3.5],
+            "hidden": true
+          },
+          {
+            "name": "_r",
+            "at": ["-(3.5 * cos((u) * pi / 180) / sin((u) * pi / 180))", -3.5],
+            "hidden": true
+          },
+          {
+            "name": "_s",
+            "at": ["2 * (3.5 * cos((u) * pi / 180) / sin((u) * pi / 180))", 7],
+            "hidden": true
+          }
+        ],
+        "lines": [
+          {
+            "through": ["_a1", "_a2"],
+            "label": "a"
+          },
+          {
+            "through": ["_b1", "_b2"],
+            "label": "b"
+          },
+          {
+            "through": ["P", "Q"],
+            "label": "c"
+          }
+        ],
+        "parallel": [
+          {
+            "from": "_a1",
+            "to": "P"
+          },
+          {
+            "from": "_b1",
+            "to": "Q"
+          }
+        ],
+        "angles": [
+          {
+            "at": "P",
+            "from": "_a2",
+            "to": "Q",
+            "s": "{{u}}°"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -432,7 +1116,84 @@
       "constraints": [],
       "answer": "min(u, 180 - u)",
       "tolerance": {},
-      "unit": "°"
+      "unit": "°",
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "P",
+            "at": [0, 0],
+            "hidden": true
+          },
+          {
+            "name": "Q",
+            "at": ["3.5 * cos((u) * pi / 180) / sin((u) * pi / 180)", 3.5],
+            "hidden": true
+          },
+          {
+            "name": "_a1",
+            "at": ["min(0, 3.5 * cos((u) * pi / 180) / sin((u) * pi / 180)) - 4", 0],
+            "hidden": true
+          },
+          {
+            "name": "_a2",
+            "at": ["max(0, 3.5 * cos((u) * pi / 180) / sin((u) * pi / 180)) + 4", 0],
+            "hidden": true
+          },
+          {
+            "name": "_b1",
+            "at": ["min(0, 3.5 * cos((u) * pi / 180) / sin((u) * pi / 180)) - 4", 3.5],
+            "hidden": true
+          },
+          {
+            "name": "_b2",
+            "at": ["max(0, 3.5 * cos((u) * pi / 180) / sin((u) * pi / 180)) + 4", 3.5],
+            "hidden": true
+          },
+          {
+            "name": "_r",
+            "at": ["-(3.5 * cos((u) * pi / 180) / sin((u) * pi / 180))", -3.5],
+            "hidden": true
+          },
+          {
+            "name": "_s",
+            "at": ["2 * (3.5 * cos((u) * pi / 180) / sin((u) * pi / 180))", 7],
+            "hidden": true
+          }
+        ],
+        "lines": [
+          {
+            "through": ["_a1", "_a2"],
+            "label": "a"
+          },
+          {
+            "through": ["_b1", "_b2"],
+            "label": "b"
+          },
+          {
+            "through": ["P", "Q"],
+            "label": "c"
+          }
+        ],
+        "parallel": [
+          {
+            "from": "_a1",
+            "to": "P"
+          },
+          {
+            "from": "_b1",
+            "to": "Q"
+          }
+        ],
+        "angles": [
+          {
+            "at": "P",
+            "from": "_a2",
+            "to": "Q",
+            "s": "{{u}}°"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -627,7 +1388,107 @@
       "constraints": [],
       "answer": "(180 + d) / 2",
       "tolerance": {},
-      "unit": "°"
+      "unit": "°",
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "P",
+            "at": [0, 0],
+            "hidden": true
+          },
+          {
+            "name": "Q",
+            "at": ["3.5 * cos(((180 - d) / 2) * pi / 180) / sin(((180 - d) / 2) * pi / 180)", 3.5],
+            "hidden": true
+          },
+          {
+            "name": "_a1",
+            "at": [
+              "min(0, 3.5 * cos(((180 - d) / 2) * pi / 180) / sin(((180 - d) / 2) * pi / 180)) - 4",
+              0
+            ],
+            "hidden": true
+          },
+          {
+            "name": "_a2",
+            "at": [
+              "max(0, 3.5 * cos(((180 - d) / 2) * pi / 180) / sin(((180 - d) / 2) * pi / 180)) + 4",
+              0
+            ],
+            "hidden": true
+          },
+          {
+            "name": "_b1",
+            "at": [
+              "min(0, 3.5 * cos(((180 - d) / 2) * pi / 180) / sin(((180 - d) / 2) * pi / 180)) - 4",
+              3.5
+            ],
+            "hidden": true
+          },
+          {
+            "name": "_b2",
+            "at": [
+              "max(0, 3.5 * cos(((180 - d) / 2) * pi / 180) / sin(((180 - d) / 2) * pi / 180)) + 4",
+              3.5
+            ],
+            "hidden": true
+          },
+          {
+            "name": "_r",
+            "at": [
+              "-(3.5 * cos(((180 - d) / 2) * pi / 180) / sin(((180 - d) / 2) * pi / 180))",
+              -3.5
+            ],
+            "hidden": true
+          },
+          {
+            "name": "_s",
+            "at": [
+              "2 * (3.5 * cos(((180 - d) / 2) * pi / 180) / sin(((180 - d) / 2) * pi / 180))",
+              7
+            ],
+            "hidden": true
+          }
+        ],
+        "lines": [
+          {
+            "through": ["_a1", "_a2"],
+            "label": "a"
+          },
+          {
+            "through": ["_b1", "_b2"],
+            "label": "b"
+          },
+          {
+            "through": ["P", "Q"],
+            "label": "c"
+          }
+        ],
+        "parallel": [
+          {
+            "from": "_a1",
+            "to": "P"
+          },
+          {
+            "from": "_b1",
+            "to": "Q"
+          }
+        ],
+        "angles": [
+          {
+            "at": "P",
+            "from": "_a2",
+            "to": "Q"
+          },
+          {
+            "at": "Q",
+            "from": "_b2",
+            "to": "P",
+            "arcs": 2
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -676,7 +1537,106 @@
       "constraints": [],
       "answer": "u + w",
       "tolerance": {},
-      "unit": "°"
+      "unit": "°",
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "_a1",
+            "at": [
+              "min(0, -2 * cos((u) * pi / 180) / sin((u) * pi / 180), -2 * cos((w) * pi / 180) / sin((w) * pi / 180)) - 2.5",
+              4
+            ],
+            "hidden": true
+          },
+          {
+            "name": "_a2",
+            "at": [
+              "max(0, -2 * cos((u) * pi / 180) / sin((u) * pi / 180), -2 * cos((w) * pi / 180) / sin((w) * pi / 180)) + 2.5",
+              4
+            ],
+            "hidden": true
+          },
+          {
+            "name": "_b1",
+            "at": [
+              "min(0, -2 * cos((u) * pi / 180) / sin((u) * pi / 180), -2 * cos((w) * pi / 180) / sin((w) * pi / 180)) - 2.5",
+              0
+            ],
+            "hidden": true
+          },
+          {
+            "name": "_b2",
+            "at": [
+              "max(0, -2 * cos((u) * pi / 180) / sin((u) * pi / 180), -2 * cos((w) * pi / 180) / sin((w) * pi / 180)) + 2.5",
+              0
+            ],
+            "hidden": true
+          },
+          {
+            "name": "M",
+            "at": [0, 2]
+          },
+          {
+            "name": "A",
+            "at": ["-2 * cos((u) * pi / 180) / sin((u) * pi / 180)", 4]
+          },
+          {
+            "name": "B",
+            "at": ["-2 * cos((w) * pi / 180) / sin((w) * pi / 180)", 0]
+          }
+        ],
+        "lines": [
+          {
+            "through": ["_a1", "_a2"],
+            "label": "a"
+          },
+          {
+            "through": ["_b1", "_b2"],
+            "label": "b"
+          }
+        ],
+        "parallel": [
+          {
+            "from": "_a1",
+            "to": "_a2"
+          },
+          {
+            "from": "_b1",
+            "to": "_b2"
+          }
+        ],
+        "segments": [
+          {
+            "from": "M",
+            "to": "A"
+          },
+          {
+            "from": "M",
+            "to": "B"
+          }
+        ],
+        "angles": [
+          {
+            "at": "A",
+            "from": "_a2",
+            "to": "M",
+            "s": "{{u}}°"
+          },
+          {
+            "at": "B",
+            "from": "_b2",
+            "to": "M",
+            "s": "{{w}}°"
+          },
+          {
+            "at": "M",
+            "from": "A",
+            "to": "B",
+            "s": "?"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -701,7 +1661,107 @@
       "constraints": [],
       "answer": "180 / (k + 1)",
       "tolerance": {},
-      "unit": "°"
+      "unit": "°",
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "P",
+            "at": [0, 0],
+            "hidden": true
+          },
+          {
+            "name": "Q",
+            "at": ["3.5 * cos((180 / (k + 1)) * pi / 180) / sin((180 / (k + 1)) * pi / 180)", 3.5],
+            "hidden": true
+          },
+          {
+            "name": "_a1",
+            "at": [
+              "min(0, 3.5 * cos((180 / (k + 1)) * pi / 180) / sin((180 / (k + 1)) * pi / 180)) - 4",
+              0
+            ],
+            "hidden": true
+          },
+          {
+            "name": "_a2",
+            "at": [
+              "max(0, 3.5 * cos((180 / (k + 1)) * pi / 180) / sin((180 / (k + 1)) * pi / 180)) + 4",
+              0
+            ],
+            "hidden": true
+          },
+          {
+            "name": "_b1",
+            "at": [
+              "min(0, 3.5 * cos((180 / (k + 1)) * pi / 180) / sin((180 / (k + 1)) * pi / 180)) - 4",
+              3.5
+            ],
+            "hidden": true
+          },
+          {
+            "name": "_b2",
+            "at": [
+              "max(0, 3.5 * cos((180 / (k + 1)) * pi / 180) / sin((180 / (k + 1)) * pi / 180)) + 4",
+              3.5
+            ],
+            "hidden": true
+          },
+          {
+            "name": "_r",
+            "at": [
+              "-(3.5 * cos((180 / (k + 1)) * pi / 180) / sin((180 / (k + 1)) * pi / 180))",
+              -3.5
+            ],
+            "hidden": true
+          },
+          {
+            "name": "_s",
+            "at": [
+              "2 * (3.5 * cos((180 / (k + 1)) * pi / 180) / sin((180 / (k + 1)) * pi / 180))",
+              7
+            ],
+            "hidden": true
+          }
+        ],
+        "lines": [
+          {
+            "through": ["_a1", "_a2"],
+            "label": "a"
+          },
+          {
+            "through": ["_b1", "_b2"],
+            "label": "b"
+          },
+          {
+            "through": ["P", "Q"],
+            "label": "c"
+          }
+        ],
+        "parallel": [
+          {
+            "from": "_a1",
+            "to": "P"
+          },
+          {
+            "from": "_b1",
+            "to": "Q"
+          }
+        ],
+        "angles": [
+          {
+            "at": "P",
+            "from": "_a2",
+            "to": "Q"
+          },
+          {
+            "at": "Q",
+            "from": "_b2",
+            "to": "P",
+            "arcs": 2
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -781,7 +1841,106 @@
       "constraints": [],
       "answer": "180 - u - w",
       "tolerance": {},
-      "unit": "°"
+      "unit": "°",
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "_a1",
+            "at": [
+              "min(0, -4 * cos((u) * pi / 180) / sin((u) * pi / 180), 4 * cos((w) * pi / 180) / sin((w) * pi / 180)) - 2.5",
+              4
+            ],
+            "hidden": true
+          },
+          {
+            "name": "_a2",
+            "at": [
+              "max(0, -4 * cos((u) * pi / 180) / sin((u) * pi / 180), 4 * cos((w) * pi / 180) / sin((w) * pi / 180)) + 2.5",
+              4
+            ],
+            "hidden": true
+          },
+          {
+            "name": "_b1",
+            "at": [
+              "min(0, -4 * cos((u) * pi / 180) / sin((u) * pi / 180), 4 * cos((w) * pi / 180) / sin((w) * pi / 180)) - 2.5",
+              0
+            ],
+            "hidden": true
+          },
+          {
+            "name": "_b2",
+            "at": [
+              "max(0, -4 * cos((u) * pi / 180) / sin((u) * pi / 180), 4 * cos((w) * pi / 180) / sin((w) * pi / 180)) + 2.5",
+              0
+            ],
+            "hidden": true
+          },
+          {
+            "name": "S",
+            "at": [0, 4]
+          },
+          {
+            "name": "X",
+            "at": ["-4 * cos((u) * pi / 180) / sin((u) * pi / 180)", 0]
+          },
+          {
+            "name": "Y",
+            "at": ["4 * cos((w) * pi / 180) / sin((w) * pi / 180)", 0]
+          }
+        ],
+        "lines": [
+          {
+            "through": ["_a1", "_a2"],
+            "label": "a"
+          },
+          {
+            "through": ["_b1", "_b2"],
+            "label": "b"
+          }
+        ],
+        "parallel": [
+          {
+            "from": "_a1",
+            "to": "_a2"
+          },
+          {
+            "from": "_b1",
+            "to": "_b2"
+          }
+        ],
+        "segments": [
+          {
+            "from": "S",
+            "to": "X"
+          },
+          {
+            "from": "S",
+            "to": "Y"
+          }
+        ],
+        "angles": [
+          {
+            "at": "X",
+            "from": "_b2",
+            "to": "S",
+            "s": "{{u}}°"
+          },
+          {
+            "at": "Y",
+            "from": "S",
+            "to": "_b1",
+            "s": "{{w}}°"
+          },
+          {
+            "at": "S",
+            "from": "X",
+            "to": "Y",
+            "s": "?"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -1022,7 +2181,106 @@
       "constraints": [],
       "answer": "v - u",
       "tolerance": {},
-      "unit": "°"
+      "unit": "°",
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "_a1",
+            "at": [
+              "min(0, -2 * cos((u) * pi / 180) / sin((u) * pi / 180), -2 * cos((v - u) * pi / 180) / sin((v - u) * pi / 180)) - 2.5",
+              4
+            ],
+            "hidden": true
+          },
+          {
+            "name": "_a2",
+            "at": [
+              "max(0, -2 * cos((u) * pi / 180) / sin((u) * pi / 180), -2 * cos((v - u) * pi / 180) / sin((v - u) * pi / 180)) + 2.5",
+              4
+            ],
+            "hidden": true
+          },
+          {
+            "name": "_b1",
+            "at": [
+              "min(0, -2 * cos((u) * pi / 180) / sin((u) * pi / 180), -2 * cos((v - u) * pi / 180) / sin((v - u) * pi / 180)) - 2.5",
+              0
+            ],
+            "hidden": true
+          },
+          {
+            "name": "_b2",
+            "at": [
+              "max(0, -2 * cos((u) * pi / 180) / sin((u) * pi / 180), -2 * cos((v - u) * pi / 180) / sin((v - u) * pi / 180)) + 2.5",
+              0
+            ],
+            "hidden": true
+          },
+          {
+            "name": "M",
+            "at": [0, 2]
+          },
+          {
+            "name": "A",
+            "at": ["-2 * cos((u) * pi / 180) / sin((u) * pi / 180)", 4]
+          },
+          {
+            "name": "B",
+            "at": ["-2 * cos((v - u) * pi / 180) / sin((v - u) * pi / 180)", 0]
+          }
+        ],
+        "lines": [
+          {
+            "through": ["_a1", "_a2"],
+            "label": "a"
+          },
+          {
+            "through": ["_b1", "_b2"],
+            "label": "b"
+          }
+        ],
+        "parallel": [
+          {
+            "from": "_a1",
+            "to": "_a2"
+          },
+          {
+            "from": "_b1",
+            "to": "_b2"
+          }
+        ],
+        "segments": [
+          {
+            "from": "M",
+            "to": "A"
+          },
+          {
+            "from": "M",
+            "to": "B"
+          }
+        ],
+        "angles": [
+          {
+            "at": "A",
+            "from": "_a2",
+            "to": "M",
+            "s": "{{u}}°"
+          },
+          {
+            "at": "M",
+            "from": "A",
+            "to": "B",
+            "s": "{{v}}°"
+          },
+          {
+            "at": "B",
+            "from": "_b2",
+            "to": "M",
+            "s": "?"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -1070,7 +2328,89 @@
       ],
       "constraints": [],
       "answer": "a",
-      "tolerance": {}
+      "tolerance": {},
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "_a1",
+            "at": ["min(0, 1, 0.5, 3, -2) - 2.5", 4],
+            "hidden": true
+          },
+          {
+            "name": "_a2",
+            "at": ["max(0, 1, 0.5, 3, -2) + 2.5", 4],
+            "hidden": true
+          },
+          {
+            "name": "_b1",
+            "at": ["min(0, 1, 0.5, 3, -2) - 2.5", 0],
+            "hidden": true
+          },
+          {
+            "name": "_b2",
+            "at": ["max(0, 1, 0.5, 3, -2) + 2.5", 0],
+            "hidden": true
+          },
+          {
+            "name": "A",
+            "at": [0, 0]
+          },
+          {
+            "name": "B",
+            "at": [1, 4]
+          },
+          {
+            "name": "O",
+            "at": [0.5, 2]
+          },
+          {
+            "name": "C",
+            "at": [3, 4]
+          },
+          {
+            "name": "D",
+            "at": [-2, 0]
+          }
+        ],
+        "lines": [
+          {
+            "through": ["_a1", "_a2"],
+            "label": "a"
+          },
+          {
+            "through": ["_b1", "_b2"],
+            "label": "b"
+          }
+        ],
+        "parallel": [
+          {
+            "from": "_a1",
+            "to": "_a2"
+          },
+          {
+            "from": "_b1",
+            "to": "_b2"
+          }
+        ],
+        "segments": [
+          {
+            "from": "A",
+            "to": "B"
+          },
+          {
+            "from": "O",
+            "to": "C",
+            "label": "{{a}}"
+          },
+          {
+            "from": "O",
+            "to": "D",
+            "label": "?"
+          }
+        ],
+        "angles": []
+      }
     },
     "texts": {
       "ru": {
@@ -1320,7 +2660,70 @@
       "constraints": [],
       "answer": "180 - u",
       "tolerance": {},
-      "unit": "°"
+      "unit": "°",
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "A",
+            "at": [0, 0]
+          },
+          {
+            "name": "D",
+            "at": [7, 0]
+          },
+          {
+            "name": "B",
+            "at": ["3 * cos(u * pi / 180)", "3 * sin(u * pi / 180)"]
+          },
+          {
+            "name": "C",
+            "at": ["3 * cos(u * pi / 180) + 3", "3 * sin(u * pi / 180)"]
+          }
+        ],
+        "segments": [
+          {
+            "from": "A",
+            "to": "B"
+          },
+          {
+            "from": "B",
+            "to": "C"
+          },
+          {
+            "from": "C",
+            "to": "D"
+          },
+          {
+            "from": "D",
+            "to": "A"
+          }
+        ],
+        "parallel": [
+          {
+            "from": "A",
+            "to": "D"
+          },
+          {
+            "from": "B",
+            "to": "C"
+          }
+        ],
+        "angles": [
+          {
+            "at": "A",
+            "from": "D",
+            "to": "B",
+            "s": "{{u}}°"
+          },
+          {
+            "at": "B",
+            "from": "A",
+            "to": "C",
+            "s": "?"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
