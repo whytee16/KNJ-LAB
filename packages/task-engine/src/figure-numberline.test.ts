@@ -35,8 +35,11 @@ describe('number line', () => {
       ],
       signs: [{ at: 4, s: '+' }],
     });
-    const hatch = ps.filter((p) => p.t === 'line' && (p.tone === 'accent' || p.tone === 'info'));
-    const acc = hatch.filter((p) => p.tone === 'accent') as { a: number[]; b: number[] }[];
+    const hatch = ps.filter(
+      (p): p is Extract<Prim, { t: 'line' }> =>
+        p.t === 'line' && (p.tone === 'accent' || p.tone === 'info'),
+    );
+    const acc = hatch.filter((p) => p.tone === 'accent');
     // −1 is at x = 3 of the 10-unit line: no accent stroke starts to the left of it.
     for (const l of acc) expect(Math.min(l.a[0]!, l.b[0]!)).toBeGreaterThanOrEqual(3 - 1e-9);
     expect(hatch.some((p) => p.tone === 'info')).toBe(true);
