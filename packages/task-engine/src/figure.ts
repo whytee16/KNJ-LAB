@@ -4,6 +4,7 @@ import { substitute, type EngineLocale } from './format.ts';
 import { FigureError, label, labels, num, type Prim, type Pt, type Tone } from './figure-base.ts';
 import { constructionPrims, constructionSchema } from './figure-construction.ts';
 import { fieldPrims, fieldSchema } from './figure-field.ts';
+import { numberlinePrims, numberlineSchema } from './figure-numberline.ts';
 import { opticsPrims, opticsSchema } from './figure-optics.ts';
 import { solidPrims, solidSchema } from './figure-solid.ts';
 
@@ -153,6 +154,7 @@ export const figureSchema = z.discriminatedUnion('kind', [
   constructionSchema,
   fieldSchema,
   opticsSchema,
+  numberlineSchema,
 ]);
 export type FigureSpec = z.infer<typeof figureSchema>;
 
@@ -541,6 +543,9 @@ export function buildFigure(
       break;
     case 'optics':
       prims.push(...opticsPrims(spec, n, L));
+      break;
+    case 'numberline':
+      prims.push(...numberlinePrims(spec, n, L));
       break;
   }
   return { kind: spec.kind, prims };

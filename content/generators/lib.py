@@ -126,3 +126,8 @@ def field(**kw):
 def optics(setup, **kw):
     """Ray optics (ADR-0015): setup refraction | mirror | lens."""
     return _fig('optics', {"setup": setup, **kw})
+
+
+def nline(lo, hi, **kw):
+    """Number line (ADR-0015): points [{x, open, label}], intervals [{from, to, row}], signs, arrows."""
+    return _fig('numberline', {"from": lo, "to": hi, **kw})
