@@ -84,6 +84,64 @@ T += [
  num(H, 'Сторона ромба {{a}}, тупой угол 120°. Найдите меньшую диагональ.', 'a', '', 'Меньшая диагональ образует равносторонний треугольник.', [C('a', [4, 7, 10])]),
  formula(H, 'Запишите сумму квадратов диагоналей параллелограмма со сторонами $a$ и $b$.', '2 * (a^2 + b^2)', ['a', 'b'], 'Тождество параллелограмма.', rng=(1, 9)),
 ]
+
+# Stage Р3: figures by template index (0-based).
+Q4 = poly('A', 'B', 'C', 'D')
+SIDES4 = [tick('A', 'B'), tick('B', 'C'), tick('C', 'D'), tick('D', 'A')]
+RA = ang('A', 'D', 'B', right=True)
+
+
+def on_bc(name, k, b, u):
+    """Point on BC at the distance k from B in pgram(a, b, u)."""
+    return (name, f'({b}) * cos(({u}) * pi / 180) + {k}', f'({b}) * sin(({u}) * pi / 180)')
+
+
+def rect(w, h, extra=()):
+    return [('A', 0, 0), ('B', 0, h), ('C', w, h), ('D', w, 0)] + list(extra)
+
+
+def ribs(d, e):
+    """Rhombus by its diagonals: AC = e (horizontal), BD = d (vertical), O the centre."""
+    return [('A', f'-({e}) / 2', 0), ('B', 0, f'({d}) / 2'), ('C', f'({e}) / 2', 0), ('D', 0, f'-({d}) / 2'), ('O', 0, 0, True)]
+
+
+figs(T, {
+ 1: cons(pgram(7, 4, 'u'), segments=Q4, angles=[ang('A', 'D', 'B', '{{u}}°'), ang('B', 'A', 'C', '?')]),
+ 2: cons(pgram(7, 4, 'u'), segments=Q4, angles=[ang('A', 'D', 'B', '{{u}}°'), ang('C', 'B', 'D', '?')]),
+ 3: cons(pgram('a', 'a', 60), segments=poly('A', 'B', 'C', 'D', labels={('A', 'B'): '{{a}}'}), ticks=SIDES4),
+ 4: cons(rect('0.8 * d', '0.6 * d'), segments=Q4 + [seg('A', 'C', '{{d}}'), seg('B', 'D')], angles=[RA]),
+ 11: cons(pgram(7, 4, 60, extra=[('O', 4.5, 1.732)]), segments=Q4 + [seg('A', 'O', '?'), seg('O', 'C'), seg('B', 'D', dash=True)],
+          ticks=[tick('A', 'O'), tick('O', 'C')]),
+ 15: cons(pgram('b + d', 'b', 60), segments=poly('A', 'B', 'C', 'D', labels={('A', 'D'): '?'})),
+ 16: cons(pgram(7, 4, '(180 - d) / 2'), segments=Q4, angles=[ang('A', 'D', 'B'), ang('B', 'A', 'C', arcs=2)]),
+ 17: cons(pgram(5, 5, 'u'), segments=Q4 + [seg('A', 'C')], ticks=SIDES4, angles=[ang('C', 'B', 'D', '{{u}}°'), ang('A', 'D', 'C', '?')]),
+ 18: cons([('A', '-3 * sin(u * pi / 360)', '-3 * cos(u * pi / 360)'), ('B', '-3 * sin(u * pi / 360)', '3 * cos(u * pi / 360)'),
+           ('C', '3 * sin(u * pi / 360)', '3 * cos(u * pi / 360)'), ('D', '3 * sin(u * pi / 360)', '-3 * cos(u * pi / 360)'), ('O', 0, 0)],
+          segments=Q4 + [seg('A', 'C'), seg('B', 'D')], angles=[ang('O', 'A', 'D', '{{u}}°'), ang('A', 'D', 'C', '?'), RA]),
+ 19: cons(pgram('a', 'b', 60, extra=[on_bc('K', 'b', 'b', 60)]),
+          segments=[seg('A', 'B', '{{b}}'), seg('B', 'K'), seg('K', 'C', '?'), seg('C', 'D'), seg('D', 'A', '{{a}}'), seg('A', 'K')],
+          angles=[ang('A', 'D', 'K'), ang('A', 'K', 'B')]),
+ 26: cons(pgram(4, 4, 60), segments=Q4 + [seg('B', 'D', '?')], ticks=SIDES4, angles=[ang('A', 'D', 'B', '60°')]),
+ 30: cons(pgram('p + q', 'p', 60, extra=[on_bc('K', 'p', 'p', 60)]),
+          segments=[seg('A', 'B'), seg('B', 'K', '{{p}}'), seg('K', 'C', '{{q}}'), seg('C', 'D'), seg('D', 'A'), seg('A', 'K')],
+          angles=[ang('A', 'D', 'K'), ang('A', 'K', 'B')]),
+ 31: cons(ribs('d', 'e'), segments=poly('A', 'B', 'C', 'D', labels={('A', 'B'): '?'}) + [seg('A', 'C'), seg('B', 'D')],
+          ticks=SIDES4, angles=[ang('O', 'C', 'B', right=True)]),
+ 33: cons(rect('b', 'a'), segments=poly('A', 'B', 'C', 'D', labels={('A', 'B'): '{{a}}', ('A', 'D'): '{{b}}'}) + [seg('B', 'D', '?')], angles=[RA]),
+ 34: cons(rect('2 * q', '2 * p', [('O', 'q', 'p'), ('H', 'q', 0), ('K', 0, 'p')]), segments=Q4 + [seg('O', 'H', '{{p}}'), seg('O', 'K', '{{q}}')],
+          angles=[ang('H', 'D', 'O', right=True), ang('K', 'O', 'B', right=True)]),
+ 40: cons(pgram('a', 'a', 60), segments=poly('A', 'B', 'C', 'D', labels={('A', 'B'): '{{a}}'}) + [seg('A', 'C', '?')], ticks=SIDES4,
+          angles=[ang('A', 'D', 'B', '60°')]),
+ 41: cons([('A', 0, 0), ('D', 'a', 0), ('B', '(b^2 + a^2 - d^2) / (2 * a)', 'sqrt(b^2 - ((b^2 + a^2 - d^2) / (2 * a))^2)'),
+           ('C', '(b^2 + a^2 - d^2) / (2 * a) + a', 'sqrt(b^2 - ((b^2 + a^2 - d^2) / (2 * a))^2)')],
+          segments=poly('A', 'B', 'C', 'D', labels={('A', 'B'): '{{b}}', ('A', 'D'): '{{a}}'}) + [seg('B', 'D', '{{d}}'), seg('A', 'C', dash=True)]),
+ 45: cons(pgram('a', 'b', 60, extra=[on_bc('K', 'b', 'b', 60), on_bc('M', 'a - b', 'b', 60)]),
+          segments=[seg('A', 'B', '{{b}}'), seg('B', 'C'), seg('K', 'M', '?'), seg('C', 'D'), seg('D', 'A', '{{a}}'), seg('A', 'K'), seg('D', 'M')],
+          angles=[ang('A', 'D', 'K'), ang('A', 'K', 'B'), ang('D', 'M', 'A', arcs=2), ang('D', 'C', 'M', arcs=2)]),
+ 49: cons(rect('0.866 * d', '0.5 * d'), segments=Q4 + [seg('B', 'D', '{{d}}')], angles=[RA, ang('D', 'A', 'B', '30°')]),
+ 58: cons(pgram('a', 'a', 60), segments=poly('A', 'B', 'C', 'D', labels={('A', 'B'): '{{a}}'}) + [seg('B', 'D', '?')], ticks=SIDES4,
+          angles=[ang('B', 'A', 'C', '120°')]),
+})
 topic = {"slug": "parallelograms", "subject": "geometry", "locale": "ru",
  "title": "Параллелограмм, прямоугольник, ромб, квадрат",
  "summary": "Параллелограмм и его свойства и признаки; прямоугольник, ромб, квадрат; диагонали четырёхугольников.",

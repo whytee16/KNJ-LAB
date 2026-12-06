@@ -81,6 +81,69 @@ T += [
  num(H, 'В равнобедренную трапецию вписана окружность, основания {{a}} и {{t}}. Найдите высоту (округлите до сотых).', 'sqrt(a * t)', '', 'Высота — среднее геометрическое оснований.', AT, decimals=2),
  formula(H, 'Запишите отрезок через точку пересечения диагоналей параллельно основаниям $a$ и $b$.', '2 * a * b / (a + b)', ['a', 'b'], 'Среднее гармоническое.', rng=(1, 9)),
 ]
+
+# Stage Р3: figures by template index (0-based).
+Q4 = poly('A', 'B', 'C', 'D')
+PAR = [{"from": 'A', "to": 'D'}, {"from": 'B', "to": 'C'}]
+
+
+def tz(a, t, h, extra=(), segs=(), labels=None, **kw):
+    lab = {('A', 'D'): '{{a}}', ('B', 'C'): '{{t}}'} if labels is None else labels
+    return cons(trap4(a, t, h, extra), segments=poly('A', 'B', 'C', 'D', labels=lab) + list(segs), parallel=PAR, **kw)
+
+
+def tri_mid(a):
+    return cons([('A', 0, 0), ('C', a, 0), ('B', f'0.35 * {a}', f'0.6 * {a}'), ('M', f'0.175 * {a}', f'0.3 * {a}'), ('N', f'0.675 * {a}', f'0.3 * {a}')],
+                segments=[seg('A', 'B'), seg('B', 'C')], ticks=[tick('A', 'M'), tick('M', 'B'), tick('B', 'N', 2), tick('N', 'C', 2)])
+
+
+HB = ('H', '(a - t) / 2', 0)
+# Midline of trap(a, t, h): M on AB, N on CD; P and Q where it meets AC and BD.
+MID = [('M', '(a - t) / 4', 'h / 2'), ('N', '(3 * a + t) / 4', 'h / 2')]
+H6 = '0.6 * a'
+yo6 = '0.6 * a * a / (a + t)'
+f1 = tri_mid('a'); f1['segments'] += [seg('A', 'C', '{{a}}'), seg('M', 'N', '?')]
+f26 = tri_mid('2 * m'); f26['segments'] += [seg('A', 'C', '?'), seg('M', 'N', '{{m}}')]
+c30 = tri3(['A', 'B', 'C'], '2 * p', '2 * q', '2 * r')
+X, Y = c30[2][1], c30[2][2]
+figs(T, {
+ 1: f1,
+ 2: tz('2 * m - t', 't', 7, [('M', '(m - t / 2) / 2', 3.5), ('N', '(3 * m - t / 2) / 2 ', 3.5)], [seg('M', 'N', '{{m}}')], labels={('A', 'D'): '?', ('B', 'C'): '{{t}}'},
+       ticks=[tick('A', 'M'), tick('M', 'B'), tick('C', 'N', 2), tick('N', 'D', 2)]),
+ 3: cons([('A', 0, 0), ('D', 8, 0), ('B', '3 * cos(u * pi / 180)', '3 * sin(u * pi / 180)'), ('C', '3 * cos(u * pi / 180) + 3', '3 * sin(u * pi / 180)')],
+         segments=Q4, parallel=PAR, angles=[ang('A', 'D', 'B', '{{u}}°'), ang('B', 'A', 'C', '?')]),
+ 4: tz(8, 4, '2 * tan(u * pi / 180)', labels={}, ticks=[tick('A', 'B'), tick('C', 'D')], angles=[ang('A', 'D', 'B', '{{u}}°'), ang('D', 'C', 'A', '?')]),
+ 16: tz('a', 't', 'h', MID + [('P', '(a + t) / 4', 'h / 2'), ('Q', '(3 * a - t) / 4', 'h / 2')],
+        [seg('A', 'C', dash=True), seg('B', 'D', dash=True), seg('M', 'N'), seg('P', 'Q', '?')]),
+ 17: tz('a', 't', 'h', [HB], [seg('B', 'H', dash=True), seg('A', 'H', '?')], ticks=[tick('A', 'B'), tick('C', 'D')], angles=[ang('H', 'D', 'B', right=True)]),
+ 18: tz('a', 't', '(a - t) / 2', [HB], [seg('B', 'H', '?', dash=True)], ticks=[tick('A', 'B'), tick('C', 'D')],
+        angles=[ang('A', 'D', 'B', '45°'), ang('H', 'D', 'B', right=True)]),
+ 25: cons([('A', 0, 0), ('B', 0, 'a - t'), ('C', 't', 'a - t'), ('D', 'a', 0)], segments=poly('A', 'B', 'C', 'D', labels={('A', 'D'): '{{a}}', ('B', 'C'): '{{t}}', ('A', 'B'): '?'}),
+          parallel=PAR, angles=[ang('A', 'D', 'B', right=True), ang('D', 'C', 'A', '45°')]),
+ 26: f26,
+ 30: cons(c30 + [('K', f'(2 * r + {X}) / 2', f'({Y}) / 2'), ('L', f'({X}) / 2', f'({Y}) / 2'), ('N', 'r', 0)],
+          segments=poly('A', 'B', 'C') + [seg('K', 'L', '{{r}}'), seg('L', 'N', '{{p}}'), seg('N', 'K', '{{q}}')]),
+ 31: tz('a', 't', 'hh', [HB + (True,)], [seg('B', 'H', '?', dash=True)], labels={('A', 'D'): '{{a}}', ('B', 'C'): '{{t}}', ('A', 'B'): '{{c}}'},
+        ticks=[tick('A', 'B'), tick('C', 'D')], angles=[ang('H', 'D', 'B', right=True)]),
+ 34: tz('a', 't', 'h', MID + [('P', '(a + t) / 4', 'h / 2')], [seg('A', 'C', dash=True), seg('M', 'P'), seg('P', 'N')]),
+ 40: tz('a', 't', H6, [('O', 'a / 2', yo6)], [seg('A', 'C'), seg('B', 'D')]),
+ 43: cons([('A', 0, 0), ('B', 'p', 4), ('C', 'q', 4), ('D', 'p + q', 0), ('H', 'p', 0), ('M', 'p / 2', 2), ('N', 'p + q - p / 2', 2)],
+          segments=[seg('A', 'H', '{{p}}'), seg('H', 'D', '{{q}}'), seg('A', 'B'), seg('B', 'C'), seg('C', 'D'), seg('B', 'H', dash=True), seg('M', 'N', '?')],
+          parallel=PAR, ticks=[tick('A', 'B'), tick('C', 'D')], angles=[ang('H', 'D', 'B', right=True)]),
+ 45: tz('a', 't', '(a + t) / 2', [HB, ('O', 'a / 2', 'a / 2')], [seg('A', 'C'), seg('B', 'D'), seg('B', 'H', '?', dash=True)],
+        angles=[ang('O', 'D', 'C', right=True)]),
+ 47: tz('a', 't', H6, [('K', f'(a - t) * a / (2 * (a + t))', yo6), ('L', f'a - (a - t) * a / (2 * (a + t))', yo6)],
+        [seg('A', 'C', dash=True), seg('B', 'D', dash=True), seg('K', 'L', '?')]),
+ 49: cons(trap4('a', 'a / 2', 'a * sqrt(3) / 4'), segments=poly('A', 'B', 'C', 'D', labels={('A', 'D'): '{{a}}', ('B', 'C'): '?'}) + [seg('A', 'C')],
+          parallel=PAR, ticks=[tick('A', 'B'), tick('C', 'D')], angles=[ang('A', 'D', 'B', '60°'), ang('C', 'A', 'D', right=True)]),
+ 55: tz('a', 't', 'h', [('S', 'a / 2', 'h * a / (a - t)'), ('P', 'a / 2', 'h', True), HB + (True,)],
+        [seg('B', 'S', dash=True), seg('C', 'S', dash=True), seg('S', 'P', '?', dash=True), seg('B', 'H', '{{h}}', dash=True)],
+        labels={('A', 'D'): '{{a}}'}, angles=[ang('H', 'D', 'B', right=True)]),
+ 56: tz('a', 't', 'sqrt(a * t)', [('O', 'a / 2', 'sqrt(a * t) / 2')], labels={('A', 'D'): '{{a}}', ('B', 'C'): '{{t}}', ('A', 'B'): '?'},
+        circles=[{"at": 'O', "r": 'sqrt(a * t) / 2'}], ticks=[tick('A', 'B'), tick('C', 'D')]),
+ 58: tz('a', 't', 'sqrt(a * t)', [('O', 'a / 2', 'sqrt(a * t) / 2'), HB], [seg('B', 'H', '?', dash=True)],
+        circles=[{"at": 'O', "r": 'sqrt(a * t) / 2'}], ticks=[tick('A', 'B'), tick('C', 'D')]),
+})
 topic = {"slug": "trapezoid", "subject": "geometry", "locale": "ru",
  "title": "Трапеция. Средняя линия. Теорема Фалеса",
  "summary": "Трапеция и её виды, средняя линия треугольника и трапеции, теорема Фалеса, свойства равнобедренной трапеции.",

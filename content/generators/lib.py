@@ -248,3 +248,15 @@ def foot_c(u, name='H'):
 def mid_ab(u, name='M'):
     """Midpoint of AB in right_c(u)."""
     return (name, 2, f'2 * tan(({u}) * pi / 180)')
+
+
+def pgram(a, b, u, names='ABCD', extra=()):
+    """Parallelogram ABCD: A = (0, 0), AD = a along the x-axis, AB = b at the angle u (degrees)."""
+    A, B, C, D = names
+    bx, by = f'({b}) * cos(({u}) * pi / 180)', f'({b}) * sin(({u}) * pi / 180)'
+    return [(A, 0, 0), (B, bx, by), (C, f'{bx} + {_e(a)}', by), (D, a, 0)] + list(extra)
+
+
+def trap4(a, t, h, extra=()):
+    """Isosceles trapezoid ABCD: AD = a on the x-axis from (0, 0), BC = t at the height h."""
+    return [('A', 0, 0), ('B', f'(({a}) - ({t})) / 2', h), ('C', f'(({a}) + ({t})) / 2', h), ('D', a, 0)] + list(extra)
