@@ -87,6 +87,70 @@ T += [
  num(H, 'Сколько окружностей заданного радиуса {{r}} касается данной прямой в данной точке?', '2', '', 'По одной с каждой стороны прямой.', R),
  formula(H, 'Запишите длину общей внешней касательной двух касающихся внешне окружностей радиусов $a$ и $b$.', '2 * sqrt(a * b)', ['a', 'b'], '$\\sqrt{(a + b)^2 - (a - b)^2}$.', rng=(1, 9)),
 ]
+
+# Stage Р3: figures by template index (0-based).
+def ring(r, pts, **kw):
+    """Circle of radius r centred at O = (0, 0) with extra points."""
+    return cons([('O', 0, 0)] + pts, circles=[{"at": 'O', "r": r}], **kw)
+
+
+def tangents(r, d):
+    """O, the point A = (d, 0) outside and the touching points B (upper) and C (lower)."""
+    return [('A', d, 0), ('B', f'({r})^2 / ({d})', f'({r}) * sqrt(({d})^2 - ({r})^2) / ({d})'),
+            ('C', f'({r})^2 / ({d})', f'-({r}) * sqrt(({d})^2 - ({r})^2) / ({d})')]
+
+
+def in_angle(u, r=2):
+    """Circle of radius r in the angle u with the vertex A on the x-axis (tangent points B, C)."""
+    h = f'(({u}) * pi / 360)'
+    return [('A', f'({r}) / sin{h}', 0), ('B', f'({r}) * sin{h}', f'({r}) * cos{h}'), ('C', f'({r}) * sin{h}', f'-({r}) * cos{h}')]
+
+
+def at(name, r, deg):
+    return (name, f'({r}) * cos({deg} * pi / 180)', f'({r}) * sin({deg} * pi / 180)')
+
+
+RB = ang('B', 'O', 'A', right=True)
+RC_ = ang('C', 'O', 'A', right=True)
+TAN = [seg('A', 'B'), seg('A', 'C'), seg('O', 'B', dash=True), seg('O', 'C', dash=True)]
+figs(T, {
+ 1: ring('d / 2', [('A', '-d / 2', 0), ('B', 'd / 2', 0), at('C', 'd / 2', 60)], segments=[seg('A', 'B', '{{d}}'), seg('O', 'C', '?')]),
+ 2: ring('r', [at('A', 'r', 120), at('B', 'r', 200), at('C', 'r', 20)], segments=[seg('O', 'A', '{{r}}'), seg('B', 'C', '?')]),
+ 3: ring(3, [('T', 0, -3), ('_l', -4.5, -3, True), ('_r', 4.5, -3, True)], lines=[{"through": ['_l', '_r']}],
+         segments=[seg('O', 'T')], angles=[ang('T', 'O', '_r', '?')]),
+ 15: ring(2, tangents(2, 5), segments=[seg('A', 'B', '{{a}}'), seg('A', 'C', '?'), seg('O', 'B', dash=True), seg('O', 'C', dash=True)]),
+ 16: ring('r', tangents('r', 'd')[:2], segments=[seg('O', 'A', '{{d}}'), seg('O', 'B', '{{r}}'), seg('A', 'B', '?')], angles=[RB]),
+ 17: ring('sqrt((c / 2)^2 + d^2)', [('A', '-c / 2', '-d'), ('B', 'c / 2', '-d'), ('H', 0, '-d')],
+          segments=[seg('A', 'B', '{{c}}'), seg('O', 'H', '{{d}}'), seg('O', 'A', '?')], angles=[ang('H', 'O', 'B', right=True)]),
+ 18: ring('0.65 * c', [('A', '-c / 2', '-0.415 * c'), ('B', 'c / 2', '-0.415 * c'), ('H', 0, '-0.415 * c'), ('M', 0, '0.65 * c'), ('N', 0, '-0.65 * c')],
+          segments=[seg('A', 'H', '?'), seg('H', 'B'), seg('M', 'N')], angles=[ang('H', 'O', 'B', right=True)]),
+ 19: ring(2, in_angle('u'), segments=TAN, angles=[ang('A', 'B', 'C', '{{u}}°'), ang('O', 'B', 'C', '?'), RB, RC_]),
+ 25: ring('r', [('A', 'd', 0), at('R', 'r', 120)], segments=[seg('O', 'A', '{{d}}'), seg('O', 'R', '{{r}}')]),
+ 26: ring('r', [('A', 'd', 0), at('R', 'r', 120)], segments=[seg('O', 'A', '{{d}}'), seg('O', 'R', '{{r}}')]),
+ 28: ring('c', [('A', 'c', 0), at('B', 'c', 60)], segments=[seg('O', 'A', '?'), seg('O', 'B'), seg('A', 'B', '{{c}}')], angles=[ang('O', 'A', 'B', '60°')]),
+ 30: ring('r', [('A', '-c / 2', '-sqrt(r^2 - c^2 / 4)'), ('B', 'c / 2', '-sqrt(r^2 - c^2 / 4)'), ('H', 0, '-sqrt(r^2 - c^2 / 4)')],
+          segments=[seg('A', 'B', '{{c}}'), seg('O', 'B', '{{r}}'), seg('O', 'H', '?')], angles=[ang('H', 'O', 'B', right=True)]),
+ 31: ring(2, in_angle('u'), segments=TAN, angles=[ang('A', 'B', 'C', '{{u}}°'), ang('O', 'B', 'C', '?'), RB, RC_]),
+ 32: cons([('O', 0, 0), ('Q', 'r + q', 0), at('R', 'r', 120), ('S', '(r + q) + q * cos(60 * pi / 180)', 'q * sin(60 * pi / 180)')],
+          circles=[{"at": 'O', "r": 'r'}, {"at": 'Q', "r": 'q'}], segments=[seg('O', 'Q', '?', dash=True), seg('O', 'R', '{{r}}'), seg('Q', 'S', '{{q}}')]),
+ 33: cons([('O', 0, 0), ('Q', 'q - r', 0), at('S', 'q', 120), ('R', 'q - r', '-r')],
+          circles=[{"at": 'O', "r": 'q'}, {"at": 'Q', "r": 'r'}], segments=[seg('O', 'Q', '?', dash=True), seg('O', 'S', '{{q}}'), seg('Q', 'R', '{{r}}')]),
+ 40: ring('r', [('A', 'r', 0), ('B', 0, 'r'), ('H', 'r / 2', 'r / 2')], segments=[seg('O', 'A', '{{r}}'), seg('O', 'B'), seg('A', 'B'), seg('O', 'H', '?')],
+          angles=[ang('O', 'A', 'B', right=True), ang('H', 'O', 'B', right=True)]),
+ 41: ring(2, in_angle(60), segments=[seg('A', 'B', '{{a}}'), seg('A', 'C'), seg('B', 'C', '?')], angles=[ang('A', 'B', 'C', '60°')]),
+ 45: ring(13, [('A', '-a / 2', 'sqrt(169 - a^2 / 4)'), ('B', 'a / 2', 'sqrt(169 - a^2 / 4)'), ('K', 2, 'sqrt(169 - a^2 / 4)'),
+               ('C', '-b / 2', 'sqrt(169 - b^2 / 4)'), ('D', 'b / 2', 'sqrt(169 - b^2 / 4)'), ('L', 2, 'sqrt(169 - b^2 / 4)')],
+          segments=[seg('A', 'B', '{{a}}'), seg('C', 'D', '{{b}}'), seg('K', 'L', '?')]),
+ 46: ring('r', in_angle(60, 'r'), segments=TAN[:2] + [seg('O', 'B', '{{r}}'), seg('O', 'A', '?', dash=True)], angles=[ang('A', 'B', 'C', '60°'), RB]),
+ 47: ring('r', in_angle(60, 'r'), segments=[seg('A', 'B', '?'), seg('A', 'C'), seg('O', 'B', '{{r}}'), seg('O', 'C', dash=True)], angles=[ang('A', 'B', 'C', '60°'), RB]),
+ 48: cons([('O', 0, 'r'), ('Q', '2 * sqrt(r * q)', 'q'), ('T', 0, 0), ('S', '2 * sqrt(r * q)', 0), ('_l', -2, 0, True), ('_r', '2 * sqrt(r * q) + 2', 0, True)],
+          circles=[{"at": 'O', "r": 'r'}, {"at": 'Q', "r": 'q'}], lines=[{"through": ['_l', '_r']}],
+          segments=[seg('O', 'T', '{{r}}'), seg('Q', 'S', '{{q}}'), seg('T', 'S', '?'), seg('O', 'Q', dash=True)]),
+ 49: ring('r', tangents('r', 'd'), segments=[seg('A', 'B'), seg('A', 'C'), seg('O', 'A', '{{d}}'), seg('O', 'B', '{{r}}'), seg('B', 'C', '?')], angles=[RB]),
+ 55: cons(tri3(['A', 'B', 'C'], 'b + c', 'a + c', 'a + b'), circles=[{"at": 'A', "r": 'a'}, {"at": 'B', "r": 'b'}, {"at": 'C', "r": 'c'}],
+          segments=poly('A', 'B', 'C', dash=True)),
+ 56: ring('r', in_angle(60, 'r'), segments=TAN[:2] + [seg('O', 'B', '{{r}}'), seg('O', 'A', '?', dash=True)], angles=[ang('A', 'B', 'C', '60°'), RB]),
+})
 topic = {"slug": "circle-7", "subject": "geometry", "locale": "ru",
  "title": "Окружность. Касательная, хорда, диаметр",
  "summary": "Окружность и круг, радиус, хорда, диаметр, касательная и её свойства, взаимное расположение прямой и окружности, двух окружностей.",

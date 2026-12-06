@@ -74,4 +74,21 @@ describe('plane constructions', () => {
     ).toThrow(FigureError);
     expect(() => scene({ points: [...pts, { name: 'A', at: [2, 2] }] })).toThrow(FigureError);
   });
+
+  it('circles by a centre and a radius', () => {
+    const pts = [
+      { name: 'O', at: [0, 0] },
+      { name: 'A', at: ['r', 0] },
+    ];
+    const ps = scene({ points: pts, circles: [{ at: 'O', r: 'r' }] }, { r: 3 });
+    const c = ps.find((p) => p.t === 'circle') as { c: number[]; r: number };
+    expect(c.r).toBe(3);
+    expect(c.c).toEqual([0, 0]);
+    expect(() => scene({ points: pts, circles: [{ at: 'O', r: 0 }] }, { r: 3 })).toThrow(
+      FigureError,
+    );
+    expect(() => scene({ points: pts, circles: [{ at: 'X', r: 1 }] }, { r: 3 })).toThrow(
+      FigureError,
+    );
+  });
 });

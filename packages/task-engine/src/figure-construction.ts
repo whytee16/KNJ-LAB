@@ -52,6 +52,11 @@ export const constructionSchema = z.object({
     )
     .max(4)
     .default([]),
+  /** Circles by a centre point and a radius. */
+  circles: z
+    .array(z.object({ at: ref, r: num }))
+    .max(3)
+    .default([]),
   /** Equal segments: `n` short strokes across the middle. */
   ticks: z
     .array(z.object({ from: ref, to: ref, n: z.number().int().min(1).max(3).default(1) }))
@@ -91,7 +96,15 @@ export function constructionPrims(
     if (!p) throw new FigureError(`unknown point ${name}`);
     return p;
   };
-  const all = [...pts.values()];
+  const rings = spec.circles.map((c) => {
+    const r = n(c.r);
+    if (!(r > 0) || !Number.isFinite(r)) throw new FigureError('circle radius must be positive');
+    return { c: get(c.at), r };
+  });
+  const all = [
+    ...pts.values(),
+    ...rings.flatMap(({ c, r }): Pt[] => [add(c, [r, r]), sub(c, [r, r])]),
+  ];
   const xs = all.map((p) => p[0]);
   const ys = all.map((p) => p[1]);
   const size = Math.max(1, Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys));
@@ -111,7 +124,7 @@ export function constructionPrims(
     return add(mul(add(a, b), 0.5), [-u[1] * d, u[0] * d]);
   };
 
-  const out: Prim[] = [];
+  const out: Prim[] = rings.map(({ c, r }): Prim => ({ t: 'circle', c, r, tone: 'ink' }));
   const ext = size * 0.25;
   for (const l of spec.lines) {
     const [a, b] = [get(l.through[0]), get(l.through[1])];
