@@ -85,6 +85,31 @@ T += [
  num(H, 'Площадь круга {{s}}. Найдите площадь вписанного в него квадрата (до сотых).', '2 * s / pi', '', '$S_{кв} = 2R^2$.', [C('s', [10, 20, 50])], decimals=2),
  formula(H, 'Запишите площадь правильного $n$-угольника, вписанного в окружность радиуса 1, через $n$ (используйте sin и pi).', 'n / 2 * sin(2 * pi / n)', ['n'], '$n$ треугольников с углом $2\\pi/n$.', rng=(3, 12)),
 ]
+# Stage Р3: figures by template index (0-based).
+HEX = lambda r: [oc(n, r, 60 * i) for i, n in enumerate('ABCDEF')]
+SQ = lambda h: [('A', f'-({h})', f'-({h})'), ('B', f'-({h})', h), ('C', h, h), ('D', h, f'-({h})')]
+SQS = [tick('A', 'B'), tick('B', 'C'), tick('C', 'D'), tick('D', 'A')]
+
+figs(T, {
+ 11: ring('d / 2', [('A', '-d / 2', 0), ('B', 'd / 2', 0)], segments=[seg('A', 'B', '{{d}}')]),
+ 17: ring('r', [oc('A', 'r', 0), oc('B', 'r', 'u')], segments=[seg('O', 'A', '{{r}}'), seg('O', 'B')], angles=[ang('O', 'A', 'B', '{{u}}°')]),
+ 28: ring('a', HEX('a'), segments=poly(*'ABCDEF', labels={('A', 'B'): '{{a}}'}) + [seg('O', 'D', '?', dash=True)]),
+ 30: cons([('O', 0, 0), ('K', 'r * cos(pi / 4)', '-r * sin(pi / 4)', True), ('L', 0, 'q', True)], segments=[seg('O', 'K', '{{r}}'), seg('O', 'L', '{{q}}')],
+          circles=[{"at": 'O', "r": 'r'}, {"at": 'O', "r": 'q'}]),
+ 31: cons(HEX('a') + [('O', 0, 0, True)], segments=poly(*'ABCDEF', labels={('A', 'B'): '{{a}}'})),
+ 32: cons(SQ('r') + [('O', 0, 0), ('K', 0, '-r', True)], segments=poly('A', 'B', 'C', 'D') + [seg('O', 'K', '{{r}}'), seg('O', 'C', '?', dash=True)],
+          circles=[{"at": 'O', "r": 'r'}, {"at": 'O', "r": 'r * sqrt(2)'}]),
+ 33: ring('r', [oc('A', 'r', 0), oc('B', 'r', 90)], segments=[seg('O', 'A', '{{r}}'), seg('O', 'B'), seg('A', 'B')], angles=[ang('O', 'A', 'B', right=True)]),
+ 34: cons(SQ('a / 2') + [('O', 0, 0, True)], segments=poly('A', 'B', 'C', 'D', labels={('A', 'D'): '{{a}}'}), ticks=SQS,
+          circles=[{"at": 'O', "r": 'a / sqrt(2)'}]),
+ 47: ring('a', HEX('a'), segments=poly(*'ABCDEF', labels={('A', 'B'): '{{a}}'}) + [seg('O', 'D', '{{a}}', dash=True)]),
+ 48: cons(SQ('a / 2') + [('O', 0, 0, True)], segments=poly('A', 'B', 'C', 'D', labels={('A', 'D'): '{{a}}'}), ticks=SQS, circles=[{"at": 'O', "r": 'a / 2'}]),
+ 49: cons([('O', 0, 0), ('A', '-c / 2', '-c / 3'), ('B', 'c / 2', '-c / 3'), ('K', 0, '-c / 3')], segments=[seg('A', 'B', '{{c}}', at=0.25), seg('O', 'K', dash=True)],
+          angles=[ang('K', 'B', 'O', right=True)], circles=[{"at": 'O', "r": 'c / 3'}, {"at": 'O', "r": 'sqrt(c^2 / 9 + c^2 / 4)'}]),
+ 56: cons(tri3('ABC', 6, 6, 6, dx=-3, dy='-sqrt(3)') + [('O', 0, 0, True)], segments=poly('A', 'B', 'C'), ticks=[tick('A', 'B'), tick('B', 'C'), tick('C', 'A')],
+          circles=[{"at": 'O', "r": 'sqrt(3)'}, {"at": 'O', "r": '2 * sqrt(3)'}]),
+ 58: cons(SQ('sqrt(s / pi) / sqrt(2)') + [('O', 0, 0, True)], segments=poly('A', 'B', 'C', 'D'), ticks=SQS, circles=[{"at": 'O', "r": 'sqrt(s / pi)'}]),
+})
 topic = {"slug": "regular-polygons-circle", "subject": "geometry", "locale": "ru",
  "title": "Правильные многоугольники. Длина окружности и площадь круга",
  "summary": "Правильные многоугольники, вписанные и описанные окружности, длина окружности и дуги, площадь круга, сектора и сегмента.",
