@@ -133,10 +133,14 @@ export function constructionPrims(
     unit(sub(b, a));
     out.push({ t: 'line', a, b, tone: 'ink', dash: s.dash });
     if (s.label) {
-      // On the outer side of the segment, away from the centre of the figure.
+      // On the outer side of the segment, away from the centre of the figure. Points on one line
+      // (a tie) get the label below, while their names go above.
       const left = beside(a, b, g);
       const right = beside(b, a, g);
-      const far = Math.hypot(...sub(left, centre)) >= Math.hypot(...sub(right, centre));
+      const below = left[1] < right[1] ? left : right;
+      const dl = Math.hypot(...sub(left, centre));
+      const dr = Math.hypot(...sub(right, centre));
+      const far = Math.abs(dl - dr) < size * 1e-6 ? below === left : dl > dr;
       out.push({ t: 'text', at: far ? left : right, s: L(s.label)! });
     }
   }
@@ -187,12 +191,14 @@ export function constructionPrims(
     if (Math.abs(d) < 1e-9) throw new FigureError('zero angle');
     if (d < 0) a0 = a1;
     const span = Math.abs(d);
-    const r = g * 2;
+    // Small angles of a small part of the figure get a smaller arc, so labels do not run together.
+    const near = Math.min(Math.hypot(...sub(get(an.from), v)), Math.hypot(...sub(get(an.to), v)));
+    const r = Math.min(g * 2, near * 0.22);
     for (let i = 0; i < an.arcs; i++)
       out.push({ t: 'arc', c: v, r: r + i * g * 0.25, a0, a1: a0 + span, tone: 'accent' });
     if (an.s) {
       const m = a0 + span / 2;
-      const rr = r + (an.arcs - 1) * g * 0.25 + g * 1.3;
+      const rr = r + (an.arcs - 1) * g * 0.25 + Math.min(g * 1.3, r * 0.7);
       out.push({
         t: 'text',
         at: [v[0] + rr * Math.cos(m), v[1] + rr * Math.sin(m)],

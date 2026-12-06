@@ -14,7 +14,57 @@
       "constraints": [],
       "answer": "180 - u",
       "tolerance": {},
-      "unit": "°"
+      "unit": "°",
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "_o",
+            "at": [0, 0],
+            "hidden": true
+          },
+          {
+            "name": "_a",
+            "at": [3.0, 0.0],
+            "hidden": true
+          },
+          {
+            "name": "_b",
+            "at": [-3.0, 0.0],
+            "hidden": true
+          },
+          {
+            "name": "_c",
+            "at": ["3 * cos((u) * pi / 180)", "3 * sin((u) * pi / 180)"],
+            "hidden": true
+          }
+        ],
+        "rays": [
+          {
+            "from": "_o",
+            "through": "_c"
+          }
+        ],
+        "angles": [
+          {
+            "at": "_o",
+            "from": "_a",
+            "to": "_c",
+            "s": "{{u}}°"
+          },
+          {
+            "at": "_o",
+            "from": "_c",
+            "to": "_b",
+            "s": "?"
+          }
+        ],
+        "lines": [
+          {
+            "through": ["_a", "_b"]
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -39,7 +89,60 @@
       "constraints": [],
       "answer": "u",
       "tolerance": {},
-      "unit": "°"
+      "unit": "°",
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "_o",
+            "at": [0, 0],
+            "hidden": true
+          },
+          {
+            "name": "_a",
+            "at": [3.0, 0.0],
+            "hidden": true
+          },
+          {
+            "name": "_c",
+            "at": ["3 * cos((u) * pi / 180)", "3 * sin((u) * pi / 180)"],
+            "hidden": true
+          },
+          {
+            "name": "_b",
+            "at": [-3.0, 0.0],
+            "hidden": true
+          },
+          {
+            "name": "_d",
+            "at": ["3 * cos((u + 180) * pi / 180)", "3 * sin((u + 180) * pi / 180)"],
+            "hidden": true
+          }
+        ],
+        "rays": [],
+        "angles": [
+          {
+            "at": "_o",
+            "from": "_a",
+            "to": "_c",
+            "s": "{{u}}°"
+          },
+          {
+            "at": "_o",
+            "from": "_b",
+            "to": "_d",
+            "s": "?"
+          }
+        ],
+        "lines": [
+          {
+            "through": ["_a", "_b"]
+          },
+          {
+            "through": ["_c", "_d"]
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -69,7 +172,37 @@
       "constraints": [],
       "answer": "a + b",
       "tolerance": {},
-      "unit": "см"
+      "unit": "см",
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "A",
+            "at": [0, 0]
+          },
+          {
+            "name": "C",
+            "at": ["a", 0]
+          },
+          {
+            "name": "B",
+            "at": ["a + b", 0]
+          }
+        ],
+        "segments": [
+          {
+            "from": "A",
+            "to": "C",
+            "label": "{{a}} см"
+          },
+          {
+            "from": "C",
+            "to": "B",
+            "label": "{{b}} см"
+          }
+        ],
+        "ticks": []
+      }
     },
     "texts": {
       "ru": {
@@ -99,7 +232,37 @@
       "constraints": [],
       "answer": "l - a",
       "tolerance": {},
-      "unit": "см"
+      "unit": "см",
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "A",
+            "at": [0, 0]
+          },
+          {
+            "name": "C",
+            "at": ["a", 0]
+          },
+          {
+            "name": "B",
+            "at": ["l", 0]
+          }
+        ],
+        "segments": [
+          {
+            "from": "A",
+            "to": "C",
+            "label": "{{a}} см"
+          },
+          {
+            "from": "C",
+            "to": "B",
+            "label": "?"
+          }
+        ],
+        "ticks": []
+      }
     },
     "texts": {
       "ru": {
@@ -124,7 +287,57 @@
       "constraints": [],
       "answer": "180 - u",
       "tolerance": {},
-      "unit": "°"
+      "unit": "°",
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "_o",
+            "at": [0, 0],
+            "hidden": true
+          },
+          {
+            "name": "_a",
+            "at": [3.0, 0.0],
+            "hidden": true
+          },
+          {
+            "name": "_b",
+            "at": [-3.0, 0.0],
+            "hidden": true
+          },
+          {
+            "name": "_c",
+            "at": ["3 * cos((u) * pi / 180)", "3 * sin((u) * pi / 180)"],
+            "hidden": true
+          }
+        ],
+        "rays": [
+          {
+            "from": "_o",
+            "through": "_c"
+          }
+        ],
+        "angles": [
+          {
+            "at": "_o",
+            "from": "_a",
+            "to": "_c",
+            "s": "{{u}}°"
+          },
+          {
+            "at": "_o",
+            "from": "_c",
+            "to": "_b",
+            "s": "?"
+          }
+        ],
+        "lines": [
+          {
+            "through": ["_a", "_b"]
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -261,7 +474,60 @@
       "constraints": [],
       "answer": "180 - u",
       "tolerance": {},
-      "unit": "°"
+      "unit": "°",
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "_o",
+            "at": [0, 0],
+            "hidden": true
+          },
+          {
+            "name": "_a",
+            "at": [3.0, 0.0],
+            "hidden": true
+          },
+          {
+            "name": "_c",
+            "at": ["3 * cos((u) * pi / 180)", "3 * sin((u) * pi / 180)"],
+            "hidden": true
+          },
+          {
+            "name": "_b",
+            "at": [-3.0, 0.0],
+            "hidden": true
+          },
+          {
+            "name": "_d",
+            "at": ["3 * cos((u + 180) * pi / 180)", "3 * sin((u + 180) * pi / 180)"],
+            "hidden": true
+          }
+        ],
+        "rays": [],
+        "angles": [
+          {
+            "at": "_o",
+            "from": "_a",
+            "to": "_c",
+            "s": "{{u}}°"
+          },
+          {
+            "at": "_o",
+            "from": "_c",
+            "to": "_b",
+            "s": "?"
+          }
+        ],
+        "lines": [
+          {
+            "through": ["_a", "_b"]
+          },
+          {
+            "through": ["_c", "_d"]
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -286,7 +552,47 @@
       "constraints": [],
       "answer": "2 * a",
       "tolerance": {},
-      "unit": "см"
+      "unit": "см",
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "A",
+            "at": [0, 0]
+          },
+          {
+            "name": "M",
+            "at": ["a", 0]
+          },
+          {
+            "name": "B",
+            "at": ["2 * a", 0]
+          }
+        ],
+        "segments": [
+          {
+            "from": "A",
+            "to": "M",
+            "label": "{{a}} см"
+          },
+          {
+            "from": "M",
+            "to": "B"
+          }
+        ],
+        "ticks": [
+          {
+            "from": "A",
+            "to": "M",
+            "n": 1
+          },
+          {
+            "from": "M",
+            "to": "B",
+            "n": 1
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -328,7 +634,58 @@
       "constraints": [],
       "answer": "u / 2",
       "tolerance": {},
-      "unit": "°"
+      "unit": "°",
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "_o",
+            "at": [0, 0],
+            "hidden": true
+          },
+          {
+            "name": "_a",
+            "at": [3.0, 0.0],
+            "hidden": true
+          },
+          {
+            "name": "_c",
+            "at": ["3 * cos((u / 2) * pi / 180)", "3 * sin((u / 2) * pi / 180)"],
+            "hidden": true
+          },
+          {
+            "name": "_b",
+            "at": ["3 * cos((u) * pi / 180)", "3 * sin((u) * pi / 180)"],
+            "hidden": true
+          }
+        ],
+        "rays": [
+          {
+            "from": "_o",
+            "through": "_a"
+          },
+          {
+            "from": "_o",
+            "through": "_c"
+          },
+          {
+            "from": "_o",
+            "through": "_b"
+          }
+        ],
+        "angles": [
+          {
+            "at": "_o",
+            "from": "_a",
+            "to": "_c"
+          },
+          {
+            "at": "_o",
+            "from": "_c",
+            "to": "_b"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -353,7 +710,55 @@
       "constraints": [],
       "answer": "(180 + d) / 2",
       "tolerance": {},
-      "unit": "°"
+      "unit": "°",
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "_o",
+            "at": [0, 0],
+            "hidden": true
+          },
+          {
+            "name": "_a",
+            "at": [3.0, 0.0],
+            "hidden": true
+          },
+          {
+            "name": "_b",
+            "at": [-3.0, 0.0],
+            "hidden": true
+          },
+          {
+            "name": "_c",
+            "at": ["3 * cos(((180 + d) / 2) * pi / 180)", "3 * sin(((180 + d) / 2) * pi / 180)"],
+            "hidden": true
+          }
+        ],
+        "rays": [
+          {
+            "from": "_o",
+            "through": "_c"
+          }
+        ],
+        "angles": [
+          {
+            "at": "_o",
+            "from": "_a",
+            "to": "_c"
+          },
+          {
+            "at": "_o",
+            "from": "_c",
+            "to": "_b"
+          }
+        ],
+        "lines": [
+          {
+            "through": ["_a", "_b"]
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -378,7 +783,55 @@
       "constraints": [],
       "answer": "180 / (k + 1)",
       "tolerance": {},
-      "unit": "°"
+      "unit": "°",
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "_o",
+            "at": [0, 0],
+            "hidden": true
+          },
+          {
+            "name": "_a",
+            "at": [3.0, 0.0],
+            "hidden": true
+          },
+          {
+            "name": "_b",
+            "at": [-3.0, 0.0],
+            "hidden": true
+          },
+          {
+            "name": "_c",
+            "at": ["3 * cos((180 / (k + 1)) * pi / 180)", "3 * sin((180 / (k + 1)) * pi / 180)"],
+            "hidden": true
+          }
+        ],
+        "rays": [
+          {
+            "from": "_o",
+            "through": "_c"
+          }
+        ],
+        "angles": [
+          {
+            "at": "_o",
+            "from": "_a",
+            "to": "_c"
+          },
+          {
+            "at": "_o",
+            "from": "_c",
+            "to": "_b"
+          }
+        ],
+        "lines": [
+          {
+            "through": ["_a", "_b"]
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -403,7 +856,58 @@
       "constraints": [],
       "answer": "s / 2",
       "tolerance": {},
-      "unit": "°"
+      "unit": "°",
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "_o",
+            "at": [0, 0],
+            "hidden": true
+          },
+          {
+            "name": "_a",
+            "at": [3.0, 0.0],
+            "hidden": true
+          },
+          {
+            "name": "_c",
+            "at": ["3 * cos((s / 2) * pi / 180)", "3 * sin((s / 2) * pi / 180)"],
+            "hidden": true
+          },
+          {
+            "name": "_b",
+            "at": [-3.0, 0.0],
+            "hidden": true
+          },
+          {
+            "name": "_d",
+            "at": ["3 * cos((s / 2 + 180) * pi / 180)", "3 * sin((s / 2 + 180) * pi / 180)"],
+            "hidden": true
+          }
+        ],
+        "rays": [],
+        "angles": [
+          {
+            "at": "_o",
+            "from": "_a",
+            "to": "_c"
+          },
+          {
+            "at": "_o",
+            "from": "_b",
+            "to": "_d"
+          }
+        ],
+        "lines": [
+          {
+            "through": ["_a", "_b"]
+          },
+          {
+            "through": ["_c", "_d"]
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -428,7 +932,54 @@
       "constraints": [],
       "answer": "max(u, 180 - u)",
       "tolerance": {},
-      "unit": "°"
+      "unit": "°",
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "_o",
+            "at": [0, 0],
+            "hidden": true
+          },
+          {
+            "name": "_a",
+            "at": [3.0, 0.0],
+            "hidden": true
+          },
+          {
+            "name": "_c",
+            "at": ["3 * cos((u) * pi / 180)", "3 * sin((u) * pi / 180)"],
+            "hidden": true
+          },
+          {
+            "name": "_b",
+            "at": [-3.0, 0.0],
+            "hidden": true
+          },
+          {
+            "name": "_d",
+            "at": ["3 * cos((u + 180) * pi / 180)", "3 * sin((u + 180) * pi / 180)"],
+            "hidden": true
+          }
+        ],
+        "rays": [],
+        "angles": [
+          {
+            "at": "_o",
+            "from": "_a",
+            "to": "_c",
+            "s": "{{u}}°"
+          }
+        ],
+        "lines": [
+          {
+            "through": ["_a", "_b"]
+          },
+          {
+            "through": ["_c", "_d"]
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -457,7 +1008,66 @@
       ],
       "constraints": [],
       "answer": "(a + b) / 2",
-      "tolerance": {}
+      "tolerance": {},
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "A",
+            "at": [0, 0]
+          },
+          {
+            "name": "M",
+            "at": ["a / 2", 0]
+          },
+          {
+            "name": "B",
+            "at": ["a", 0]
+          },
+          {
+            "name": "N",
+            "at": ["a + b / 2", 0]
+          },
+          {
+            "name": "C",
+            "at": ["a + b", 0]
+          }
+        ],
+        "segments": [
+          {
+            "from": "A",
+            "to": "B",
+            "label": "{{a}}"
+          },
+          {
+            "from": "B",
+            "to": "C",
+            "label": "{{b}}"
+          }
+        ],
+        "ticks": [
+          {
+            "from": "A",
+            "to": "M",
+            "n": 1
+          },
+          {
+            "from": "M",
+            "to": "B",
+            "n": 1
+          },
+          {
+            "from": "B",
+            "to": "N",
+            "n": 2
+          },
+          {
+            "from": "N",
+            "to": "C",
+            "n": 2
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -576,7 +1186,57 @@
       "constraints": [],
       "answer": "180 - u",
       "tolerance": {},
-      "unit": "°"
+      "unit": "°",
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "_o",
+            "at": [0, 0],
+            "hidden": true
+          },
+          {
+            "name": "_a",
+            "at": [3.0, 0.0],
+            "hidden": true
+          },
+          {
+            "name": "_b",
+            "at": [-3.0, 0.0],
+            "hidden": true
+          },
+          {
+            "name": "_c",
+            "at": ["3 * cos((u) * pi / 180)", "3 * sin((u) * pi / 180)"],
+            "hidden": true
+          }
+        ],
+        "rays": [
+          {
+            "from": "_o",
+            "through": "_c"
+          }
+        ],
+        "angles": [
+          {
+            "at": "_o",
+            "from": "_a",
+            "to": "_c",
+            "s": "{{u}}°"
+          },
+          {
+            "at": "_o",
+            "from": "_c",
+            "to": "_b",
+            "s": "?"
+          }
+        ],
+        "lines": [
+          {
+            "through": ["_a", "_b"]
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -601,7 +1261,60 @@
       "constraints": [],
       "answer": "180",
       "tolerance": {},
-      "unit": "°"
+      "unit": "°",
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "_o",
+            "at": [0, 0],
+            "hidden": true
+          },
+          {
+            "name": "_a",
+            "at": [3.0, 0.0],
+            "hidden": true
+          },
+          {
+            "name": "_c",
+            "at": ["3 * cos((u) * pi / 180)", "3 * sin((u) * pi / 180)"],
+            "hidden": true
+          },
+          {
+            "name": "_b",
+            "at": [-3.0, 0.0],
+            "hidden": true
+          },
+          {
+            "name": "_d",
+            "at": ["3 * cos((u + 180) * pi / 180)", "3 * sin((u + 180) * pi / 180)"],
+            "hidden": true
+          }
+        ],
+        "rays": [],
+        "angles": [
+          {
+            "at": "_o",
+            "from": "_a",
+            "to": "_c",
+            "s": "1"
+          },
+          {
+            "at": "_o",
+            "from": "_c",
+            "to": "_b",
+            "s": "2"
+          }
+        ],
+        "lines": [
+          {
+            "through": ["_a", "_b"]
+          },
+          {
+            "through": ["_c", "_d"]
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -649,7 +1362,72 @@
       "constraints": [],
       "answer": "180 - a - b",
       "tolerance": {},
-      "unit": "°"
+      "unit": "°",
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "_o",
+            "at": [0, 0],
+            "hidden": true
+          },
+          {
+            "name": "_a",
+            "at": [3.0, 0.0],
+            "hidden": true
+          },
+          {
+            "name": "_b",
+            "at": [-3.0, 0.0],
+            "hidden": true
+          },
+          {
+            "name": "_c",
+            "at": ["3 * cos((a) * pi / 180)", "3 * sin((a) * pi / 180)"],
+            "hidden": true
+          },
+          {
+            "name": "_d",
+            "at": ["3 * cos((a + b) * pi / 180)", "3 * sin((a + b) * pi / 180)"],
+            "hidden": true
+          }
+        ],
+        "rays": [
+          {
+            "from": "_o",
+            "through": "_c"
+          },
+          {
+            "from": "_o",
+            "through": "_d"
+          }
+        ],
+        "angles": [
+          {
+            "at": "_o",
+            "from": "_a",
+            "to": "_c",
+            "s": "{{a}}°"
+          },
+          {
+            "at": "_o",
+            "from": "_c",
+            "to": "_d",
+            "s": "{{b}}°"
+          },
+          {
+            "at": "_o",
+            "from": "_d",
+            "to": "_b",
+            "s": "?"
+          }
+        ],
+        "lines": [
+          {
+            "through": ["_a", "_b"]
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -693,7 +1471,65 @@
       "constraints": [],
       "answer": "(180 + d) / 4",
       "tolerance": {},
-      "unit": "°"
+      "unit": "°",
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "_o",
+            "at": [0, 0],
+            "hidden": true
+          },
+          {
+            "name": "_a",
+            "at": [3.0, 0.0],
+            "hidden": true
+          },
+          {
+            "name": "_b",
+            "at": [-3.0, 0.0],
+            "hidden": true
+          },
+          {
+            "name": "_p",
+            "at": ["3 * cos(((180 + d) / 4) * pi / 180)", "3 * sin(((180 + d) / 4) * pi / 180)"],
+            "hidden": true
+          },
+          {
+            "name": "_c",
+            "at": ["3 * cos(((180 + d) / 2) * pi / 180)", "3 * sin(((180 + d) / 2) * pi / 180)"],
+            "hidden": true
+          }
+        ],
+        "rays": [
+          {
+            "from": "_o",
+            "through": "_p"
+          },
+          {
+            "from": "_o",
+            "through": "_c"
+          }
+        ],
+        "angles": [
+          {
+            "at": "_o",
+            "from": "_a",
+            "to": "_p"
+          },
+          {
+            "at": "_o",
+            "from": "_p",
+            "to": "_c",
+            "s": "?"
+          }
+        ],
+        "lines": [
+          {
+            "through": ["_a", "_b"]
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -772,7 +1608,37 @@
       ],
       "constraints": [],
       "answer": "a - c",
-      "tolerance": {}
+      "tolerance": {},
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "A",
+            "at": [0, 0]
+          },
+          {
+            "name": "C",
+            "at": ["c", 0]
+          },
+          {
+            "name": "B",
+            "at": ["a", 0]
+          }
+        ],
+        "segments": [
+          {
+            "from": "A",
+            "to": "C",
+            "label": "{{c}}"
+          },
+          {
+            "from": "C",
+            "to": "B",
+            "label": "?"
+          }
+        ],
+        "ticks": []
+      }
     },
     "texts": {
       "ru": {
@@ -802,7 +1668,56 @@
       "constraints": [],
       "answer": "(u + d) / 2",
       "tolerance": {},
-      "unit": "°"
+      "unit": "°",
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "O",
+            "at": [0, 0]
+          },
+          {
+            "name": "A",
+            "at": [3.0, 0.0]
+          },
+          {
+            "name": "C",
+            "at": ["3 * cos(((u + d) / 2) * pi / 180)", "3 * sin(((u + d) / 2) * pi / 180)"]
+          },
+          {
+            "name": "B",
+            "at": ["3 * cos((u) * pi / 180)", "3 * sin((u) * pi / 180)"]
+          }
+        ],
+        "rays": [
+          {
+            "from": "O",
+            "through": "A"
+          },
+          {
+            "from": "O",
+            "through": "C"
+          },
+          {
+            "from": "O",
+            "through": "B"
+          }
+        ],
+        "angles": [
+          {
+            "at": "O",
+            "from": "A",
+            "to": "C",
+            "s": "?"
+          },
+          {
+            "at": "O",
+            "from": "C",
+            "to": "B",
+            "arcs": 2
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -949,7 +1864,35 @@
       ],
       "constraints": [],
       "answer": "l / 3",
-      "tolerance": {}
+      "tolerance": {},
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "A",
+            "at": [0, 0]
+          },
+          {
+            "name": "C",
+            "at": ["l / 6", 0]
+          },
+          {
+            "name": "D",
+            "at": ["l / 2", 0]
+          },
+          {
+            "name": "B",
+            "at": ["l", 0]
+          }
+        ],
+        "segments": [
+          {
+            "from": "A",
+            "to": "B"
+          }
+        ],
+        "ticks": []
+      }
     },
     "texts": {
       "ru": {
@@ -966,7 +1909,60 @@
       "type": "single_choice",
       "params": [],
       "constraints": [],
-      "correct": 0
+      "correct": 0,
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "O",
+            "at": [0, 0]
+          },
+          {
+            "name": "A",
+            "at": [3.0, 0.0]
+          },
+          {
+            "name": "C",
+            "at": [1.928363, 2.298133]
+          },
+          {
+            "name": "B",
+            "at": [-0.520945, 2.954423]
+          },
+          {
+            "name": "_e",
+            "at": [-3.0, 0.0],
+            "hidden": true
+          }
+        ],
+        "rays": [
+          {
+            "from": "O",
+            "through": "C"
+          },
+          {
+            "from": "O",
+            "through": "B"
+          }
+        ],
+        "angles": [
+          {
+            "at": "O",
+            "from": "A",
+            "to": "C"
+          },
+          {
+            "at": "O",
+            "from": "C",
+            "to": "B"
+          }
+        ],
+        "lines": [
+          {
+            "through": ["A", "_e"]
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -992,7 +1988,68 @@
       "constraints": [],
       "answer": "3 * u / 4",
       "tolerance": {},
-      "unit": "°"
+      "unit": "°",
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "O",
+            "at": [0, 0]
+          },
+          {
+            "name": "A",
+            "at": [3.0, 0.0]
+          },
+          {
+            "name": "D",
+            "at": ["3 * cos((u / 4) * pi / 180)", "3 * sin((u / 4) * pi / 180)"]
+          },
+          {
+            "name": "C",
+            "at": ["3 * cos((u / 2) * pi / 180)", "3 * sin((u / 2) * pi / 180)"]
+          },
+          {
+            "name": "B",
+            "at": ["3 * cos((u) * pi / 180)", "3 * sin((u) * pi / 180)"]
+          }
+        ],
+        "rays": [
+          {
+            "from": "O",
+            "through": "A"
+          },
+          {
+            "from": "O",
+            "through": "D"
+          },
+          {
+            "from": "O",
+            "through": "C"
+          },
+          {
+            "from": "O",
+            "through": "B"
+          }
+        ],
+        "angles": [
+          {
+            "at": "O",
+            "from": "A",
+            "to": "D"
+          },
+          {
+            "at": "O",
+            "from": "D",
+            "to": "C"
+          },
+          {
+            "at": "O",
+            "from": "C",
+            "to": "B",
+            "arcs": 2
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -1281,7 +2338,67 @@
       "constraints": [],
       "answer": "2 * u / 3",
       "tolerance": {},
-      "unit": "°"
+      "unit": "°",
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "O",
+            "at": [0, 0]
+          },
+          {
+            "name": "A",
+            "at": [3.0, 0.0]
+          },
+          {
+            "name": "C",
+            "at": ["3 * cos((u / 3) * pi / 180)", "3 * sin((u / 3) * pi / 180)"]
+          },
+          {
+            "name": "D",
+            "at": ["3 * cos((2 * u / 3) * pi / 180)", "3 * sin((2 * u / 3) * pi / 180)"]
+          },
+          {
+            "name": "B",
+            "at": ["3 * cos((u) * pi / 180)", "3 * sin((u) * pi / 180)"]
+          }
+        ],
+        "rays": [
+          {
+            "from": "O",
+            "through": "A"
+          },
+          {
+            "from": "O",
+            "through": "C"
+          },
+          {
+            "from": "O",
+            "through": "D"
+          },
+          {
+            "from": "O",
+            "through": "B"
+          }
+        ],
+        "angles": [
+          {
+            "at": "O",
+            "from": "A",
+            "to": "C"
+          },
+          {
+            "at": "O",
+            "from": "C",
+            "to": "D"
+          },
+          {
+            "at": "O",
+            "from": "D",
+            "to": "B"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {

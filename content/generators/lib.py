@@ -131,3 +131,104 @@ def optics(setup, **kw):
 def nline(lo, hi, **kw):
     """Number line (ADR-0015): points [{x, open, label}], intervals [{from, to, row}], signs, arrows."""
     return _fig('numberline', {"from": lo, "to": hi, **kw})
+
+
+def figs(T, m):
+    """Stage Р3: adds figures to existing templates by index (0-based). The order of templates and
+    everything else in them stay as they are, so draft keys keep and the importer can add the
+    figure to an untouched draft."""
+    for i, f in m.items():
+        assert 0 <= i < len(T) and 'figure' not in T[i]['spec'], i
+        T[i]['spec']['figure'] = f
+
+
+def _cs(deg, r):
+    if isinstance(deg, (int, float)):
+        import math
+        return round(r * math.cos(math.radians(deg)), 6), round(r * math.sin(math.radians(deg)), 6)
+    return f'{r} * cos(({deg}) * pi / 180)', f'{r} * sin(({deg}) * pi / 180)'
+
+
+def rays(dirs, angles=(), vertex='O', r=3, lines=(), **kw):
+    """Rays from a vertex (construction). dirs: [(name, degrees)] — degrees may be an expression;
+    a name starting with '_' is a hidden helper (no dot, no name). angles: [(from, to, label)] or
+    (from, to, label, arcs) or (from, to, None, 0) for a right-angle mark. lines: pairs of names
+    for full lines through the vertex instead of rays."""
+    pts = [(vertex, 0, 0, vertex.startswith('_'))]
+    for name, deg in dirs:
+        x, y = _cs(deg, r)
+        pts.append((name, x, y, name.startswith('_')))
+    on_line = {n for pair in lines for n in pair}
+    ang = []
+    for a in angles:
+        if len(a) == 4 and a[3] == 0:
+            ang.append({"at": vertex, "from": a[0], "to": a[1], "right": True})
+            continue
+        d = {"at": vertex, "from": a[0], "to": a[1]}
+        if a[2]: d["s"] = a[2]
+        if len(a) == 4: d["arcs"] = a[3]
+        ang.append(d)
+    f = {"rays": [{"from": vertex, "through": n} for n, _ in dirs if n not in on_line], "angles": ang, **kw}
+    if lines: f["lines"] = [{"through": list(p)} for p in lines]
+    return cons(pts, **f)
+
+
+def onl(points, segs=(), ticks=()):
+    """Points on one straight line (construction): points [(name, x)], segs [(from, to, label)]."""
+    return cons([(n, x, 0) for n, x in points],
+                segments=[{"from": a, "to": b, **({"label": s} if s else {})} for a, b, s in segs],
+                ticks=[{"from": a, "to": b, "n": k} for a, b, k in ticks])
+
+
+def _e(v):
+    return v if isinstance(v, (int, float)) else f'({v})'
+
+
+def shift(v, d):
+    """v + d for numbers or expressions."""
+    if not d: return v
+    if isinstance(v, (int, float)) and isinstance(d, (int, float)): return round(v + d, 6)
+    return f'{_e(v)} + {_e(d)}'
+
+
+def tri3(names, a, b, c, dx=0, dy=0, flip=False):
+    """Vertices of a triangle with BC = a, AC = b, AB = c: A = (0, 0), B = (c, 0), C above AB
+    (below with flip); shifted by (dx, dy). Sides may be numbers or expressions of the params."""
+    A, B, C = names
+    if all(isinstance(v, (int, float)) for v in (a, b, c)):
+        x = (b * b + c * c - a * a) / (2 * c)
+        y = (b * b - x * x) ** 0.5
+        x, y = round(x, 6), round(-y if flip else y, 6)
+    else:
+        x = f'({_e(b)}^2 + {_e(c)}^2 - {_e(a)}^2) / (2 * {_e(c)})'
+        y = f'{"-" if flip else ""}sqrt({_e(b)}^2 - ({x})^2)'
+    return [(A, shift(0, dx), shift(0, dy)), (B, shift(c, dx), shift(0, dy)), (C, shift(x, dx), shift(y, dy))]
+
+
+def seg(a, b, label=None, dash=False):
+    d = {"from": a, "to": b}
+    if label: d["label"] = label
+    if dash: d["dash"] = True
+    return d
+
+
+def tick(a, b, n=1):
+    return {"from": a, "to": b, "n": n}
+
+
+def ang(at, a, b, s=None, arcs=1, right=False):
+    d = {"at": at, "from": a, "to": b}
+    if s: d["s"] = s
+    if arcs != 1: d["arcs"] = arcs
+    if right: d["right"] = True
+    return d
+
+
+def poly(*names, labels=None, dash=False):
+    """Closed polygon as segments; labels: {(from, to): label}."""
+    labels = labels or {}
+    out = []
+    for i, a in enumerate(names):
+        b = names[(i + 1) % len(names)]
+        out.append(seg(a, b, labels.get((a, b)) or labels.get((b, a)), dash))
+    return out

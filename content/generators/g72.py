@@ -78,6 +78,55 @@ T += [
  num(H, 'Сумма двух сторон треугольника {{s}}, разность {{d}}. Сколько целых значений может принимать третья сторона?', 's - d - 1', '', '${{d}} < c < {{s}}$.', [C('s', [10, 14, 20]), C('d', [2, 4])]),
  formula(H, 'Стороны треугольника — $n - 1$, $n$, $n + 1$. Запишите периметр (переменная n).', '3 * n', ['n'], 'Сумма.', rng=(2, 9)),
 ]
+
+# Stage Р3: figures by template index (0-based).
+def pair(n1, n2, a='a', b='b', c='c', gap=2):
+    return tri3(n1, a, b, c) + tri3(n2, a, b, c, dx=shift(c, gap))
+
+
+def by_angles(names, u, w, dx=0):
+    """Triangle with base 5 and angles u, w at its ends."""
+    A, B, C = names
+    x = f'5 * tan(({w}) * pi / 180) / (tan(({u}) * pi / 180) + tan(({w}) * pi / 180))'
+    return [(A, dx, 0), (B, 5 + dx, 0), (C, f'{x} + {dx}', f'({x}) * tan(({u}) * pi / 180)')]
+
+
+def by_b(names, u, dx=0):
+    """Triangle with the angle u at the middle vertex B: B = (dx, 0), A = (dx + 4, 0)."""
+    A, B, C = names
+    return [(B, dx, 0), (A, dx + 4, 0), (C, f'3.5 * cos(({u}) * pi / 180) + {dx}', f'3.5 * sin(({u}) * pi / 180)')]
+
+
+ABC, KLM = ['A', 'B', 'C'], ['K', 'L', 'M']
+figs(T, {
+ 0: cons(pair(ABC, KLM), segments=poly('A', 'B', 'C', labels={('A', 'B'): '{{c}} см'}) + poly('K', 'L', 'M', labels={('K', 'L'): '?'}),
+         ticks=[tick('A', 'B'), tick('K', 'L'), tick('B', 'C', 2), tick('L', 'M', 2), tick('A', 'C', 3), tick('K', 'M', 3)]),
+ 1: cons(by_b(ABC, 'u') + by_b(KLM, 'u', dx=7), segments=poly('A', 'B', 'C') + poly('K', 'L', 'M'),
+         angles=[ang('B', 'A', 'C', '{{u}}°'), ang('L', 'K', 'M', '?')]),
+ 4: cons(tri3(ABC, 'a', 'b', 'c') + tri3(['D', 'E', 'F'], 'a', 'b', 'c', dx='c + 2'),
+         segments=poly('A', 'B', 'C', labels={('B', 'C'): '{{a}}', ('A', 'C'): '{{b}}', ('A', 'B'): '{{c}}'}) + poly('D', 'E', 'F', labels={('E', 'F'): '?', ('D', 'F'): '?'})),
+ 14: cons([('A', 0, 0), ('C', 6, 0), ('B', 2, 3.5), ('M', 3, 0)], segments=[seg('A', 'B'), seg('B', 'C'), seg('A', 'M', '?'), seg('M', 'C'), seg('B', 'M')],
+          ticks=[tick('A', 'M'), tick('M', 'C')]),
+ 15: cons([('A', 0, 0), ('B', 6, 2), ('O', 3, 1), ('C', 1, 3.5), ('D', 5, -1.5)], segments=[seg('A', 'B'), seg('C', 'D'), seg('A', 'C', '{{a}} см'), seg('B', 'D', '?')],
+          ticks=[tick('A', 'O'), tick('O', 'B'), tick('C', 'O', 2), tick('O', 'D', 2)]),
+ 16: cons([('A', 0, 0), ('B', 6, 2), ('O', 3, 1), ('C', 1, 3.5), ('D', 5, -1.5)], segments=[seg('A', 'B'), seg('C', 'D'), seg('A', 'C'), seg('B', 'D')],
+          ticks=[tick('A', 'O'), tick('O', 'B'), tick('C', 'O', 2), tick('O', 'D', 2)], angles=[ang('A', 'O', 'C', '{{u}}°'), ang('B', 'O', 'D', '?')]),
+ 17: cons([('A', 0, 0), ('C', 6, 0), ('B', 2, 2.5), ('D', 2, -2.5)], segments=poly('A', 'B', 'C', 'D') + [seg('A', 'C')],
+          ticks=[tick('A', 'B'), tick('A', 'D'), tick('B', 'C', 2), tick('D', 'C', 2)], angles=[ang('B', 'A', 'C', '{{u}}°'), ang('D', 'A', 'C', '?')]),
+ 19: cons([('A', 0, 0), ('B', 5, 3), ('C', 6, -1), ('M', 5.5, 1), ('D', 11, 2)],
+          segments=poly('A', 'B', 'C', labels={('A', 'B'): '{{c}}'}) + [seg('A', 'M'), seg('M', 'D', dash=True), seg('C', 'D', '?')],
+          ticks=[tick('A', 'M'), tick('M', 'D'), tick('B', 'M', 2), tick('M', 'C', 2)]),
+ 26: cons(by_angles(ABC, 'u', 'w') + by_angles(['M', 'N', 'K'], 'u', 'w', dx=7), segments=poly('A', 'B', 'C') + poly('M', 'N', 'K'),
+          angles=[ang('A', 'B', 'C', '{{u}}°'), ang('B', 'A', 'C', '{{w}}°'), ang('K', 'M', 'N', '?')]),
+ 30: cons([('A', 0, 0), ('C', 6, 0), ('B', 2, 3), ('M', 3, 0), ('K', 4, -3)],
+          segments=poly('A', 'B', 'C', labels={('A', 'B'): '{{c}}', ('B', 'C'): '{{a}}'}) + [seg('B', 'M'), seg('M', 'K', dash=True), seg('A', 'K', dash=True), seg('C', 'K', dash=True)],
+          ticks=[tick('B', 'M'), tick('M', 'K'), tick('A', 'M', 2), tick('M', 'C', 2)]),
+ 34: cons([('A', 0, 0), ('C', 6, 0), ('B', 2.5, 2.5), ('D', 2.5, -2.5)], segments=poly('A', 'B', 'C', 'D', labels={('B', 'C'): '{{a}}', ('C', 'D'): '?'}) + [seg('A', 'C')],
+          ticks=[tick('A', 'B'), tick('A', 'D')], angles=[ang('A', 'B', 'C'), ang('A', 'C', 'D')]),
+ 43: cons(tri3(ABC, 'a', 'b', 'c') + [('K', 'c / 2', 0)] + [('L', f"({tri3(ABC, 'a', 'b', 'c')[2][1]}) / 2", f"({tri3(ABC, 'a', 'b', 'c')[2][2]}) / 2"),
+           ('N', f"(c + {tri3(ABC, 'a', 'b', 'c')[2][1]}) / 2", f"({tri3(ABC, 'a', 'b', 'c')[2][2]}) / 2")],
+          segments=poly('A', 'B', 'C', labels={('B', 'C'): '{{a}}', ('A', 'C'): '{{b}}', ('A', 'B'): '{{c}}'}) + poly('K', 'N', 'L', dash=True)),
+})
 topic = {"slug": "triangle-congruence", "subject": "geometry", "locale": "ru",
  "title": "Признаки равенства треугольников",
  "summary": "Равные треугольники, три признака равенства, медиана, неравенство треугольника, задачи на доказательство и вычисление.",
