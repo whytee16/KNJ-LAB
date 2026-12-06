@@ -8,7 +8,12 @@
         {
           "name": "t",
           "kind": "choice",
-          "values": [0, 1, 2, 3]
+          "values": [
+            0,
+            1,
+            2,
+            3
+          ]
         }
       ],
       "constraints": [],
@@ -41,7 +46,11 @@
           "c": "{{c}}",
           "A": "{{u}}°"
         },
-        "vertices": ["A", "B", "C"]
+        "vertices": [
+          "A",
+          "B",
+          "C"
+        ]
       },
       "answer": "a",
       "tolerance": {}
@@ -63,12 +72,20 @@
         {
           "name": "b",
           "kind": "choice",
-          "values": [3, 5, 6]
+          "values": [
+            3,
+            5,
+            6
+          ]
         },
         {
           "name": "c",
           "kind": "choice",
-          "values": [4, 7, 8]
+          "values": [
+            4,
+            7,
+            8
+          ]
         }
       ],
       "constraints": [],
@@ -92,12 +109,100 @@
         {
           "name": "a",
           "kind": "choice",
-          "values": [3, 5, 7]
+          "values": [
+            3,
+            5,
+            7
+          ]
         }
       ],
       "constraints": [],
       "answer": "2 * a",
-      "tolerance": {}
+      "tolerance": {},
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "O",
+            "at": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "A",
+            "at": [
+              "(a) * cos((100) * pi / 180)",
+              "(a) * sin((100) * pi / 180)"
+            ]
+          },
+          {
+            "name": "B",
+            "at": [
+              "(a) * cos((240) * pi / 180)",
+              "(a) * sin((240) * pi / 180)"
+            ]
+          },
+          {
+            "name": "C",
+            "at": [
+              "(a) * cos((300) * pi / 180)",
+              "(a) * sin((300) * pi / 180)"
+            ]
+          },
+          {
+            "name": "P",
+            "at": [
+              "(a) * cos((160) * pi / 180)",
+              "(a) * sin((160) * pi / 180)"
+            ],
+            "hidden": true
+          },
+          {
+            "name": "Q",
+            "at": [
+              "(a) * cos((340) * pi / 180)",
+              "(a) * sin((340) * pi / 180)"
+            ],
+            "hidden": true
+          }
+        ],
+        "circles": [
+          {
+            "at": "O",
+            "r": "a"
+          }
+        ],
+        "segments": [
+          {
+            "from": "A",
+            "to": "B"
+          },
+          {
+            "from": "B",
+            "to": "C",
+            "label": "{{a}}"
+          },
+          {
+            "from": "C",
+            "to": "A"
+          },
+          {
+            "from": "P",
+            "to": "Q",
+            "label": "?",
+            "dash": true
+          }
+        ],
+        "angles": [
+          {
+            "at": "A",
+            "from": "B",
+            "to": "C",
+            "s": "30°"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -116,12 +221,85 @@
         {
           "name": "a",
           "kind": "choice",
-          "values": [6, 10, 14]
+          "values": [
+            6,
+            10,
+            14
+          ]
         }
       ],
       "constraints": [],
       "answer": "a / 2",
-      "tolerance": {}
+      "tolerance": {},
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "O",
+            "at": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "A",
+            "at": [
+              "(a / 2) * cos((70) * pi / 180)",
+              "(a / 2) * sin((70) * pi / 180)"
+            ]
+          },
+          {
+            "name": "B",
+            "at": [
+              "(a / 2) * cos((180) * pi / 180)",
+              "(a / 2) * sin((180) * pi / 180)"
+            ]
+          },
+          {
+            "name": "C",
+            "at": [
+              "(a / 2) * cos((0) * pi / 180)",
+              "(a / 2) * sin((0) * pi / 180)"
+            ]
+          }
+        ],
+        "circles": [
+          {
+            "at": "O",
+            "r": "a / 2"
+          }
+        ],
+        "segments": [
+          {
+            "from": "A",
+            "to": "B"
+          },
+          {
+            "from": "A",
+            "to": "C"
+          },
+          {
+            "from": "B",
+            "to": "C",
+            "label": "{{a}}",
+            "at": 0.25
+          },
+          {
+            "from": "O",
+            "to": "A",
+            "label": "?",
+            "dash": true
+          }
+        ],
+        "angles": [
+          {
+            "at": "A",
+            "from": "B",
+            "to": "C",
+            "right": true
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -186,7 +364,12 @@
         "statement": "Теорема синусов: $\\dfrac{a}{\\sin A} = \\ldots$",
         "hints": [],
         "solution": "Формулировка.",
-        "options": ["$2R$", "$R$", "$\\dfrac{b}{\\cos B}$", "$S$"]
+        "options": [
+          "$2R$",
+          "$R$",
+          "$\\dfrac{b}{\\cos B}$",
+          "$S$"
+        ]
       }
     }
   },
@@ -203,7 +386,9 @@
         "statement": "Стороны треугольника пропорциональны ___ противолежащих углов.",
         "hints": [],
         "solution": "Теорема синусов.",
-        "accepted": ["синусам"]
+        "accepted": [
+          "синусам"
+        ]
       }
     }
   },
@@ -220,8 +405,18 @@
         "statement": "Установите соответствие: угол и косинус.",
         "hints": [],
         "solution": "Значения.",
-        "options": ["60°", "90°", "120°", "180°"],
-        "matches": ["0,5", "0", "−0,5", "−1"]
+        "options": [
+          "60°",
+          "90°",
+          "120°",
+          "180°"
+        ],
+        "matches": [
+          "0,5",
+          "0",
+          "−0,5",
+          "−1"
+        ]
       }
     }
   },
@@ -232,7 +427,11 @@
       "type": "multi_choice",
       "params": [],
       "constraints": [],
-      "correct": [0, 1, 2]
+      "correct": [
+        0,
+        1,
+        2
+      ]
     },
     "texts": {
       "ru": {
@@ -262,7 +461,12 @@
         "statement": "Расположите по возрастанию $\\cos$ углов.",
         "hints": [],
         "solution": "−0,87 < −0,5 < 0 < 0,5.",
-        "options": ["150°", "120°", "90°", "60°"]
+        "options": [
+          "150°",
+          "120°",
+          "90°",
+          "60°"
+        ]
       }
     }
   },
@@ -275,12 +479,72 @@
         {
           "name": "a",
           "kind": "choice",
-          "values": [3, 4, 6]
+          "values": [
+            3,
+            4,
+            6
+          ]
         }
       ],
       "constraints": [],
       "answer": "2 * a",
-      "tolerance": {}
+      "tolerance": {},
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "B",
+            "at": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "C",
+            "at": [
+              0,
+              "a"
+            ]
+          },
+          {
+            "name": "A",
+            "at": [
+              "a * sqrt(3)",
+              0
+            ]
+          }
+        ],
+        "segments": [
+          {
+            "from": "A",
+            "to": "B"
+          },
+          {
+            "from": "B",
+            "to": "C",
+            "label": "{{a}}"
+          },
+          {
+            "from": "C",
+            "to": "A",
+            "label": "?"
+          }
+        ],
+        "angles": [
+          {
+            "at": "B",
+            "from": "A",
+            "to": "C",
+            "right": true
+          },
+          {
+            "at": "A",
+            "from": "B",
+            "to": "C",
+            "s": "30°"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -304,7 +568,12 @@
         "statement": "Каков знак косинуса тупого угла?",
         "hints": [],
         "solution": "II четверть.",
-        "options": ["отрицательный", "положительный", "ноль", "любой"]
+        "options": [
+          "отрицательный",
+          "положительный",
+          "ноль",
+          "любой"
+        ]
       }
     }
   },
@@ -321,7 +590,9 @@
         "statement": "Если $a^2 > b^2 + c^2$, то угол $A$ — ___.",
         "hints": [],
         "solution": "Следствие теоремы косинусов.",
-        "accepted": ["тупой"]
+        "accepted": [
+          "тупой"
+        ]
       }
     }
   },
@@ -352,17 +623,27 @@
         {
           "name": "a",
           "kind": "choice",
-          "values": [5, 6, 7]
+          "values": [
+            5,
+            6,
+            7
+          ]
         },
         {
           "name": "b",
           "kind": "choice",
-          "values": [6, 8]
+          "values": [
+            6,
+            8
+          ]
         },
         {
           "name": "c",
           "kind": "choice",
-          "values": [7, 9]
+          "values": [
+            7,
+            9
+          ]
         }
       ],
       "constraints": [],
@@ -377,7 +658,11 @@
           "c": "{{c}}",
           "A": "?"
         },
-        "vertices": ["A", "B", "C"]
+        "vertices": [
+          "A",
+          "B",
+          "C"
+        ]
       },
       "answer": "(b^2 + c^2 - a^2) / (2 * b * c)",
       "tolerance": {},
@@ -400,13 +685,73 @@
         {
           "name": "a",
           "kind": "choice",
-          "values": [2, 4, 6]
+          "values": [
+            2,
+            4,
+            6
+          ]
         }
       ],
       "constraints": [],
       "answer": "a * sqrt(2)",
       "tolerance": {},
-      "decimals": 2
+      "decimals": 2,
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "A",
+            "at": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "B",
+            "at": [
+              "2 * a * sin(105 * pi / 180)",
+              0
+            ]
+          },
+          {
+            "name": "C",
+            "at": [
+              "(a * sqrt(2)) * cos(30 * pi / 180)",
+              "(a * sqrt(2)) * sin(30 * pi / 180)"
+            ]
+          }
+        ],
+        "segments": [
+          {
+            "from": "A",
+            "to": "B"
+          },
+          {
+            "from": "B",
+            "to": "C",
+            "label": "{{a}}"
+          },
+          {
+            "from": "C",
+            "to": "A",
+            "label": "?"
+          }
+        ],
+        "angles": [
+          {
+            "at": "A",
+            "from": "B",
+            "to": "C",
+            "s": "30°"
+          },
+          {
+            "at": "B",
+            "from": "C",
+            "to": "A",
+            "s": "45°"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -425,7 +770,10 @@
         {
           "name": "t",
           "kind": "choice",
-          "values": [0, 1]
+          "values": [
+            0,
+            1
+          ]
         }
       ],
       "constraints": [],
@@ -444,7 +792,58 @@
         }
       ],
       "answer": "a",
-      "tolerance": {}
+      "tolerance": {},
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "A",
+            "at": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "B",
+            "at": [
+              "c",
+              0
+            ]
+          },
+          {
+            "name": "C",
+            "at": [
+              "(b) * cos(60 * pi / 180)",
+              "(b) * sin(60 * pi / 180)"
+            ]
+          }
+        ],
+        "segments": [
+          {
+            "from": "A",
+            "to": "B",
+            "label": "{{c}}"
+          },
+          {
+            "from": "B",
+            "to": "C",
+            "label": "?"
+          },
+          {
+            "from": "C",
+            "to": "A",
+            "label": "{{b}}"
+          }
+        ],
+        "angles": [
+          {
+            "at": "A",
+            "from": "B",
+            "to": "C",
+            "s": "60°"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -463,7 +862,10 @@
         {
           "name": "t",
           "kind": "choice",
-          "values": [0, 1]
+          "values": [
+            0,
+            1
+          ]
         }
       ],
       "constraints": [],
@@ -482,7 +884,58 @@
         }
       ],
       "answer": "a",
-      "tolerance": {}
+      "tolerance": {},
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "A",
+            "at": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "B",
+            "at": [
+              "c",
+              0
+            ]
+          },
+          {
+            "name": "C",
+            "at": [
+              "(b) * cos(120 * pi / 180)",
+              "(b) * sin(120 * pi / 180)"
+            ]
+          }
+        ],
+        "segments": [
+          {
+            "from": "A",
+            "to": "B",
+            "label": "{{c}}"
+          },
+          {
+            "from": "B",
+            "to": "C",
+            "label": "?"
+          },
+          {
+            "from": "C",
+            "to": "A",
+            "label": "{{b}}"
+          }
+        ],
+        "angles": [
+          {
+            "at": "A",
+            "from": "B",
+            "to": "C",
+            "s": "120°"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -501,12 +954,84 @@
         {
           "name": "r",
           "kind": "choice",
-          "values": [3, 5, 8]
+          "values": [
+            3,
+            5,
+            8
+          ]
         }
       ],
       "constraints": [],
       "answer": "r",
-      "tolerance": {}
+      "tolerance": {},
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "O",
+            "at": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "A",
+            "at": [
+              "(r) * cos((100) * pi / 180)",
+              "(r) * sin((100) * pi / 180)"
+            ]
+          },
+          {
+            "name": "B",
+            "at": [
+              "(r) * cos((240) * pi / 180)",
+              "(r) * sin((240) * pi / 180)"
+            ]
+          },
+          {
+            "name": "C",
+            "at": [
+              "(r) * cos((300) * pi / 180)",
+              "(r) * sin((300) * pi / 180)"
+            ]
+          }
+        ],
+        "circles": [
+          {
+            "at": "O",
+            "r": "r"
+          }
+        ],
+        "segments": [
+          {
+            "from": "A",
+            "to": "B"
+          },
+          {
+            "from": "B",
+            "to": "C",
+            "label": "?"
+          },
+          {
+            "from": "C",
+            "to": "A"
+          },
+          {
+            "from": "O",
+            "to": "B",
+            "label": "{{r}}",
+            "dash": true
+          }
+        ],
+        "angles": [
+          {
+            "at": "A",
+            "from": "B",
+            "to": "C",
+            "s": "30°"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -523,14 +1048,24 @@
       "type": "multi_choice",
       "params": [],
       "constraints": [],
-      "correct": [0, 1, 2]
+      "correct": [
+        0,
+        1,
+        2
+      ]
     },
     "texts": {
       "ru": {
         "statement": "Выберите остроугольные треугольники.",
         "hints": [],
         "solution": "Сравните квадрат большей стороны с суммой квадратов.",
-        "options": ["5, 6, 7", "6, 6, 6", "7, 8, 9", "3, 4, 6", "2, 3, 4"]
+        "options": [
+          "5, 6, 7",
+          "6, 6, 6",
+          "7, 8, 9",
+          "3, 4, 6",
+          "2, 3, 4"
+        ]
       }
     }
   },
@@ -548,7 +1083,12 @@
         "statement": "Треугольник со сторонами 2, 3, 4 —",
         "hints": [],
         "solution": "$16 > 4 + 9$.",
-        "options": ["тупоугольный", "остроугольный", "прямоугольный", "не существует"]
+        "options": [
+          "тупоугольный",
+          "остроугольный",
+          "прямоугольный",
+          "не существует"
+        ]
       }
     }
   },
@@ -565,8 +1105,18 @@
         "statement": "Установите соответствие: стороны и вид треугольника.",
         "hints": [],
         "solution": "Теорема косинусов.",
-        "options": ["3, 4, 5", "4, 5, 6", "4, 5, 7", "5, 5, 5"],
-        "matches": ["прямоугольный", "остроугольный", "тупоугольный", "равносторонний"]
+        "options": [
+          "3, 4, 5",
+          "4, 5, 6",
+          "4, 5, 7",
+          "5, 5, 5"
+        ],
+        "matches": [
+          "прямоугольный",
+          "остроугольный",
+          "тупоугольный",
+          "равносторонний"
+        ]
       }
     }
   },
@@ -583,7 +1133,9 @@
         "statement": "Отношение стороны треугольника к синусу противолежащего угла равно ___ описанной окружности.",
         "hints": [],
         "solution": "Теорема синусов.",
-        "accepted": ["диаметру"]
+        "accepted": [
+          "диаметру"
+        ]
       }
     }
   },
@@ -600,7 +1152,11 @@
         "statement": "Расположите по возрастанию третью сторону треугольника со сторонами 5 и 8 при угле между ними:",
         "hints": [],
         "solution": "7 < 9,43 < 11,36: с ростом угла третья сторона растёт.",
-        "options": ["60°", "90°", "120°"]
+        "options": [
+          "60°",
+          "90°",
+          "120°"
+        ]
       }
     }
   },
@@ -613,12 +1169,67 @@
         {
           "name": "u",
           "kind": "choice",
-          "values": [60, 90, 120]
+          "values": [
+            60,
+            90,
+            120
+          ]
         }
       ],
       "constraints": [],
       "answer": "89 - 80 * cos(u * pi / 180)",
-      "tolerance": {}
+      "tolerance": {},
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "A",
+            "at": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "B",
+            "at": [
+              8,
+              0
+            ]
+          },
+          {
+            "name": "C",
+            "at": [
+              "5 * cos((u) * pi / 180)",
+              "5 * sin((u) * pi / 180)"
+            ]
+          }
+        ],
+        "segments": [
+          {
+            "from": "A",
+            "to": "B",
+            "label": "8"
+          },
+          {
+            "from": "B",
+            "to": "C",
+            "label": "?"
+          },
+          {
+            "from": "C",
+            "to": "A",
+            "label": "5"
+          }
+        ],
+        "angles": [
+          {
+            "at": "A",
+            "from": "B",
+            "to": "C",
+            "s": "{{u}}°"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -637,23 +1248,87 @@
         {
           "name": "u",
           "kind": "choice",
-          "values": [40, 50]
+          "values": [
+            40,
+            50
+          ]
         },
         {
           "name": "w",
           "kind": "choice",
-          "values": [60, 70]
+          "values": [
+            60,
+            70
+          ]
         },
         {
           "name": "c",
           "kind": "choice",
-          "values": [6, 10]
+          "values": [
+            6,
+            10
+          ]
         }
       ],
       "constraints": [],
       "answer": "c / (2 * sin((180 - u - w) * pi / 180))",
       "tolerance": {},
-      "decimals": 2
+      "decimals": 2,
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "A",
+            "at": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "B",
+            "at": [
+              "c",
+              0
+            ]
+          },
+          {
+            "name": "C",
+            "at": [
+              "(c * sin(w * pi / 180) / sin((u + w) * pi / 180)) * cos((u) * pi / 180)",
+              "(c * sin(w * pi / 180) / sin((u + w) * pi / 180)) * sin((u) * pi / 180)"
+            ]
+          }
+        ],
+        "segments": [
+          {
+            "from": "A",
+            "to": "B",
+            "label": "{{c}}"
+          },
+          {
+            "from": "B",
+            "to": "C"
+          },
+          {
+            "from": "C",
+            "to": "A"
+          }
+        ],
+        "angles": [
+          {
+            "at": "A",
+            "from": "B",
+            "to": "C",
+            "s": "{{u}}°"
+          },
+          {
+            "at": "B",
+            "from": "C",
+            "to": "A",
+            "s": "{{w}}°"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -677,7 +1352,12 @@
         "statement": "Что можно найти по двум сторонам и углу между ними?",
         "hints": [],
         "solution": "Теорема косинусов.",
-        "options": ["третью сторону", "только площадь", "ничего", "только высоту"]
+        "options": [
+          "третью сторону",
+          "только площадь",
+          "ничего",
+          "только высоту"
+        ]
       }
     }
   },
@@ -690,12 +1370,19 @@
         {
           "name": "a",
           "kind": "choice",
-          "values": [4, 6, 10]
+          "values": [
+            4,
+            6,
+            10
+          ]
         },
         {
           "name": "s",
           "kind": "choice",
-          "values": [0.6, 0.8]
+          "values": [
+            0.6,
+            0.8
+          ]
         }
       ],
       "constraints": [],
@@ -719,8 +1406,15 @@
       "params": [],
       "constraints": [],
       "answer": "(b^2 + c^2 - a^2) / (2 * b * c)",
-      "variables": ["a", "b", "c"],
-      "range": [3, 6]
+      "variables": [
+        "a",
+        "b",
+        "c"
+      ],
+      "range": [
+        3,
+        6
+      ]
     },
     "texts": {
       "ru": {
@@ -739,18 +1433,93 @@
         {
           "name": "a",
           "kind": "choice",
-          "values": [3, 5, 8]
+          "values": [
+            3,
+            5,
+            8
+          ]
         },
         {
           "name": "b",
           "kind": "choice",
-          "values": [5, 7, 8]
+          "values": [
+            5,
+            7,
+            8
+          ]
         }
       ],
       "constraints": [],
       "answer": "sqrt(a^2 + b^2 - a * b)",
       "tolerance": {},
-      "decimals": 2
+      "decimals": 2,
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "A",
+            "at": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "B",
+            "at": [
+              "(b) * cos((60) * pi / 180)",
+              "(b) * sin((60) * pi / 180)"
+            ]
+          },
+          {
+            "name": "C",
+            "at": [
+              "(b) * cos((60) * pi / 180) + (a)",
+              "(b) * sin((60) * pi / 180)"
+            ]
+          },
+          {
+            "name": "D",
+            "at": [
+              "a",
+              0
+            ]
+          }
+        ],
+        "segments": [
+          {
+            "from": "A",
+            "to": "B",
+            "label": "{{b}}"
+          },
+          {
+            "from": "B",
+            "to": "C"
+          },
+          {
+            "from": "C",
+            "to": "D"
+          },
+          {
+            "from": "D",
+            "to": "A",
+            "label": "{{a}}"
+          },
+          {
+            "from": "B",
+            "to": "D",
+            "label": "?",
+            "dash": true
+          }
+        ],
+        "angles": [
+          {
+            "at": "A",
+            "from": "D",
+            "to": "B",
+            "s": "60°"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -769,18 +1538,93 @@
         {
           "name": "a",
           "kind": "choice",
-          "values": [3, 5, 8]
+          "values": [
+            3,
+            5,
+            8
+          ]
         },
         {
           "name": "b",
           "kind": "choice",
-          "values": [5, 7, 8]
+          "values": [
+            5,
+            7,
+            8
+          ]
         }
       ],
       "constraints": [],
       "answer": "sqrt(a^2 + b^2 + a * b)",
       "tolerance": {},
-      "decimals": 2
+      "decimals": 2,
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "A",
+            "at": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "B",
+            "at": [
+              "(b) * cos((60) * pi / 180)",
+              "(b) * sin((60) * pi / 180)"
+            ]
+          },
+          {
+            "name": "C",
+            "at": [
+              "(b) * cos((60) * pi / 180) + (a)",
+              "(b) * sin((60) * pi / 180)"
+            ]
+          },
+          {
+            "name": "D",
+            "at": [
+              "a",
+              0
+            ]
+          }
+        ],
+        "segments": [
+          {
+            "from": "A",
+            "to": "B",
+            "label": "{{b}}"
+          },
+          {
+            "from": "B",
+            "to": "C"
+          },
+          {
+            "from": "C",
+            "to": "D"
+          },
+          {
+            "from": "D",
+            "to": "A",
+            "label": "{{a}}"
+          },
+          {
+            "from": "A",
+            "to": "C",
+            "label": "?",
+            "dash": true
+          }
+        ],
+        "angles": [
+          {
+            "at": "A",
+            "from": "D",
+            "to": "B",
+            "s": "60°"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -799,23 +1643,108 @@
         {
           "name": "a",
           "kind": "choice",
-          "values": [6, 8, 10]
+          "values": [
+            6,
+            8,
+            10
+          ]
         },
         {
           "name": "b",
           "kind": "choice",
-          "values": [5, 7]
+          "values": [
+            5,
+            7
+          ]
         },
         {
           "name": "c",
           "kind": "choice",
-          "values": [7, 9]
+          "values": [
+            7,
+            9
+          ]
         }
       ],
-      "constraints": ["b + c > a"],
+      "constraints": [
+        "b + c > a"
+      ],
       "answer": "sqrt(2 * b^2 + 2 * c^2 - a^2) / 2",
       "tolerance": {},
-      "decimals": 2
+      "decimals": 2,
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "A",
+            "at": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "B",
+            "at": [
+              "c",
+              0
+            ]
+          },
+          {
+            "name": "C",
+            "at": [
+              "((b)^2 + (c)^2 - (a)^2) / (2 * (c))",
+              "sqrt((b)^2 - (((b)^2 + (c)^2 - (a)^2) / (2 * (c)))^2)"
+            ]
+          },
+          {
+            "name": "M",
+            "at": [
+              "(c + ((b)^2 + (c)^2 - (a)^2) / (2 * (c))) / 2",
+              "sqrt((b)^2 - (((b)^2 + (c)^2 - (a)^2) / (2 * (c)))^2) / 2"
+            ]
+          }
+        ],
+        "segments": [
+          {
+            "from": "A",
+            "to": "B",
+            "label": "{{c}}"
+          },
+          {
+            "from": "B",
+            "to": "C"
+          },
+          {
+            "from": "C",
+            "to": "A",
+            "label": "{{b}}"
+          },
+          {
+            "from": "B",
+            "to": "C",
+            "label": "{{a}}",
+            "at": 0.25
+          },
+          {
+            "from": "A",
+            "to": "M",
+            "label": "?",
+            "dash": true
+          }
+        ],
+        "ticks": [
+          {
+            "from": "B",
+            "to": "M",
+            "n": 1
+          },
+          {
+            "from": "M",
+            "to": "C",
+            "n": 1
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -834,7 +1763,10 @@
         {
           "name": "t",
           "kind": "choice",
-          "values": [0, 1]
+          "values": [
+            0,
+            1
+          ]
         }
       ],
       "constraints": [],
@@ -854,7 +1786,57 @@
       ],
       "answer": "a / sqrt(3)",
       "tolerance": {},
-      "decimals": 2
+      "decimals": 2,
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "A",
+            "at": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "B",
+            "at": [
+              "c",
+              0
+            ]
+          },
+          {
+            "name": "C",
+            "at": [
+              "(b) * cos(60 * pi / 180)",
+              "(b) * sin(60 * pi / 180)"
+            ]
+          }
+        ],
+        "segments": [
+          {
+            "from": "A",
+            "to": "B",
+            "label": "{{c}}"
+          },
+          {
+            "from": "B",
+            "to": "C"
+          },
+          {
+            "from": "C",
+            "to": "A",
+            "label": "{{b}}"
+          }
+        ],
+        "angles": [
+          {
+            "at": "A",
+            "from": "B",
+            "to": "C",
+            "s": "60°"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -873,12 +1855,18 @@
         {
           "name": "a",
           "kind": "choice",
-          "values": [3, 4]
+          "values": [
+            3,
+            4
+          ]
         },
         {
           "name": "b",
           "kind": "choice",
-          "values": [5, 6]
+          "values": [
+            5,
+            6
+          ]
         }
       ],
       "constraints": [],
@@ -901,7 +1889,11 @@
       "type": "multi_choice",
       "params": [],
       "constraints": [],
-      "correct": [0, 1, 2]
+      "correct": [
+        0,
+        1,
+        2
+      ]
     },
     "texts": {
       "ru": {
@@ -932,7 +1924,12 @@
         "statement": "В треугольнике $a = 7$, $b = 8$, $c = 5$. Какой угол равен 60°?",
         "hints": [],
         "solution": "$\\cos A = (64 + 25 - 49)/80 = 0{,}5$.",
-        "options": ["$\\angle A$", "$\\angle B$", "$\\angle C$", "никакой"]
+        "options": [
+          "$\\angle A$",
+          "$\\angle B$",
+          "$\\angle C$",
+          "никакой"
+        ]
       }
     }
   },
@@ -949,7 +1946,12 @@
         "statement": "Установите соответствие: величина и формула.",
         "hints": [],
         "solution": "Формулы.",
-        "options": ["$a^2$", "$2R$", "$m_a^2$", "$\\cos A$"],
+        "options": [
+          "$a^2$",
+          "$2R$",
+          "$m_a^2$",
+          "$\\cos A$"
+        ],
         "matches": [
           "$b^2 + c^2 - 2bc\\cos A$",
           "$a / \\sin A$",
@@ -972,7 +1974,9 @@
         "statement": "Нахождение неизвестных сторон и углов треугольника по известным называется ___ треугольника.",
         "hints": [],
         "solution": "Термин.",
-        "accepted": ["решением"]
+        "accepted": [
+          "решением"
+        ]
       }
     }
   },
@@ -989,7 +1993,12 @@
         "statement": "Расположите по возрастанию меньшую диагональ параллелограмма со сторонами 5 и 8 при остром угле:",
         "hints": [],
         "solution": "Меньшая диагональ растёт с углом.",
-        "options": ["30°", "45°", "60°", "90°"]
+        "options": [
+          "30°",
+          "45°",
+          "60°",
+          "90°"
+        ]
       }
     }
   },
@@ -1002,17 +2011,87 @@
         {
           "name": "a",
           "kind": "choice",
-          "values": [3, 5]
+          "values": [
+            3,
+            5
+          ]
         },
         {
           "name": "b",
           "kind": "choice",
-          "values": [4, 6, 7]
+          "values": [
+            4,
+            6,
+            7
+          ]
         }
       ],
       "constraints": [],
       "answer": "2 * (a^2 + b^2)",
-      "tolerance": {}
+      "tolerance": {},
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "A",
+            "at": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "B",
+            "at": [
+              "(b) * cos((60) * pi / 180)",
+              "(b) * sin((60) * pi / 180)"
+            ]
+          },
+          {
+            "name": "C",
+            "at": [
+              "(b) * cos((60) * pi / 180) + (a)",
+              "(b) * sin((60) * pi / 180)"
+            ]
+          },
+          {
+            "name": "D",
+            "at": [
+              "a",
+              0
+            ]
+          }
+        ],
+        "segments": [
+          {
+            "from": "A",
+            "to": "B",
+            "label": "{{b}}"
+          },
+          {
+            "from": "B",
+            "to": "C"
+          },
+          {
+            "from": "C",
+            "to": "D"
+          },
+          {
+            "from": "D",
+            "to": "A",
+            "label": "{{a}}"
+          },
+          {
+            "from": "A",
+            "to": "C",
+            "dash": true
+          },
+          {
+            "from": "B",
+            "to": "D",
+            "dash": true
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -1031,7 +2110,10 @@
         {
           "name": "t",
           "kind": "choice",
-          "values": [0, 1]
+          "values": [
+            0,
+            1
+          ]
         }
       ],
       "constraints": [],
@@ -1051,7 +2133,58 @@
       ],
       "answer": "a",
       "tolerance": {},
-      "unit": "км"
+      "unit": "км",
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "A",
+            "at": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "B",
+            "at": [
+              "c",
+              0
+            ]
+          },
+          {
+            "name": "C",
+            "at": [
+              "(b) * cos(60 * pi / 180)",
+              "(b) * sin(60 * pi / 180)"
+            ]
+          }
+        ],
+        "segments": [
+          {
+            "from": "A",
+            "to": "B",
+            "label": "{{c}} км"
+          },
+          {
+            "from": "B",
+            "to": "C",
+            "label": "?"
+          },
+          {
+            "from": "C",
+            "to": "A",
+            "label": "{{b}} км"
+          }
+        ],
+        "angles": [
+          {
+            "at": "A",
+            "from": "B",
+            "to": "C",
+            "s": "60°"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -1075,7 +2208,12 @@
         "statement": "Сколько треугольников можно построить по $a = 4$, $b = 5$, $\\angle A = 30°$?",
         "hints": [],
         "solution": "$b\\sin A = 2{,}5 < a < b$ — неоднозначный случай.",
-        "options": ["2", "1", "0", "бесконечно много"]
+        "options": [
+          "2",
+          "1",
+          "0",
+          "бесконечно много"
+        ]
       }
     }
   },
@@ -1088,7 +2226,11 @@
         {
           "name": "a",
           "kind": "choice",
-          "values": [2, 3, 5]
+          "values": [
+            2,
+            3,
+            5
+          ]
         }
       ],
       "constraints": [],
@@ -1112,8 +2254,15 @@
       "params": [],
       "constraints": [],
       "answer": "sqrt(2 * b^2 + 2 * c^2 - a^2) / 2",
-      "variables": ["a", "b", "c"],
-      "range": [3, 6]
+      "variables": [
+        "a",
+        "b",
+        "c"
+      ],
+      "range": [
+        3,
+        6
+      ]
     },
     "texts": {
       "ru": {
@@ -1132,7 +2281,69 @@
       "constraints": [],
       "answer": "65 / 8",
       "tolerance": {},
-      "decimals": 3
+      "decimals": 3,
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "A",
+            "at": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "B",
+            "at": [
+              13,
+              0
+            ]
+          },
+          {
+            "name": "C",
+            "at": [
+              7.615385,
+              12.923077
+            ]
+          },
+          {
+            "name": "O",
+            "at": [
+              6.5,
+              4.875
+            ]
+          }
+        ],
+        "segments": [
+          {
+            "from": "A",
+            "to": "B",
+            "label": "13"
+          },
+          {
+            "from": "B",
+            "to": "C",
+            "label": "14"
+          },
+          {
+            "from": "C",
+            "to": "A",
+            "label": "15"
+          },
+          {
+            "from": "O",
+            "to": "A",
+            "label": "?",
+            "dash": true
+          }
+        ],
+        "circles": [
+          {
+            "at": "O",
+            "r": 8.125
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -1151,18 +2362,88 @@
         {
           "name": "b",
           "kind": "choice",
-          "values": [3, 4, 6]
+          "values": [
+            3,
+            4,
+            6
+          ]
         },
         {
           "name": "c",
           "kind": "choice",
-          "values": [6, 12]
+          "values": [
+            6,
+            12
+          ]
         }
       ],
       "constraints": [],
       "answer": "b * c / (b + c)",
       "tolerance": {},
-      "decimals": 2
+      "decimals": 2,
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "A",
+            "at": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "B",
+            "at": [
+              "c",
+              0
+            ]
+          },
+          {
+            "name": "C",
+            "at": [
+              "(b) * cos(120 * pi / 180)",
+              "(b) * sin(120 * pi / 180)"
+            ]
+          },
+          {
+            "name": "D",
+            "at": [
+              "0.5 * b * c / (b + c)",
+              "b * c * sin(2 * pi / 3) / (b + c)"
+            ]
+          }
+        ],
+        "segments": [
+          {
+            "from": "A",
+            "to": "B",
+            "label": "{{c}}"
+          },
+          {
+            "from": "B",
+            "to": "C"
+          },
+          {
+            "from": "C",
+            "to": "A",
+            "label": "{{b}}"
+          },
+          {
+            "from": "A",
+            "to": "D",
+            "label": "?",
+            "dash": true
+          }
+        ],
+        "angles": [
+          {
+            "at": "A",
+            "from": "B",
+            "to": "C",
+            "s": "120°"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -1181,7 +2462,69 @@
       "constraints": [],
       "answer": "7 / sqrt(3)",
       "tolerance": {},
-      "decimals": 2
+      "decimals": 2,
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "A",
+            "at": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "B",
+            "at": [
+              5,
+              0
+            ]
+          },
+          {
+            "name": "C",
+            "at": [
+              4.0,
+              6.928203
+            ]
+          },
+          {
+            "name": "O",
+            "at": [
+              2.5,
+              3.1754
+            ]
+          }
+        ],
+        "segments": [
+          {
+            "from": "A",
+            "to": "B",
+            "label": "5"
+          },
+          {
+            "from": "B",
+            "to": "C",
+            "label": "7"
+          },
+          {
+            "from": "C",
+            "to": "A",
+            "label": "8"
+          },
+          {
+            "from": "O",
+            "to": "A",
+            "label": "?",
+            "dash": true
+          }
+        ],
+        "circles": [
+          {
+            "at": "O",
+            "r": 4.0415
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -1200,23 +2543,105 @@
         {
           "name": "b",
           "kind": "choice",
-          "values": [5, 6]
+          "values": [
+            5,
+            6
+          ]
         },
         {
           "name": "c",
           "kind": "choice",
-          "values": [7, 8]
+          "values": [
+            7,
+            8
+          ]
         },
         {
           "name": "m",
           "kind": "choice",
-          "values": [4, 5]
+          "values": [
+            4,
+            5
+          ]
         }
       ],
       "constraints": [],
       "answer": "sqrt(2 * b^2 + 2 * c^2 - 4 * m^2)",
       "tolerance": {},
-      "decimals": 2
+      "decimals": 2,
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "A",
+            "at": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "B",
+            "at": [
+              "c",
+              0
+            ]
+          },
+          {
+            "name": "C",
+            "at": [
+              "((b)^2 + (c)^2 - (sqrt(2 * b^2 + 2 * c^2 - 4 * m^2))^2) / (2 * (c))",
+              "sqrt((b)^2 - (((b)^2 + (c)^2 - (sqrt(2 * b^2 + 2 * c^2 - 4 * m^2))^2) / (2 * (c)))^2)"
+            ]
+          },
+          {
+            "name": "M",
+            "at": [
+              "(c + ((b)^2 + (c)^2 - (sqrt(2 * b^2 + 2 * c^2 - 4 * m^2))^2) / (2 * (c))) / 2",
+              "sqrt((b)^2 - (((b)^2 + (c)^2 - (sqrt(2 * b^2 + 2 * c^2 - 4 * m^2))^2) / (2 * (c)))^2) / 2"
+            ]
+          }
+        ],
+        "segments": [
+          {
+            "from": "A",
+            "to": "B",
+            "label": "{{c}}"
+          },
+          {
+            "from": "B",
+            "to": "C"
+          },
+          {
+            "from": "C",
+            "to": "A",
+            "label": "{{b}}"
+          },
+          {
+            "from": "B",
+            "to": "C",
+            "label": "?",
+            "at": 0.25
+          },
+          {
+            "from": "A",
+            "to": "M",
+            "label": "{{m}}",
+            "dash": true
+          }
+        ],
+        "ticks": [
+          {
+            "from": "B",
+            "to": "M",
+            "n": 1
+          },
+          {
+            "from": "M",
+            "to": "C",
+            "n": 1
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -1252,7 +2677,11 @@
       "type": "multi_choice",
       "params": [],
       "constraints": [],
-      "correct": [0, 1, 2]
+      "correct": [
+        0,
+        1,
+        2
+      ]
     },
     "texts": {
       "ru": {
@@ -1283,7 +2712,12 @@
         "statement": "В треугольнике $\\sin A : \\sin B : \\sin C = 3 : 4 : 5$. Какой это треугольник?",
         "hints": [],
         "solution": "Стороны относятся как 3 : 4 : 5.",
-        "options": ["прямоугольный", "тупоугольный", "остроугольный", "равносторонний"]
+        "options": [
+          "прямоугольный",
+          "тупоугольный",
+          "остроугольный",
+          "равносторонний"
+        ]
       }
     }
   },
@@ -1300,8 +2734,16 @@
         "statement": "Установите соответствие: стороны и наибольший угол.",
         "hints": [],
         "solution": "Теорема косинусов.",
-        "options": ["3, 5, 7", "3, 4, 5", "5, 5, 5"],
-        "matches": ["120°", "90°", "60°"]
+        "options": [
+          "3, 5, 7",
+          "3, 4, 5",
+          "5, 5, 5"
+        ],
+        "matches": [
+          "120°",
+          "90°",
+          "60°"
+        ]
       }
     }
   },
@@ -1318,7 +2760,9 @@
         "statement": "Формула $R = \\dfrac{abc}{4S}$ связывает радиус описанной окружности, стороны и ___ треугольника.",
         "hints": [],
         "solution": "Формула.",
-        "accepted": ["площадь"]
+        "accepted": [
+          "площадь"
+        ]
       }
     }
   },
@@ -1335,7 +2779,12 @@
         "statement": "Расположите по возрастанию радиус описанной окружности для стороны 6 и противолежащего угла:",
         "hints": [],
         "solution": "3 < 3,46 < 4,24 < 6.",
-        "options": ["90°", "60°", "45°", "30°"]
+        "options": [
+          "90°",
+          "60°",
+          "45°",
+          "30°"
+        ]
       }
     }
   },
@@ -1348,17 +2797,26 @@
         {
           "name": "m",
           "kind": "choice",
-          "values": [3, 6]
+          "values": [
+            3,
+            6
+          ]
         },
         {
           "name": "n",
           "kind": "choice",
-          "values": [3, 6]
+          "values": [
+            3,
+            6
+          ]
         },
         {
           "name": "l",
           "kind": "choice",
-          "values": [3, 6]
+          "values": [
+            3,
+            6
+          ]
         }
       ],
       "constraints": [],
@@ -1382,23 +2840,84 @@
         {
           "name": "b",
           "kind": "choice",
-          "values": [4, 6]
+          "values": [
+            4,
+            6
+          ]
         },
         {
           "name": "c",
           "kind": "choice",
-          "values": [5, 8]
+          "values": [
+            5,
+            8
+          ]
         },
         {
           "name": "u",
           "kind": "choice",
-          "values": [30, 60, 120, 150]
+          "values": [
+            30,
+            60,
+            120,
+            150
+          ]
         }
       ],
       "constraints": [],
       "answer": "b * c * sin(u * pi / 180) / 2",
       "tolerance": {},
-      "decimals": 2
+      "decimals": 2,
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "A",
+            "at": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "B",
+            "at": [
+              "c",
+              0
+            ]
+          },
+          {
+            "name": "C",
+            "at": [
+              "(b) * cos((u) * pi / 180)",
+              "(b) * sin((u) * pi / 180)"
+            ]
+          }
+        ],
+        "segments": [
+          {
+            "from": "A",
+            "to": "B",
+            "label": "{{c}}"
+          },
+          {
+            "from": "B",
+            "to": "C"
+          },
+          {
+            "from": "C",
+            "to": "A",
+            "label": "{{b}}"
+          }
+        ],
+        "angles": [
+          {
+            "at": "A",
+            "from": "B",
+            "to": "C",
+            "s": "{{u}}°"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -1422,7 +2941,12 @@
         "statement": "Можно ли по трём углам найти стороны треугольника?",
         "hints": [],
         "solution": "Подобные треугольники имеют равные углы.",
-        "options": ["Нет, только их отношение", "Да", "Только для прямоугольного", "Только радиус"]
+        "options": [
+          "Нет, только их отношение",
+          "Да",
+          "Только для прямоугольного",
+          "Только радиус"
+        ]
       }
     }
   },
@@ -1435,7 +2959,10 @@
         {
           "name": "t",
           "kind": "choice",
-          "values": [0, 1]
+          "values": [
+            0,
+            1
+          ]
         }
       ],
       "constraints": [],
@@ -1455,7 +2982,57 @@
       ],
       "answer": "b * c * sqrt(3) / (2 * a)",
       "tolerance": {},
-      "decimals": 2
+      "decimals": 2,
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "A",
+            "at": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "B",
+            "at": [
+              "c",
+              0
+            ]
+          },
+          {
+            "name": "C",
+            "at": [
+              "(b) * cos(60 * pi / 180)",
+              "(b) * sin(60 * pi / 180)"
+            ]
+          }
+        ],
+        "segments": [
+          {
+            "from": "A",
+            "to": "B",
+            "label": "{{c}}"
+          },
+          {
+            "from": "B",
+            "to": "C"
+          },
+          {
+            "from": "C",
+            "to": "A",
+            "label": "{{b}}"
+          }
+        ],
+        "angles": [
+          {
+            "at": "A",
+            "from": "B",
+            "to": "C",
+            "s": "60°"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -1473,8 +3050,15 @@
       "params": [],
       "constraints": [],
       "answer": "b * c * s / 2",
-      "variables": ["b", "c", "s"],
-      "range": [1, 9]
+      "variables": [
+        "b",
+        "c",
+        "s"
+      ],
+      "range": [
+        1,
+        9
+      ]
     },
     "texts": {
       "ru": {

@@ -312,3 +312,9 @@ def vplot(xs, ys, arrows=(), lines=(), points=(), equal=True, functions=()):
     if lines: f["lines"] = [{"points": pts} for pts in lines]
     if points: f["points"] = [{"x": x, "y": y, **({"label": l} if l else {})} for x, y, l in points]
     return f
+
+
+def sas(b, c, u, lab, su, extra=(), segs=(), angles=()):
+    """A = (0, 0), AB = c along x, AC = b at the angle u (degrees) to AB."""
+    pts = [('A', 0, 0), ('B', c, 0), ('C', f'{_e(b)} * cos({_e(u)} * pi / 180)', f'{_e(b)} * sin({_e(u)} * pi / 180)')] + list(extra)
+    return cons(pts, segments=poly('A', 'B', 'C', labels=lab) + list(segs), angles=[ang('A', 'B', 'C', su)] + list(angles))

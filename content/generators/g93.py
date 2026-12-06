@@ -1,4 +1,5 @@
 from lib import *
+from lib import _e
 E, M, S, H = 'easy', 'medium', 'sufficient', 'hard'
 
 
@@ -83,6 +84,47 @@ T += [
  num(H, 'Две стороны {{b}} и {{c}}, угол между ними 60°. Найдите высоту к третьей стороне (до сотых).', 'b * c * sqrt(3) / (2 * a)', '', '$h = 2S/a$.', [C('t', [0, 1])], derived=[('b', 't == 0 ? 3 : 5'), ('c', '8'), ('a', '7')], decimals=2),
  formula(H, 'Запишите площадь треугольника через стороны $b$, $c$ и синус угла между ними $s$.', 'b * c * s / 2', ['b', 'c', 's'], '$S = \\dfrac{1}{2}bc\\sin A$.', rng=(1, 9)),
 ]
+# Stage Р3: figures by template index (0-based).
+def inscr(r, lab, extra=(), segs=(), angles=()):
+    """Triangle in the circle of radius r about O with the angle A = 30° (BC subtends 60°)."""
+    return ring(r, [oc('A', r, 100), oc('B', r, 240), oc('C', r, 300)] + list(extra), segments=poly('A', 'B', 'C', labels=lab) + list(segs),
+                angles=[ang('A', 'B', 'C', '30°')] + list(angles))
+
+
+BC = {('A', 'B'): '{{c}}', ('A', 'C'): '{{b}}', ('B', 'C'): '?'}
+c32 = tri3('ABC', 'a', 'b', 'c')
+a48 = 'sqrt(2 * b^2 + 2 * c^2 - 4 * m^2)'
+c48 = tri3('ABC', a48, 'b', 'c')
+
+figs(T, {
+ 2: inscr('a', {('B', 'C'): '{{a}}'}, [oc('P', 'a', 160, True), oc('Q', 'a', 340, True)], [seg('P', 'Q', '?', dash=True)]),
+ 3: ring('a / 2', [oc('A', 'a / 2', 70), oc('B', 'a / 2', 180), oc('C', 'a / 2', 0)], segments=[seg('A', 'B'), seg('A', 'C'), seg('B', 'C', '{{a}}', at=0.25), seg('O', 'A', '?', dash=True)],
+         angles=[ang('A', 'B', 'C', right=True)]),
+ 11: cons([('B', 0, 0), ('C', 0, 'a'), ('A', 'a * sqrt(3)', 0)], segments=poly('A', 'B', 'C', labels={('B', 'C'): '{{a}}', ('A', 'C'): '?'}),
+          angles=[ang('B', 'A', 'C', right=True), ang('A', 'B', 'C', '30°')]),
+ 16: sas('a * sqrt(2)', '2 * a * sin(105 * pi / 180)', 30, {('B', 'C'): '{{a}}', ('A', 'C'): '?'}, '30°', angles=[ang('B', 'C', 'A', '45°')]),
+ 17: sas('b', 'c', 60, BC, '60°'),
+ 18: sas('b', 'c', 120, BC, '120°'),
+ 19: inscr('r', {('B', 'C'): '?'}, segs=[seg('O', 'B', '{{r}}', dash=True)]),
+ 25: sas(5, 8, 'u', {('A', 'B'): '8', ('A', 'C'): '5', ('B', 'C'): '?'}, '{{u}}°'),
+ 26: sas('c * sin(w * pi / 180) / sin((u + w) * pi / 180)', 'c', 'u', {('A', 'B'): '{{c}}'}, '{{u}}°', angles=[ang('B', 'C', 'A', '{{w}}°')]),
+ 30: cons(pgram('a', 'b', 60), segments=poly('A', 'B', 'C', 'D', labels={('A', 'D'): '{{a}}', ('A', 'B'): '{{b}}'}) + [seg('B', 'D', '?', dash=True)], angles=[ang('A', 'D', 'B', '60°')]),
+ 31: cons(pgram('a', 'b', 60), segments=poly('A', 'B', 'C', 'D', labels={('A', 'D'): '{{a}}', ('A', 'B'): '{{b}}'}) + [seg('A', 'C', '?', dash=True)], angles=[ang('A', 'D', 'B', '60°')]),
+ 32: cons(c32 + [('M', f'(c + {c32[2][1]}) / 2', f'{c32[2][2]} / 2')], segments=poly('A', 'B', 'C', labels={('A', 'C'): '{{b}}', ('A', 'B'): '{{c}}'}) + [seg('B', 'C', '{{a}}', at=0.25), seg('A', 'M', '?', dash=True)],
+          ticks=[tick('B', 'M'), tick('M', 'C')]),
+ 33: sas('b', 'c', 60, {('A', 'B'): '{{c}}', ('A', 'C'): '{{b}}'}, '60°'),
+ 40: cons(pgram('a', 'b', 60), segments=poly('A', 'B', 'C', 'D', labels={('A', 'D'): '{{a}}', ('A', 'B'): '{{b}}'}) + [seg('A', 'C', dash=True), seg('B', 'D', dash=True)]),
+ 41: sas('b', 'c', 60, {('A', 'B'): '{{c}} км', ('A', 'C'): '{{b}} км', ('B', 'C'): '?'}, '60°'),
+ 45: cons(tri3('ABC', 14, 15, 13) + [('O', 6.5, 4.875)], segments=poly('A', 'B', 'C', labels={('A', 'B'): '13', ('B', 'C'): '14', ('A', 'C'): '15'}) + [seg('O', 'A', '?', dash=True)],
+          circles=[{"at": 'O', "r": 8.125}]),
+ 46: sas('b', 'c', 120, {('A', 'B'): '{{c}}', ('A', 'C'): '{{b}}'}, '120°', [('D', '0.5 * b * c / (b + c)', 'b * c * sin(2 * pi / 3) / (b + c)')], [seg('A', 'D', '?', dash=True)]),
+ 47: cons(tri3('ABC', 7, 8, 5) + [('O', 2.5, 3.1754)], segments=poly('A', 'B', 'C', labels={('A', 'B'): '5', ('B', 'C'): '7', ('A', 'C'): '8'}) + [seg('O', 'A', '?', dash=True)],
+          circles=[{"at": 'O', "r": 4.0415}]),
+ 48: cons(c48 + [('M', f'(c + {c48[2][1]}) / 2', f'{c48[2][2]} / 2')], segments=poly('A', 'B', 'C', labels={('A', 'C'): '{{b}}', ('A', 'B'): '{{c}}'}) + [seg('B', 'C', '?', at=0.25), seg('A', 'M', '{{m}}', dash=True)],
+          ticks=[tick('B', 'M'), tick('M', 'C')]),
+ 56: sas('b', 'c', 'u', {('A', 'B'): '{{c}}', ('A', 'C'): '{{b}}'}, '{{u}}°'),
+ 58: sas('b', 'c', 60, {('A', 'B'): '{{c}}', ('A', 'C'): '{{b}}'}, '60°'),
+})
 topic = {"slug": "law-sines-cosines", "subject": "geometry", "locale": "ru",
  "title": "Теоремы синусов и косинусов. Решение треугольников",
  "summary": "Синус и косинус углов от 0° до 180°, теорема косинусов, теорема синусов, радиус описанной окружности, решение треугольников и прикладные задачи.",
