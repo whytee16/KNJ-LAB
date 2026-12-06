@@ -80,6 +80,49 @@ T += [
  num(H, 'Вычислите $\\sin^2 {{u}}° + \\sin^2 {{w}}°$, где $u + w = 90$.', '1', '', '$\\sin w = \\cos u$.', [C('u', [10, 25, 37])], derived=[('w', '90 - u')]),
  formula(H, 'Запишите площадь треугольника через стороны $a$, $b$ и синус угла между ними $s$.', 'a * b * s / 2', ['a', 'b', 's'], 'Формула.', rng=(1, 9)),
 ]
+# Stage Р3: figures by template index (0-based). right_c(u): C = (0, 0), A = (4, 0), B above C, angle A = u.
+RC = ang('C', 'A', 'B', right=True)
+
+
+def rc(u, lab, sa=None, extra=(), segs=(), angles=()):
+    return cons(right_c(u, extra), segments=poly('C', 'A', 'B', labels=lab) + list(segs),
+                angles=[RC, ang('A', 'C', 'B', sa)] + list(angles))
+
+
+figs(T, {
+ 3: rc(30, {('A', 'B'): '{{h}}', ('C', 'B'): '?'}, '30°'),
+ 4: rc(45, {('C', 'A'): '{{b}}', ('C', 'B'): '?'}, '45°'),
+ 14: rc('asin(p / 10) * 180 / pi', {('A', 'B'): '{{h}}', ('C', 'B'): '?'}),
+ 17: rc('u', {('C', 'A'): '{{b}}', ('A', 'B'): '?'}, '{{u}}°'),
+ 18: rc('u', {('A', 'B'): '{{h}}', ('C', 'A'): '?'}, '{{u}}°'),
+ 19: rc('u', {('C', 'A'): '{{b}}', ('C', 'B'): '?'}, '{{u}}°'),
+ 26: cons([('A', 0, 0), ('C', '2 * h * sqrt(3)', 0), ('B', 'h * sqrt(3)', 'h'), ('H', 'h * sqrt(3)', 0, True)],
+          segments=poly('A', 'B', 'C', labels={('A', 'C'): '?'}) + [seg('B', 'H', '{{h}}', dash=True)],
+          ticks=[tick('A', 'B'), tick('B', 'C')], angles=[ang('A', 'C', 'B', '30°'), ang('H', 'C', 'B', right=True)]),
+ 28: rc(60, {('A', 'B'): '{{l}} м', ('C', 'B'): '?'}, '60°'),
+ 31: cons(pgram('2 * h', '2 * h', 30, extra=[('H', 'h * sqrt(3)', 0, True)]), segments=poly('A', 'B', 'C', 'D', labels={('A', 'B'): '?'}) + [seg('B', 'H', '{{h}}', dash=True)],
+          ticks=[tick('A', 'B'), tick('B', 'C'), tick('C', 'D'), tick('D', 'A')], angles=[ang('A', 'D', 'B', '30°'), ang('H', 'D', 'B', right=True)]),
+ 32: cons(trap4('a', 't', '(a - t) / 2 * sqrt(3)'), segments=poly('A', 'B', 'C', 'D', labels={('A', 'D'): '{{a}}', ('B', 'C'): '{{t}}', ('A', 'B'): '?'}),
+          parallel=[{"from": 'A', "to": 'D'}, {"from": 'B', "to": 'C'}], ticks=[tick('A', 'B'), tick('C', 'D')], angles=[ang('A', 'D', 'B', '60°')]),
+ 33: cons(rect4('d * sqrt(3) / 2', 'd / 2'), segments=poly('A', 'B', 'C', 'D') + [seg('A', 'C', '{{d}}')],
+          angles=[ang('A', 'D', 'B', right=True), ang('A', 'D', 'C', '30°')]),
+ 34: rc(45, {('C', 'A'): '{{d}} м', ('C', 'B'): '?'}, '45°'),
+ 40: cons(pgram('a', 'a', 60), segments=poly('A', 'B', 'C', 'D', labels={('A', 'D'): '{{a}}'}),
+          ticks=[tick('A', 'B'), tick('B', 'C'), tick('C', 'D'), tick('D', 'A')], angles=[ang('A', 'D', 'B', '60°')]),
+ 43: rc(30, {('A', 'B'): '{{l}} км', ('C', 'B'): '?'}, '30°'),
+ 45: rc(30, {('C', 'A'): '{{b}}'}, '30°', [foot_c(30)], [seg('C', 'H', '?', dash=True)], [ang('H', 'B', 'C', right=True)]),
+ 46: cons([('A', 0, 0), ('C', 'a * sqrt(3)', 0), ('B', 'a * sqrt(3) / 2', 'a / 2')], segments=poly('A', 'B', 'C', labels={('A', 'B'): '{{a}}'}),
+          ticks=[tick('A', 'B'), tick('B', 'C')], angles=[ang('B', 'A', 'C', '120°')]),
+ 47: cons([('M', 0, 'h'), ('O', 0, 0), ('L', 'h * sqrt(3)', 0), ('N', 'h * sqrt(3)', 'h', True)],
+          segments=[seg('M', 'O', '{{h}} м'), seg('O', 'L', '?'), seg('M', 'L'), seg('M', 'N', dash=True)],
+          angles=[ang('O', 'L', 'M', right=True), ang('M', 'N', 'L', '30°')]),
+ 48: cons([('A', 0, 0), ('B', 0, 'h'), ('C', 't', 'h'), ('D', 't + h', 0)],
+          segments=poly('A', 'B', 'C', 'D', labels={('A', 'B'): '{{h}}', ('B', 'C'): '{{t}}', ('A', 'D'): '?'}),
+          parallel=[{"from": 'A', "to": 'D'}, {"from": 'B', "to": 'C'}], angles=[ang('A', 'D', 'B', right=True), ang('D', 'C', 'A', '45°')]),
+ 55: cons([('C', 0, 0), ('A', 'b', 0), ('B', 'a * sqrt(3) / 2', 'a / 2')], segments=poly('C', 'A', 'B', labels={('C', 'A'): '{{b}}', ('C', 'B'): '{{a}}'}),
+          angles=[ang('C', 'A', 'B', '30°')]),
+ 56: rc('atan(p / q) * 180 / pi', {('A', 'B'): '{{c}}', ('C', 'B'): '?'}),
+})
 topic = {"slug": "right-triangle-trig", "subject": "geometry", "locale": "ru",
  "title": "Синус, косинус и тангенс острого угла",
  "summary": "Тригонометрические функции острого угла прямоугольного треугольника, табличные значения, основное тождество, решение прямоугольных треугольников и прикладные задачи.",

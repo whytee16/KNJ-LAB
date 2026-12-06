@@ -272,3 +272,19 @@ def rect4(w, h, extra=()):
 def rhomb(d, e, extra=()):
     """Rhombus by its diagonals: AC = e (horizontal), BD = d (vertical), O the hidden centre."""
     return [('A', f'-({e}) / 2', 0), ('B', 0, f'({d}) / 2'), ('C', f'({e}) / 2', 0), ('D', 0, f'-({d}) / 2'), ('O', 0, 0, True)] + list(extra)
+
+
+def ring(r, pts, **kw):
+    """Circle of radius r centred at O = (0, 0) with extra points (construction)."""
+    return cons([('O', 0, 0)] + list(pts), circles=[{"at": 'O', "r": r}], **kw)
+
+
+def in_angle(u, r=2):
+    """Circle of radius r centred at O = (0, 0) in the angle u with the vertex A on the x-axis; tangent points B, C."""
+    h = f'(({u}) * pi / 360)'
+    return [('A', f'({r}) / sin{h}', 0), ('B', f'({r}) * sin{h}', f'({r}) * cos{h}'), ('C', f'({r}) * sin{h}', f'-({r}) * cos{h}')]
+
+
+def oc(name, r, deg, hidden=False):
+    """Point on the circle of radius r about (0, 0) at the polar angle deg (a number or an expression)."""
+    return (name, f'({r}) * cos(({deg}) * pi / 180)', f'({r}) * sin(({deg}) * pi / 180)') + ((True,) if hidden else ())

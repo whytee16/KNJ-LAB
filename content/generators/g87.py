@@ -84,6 +84,52 @@ T += [
  num(H, 'Угол между касательной и секущей, проходящей через центр, равен {{u}}°. Найдите меньшую дугу между точкой касания и ближней точкой пересечения секущей.', '90 - u', '°', 'В треугольнике с вершинами в точке касания, центре и данной точке угол при точке касания 90°, поэтому центральный угол $90° - {{u}}°$.', [C('u', [20, 30, 40, 50])]),
  formula(H, 'Запишите радиус описанной окружности через сторону $a$ и противолежащий угол с синусом $s$.', 'a / (2 * s)', ['a', 's'], 'Теорема синусов.', rng=(1, 9)),
 ]
+# Stage Р3: figures by template index (0-based). Circles of radius 3 about O unless the task gives r.
+R = 3
+RADII = [seg('O', 'A', dash=True), seg('O', 'B', dash=True)]
+k43 = '(c^2 - a * b) / (2 * c * sqrt(((b - a) / 2)^2 + 16))'
+f43 = f'(atan2(4, (b - a) / 2) - acos({k43}))'
+TRI = lambda r: [oc('A', r, 90), oc('B', r, 210), oc('C', r, 330)]
+
+figs(T, {
+ 3: ring(R, [oc('A', R, '270 - u / 2'), oc('B', R, '270 + u / 2'), oc('C', R, 90)], segments=[seg('C', 'A'), seg('C', 'B'), seg('A', 'B')] + RADII,
+         angles=[ang('O', 'A', 'B', '{{u}}°'), ang('C', 'A', 'B', '?')]),
+ 14: ring(R, [('A', 0, -R), oc('B', R, '270 + u'), ('T', 3.8, -R, True), ('S', -3.8, -R, True)], segments=[seg('A', 'B')] + RADII,
+          lines=[{"through": ['S', 'T']}], angles=[ang('O', 'A', 'B', '{{u}}°'), ang('A', 'T', 'B', '?')]),
+ 15: ring(R, [oc('A', R, '270 - u / 2'), oc('B', R, '270 + u / 2'), oc('C', R, 90), ('D', 0, -R)],
+          segments=[seg('A', 'B'), seg('C', 'A'), seg('C', 'B'), seg('D', 'A'), seg('D', 'B')] + RADII,
+          angles=[ang('O', 'A', 'B', '{{u}}°'), ang('C', 'A', 'B'), ang('D', 'B', 'A', '?')]),
+ 18: ring(R, [oc('A', R, 180), oc('B', R, 'u'), oc('C', R, 0), oc('D', R, '360 - u')], segments=poly('A', 'B', 'C', 'D'),
+          angles=[ang('A', 'D', 'B', '{{u}}°'), ang('C', 'B', 'D', '?')]),
+ 19: ring(R, in_angle('u', R), segments=[seg('A', 'B'), seg('A', 'C'), seg('O', 'B', dash=True), seg('O', 'C', dash=True)],
+          angles=[ang('A', 'C', 'B', '{{u}}°'), ang('O', 'B', 'C', '?'), ang('B', 'A', 'O', right=True), ang('C', 'O', 'A', right=True)]),
+ 25: ring(R, [oc('A', R, '270 - v'), oc('B', R, '270 + v'), oc('C', R, 90)], segments=[seg('C', 'A'), seg('C', 'B')] + RADII,
+          angles=[ang('C', 'A', 'B', '{{v}}°'), ang('O', 'A', 'B', '?')]),
+ 26: ring(R, [oc('A', R, 240), oc('B', R, 300), oc('C', R, 100)], segments=[seg('C', 'A'), seg('C', 'B'), seg('A', 'B', 'R'), seg('O', 'A', 'R', dash=True), seg('O', 'B', dash=True)],
+          angles=[ang('C', 'A', 'B', '?')]),
+ 32: ring('r', [oc('A', 'r', 100), oc('B', 'r', 240), oc('C', 'r', 300)], segments=poly('A', 'B', 'C', labels={('B', 'C'): '?'}) + [seg('O', 'B', '{{r}}', dash=True)],
+          angles=[ang('A', 'B', 'C', '30°')]),
+ 33: ring('r', [oc('A', 'r', 180), oc('B', 'r', 0), oc('C', 'r', 120)], segments=poly('A', 'B', 'C', labels={('A', 'C'): '?'}) + [seg('O', 'C', '{{r}}', dash=True)],
+          angles=[ang('B', 'A', 'C', '30°'), ang('C', 'A', 'B', right=True)]),
+ 41: ring('r', [oc('A', 'r', 180), oc('B', 'r', 0), oc('C', 'r', 65)], segments=poly('A', 'B', 'C', labels={('A', 'B'): '?'}) + [seg('O', 'C', '{{r}}', dash=True)],
+          angles=[ang('C', 'A', 'B', right=True)]),
+ 43: cons([('O', '(b - a) / 2', 4, True), ('A', '-a', 0), ('B', 'b', 0), ('E', 0, 0), ('C', f'c * cos{f43}', f'c * sin{f43}'), ('D', f'-a * b / c * cos{f43}', f'-a * b / c * sin{f43}')],
+          segments=[seg('A', 'E', '{{a}}'), seg('E', 'B', '{{b}}'), seg('C', 'E', '{{c}}'), seg('E', 'D', '?')], circles=[{"at": 'O', "r": 'sqrt(((a + b) / 2)^2 + 16)'}]),
+ 45: ring('a', [oc('A', 'a', 100), oc('B', 'a', 240), oc('C', 'a', 300)], segments=poly('A', 'B', 'C', labels={('B', 'C'): '{{a}}'}) + [seg('O', 'B', '?', dash=True)],
+          angles=[ang('A', 'B', 'C', '30°')]),
+ 46: ring('a / sqrt(3)', TRI('a / sqrt(3)'), segments=poly('A', 'B', 'C', labels={('B', 'C'): '{{a}}'}) + [seg('O', 'A', '?', dash=True)],
+          ticks=[tick('A', 'B'), tick('B', 'C'), tick('C', 'A')]),
+ 47: ring('a / (2 * sqrt(3))', TRI('a / sqrt(3)') + [('K', 0, 'a / (-2 * sqrt(3))', True)], segments=poly('A', 'B', 'C', labels={('A', 'B'): '{{a}}'}) + [seg('O', 'K', '?')],
+          ticks=[tick('A', 'B'), tick('B', 'C'), tick('C', 'A')]),
+ 48: ring('r', in_angle(60, 'r'), segments=[seg('A', 'B', '?'), seg('A', 'C'), seg('O', 'B', '{{r}}', dash=True), seg('O', 'C', dash=True)],
+          angles=[ang('A', 'C', 'B', '60°'), ang('B', 'A', 'O', right=True)]),
+ 49: ring('r', [('A', '-4 * r / 5', '-3 * r / 5'), ('B', '-4 * r / 5', '3 * r / 5'), ('C', '4 * r / 5', '3 * r / 5'), ('D', '4 * r / 5', '-3 * r / 5')],
+          segments=poly('A', 'B', 'C', 'D') + [seg('A', 'C', dash=True), seg('O', 'B', '{{r}}')], angles=[ang('A', 'D', 'B', right=True)]),
+ 56: ring('r', [oc('A', 'r', 225), oc('B', 'r', 135), oc('C', 'r', 45), oc('D', 'r', 315)], segments=poly('A', 'B', 'C', 'D', labels={('A', 'B'): '?'}) + [seg('O', 'C', '{{r}}', dash=True)],
+          angles=[ang('A', 'D', 'B', right=True)]),
+ 58: ring(R, in_angle('2 * u', R)[:2] + [('N', R, 0)], segments=[seg('A', 'B'), seg('A', 'O'), seg('O', 'B', dash=True)],
+          angles=[ang('A', 'B', 'O', '{{u}}°'), ang('O', 'N', 'B', '?'), ang('B', 'A', 'O', right=True)]),
+})
 topic = {"slug": "inscribed-angles", "subject": "geometry", "locale": "ru",
  "title": "Центральные и вписанные углы. Касательные",
  "summary": "Центральный и вписанный углы, угол между касательной и хордой, углы между хордами и секущими, вписанные и описанные четырёхугольники.",

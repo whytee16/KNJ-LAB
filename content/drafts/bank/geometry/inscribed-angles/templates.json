@@ -117,7 +117,72 @@
       "constraints": [],
       "answer": "u / 2",
       "tolerance": {},
-      "unit": "°"
+      "unit": "°",
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "O",
+            "at": [0, 0]
+          },
+          {
+            "name": "A",
+            "at": ["(3) * cos((270 - u / 2) * pi / 180)", "(3) * sin((270 - u / 2) * pi / 180)"]
+          },
+          {
+            "name": "B",
+            "at": ["(3) * cos((270 + u / 2) * pi / 180)", "(3) * sin((270 + u / 2) * pi / 180)"]
+          },
+          {
+            "name": "C",
+            "at": ["(3) * cos((90) * pi / 180)", "(3) * sin((90) * pi / 180)"]
+          }
+        ],
+        "circles": [
+          {
+            "at": "O",
+            "r": 3
+          }
+        ],
+        "segments": [
+          {
+            "from": "C",
+            "to": "A"
+          },
+          {
+            "from": "C",
+            "to": "B"
+          },
+          {
+            "from": "A",
+            "to": "B"
+          },
+          {
+            "from": "O",
+            "to": "A",
+            "dash": true
+          },
+          {
+            "from": "O",
+            "to": "B",
+            "dash": true
+          }
+        ],
+        "angles": [
+          {
+            "at": "O",
+            "from": "A",
+            "to": "B",
+            "s": "{{u}}°"
+          },
+          {
+            "at": "C",
+            "from": "A",
+            "to": "B",
+            "s": "?"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -333,7 +398,75 @@
       "constraints": [],
       "answer": "u / 2",
       "tolerance": {},
-      "unit": "°"
+      "unit": "°",
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "O",
+            "at": [0, 0]
+          },
+          {
+            "name": "A",
+            "at": [0, -3]
+          },
+          {
+            "name": "B",
+            "at": ["(3) * cos((270 + u) * pi / 180)", "(3) * sin((270 + u) * pi / 180)"]
+          },
+          {
+            "name": "T",
+            "at": [3.8, -3],
+            "hidden": true
+          },
+          {
+            "name": "S",
+            "at": [-3.8, -3],
+            "hidden": true
+          }
+        ],
+        "circles": [
+          {
+            "at": "O",
+            "r": 3
+          }
+        ],
+        "segments": [
+          {
+            "from": "A",
+            "to": "B"
+          },
+          {
+            "from": "O",
+            "to": "A",
+            "dash": true
+          },
+          {
+            "from": "O",
+            "to": "B",
+            "dash": true
+          }
+        ],
+        "lines": [
+          {
+            "through": ["S", "T"]
+          }
+        ],
+        "angles": [
+          {
+            "at": "O",
+            "from": "A",
+            "to": "B",
+            "s": "{{u}}°"
+          },
+          {
+            "at": "A",
+            "from": "T",
+            "to": "B",
+            "s": "?"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -358,7 +491,89 @@
       "constraints": [],
       "answer": "180 - u / 2",
       "tolerance": {},
-      "unit": "°"
+      "unit": "°",
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "O",
+            "at": [0, 0]
+          },
+          {
+            "name": "A",
+            "at": ["(3) * cos((270 - u / 2) * pi / 180)", "(3) * sin((270 - u / 2) * pi / 180)"]
+          },
+          {
+            "name": "B",
+            "at": ["(3) * cos((270 + u / 2) * pi / 180)", "(3) * sin((270 + u / 2) * pi / 180)"]
+          },
+          {
+            "name": "C",
+            "at": ["(3) * cos((90) * pi / 180)", "(3) * sin((90) * pi / 180)"]
+          },
+          {
+            "name": "D",
+            "at": [0, -3]
+          }
+        ],
+        "circles": [
+          {
+            "at": "O",
+            "r": 3
+          }
+        ],
+        "segments": [
+          {
+            "from": "A",
+            "to": "B"
+          },
+          {
+            "from": "C",
+            "to": "A"
+          },
+          {
+            "from": "C",
+            "to": "B"
+          },
+          {
+            "from": "D",
+            "to": "A"
+          },
+          {
+            "from": "D",
+            "to": "B"
+          },
+          {
+            "from": "O",
+            "to": "A",
+            "dash": true
+          },
+          {
+            "from": "O",
+            "to": "B",
+            "dash": true
+          }
+        ],
+        "angles": [
+          {
+            "at": "O",
+            "from": "A",
+            "to": "B",
+            "s": "{{u}}°"
+          },
+          {
+            "at": "C",
+            "from": "A",
+            "to": "B"
+          },
+          {
+            "at": "D",
+            "from": "B",
+            "to": "A",
+            "s": "?"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -427,7 +642,70 @@
       "constraints": [],
       "answer": "180 - u",
       "tolerance": {},
-      "unit": "°"
+      "unit": "°",
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "O",
+            "at": [0, 0]
+          },
+          {
+            "name": "A",
+            "at": ["(3) * cos((180) * pi / 180)", "(3) * sin((180) * pi / 180)"]
+          },
+          {
+            "name": "B",
+            "at": ["(3) * cos((u) * pi / 180)", "(3) * sin((u) * pi / 180)"]
+          },
+          {
+            "name": "C",
+            "at": ["(3) * cos((0) * pi / 180)", "(3) * sin((0) * pi / 180)"]
+          },
+          {
+            "name": "D",
+            "at": ["(3) * cos((360 - u) * pi / 180)", "(3) * sin((360 - u) * pi / 180)"]
+          }
+        ],
+        "circles": [
+          {
+            "at": "O",
+            "r": 3
+          }
+        ],
+        "segments": [
+          {
+            "from": "A",
+            "to": "B"
+          },
+          {
+            "from": "B",
+            "to": "C"
+          },
+          {
+            "from": "C",
+            "to": "D"
+          },
+          {
+            "from": "D",
+            "to": "A"
+          }
+        ],
+        "angles": [
+          {
+            "at": "A",
+            "from": "D",
+            "to": "B",
+            "s": "{{u}}°"
+          },
+          {
+            "at": "C",
+            "from": "B",
+            "to": "D",
+            "s": "?"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -452,7 +730,80 @@
       "constraints": [],
       "answer": "180 - u",
       "tolerance": {},
-      "unit": "°"
+      "unit": "°",
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "O",
+            "at": [0, 0]
+          },
+          {
+            "name": "A",
+            "at": ["(3) / sin((u) * pi / 360)", 0]
+          },
+          {
+            "name": "B",
+            "at": ["(3) * sin((u) * pi / 360)", "(3) * cos((u) * pi / 360)"]
+          },
+          {
+            "name": "C",
+            "at": ["(3) * sin((u) * pi / 360)", "-(3) * cos((u) * pi / 360)"]
+          }
+        ],
+        "circles": [
+          {
+            "at": "O",
+            "r": 3
+          }
+        ],
+        "segments": [
+          {
+            "from": "A",
+            "to": "B"
+          },
+          {
+            "from": "A",
+            "to": "C"
+          },
+          {
+            "from": "O",
+            "to": "B",
+            "dash": true
+          },
+          {
+            "from": "O",
+            "to": "C",
+            "dash": true
+          }
+        ],
+        "angles": [
+          {
+            "at": "A",
+            "from": "C",
+            "to": "B",
+            "s": "{{u}}°"
+          },
+          {
+            "at": "O",
+            "from": "B",
+            "to": "C",
+            "s": "?"
+          },
+          {
+            "at": "B",
+            "from": "A",
+            "to": "O",
+            "right": true
+          },
+          {
+            "at": "C",
+            "from": "O",
+            "to": "A",
+            "right": true
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -571,7 +922,68 @@
       "constraints": [],
       "answer": "2 * v",
       "tolerance": {},
-      "unit": "°"
+      "unit": "°",
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "O",
+            "at": [0, 0]
+          },
+          {
+            "name": "A",
+            "at": ["(3) * cos((270 - v) * pi / 180)", "(3) * sin((270 - v) * pi / 180)"]
+          },
+          {
+            "name": "B",
+            "at": ["(3) * cos((270 + v) * pi / 180)", "(3) * sin((270 + v) * pi / 180)"]
+          },
+          {
+            "name": "C",
+            "at": ["(3) * cos((90) * pi / 180)", "(3) * sin((90) * pi / 180)"]
+          }
+        ],
+        "circles": [
+          {
+            "at": "O",
+            "r": 3
+          }
+        ],
+        "segments": [
+          {
+            "from": "C",
+            "to": "A"
+          },
+          {
+            "from": "C",
+            "to": "B"
+          },
+          {
+            "from": "O",
+            "to": "A",
+            "dash": true
+          },
+          {
+            "from": "O",
+            "to": "B",
+            "dash": true
+          }
+        ],
+        "angles": [
+          {
+            "at": "C",
+            "from": "A",
+            "to": "B",
+            "s": "{{v}}°"
+          },
+          {
+            "at": "O",
+            "from": "A",
+            "to": "B",
+            "s": "?"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -590,7 +1002,68 @@
       "constraints": [],
       "answer": "30",
       "tolerance": {},
-      "unit": "°"
+      "unit": "°",
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "O",
+            "at": [0, 0]
+          },
+          {
+            "name": "A",
+            "at": ["(3) * cos((240) * pi / 180)", "(3) * sin((240) * pi / 180)"]
+          },
+          {
+            "name": "B",
+            "at": ["(3) * cos((300) * pi / 180)", "(3) * sin((300) * pi / 180)"]
+          },
+          {
+            "name": "C",
+            "at": ["(3) * cos((100) * pi / 180)", "(3) * sin((100) * pi / 180)"]
+          }
+        ],
+        "circles": [
+          {
+            "at": "O",
+            "r": 3
+          }
+        ],
+        "segments": [
+          {
+            "from": "C",
+            "to": "A"
+          },
+          {
+            "from": "C",
+            "to": "B"
+          },
+          {
+            "from": "A",
+            "to": "B",
+            "label": "R"
+          },
+          {
+            "from": "O",
+            "to": "A",
+            "label": "R",
+            "dash": true
+          },
+          {
+            "from": "O",
+            "to": "B",
+            "dash": true
+          }
+        ],
+        "angles": [
+          {
+            "at": "C",
+            "from": "A",
+            "to": "B",
+            "s": "?"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -751,7 +1224,63 @@
       ],
       "constraints": [],
       "answer": "r",
-      "tolerance": {}
+      "tolerance": {},
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "O",
+            "at": [0, 0]
+          },
+          {
+            "name": "A",
+            "at": ["(r) * cos((100) * pi / 180)", "(r) * sin((100) * pi / 180)"]
+          },
+          {
+            "name": "B",
+            "at": ["(r) * cos((240) * pi / 180)", "(r) * sin((240) * pi / 180)"]
+          },
+          {
+            "name": "C",
+            "at": ["(r) * cos((300) * pi / 180)", "(r) * sin((300) * pi / 180)"]
+          }
+        ],
+        "circles": [
+          {
+            "at": "O",
+            "r": "r"
+          }
+        ],
+        "segments": [
+          {
+            "from": "A",
+            "to": "B"
+          },
+          {
+            "from": "B",
+            "to": "C",
+            "label": "?"
+          },
+          {
+            "from": "C",
+            "to": "A"
+          },
+          {
+            "from": "O",
+            "to": "B",
+            "label": "{{r}}",
+            "dash": true
+          }
+        ],
+        "angles": [
+          {
+            "at": "A",
+            "from": "B",
+            "to": "C",
+            "s": "30°"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -775,7 +1304,69 @@
       ],
       "constraints": [],
       "answer": "r",
-      "tolerance": {}
+      "tolerance": {},
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "O",
+            "at": [0, 0]
+          },
+          {
+            "name": "A",
+            "at": ["(r) * cos((180) * pi / 180)", "(r) * sin((180) * pi / 180)"]
+          },
+          {
+            "name": "B",
+            "at": ["(r) * cos((0) * pi / 180)", "(r) * sin((0) * pi / 180)"]
+          },
+          {
+            "name": "C",
+            "at": ["(r) * cos((120) * pi / 180)", "(r) * sin((120) * pi / 180)"]
+          }
+        ],
+        "circles": [
+          {
+            "at": "O",
+            "r": "r"
+          }
+        ],
+        "segments": [
+          {
+            "from": "A",
+            "to": "B"
+          },
+          {
+            "from": "B",
+            "to": "C"
+          },
+          {
+            "from": "C",
+            "to": "A",
+            "label": "?"
+          },
+          {
+            "from": "O",
+            "to": "C",
+            "label": "{{r}}",
+            "dash": true
+          }
+        ],
+        "angles": [
+          {
+            "at": "B",
+            "from": "A",
+            "to": "C",
+            "s": "30°"
+          },
+          {
+            "at": "C",
+            "from": "A",
+            "to": "B",
+            "right": true
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -954,7 +1545,63 @@
       ],
       "constraints": [],
       "answer": "2 * r",
-      "tolerance": {}
+      "tolerance": {},
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "O",
+            "at": [0, 0]
+          },
+          {
+            "name": "A",
+            "at": ["(r) * cos((180) * pi / 180)", "(r) * sin((180) * pi / 180)"]
+          },
+          {
+            "name": "B",
+            "at": ["(r) * cos((0) * pi / 180)", "(r) * sin((0) * pi / 180)"]
+          },
+          {
+            "name": "C",
+            "at": ["(r) * cos((65) * pi / 180)", "(r) * sin((65) * pi / 180)"]
+          }
+        ],
+        "circles": [
+          {
+            "at": "O",
+            "r": "r"
+          }
+        ],
+        "segments": [
+          {
+            "from": "A",
+            "to": "B",
+            "label": "?"
+          },
+          {
+            "from": "B",
+            "to": "C"
+          },
+          {
+            "from": "C",
+            "to": "A"
+          },
+          {
+            "from": "O",
+            "to": "C",
+            "label": "{{r}}",
+            "dash": true
+          }
+        ],
+        "angles": [
+          {
+            "at": "C",
+            "from": "A",
+            "to": "B",
+            "right": true
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -1007,7 +1654,71 @@
       "constraints": [],
       "answer": "a * b / c",
       "tolerance": {},
-      "decimals": 2
+      "decimals": 2,
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "O",
+            "at": ["(b - a) / 2", 4],
+            "hidden": true
+          },
+          {
+            "name": "A",
+            "at": ["-a", 0]
+          },
+          {
+            "name": "B",
+            "at": ["b", 0]
+          },
+          {
+            "name": "E",
+            "at": [0, 0]
+          },
+          {
+            "name": "C",
+            "at": [
+              "c * cos(atan2(4, (b - a) / 2) - acos((c^2 - a * b) / (2 * c * sqrt(((b - a) / 2)^2 + 16))))",
+              "c * sin(atan2(4, (b - a) / 2) - acos((c^2 - a * b) / (2 * c * sqrt(((b - a) / 2)^2 + 16))))"
+            ]
+          },
+          {
+            "name": "D",
+            "at": [
+              "-a * b / c * cos(atan2(4, (b - a) / 2) - acos((c^2 - a * b) / (2 * c * sqrt(((b - a) / 2)^2 + 16))))",
+              "-a * b / c * sin(atan2(4, (b - a) / 2) - acos((c^2 - a * b) / (2 * c * sqrt(((b - a) / 2)^2 + 16))))"
+            ]
+          }
+        ],
+        "segments": [
+          {
+            "from": "A",
+            "to": "E",
+            "label": "{{a}}"
+          },
+          {
+            "from": "E",
+            "to": "B",
+            "label": "{{b}}"
+          },
+          {
+            "from": "C",
+            "to": "E",
+            "label": "{{c}}"
+          },
+          {
+            "from": "E",
+            "to": "D",
+            "label": "?"
+          }
+        ],
+        "circles": [
+          {
+            "at": "O",
+            "r": "sqrt(((a + b) / 2)^2 + 16)"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -1050,7 +1761,63 @@
       ],
       "constraints": [],
       "answer": "a",
-      "tolerance": {}
+      "tolerance": {},
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "O",
+            "at": [0, 0]
+          },
+          {
+            "name": "A",
+            "at": ["(a) * cos((100) * pi / 180)", "(a) * sin((100) * pi / 180)"]
+          },
+          {
+            "name": "B",
+            "at": ["(a) * cos((240) * pi / 180)", "(a) * sin((240) * pi / 180)"]
+          },
+          {
+            "name": "C",
+            "at": ["(a) * cos((300) * pi / 180)", "(a) * sin((300) * pi / 180)"]
+          }
+        ],
+        "circles": [
+          {
+            "at": "O",
+            "r": "a"
+          }
+        ],
+        "segments": [
+          {
+            "from": "A",
+            "to": "B"
+          },
+          {
+            "from": "B",
+            "to": "C",
+            "label": "{{a}}"
+          },
+          {
+            "from": "C",
+            "to": "A"
+          },
+          {
+            "from": "O",
+            "to": "B",
+            "label": "?",
+            "dash": true
+          }
+        ],
+        "angles": [
+          {
+            "at": "A",
+            "from": "B",
+            "to": "C",
+            "s": "30°"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -1075,7 +1842,72 @@
       "constraints": [],
       "answer": "a / sqrt(3)",
       "tolerance": {},
-      "decimals": 2
+      "decimals": 2,
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "O",
+            "at": [0, 0]
+          },
+          {
+            "name": "A",
+            "at": ["(a / sqrt(3)) * cos((90) * pi / 180)", "(a / sqrt(3)) * sin((90) * pi / 180)"]
+          },
+          {
+            "name": "B",
+            "at": ["(a / sqrt(3)) * cos((210) * pi / 180)", "(a / sqrt(3)) * sin((210) * pi / 180)"]
+          },
+          {
+            "name": "C",
+            "at": ["(a / sqrt(3)) * cos((330) * pi / 180)", "(a / sqrt(3)) * sin((330) * pi / 180)"]
+          }
+        ],
+        "circles": [
+          {
+            "at": "O",
+            "r": "a / sqrt(3)"
+          }
+        ],
+        "segments": [
+          {
+            "from": "A",
+            "to": "B"
+          },
+          {
+            "from": "B",
+            "to": "C",
+            "label": "{{a}}"
+          },
+          {
+            "from": "C",
+            "to": "A"
+          },
+          {
+            "from": "O",
+            "to": "A",
+            "label": "?",
+            "dash": true
+          }
+        ],
+        "ticks": [
+          {
+            "from": "A",
+            "to": "B",
+            "n": 1
+          },
+          {
+            "from": "B",
+            "to": "C",
+            "n": 1
+          },
+          {
+            "from": "C",
+            "to": "A",
+            "n": 1
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -1100,7 +1932,76 @@
       "constraints": [],
       "answer": "a / (2 * sqrt(3))",
       "tolerance": {},
-      "decimals": 2
+      "decimals": 2,
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "O",
+            "at": [0, 0]
+          },
+          {
+            "name": "A",
+            "at": ["(a / sqrt(3)) * cos((90) * pi / 180)", "(a / sqrt(3)) * sin((90) * pi / 180)"]
+          },
+          {
+            "name": "B",
+            "at": ["(a / sqrt(3)) * cos((210) * pi / 180)", "(a / sqrt(3)) * sin((210) * pi / 180)"]
+          },
+          {
+            "name": "C",
+            "at": ["(a / sqrt(3)) * cos((330) * pi / 180)", "(a / sqrt(3)) * sin((330) * pi / 180)"]
+          },
+          {
+            "name": "K",
+            "at": [0, "a / (-2 * sqrt(3))"],
+            "hidden": true
+          }
+        ],
+        "circles": [
+          {
+            "at": "O",
+            "r": "a / (2 * sqrt(3))"
+          }
+        ],
+        "segments": [
+          {
+            "from": "A",
+            "to": "B",
+            "label": "{{a}}"
+          },
+          {
+            "from": "B",
+            "to": "C"
+          },
+          {
+            "from": "C",
+            "to": "A"
+          },
+          {
+            "from": "O",
+            "to": "K",
+            "label": "?"
+          }
+        ],
+        "ticks": [
+          {
+            "from": "A",
+            "to": "B",
+            "n": 1
+          },
+          {
+            "from": "B",
+            "to": "C",
+            "n": 1
+          },
+          {
+            "from": "C",
+            "to": "A",
+            "n": 1
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -1125,7 +2026,70 @@
       "constraints": [],
       "answer": "r * sqrt(3)",
       "tolerance": {},
-      "decimals": 2
+      "decimals": 2,
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "O",
+            "at": [0, 0]
+          },
+          {
+            "name": "A",
+            "at": ["(r) / sin((60) * pi / 360)", 0]
+          },
+          {
+            "name": "B",
+            "at": ["(r) * sin((60) * pi / 360)", "(r) * cos((60) * pi / 360)"]
+          },
+          {
+            "name": "C",
+            "at": ["(r) * sin((60) * pi / 360)", "-(r) * cos((60) * pi / 360)"]
+          }
+        ],
+        "circles": [
+          {
+            "at": "O",
+            "r": "r"
+          }
+        ],
+        "segments": [
+          {
+            "from": "A",
+            "to": "B",
+            "label": "?"
+          },
+          {
+            "from": "A",
+            "to": "C"
+          },
+          {
+            "from": "O",
+            "to": "B",
+            "label": "{{r}}",
+            "dash": true
+          },
+          {
+            "from": "O",
+            "to": "C",
+            "dash": true
+          }
+        ],
+        "angles": [
+          {
+            "at": "A",
+            "from": "C",
+            "to": "B",
+            "s": "60°"
+          },
+          {
+            "at": "B",
+            "from": "A",
+            "to": "O",
+            "right": true
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -1149,7 +2113,74 @@
       ],
       "constraints": [],
       "answer": "2 * (6 * r / 5 + 8 * r / 5)",
-      "tolerance": {}
+      "tolerance": {},
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "O",
+            "at": [0, 0]
+          },
+          {
+            "name": "A",
+            "at": ["-4 * r / 5", "-3 * r / 5"]
+          },
+          {
+            "name": "B",
+            "at": ["-4 * r / 5", "3 * r / 5"]
+          },
+          {
+            "name": "C",
+            "at": ["4 * r / 5", "3 * r / 5"]
+          },
+          {
+            "name": "D",
+            "at": ["4 * r / 5", "-3 * r / 5"]
+          }
+        ],
+        "circles": [
+          {
+            "at": "O",
+            "r": "r"
+          }
+        ],
+        "segments": [
+          {
+            "from": "A",
+            "to": "B"
+          },
+          {
+            "from": "B",
+            "to": "C"
+          },
+          {
+            "from": "C",
+            "to": "D"
+          },
+          {
+            "from": "D",
+            "to": "A"
+          },
+          {
+            "from": "A",
+            "to": "C",
+            "dash": true
+          },
+          {
+            "from": "O",
+            "to": "B",
+            "label": "{{r}}"
+          }
+        ],
+        "angles": [
+          {
+            "at": "A",
+            "from": "D",
+            "to": "B",
+            "right": true
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -1307,7 +2338,71 @@
       "constraints": [],
       "answer": "r * sqrt(2)",
       "tolerance": {},
-      "decimals": 2
+      "decimals": 2,
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "O",
+            "at": [0, 0]
+          },
+          {
+            "name": "A",
+            "at": ["(r) * cos((225) * pi / 180)", "(r) * sin((225) * pi / 180)"]
+          },
+          {
+            "name": "B",
+            "at": ["(r) * cos((135) * pi / 180)", "(r) * sin((135) * pi / 180)"]
+          },
+          {
+            "name": "C",
+            "at": ["(r) * cos((45) * pi / 180)", "(r) * sin((45) * pi / 180)"]
+          },
+          {
+            "name": "D",
+            "at": ["(r) * cos((315) * pi / 180)", "(r) * sin((315) * pi / 180)"]
+          }
+        ],
+        "circles": [
+          {
+            "at": "O",
+            "r": "r"
+          }
+        ],
+        "segments": [
+          {
+            "from": "A",
+            "to": "B",
+            "label": "?"
+          },
+          {
+            "from": "B",
+            "to": "C"
+          },
+          {
+            "from": "C",
+            "to": "D"
+          },
+          {
+            "from": "D",
+            "to": "A"
+          },
+          {
+            "from": "O",
+            "to": "C",
+            "label": "{{r}}",
+            "dash": true
+          }
+        ],
+        "angles": [
+          {
+            "at": "A",
+            "from": "D",
+            "to": "B",
+            "right": true
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -1350,7 +2445,69 @@
       "constraints": [],
       "answer": "90 - u",
       "tolerance": {},
-      "unit": "°"
+      "unit": "°",
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "O",
+            "at": [0, 0]
+          },
+          {
+            "name": "A",
+            "at": ["(3) / sin((2 * u) * pi / 360)", 0]
+          },
+          {
+            "name": "B",
+            "at": ["(3) * sin((2 * u) * pi / 360)", "(3) * cos((2 * u) * pi / 360)"]
+          },
+          {
+            "name": "N",
+            "at": [3, 0]
+          }
+        ],
+        "circles": [
+          {
+            "at": "O",
+            "r": 3
+          }
+        ],
+        "segments": [
+          {
+            "from": "A",
+            "to": "B"
+          },
+          {
+            "from": "A",
+            "to": "O"
+          },
+          {
+            "from": "O",
+            "to": "B",
+            "dash": true
+          }
+        ],
+        "angles": [
+          {
+            "at": "A",
+            "from": "B",
+            "to": "O",
+            "s": "{{u}}°"
+          },
+          {
+            "at": "O",
+            "from": "N",
+            "to": "B",
+            "s": "?"
+          },
+          {
+            "at": "B",
+            "from": "A",
+            "to": "O",
+            "right": true
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
