@@ -232,3 +232,19 @@ def poly(*names, labels=None, dash=False):
         b = names[(i + 1) % len(names)]
         out.append(seg(a, b, labels.get((a, b)) or labels.get((b, a)), dash))
     return out
+
+
+def right_c(u, extra=()):
+    """Right angle at C = (0, 0), A = (4, 0), B = (0, 4 tan u): the angle at A is u (construction points)."""
+    return [('C', 0, 0), ('A', 4, 0), ('B', 0, f'4 * tan(({u}) * pi / 180)')] + list(extra)
+
+
+def foot_c(u, name='H'):
+    """Foot of the altitude from C to AB in right_c(u)."""
+    h = f'(4 * tan(({u}) * pi / 180))'
+    return (name, f'4 * {h}^2 / (16 + {h}^2)', f'16 * {h} / (16 + {h}^2)')
+
+
+def mid_ab(u, name='M'):
+    """Midpoint of AB in right_c(u)."""
+    return (name, 2, f'2 * tan(({u}) * pi / 180)')

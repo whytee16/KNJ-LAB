@@ -79,6 +79,62 @@ T += [
  num(H, 'Наибольшая возможная высота к гипотенузе прямоугольного треугольника с гипотенузой {{c}}.', 'c / 2', '', 'Равнобедренный случай: высота = медиана.', [C('c', [6, 10, 14])]),
  formula(H, 'Запишите угол между медианой и высотой к гипотенузе через острый угол $x$ (меньший 45°).', '90 - 2 * x', ['x'], 'Разность острых углов.', rng=(1, 44)),
 ]
+
+# Stage Р3: figures by template index (0-based).
+TRI = poly('A', 'B', 'C')
+RC = ang('C', 'A', 'B', right=True)
+RH = ang('H', 'A', 'C', right=True)
+
+
+def rt(u, extra=(), segs=(), angles=(), ticks=()):
+    return cons(right_c(u, extra), segments=TRI + list(segs), angles=[RC] + list(angles), ticks=list(ticks))
+
+
+def isoh(base, apex_label=None, base_label=None):
+    a = [ang('H', 'A', 'B', right=True)]
+    if base_label: a.append(ang('A', 'H', 'B', base_label))
+    if apex_label: a.append(ang('B', 'A', 'C', apex_label))
+    return cons([('A', -3, 0), ('C', 3, 0), ('B', 0, f'3 * tan({base} * pi / 180)'), ('H', 0, 0)],
+                segments=poly('A', 'B', 'C', labels={('A', 'B'): '?'}) + [seg('B', 'H', '{{h}}')], ticks=[tick('A', 'B'), tick('B', 'C')], angles=a)
+
+
+t30 = 'tan(30 * pi / 180)'
+D60 = ('D', f'4 * {t30}^2', 0)
+figs(T, {
+ 1: cons(right_c(30), segments=poly('A', 'B', 'C', labels={('B', 'C'): '{{a}}', ('A', 'B'): '?'}), angles=[RC, ang('A', 'B', 'C', '30°')]),
+ 2: rt('u', angles=[ang('A', 'B', 'C', '{{u}}°'), ang('B', 'C', 'A', '?')]),
+ 4: rt(35, [mid_ab(35)], [seg('C', 'M', '{{m}}')], ticks=[tick('A', 'M'), tick('M', 'B')]),
+ 11: cons(right_c(30), segments=poly('A', 'B', 'C', labels={('A', 'B'): '{{h}}', ('B', 'C'): '?'}), angles=[RC, ang('B', 'C', 'A', '60°')]),
+ 15: rt(30, angles=[ang('A', 'B', 'C', '30°')]),
+ 17: rt('u', [foot_c('u')], [seg('C', 'H')], [ang('A', 'B', 'C', '{{u}}°'), ang('C', 'B', 'H', '?'), RH]),
+ 25: cons(right_c(30, [foot_c(30)]), segments=[seg('A', 'C'), seg('B', 'C', '{{a}}'), seg('B', 'H', '?'), seg('H', 'A'), seg('C', 'H')],
+          angles=[RC, ang('A', 'B', 'C', '30°'), RH]),
+ 26: isoh(30, base_label='30°'),
+ 28: rt('u / 2', [mid_ab('u / 2')], [seg('C', 'M')], [ang('M', 'C', 'B', '{{u}}°')], [tick('A', 'M'), tick('M', 'B'), tick('C', 'M')]),
+ 31: rt('u', [foot_c('u')], [seg('C', 'H')], [ang('C', 'H', 'B', '{{u}}°'), RH]),
+ 32: isoh(30, apex_label='120°'),
+ 33: cons(right_c(30, [mid_ab(30)]), segments=poly('A', 'B', 'C', labels={('B', 'C'): '?'}) + [seg('C', 'M', '{{m}}')],
+          angles=[RC, ang('A', 'B', 'C', '30°')], ticks=[tick('A', 'M'), tick('M', 'B')]),
+ 34: cons([('P', 0, 2), ('H', 0, 0), ('A', f'-2 / {t30}', 0), ('_l', f'-2 / {t30} - 1.5', 0, True), ('_r', 2, 0, True)],
+          lines=[{"through": ['_l', '_r']}], segments=[seg('P', 'H', '{{d}}'), seg('P', 'A', '?')],
+          angles=[ang('H', 'P', '_r', right=True), ang('A', '_r', 'P', '30°')]),
+ 40: cons(right_c(30, [D60]), segments=[seg('A', 'B'), seg('B', 'C'), seg('C', 'D'), seg('D', 'A', '?'), seg('B', 'D', '{{d}}')],
+          angles=[RC, ang('A', 'B', 'C', '30°'), ang('B', 'C', 'D'), ang('B', 'D', 'A')]),
+ 41: cons(right_c(30, [D60]), segments=[seg('A', 'B'), seg('B', 'C'), seg('C', 'D', '?'), seg('D', 'A'), seg('B', 'D', '{{d}}')],
+          angles=[RC, ang('A', 'B', 'C', '30°'), ang('B', 'C', 'D'), ang('B', 'D', 'A')]),
+ 43: rt('45 - u / 2', [foot_c('45 - u / 2'), mid_ab('45 - u / 2')], [seg('C', 'H'), seg('C', 'M')],
+          [ang('C', 'H', 'M', '{{u}}°'), ang('B', 'C', 'A', '?'), RH]),
+ 45: rt(15, [foot_c(15), mid_ab(15)], [seg('C', 'H', '?'), seg('C', 'M', '{{m}}')], [ang('A', 'B', 'C', '15°'), RH]),
+ 46: cons([('A', 0, 0), ('B', 'p + q', 0), ('H', 'p', 0), ('C', 'p', 'sqrt(p * q)')],
+          segments=[seg('A', 'H', '{{p}}'), seg('H', 'B', '{{q}}'), seg('B', 'C'), seg('C', 'A'), seg('C', 'H', '?')],
+          angles=[ang('C', 'A', 'B', right=True), ang('H', 'B', 'C', right=True)]),
+ 47: cons(right_c(30, [foot_c(30)]), segments=poly('A', 'B', 'C', labels={('A', 'B'): '{{c}}'}) + [seg('C', 'H', '?')],
+          angles=[RC, ang('A', 'B', 'C', '30°'), RH]),
+ 49: rt('u', [mid_ab('u'), ('L', '4 * tan(u * pi / 180) / (1 + tan(u * pi / 180))', '4 * tan(u * pi / 180) / (1 + tan(u * pi / 180))')],
+          [seg('C', 'M'), seg('C', 'L')], [ang('A', 'B', 'C', '{{u}}°'), ang('C', 'L', 'M', '?')]),
+ 56: cons(right_c(30, [mid_ab(30)]), segments=poly('A', 'B', 'C', labels={('A', 'C'): '{{b}}', ('B', 'C'): '{{a}}'}) + [seg('C', 'M', '?')],
+          angles=[RC, ang('A', 'B', 'C', '30°')], ticks=[tick('A', 'M'), tick('M', 'B')]),
+})
 topic = {"slug": "right-triangle-7", "subject": "geometry", "locale": "ru",
  "title": "Прямоугольный треугольник и его свойства",
  "summary": "Свойства прямоугольного треугольника, катет против угла 30°, медиана к гипотенузе, признаки равенства прямоугольных треугольников, расстояние от точки до прямой.",

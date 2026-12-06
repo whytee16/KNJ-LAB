@@ -81,6 +81,78 @@ T += [
  num(H, 'В треугольнике $\\angle A = {{u}}°$. Найдите угол между биссектрисами внешних углов при вершинах $B$ и $C$.', '90 - u / 2', '°', 'Формула $90° - A/2$.', [C('u', [30, 50, 80])]),
  formula(H, 'Запишите угол между биссектрисами внешних углов при $A$ и $B$ через угол $C = x$.', '90 - x / 2', ['x'], 'Формула.', rng=(1, 179)),
 ]
+
+# Stage Р3: figures by template index (0-based).
+def tri_uw(u, w, base=6):
+    """A = (0, 0), B = (base, 0), C above with the angles u at A and w at B. Returns points and the
+    coordinates of C, the side lengths a = BC and b = AC as expressions."""
+    tu, tw = f'tan(({u}) * pi / 180)', f'tan(({w}) * pi / 180)'
+    cx = f'({base} * {tw} / ({tu} + {tw}))'
+    cy = f'({cx} * {tu})'
+    a = f'sqrt(({base} - {cx})^2 + {cy}^2)'
+    b = f'sqrt({cx}^2 + {cy}^2)'
+    return [('A', 0, 0), ('B', base, 0), ('C', cx, cy)], cx, cy, a, b
+
+
+def apex_xy(u, w, base=6):
+    """Apex over the base [0, base] with the base angles u and w."""
+    tu, tw = f'tan(({u}) * pi / 180)', f'tan(({w}) * pi / 180)'
+    x = f'{base} * {tw} / ({tu} + {tw})'
+    return x, f'({x}) * {tu}'
+
+
+def incentre(u, w, base=6):
+    return tri_uw(u, w, base)[0] + [('I', *apex_xy(f'({u}) / 2', f'({w}) / 2', base))]
+
+
+def right_c(u, extra=()):
+    """Right angle at C = (0, 0), A = (4, 0), B = (0, 4 tan u): the angle at A is u."""
+    return [('C', 0, 0), ('A', 4, 0), ('B', 0, f'4 * tan(({u}) * pi / 180)')] + list(extra)
+
+
+def foot(u):
+    """Foot of the altitude from C to AB in right_c(u)."""
+    h = f'(4 * tan(({u}) * pi / 180))'
+    return ('H', f'4 * {h}^2 / (16 + {h}^2)', f'16 * {h} / (16 + {h}^2)')
+
+
+TRI = poly('A', 'B', 'C')
+U, W = '{{u}}°', '{{w}}°'
+p2, cx2, cy2, _, _ = tri_uw('u', 'w')
+p4, cx4, cy4, _, _ = tri_uw(50, '180 - v')
+p18, cx18, cy18, _, _ = tri_uw('u', 'v - u')
+p31 = tri_uw('180 - v', '180 - x')[0]
+p26, cx26, cy26, a26, b26 = tri_uw('u', 'w')
+p48, cx48, cy48, a48, b48 = tri_uw('2 * (v - w)', 'w')
+figs(T, {
+ 2: cons(p2 + [('E', f'1.45 * {cx2}', f'1.45 * {cy2}')], segments=TRI + [seg('C', 'E', dash=True)],
+         angles=[ang('A', 'B', 'C', U), ang('B', 'C', 'A', W), ang('C', 'B', 'E', '?')]),
+ 3: cons(right_c('u'), segments=TRI, angles=[ang('A', 'B', 'C', U), ang('B', 'C', 'A', '?'), ang('C', 'A', 'B', right=True)]),
+ 4: cons(p4 + [('E', 8.5, 0)], segments=TRI + [seg('B', 'E', dash=True)], angles=[ang('B', 'E', 'C', '{{v}}°'), ang('B', 'C', 'A', '?')]),
+ 18: cons(p18 + [('E', f'1.45 * {cx18}', f'1.45 * {cy18}')], segments=TRI + [seg('C', 'E', dash=True)],
+          angles=[ang('A', 'B', 'C', U), ang('C', 'B', 'E', '{{v}}°'), ang('B', 'C', 'A', '?')]),
+ 25: cons(incentre('81 - 0.45 * u', '99 - 0.55 * u'), segments=TRI + [seg('A', 'I'), seg('B', 'I')],
+          angles=[ang('C', 'A', 'B', U), ang('I', 'A', 'B', '?'), ang('A', 'B', 'I'), ang('B', 'I', 'A', arcs=2)]),
+ 26: cons(p26 + [('H', cx26, 0)], segments=TRI + [seg('C', 'H')],
+          angles=[ang('A', 'B', 'C', U), ang('B', 'C', 'A', W), ang('H', 'B', 'C', right=True), ang('C', 'A', 'H', '?')]),
+ 30: cons(p26 + [('H', cx26, 0), ('D', '6 * sin(w * pi / 180) / (sin(u * pi / 180) + sin(w * pi / 180))', 0)], segments=TRI + [seg('C', 'H'), seg('C', 'D')],
+          angles=[ang('A', 'B', 'C', U), ang('B', 'C', 'A', W), ang('H', 'B', 'C', right=True), ang('C', 'H', 'D', '?')]),
+ 31: cons(p31 + [('E', -2.5, 0), ('F', 8.5, 0)], segments=TRI + [seg('A', 'E', dash=True), seg('B', 'F', dash=True)],
+          angles=[ang('A', 'C', 'E', '{{v}}°'), ang('B', 'F', 'C', '{{x}}°'), ang('C', 'A', 'B', '?')]),
+ 33: cons(incentre('162 - 0.9 * v', '198 - 1.1 * v'), segments=TRI + [seg('A', 'I'), seg('B', 'I')],
+          angles=[ang('I', 'A', 'B', '{{v}}°'), ang('C', 'A', 'B', '?'), ang('A', 'B', 'I'), ang('B', 'I', 'A', arcs=2)]),
+ 40: cons(right_c('u', [foot('u')]), segments=TRI + [seg('C', 'H')],
+          angles=[ang('A', 'B', 'C', U), ang('C', 'A', 'B', right=True), ang('C', 'B', 'H', '?'), ang('H', 'A', 'C', right=True)]),
+ 41: cons(right_c('u', [('M', 2, '2 * tan((u) * pi / 180)')]), segments=TRI + [seg('C', 'M')],
+          ticks=[tick('A', 'M'), tick('M', 'B')], angles=[ang('C', 'A', 'M', U), ang('A', 'B', 'C', '?'), ang('C', 'A', 'B', right=True)]),
+ 48: cons(p48 + [('D', *apex_xy('v - w', 'w'))], segments=TRI + [seg('A', 'D')],
+          angles=[ang('B', 'C', 'A', W), ang('D', 'A', 'C', '{{v}}°'), ang('A', 'B', 'C', '?')]),
+ 56: cons(right_c(60, [foot(60), ('M', 2, '2 * tan(60 * pi / 180)')]), segments=TRI + [seg('C', 'H'), seg('C', 'M')],
+          ticks=[tick('A', 'M'), tick('M', 'B')], angles=[ang('C', 'A', 'B', right=True), ang('C', 'H', 'M', '?'), ang('H', 'A', 'C', right=True)]),
+})
+# The figure of #29 had no exterior angle at all: draw the extension of AC as in #3.
+T[28]['spec']['figure'] = cons(p2 + [('E', f'1.45 * {cx2}', f'1.45 * {cy2}')], segments=TRI + [seg('C', 'E', dash=True)],
+                               angles=[ang('A', 'B', 'C', U), ang('B', 'C', 'A', W), ang('C', 'B', 'E', '?')])
 topic = {"slug": "triangle-angles", "subject": "geometry", "locale": "ru",
  "title": "Сумма углов треугольника. Внешний угол",
  "summary": "Теорема о сумме углов треугольника, внешний угол, остроугольные, прямоугольные и тупоугольные треугольники, углы между биссектрисами и высотами.",
