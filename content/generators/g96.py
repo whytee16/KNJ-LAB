@@ -79,6 +79,38 @@ T += [
  num(H, 'Найдите длину пути луча от $A(0;\\ {{a}})$ до $B({{d}};\\ {{b}})$ с отражением от оси $Ox$ (кратчайший; до сотых).', 'sqrt(d^2 + (a + b)^2)', '', 'Отражаем $B$ относительно $Ox$.', [C('a', [1, 2]), C('b', [3, 4]), C('d', [5, 6])], decimals=2),
  formula(H, 'Запишите ординату образа точки $(x;\\ y)$ при симметрии относительно прямой $y = b$.', '2 * b - y', ['x', 'y', 'b'], 'Серединный перпендикуляр.', rng=(1, 9)),
 ]
+# Stage Р3: figures by template index (0-based). Points on a grid with one scale on both axes; the image is not drawn.
+GX, GY = [-6, 6], [-5, 5]
+A = [('x', 'y', 'A')]
+
+
+def grid(pts=A, xs=(), ys=(), **kw):
+    return vplot(GX + list(xs), GY + list(ys), points=pts, **kw)
+
+
+figs(T, {
+ 2: grid(),
+ 3: grid(arrows=[([0, 0], ['p', 'q'], None)]),
+ 14: grid(functions=['x']),
+ 17: grid(),
+ 18: grid(A + [('a', 'b', 'M')]),
+ 19: grid(lines=[[['a', -5], ['a', 5]]]),
+ 26: grid(A + [('p', 'q', 'B')]),
+ 30: grid(),
+ 31: grid([], lines=[[[0, -5], [0, 5]], [['a', -5], ['a', 5]]]),
+ 32: cons([('O', 0, 0), ('P', 5, 0, True), ('Q', '5 * cos(u * pi / 180)', '5 * sin(u * pi / 180)', True), ('R', -5, 0, True), ('S', '-5 * cos(u * pi / 180)', '-5 * sin(u * pi / 180)', True)],
+          lines=[{"through": ['R', 'P'], "label": 'a'}, {"through": ['S', 'Q'], "label": 'b'}], angles=[ang('O', 'P', 'Q', '{{u}}°')]),
+ 33: grid([('a', 'b', None)], functions=['b + sqrt(4 - (x - a)^2)', 'b - sqrt(4 - (x - a)^2)']),
+ 34: grid([], functions=['k * x + b']),
+ 40: grid(A + [('p', 'q', 'B')]),
+ 41: grid(),
+ 43: grid(A + [('a', 0, 'M')]),
+ 45: grid(functions=['-x']),
+ 46: vplot(['d'], ['a', 'b'], points=[(0, 'a', 'A'), ('d', 'b', 'B')]),
+ 49: cons([('O', -3, 0), ('P', 3, 0)], circles=[{"at": 'O', "r": 2}, {"at": 'P', "r": 2}]),
+ 55: grid(functions=['b']),
+ 58: vplot(['d'], ['a', 'b'], points=[(0, 'a', 'A'), ('d', 'b', 'B')]),
+})
 topic = {"slug": "transformations", "subject": "geometry", "locale": "ru",
  "title": "Движения: симметрия, поворот, параллельный перенос",
  "summary": "Движения плоскости, осевая и центральная симметрия, поворот, параллельный перенос, их формулы в координатах и композиции.",
