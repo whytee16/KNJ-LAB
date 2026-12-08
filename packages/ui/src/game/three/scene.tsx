@@ -51,8 +51,8 @@ const FALLBACK: SceneTokens = {
   success: '#186a3b',
   danger: '#b53628',
   warning: '#8a5a12',
-  grid: '#c9d5e4',
-  metal: '#d4dbe4',
+  grid: '#e0d6c6',
+  metal: '#d3cec6',
   wood: '#b07a3f',
   dark: false,
 };
@@ -675,11 +675,7 @@ function LabLights({
         shadow-bias={-0.0004}
         shadow-normalBias={0.03}
       />
-      <directionalLight
-        position={[tx - 12, ty + 6, tz + 6]}
-        intensity={tk.dark ? 0.3 : 0.5}
-        color={mix('#ffffff', tk.info, 0.15)}
-      />
+      <directionalLight position={[tx - 12, ty + 6, tz + 6]} intensity={tk.dark ? 0.3 : 0.5} />
     </>
   );
 }

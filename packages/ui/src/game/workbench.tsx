@@ -19,7 +19,7 @@ import { LabIcons, type LabIconName } from './icons.tsx';
  *   centre — the scene with the transport bar under it (run, pause, timeline, camera);
  *   right  — panels: parameters, forces with values, measurements.
  * On phones: scene, tools in a row, transport, then the panels.
- * The workbench switches to the lab palette (.lab-theme in tokens.css).
+ * The workbench keeps the main palette; .lab-theme adds grid, materials and the number font.
  */
 
 const FullscreenContext = createContext<{
