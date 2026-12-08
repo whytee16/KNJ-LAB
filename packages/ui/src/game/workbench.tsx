@@ -67,7 +67,7 @@ export function LabWorkbench({
         aria-label={label}
         data-testid="lab-workbench"
         className={cn(
-          'lab-theme flex flex-col gap-4 rounded-lg border border-border bg-bg p-2 sm:p-3',
+          'lab-theme flex flex-col gap-4 rounded-md border border-border bg-bg p-2 sm:p-3',
           active && 'overflow-y-auto p-4',
         )}
       >
@@ -100,7 +100,7 @@ export function LabToolRail({ label, children }: { label: string; children: Reac
       role="group"
       aria-label={label}
       className={cn(
-        'flex gap-1 overflow-x-auto rounded-lg border border-border bg-surface p-1 shadow-card',
+        'flex gap-1 overflow-x-auto rounded-md border border-border bg-surface p-1',
         'lg:w-20 lg:flex-col lg:overflow-visible',
       )}
     >
@@ -203,7 +203,7 @@ export function LabPanel({
     <section
       aria-labelledby={`${id}-h`}
       data-testid={testId}
-      className="rounded-lg border border-border bg-surface shadow-card"
+      className="rounded-md border border-border bg-surface"
     >
       <h2 id={`${id}-h`} className="text-sm font-semibold">
         <button
@@ -211,7 +211,7 @@ export function LabPanel({
           aria-expanded={open}
           aria-controls={id}
           onClick={() => setOpen((o) => !o)}
-          className="flex min-h-12 w-full items-center gap-2 rounded-lg px-4 text-left hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-accent"
+          className="flex min-h-11 w-full items-center gap-2 rounded-md px-3 text-left hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-accent"
         >
           {Icon ? (
             <span className="text-accent">
@@ -229,7 +229,7 @@ export function LabPanel({
           </span>
         </button>
       </h2>
-      <div id={id} hidden={!open} className="border-t border-border px-4 py-3">
+      <div id={id} hidden={!open} className="border-t border-border px-3 py-3">
         {children}
       </div>
     </section>
@@ -260,7 +260,7 @@ export function LabLegend({ items }: { items: LegendItem[] }) {
           <dt className="min-w-0 flex-1 text-text-muted">
             {it.label} <span className="italic">{it.symbol}</span>
           </dt>
-          <dd className="font-semibold tabular-nums">
+          <dd className="font-num font-semibold">
             {it.value} <span className="font-normal text-text-muted">{it.unit}</span>
           </dd>
         </div>
@@ -286,7 +286,7 @@ export function LabValues({ items }: { items: ValueItem[] }) {
           <dt className="min-w-0 flex-1 text-text-muted">
             {it.label} {it.symbol ? <span className="italic">{it.symbol}</span> : null}
           </dt>
-          <dd className="font-semibold tabular-nums">
+          <dd className="font-num font-semibold">
             {it.value} <span className="font-normal text-text-muted">{it.unit}</span>
           </dd>
         </div>
@@ -379,7 +379,7 @@ export function LabTransport({
       role="group"
       aria-label={labels.transport}
       data-testid="lab-transport"
-      className="flex flex-wrap items-center gap-1 rounded-lg border border-border bg-surface p-1.5 shadow-card"
+      className="flex flex-wrap items-center gap-1 rounded-md border border-border bg-surface p-1"
     >
       {timed ? (
         <>
@@ -405,7 +405,7 @@ export function LabTransport({
             onChange={(e) => onSeek(Number(e.target.value))}
             className="h-11 min-w-0 flex-1 accent-[var(--accent)]"
           />
-          <span className="shrink-0 text-sm text-text-muted tabular-nums" data-testid="lab-time">
+          <span className="font-num shrink-0 text-sm text-text-muted" data-testid="lab-time">
             {formatTime(tau, duration)}
           </span>
         </div>

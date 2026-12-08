@@ -15,7 +15,7 @@ import {
   Wedge3D,
   type SceneCamera,
 } from '@knj/ui/game3d';
-import type { RefObject } from 'react';
+import type { ReactNode, RefObject } from 'react';
 import { inclineFrame } from './incline-geometry';
 import type { ForceLabels } from './incline-side2d';
 
@@ -207,6 +207,7 @@ export default function InclineScene3D(props: {
   dimText: { h: string; b: string };
   navigation: 'rotate' | 'pan';
   cameraRef: RefObject<SceneCamera | null>;
+  hud?: ReactNode;
   onFps: (fps: number) => void;
   onContextLost: () => void;
 }) {
@@ -230,6 +231,7 @@ export default function InclineScene3D(props: {
       cameraRef={props.cameraRef}
       resetButton={false}
       height="clamp(300px, min(60svh, 75vw), 560px)"
+      hud={props.hud}
       onFps={props.onFps}
       onContextLost={props.onContextLost}
     >

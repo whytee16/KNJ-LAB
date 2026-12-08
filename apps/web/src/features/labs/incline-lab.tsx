@@ -218,6 +218,13 @@ export default function InclineLab({
     b: `b = ${format(frame.b)} ${metres}`,
   };
   const oneDecimal = (n: number) => nf1.format(n);
+  // Live readings in the corner of the scene (symbols and units are not translated).
+  const hud = [
+    `t = ${format(time.tau)} ${unit('s')}`,
+    `s = ${format(frame.s)} ${metres}`,
+    `v = ${format(frame.v)} ${unit('m/s')}`,
+    `a = ${format(result.a)} ${unit('m/s2')}`,
+  ];
   const scene =
     view.ready && view.view === '3d' && view.quality !== '2d' ? (
       <InclineScene3D
@@ -233,6 +240,9 @@ export default function InclineLab({
         dimText={dimText}
         navigation={navigation}
         cameraRef={cameraRef}
+        hud={hud.map((line) => (
+          <span key={line}>{line}</span>
+        ))}
         onFps={view.reportFps}
         onContextLost={view.lost}
       />

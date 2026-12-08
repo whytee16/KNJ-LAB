@@ -273,7 +273,7 @@ export function Label3D({
     if (!el) return;
     el.className =
       (look === 'lab'
-        ? 'pointer-events-none absolute top-0 left-0 rounded-sm border border-border/70 bg-surface/90 px-1.5 py-0.5 text-xs leading-none font-medium tabular-nums whitespace-nowrap text-text shadow-sm '
+        ? 'font-num pointer-events-none absolute top-0 left-0 rounded-sm border border-border/80 bg-surface/90 px-1.5 py-1 text-[0.75rem] leading-none font-medium whitespace-nowrap text-text '
         : 'pointer-events-none absolute top-0 left-0 rounded bg-surface/80 px-1 text-xs whitespace-nowrap text-text ') +
       (className ?? '');
     el.textContent = text;
@@ -299,6 +299,10 @@ export function Arrow3D({
   color: string;
   radius?: number;
 }) {
+  const look = useContext(LookContext);
+  const tk = useContext(TokensContext);
+  // Lab look, dark theme: a faint additive halo around the shaft (the "instrument" glow).
+  const glow = look === 'lab' && tk?.dark;
   const a = new THREE.Vector3(...from);
   const dir = new THREE.Vector3(...to).sub(a);
   const len = dir.length();
@@ -313,6 +317,19 @@ export function Arrow3D({
     // Vectors are drawn over the bodies (no depth test): a force must stay visible even when it
     // points into the wedge or the ground.
     <group position={a} quaternion={q}>
+      {glow ? (
+        <mesh position={[0, len / 2, 0]} renderOrder={9}>
+          <cylinderGeometry args={[radius * 3.2, radius * 3.2, len, 12]} />
+          <meshBasicMaterial
+            color={color}
+            depthTest={false}
+            depthWrite={false}
+            transparent
+            opacity={0.16}
+            blending={THREE.AdditiveBlending}
+          />
+        </mesh>
+      ) : null}
       <mesh position={[0, shaft / 2, 0]} renderOrder={10}>
         <cylinderGeometry args={[radius, radius, shaft, 8]} />
         <meshBasicMaterial color={color} depthTest={false} transparent />
@@ -837,6 +854,7 @@ export function GameScene3D({
   cameraRef,
   resetButton = true,
   height,
+  hud,
   onFps,
   onContextLost,
   children,
@@ -869,6 +887,8 @@ export function GameScene3D({
   resetButton?: boolean;
   /** CSS height of the scene; the default fits a page column. */
   height?: string;
+  /** Lab look: live readings in the top-left corner (decorative copy of the panel values). */
+  hud?: ReactNode;
   onFps?: (fps: number) => void;
   onContextLost?: () => void;
   children: ReactNode;
@@ -961,6 +981,20 @@ export function GameScene3D({
           </LookContext.Provider>
         </Canvas>
         <div ref={setOverlay} className="pointer-events-none absolute inset-0" aria-hidden="true" />
+        {lab ? (
+          // Frame of an instrument screen: corner marks and the live readings.
+          <div className="pointer-events-none absolute inset-2" aria-hidden="true">
+            <span className="absolute top-0 left-0 size-3 border-t border-l border-text-muted/60" />
+            <span className="absolute top-0 right-0 size-3 border-t border-r border-text-muted/60" />
+            <span className="absolute bottom-0 left-0 size-3 border-b border-l border-text-muted/60" />
+            <span className="absolute right-0 bottom-0 size-3 border-r border-b border-text-muted/60" />
+            {hud ? (
+              <div className="font-num absolute top-2 left-3 flex flex-col gap-0.5 text-[0.75rem] leading-tight text-text-muted">
+                {hud}
+              </div>
+            ) : null}
+          </div>
+        ) : null}
       </div>
       {resetButton ? (
         <button

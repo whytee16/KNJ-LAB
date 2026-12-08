@@ -64,6 +64,8 @@
   --lab-grid: #c9d5e4;
   --lab-metal: #d4dbe4;
   --lab-wood: #b07a3f;
+  /* Numbers, units and scene labels are set in a monospaced instrument face inside the labs. */
+  --font-num: 'JetBrains Mono Variable', ui-monospace, 'SFMono-Regular', monospace;
   color: var(--text);
 }
 
@@ -109,6 +111,13 @@
   --radius-lg: 16px;
 
   --shadow-card: 0 1px 2px rgb(28 26 23 / 0.04);
+}
+
+/* Font for numbers and units: the lab palette sets a monospaced face, elsewhere it is Inter. */
+@utility font-num {
+  font-family: var(--font-num, inherit);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
 }
 
 /* Heading scale (DESIGN_SYSTEM §2, DESIGN.md): mobile → desktop, bold, tight tracking. */
