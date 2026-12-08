@@ -9,7 +9,7 @@ import { LineGeometry } from 'three/examples/jsm/lines/LineGeometry.js';
 import { LineMaterial } from 'three/examples/jsm/lines/LineMaterial.js';
 
 /**
- * Building blocks of the studio look (see GameScene3D `look`). Drawing only: sizes and positions
+ * Building blocks of the lab look (see GameScene3D `look`). Drawing only: sizes and positions
  * always come from the model, these parts only change how the bodies look.
  */
 
@@ -23,6 +23,7 @@ export function RoundedBox3D({
   position,
   rotation,
   shadows,
+  map,
   children,
 }: {
   size: [number, number, number];
@@ -33,6 +34,8 @@ export function RoundedBox3D({
   position?: [number, number, number];
   rotation?: [number, number, number];
   shadows?: boolean;
+  /** Surface texture (wood); the colour then tints it. */
+  map?: THREE.Texture | null;
   children?: ReactNode;
 }) {
   const [w, h, d] = size;
@@ -47,7 +50,12 @@ export function RoundedBox3D({
       castShadow={shadows}
       receiveShadow={shadows}
     >
-      <meshStandardMaterial color={color} roughness={roughness} metalness={metalness} />
+      <meshStandardMaterial
+        color={map ? '#ffffff' : color}
+        map={map ?? null}
+        roughness={roughness}
+        metalness={metalness}
+      />
       {children}
     </mesh>
   );
@@ -108,9 +116,11 @@ export function FatLine3D({
   opacity?: number;
 }) {
   const size = useThree((s) => s.size);
+  // Arrays are recreated on every render (and every animation frame): rebuild only on new values.
+  const key = points.flat().join(',');
   const line = useMemo(() => {
     const g = new LineGeometry();
-    g.setPositions(points.flat());
+    g.setPositions(key.split(',').map(Number));
     const m = new LineMaterial({
       color: new THREE.Color(color).getHex(),
       linewidth: width,
@@ -124,7 +134,7 @@ export function FatLine3D({
     const l = new Line2(g, m);
     l.computeLineDistances();
     return l;
-  }, [points, color, width, dashed, dashSize, gapSize, opacity]);
+  }, [key, color, width, dashed, dashSize, gapSize, opacity]);
   useEffect(() => {
     (line.material as LineMaterial).resolution.set(size.width, size.height);
   }, [line, size.width, size.height]);
@@ -136,4 +146,57 @@ export function FatLine3D({
     [line],
   );
   return <primitive object={line} />;
+}
+
+/**
+ * Wood texture for blocks and stands: a procedural grain (no image files, no external assets),
+ * tinted with the lab wood token. Created once per colour.
+ */
+export function useWoodTexture(color: string): THREE.Texture | null {
+  const texture = useMemo(() => {
+    if (typeof document === 'undefined') return null;
+    const w = 256;
+    const h = 256;
+    const canvas = document.createElement('canvas');
+    canvas.width = w;
+    canvas.height = h;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return null;
+    const base = new THREE.Color(color);
+    const shade = (k: number) => {
+      const c = base.clone().multiplyScalar(k);
+      const rgb = c.getRGB({ r: 0, g: 0, b: 0 }, THREE.SRGBColorSpace);
+      return `rgb(${Math.round(rgb.r * 255)},${Math.round(rgb.g * 255)},${Math.round(rgb.b * 255)})`;
+    };
+    ctx.fillStyle = shade(1);
+    ctx.fillRect(0, 0, w, h);
+    // Deterministic pseudo-random grain, so that every render looks the same.
+    let seed = 7;
+    const rnd = () => {
+      seed = (seed * 16807) % 2147483647;
+      return seed / 2147483647;
+    };
+    for (let i = 0; i < 46; i++) {
+      const y0 = rnd() * h;
+      const amp = 2 + rnd() * 6;
+      const freq = 0.01 + rnd() * 0.03;
+      ctx.strokeStyle = shade(0.78 + rnd() * 0.12);
+      ctx.globalAlpha = 0.35 + rnd() * 0.4;
+      ctx.lineWidth = 0.6 + rnd() * 1.6;
+      ctx.beginPath();
+      for (let x = 0; x <= w; x += 4) {
+        const y = y0 + Math.sin(x * freq + i) * amp;
+        if (x === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+    const t = new THREE.CanvasTexture(canvas);
+    t.colorSpace = THREE.SRGBColorSpace;
+    t.wrapS = t.wrapT = THREE.RepeatWrapping;
+    return t;
+  }, [color]);
+  useEffect(() => () => texture?.dispose(), [texture]);
+  return texture;
 }

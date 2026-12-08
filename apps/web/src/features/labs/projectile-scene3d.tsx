@@ -9,6 +9,7 @@ import {
   mixColor,
   RoundedBox3D,
   useTokens,
+  useWoodTexture,
 } from '@knj/ui/game3d';
 import { useMemo } from 'react';
 import { throwFrame, throwState, trajectory } from './projectile-geometry';
@@ -33,6 +34,7 @@ function Throw({
   vectorLabels: { v: string; vx: string; vy: string };
 }) {
   const tk = useTokens();
+  const wood = useWoodTexture(tk.wood);
   const { r } = throwFrame(params);
   const X0 = -5; // the throw starts left of the centre
   const at = (x: number, y: number): V3 => [X0 + x * scale, y * scale, 0];
@@ -60,10 +62,9 @@ function Throw({
         <RoundedBox3D
           size={[0.8, params.h0 * scale, 1.6]}
           radius={0.05}
-          color={
-            tk.dark ? mixColor(tk.surface, tk.warning, 0.08) : mixColor(tk.page, tk.warning, 0.45)
-          }
-          roughness={0.8}
+          color={tk.wood}
+          map={wood}
+          roughness={0.7}
           position={[X0 - 0.4, (params.h0 * scale) / 2, 0]}
           shadows={!low}
         />
@@ -204,7 +205,8 @@ export default function ProjectileScene3D(props: {
       camera={[cx - 2, cy + 2.5, 11.5]}
       target={[cx, cy, 0]}
       fitWidth={Math.max(right * scale, top * scale) + 2}
-      look="studio"
+      look="lab"
+      gridUnit={scale}
       shadowExtent={Math.max(right * scale, top * scale) / 2 + 4}
       onFps={props.onFps}
       onContextLost={props.onContextLost}

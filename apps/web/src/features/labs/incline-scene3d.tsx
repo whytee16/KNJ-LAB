@@ -2,19 +2,35 @@
 
 import type { InclinedPlaneParams } from '@knj/physics';
 import {
+  AngleArc3D,
   Arrow3D,
+  Dimension3D,
   GameScene3D,
   Label3D,
   mixColor,
   Polyline3D,
   RoundedBox3D,
   useTokens,
+  useWoodTexture,
   Wedge3D,
+  type SceneCamera,
 } from '@knj/ui/game3d';
+import type { RefObject } from 'react';
 import { inclineFrame } from './incline-geometry';
 import type { ForceLabels } from './incline-side2d';
 
 type V3 = [number, number, number];
+
+/** What the student chose to see (tool rail of the workbench). */
+export interface InclineShow {
+  forces: boolean;
+  dimensions: boolean;
+  angles: boolean;
+  axes: boolean;
+}
+
+/** Thickness of the base plate the slope stands on (scene units). */
+const PLATE = 0.08;
 
 function Slope({
   params,
@@ -24,6 +40,8 @@ function Slope({
   angleLabel,
   forceLabels,
   decompose,
+  show,
+  dimText,
 }: {
   params: InclinedPlaneParams;
   tau: number;
@@ -32,11 +50,15 @@ function Slope({
   angleLabel: string;
   forceLabels: ForceLabels;
   decompose: boolean;
+  show: InclineShow;
+  dimText: { h: string; b: string };
 }) {
   const tk = useTokens();
+  const wood = useWoodTexture(tk.wood);
   const f = inclineFrame(params, tau);
   const X0 = -(f.b * scale) / 2;
-  const at = (x: number, y: number, z = 0): V3 => [X0 + x * scale, y * scale, z];
+  const B = f.b * scale;
+  const H = f.h * scale;
   const depth = 2;
   const size = 0.6;
   const c = f.at(f.s);
@@ -58,73 +80,115 @@ function Slope({
     [centre[0] + d.x * a, centre[1] + d.y * a, 0],
     [centre[0] + d.x * b, centre[1] + d.y * b, 0],
   ];
+  const front = depth / 2;
+  const dimColor = tk.muted;
   return (
     <>
-      {/* Light wooden wedge with a drawn outline; a softly rounded block of the accent colour. */}
-      <Wedge3D
-        base={f.b * scale}
-        height={f.h * scale}
-        depth={depth}
-        color={
-          tk.dark ? mixColor(tk.surface, tk.warning, 0.08) : mixColor(tk.page, tk.warning, 0.45)
-        }
-        roughness={0.8}
-        outline={tk.text}
-        position={[X0, 0, 0]}
-        shadows={!low}
-      />
+      {/* Base plate of the apparatus: the slope stands on it. */}
       <RoundedBox3D
-        size={[size, size, size * 1.4]}
-        radius={0.06}
-        color={tk.accent}
-        roughness={0.45}
-        position={centre}
-        rotation={[0, 0, (-params.angle * Math.PI) / 180]}
+        size={[B + 1, PLATE, depth + 0.6]}
+        radius={0.03}
+        color={mixColor(tk.metal, tk.text, 0.35)}
+        roughness={0.4}
+        metalness={0.6}
+        position={[X0 + B / 2, PLATE / 2, 0]}
         shadows={!low}
       />
-      {decompose ? (
-        <>
-          <Polyline3D points={axis(f.down, -3.5, 3.5)} color={tk.border} dashed />
-          <Polyline3D points={axis(f.normal, -3.2, 1.5)} color={tk.border} dashed />
-          <Polyline3D points={[par, mg, perp]} color={tk.muted} dashed />
-          <Arrow3D from={centre} to={par} color={tk.muted} radius={0.03} />
-          <Arrow3D from={centre} to={perp} color={tk.muted} radius={0.03} />
-          <Label3D position={label(par, -0.2, -0.35)} text={forceLabels.mgSin} />
-          <Label3D position={label(perp, 0.5, -0.1)} text={forceLabels.mgCos} />
-        </>
-      ) : null}
-      <Arrow3D from={centre} to={mg} color={tk.text} />
-      <Arrow3D from={centre} to={N} color={tk.info} />
-      <Arrow3D from={centre} to={Ffr} color={tk.danger} />
-      {f.r.moves ? <Arrow3D from={centre} to={ma} color={tk.success} /> : null}
-      <Label3D position={label(mg, 0.3, -0.2)} text={forceLabels.mg} className="font-semibold" />
-      <Label3D
-        position={label(N, 0.2, 0.25)}
-        text={forceLabels.N}
-        className="font-semibold text-info"
-      />
-      {f.r.Ffr > 1e-9 ? (
-        <Label3D
-          position={label(Ffr, -0.3, 0.2)}
-          text={forceLabels.Ffr}
-          className="font-semibold text-danger"
+      <group position={[0, PLATE, 0]}>
+        {/* Brushed metal wedge with a drawn outline; a wooden block. */}
+        <Wedge3D
+          base={B}
+          height={H}
+          depth={depth}
+          color={tk.metal}
+          roughness={0.42}
+          metalness={0.35}
+          outline={tk.text}
+          position={[X0, 0, 0]}
+          shadows={!low}
         />
-      ) : null}
-      {f.r.moves ? (
-        <Label3D
-          position={label(ma, 0.3, -0.25)}
-          text={forceLabels.ma}
-          className="font-semibold text-success"
+        <RoundedBox3D
+          size={[size, size, size * 1.4]}
+          radius={0.05}
+          color={tk.wood}
+          map={wood}
+          roughness={0.7}
+          position={centre}
+          rotation={[0, 0, (-params.angle * Math.PI) / 180]}
+          shadows={!low}
         />
-      ) : null}
-      {params.angle > 0 ? (
-        <Label3D
-          position={
-            at(f.b, 0, depth / 2 + 0.3).map((v, i) => (i === 0 ? v - 1 : i === 1 ? 0.35 : v)) as V3
-          }
-          text={angleLabel}
-        />
-      ) : null}
+        {show.dimensions ? (
+          <>
+            <Dimension3D
+              from={[X0, 0, front]}
+              to={[X0, H, front]}
+              offset={[-0.7, 0, 0]}
+              text={dimText.h}
+              color={dimColor}
+            />
+            <Dimension3D
+              from={[X0, 0, front]}
+              to={[X0 + B, 0, front]}
+              offset={[0, 0, 0.9]}
+              text={dimText.b}
+              color={dimColor}
+            />
+          </>
+        ) : null}
+        {show.angles && params.angle > 0 ? (
+          <AngleArc3D
+            centre={[X0 + B, 0.02, front + 0.02]}
+            radius={Math.min(1.8, Math.max(0.8, B * 0.22))}
+            fromDeg={180 - params.angle}
+            sweepDeg={params.angle}
+            text={angleLabel}
+            color={tk.accent}
+          />
+        ) : null}
+        {show.forces ? (
+          <>
+            {decompose ? (
+              <>
+                <Polyline3D points={axis(f.down, -3.5, 3.5)} color={tk.border} dashed />
+                <Polyline3D points={axis(f.normal, -3.2, 1.5)} color={tk.border} dashed />
+                <Polyline3D points={[par, mg, perp]} color={tk.muted} dashed />
+                <Arrow3D from={centre} to={par} color={tk.muted} radius={0.03} />
+                <Arrow3D from={centre} to={perp} color={tk.muted} radius={0.03} />
+                <Label3D position={label(par, -0.2, -0.35)} text={forceLabels.mgSin} />
+                <Label3D position={label(perp, 0.5, -0.1)} text={forceLabels.mgCos} />
+              </>
+            ) : null}
+            <Arrow3D from={centre} to={mg} color={tk.text} radius={0.045} />
+            <Arrow3D from={centre} to={N} color={tk.info} radius={0.045} />
+            <Arrow3D from={centre} to={Ffr} color={tk.danger} radius={0.045} />
+            {f.r.moves ? <Arrow3D from={centre} to={ma} color={tk.success} radius={0.045} /> : null}
+            <Label3D
+              position={label(mg, 0.3, -0.2)}
+              text={forceLabels.mg}
+              className="font-semibold"
+            />
+            <Label3D
+              position={label(N, 0.2, 0.25)}
+              text={forceLabels.N}
+              className="font-semibold text-info"
+            />
+            {f.r.Ffr > 1e-9 ? (
+              <Label3D
+                position={label(Ffr, -0.3, 0.2)}
+                text={forceLabels.Ffr}
+                className="font-semibold text-danger"
+              />
+            ) : null}
+            {f.r.moves ? (
+              <Label3D
+                position={label(ma, 0.3, -0.25)}
+                text={forceLabels.ma}
+                className="font-semibold text-success"
+              />
+            ) : null}
+          </>
+        ) : null}
+      </group>
     </>
   );
 }
@@ -139,6 +203,10 @@ export default function InclineScene3D(props: {
   angleLabel: string;
   forceLabels: ForceLabels;
   decompose: boolean;
+  show: InclineShow;
+  dimText: { h: string; b: string };
+  navigation: 'rotate' | 'pan';
+  cameraRef: RefObject<SceneCamera | null>;
   onFps: (fps: number) => void;
   onContextLost: () => void;
 }) {
@@ -150,12 +218,18 @@ export default function InclineScene3D(props: {
       quality={props.quality}
       label={props.label}
       resetLabel={props.resetLabel}
-      camera={[-2, cy + 3.5, 11]}
-      target={[0, cy, 0]}
-      fitWidth={f.b * scale + 4}
-      room={{ width: 20, depth: 10, height: 9, center: [0, -2.5], board: true }}
-      look="studio"
+      camera={[-1.8, cy + 3, 13]}
+      target={[0, cy + 0.4, 0.4]}
+      fitWidth={f.b * scale + 5}
+      fitHeight={f.h * scale + 5}
+      look="lab"
+      gridUnit={scale}
       shadowExtent={9}
+      axes={props.show.axes}
+      navigation={props.navigation}
+      cameraRef={props.cameraRef}
+      resetButton={false}
+      height="clamp(300px, min(60svh, 75vw), 560px)"
       onFps={props.onFps}
       onContextLost={props.onContextLost}
     >
@@ -167,6 +241,8 @@ export default function InclineScene3D(props: {
         angleLabel={props.angleLabel}
         forceLabels={props.forceLabels}
         decompose={props.decompose}
+        show={props.show}
+        dimText={props.dimText}
       />
     </GameScene3D>
   );

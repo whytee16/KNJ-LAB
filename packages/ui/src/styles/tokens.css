@@ -45,6 +45,45 @@
   }
 }
 
+/*
+ * Lab palette (docs/lab-design-system.md): light white-blue "engineering" workspace of the labs.
+ * Applied with the .lab-theme class on the lab workbench only; the rest of the site keeps the
+ * approved cream palette. Status colours stay the same everywhere. All text colours ≥ 4.5:1 on
+ * --bg, --surface and --surface-muted (checked when the palette was added).
+ */
+.lab-theme {
+  --bg: #f3f6fa;
+  --surface: #ffffff;
+  --surface-muted: #ebf0f6;
+  --border: #d5deea;
+  --text: #0e1a2b;
+  --text-muted: #4a5870;
+  --accent: #1d5bbf;
+  --accent-hover: #174a9c;
+  --accent-contrast: #ffffff;
+  --lab-grid: #c9d5e4;
+  --lab-metal: #d4dbe4;
+  --lab-wood: #b07a3f;
+  color: var(--text);
+}
+
+@media (prefers-color-scheme: dark) {
+  .lab-theme {
+    --bg: #0d131c;
+    --surface: #121a25;
+    --surface-muted: #18202c;
+    --border: #2a3646;
+    --text: #e8eef7;
+    --text-muted: #a3b1c6;
+    --accent: #6ea8ff;
+    --accent-hover: #93bfff;
+    --accent-contrast: #0d131c;
+    --lab-grid: #263345;
+    --lab-metal: #8792a3;
+    --lab-wood: #8a5f33;
+  }
+}
+
 @theme inline {
   --color-bg: var(--bg);
   --color-surface: var(--surface);
