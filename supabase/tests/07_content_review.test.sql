@@ -1,6 +1,6 @@
 -- Expert review (ADR-0016): three criteria per exact version, source and check date on publish.
 begin;
-select plan(26);
+select plan(28);
 
 create function pg_temp.new_user(p_id uuid, p_email text, p_role public.app_role) returns void
 language plpgsql as $$
@@ -27,14 +27,20 @@ select pg_temp.new_user('e7000000-0000-0000-0000-000000000006', 'r7@example.test
 
 insert into public.topics (id, slug, subject_code) values ('f7000000-0000-0000-0000-000000000001', 'review-topic', 'physics');
 insert into public.topic_drafts (topic_id, locale, title, theory, source, status, submitted_at)
-  values ('f7000000-0000-0000-0000-000000000001', 'ru', 'Давление', 'Теория', 'Автор: методист KNJ LAB', 'in_review', now());
+  values ('f7000000-0000-0000-0000-000000000001', 'ru', 'Давление', 'Теория', null, 'in_review', now());
 insert into public.task_templates (id, topic_id, type, difficulty, spec, status)
   values ('f7100000-0000-0000-0000-000000000001', 'f7000000-0000-0000-0000-000000000001', 'number', 'easy',
           '{"type":"number","answer":"1"}', 'in_review');
 insert into public.task_template_texts (template_id, locale, texts) values ('f7100000-0000-0000-0000-000000000001', 'ru', '{"statement":"?"}');
 
--- Who may review
+-- Authors state the source in the studio
 select pg_temp.as_user('e7000000-0000-0000-0000-000000000005');
+select lives_ok($$ update public.topic_drafts set source = 'Автор: методист KNJ LAB' where topic_id = 'f7000000-0000-0000-0000-000000000001' $$,
+  'a content manager sets the source of a topic draft');
+select lives_ok($$ update public.task_templates set source = 'Собственный материал KNJ LAB' where id = 'f7100000-0000-0000-0000-000000000001' $$,
+  'a content manager sets the source of a template');
+
+-- Who may review
 select throws_ok($$ select public.review_content('topic', 'f7000000-0000-0000-0000-000000000001', 'ru', true, true, true) $$,
   '42501', null, 'a content manager cannot record a review');
 select throws_ok($$ insert into public.content_reviews (kind, target_id, target_version, correctness_ok, difficulty_ok, pedagogy_ok)

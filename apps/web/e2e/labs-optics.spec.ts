@@ -57,7 +57,7 @@ test('the reviewer confirms and publishes the three optics labs with their quest
     await page.goto('/ru/studio/labs');
     await page.getByRole('link', { name: title, exact: true }).click();
     await page.getByLabel('Бесплатное демо').check();
-    await page.getByRole('button', { name: 'Сохранить' }).click();
+    await page.getByRole('button', { name: 'Сохранить', exact: true }).click();
     await expect(page.getByText('Сохранено.')).toBeVisible();
     // Lab texts + 4 questions.
     await tickReviewCriteria(page.getByTestId('lab-bundle'));

@@ -64,7 +64,7 @@ test('imported AI draft cannot be published until a reviewer confirms the check'
   await expect(page.getByTestId('ai-reviewed')).toBeVisible();
   await expect(page.getByTestId('ai-draft')).toHaveCount(0);
   await page.getByLabel('Бесплатное демо').check();
-  await page.getByRole('button', { name: 'Сохранить' }).click();
+  await page.getByRole('button', { name: 'Сохранить', exact: true }).click();
   await expect(page.getByText('Сохранено.')).toBeVisible();
   await page.getByRole('button', { name: 'Опубликовать' }).click();
   await expect(page.getByText('Опубликовано.')).toBeVisible();
@@ -178,7 +178,7 @@ test('inclined plane: reviewed and published, forces and the rest condition', as
   await passAiDraftReview(page);
   await expect(page.getByTestId('ai-reviewed')).toBeVisible();
   await page.getByLabel('Бесплатное демо').check();
-  await page.getByRole('button', { name: 'Сохранить' }).click();
+  await page.getByRole('button', { name: 'Сохранить', exact: true }).click();
   await expect(page.getByText('Сохранено.')).toBeVisible();
   await page.getByRole('button', { name: 'Опубликовать' }).click();
   await expect(page.getByText('Опубликовано.')).toBeVisible();
@@ -229,7 +229,7 @@ async function reviewAndPublish(page: Page, title: string) {
   await passAiDraftReview(page);
   await expect(page.getByTestId('ai-reviewed')).toBeVisible();
   await page.getByLabel('Бесплатное демо').check();
-  await page.getByRole('button', { name: 'Сохранить' }).click();
+  await page.getByRole('button', { name: 'Сохранить', exact: true }).click();
   await expect(page.getByText('Сохранено.')).toBeVisible();
   await page.getByRole('button', { name: 'Опубликовать' }).click();
   await expect(page.getByText('Опубликовано.')).toBeVisible();

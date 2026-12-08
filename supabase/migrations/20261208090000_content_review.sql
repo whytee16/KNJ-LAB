@@ -18,6 +18,9 @@ alter table public.topic_drafts add column source text check (char_length(source
 alter table public.topic_contents add column source text check (char_length(source) <= 300);
 alter table public.task_templates add column source text check (char_length(source) <= 300);
 alter table public.topic_contents add column checked_at timestamptz;
+-- Authors edit the source in the studio (the other columns keep their column-level grants).
+grant update (source) on public.topic_drafts to authenticated;
+grant update (source) on public.task_templates to authenticated;
 comment on column public.topic_contents.checked_at is
   'When a teacher passed this exact text (content_reviews). Null: not checked. Set on publish.';
 
