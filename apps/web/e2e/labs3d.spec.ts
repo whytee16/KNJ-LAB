@@ -1,6 +1,12 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Browser, type BrowserContext, type Page } from '@playwright/test';
-import { createStaff, enrollTotp, resetDraftLabsAndImport, signIn } from './staff';
+import {
+  createStaff,
+  enrollTotp,
+  resetDraftLabsAndImport,
+  signIn,
+  passAiDraftReview,
+} from './staff';
 
 // 3D lab "projectile": AI drafts are imported, blocked until a reviewer confirms the check,
 // then the 3D scene, the 2D fallback and the readouts work for visitors.
@@ -54,7 +60,7 @@ test('imported AI draft cannot be published until a reviewer confirms the check'
     ),
   ).toBeVisible();
 
-  await page.getByRole('button', { name: 'Проверено учителем', exact: true }).click();
+  await passAiDraftReview(page);
   await expect(page.getByTestId('ai-reviewed')).toBeVisible();
   await expect(page.getByTestId('ai-draft')).toHaveCount(0);
   await page.getByLabel('Бесплатное демо').check();
@@ -169,7 +175,7 @@ test('inclined plane: reviewed and published, forces and the rest condition', as
   const page = reviewerPage;
   await page.goto('/ru/studio/labs');
   await page.getByRole('link', { name: 'Брусок на наклонной плоскости' }).click();
-  await page.getByRole('button', { name: 'Проверено учителем', exact: true }).click();
+  await passAiDraftReview(page);
   await expect(page.getByTestId('ai-reviewed')).toBeVisible();
   await page.getByLabel('Бесплатное демо').check();
   await page.getByRole('button', { name: 'Сохранить' }).click();
@@ -220,7 +226,7 @@ test('inclined plane: reviewed and published, forces and the rest condition', as
 async function reviewAndPublish(page: Page, title: string) {
   await page.goto('/ru/studio/labs');
   await page.getByRole('link', { name: title }).click();
-  await page.getByRole('button', { name: 'Проверено учителем', exact: true }).click();
+  await passAiDraftReview(page);
   await expect(page.getByTestId('ai-reviewed')).toBeVisible();
   await page.getByLabel('Бесплатное демо').check();
   await page.getByRole('button', { name: 'Сохранить' }).click();

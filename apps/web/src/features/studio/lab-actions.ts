@@ -7,7 +7,7 @@ import { createUserClient } from '@/lib/supabase/server';
 import { errorState, type FormState } from '@/features/forms/form-state';
 import { actingStaff } from './guard';
 
-/** The database refuses to publish unchecked automatic drafts (see mark_content_reviewed). */
+/** The database refuses to publish unchecked automatic drafts (see review_content). */
 const isAiDraftBlock = (e: { message?: string } | null) =>
   Boolean(e?.message?.includes('automatically prepared'));
 

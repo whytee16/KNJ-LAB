@@ -6,6 +6,7 @@ import { notFound } from 'next/navigation';
 import { getTopicPage } from '@/features/content/queries';
 import { TopicContent } from '@/features/content/topic-content';
 import { TopicExamples } from '@/features/content/topic-examples';
+import { TopicProvenance } from '@/features/content/topic-provenance';
 import { TopicLabs } from '@/features/labs/topic-labs';
 import { PracticeBlock } from '@/features/practice/practice-block';
 import { TopicTests } from '@/features/tests/topic-tests';
@@ -89,6 +90,7 @@ export default async function TopicPage({
           theoryHtml={html}
           headingLevel={1}
         />
+        {topic.draft ? null : <TopicProvenance source={topic.source} checkedAt={topic.checkedAt} />}
         <TopicExamples topicId={topic.id} locale={locale} includeDrafts={staff} />
         <TopicLabs topicId={topic.id} locale={locale} />
         {staff ? (
