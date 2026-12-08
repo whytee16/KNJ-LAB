@@ -1,7 +1,15 @@
 'use client';
 
 import type { ProjectileParams } from '@knj/physics';
-import { Arrow3D, GameScene3D, Label3D, Polyline3D, useTokens } from '@knj/ui/game3d';
+import {
+  Arrow3D,
+  FatLine3D,
+  GameScene3D,
+  Label3D,
+  mixColor,
+  RoundedBox3D,
+  useTokens,
+} from '@knj/ui/game3d';
 import { useMemo } from 'react';
 import { throwFrame, throwState, trajectory } from './projectile-geometry';
 
@@ -49,24 +57,46 @@ function Throw({
   return (
     <>
       {params.h0 > 0 ? (
-        <mesh
+        <RoundedBox3D
+          size={[0.8, params.h0 * scale, 1.6]}
+          radius={0.05}
+          color={
+            tk.dark ? mixColor(tk.surface, tk.warning, 0.08) : mixColor(tk.page, tk.warning, 0.45)
+          }
+          roughness={0.8}
           position={[X0 - 0.4, (params.h0 * scale) / 2, 0]}
-          castShadow={!low}
-          receiveShadow={!low}
-        >
-          <boxGeometry args={[0.8, params.h0 * scale, 1.6]} />
-          <meshStandardMaterial color={tk.surface} />
-        </mesh>
+          shadows={!low}
+        />
       ) : null}
-      {/* Launcher: a tube along the launch angle. */}
-      <group position={at(0, params.h0)} rotation={[0, 0, rad - Math.PI / 2]}>
-        <mesh position={[0, 0.5, 0]} castShadow={!low}>
-          <cylinderGeometry args={[0.16, 0.2, 1, seg]} />
-          <meshStandardMaterial color={tk.text} />
+      {/* Launcher: a metal tube along the launch angle on a small pivot. */}
+      <group position={at(0, params.h0)}>
+        <mesh rotation-x={Math.PI / 2} castShadow={!low}>
+          <cylinderGeometry args={[0.2, 0.2, 0.46, seg]} />
+          <meshStandardMaterial
+            color={tk.dark ? tk.muted : tk.text}
+            metalness={0.5}
+            roughness={0.4}
+          />
         </mesh>
+        <group rotation={[0, 0, rad - Math.PI / 2]}>
+          <mesh position={[0, 0.5, 0]} castShadow={!low}>
+            <cylinderGeometry args={[0.16, 0.2, 1, seg]} />
+            <meshStandardMaterial
+              color={tk.dark ? tk.muted : tk.text}
+              metalness={0.55}
+              roughness={0.35}
+            />
+          </mesh>
+          <mesh position={[0, 1.0, 0]} rotation-x={Math.PI / 2}>
+            <torusGeometry args={[0.16, 0.025, 8, seg]} />
+            <meshStandardMaterial color={tk.accent} roughness={0.5} />
+          </mesh>
+        </group>
       </group>
-      {idealPoints ? <Polyline3D points={idealPoints} color={tk.muted} dashed /> : null}
-      <Polyline3D points={points} color={tk.accent} dashed />
+      {idealPoints ? (
+        <FatLine3D points={idealPoints} color={tk.muted} width={2} dashed opacity={0.8} />
+      ) : null}
+      <FatLine3D points={points} color={tk.accent} width={low ? 2 : 3} dashed />
       <ThrownObject object={params.object} position={body} seg={seg} shadows={!low} />
       <Arrow3D from={body} to={[body[0] + vel.vx * k, body[1], 0]} color={tk.info} />
       <Arrow3D from={body} to={[body[0], body[1] + vel.vy * k, 0]} color={tk.success} />
@@ -117,7 +147,7 @@ function ThrownObject({
     return (
       <mesh position={position} castShadow={shadows} rotation={[0.3, 0.4, 0]}>
         <boxGeometry args={[0.6, 0.4, 0.4]} />
-        <meshStandardMaterial color={tk.accent} />
+        <meshStandardMaterial color={mixColor(tk.accent, tk.warning, 0.5)} roughness={0.9} />
       </mesh>
     );
   if (object === 2)
@@ -143,7 +173,7 @@ function ThrownObject({
   return (
     <mesh position={position} castShadow={shadows}>
       <sphereGeometry args={[0.25, seg, seg]} />
-      <meshStandardMaterial color={tk.accent} />
+      <meshStandardMaterial color={tk.accent} roughness={0.5} />
     </mesh>
   );
 }
@@ -174,6 +204,8 @@ export default function ProjectileScene3D(props: {
       camera={[cx - 2, cy + 2.5, 11.5]}
       target={[cx, cy, 0]}
       fitWidth={Math.max(right * scale, top * scale) + 2}
+      look="studio"
+      shadowExtent={Math.max(right * scale, top * scale) / 2 + 4}
       onFps={props.onFps}
       onContextLost={props.onContextLost}
     >

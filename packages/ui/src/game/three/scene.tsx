@@ -12,10 +12,14 @@ import {
 } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import type { RenderQuality } from './quality.ts';
+import { Outline3D } from './studio.tsx';
 
 export interface SceneTokens {
   bg: string;
+  /** Page background (cream): walls and backdrop of the studio look. */
+  page: string;
   surface: string;
   border: string;
   text: string;
@@ -24,10 +28,14 @@ export interface SceneTokens {
   info: string;
   success: string;
   danger: string;
+  warning: string;
+  /** Dark theme: derived shades (wood, board) are mixed differently. */
+  dark: boolean;
 }
 
 const FALLBACK: SceneTokens = {
   bg: '#ffffff',
+  page: '#faf6ef',
   surface: '#f2ece2',
   border: '#e4dccf',
   text: '#1c1a17',
@@ -36,15 +44,21 @@ const FALLBACK: SceneTokens = {
   info: '#2b6cb0',
   success: '#186a3b',
   danger: '#b53628',
+  warning: '#8a5a12',
+  dark: false,
 };
 
 function readTokens(): SceneTokens {
   if (typeof document === 'undefined') return FALLBACK;
   const css = getComputedStyle(document.documentElement);
-  const v = (name: string, key: keyof SceneTokens) =>
+  const v = (name: string, key: Exclude<keyof SceneTokens, 'dark'>) =>
     css.getPropertyValue(name).trim() || FALLBACK[key];
+  const page = v('--bg', 'page');
   return {
+    dark: new THREE.Color(page).getHSL({ h: 0, s: 0, l: 0 }).l < 0.5,
     bg: v('--surface', 'bg'),
+    page,
+    warning: v('--warning', 'warning'),
     surface: v('--surface-muted', 'surface'),
     border: v('--border', 'border'),
     text: v('--text', 'text'),
@@ -71,6 +85,20 @@ export function useSceneTokens(): SceneTokens {
 const OverlayContext = createContext<HTMLDivElement | null>(null);
 const TokensContext = createContext<SceneTokens | null>(null);
 export const useTokens = () => useContext(TokensContext)!;
+
+/**
+ * Visual look of a scene. `classic` is the approved look of November 2026; `studio` is the
+ * proposed one (soft shadows, warm room, neutral tone mapping), tried on a few labs first.
+ */
+export type SceneLook = 'classic' | 'studio';
+const LookContext = createContext<SceneLook>('classic');
+export const useSceneLook = () => useContext(LookContext);
+
+function prefersReducedMotion(): boolean {
+  return typeof window !== 'undefined'
+    ? (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false)
+    : false;
+}
 
 /** Measures the average frame rate over the first two seconds, once. */
 function FpsProbe({ onFps }: { onFps: (fps: number) => void }) {
@@ -108,6 +136,16 @@ function Controls({
   fitHeight?: number;
 }) {
   const { camera, gl, size } = useThree();
+  const look = useContext(LookContext);
+  // Studio look: "default view" glides back instead of jumping (not with reduced motion).
+  const glide = useRef<{
+    from: THREE.Vector3;
+    to: THREE.Vector3;
+    fromTarget: THREE.Vector3;
+    toTarget: THREE.Vector3;
+    start: number;
+  } | null>(null);
+  const lastReset = useRef(resetKey);
   const aspect = size.width / Math.max(size.height, 1);
   const controls = useMemo(() => new OrbitControls(camera, gl.domElement), [camera, gl]);
   useEffect(() => {
@@ -130,11 +168,36 @@ function Controls({
       );
       if (offset.length() < need) offset.setLength(need);
     }
-    camera.position.set(tx + offset.x, ty + offset.y, tz + offset.z);
-    controls.target.set(tx, ty, tz);
+    const to = new THREE.Vector3(tx + offset.x, ty + offset.y, tz + offset.z);
+    const toTarget = new THREE.Vector3(tx, ty, tz);
+    const isReset = lastReset.current !== resetKey;
+    lastReset.current = resetKey;
+    if (isReset && look === 'studio' && !prefersReducedMotion()) {
+      glide.current = {
+        from: camera.position.clone(),
+        to,
+        fromTarget: controls.target.clone(),
+        toTarget,
+        start: performance.now(),
+      };
+      return;
+    }
+    glide.current = null;
+    camera.position.copy(to);
+    controls.target.copy(toTarget);
     controls.update();
-  }, [camera, controls, posKey, targetKey, resetKey, fitWidth, fitHeight, aspect]);
-  useFrame(() => controls.update());
+  }, [camera, controls, posKey, targetKey, resetKey, fitWidth, fitHeight, aspect, look]);
+  useFrame(() => {
+    const g = glide.current;
+    if (g) {
+      const t = Math.min(1, (performance.now() - g.start) / 600);
+      const e = 1 - Math.pow(1 - t, 3); // ease-out
+      camera.position.lerpVectors(g.from, g.to, e);
+      controls.target.lerpVectors(g.fromTarget, g.toTarget, e);
+      if (t >= 1) glide.current = null;
+    }
+    controls.update();
+  });
   return null;
 }
 
@@ -152,6 +215,7 @@ export function Label3D({
   className?: string;
 }) {
   const overlay = useContext(OverlayContext);
+  const look = useContext(LookContext);
   const el = useMemo(
     () => (typeof document === 'undefined' ? null : document.createElement('span')),
     [],
@@ -166,10 +230,12 @@ export function Label3D({
   useEffect(() => {
     if (!el) return;
     el.className =
-      'pointer-events-none absolute top-0 left-0 rounded bg-surface/80 px-1 text-xs whitespace-nowrap text-text ' +
+      (look === 'studio'
+        ? 'pointer-events-none absolute top-0 left-0 rounded-sm border border-border/70 bg-surface/90 px-1.5 py-0.5 text-xs leading-none font-medium tabular-nums whitespace-nowrap text-text shadow-sm '
+        : 'pointer-events-none absolute top-0 left-0 rounded bg-surface/80 px-1 text-xs whitespace-nowrap text-text ') +
       (className ?? '');
     el.textContent = text;
-  }, [el, text, className]);
+  }, [el, text, className, look]);
   useFrame(() => {
     if (!el) return;
     v.set(...position).project(camera);
@@ -253,6 +319,8 @@ export function Wedge3D({
   color,
   position,
   shadows,
+  outline,
+  roughness = 1,
 }: {
   base: number;
   height: number;
@@ -260,6 +328,9 @@ export function Wedge3D({
   color: string;
   position: [number, number, number];
   shadows?: boolean;
+  /** Colour of a thin outline along the edges (studio look). */
+  outline?: string;
+  roughness?: number;
 }) {
   const geometry = useMemo(() => {
     const shape = new THREE.Shape();
@@ -274,7 +345,15 @@ export function Wedge3D({
   useEffect(() => () => geometry.dispose(), [geometry]);
   return (
     <mesh geometry={geometry} position={position} castShadow={shadows} receiveShadow={shadows}>
-      <meshStandardMaterial color={color} />
+      {/* Polygon offset pushes the faces back a little so that the outline is not hidden by them. */}
+      <meshStandardMaterial
+        color={color}
+        roughness={roughness}
+        polygonOffset={Boolean(outline)}
+        polygonOffsetFactor={1}
+        polygonOffsetUnits={1}
+      />
+      {outline ? <Outline3D geometry={geometry} color={outline} opacity={0.55} /> : null}
     </mesh>
   );
 }
@@ -395,7 +474,8 @@ export interface RoomSpec {
   floorY?: number;
 }
 
-function mix(a: string, b: string, t: number): string {
+/** Blend of two colours (0 → a, 1 → b): derived shades stay tied to the design tokens. */
+export function mix(a: string, b: string, t: number): string {
   return '#' + new THREE.Color(a).lerp(new THREE.Color(b), t).getHexString();
 }
 
@@ -426,12 +506,18 @@ function FloorGrid({ width, depth, color }: { width: number; depth: number; colo
 /** Walls face the default camera; seen from behind they disappear (back faces are culled). */
 export function Room3D({ spec, shadows }: { spec: RoomSpec; shadows?: boolean }) {
   const tk = useTokens();
+  const studio = useContext(LookContext) === 'studio';
   const [cx, cz] = spec.center ?? [0, 0];
   const { width: w, depth: d, height: h } = spec;
-  const floor = mix(tk.surface, tk.muted, 0.12);
-  const wall = mix(tk.bg, tk.surface, 0.55);
-  const side = mix(tk.bg, tk.surface, 0.8);
-  const trim = mix(tk.surface, tk.text, 0.25);
+  // Studio: cream walls of the page, a warm light-wood floor, wooden trim and board frame.
+  const floor = studio
+    ? mix(tk.surface, tk.warning, tk.dark ? 0.04 : 0.16)
+    : mix(tk.surface, tk.muted, 0.12);
+  const wall = studio ? tk.page : mix(tk.bg, tk.surface, 0.55);
+  const side = studio ? mix(tk.page, tk.surface, 0.7) : mix(tk.bg, tk.surface, 0.8);
+  const trim = studio
+    ? mix(tk.warning, tk.dark ? tk.page : tk.text, tk.dark ? 0.6 : 0.35)
+    : mix(tk.surface, tk.text, 0.25);
   return (
     <group position={[cx, spec.floorY ?? 0, cz]}>
       <mesh rotation-x={-Math.PI / 2} position={[0, -0.01, 0]} receiveShadow={shadows}>
@@ -439,7 +525,11 @@ export function Room3D({ spec, shadows }: { spec: RoomSpec; shadows?: boolean })
         <meshStandardMaterial color={floor} />
       </mesh>
       <group position={[0, 0.001, 0]}>
-        <FloorGrid width={w} depth={d} color={tk.border} />
+        <FloorGrid
+          width={w}
+          depth={d}
+          color={studio ? mix(tk.border, tk.warning, tk.dark ? 0.08 : 0.2) : tk.border}
+        />
       </group>
       <mesh position={[0, h / 2, -d / 2]} receiveShadow={shadows}>
         <planeGeometry args={[w, h]} />
@@ -465,11 +555,151 @@ export function Room3D({ spec, shadows }: { spec: RoomSpec; shadows?: boolean })
           </mesh>
           <mesh position={[0, 0, 0.025]}>
             <planeGeometry args={[Math.min(w * 0.45, 7), 2]} />
-            <meshStandardMaterial color={mix(tk.success, tk.text, 0.55)} />
+            <meshStandardMaterial
+              color={
+                studio && tk.dark
+                  ? mix(tk.success, tk.page, 0.7)
+                  : mix(tk.success, tk.text, studio ? 0.45 : 0.55)
+              }
+              roughness={studio ? 0.9 : 1}
+            />
           </mesh>
         </group>
       ) : null}
     </group>
+  );
+}
+
+/**
+ * Studio light: a warm key light with soft shadows fitted to the experiment, a cool fill from the
+ * other side, a dim sky/ground light and (high quality only) soft reflections from a neutral room.
+ */
+function StudioLights({
+  high,
+  extent,
+  target,
+}: {
+  high: boolean;
+  extent: number;
+  target: [number, number, number];
+}) {
+  const tk = useTokens();
+  const { gl, scene } = useThree();
+  const key = useRef<THREE.DirectionalLight>(null);
+  useEffect(() => {
+    if (!high) return;
+    const pmrem = new THREE.PMREMGenerator(gl);
+    const room = new RoomEnvironment();
+    const env = pmrem.fromScene(room, 0.04).texture;
+    scene.environment = env;
+    scene.environmentIntensity = 0.35;
+    return () => {
+      scene.environment = null;
+      env.dispose();
+      room.dispose();
+      pmrem.dispose();
+    };
+  }, [gl, scene, high]);
+  const [tx, ty, tz] = target;
+  useEffect(() => {
+    const l = key.current;
+    if (!l) return;
+    l.target.position.set(tx, ty, tz);
+    l.target.updateMatrixWorld();
+    const cam = l.shadow.camera;
+    cam.left = -extent;
+    cam.right = extent;
+    cam.top = extent;
+    cam.bottom = -extent;
+    cam.near = 1;
+    cam.far = 80;
+    cam.updateProjectionMatrix();
+  }, [tx, ty, tz, extent]);
+  return (
+    <>
+      <hemisphereLight
+        args={[tk.dark ? tk.text : tk.page, mix(tk.surface, tk.warning, 0.2), high ? 0.55 : 1.9]}
+      />
+      <directionalLight
+        ref={key}
+        position={[tx + 7, ty + 16, tz + 11]}
+        intensity={high ? 2.1 : 1.6}
+        color={mix('#ffffff', tk.warning, 0.06)}
+        castShadow={high}
+        shadow-mapSize={[2048, 2048]}
+        shadow-bias={-0.0004}
+        shadow-normalBias={0.03}
+        shadow-radius={6}
+      />
+      <directionalLight
+        position={[tx - 12, ty + 6, tz + 6]}
+        intensity={0.45}
+        color={mix('#ffffff', tk.info, 0.1)}
+      />
+    </>
+  );
+}
+
+/**
+ * Studio look outdoors: a warm ground with a metre grid that fades out towards the edges and
+ * into the backdrop. The grid is a texture (mipmapped), so it does not flicker like thin lines.
+ */
+function StudioGround({ size, shadows }: { size: number; shadows: boolean }) {
+  const tk = useTokens();
+  const { gl } = useThree();
+  const extent = size * 2; // metres covered by the texture
+  const texture = useMemo(() => {
+    if (typeof document === 'undefined') return null;
+    const px = 2048;
+    const canvas = document.createElement('canvas');
+    canvas.width = canvas.height = px;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return null;
+    ctx.fillStyle = mix(tk.page, tk.warning, tk.dark ? 0.04 : 0.07);
+    ctx.fillRect(0, 0, px, px);
+    const step = px / extent;
+    ctx.strokeStyle = mix(tk.border, tk.warning, tk.dark ? 0.05 : 0.15);
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    for (let i = 0; i <= extent; i++) {
+      ctx.moveTo(i * step, 0);
+      ctx.lineTo(i * step, px);
+      ctx.moveTo(0, i * step);
+      ctx.lineTo(px, i * step);
+    }
+    ctx.stroke();
+    // Fade the grid into the plain ground colour towards the edges.
+    // Far away the minified grid turns into a grey haze, so it is gone well before the horizon.
+    const g = ctx.createRadialGradient(px / 2, px / 2, px * 0.12, px / 2, px / 2, px * 0.42);
+    const plain = new THREE.Color(mix(tk.page, tk.warning, tk.dark ? 0.04 : 0.07));
+    const rgb = plain.getRGB({ r: 0, g: 0, b: 0 }, THREE.SRGBColorSpace);
+    g.addColorStop(0, `rgba(${rgb.r * 255},${rgb.g * 255},${rgb.b * 255},0)`);
+    g.addColorStop(1, `#${plain.getHexString()}`);
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, px, px);
+    const t = new THREE.CanvasTexture(canvas);
+    t.colorSpace = THREE.SRGBColorSpace;
+    t.anisotropy = gl.capabilities.getMaxAnisotropy();
+    return t;
+  }, [tk.page, tk.warning, tk.border, tk.dark, extent, gl]);
+  useEffect(() => () => texture?.dispose(), [texture]);
+  return (
+    <>
+      <fog attach="fog" args={[tk.page, size * 0.9, size * 2.2]} />
+      <mesh rotation-x={-Math.PI / 2} position={[0, -0.02, 0]} receiveShadow={shadows}>
+        <planeGeometry args={[size * 8, size * 8]} />
+        {/* No reflections: at grazing angles they paint a grey band on the horizon. */}
+        <meshStandardMaterial
+          color={mix(tk.page, tk.warning, tk.dark ? 0.04 : 0.07)}
+          roughness={1}
+          envMapIntensity={0}
+        />
+      </mesh>
+      <mesh rotation-x={-Math.PI / 2} position={[0, -0.01, 0]} receiveShadow={shadows}>
+        <planeGeometry args={[extent, extent]} />
+        <meshStandardMaterial map={texture} roughness={1} envMapIntensity={0} />
+      </mesh>
+    </>
   );
 }
 
@@ -486,8 +716,10 @@ export function GameScene3D({
   gridSize = 20,
   room,
   ground = true,
+  look = 'classic',
   fitWidth,
   fitHeight,
+  shadowExtent = 12,
   onFps,
   onContextLost,
   children,
@@ -502,8 +734,12 @@ export function GameScene3D({
   room?: RoomSpec;
   /** Ground grid when there is no room; off for scenes with their own surroundings (lift shaft). */
   ground?: boolean;
+  /** Visual look; `studio` is opt-in per lab while it is being reviewed. */
+  look?: SceneLook;
   fitWidth?: number;
   fitHeight?: number;
+  /** Half-size of the area that receives soft shadows in the studio look (scene units). */
+  shadowExtent?: number;
   onFps?: (fps: number) => void;
   onContextLost?: () => void;
   children: ReactNode;
@@ -512,6 +748,7 @@ export function GameScene3D({
   const [overlay, setOverlay] = useState<HTMLDivElement | null>(null);
   const [resetKey, setResetKey] = useState(0);
   const high = quality === 'high';
+  const studio = look === 'studio';
   const alive = useRef(true);
   useEffect(() => {
     alive.current = true;
@@ -530,10 +767,12 @@ export function GameScene3D({
       >
         <Canvas
           dpr={high ? [1, 2] : 1}
-          shadows={high}
+          shadows={high ? (studio ? 'soft' : true) : false}
           gl={{ antialias: high, powerPreference: high ? 'high-performance' : 'low-power' }}
           camera={{ position: camera, fov: 45, near: 0.1, far: 500 }}
           onCreated={({ gl }) => {
+            // Neutral tone mapping keeps the brand colours close to their tokens (ACES darkens them).
+            if (studio) gl.toneMapping = THREE.NeutralToneMapping;
             gl.domElement.addEventListener('webglcontextlost', (e) => {
               e.preventDefault();
               // Unmounting the canvas (switch to 2D) releases the context too: not a failure.
@@ -541,33 +780,43 @@ export function GameScene3D({
             });
           }}
         >
-          <TokensContext.Provider value={tokens}>
-            <OverlayContext.Provider value={overlay}>
-              <color attach="background" args={[tokens.bg]} />
-              <hemisphereLight args={[tokens.bg, tokens.surface, 1.2]} />
-              <directionalLight position={[8, 14, 10]} intensity={1.4} castShadow={high} />
-              {room ? (
-                <Room3D spec={room} shadows={high} />
-              ) : !ground ? null : (
-                <>
-                  <gridHelper args={[gridSize * 2, gridSize * 2, tokens.muted, tokens.border]} />
-                  <mesh rotation-x={-Math.PI / 2} position={[0, -0.01, 0]} receiveShadow={high}>
-                    <planeGeometry args={[gridSize * 2, gridSize * 2]} />
-                    <meshStandardMaterial color={tokens.surface} transparent opacity={0.6} />
-                  </mesh>
-                </>
-              )}
-              <Controls
-                position={camera}
-                target={target}
-                resetKey={resetKey}
-                fitWidth={fitWidth}
-                fitHeight={fitHeight}
-              />
-              {onFps ? <FpsProbe key={quality} onFps={onFps} /> : null}
-              {children}
-            </OverlayContext.Provider>
-          </TokensContext.Provider>
+          <LookContext.Provider value={look}>
+            <TokensContext.Provider value={tokens}>
+              <OverlayContext.Provider value={overlay}>
+                <color attach="background" args={[studio ? tokens.page : tokens.bg]} />
+                {studio ? (
+                  <StudioLights high={high} extent={shadowExtent} target={target} />
+                ) : (
+                  <>
+                    <hemisphereLight args={[tokens.bg, tokens.surface, 1.2]} />
+                    <directionalLight position={[8, 14, 10]} intensity={1.4} castShadow={high} />
+                  </>
+                )}
+                {room ? (
+                  <Room3D spec={room} shadows={high} />
+                ) : !ground ? null : studio ? (
+                  <StudioGround size={gridSize} shadows={high} />
+                ) : (
+                  <>
+                    <gridHelper args={[gridSize * 2, gridSize * 2, tokens.muted, tokens.border]} />
+                    <mesh rotation-x={-Math.PI / 2} position={[0, -0.01, 0]} receiveShadow={high}>
+                      <planeGeometry args={[gridSize * 2, gridSize * 2]} />
+                      <meshStandardMaterial color={tokens.surface} transparent opacity={0.6} />
+                    </mesh>
+                  </>
+                )}
+                <Controls
+                  position={camera}
+                  target={target}
+                  resetKey={resetKey}
+                  fitWidth={fitWidth}
+                  fitHeight={fitHeight}
+                />
+                {onFps ? <FpsProbe key={quality} onFps={onFps} /> : null}
+                {children}
+              </OverlayContext.Provider>
+            </TokensContext.Provider>
+          </LookContext.Provider>
         </Canvas>
         <div ref={setOverlay} className="pointer-events-none absolute inset-0" aria-hidden="true" />
       </div>

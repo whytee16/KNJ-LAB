@@ -1,7 +1,16 @@
 'use client';
 
 import type { InclinedPlaneParams } from '@knj/physics';
-import { Arrow3D, GameScene3D, Label3D, Polyline3D, useTokens, Wedge3D } from '@knj/ui/game3d';
+import {
+  Arrow3D,
+  GameScene3D,
+  Label3D,
+  mixColor,
+  Polyline3D,
+  RoundedBox3D,
+  useTokens,
+  Wedge3D,
+} from '@knj/ui/game3d';
 import { inclineFrame } from './incline-geometry';
 import type { ForceLabels } from './incline-side2d';
 
@@ -51,18 +60,28 @@ function Slope({
   ];
   return (
     <>
+      {/* Light wooden wedge with a drawn outline; a softly rounded block of the accent colour. */}
       <Wedge3D
         base={f.b * scale}
         height={f.h * scale}
         depth={depth}
-        color={tk.surface}
+        color={
+          tk.dark ? mixColor(tk.surface, tk.warning, 0.08) : mixColor(tk.page, tk.warning, 0.45)
+        }
+        roughness={0.8}
+        outline={tk.text}
         position={[X0, 0, 0]}
         shadows={!low}
       />
-      <mesh position={centre} rotation={[0, 0, (-params.angle * Math.PI) / 180]} castShadow={!low}>
-        <boxGeometry args={[size, size, size * 1.4]} />
-        <meshStandardMaterial color={tk.accent} />
-      </mesh>
+      <RoundedBox3D
+        size={[size, size, size * 1.4]}
+        radius={0.06}
+        color={tk.accent}
+        roughness={0.45}
+        position={centre}
+        rotation={[0, 0, (-params.angle * Math.PI) / 180]}
+        shadows={!low}
+      />
       {decompose ? (
         <>
           <Polyline3D points={axis(f.down, -3.5, 3.5)} color={tk.border} dashed />
@@ -135,6 +154,8 @@ export default function InclineScene3D(props: {
       target={[0, cy, 0]}
       fitWidth={f.b * scale + 4}
       room={{ width: 20, depth: 10, height: 9, center: [0, -2.5], board: true }}
+      look="studio"
+      shadowExtent={9}
       onFps={props.onFps}
       onContextLost={props.onContextLost}
     >
