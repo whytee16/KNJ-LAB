@@ -4,7 +4,8 @@
 // Normally started from GitHub → Actions → «Тестовый стенд: база данных» (.github/workflows/stand-db.yml).
 //
 // Environment:
-//   STAND_DB_URL          Postgres connection string of the stand (Supabase «Session pooler»)
+//   STAND_DB_URL          Postgres connection string of the stand (Supabase «Session pooler»), or
+//   STAND_PROJECT_REF + STAND_DB_HOST + STAND_DB_PASSWORD  the same in parts
 //   STAND_SUPABASE_URL    https://<project>.supabase.co
 //   STAND_SERVICE_ROLE_KEY  service_role key of the stand project (server only)
 //   STAND_PASSWORD        password for the test accounts (≥ 12 characters, not the public demo one)
@@ -25,13 +26,21 @@ const fail = (msg) => {
 };
 const say = (msg) => console.log(`\n▶ ${msg}`);
 
-const DB_URL = process.env.STAND_DB_URL?.trim();
+// Either a full connection string, or the project ref + pooler host + database password.
+const REF = process.env.STAND_PROJECT_REF?.trim();
+const DB_URL =
+  process.env.STAND_DB_URL?.trim() ||
+  (REF && process.env.STAND_DB_PASSWORD
+    ? `postgresql://postgres.${REF}:${encodeURIComponent(process.env.STAND_DB_PASSWORD)}@${process.env.STAND_DB_HOST}:5432/postgres`
+    : undefined);
 const API_URL = process.env.STAND_SUPABASE_URL?.trim().replace(/\/+$/, '');
 const SERVICE_KEY = process.env.STAND_SERVICE_ROLE_KEY?.trim();
 const PASSWORD = process.env.STAND_PASSWORD ?? '';
 
 if (!DB_URL || !API_URL || !SERVICE_KEY)
-  fail('Не заданы STAND_DB_URL, STAND_SUPABASE_URL или STAND_SERVICE_ROLE_KEY.');
+  fail(
+    'Не заданы строка подключения к базе (STAND_DB_URL или STAND_DB_PASSWORD), STAND_SUPABASE_URL или STAND_SERVICE_ROLE_KEY.',
+  );
 if (!/^postgres(ql)?:\/\//.test(DB_URL)) fail('STAND_DB_URL должен начинаться с postgresql://');
 if (DB_URL.includes('[YOUR-PASSWORD]'))
   fail('В STAND_DB_URL вместо [YOUR-PASSWORD] нужно вставить пароль базы.');

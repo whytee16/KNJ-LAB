@@ -46,16 +46,18 @@
 
 ## 4. Заполнить базу и создать тестовые аккаунты
 
-1. В GitHub откройте репозиторий → **Settings → Secrets and variables → Actions → New repository secret** и добавьте четыре секрета:
+Адрес проекта Supabase стенда (`ozyskowctmrtkjpklrsf`) уже записан в `.github/workflows/stand-db.yml`. Для другого проекта поменяйте там `STAND_PROJECT_REF`, `STAND_DB_HOST` (Supabase → **Connect** → Session pooler) и `STAND_SUPABASE_URL`.
 
-| Имя                      | Значение                                                         |
-| ------------------------ | ---------------------------------------------------------------- |
-| `STAND_DB_URL`           | строка подключения Session pooler с паролем                      |
-| `STAND_SUPABASE_URL`     | адрес проекта Supabase                                           |
-| `STAND_SERVICE_ROLE_KEY` | `service_role` или Secret key                                    |
-| `STAND_PASSWORD`         | пароль для тестовых аккаунтов, от 12 символов (придумайте новый) |
+1. В Supabase: **Project Settings → Database → Reset database password** → **Generate a password** → скопируйте и сохраните пароль.
+2. В GitHub откройте репозиторий → **Settings → Secrets and variables → Actions → New repository secret** и добавьте три секрета:
 
-2. **Actions** → слева **«Тестовый стенд: база данных»** → **Run workflow** → **Run workflow**. Через 2–4 минуты появится зелёная галочка.
+| Имя                      | Значение                                                                                 |
+| ------------------------ | ---------------------------------------------------------------------------------------- |
+| `STAND_DB_PASSWORD`      | пароль базы из пункта 1                                                                  |
+| `STAND_SERVICE_ROLE_KEY` | Supabase → **Project Settings → API Keys → Legacy API keys → service_role** (**Reveal**) |
+| `STAND_PASSWORD`         | пароль для тестовых аккаунтов, от 12 символов (придумайте новый)                         |
+
+3. **Actions** → слева **«Тестовый стенд: база данных»** → **Run workflow** → **Run workflow**. Через 2–4 минуты появится зелёная галочка.
 
 Запуск можно повторять (например, после новых миграций): уже применённое пропускается, аккаунты и черновики не дублируются.
 
