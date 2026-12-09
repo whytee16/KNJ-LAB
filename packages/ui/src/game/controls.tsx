@@ -111,7 +111,7 @@ export function ParamControl({
               }
             }}
             className={cn(
-              'min-h-11 w-20 rounded-md border border-border bg-surface px-2 text-right tabular-nums',
+              'font-num min-h-11 w-20 rounded-md border border-border bg-surface px-2 text-right tabular-nums',
               'focus-visible:outline-2 focus-visible:outline-accent aria-[invalid=true]:border-danger',
             )}
           />

@@ -2,20 +2,27 @@
 
 import { accelerationByAngle, inclinedPlane, type InclinedPlaneParams } from '@knj/physics';
 import type { Locale } from '@knj/i18n';
-import { Alert, CheckboxField } from '@knj/ui';
+import { Alert } from '@knj/ui';
 import {
   ChoiceControl,
   GameChart,
-  GameControls,
-  GameLayout,
   GameReadouts,
-  GameWorkspace,
+  LabLegend,
+  LabModeTool,
+  LabPanel,
+  LabToggleTool,
+  LabToolDivider,
+  LabToolRail,
+  LabTransport,
+  LabValues,
+  LabWorkbench,
   ParamControl,
 } from '@knj/ui/game';
-import { useViewMode, ViewToggle } from '@knj/ui/game3d';
+import { useViewMode, ViewToggle, type SceneCamera } from '@knj/ui/game3d';
 import { useTranslations } from 'next-intl';
 import dynamic from 'next/dynamic';
-import { useCallback, useMemo, useState, type ReactNode } from 'react';
+import { useCallback, useId, useMemo, useRef, useState, type ReactNode } from 'react';
+import type { InclineShow } from './incline-scene3d';
 import { inclineFrame } from './incline-geometry';
 import { InclineSide2D } from './incline-side2d';
 import { unitText } from './units';
@@ -47,7 +54,17 @@ export default function InclineLab({
   const m = useTranslations('labs.models.inclinedPlane');
   const view = useViewMode();
   const [params, setParams] = useState(initial);
+  const w = useTranslations('labs.workbench');
   const [decompose, setDecompose] = useState(false);
+  const [show, setShow] = useState<InclineShow>({
+    forces: true,
+    dimensions: true,
+    angles: true,
+    axes: true,
+  });
+  const [navigation, setNavigation] = useState<'rotate' | 'pan'>('rotate');
+  const cameraRef = useRef<SceneCamera | null>(null);
+  const navName = useId();
   const result = inclinedPlane.compute(params);
   // At rest the block waits at the top; «Run» slides it down (the forces are seen in full).
   const time = useModelTime(result.t, 'start');
@@ -55,6 +72,14 @@ export default function InclineLab({
 
   const nf = useMemo(
     () => new Intl.NumberFormat(locale === 'kk' ? 'kk-KZ' : 'ru-RU', { maximumFractionDigits: 2 }),
+    [locale],
+  );
+  const nf1 = useMemo(
+    () =>
+      new Intl.NumberFormat(locale === 'kk' ? 'kk-KZ' : 'ru-RU', {
+        minimumFractionDigits: 1,
+        maximumFractionDigits: 1,
+      }),
     [locale],
   );
   const format = useCallback((n: number) => nf.format(Math.abs(n) < 1e-9 ? 0 : n), [nf]);
@@ -81,14 +106,9 @@ export default function InclineLab({
   };
   const angleLabel = `α = ${format(params.angle)}°`;
   const g = inclinedPlane.params.g;
-  const panel = (
-    <GameControls
-      running={time.running}
-      onRun={time.run}
-      onPause={time.stop}
-      onReset={reset}
-      labels={{ run: t('run'), pause: t('pause'), reset: t('reset') }}
-    >
+  const toggle = (key: keyof InclineShow) => (on: boolean) => setShow((s) => ({ ...s, [key]: on }));
+  const parameters = (
+    <div className="flex flex-col gap-4">
       {RANGE_KEYS.map((key) => {
         const spec = inclinedPlane.params[key];
         return (
@@ -118,11 +138,6 @@ export default function InclineLab({
           label: m(`g.${c.key}` as 'g.earth'),
         }))}
       />
-      <CheckboxField
-        label={m('decompose')}
-        checked={decompose}
-        onChange={(e) => setDecompose(e.target.checked)}
-      />
       <p className="text-sm text-text-muted" aria-live="polite" data-testid="save-status">
         {!canSave
           ? t('notSaved')
@@ -134,9 +149,82 @@ export default function InclineLab({
                 ? t('saveFailed')
                 : t('questions.saved')}
       </p>
-    </GameControls>
+    </div>
   );
 
+  const showing3d = view.ready && view.view === '3d' && view.quality !== '2d';
+  const tools = (
+    <LabToolRail label={w('tools')}>
+      {showing3d ? (
+        <>
+          <LabModeTool
+            icon="rotate"
+            label={w('rotate')}
+            name={navName}
+            checked={navigation === 'rotate'}
+            onSelect={() => setNavigation('rotate')}
+          />
+          <LabModeTool
+            icon="move"
+            label={w('move')}
+            name={navName}
+            checked={navigation === 'pan'}
+            onSelect={() => setNavigation('pan')}
+          />
+          <LabToolDivider />
+          <LabToggleTool
+            icon="forces"
+            label={w('forces')}
+            checked={show.forces}
+            onChange={toggle('forces')}
+          />
+        </>
+      ) : null}
+      <LabToggleTool
+        icon="decompose"
+        label={w('decompose')}
+        ariaLabel={m('decompose')}
+        checked={decompose}
+        onChange={setDecompose}
+      />
+      {showing3d ? (
+        <>
+          <LabToggleTool
+            icon="ruler"
+            label={w('dimensions')}
+            checked={show.dimensions}
+            onChange={toggle('dimensions')}
+          />
+          <LabToggleTool
+            icon="angle"
+            label={w('angles')}
+            checked={show.angles}
+            onChange={toggle('angles')}
+          />
+          <LabToggleTool
+            icon="axes"
+            label={w('axes')}
+            checked={show.axes}
+            onChange={toggle('axes')}
+          />
+        </>
+      ) : null}
+    </LabToolRail>
+  );
+
+  const metres = unit('m');
+  const dimText = {
+    h: `h = ${format(frame.h)} ${metres}`,
+    b: `b = ${format(frame.b)} ${metres}`,
+  };
+  const oneDecimal = (n: number) => nf1.format(n);
+  // Live readings in the corner of the scene (symbols and units are not translated).
+  const hud = [
+    `t = ${format(time.tau)} ${unit('s')}`,
+    `s = ${format(frame.s)} ${metres}`,
+    `v = ${format(frame.v)} ${unit('m/s')}`,
+    `a = ${format(result.a)} ${unit('m/s2')}`,
+  ];
   const scene =
     view.ready && view.view === '3d' && view.quality !== '2d' ? (
       <InclineScene3D
@@ -148,6 +236,13 @@ export default function InclineLab({
         angleLabel={angleLabel}
         forceLabels={forceLabels}
         decompose={decompose}
+        show={show}
+        dimText={dimText}
+        navigation={navigation}
+        cameraRef={cameraRef}
+        hud={hud.map((line) => (
+          <span key={line}>{line}</span>
+        ))}
         onFps={view.reportFps}
         onContextLost={view.lost}
       />
@@ -163,76 +258,186 @@ export default function InclineLab({
     );
 
   const vMax = Math.max(result.v, 0.5);
+  const duration = result.moves ? result.t : 0;
   return (
-    <GameLayout
-      header={header}
-      panelTitle={t('panelTitle')}
-      showPanelLabel={t('showPanel')}
-      hidePanelLabel={t('hidePanel')}
-      panel={panel}
-      workspace={
-        <GameWorkspace
-          label={t('workspace')}
-          fullscreenLabel={t('fullscreen')}
-          exitFullscreenLabel={t('exitFullscreen')}
-        >
-          <div className="pr-28 sm:pr-36">
-            <ViewToggle
-              view={view.view}
-              canUse3d={view.webgl}
-              onChange={view.choose}
-              label={t('view.label')}
+    <div>
+      {header}
+      <div className="mt-6">
+        <LabWorkbench
+          label={w('label')}
+          tools={tools}
+          stage={
+            <>
+              <div className="relative">
+                {scene}
+                <div className="absolute top-2 right-2 z-10 rounded-md bg-surface/90">
+                  <ViewToggle
+                    view={view.view}
+                    canUse3d={view.webgl}
+                    onChange={view.choose}
+                    label={t('view.label')}
+                  />
+                </div>
+              </div>
+              {view.degraded ? <Alert tone="info">{t('view.degraded')}</Alert> : null}
+            </>
+          }
+          transport={
+            <LabTransport
+              running={time.running}
+              onRun={time.run}
+              onPause={time.stop}
+              onToStart={() => time.seek(0)}
+              onReset={reset}
+              tau={time.tau}
+              duration={duration}
+              onSeek={time.seek}
+              formatTime={(tau, d) => w('time', { tau: oneDecimal(tau), duration: oneDecimal(d) })}
+              camera={
+                showing3d
+                  ? {
+                      onDefault: () => cameraRef.current?.reset(),
+                      onZoomIn: () => cameraRef.current?.zoom(0.8),
+                      onZoomOut: () => cameraRef.current?.zoom(1.25),
+                    }
+                  : undefined
+              }
+              labels={{
+                run: t('run'),
+                pause: t('pause'),
+                toStart: w('toStart'),
+                reset: w('resetParams'),
+                timeline: w('timeline'),
+                defaultView: w('defaultView'),
+                zoomIn: w('zoomIn'),
+                zoomOut: w('zoomOut'),
+                fullscreen: t('fullscreen'),
+                exitFullscreen: t('exitFullscreen'),
+                transport: w('transport'),
+              }}
             />
-          </div>
-          {view.degraded ? <Alert tone="info">{t('view.degraded')}</Alert> : null}
-          {scene}
-          <p
-            role="status"
-            data-testid="motion-state"
-            className={
-              result.moves ? 'text-sm font-medium text-success' : 'text-sm font-medium text-text'
-            }
-          >
-            {result.moves
-              ? m('slides', { a: format(result.a) })
-              : m('rests', { critical: format(result.critical) })}
-          </p>
-          <GameReadouts
-            title={t('readouts')}
-            items={[
-              {
-                id: 'tau',
-                label: m('readouts.tau'),
-                symbol: 't',
-                value: format(time.tau),
-                unit: unit('s'),
-              },
-              {
-                id: 's',
-                label: m('readouts.s'),
-                symbol: 's',
-                value: format(frame.s),
-                unit: unit('m'),
-              },
-              {
-                id: 'speed',
-                label: m('readouts.v'),
-                symbol: 'v',
-                value: format(frame.v),
-                unit: unit('m/s'),
-              },
-            ]}
-          />
-          <GameReadouts
-            title={m('resultsTitle')}
-            items={RESULT_KEYS.map((k) => ({
-              id: k,
-              label: m(`results.${k}`),
-              symbol: inclinedPlane.results[k].symbol,
-              value: format(result[k]),
-              unit: unit(inclinedPlane.results[k].unit),
-            }))}
-          />
+          }
+          beneath={
+            <>
+              <p
+                role="status"
+                data-testid="motion-state"
+                className={
+                  result.moves
+                    ? 'text-sm font-medium text-success'
+                    : 'text-sm font-medium text-text'
+                }
+              >
+                {result.moves
+                  ? m('slides', { a: format(result.a) })
+                  : m('rests', { critical: format(result.critical) })}
+              </p>
+              <GameReadouts
+                title={m('resultsTitle')}
+                items={RESULT_KEYS.map((k) => ({
+                  id: k,
+                  label: m(`results.${k}`),
+                  symbol: inclinedPlane.results[k].symbol,
+                  value: format(result[k]),
+                  unit: unit(inclinedPlane.results[k].unit),
+                }))}
+              />
+            </>
+          }
+          side={
+            <>
+              <LabPanel title={w('parameters')} icon="sliders" testId="panel-parameters">
+                {parameters}
+              </LabPanel>
+              <LabPanel title={w('forcesPanel')} icon="forces" testId="panel-forces">
+                <LabLegend
+                  items={[
+                    {
+                      id: 'N',
+                      label: m('results.N'),
+                      symbol: 'N',
+                      value: format(result.N),
+                      unit: unit('N'),
+                      color: 'var(--info)',
+                    },
+                    {
+                      id: 'Ffr',
+                      label: m('results.Ffr'),
+                      symbol: m('forces.Ffr'),
+                      value: format(result.Ffr),
+                      unit: unit('N'),
+                      color: 'var(--danger)',
+                    },
+                    {
+                      id: 'Fg',
+                      label: m('results.Fg'),
+                      symbol: 'mg',
+                      value: format(result.Fg),
+                      unit: unit('N'),
+                      color: 'var(--text)',
+                    },
+                    {
+                      id: 'ma',
+                      label: m('dims.ma'),
+                      symbol: 'ma',
+                      value: format(params.m * result.a),
+                      unit: unit('N'),
+                      color: 'var(--success)',
+                    },
+                  ]}
+                />
+              </LabPanel>
+              <LabPanel title={w('measurements')} icon="ruler" testId="panel-measurements">
+                <LabValues
+                  items={[
+                    {
+                      id: 'L',
+                      label: m('params.L'),
+                      symbol: 'L',
+                      value: format(params.L),
+                      unit: metres,
+                    },
+                    {
+                      id: 'h',
+                      label: m('dims.h'),
+                      symbol: 'h',
+                      value: format(frame.h),
+                      unit: metres,
+                    },
+                    {
+                      id: 'b',
+                      label: m('dims.b'),
+                      symbol: 'b',
+                      value: format(frame.b),
+                      unit: metres,
+                    },
+                    {
+                      id: 'tau',
+                      label: m('readouts.tau'),
+                      symbol: 't',
+                      value: format(time.tau),
+                      unit: unit('s'),
+                    },
+                    {
+                      id: 's',
+                      label: m('readouts.s'),
+                      symbol: 's',
+                      value: format(frame.s),
+                      unit: metres,
+                    },
+                    {
+                      id: 'speed',
+                      label: m('readouts.v'),
+                      symbol: 'v',
+                      value: format(frame.v),
+                      unit: unit('m/s'),
+                    },
+                  ]}
+                />
+              </LabPanel>
+            </>
+          }
+        >
           <section
             aria-labelledby="incline-steps"
             className="flex flex-col gap-2"
@@ -312,11 +517,10 @@ export default function InclineLab({
               description={m('speedDescription', { v: format(result.v), t: format(result.t) })}
             />
           </div>
-        </GameWorkspace>
-      }
-    >
-      {children}
-    </GameLayout>
+        </LabWorkbench>
+      </div>
+      {children ? <div className="mt-10 flex flex-col gap-10">{children}</div> : null}
+    </div>
   );
 }
 

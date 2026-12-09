@@ -24,7 +24,7 @@ export function GameReadouts({ title, items }: { title: string; items: Readout[]
             <dt className="text-xs text-text-muted">
               {r.label} <span className="italic">{r.symbol}</span>
             </dt>
-            <dd className="text-lg font-semibold tabular-nums">
+            <dd className="font-num text-lg font-semibold tabular-nums">
               {r.value} <span className="text-sm font-normal text-text-muted">{r.unit}</span>
             </dd>
           </div>
