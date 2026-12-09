@@ -1,3 +1,5 @@
+// Monospaced instrument face for numbers in the lab workbench (self-hosted, OFL).
+import '@fontsource-variable/jetbrains-mono';
 import { labModel, parseParams } from '@knj/physics';
 import { Alert, Badge, buttonVariants, Container } from '@knj/ui';
 import { GameHeader, GameHints, GameInstructions, GameNavigation } from '@knj/ui/game';

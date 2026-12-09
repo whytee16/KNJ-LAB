@@ -51,7 +51,7 @@
 
 Базовые (на shadcn/ui + Radix): Button (primary/secondary/ghost/danger, sizes), Input, NumberInput с единицами, FormulaInput (MathLive), Select, Tabs, Dialog, Sheet (мобильные панели), Toast, Tooltip, Badge, Card, Progress, Skeleton, EmptyState, LanguageSwitcher, PaywallCard, DifficultyBadge, Formula (KaTeX), StatTile, Chart-обёртки Recharts.
 Учебные: TopicStepper (8 шагов), TaskCard, AnswerFeedback, SolutionSteps, HintPanel, TestTimer, ResultSummary, AchievementBadge, StreakIndicator.
-Лабораторные — см. [GAME_TEMPLATE.md](GAME_TEMPLATE.md).
+Лабораторные — см. [GAME_TEMPLATE.md](GAME_TEMPLATE.md) и предлагаемую систему дизайна лабораторий [docs/lab-design-system.md](docs/lab-design-system.md) (палитра `.lab-theme`, рабочее место `LabWorkbench`).
 
 Каждый компонент: состояния default/hover/focus-visible/active/disabled/loading/error; RU и KK длина текстов (KK ≈ +20–30 %); тёмная тема.
 

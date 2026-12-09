@@ -2,7 +2,7 @@
 // Loads automatically prepared drafts from content/drafts into the database, marked `ai_draft`.
 // Existing topics, lab texts and their templates are never overwritten; the one exception is a figure
 // added to a template that is still an untouched draft (see below). Publishing stays blocked
-// until a reviewer confirms in the studio that a teacher checked the text (mark_content_reviewed).
+// until a reviewer confirms in the studio that a teacher checked the text (review_content, three criteria).
 //   DATABASE_URL=postgresql://... node --experimental-strip-types scripts/import-drafts.ts
 import { readdirSync, readFileSync, existsSync, statSync } from 'node:fs';
 import { join, sep } from 'node:path';

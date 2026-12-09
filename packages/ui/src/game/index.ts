@@ -15,3 +15,17 @@ export {
   type Readout,
 } from './readouts.tsx';
 export { GameChart, niceStep, ticks, useMeasuredWidth } from './chart.tsx';
+export {
+  LabWorkbench,
+  LabToolRail,
+  LabToolDivider,
+  LabToggleTool,
+  LabModeTool,
+  LabPanel,
+  LabLegend,
+  LabValues,
+  LabTransport,
+  type LegendItem,
+  type ValueItem,
+} from './workbench.tsx';
+export { LabIcons, type LabIconName } from './icons.tsx';

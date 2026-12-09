@@ -74,10 +74,10 @@ test('methodologist fills, links and publishes the reference lab', async ({ brow
     .getByLabel('Шаги')
     .fill('Задай скорость и время.\nНажми «Запуск».\nСравни путь с графиком.');
   await page.getByLabel('Скорость, м/с').fill('45');
-  await page.getByRole('button', { name: 'Сохранить' }).click();
+  await page.getByRole('button', { name: 'Сохранить', exact: true }).click();
   await expect(page.getByText('Значение вне диапазона модели.')).toBeVisible();
   await page.getByLabel('Скорость, м/с').fill('5');
-  await page.getByRole('button', { name: 'Сохранить' }).click();
+  await page.getByRole('button', { name: 'Сохранить', exact: true }).click();
   await expect(page.getByText('Сохранено.')).toBeVisible();
 
   const topics = page.getByTestId('links-topics');
@@ -219,7 +219,7 @@ test('without the demo flag the lab needs a pass', async ({ browser }) => {
   await page.goto('/ru/studio/labs');
   await page.getByRole('link', { name: labTitle }).click();
   await page.getByLabel('Бесплатное демо').uncheck();
-  await page.getByRole('button', { name: 'Сохранить' }).click();
+  await page.getByRole('button', { name: 'Сохранить', exact: true }).click();
   await expect(page.getByText('Сохранено.')).toBeVisible();
 
   const guest = await newPage(browser);

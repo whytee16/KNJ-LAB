@@ -54,5 +54,14 @@ export function useModelTime(duration: number, restAt: 'end' | 'start' = 'end') 
     [stop, restAt],
   );
 
-  return { tau: Math.min(tau, duration), running, run, stop, restart };
+  /** Timeline: stop and show the state at model time t. */
+  const seek = useCallback(
+    (t: number) => {
+      stop();
+      setTau(Math.min(Math.max(t, 0), duration));
+    },
+    [stop, duration],
+  );
+
+  return { tau: Math.min(tau, duration), running, run, stop, restart, seek };
 }

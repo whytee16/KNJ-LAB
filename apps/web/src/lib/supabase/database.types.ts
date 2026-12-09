@@ -293,6 +293,60 @@ export type Database = {
           },
         ];
       };
+      content_reviews: {
+        Row: {
+          correctness_ok: boolean;
+          created_at: string;
+          difficulty_ok: boolean;
+          id: string;
+          kind: string;
+          locale: Database['public']['Enums']['app_locale'];
+          note: string | null;
+          passed: boolean | null;
+          pedagogy_ok: boolean;
+          reviewer_id: string | null;
+          target_id: string;
+          target_version: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          correctness_ok: boolean;
+          created_at?: string;
+          difficulty_ok: boolean;
+          id?: string;
+          kind: string;
+          locale?: Database['public']['Enums']['app_locale'];
+          note?: string | null;
+          passed?: boolean | null;
+          pedagogy_ok: boolean;
+          reviewer_id?: string | null;
+          target_id: string;
+          target_version: string;
+        };
+        Update: {
+          correctness_ok?: boolean;
+          created_at?: string;
+          difficulty_ok?: boolean;
+          id?: string;
+          kind?: string;
+          locale?: Database['public']['Enums']['app_locale'];
+          note?: string | null;
+          passed?: boolean | null;
+          pedagogy_ok?: boolean;
+          reviewer_id?: string | null;
+          target_id?: string;
+          target_version?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'content_reviews_reviewer_id_fkey';
+            columns: ['reviewer_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       curricula: {
         Row: {
           academic_year: string | null;
@@ -1178,6 +1232,7 @@ export type Database = {
           id: string;
           published_at: string | null;
           reviewed_by: string | null;
+          source: string | null;
           spec: NonNullable<Json>;
           status: Database['public']['Enums']['formula_status'];
           topic_id: string;
@@ -1194,6 +1249,7 @@ export type Database = {
           id?: string;
           published_at?: string | null;
           reviewed_by?: string | null;
+          source?: string | null;
           spec: NonNullable<Json>;
           status?: Database['public']['Enums']['formula_status'];
           topic_id: string;
@@ -1209,6 +1265,7 @@ export type Database = {
           id?: string;
           published_at?: string | null;
           reviewed_by?: string | null;
+          source?: string | null;
           spec?: NonNullable<Json>;
           status?: Database['public']['Enums']['formula_status'];
           topic_id?: string;
@@ -1363,11 +1420,13 @@ export type Database = {
       };
       topic_contents: {
         Row: {
+          checked_at: string | null;
           locale: Database['public']['Enums']['app_locale'];
           mistakes: string[];
           objectives: string[];
           published_at: string;
           published_by: string | null;
+          source: string | null;
           summary: string;
           theory: string;
           title: string;
@@ -1376,11 +1435,13 @@ export type Database = {
         };
         ComputedFields: never;
         Insert: {
+          checked_at?: string | null;
           locale: Database['public']['Enums']['app_locale'];
           mistakes?: string[];
           objectives?: string[];
           published_at?: string;
           published_by?: string | null;
+          source?: string | null;
           summary?: string;
           theory: string;
           title: string;
@@ -1388,11 +1449,13 @@ export type Database = {
           version?: number;
         };
         Update: {
+          checked_at?: string | null;
           locale?: Database['public']['Enums']['app_locale'];
           mistakes?: string[];
           objectives?: string[];
           published_at?: string;
           published_by?: string | null;
+          source?: string | null;
           summary?: string;
           theory?: string;
           title?: string;
@@ -1426,6 +1489,7 @@ export type Database = {
           review_note: string | null;
           reviewed_at: string | null;
           reviewed_by: string | null;
+          source: string | null;
           status: Database['public']['Enums']['draft_status'];
           submitted_at: string | null;
           summary: string;
@@ -1445,6 +1509,7 @@ export type Database = {
           review_note?: string | null;
           reviewed_at?: string | null;
           reviewed_by?: string | null;
+          source?: string | null;
           status?: Database['public']['Enums']['draft_status'];
           submitted_at?: string | null;
           summary?: string;
@@ -1463,6 +1528,7 @@ export type Database = {
           review_note?: string | null;
           reviewed_at?: string | null;
           reviewed_by?: string | null;
+          source?: string | null;
           status?: Database['public']['Enums']['draft_status'];
           submitted_at?: string | null;
           summary?: string;
@@ -1602,6 +1668,22 @@ export type Database = {
       [_ in never]: never;
     };
     Functions: {
+      content_review_status: {
+        Args: {
+          p_id: string;
+          p_kind: string;
+          p_locale?: Database['public']['Enums']['app_locale'];
+        };
+        Returns: {
+          correctness_ok: boolean;
+          created_at: string;
+          difficulty_ok: boolean;
+          is_current: boolean;
+          note: string | null;
+          passed: boolean;
+          pedagogy_ok: boolean;
+        }[];
+      };
       find_user_by_email: {
         Args: { p_email: string };
         Returns: {
@@ -1614,14 +1696,6 @@ export type Database = {
       grant_entitlement: {
         Args: { p_days: number; p_reason: string; p_student: string };
         Returns: string;
-      };
-      mark_content_reviewed: {
-        Args: {
-          p_id: string;
-          p_kind: string;
-          p_locale?: Database['public']['Enums']['app_locale'];
-        };
-        Returns: undefined;
       };
       publish_topic: {
         Args: { p_locale: Database['public']['Enums']['app_locale']; p_topic: string };
@@ -1672,6 +1746,18 @@ export type Database = {
           p_topic: string;
         };
         Returns: undefined;
+      };
+      review_content: {
+        Args: {
+          p_correct: boolean;
+          p_difficulty: boolean;
+          p_id: string;
+          p_kind: string;
+          p_locale: Database['public']['Enums']['app_locale'];
+          p_note?: string;
+          p_pedagogy: boolean;
+        };
+        Returns: string;
       };
       revoke_entitlement: { Args: { p_id: string }; Returns: undefined };
       set_formula_status: {
