@@ -7,9 +7,9 @@ import { useActionState } from 'react';
 import { FormAlert } from '@/features/forms/form-alert';
 import { idle } from '@/features/forms/form-state';
 import { SubmitButton } from '@/features/forms/submit-button';
+import { ExpertReviewForm, ReviewCriteria } from './expert-review';
 import {
   markLabBundleReviewed,
-  markReviewed,
   markTopicBundleReviewed,
   publishLabBundle,
   publishTopicBundle,
@@ -17,8 +17,8 @@ import {
 } from './review-actions';
 
 /**
- * Shown on automatically prepared drafts: they cannot be published until a reviewer confirms
- * that a teacher checked the text (enforced by the database).
+ * Shown on automatically prepared drafts: they cannot be published until a teacher passes them
+ * on all three criteria (enforced by the database, ADR-0016).
  */
 export function AiDraftNotice({
   locale,
@@ -26,16 +26,17 @@ export function AiDraftNotice({
   id,
   lang = 'ru',
   canReview,
+  withForm = true,
 }: {
   locale: Locale;
   kind: 'topic' | 'lab' | 'template';
   id: string;
   lang?: Locale;
   canReview: boolean;
+  /** false when the page shows the «Экспертная проверка» panel itself. */
+  withForm?: boolean;
 }) {
   const t = useTranslations('studio.aiDraft');
-  const [state, action] = useActionState(markReviewed, idle);
-  if (state.status === 'success') return <FormAlert state={state} />;
   return (
     <div className="flex flex-col gap-2" data-testid="ai-draft">
       <Alert tone="warning">
@@ -43,17 +44,8 @@ export function AiDraftNotice({
         <p className="mt-1">{t(canReview ? 'textReviewer' : 'textManager')}</p>
         {kind === 'topic' && canReview ? <p className="mt-1">{t('topicPublishHint')}</p> : null}
       </Alert>
-      {canReview ? (
-        <form action={action}>
-          <input type="hidden" name="locale" value={locale} />
-          <input type="hidden" name="kind" value={kind} />
-          <input type="hidden" name="id" value={id} />
-          <input type="hidden" name="lang" value={lang} />
-          <FormAlert state={state} />
-          <SubmitButton size="sm" variant="secondary">
-            {t('confirm')}
-          </SubmitButton>
-        </form>
+      {canReview && withForm ? (
+        <ExpertReviewForm locale={locale} kind={kind} id={id} lang={lang} />
       ) : null}
     </div>
   );
@@ -100,6 +92,7 @@ export function LabBundlePanel({
           <input type="hidden" name="locale" value={locale} />
           <input type="hidden" name="labId" value={labId} />
           <p className="text-sm text-text-muted">{t('bundleReviewHint')}</p>
+          <ReviewCriteria requireAll />
           <FormAlert state={reviewState} />
           <SubmitButton size="sm" variant="secondary">
             {t('bundleReview', { count: pendingReview })}
@@ -151,6 +144,7 @@ export function TopicBundlePanel({
         <form action={review} className="flex flex-col gap-2">
           <input type="hidden" name="locale" value={locale} />
           <input type="hidden" name="topicId" value={topicId} />
+          <ReviewCriteria requireAll />
           <FormAlert state={reviewState} />
           <SubmitButton size="sm" variant="secondary">
             {t('bundleReview', { count: pendingReview })}

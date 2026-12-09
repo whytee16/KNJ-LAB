@@ -13,6 +13,8 @@ import { StatusBadge } from '@/features/studio/status-badge';
 import { checkStoredTemplate } from '@/features/studio/task-actions';
 import { TaskTemplateEditor, ValidationReportView } from '@/features/studio/task-editor';
 import { AiDraftNotice, AiReviewedNote } from '@/features/studio/ai-draft-notice';
+import { ExpertReviewPanel } from '@/features/studio/expert-review';
+import { latestReview } from '@/features/studio/review-queries';
 import { TaskStatusPanel } from '@/features/studio/task-status';
 import { pageLocale } from '@/features/shell/page-locale';
 import { getCurrentUser, requireStaff } from '@/server/authz';
@@ -35,12 +37,16 @@ export default async function EditTaskPage({ params }: PageProps<'/[locale]/stud
     topicId: tpl.topic_id,
     difficulty: tpl.difficulty,
     type: tpl.type,
+    source: tpl.source ?? '',
   };
   for (const row of tpl.task_template_texts) {
     const form = textsToForm(taskTextsSchema.parse(row.texts));
     for (const [k, v] of Object.entries(form)) initial[`${k}_${row.locale}`] = v;
   }
-  const report = await checkStoredTemplate(id);
+  const [report, review] = await Promise.all([
+    checkStoredTemplate(id),
+    latestReview('template', id),
+  ]);
   const locked = tpl.status !== 'draft' && !canReview;
 
   return (
@@ -65,10 +71,23 @@ export default async function EditTaskPage({ params }: PageProps<'/[locale]/stud
             </span>
           </div>
           {tpl.content_origin === 'ai_draft' ? (
-            <AiDraftNotice locale={locale} kind="template" id={id} canReview={canReview} />
+            <AiDraftNotice
+              locale={locale}
+              kind="template"
+              id={id}
+              canReview={canReview}
+              withForm={false}
+            />
           ) : tpl.content_origin === 'ai_reviewed' ? (
             <AiReviewedNote />
           ) : null}
+          <ExpertReviewPanel
+            locale={locale}
+            kind="template"
+            id={id}
+            canReview={canReview}
+            latest={review}
+          />
           <TaskStatusPanel
             locale={locale}
             templateId={id}

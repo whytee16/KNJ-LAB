@@ -3,6 +3,7 @@ import {
   formulaSchema,
   formulaTextSchema,
   newTopicSchema,
+  sourceSchema,
   topicDraftSchema,
   variablesToText,
 } from './index.ts';
@@ -99,5 +100,17 @@ describe('formula schemas', () => {
     expect(msg(formulaTextSchema.safeParse({ name: 'x', description: '', variables: 'I' }))).toBe(
       'validation.variableLine',
     );
+  });
+});
+
+describe('sourceSchema', () => {
+  it('trims the source and treats empty as not stated', () => {
+    expect(sourceSchema.parse('  Учебник, 7 класс ')).toBe('Учебник, 7 класс');
+    expect(sourceSchema.parse('')).toBeNull();
+    expect(sourceSchema.parse(undefined)).toBeNull();
+  });
+
+  it('enforces the database limit', () => {
+    expect(msg(sourceSchema.safeParse('и'.repeat(301)))).toBe('validation.tooLong');
   });
 });
