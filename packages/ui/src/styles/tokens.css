@@ -23,27 +23,10 @@
   color-scheme: light;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #14120f;
-    --surface: #1d1a16;
-    --surface-muted: #26221d;
-    --border: #3a342c;
-    --text: #f3eee6;
-    --text-muted: #b3aa9c;
-    --accent: #ff8a3d;
-    --accent-hover: #ffa366;
-    --accent-contrast: #14120f;
-    --success: #4cc47f;
-    --danger: #ff6b5c;
-    --warning: #f0b44c;
-    --info: #6aa8f0;
-    --subject-algebra: #8f8ff0;
-    --subject-geometry: #3cc2b1;
-    --subject-physics: #ff8a4c;
-    color-scheme: dark;
-  }
-}
+/*
+ * The site is always light (owner decision 09.12.2026): the dark palette is not applied, even when the
+ * device prefers a dark theme. Its values stay documented in DESIGN_SYSTEM.md for a possible later switch.
+ */
 
 /*
  * Lab workbench (docs/lab-design-system.md): the labs use the main warm palette (cream, terracotta
@@ -56,14 +39,6 @@
   --lab-wood: #b07a3f;
   /* Numbers, units and scene labels are set in a monospaced instrument face inside the labs. */
   --font-num: 'JetBrains Mono Variable', ui-monospace, 'SFMono-Regular', monospace;
-}
-
-@media (prefers-color-scheme: dark) {
-  .lab-theme {
-    --lab-grid: #3a332b;
-    --lab-metal: #8f887e;
-    --lab-wood: #8a5f33;
-  }
 }
 
 @theme inline {
