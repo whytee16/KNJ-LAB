@@ -11,6 +11,10 @@ const securityHeaders = [
   { key: 'Strict-Transport-Security', value: 'max-age=63072000; includeSubDomains' },
 ];
 
+// Public test stand / previews: keep them out of search engines (docs/stand.md).
+if (process.env.NOINDEX === 'true')
+  securityHeaders.push({ key: 'X-Robots-Tag', value: 'noindex, nofollow' });
+
 const config: NextConfig = {
   // Standalone output is for the production Docker image (stage 8); `next start` is used locally/CI.
   output: process.env.NEXT_OUTPUT === 'standalone' ? 'standalone' : undefined,
