@@ -11,8 +11,14 @@ export {
   Label3D,
   useTokens,
   useSceneTokens,
+  useSceneLook,
+  mix as mixColor,
+  type SceneLook,
   type SceneTokens,
+  type SceneCamera,
 } from './scene.tsx';
+export { RoundedBox3D, Outline3D, FatLine3D, useWoodTexture } from './parts.tsx';
+export { Dimension3D, AngleArc3D } from './measure.tsx';
 export { useViewMode } from './use-view-mode.ts';
 export { ViewToggle } from './view-toggle.tsx';
 export { pickQuality, degrade, hasWebGL, type RenderQuality, type DeviceHints } from './quality.ts';

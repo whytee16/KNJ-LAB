@@ -1,6 +1,12 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Browser, type BrowserContext, type Page } from '@playwright/test';
-import { createStaff, enrollTotp, resetDraftLabsAndImport, signIn } from './staff';
+import {
+  createStaff,
+  enrollTotp,
+  resetDraftLabsAndImport,
+  signIn,
+  tickReviewCriteria,
+} from './staff';
 
 // Ray optics (stage 5q.1): reflection, refraction with total internal reflection, thin lens.
 test.describe.configure({ mode: 'serial' });
@@ -51,9 +57,10 @@ test('the reviewer confirms and publishes the three optics labs with their quest
     await page.goto('/ru/studio/labs');
     await page.getByRole('link', { name: title, exact: true }).click();
     await page.getByLabel('Бесплатное демо').check();
-    await page.getByRole('button', { name: 'Сохранить' }).click();
+    await page.getByRole('button', { name: 'Сохранить', exact: true }).click();
     await expect(page.getByText('Сохранено.')).toBeVisible();
     // Lab texts + 4 questions.
+    await tickReviewCriteria(page.getByTestId('lab-bundle'));
     await page
       .getByTestId('lab-bundle')
       .getByRole('button', { name: /Проверено учителем: тексты и все вопросы \(5\)/ })

@@ -1,0 +1,36 @@
+name: 'Тестовый стенд: база данных'
+
+# Started by hand (Actions → this workflow → Run workflow). Prepares the Supabase Cloud project of the
+# public test stand: migrations, development legal drafts, learning drafts, test accounts.
+# Only fake data (ADR-0001: foreign hosting is allowed for previews without real personal data).
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: stand-db
+  cancel-in-progress: false
+
+jobs:
+  setup:
+    name: Prepare the stand database
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: node scripts/stand-setup.mjs
+        env:
+          # Public identifiers of the stand project (not secrets: the ref is part of the public URL).
+          STAND_PROJECT_REF: ozyskowctmrtkjpklrsf
+          STAND_DB_HOST: aws-0-eu-central-1.pooler.supabase.com
+          STAND_SUPABASE_URL: https://ozyskowctmrtkjpklrsf.supabase.co
+          STAND_DB_PASSWORD: ${{ secrets.STAND_DB_PASSWORD }}
+          STAND_SERVICE_ROLE_KEY: ${{ secrets.STAND_SERVICE_ROLE_KEY }}
+          STAND_PASSWORD: ${{ secrets.STAND_PASSWORD }}

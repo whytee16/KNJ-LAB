@@ -129,7 +129,7 @@ export function GameChart({
             <line key={`y${v}`} x1={M.l} x2={W - M.r} y1={py(v)} y2={py(v)} />
           ))}
         </g>
-        <g className="fill-text-muted text-xs">
+        <g className="font-num fill-text-muted text-xs">
           {xs.map((v) => (
             <text key={`xt${v}`} x={px(v)} y={H - M.b + 14} textAnchor="middle">
               {fmt(v)}

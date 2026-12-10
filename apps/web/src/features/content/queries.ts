@@ -118,6 +118,10 @@ export interface TopicPageData {
   /** True when a staff member previews a topic that has no published text yet. */
   draft: boolean;
   placement: { grade: number; quarter: number; section: string } | null;
+  /** Where the material comes from, as stated by the author (ADR-0016). */
+  source: string | null;
+  /** When a teacher passed this exact text; null — not checked. */
+  checkedAt: string | null;
 }
 
 /**
@@ -146,11 +150,18 @@ export async function getTopicPage(
     // Drafts are readable by staff only (RLS); public pages never ask for them.
     const { data: drafts } = await supabase
       .from('topic_drafts')
-      .select('locale, title, summary, objectives, theory, mistakes')
+      .select('locale, title, summary, objectives, theory, mistakes, source')
       .eq('topic_id', topic.id);
     const d = pickLocale(drafts ?? [], locale);
     if (d) {
-      content = { ...d, topic_id: topic.id, version: 0, published_at: null, published_by: null };
+      content = {
+        ...d,
+        topic_id: topic.id,
+        version: 0,
+        published_at: null,
+        published_by: null,
+        checked_at: null,
+      };
       draft = true;
     }
   }
@@ -169,6 +180,8 @@ export async function getTopicPage(
     version: content.version,
     publishedAt: content.published_at,
     draft,
+    source: content.source,
+    checkedAt: content.checked_at,
     placement: section
       ? {
           grade: section.grade,

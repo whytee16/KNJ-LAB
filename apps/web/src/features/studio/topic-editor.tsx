@@ -17,6 +17,7 @@ export interface DraftValues {
   theory: string;
   mistakes: string;
   isMachineTranslation: boolean;
+  source: string;
 }
 
 function TextArea({
@@ -119,6 +120,14 @@ export function TopicEditor({
         rows={4}
         defaultValue={v?.mistakes ?? initial.mistakes}
         error={m(state.fieldErrors?.mistakes)}
+      />
+      <TextField
+        name="source"
+        label={t('fields.source')}
+        hint={t('fields.sourceHint')}
+        maxLength={300}
+        defaultValue={v?.source ?? initial.source}
+        error={m(state.fieldErrors?.source)}
       />
       {lang !== 'ru' ? (
         <CheckboxField

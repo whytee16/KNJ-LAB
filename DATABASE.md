@@ -124,7 +124,17 @@ link_status:     pending | active | revoked
 
 ### Происхождение контента (этап 5b)
 
-Миграция `20261125090000_content_origin.sql`: поле `content_origin` (`human` / `ai_draft` / `ai_reviewed`) в `topic_drafts`, `lab_translations`, `task_templates`. Публикация `ai_draft` запрещена триггерами (`topic_contents`, `task_templates`, `labs`). Пометку снимает только `mark_content_reviewed(kind, id, locale)` (reviewer/admin с aal2, пишется в аудит); прямое изменение поля отклоняется. В той же миграции регистрируется лаборатория `projectile`; `20261126090000_inclined_plane_lab.sql` регистрирует `inclined-plane`, `20261127090000_pendulum_labs.sql` — `math-pendulum` и `spring-pendulum`, `20261128090000_circuit_lab.sql` — `circuit`, `20261129090000_mechanics_scenarios.sql` — сценарии `elevator-scales`, `lamp-two-ropes`, `block-pulley`, `atwood`.
+Миграция `20261125090000_content_origin.sql`: поле `content_origin` (`human` / `ai_draft` / `ai_reviewed`) в `topic_drafts`, `lab_translations`, `task_templates`. Публикация `ai_draft` запрещена триггерами (`topic_contents`, `task_templates`, `labs`). Пометку снимает только проверка учителем `review_content(...)` по трём критериям (reviewer/admin с aal2, пишется в аудит; до ADR-0016 — `mark_content_reviewed`); прямое изменение поля отклоняется. В той же миграции регистрируется лаборатория `projectile`; `20261126090000_inclined_plane_lab.sql` регистрирует `inclined-plane`, `20261127090000_pendulum_labs.sql` — `math-pendulum` и `spring-pendulum`, `20261128090000_circuit_lab.sql` — `circuit`, `20261129090000_mechanics_scenarios.sql` — сценарии `elevator-scales`, `lamp-two-ropes`, `block-pulley`, `atwood`.
+
+### Источник и экспертная проверка (ADR-0016)
+
+Миграция `20261208090000_content_review.sql`:
+
+- `source` (до 300 символов) в `topic_drafts`, `topic_contents`, `task_templates`; `topic_contents.checked_at` — дата проверки учителем именно этого текста (или `null`). Оба поля заполняет триггер при публикации темы.
+- `content_reviews`: `kind` (`topic` / `template` / `lab`), `target_id`, `locale`, `target_version` (хеш текста темы/лаборатории или версия шаблона), `correctness_ok`, `difficulty_ok`, `pedagogy_ok`, `passed` (вычисляется), `note` (обязательна, если критерий не выполнен), `reviewer_id`, `created_at`. RLS: читают сотрудники, пишет только `review_content(...)` (reviewer/admin с aal2, аудит `content.reviewed`).
+- Публикация версии, последняя проверка которой не пройдена, запрещена триггерами `topic_contents_review` и `task_templates_publish_review`.
+- `content_review_status(kind, id, locale)` — последняя проверка и признак `is_current`.
+- `mark_content_reviewed` удалена, её роль выполняет `review_content`.
 
 ## 8. Монетизация
 

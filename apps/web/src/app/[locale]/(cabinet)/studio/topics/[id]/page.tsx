@@ -4,6 +4,8 @@ import { getTranslations } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { TopicContent } from '@/features/content/topic-content';
 import { AiDraftNotice, AiReviewedNote, TopicBundlePanel } from '@/features/studio/ai-draft-notice';
+import { ExpertReviewPanel } from '@/features/studio/expert-review';
+import { latestReview } from '@/features/studio/review-queries';
 import { createUserClient } from '@/lib/supabase/server';
 import { StatusBadge } from '@/features/studio/status-badge';
 import { TopicEditor } from '@/features/studio/topic-editor';
@@ -44,6 +46,7 @@ export default async function TopicEditorPage({
     .select('status, content_origin')
     .eq('topic_id', id);
   const ruDraft = topic.topic_drafts.find((d) => d.locale === 'ru');
+  const review = draft ? await latestReview('topic', id, lang) : null;
   const ruPublished = topic.topic_contents.some((c) => c.locale === 'ru');
 
   return (
@@ -85,6 +88,7 @@ export default async function TopicEditorPage({
               theory: draft?.theory ?? '',
               mistakes: (draft?.mistakes ?? []).join('\n'),
               isMachineTranslation: draft?.is_machine_translation ?? false,
+              source: draft?.source ?? '',
             }}
           />
         </section>
@@ -100,6 +104,11 @@ export default async function TopicEditorPage({
                 ? t('publishedVersion', { version: published.version })
                 : t('notPublished')}
             </p>
+            {published ? (
+              <p className="text-sm text-text-muted">
+                {published.checked_at ? t('publishedChecked') : t('publishedUnchecked')}
+              </p>
+            ) : null}
             {draft?.content_origin === 'ai_draft' ? (
               <AiDraftNotice
                 locale={locale}
@@ -107,6 +116,7 @@ export default async function TopicEditorPage({
                 id={id}
                 lang={lang}
                 canReview={user ? REVIEW_ROLES.includes(user.role) : false}
+                withForm={false}
               />
             ) : draft?.content_origin === 'ai_reviewed' ? (
               <AiReviewedNote />
@@ -133,6 +143,16 @@ export default async function TopicEditorPage({
                   (templates ?? []).filter((x) => x.status !== 'published').length +
                   (ruDraft && (ruDraft.status !== 'approved' || !ruPublished) ? 1 : 0)
                 }
+              />
+            ) : null}
+            {draft ? (
+              <ExpertReviewPanel
+                locale={locale}
+                kind="topic"
+                id={id}
+                lang={lang}
+                canReview={canReview}
+                latest={review}
               />
             ) : null}
             <TopicWorkflow

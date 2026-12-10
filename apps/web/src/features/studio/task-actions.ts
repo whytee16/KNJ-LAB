@@ -21,11 +21,9 @@ import { redirect } from 'next/navigation';
 import { renderMarkdown } from '@/lib/content/markdown';
 import { createUserClient } from '@/lib/supabase/server';
 import { errorState, readFields, type FormState } from '@/features/forms/form-state';
+import { sourceSchema } from '@knj/content-schema';
 import { actingStaff, localeOf } from './guard';
-
-/** The database refuses to publish unchecked automatic drafts (see mark_content_reviewed). */
-const isAiDraftBlock = (e: { message?: string } | null) =>
-  Boolean(e?.message?.includes('automatically prepared'));
+import { publishBlockKey } from './publish-errors';
 
 const SPEC_FIELDS = [
   'type',
@@ -134,6 +132,12 @@ export async function saveTaskTemplate(
   const parsed = parseForm(form);
   if (parsed.error) return parsed.error;
   const { spec, texts } = parsed as Required<typeof parsed>;
+  const source = sourceSchema.safeParse(values.source ?? '');
+  if (!source.success)
+    return {
+      ...errorState('validation.fixErrors', values),
+      fieldErrors: { source: 'validation.tooLong' },
+    };
 
   const supabase = await createUserClient();
   // The form edits neither figures (ADR-0012) nor derived values: an edited template keeps them.
@@ -151,7 +155,14 @@ export async function saveTaskTemplate(
   if (!templateId) {
     const { data, error } = await supabase
       .from('task_templates')
-      .insert({ topic_id: topicId, type, difficulty, spec: spec as never, created_by: user.id })
+      .insert({
+        topic_id: topicId,
+        type,
+        difficulty,
+        spec: spec as never,
+        source: source.data,
+        created_by: user.id,
+      })
       .select('id')
       .single();
     if (error) return errorState('auth.errors.generic', values);
@@ -159,7 +170,7 @@ export async function saveTaskTemplate(
   } else {
     const { data, error } = await supabase
       .from('task_templates')
-      .update({ topic_id: topicId, difficulty, spec: spec as never })
+      .update({ topic_id: topicId, difficulty, spec: spec as never, source: source.data })
       .eq('id', templateId)
       .select('id');
     if (error) return errorState('auth.errors.generic', values);
@@ -224,9 +235,7 @@ export async function setTaskTemplateStatus(
     return errorState(
       error.code === '42501'
         ? 'auth.errors.forbidden'
-        : isAiDraftBlock(error)
-          ? 'studio.aiDraft.blocked'
-          : 'studio.errors.workflow',
+        : (publishBlockKey(error) ?? 'studio.errors.workflow'),
     );
   revalidatePath(`/[locale]/studio/tasks/${id}`, 'page');
   revalidatePath('/[locale]/studio/tasks', 'page');

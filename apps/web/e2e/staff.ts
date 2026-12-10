@@ -1,4 +1,4 @@
-import { expect, type Page } from '@playwright/test';
+import { expect, type Locator, type Page } from '@playwright/test';
 import { TOTP } from 'otpauth';
 import postgres from 'postgres';
 
@@ -239,4 +239,18 @@ export async function createDraftTopicWithTask(
   } finally {
     await sql.end();
   }
+}
+
+/** Ticks the three criteria of the teacher's check (ADR-0016) inside `scope`. */
+export async function tickReviewCriteria(scope: Locator) {
+  await scope.getByLabel(/^Правильность/).check();
+  await scope.getByLabel(/^Сложность/).check();
+  await scope.getByLabel(/^Педагогическая ценность/).check();
+}
+
+/** Teacher passes an automatically prepared text shown on the page (all three criteria met). */
+export async function passAiDraftReview(page: Page) {
+  const notice = page.getByTestId('ai-draft');
+  await tickReviewCriteria(notice);
+  await notice.getByRole('button', { name: 'Сохранить проверку' }).click();
 }

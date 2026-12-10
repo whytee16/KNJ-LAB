@@ -7,6 +7,8 @@ import {
   grantPass,
   resetDraftLabsAndImport,
   signIn,
+  passAiDraftReview,
+  tickReviewCriteria,
 } from './staff';
 
 // Mechanics constructor (ADR-0010): four scenarios on shared solvers and one generic view.
@@ -42,10 +44,10 @@ async function publish(title: string) {
   const page = reviewerPage;
   await page.goto('/ru/studio/labs');
   await page.getByRole('link', { name: title }).click();
-  await page.getByRole('button', { name: 'Проверено учителем', exact: true }).click();
+  await passAiDraftReview(page);
   await expect(page.getByTestId('ai-reviewed')).toBeVisible();
   await page.getByLabel('Бесплатное демо').check();
-  await page.getByRole('button', { name: 'Сохранить' }).click();
+  await page.getByRole('button', { name: 'Сохранить', exact: true }).click();
   await expect(page.getByText('Сохранено.')).toBeVisible();
   await page.getByRole('button', { name: 'Опубликовать' }).click();
   await expect(page.getByText('Опубликовано.')).toBeVisible();
@@ -85,9 +87,10 @@ test('bundle review: one click confirms the lab texts and all questions, the nex
     ),
   ).toBeVisible();
   await page.getByLabel('Бесплатное демо').check();
-  await page.getByRole('button', { name: 'Сохранить' }).click();
+  await page.getByRole('button', { name: 'Сохранить', exact: true }).click();
   await expect(page.getByText('Сохранено.')).toBeVisible();
   // Lab texts + 3 questions = 4 confirmations; 3 questions + the lab = 4 publications.
+  await tickReviewCriteria(page.getByTestId('lab-bundle'));
   await page
     .getByTestId('lab-bundle')
     .getByRole('button', { name: /Проверено учителем: тексты и все вопросы \(4\)/ })

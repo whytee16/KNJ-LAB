@@ -35,6 +35,14 @@ export const lineListSchema = z
       .max(TOPIC_LIMITS.listItems, 'validation.tooManyLines'),
   );
 
+/** Source of a material (ADR-0016): free text up to 300 characters; empty means not stated. */
+export const sourceSchema = z
+  .string()
+  .trim()
+  .max(300, 'validation.tooLong')
+  .optional()
+  .transform((v) => v || null);
+
 export const topicDraftSchema = z.object({
   title: z
     .string()
@@ -49,6 +57,8 @@ export const topicDraftSchema = z.object({
     .enum(['on', ''])
     .optional()
     .transform((v) => v === 'on'),
+  /** Where the material comes from (author, textbook, own material); shown to students. */
+  source: sourceSchema,
 });
 
 export type TopicDraftInput = z.input<typeof topicDraftSchema>;

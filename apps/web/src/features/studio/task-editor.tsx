@@ -152,6 +152,17 @@ export function TaskTemplateEditor({
         />
       </fieldset>
 
+      <fieldset disabled={locked}>
+        <TextField
+          name="source"
+          label={t('source')}
+          hint={t('sourceHint')}
+          maxLength={300}
+          defaultValue={v.source ?? ''}
+          error={err('source')}
+        />
+      </fieldset>
+
       <fieldset
         className="flex flex-col gap-4 rounded-md border border-border p-4"
         disabled={locked}

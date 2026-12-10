@@ -29,10 +29,9 @@ export async function generateMetadata({ params }: LayoutProps<'/[locale]'>): Pr
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#faf6ef' },
-    { media: '(prefers-color-scheme: dark)', color: '#14120f' },
-  ],
+  // Always light (owner decision 09.12.2026), see DESIGN_SYSTEM.md §1.
+  themeColor: '#faf6ef',
+  colorScheme: 'light',
 };
 
 export default async function LocaleLayout({ children, params }: LayoutProps<'/[locale]'>) {
