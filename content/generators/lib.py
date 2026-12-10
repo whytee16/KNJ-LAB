@@ -497,3 +497,11 @@ def rect_sum(h, a, b, k=0.6):
     pts = [p + (True,) for p in [('O', 0, 0), ('P', c, 0), ('Q', 5, 0), ('R', 5, 2.5), ('T', c, 2.5), ('U', 0, 2.5)]]
     return cons(pts, segments=[{"from": 'P', "to": 'O', "label": a}, {"from": 'Q', "to": 'P', "label": b}, {"from": 'Q', "to": 'R'},
                                {"from": 'R', "to": 'U'}, {"from": 'O', "to": 'U', "label": h}, {"from": 'P', "to": 'T', "dash": True}])
+
+
+def nl_plain(lo, hi, pts, ivs, axis='x'):
+    """A number line without a scale (no numbers, ticks only at the ends): the points from the statement
+    [(x, label, open)] and the given intervals [(from, to, row)], so integer counts can't be read off."""
+    return nline(lo, hi, numbers=False, step=f'({hi}) - ({lo})', axis=axis,
+                 points=[{"x": x, "label": l, "open": o} for x, l, o in pts],
+                 intervals=[{"from": a, "to": b, "row": r} for a, b, r in ivs])

@@ -129,7 +129,34 @@
       ],
       "constraints": [],
       "answer": "b - a - 1",
-      "tolerance": {}
+      "tolerance": {},
+      "figure": {
+        "kind": "numberline",
+        "from": "a - 2",
+        "to": "b + 2",
+        "numbers": false,
+        "step": "(b + 2) - (a - 2)",
+        "axis": "x",
+        "points": [
+          {
+            "x": "a",
+            "label": "{{a}}",
+            "open": true
+          },
+          {
+            "x": "b",
+            "label": "{{b}}",
+            "open": true
+          }
+        ],
+        "intervals": [
+          {
+            "from": "a",
+            "to": "b",
+            "row": 0
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -440,7 +467,39 @@
       ],
       "constraints": [],
       "answer": "b - a",
-      "tolerance": {}
+      "tolerance": {},
+      "figure": {
+        "kind": "numberline",
+        "from": "a - 2",
+        "to": "b + 2",
+        "numbers": false,
+        "step": "(b + 2) - (a - 2)",
+        "axis": "x",
+        "points": [
+          {
+            "x": "a",
+            "label": "{{a}}",
+            "open": true
+          },
+          {
+            "x": "b",
+            "label": "{{b}}",
+            "open": false
+          }
+        ],
+        "intervals": [
+          {
+            "from": "a",
+            "to": "inf",
+            "row": 0
+          },
+          {
+            "from": "-inf",
+            "to": "b",
+            "row": 1
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -1106,7 +1165,39 @@
       ],
       "constraints": [],
       "answer": "0",
-      "tolerance": {}
+      "tolerance": {},
+      "figure": {
+        "kind": "numberline",
+        "from": "-a - 2",
+        "to": "a + 2",
+        "numbers": false,
+        "step": "(a + 2) - (-a - 2)",
+        "axis": "x",
+        "points": [
+          {
+            "x": "-a",
+            "label": "−{{a}}",
+            "open": true
+          },
+          {
+            "x": "a",
+            "label": "{{a}}",
+            "open": true
+          }
+        ],
+        "intervals": [
+          {
+            "from": "-a",
+            "to": "inf",
+            "row": 0
+          },
+          {
+            "from": "-inf",
+            "to": "a",
+            "row": 1
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {

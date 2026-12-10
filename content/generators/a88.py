@@ -81,6 +81,11 @@ T += [
  num(H, 'Сумма целых решений неравенства $x^2 - {{p}}x + {{q}} \\le 0$.', '(r + s) * (s - r + 1) / 2', '', 'Арифметическая прогрессия от ${{r}}$ до $s$.', Z, derived=ZD),
  formula(H, 'Запишите выражение, положительное ровно при $x < 1$ и $x > 3$ (квадратный трёхчлен со старшим коэффициентом 1).', '(x - 1) * (x - 3)', ['x'], 'Корни 1 и 3, ветви вверх.', rng=(1, 9)),
 ]
+# R3-alg: the points from the statement on a line without a scale (method of intervals; signs and the answer are not drawn)
+figs(T, {
+ 34: nl_plain('a - 2', 'b + 2', [('a', '{{a}}', True), ('b', '{{b}}', True)], []),
+ 46: nl_plain('a - 2', 'b + 2', [('a', '{{a}}', False), ('c', '{{c}}', True), ('b', '{{b}}', False)], []),
+})
 topic = {"slug": "quadratic-inequalities", "subject": "algebra", "locale": "ru",
  "title": "Квадратные неравенства",
  "summary": "Решение неравенств $ax^2 + bx + c > 0$ методом параболы, метод интервалов, неравенства с параметром и задачи.",

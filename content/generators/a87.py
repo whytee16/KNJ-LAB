@@ -70,6 +70,12 @@ T += [
  num(H, 'При каком наибольшем целом $a$ система $\\begin{cases} x \\ge a \\\\ x \\le {{b}} \\end{cases}$ имеет решения?', 'b', '', 'Нужно $a \\le {{b}}$.', [C('b', [3, -2, 7])]),
  formula(H, 'Запишите выражение для середины отрезка решений неравенства $|x - a| \\le b$ (буквы a, b).', 'a', ['a', 'b'], 'Решение $[a - b;\\ a + b]$.', rng=(1, 9)),
 ]
+# R3-alg: the given conditions on a number line without a scale (the answer is a count or an end, not readable)
+figs(T, {
+ 4: nl_plain('a - 2', 'b + 2', [('a', '{{a}}', True), ('b', '{{b}}', True)], [('a', 'b', 0)]),
+ 17: nl_plain('a - 2', 'b + 2', [('a', '{{a}}', True), ('b', '{{b}}', False)], [('a', 'inf', 0), ('-inf', 'b', 1)]),
+ 43: nl_plain('-a - 2', 'a + 2', [('-a', '−{{a}}', True), ('a', '{{a}}', True)], [('-a', 'inf', 0), ('-inf', 'a', 1)]),
+})
 topic = {"slug": "linear-inequalities", "subject": "algebra", "locale": "ru",
  "title": "Линейные неравенства и их системы",
  "summary": "Числовые промежутки, свойства неравенств, линейные неравенства, системы и двойные неравенства, неравенства с модулем.",

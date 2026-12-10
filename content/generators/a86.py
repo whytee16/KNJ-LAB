@@ -80,6 +80,12 @@ T += [
  num(H, 'Представьте $y = \\dfrac{x + {{c}}}{x}$ в виде $1 + \\dfrac{k}{x}$. Найдите $k$.', 'c', '', 'Делим почленно.', [C('c', [2, 3, -4, 5])]),
  formula(H, 'Представьте $\\dfrac{2x + 3}{x}$ в виде суммы (одной формулой от $x$).', '2 + 3 / x', ['x'], 'Делим почленно.', rng=(1, 9)),
 ]
+# R3-alg: a rectangle with the sides from the statement
+REC = lambda w, l: cons([p + (True,) for p in [('A', 0, 0), ('B', 5, 0), ('C', 5, 3), ('D', 0, 3)]],
+                        segments=[{"from": 'B', "to": 'A', "label": l}, {"from": 'B', "to": 'C'}, {"from": 'C', "to": 'D'}, {"from": 'A', "to": 'D', "label": w}])
+figs(T, {
+ 18: REC('{{a}} см', '?'),
+})
 topic = {"slug": "inverse-proportion", "subject": "algebra", "locale": "ru",
  "title": "Функция y = k/x и её график",
  "summary": "Обратная пропорциональность, гипербола, асимптоты, свойства функции, задачи на обратную пропорциональность.",

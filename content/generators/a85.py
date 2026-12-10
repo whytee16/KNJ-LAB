@@ -82,6 +82,12 @@ T += [
  num(H, 'Найдите наименьшее значение $y = (x - {{a}})(x - {{b}})$.', '-(b - a)^2 / 4', '', 'Вершина посередине между нулями.', [C('a', [-1, 1, 2]), C('b', [3, 5, 7])], decimals=2),
  formula(H, 'Запишите формулу параболы с вершиной $(1;\\ -2)$, проходящей через $(0;\\ 0)$ (в виде $a(x - 1)^2 - 2$).', '2 * (x - 1)^2 - 2', ['x'], '$a - 2 = 0$, $a = 2$.', rng=(1, 9)),
 ]
+# R3-alg: the parabola and the triangle on its zeros and vertex (the area is asked, not drawn as a number)
+import lib
+figs(T, {
+ 45: lib.graph(['r - 1', 's + 1'], ['-(s - r)^2 / 4 - 1', 3], functions=[('(x - r) * (x - s)', None)],
+               lines=[([['r', 0], ['s', 0], ['(r + s) / 2', '-(s - r)^2 / 4'], ['r', 0]], None)], ax='x', ay='y'),
+})
 topic = {"slug": "quadratic-function", "subject": "algebra", "locale": "ru",
  "title": "Квадратичная функция и её график",
  "summary": "Функция $y = ax^2 + bx + c$: парабола, вершина, ось симметрии, нули, наибольшее и наименьшее значение, сдвиги графиков.",

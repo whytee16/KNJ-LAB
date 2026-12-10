@@ -1253,7 +1253,32 @@
         }
       ],
       "answer": "(s - r) * abs(q - p^2 / 4) / 2",
-      "tolerance": {}
+      "tolerance": {},
+      "figure": {
+        "kind": "plot",
+        "x": ["r - 1", "s + 1"],
+        "y": ["-(s - r)^2 / 4 - 1", 3],
+        "axes": {
+          "x": "x",
+          "y": "y"
+        },
+        "lines": [
+          {
+            "points": [
+              ["r", 0],
+              ["s", 0],
+              ["(r + s) / 2", "-(s - r)^2 / 4"],
+              ["r", 0]
+            ]
+          }
+        ],
+        "functions": [
+          {
+            "expr": "(x - r) * (x - s)"
+          }
+        ],
+        "points": []
+      }
     },
     "texts": {
       "ru": {
