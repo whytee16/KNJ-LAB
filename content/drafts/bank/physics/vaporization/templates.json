@@ -391,7 +391,27 @@
       "answer": "4.2 * m * (100 - t) + 2300 * m",
       "tolerance": {},
       "decimals": 0,
-      "unit": "кДж"
+      "unit": "кДж",
+      "figure": {
+        "kind": "plot",
+        "x": [0, 8],
+        "y": [0, 120],
+        "axes": {
+          "x": "τ",
+          "y": "t, °C"
+        },
+        "lines": [
+          {
+            "points": [
+              [0, "t"],
+              [3, 100],
+              [7, 100]
+            ]
+          }
+        ],
+        "functions": [],
+        "points": []
+      }
     },
     "texts": {
       "ru": {
@@ -422,7 +442,27 @@
       "answer": "2300 * m + 4.2 * m * (100 - t)",
       "tolerance": {},
       "decimals": 0,
-      "unit": "кДж"
+      "unit": "кДж",
+      "figure": {
+        "kind": "plot",
+        "x": [0, 8],
+        "y": [0, 120],
+        "axes": {
+          "x": "τ",
+          "y": "t, °C"
+        },
+        "lines": [
+          {
+            "points": [
+              [0, 100],
+              [4, 100],
+              [7, "t"]
+            ]
+          }
+        ],
+        "functions": [],
+        "points": []
+      }
     },
     "texts": {
       "ru": {
@@ -756,7 +796,42 @@
       "answer": "4.2 * mw * (th - t1) / (2300 + 4.2 * (100 - th))",
       "tolerance": {},
       "decimals": 3,
-      "unit": "кг"
+      "unit": "кг",
+      "figure": {
+        "kind": "numberline",
+        "from": "(t1) - 0.12 * ((100) - (t1))",
+        "to": "(100) + 0.12 * ((100) - (t1))",
+        "axis": "t, °C",
+        "numbers": false,
+        "points": [
+          {
+            "x": "t1",
+            "label": "вода {{t1}} °C"
+          },
+          {
+            "x": 100,
+            "label": "пар 100 °C"
+          },
+          {
+            "x": "((t1) + (100)) / 2",
+            "label": "{{th}} °C"
+          }
+        ],
+        "arrows": [
+          {
+            "from": "t1",
+            "to": "((t1) + (100)) / 2",
+            "label": "{{mw}} кг",
+            "row": 0
+          },
+          {
+            "from": 100,
+            "to": "((t1) + (100)) / 2",
+            "label": "m = ?",
+            "row": 1
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -847,7 +922,42 @@
       "answer": "(4.2 * mw * t1 + mp * (2300 + 4.2 * 100)) / (4.2 * (mw + mp))",
       "tolerance": {},
       "decimals": 1,
-      "unit": "°C"
+      "unit": "°C",
+      "figure": {
+        "kind": "numberline",
+        "from": "(t1) - 0.12 * ((100) - (t1))",
+        "to": "(100) + 0.12 * ((100) - (t1))",
+        "axis": "t, °C",
+        "numbers": false,
+        "points": [
+          {
+            "x": "t1",
+            "label": "вода {{t1}} °C"
+          },
+          {
+            "x": 100,
+            "label": "пар 100 °C"
+          },
+          {
+            "x": "((t1) + (100)) / 2",
+            "label": "θ = ?"
+          }
+        ],
+        "arrows": [
+          {
+            "from": "t1",
+            "to": "((t1) + (100)) / 2",
+            "label": "{{mw}} кг",
+            "row": 0
+          },
+          {
+            "from": 100,
+            "to": "((t1) + (100)) / 2",
+            "label": "{{mp}} кг",
+            "row": 1
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -897,7 +1007,28 @@
       "answer": "m * (340 + 420 + 2300)",
       "tolerance": {},
       "decimals": 0,
-      "unit": "кДж"
+      "unit": "кДж",
+      "figure": {
+        "kind": "plot",
+        "x": [0, 9],
+        "y": [-10, 120],
+        "axes": {
+          "x": "τ",
+          "y": "t, °C"
+        },
+        "lines": [
+          {
+            "points": [
+              [0, 0],
+              [2, 0],
+              [4, 100],
+              [8, 100]
+            ]
+          }
+        ],
+        "functions": [],
+        "points": []
+      }
     },
     "texts": {
       "ru": {
@@ -1203,7 +1334,42 @@
       "answer": "(mp * (2300 + 420) - mi * 340) / (4.2 * (mi + mp))",
       "tolerance": {},
       "decimals": 1,
-      "unit": "°C"
+      "unit": "°C",
+      "figure": {
+        "kind": "numberline",
+        "from": "(0) - 0.12 * ((100) - (0))",
+        "to": "(100) + 0.12 * ((100) - (0))",
+        "axis": "t, °C",
+        "numbers": false,
+        "points": [
+          {
+            "x": 0,
+            "label": "лёд 0 °C"
+          },
+          {
+            "x": 100,
+            "label": "пар 100 °C"
+          },
+          {
+            "x": "((0) + (100)) / 2",
+            "label": "θ = ?"
+          }
+        ],
+        "arrows": [
+          {
+            "from": 0,
+            "to": "((0) + (100)) / 2",
+            "label": "{{mi}} кг",
+            "row": 0
+          },
+          {
+            "from": 100,
+            "to": "((0) + (100)) / 2",
+            "label": "{{mp}} кг",
+            "row": 1
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {

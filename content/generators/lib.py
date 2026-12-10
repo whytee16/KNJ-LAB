@@ -382,3 +382,19 @@ def steps(pts, x, y, ax='t, с', ay='v, м/с'):
 def incl(ang, f='F', g='mg', extra=()):
     """Block on an incline at angle `ang` (degrees, may be an expression), pulled up along it."""
     return frc([(ang, 1, f), (-90, 1.2, g)] + list(extra), surface='incline', incline=ang)
+
+
+def mix(tc, th, tm, lc, lh, lm, ac=None, ah=None):
+    """Heat balance on a temperature line: cold tc and hot th come to the common temperature.
+    The line is schematic (no numbers): the common point sits halfway, so its place gives no
+    answer away and the labels never collide; `tm` is kept for the call sites' readability."""
+    tm = f'(({tc}) + ({th})) / 2'
+    sp = f'(({th}) - ({tc}))'
+    return road(f'({tc}) - 0.12 * {sp}', f'({th}) + 0.12 * {sp}', [(tc, lc), (th, lh), (tm, lm)],
+                [(tc, tm, ac, 0), (th, tm, ah, 1)], axis='t, °C', numbers=False)
+
+
+def tchange(t1, t2, l1, l2, lab=None):
+    """Temperature change t1 -> t2 on a temperature line."""
+    sp = f'abs(({t2}) - ({t1}))'
+    return road(f'min({t1}, {t2}) - 0.15 * {sp}', f'max({t1}, {t2}) + 0.15 * {sp}', [(t1, l1), (t2, l2)], [(t1, t2, lab)], axis='t, °C', numbers=False)

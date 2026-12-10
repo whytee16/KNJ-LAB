@@ -290,7 +290,32 @@
       "constraints": [],
       "answer": "t2 - t1",
       "tolerance": {},
-      "unit": "К"
+      "unit": "К",
+      "figure": {
+        "kind": "numberline",
+        "from": "min(t1, t2) - 0.15 * abs((t2) - (t1))",
+        "to": "max(t1, t2) + 0.15 * abs((t2) - (t1))",
+        "axis": "t, °C",
+        "numbers": false,
+        "points": [
+          {
+            "x": "t1",
+            "label": "{{t1}} °C"
+          },
+          {
+            "x": "t2",
+            "label": "{{t2}} °C"
+          }
+        ],
+        "arrows": [
+          {
+            "from": "t1",
+            "to": "t2",
+            "label": "Δt = ?",
+            "row": 0
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -675,7 +700,32 @@
       "constraints": [],
       "answer": "t1 - t2",
       "tolerance": {},
-      "unit": "К"
+      "unit": "К",
+      "figure": {
+        "kind": "numberline",
+        "from": "min(t1, t2) - 0.15 * abs((t2) - (t1))",
+        "to": "max(t1, t2) + 0.15 * abs((t2) - (t1))",
+        "axis": "t, °C",
+        "numbers": false,
+        "points": [
+          {
+            "x": "t1",
+            "label": "{{t1}} °C"
+          },
+          {
+            "x": "t2",
+            "label": "{{t2}} °C"
+          }
+        ],
+        "arrows": [
+          {
+            "from": "t1",
+            "to": "t2",
+            "label": "Δt = ?",
+            "row": 0
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
