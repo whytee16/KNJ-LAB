@@ -74,6 +74,16 @@ T += [
  order(H, 'Расположите по возрастанию ЭДС в катушке из 100 витков при изменении потока на 10 мВб за:', ['1 с', '0,5 с', '0,1 с', '0,01 с'], '1; 2; 10; 100 В.'),
  formula(H, 'Проводник длиной 1 м скользит со скоростью $v$ в поле $b$, сопротивление цепи $r$. Запишите силу индукционного тока.', 'b * v / r', ['b', 'v', 'r'], '$I = \\dfrac{Blv}{R}$ при $l = 1$ м.', rng=(1, 9)),
 ]
+# R3-phys: a conductor moving in B (into the page): v to the right, so the induced current goes up
+MOV = lambda: field(w=8, h=5, uniform={"type": 'B_in', "label": 'B = {{b}} Тл'}, conductors=[{"from": [3, 1], "to": [3, 4]}],
+                    vectors=[{"at": [3, 2.5], "angle": 0, "size": 2, "kind": 'v', "label": 'v = {{v}} м/с'}])
+figs(T, {
+ 30: MOV(),
+ 45: MOV(),
+ 46: MOV(),
+ 31: graph([0, 't * 1.2'], [0, 'max(f1, f2) * 1.25'], lines=[([[0, 'f1'], ['t', 'f2']], None)], ax='t, мс', ay='Φ, мВб'),
+ 44: graph([0, 't * 1.2'], [0, 'b * 1.25'], lines=[([[0, 0], ['t', 'b']], None)], ax='t, с', ay='B, Тл'),
+})
 topic = {"slug": "electromagnetic-induction", "subject": "physics", "locale": "ru",
  "title": "Электромагнитная индукция",
  "summary": "Опыты Фарадея, магнитный поток, ЭДС индукции, правило Ленца, генератор, переменный ток, трансформатор, передача энергии.",

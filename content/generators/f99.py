@@ -80,4 +80,17 @@ T += [
  multi(H, 'Выберите верные утверждения о графике $x(t) = A\\sin\\omega t$.', ['Это гармоническое колебание', 'В момент $t = 0$ тело в положении равновесия', 'Скорость максимальна при $x = 0$', 'Ускорение максимально при $x = 0$', 'Период равен $\\omega$'], [0, 1, 2], 'Анализ графика.'),
  formula(H, 'Две пружины жёсткостью $a$ и $b$ соединены последовательно, груз $m$. Запишите период.', '2 * pi * sqrt(m * (a + b) / (a * b))', ['m', 'a', 'b'], 'Последовательное соединение пружин.', rng=(1, 9)),
 ]
+# R3-phys: a mathematical pendulum (construction): point of suspension, thread, small deflection
+import math
+def PEN(thread, deg=20):
+    bx, by = round(4 * math.sin(math.radians(deg)), 2), round(4 - 4 * math.cos(math.radians(deg)), 2)
+    return cons([('O', 0, 4), ('A', 0, 0), ('B', bx, by)], segments=[{"from": 'O', "to": 'A', "dash": True}, {"from": 'O', "to": 'B', "label": thread}])
+figs(T, {
+ 15: PEN('l = {{l}} м'),
+ 19: PEN('l = ?'),
+ 27: PEN('l = {{l}} м'),
+ 42: PEN('l = {{l}} м'),
+ 49: PEN('l = {{l}} м'),
+ 55: PEN('l = {{l}} м'),
+})
 write('physics', 'pendulums-bank', T, bank_topic='pendulums')

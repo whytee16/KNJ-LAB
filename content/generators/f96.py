@@ -77,6 +77,20 @@ T += [
  num(H, 'На каком расстоянии от центра Земли (в радиусах Земли) находится Луна, если её период 27,3 сут, а период спутника у поверхности 84 мин?', '(27.3 * 24 * 60 / 84)^(2/3)', 'R', 'Третий закон Кеплера: $\\dfrac{r_Л}{R} = \\left(\\dfrac{T_Л}{T_с}\\right)^{2/3}$.', decimals=0),
  formula(H, 'Запишите период спутника, обращающегося у поверхности планеты радиусом $r$ с ускорением свободного падения $g$.', '2 * pi * sqrt(r / g)', ['r', 'g'], '$T = \\dfrac{2\\pi R}{v} = 2\\pi\\sqrt{R/g}$.', rng=(1, 9)),
 ]
+# R3-phys: a planet and a circular orbit (construction): radius R, height h above the surface
+def ORB(rl, hl, vl=None):
+    pts = [('O', 0, 0), ('Q', 0, 2, True), ('P', 2, 0, True), ('S', 3.8, 0)]
+    kw = {}
+    if vl:
+        pts.append(('T', 3.8, 2.2, True)); kw['rays'] = [{"from": 'S', "through": 'T', "label": vl}]
+    return cons(pts, circles=[{"at": 'O', "r": 2}, {"at": 'O', "r": 3.8}],
+                segments=[{"from": 'O', "to": 'Q', "label": rl}, {"from": 'P', "to": 'S', "label": hl}], **kw)
+figs(T, {
+ 17: ORB('R', 'h = ?'),
+ 26: ORB('R = 6400 км', 'h = {{h}} км'),
+ 30: ORB('R = 6400 км', 'h = {{h}} км', 'v = ?'),
+ 46: ORB('R = {{r}} км', 'h = {{h}} км'),
+})
 topic = {"slug": "gravitation", "subject": "physics", "locale": "ru",
  "title": "Закон всемирного тяготения. Искусственные спутники",
  "summary": "Закон всемирного тяготения, ускорение свободного падения на планетах и высоте, первая космическая скорость, невесомость.",

@@ -389,7 +389,52 @@
       "constraints": [],
       "answer": "sqrt(k) - 1",
       "tolerance": {},
-      "unit": "R"
+      "unit": "R",
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "O",
+            "at": [0, 0]
+          },
+          {
+            "name": "Q",
+            "at": [0, 2],
+            "hidden": true
+          },
+          {
+            "name": "P",
+            "at": [2, 0],
+            "hidden": true
+          },
+          {
+            "name": "S",
+            "at": [3.8, 0]
+          }
+        ],
+        "circles": [
+          {
+            "at": "O",
+            "r": 2
+          },
+          {
+            "at": "O",
+            "r": 3.8
+          }
+        ],
+        "segments": [
+          {
+            "from": "O",
+            "to": "Q",
+            "label": "R"
+          },
+          {
+            "from": "P",
+            "to": "S",
+            "label": "h = ?"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -594,7 +639,52 @@
       "answer": "((6400 + h) / 6400)^2",
       "tolerance": {},
       "decimals": 2,
-      "unit": "раз"
+      "unit": "раз",
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "O",
+            "at": [0, 0]
+          },
+          {
+            "name": "Q",
+            "at": [0, 2],
+            "hidden": true
+          },
+          {
+            "name": "P",
+            "at": [2, 0],
+            "hidden": true
+          },
+          {
+            "name": "S",
+            "at": [3.8, 0]
+          }
+        ],
+        "circles": [
+          {
+            "at": "O",
+            "r": 2
+          },
+          {
+            "at": "O",
+            "r": 3.8
+          }
+        ],
+        "segments": [
+          {
+            "from": "O",
+            "to": "Q",
+            "label": "R = 6400 км"
+          },
+          {
+            "from": "P",
+            "to": "S",
+            "label": "h = {{h}} км"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -681,7 +771,64 @@
       "answer": "sqrt(10 * 6400000^2 / (6400000 + h * 1000)) / 1000",
       "tolerance": {},
       "decimals": 2,
-      "unit": "км/с"
+      "unit": "км/с",
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "O",
+            "at": [0, 0]
+          },
+          {
+            "name": "Q",
+            "at": [0, 2],
+            "hidden": true
+          },
+          {
+            "name": "P",
+            "at": [2, 0],
+            "hidden": true
+          },
+          {
+            "name": "S",
+            "at": [3.8, 0]
+          },
+          {
+            "name": "T",
+            "at": [3.8, 2.2],
+            "hidden": true
+          }
+        ],
+        "circles": [
+          {
+            "at": "O",
+            "r": 2
+          },
+          {
+            "at": "O",
+            "r": 3.8
+          }
+        ],
+        "segments": [
+          {
+            "from": "O",
+            "to": "Q",
+            "label": "R = 6400 км"
+          },
+          {
+            "from": "P",
+            "to": "S",
+            "label": "h = {{h}} км"
+          }
+        ],
+        "rays": [
+          {
+            "from": "S",
+            "through": "T",
+            "label": "v = ?"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -1055,7 +1202,52 @@
       "answer": "4 * 3.14^2 * ((r + h) * 1000)^3 / (6.67e-11 * (t * 60)^2) / 1e23",
       "tolerance": {},
       "decimals": 1,
-      "unit": "·10²³ кг"
+      "unit": "·10²³ кг",
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "O",
+            "at": [0, 0]
+          },
+          {
+            "name": "Q",
+            "at": [0, 2],
+            "hidden": true
+          },
+          {
+            "name": "P",
+            "at": [2, 0],
+            "hidden": true
+          },
+          {
+            "name": "S",
+            "at": [3.8, 0]
+          }
+        ],
+        "circles": [
+          {
+            "at": "O",
+            "r": 2
+          },
+          {
+            "at": "O",
+            "r": 3.8
+          }
+        ],
+        "segments": [
+          {
+            "from": "O",
+            "to": "Q",
+            "label": "R = {{r}} км"
+          },
+          {
+            "from": "P",
+            "to": "S",
+            "label": "h = {{h}} км"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {

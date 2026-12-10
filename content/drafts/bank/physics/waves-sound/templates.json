@@ -19,7 +19,23 @@
       "constraints": [],
       "answer": "l * n",
       "tolerance": {},
-      "unit": "м/с"
+      "unit": "м/с",
+      "figure": {
+        "kind": "plot",
+        "x": [0, "l * 2.5"],
+        "y": [-1.6, 1.6],
+        "axes": {
+          "x": "x, м",
+          "y": "y"
+        },
+        "lines": [],
+        "functions": [
+          {
+            "expr": "sin(2 * pi * x / l)"
+          }
+        ],
+        "points": []
+      }
     },
     "texts": {
       "ru": {
@@ -284,7 +300,36 @@
       "constraints": [],
       "answer": "340 * t / 2",
       "tolerance": {},
-      "unit": "м"
+      "unit": "м",
+      "figure": {
+        "kind": "numberline",
+        "from": -0.15,
+        "to": 1.15,
+        "numbers": false,
+        "points": [
+          {
+            "x": 0,
+            "label": "человек"
+          },
+          {
+            "x": 1,
+            "label": "скала"
+          }
+        ],
+        "arrows": [
+          {
+            "from": 0,
+            "to": 1,
+            "label": "s = ?",
+            "row": 0
+          },
+          {
+            "from": 1,
+            "to": 0,
+            "row": 1
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -345,7 +390,31 @@
       "answer": "s * 1000 / 340",
       "tolerance": {},
       "decimals": 1,
-      "unit": "с"
+      "unit": "с",
+      "figure": {
+        "kind": "numberline",
+        "from": -0.15,
+        "to": 1.15,
+        "numbers": false,
+        "points": [
+          {
+            "x": 0,
+            "label": "молния"
+          },
+          {
+            "x": 1,
+            "label": "наблюдатель"
+          }
+        ],
+        "arrows": [
+          {
+            "from": 0,
+            "to": 1,
+            "label": "{{s}} км",
+            "row": 0
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -530,7 +599,31 @@
       "constraints": [],
       "answer": "340 * t",
       "tolerance": {},
-      "unit": "м"
+      "unit": "м",
+      "figure": {
+        "kind": "numberline",
+        "from": -0.15,
+        "to": 1.15,
+        "numbers": false,
+        "points": [
+          {
+            "x": 0,
+            "label": "выстрел"
+          },
+          {
+            "x": 1,
+            "label": "человек"
+          }
+        ],
+        "arrows": [
+          {
+            "from": 0,
+            "to": 1,
+            "label": "s = ?",
+            "row": 0
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -804,7 +897,41 @@
       "constraints": [],
       "answer": "340 * (t1 + t2) / 2",
       "tolerance": {},
-      "unit": "м"
+      "unit": "м",
+      "figure": {
+        "kind": "numberline",
+        "from": -0.15,
+        "to": 1.15,
+        "numbers": false,
+        "points": [
+          {
+            "x": 0,
+            "label": "скала"
+          },
+          {
+            "x": 0.35,
+            "label": "охотник"
+          },
+          {
+            "x": 1,
+            "label": "скала"
+          }
+        ],
+        "arrows": [
+          {
+            "from": 0.35,
+            "to": 0,
+            "label": "{{t1}} с",
+            "row": 0
+          },
+          {
+            "from": 0.35,
+            "to": 1,
+            "label": "{{t2}} с",
+            "row": 1
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
