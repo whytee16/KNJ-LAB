@@ -472,7 +472,37 @@
       "answer": "d / (v1 + v2)",
       "tolerance": {},
       "decimals": 2,
-      "unit": "ч"
+      "unit": "ч",
+      "figure": {
+        "kind": "numberline",
+        "from": 0,
+        "to": "d",
+        "numbers": false,
+        "points": [
+          {
+            "x": 0,
+            "label": "0"
+          },
+          {
+            "x": "d",
+            "label": "{{d}} км"
+          }
+        ],
+        "arrows": [
+          {
+            "from": 0,
+            "to": "d * 0.3",
+            "label": "v₁ = {{v1}} км/ч",
+            "row": 0
+          },
+          {
+            "from": "d",
+            "to": "d * 0.7",
+            "label": "v₂ = {{v2}} км/ч",
+            "row": 0
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -514,7 +544,37 @@
       "answer": "d / (v1 - v2)",
       "tolerance": {},
       "decimals": 2,
-      "unit": "ч"
+      "unit": "ч",
+      "figure": {
+        "kind": "numberline",
+        "from": 0,
+        "to": "d * 1.8",
+        "numbers": false,
+        "points": [
+          {
+            "x": 0,
+            "label": "0"
+          },
+          {
+            "x": "d",
+            "label": "{{d}} км"
+          }
+        ],
+        "arrows": [
+          {
+            "from": 0,
+            "to": "d * 0.5",
+            "label": "v₁ = {{v1}} км/ч",
+            "row": 0
+          },
+          {
+            "from": "d",
+            "to": "d * 1.3",
+            "label": "v₂ = {{v2}} км/ч",
+            "row": 1
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -1082,7 +1142,34 @@
       "answer": "u * d / v",
       "tolerance": {},
       "decimals": 1,
-      "unit": "м"
+      "unit": "м",
+      "figure": {
+        "kind": "field",
+        "w": 7,
+        "h": 6,
+        "vectors": [
+          {
+            "at": [2, 1],
+            "angle": 90,
+            "size": "v",
+            "kind": "v",
+            "label": "v = {{v}} м/с"
+          },
+          {
+            "at": [2, 1],
+            "angle": 0,
+            "size": "u",
+            "kind": "v",
+            "label": "u = {{u}} м/с"
+          }
+        ],
+        "points": [
+          {
+            "at": [2, 1],
+            "label": "лодка"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -1129,7 +1216,38 @@
       "answer": "a + v1 * (b - a) / (v1 + v2)",
       "tolerance": {},
       "decimals": 1,
-      "unit": "м"
+      "unit": "м",
+      "figure": {
+        "kind": "numberline",
+        "from": "a - 10",
+        "to": "b + 10",
+        "axis": "x, м",
+        "numbers": false,
+        "points": [
+          {
+            "x": "a",
+            "label": "{{a}}"
+          },
+          {
+            "x": "b",
+            "label": "{{b}}"
+          }
+        ],
+        "arrows": [
+          {
+            "from": "a",
+            "to": "a + 8",
+            "label": "v₁ = {{v1}} м/с",
+            "row": 0
+          },
+          {
+            "from": "b",
+            "to": "b - 8",
+            "label": "v₂ = {{v2}} м/с",
+            "row": 1
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -1165,7 +1283,33 @@
       "answer": "v1 * t0 / (v2 - v1)",
       "tolerance": {},
       "decimals": 2,
-      "unit": "ч"
+      "unit": "ч",
+      "figure": {
+        "kind": "numberline",
+        "from": -15,
+        "to": "v1 * t0 + 40",
+        "numbers": false,
+        "points": [
+          {
+            "x": 0,
+            "label": "A"
+          }
+        ],
+        "arrows": [
+          {
+            "from": "v1 * t0",
+            "to": "v1 * t0 + 20",
+            "label": "велосипед, {{v1}} км/ч",
+            "row": 0
+          },
+          {
+            "from": 0,
+            "to": 20,
+            "label": "мотоцикл, {{v2}} км/ч",
+            "row": 1
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -1484,7 +1628,33 @@
       "constraints": [],
       "answer": "(v1 + v2) * t",
       "tolerance": {},
-      "unit": "км"
+      "unit": "км",
+      "figure": {
+        "kind": "numberline",
+        "from": -22,
+        "to": 22,
+        "numbers": false,
+        "points": [
+          {
+            "x": 0,
+            "label": "старт"
+          }
+        ],
+        "arrows": [
+          {
+            "from": 0,
+            "to": -14,
+            "label": "v₁ = {{v1}} км/ч",
+            "row": 0
+          },
+          {
+            "from": 0,
+            "to": 14,
+            "label": "v₂ = {{v2}} км/ч",
+            "row": 0
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -1671,7 +1841,43 @@
       "answer": "u * d / (2 * v)",
       "tolerance": {},
       "decimals": 1,
-      "unit": "км"
+      "unit": "км",
+      "figure": {
+        "kind": "numberline",
+        "from": 0,
+        "to": "d",
+        "numbers": false,
+        "points": [
+          {
+            "x": 0,
+            "label": "0"
+          },
+          {
+            "x": "d",
+            "label": "{{d}} км"
+          }
+        ],
+        "arrows": [
+          {
+            "from": 0,
+            "to": "d * 0.25",
+            "label": "v = {{v}} км/ч",
+            "row": 0
+          },
+          {
+            "from": "d",
+            "to": "d * 0.75",
+            "label": "v = {{v}} км/ч",
+            "row": 0
+          },
+          {
+            "from": 0,
+            "to": "d * 0.45",
+            "label": "муха, {{u}} км/ч",
+            "row": 1
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -1879,7 +2085,31 @@
       "answer": "s / (v + u) + s / (v - u)",
       "tolerance": {},
       "decimals": 2,
-      "unit": "ч"
+      "unit": "ч",
+      "figure": {
+        "kind": "numberline",
+        "from": 0,
+        "to": "s",
+        "numbers": false,
+        "points": [
+          {
+            "x": 0,
+            "label": "A"
+          },
+          {
+            "x": "s",
+            "label": "B"
+          }
+        ],
+        "arrows": [
+          {
+            "from": "s * 0.3",
+            "to": "s * 0.7",
+            "label": "ветер, {{u}} км/ч",
+            "row": 1
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -1912,7 +2142,29 @@
         "abs": 1
       },
       "decimals": 0,
-      "unit": "°"
+      "unit": "°",
+      "figure": {
+        "kind": "field",
+        "w": 8,
+        "h": 6,
+        "vectors": [
+          {
+            "at": [2, 5],
+            "angle": -90,
+            "size": "u / 2.5",
+            "kind": "v",
+            "label": "капли, {{u}} м/с"
+          },
+          {
+            "at": [2, 5],
+            "angle": 0,
+            "size": "v / 9",
+            "kind": "v",
+            "label": "автомобиль, {{v}} км/ч"
+          }
+        ],
+        "points": []
+      }
     },
     "texts": {
       "ru": {

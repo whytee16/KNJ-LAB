@@ -268,7 +268,31 @@
       "answer": "a * b * c * r",
       "tolerance": {},
       "decimals": 1,
-      "unit": "г"
+      "unit": "г",
+      "figure": {
+        "kind": "solid",
+        "shape": "cuboid",
+        "a": 5,
+        "b": 3,
+        "h": 4,
+        "edges": [
+          {
+            "from": "A",
+            "to": "B",
+            "s": "{{a}} см"
+          },
+          {
+            "from": "B",
+            "to": "C",
+            "s": "{{b}} см"
+          },
+          {
+            "from": "C",
+            "to": "C₁",
+            "s": "{{c}} см"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -453,7 +477,17 @@
       "answer": "m / (v2 - v1)",
       "tolerance": {},
       "decimals": 1,
-      "unit": "г/см³"
+      "unit": "г/см³",
+      "figure": {
+        "kind": "scale",
+        "instrument": "beaker",
+        "min": 0,
+        "max": 100,
+        "step": 2,
+        "label": 20,
+        "value": "v2",
+        "unit": "мл"
+      }
     },
     "texts": {
       "ru": {
@@ -550,7 +584,31 @@
       "answer": "1.29 * a * b * h",
       "tolerance": {},
       "decimals": 1,
-      "unit": "кг"
+      "unit": "кг",
+      "figure": {
+        "kind": "solid",
+        "shape": "cuboid",
+        "a": 5,
+        "b": 3,
+        "h": 4,
+        "edges": [
+          {
+            "from": "A",
+            "to": "B",
+            "s": "{{a}} м"
+          },
+          {
+            "from": "B",
+            "to": "C",
+            "s": "{{b}} м"
+          },
+          {
+            "from": "C",
+            "to": "C₁",
+            "s": "{{h}} м"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -586,7 +644,31 @@
       "answer": "a * b * c / 1000 * 7.8",
       "tolerance": {},
       "decimals": 1,
-      "unit": "г"
+      "unit": "г",
+      "figure": {
+        "kind": "solid",
+        "shape": "cuboid",
+        "a": 5,
+        "b": 3,
+        "h": 4,
+        "edges": [
+          {
+            "from": "A",
+            "to": "B",
+            "s": "{{a}} мм"
+          },
+          {
+            "from": "B",
+            "to": "C",
+            "s": "{{b}} мм"
+          },
+          {
+            "from": "C",
+            "to": "C₁",
+            "s": "{{c}} мм"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -1231,7 +1313,31 @@
       "answer": "n * 0.25 * 0.12 * 0.065 * 1800 / 1000",
       "tolerance": {},
       "decimals": 2,
-      "unit": "т"
+      "unit": "т",
+      "figure": {
+        "kind": "solid",
+        "shape": "cuboid",
+        "a": 5,
+        "b": 3,
+        "h": 4,
+        "edges": [
+          {
+            "from": "A",
+            "to": "B",
+            "s": "25 см"
+          },
+          {
+            "from": "B",
+            "to": "C",
+            "s": "12 см"
+          },
+          {
+            "from": "C",
+            "to": "C₁",
+            "s": "6,5 см"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {

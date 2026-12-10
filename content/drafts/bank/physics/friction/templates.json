@@ -8,18 +8,45 @@
         {
           "name": "n",
           "kind": "choice",
-          "values": [20, 50, 100, 200]
+          "values": [
+            20,
+            50,
+            100,
+            200
+          ]
         },
         {
           "name": "mu",
           "kind": "choice",
-          "values": [0.1, 0.2, 0.3, 0.5]
+          "values": [
+            0.1,
+            0.2,
+            0.3,
+            0.5
+          ]
         }
       ],
       "constraints": [],
       "answer": "mu * n",
       "tolerance": {},
-      "unit": "Н"
+      "unit": "Н",
+      "figure": {
+        "kind": "forces",
+        "body": "box",
+        "surface": "floor",
+        "forces": [
+          {
+            "angle": 90,
+            "size": 1.3,
+            "label": "N = {{n}} Н"
+          },
+          {
+            "angle": 180,
+            "size": 1,
+            "label": "F тр = ?"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -38,18 +65,49 @@
         {
           "name": "m",
           "kind": "choice",
-          "values": [1, 2, 5, 10]
+          "values": [
+            1,
+            2,
+            5,
+            10
+          ]
         },
         {
           "name": "mu",
           "kind": "choice",
-          "values": [0.1, 0.2, 0.4]
+          "values": [
+            0.1,
+            0.2,
+            0.4
+          ]
         }
       ],
       "constraints": [],
       "answer": "mu * m * 10",
       "tolerance": {},
-      "unit": "Н"
+      "unit": "Н",
+      "figure": {
+        "kind": "forces",
+        "body": "box",
+        "surface": "floor",
+        "forces": [
+          {
+            "angle": -90,
+            "size": 1.3,
+            "label": "mg"
+          },
+          {
+            "angle": 90,
+            "size": 1.3,
+            "label": "N"
+          },
+          {
+            "angle": 180,
+            "size": 1,
+            "label": "F тр = ?"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -68,12 +126,22 @@
         {
           "name": "n",
           "kind": "choice",
-          "values": [20, 40, 50, 100]
+          "values": [
+            20,
+            40,
+            50,
+            100
+          ]
         },
         {
           "name": "mu",
           "kind": "choice",
-          "values": [0.1, 0.2, 0.25, 0.4]
+          "values": [
+            0.1,
+            0.2,
+            0.25,
+            0.4
+          ]
         }
       ],
       "constraints": [],
@@ -104,12 +172,20 @@
         {
           "name": "ft",
           "kind": "choice",
-          "values": [15, 30, 45, 60]
+          "values": [
+            15,
+            30,
+            45,
+            60
+          ]
         },
         {
           "name": "w",
           "kind": "choice",
-          "values": [100, 150]
+          "values": [
+            100,
+            150
+          ]
         }
       ],
       "constraints": [],
@@ -189,7 +265,12 @@
         "statement": "Каким прибором измеряют силу трения при равномерном движении бруска?",
         "hints": [],
         "solution": "При равномерном движении динамометр показывает силу тяги, равную силе трения.",
-        "options": ["Динамометром", "Весами", "Линейкой", "Мензуркой"]
+        "options": [
+          "Динамометром",
+          "Весами",
+          "Линейкой",
+          "Мензуркой"
+        ]
       }
     }
   },
@@ -206,7 +287,9 @@
         "statement": "Трение, при котором тело не сдвигается с места, называется трением ___.",
         "hints": [],
         "solution": "Трение покоя удерживает тело, пока сила тяги не превысит максимальное значение $\\mu N$.",
-        "accepted": ["покоя"]
+        "accepted": [
+          "покоя"
+        ]
       }
     }
   },
@@ -217,7 +300,11 @@
       "type": "multi_choice",
       "params": [],
       "constraints": [],
-      "correct": [0, 1, 2]
+      "correct": [
+        0,
+        1,
+        2
+      ]
     },
     "texts": {
       "ru": {
@@ -294,7 +381,12 @@
         {
           "name": "ft",
           "kind": "choice",
-          "values": [8, 12, 20, 25]
+          "values": [
+            8,
+            12,
+            20,
+            25
+          ]
         }
       ],
       "constraints": [],
@@ -342,7 +434,12 @@
         {
           "name": "mu",
           "kind": "choice",
-          "values": [0.1, 0.2, 0.25, 0.5]
+          "values": [
+            0.1,
+            0.2,
+            0.25,
+            0.5
+          ]
         }
       ],
       "constraints": [],
@@ -412,19 +509,55 @@
         {
           "name": "m",
           "kind": "choice",
-          "values": [0.5, 1, 2, 5]
+          "values": [
+            0.5,
+            1,
+            2,
+            5
+          ]
         },
         {
           "name": "mu",
           "kind": "choice",
-          "values": [0.2, 0.3, 0.4]
+          "values": [
+            0.2,
+            0.3,
+            0.4
+          ]
         }
       ],
       "constraints": [],
       "answer": "mu * m * 9.8",
       "tolerance": {},
       "decimals": 2,
-      "unit": "Н"
+      "unit": "Н",
+      "figure": {
+        "kind": "forces",
+        "body": "box",
+        "surface": "floor",
+        "forces": [
+          {
+            "angle": 0,
+            "size": 1,
+            "label": "F = ?"
+          },
+          {
+            "angle": 180,
+            "size": 1,
+            "label": "F тр"
+          },
+          {
+            "angle": 90,
+            "size": 1.3,
+            "label": "N"
+          },
+          {
+            "angle": -90,
+            "size": 1.3,
+            "label": "mg"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -443,12 +576,21 @@
         {
           "name": "m",
           "kind": "choice",
-          "values": [10, 20, 25]
+          "values": [
+            10,
+            20,
+            25
+          ]
         },
         {
           "name": "mu",
           "kind": "choice",
-          "values": [0.2, 0.25, 0.3, 0.5]
+          "values": [
+            0.2,
+            0.25,
+            0.3,
+            0.5
+          ]
         }
       ],
       "constraints": [],
@@ -510,18 +652,54 @@
         {
           "name": "m",
           "kind": "choice",
-          "values": [40, 60, 80, 100]
+          "values": [
+            40,
+            60,
+            80,
+            100
+          ]
         },
         {
           "name": "mu",
           "kind": "choice",
-          "values": [0.3, 0.4, 0.5]
+          "values": [
+            0.3,
+            0.4,
+            0.5
+          ]
         }
       ],
       "constraints": [],
       "answer": "mu * m * 10",
       "tolerance": {},
-      "unit": "Н"
+      "unit": "Н",
+      "figure": {
+        "kind": "forces",
+        "body": "box",
+        "surface": "floor",
+        "forces": [
+          {
+            "angle": 0,
+            "size": 1,
+            "label": "F = ?"
+          },
+          {
+            "angle": 180,
+            "size": 1,
+            "label": "F тр"
+          },
+          {
+            "angle": 90,
+            "size": 1.3,
+            "label": "N"
+          },
+          {
+            "angle": -90,
+            "size": 1.3,
+            "label": "mg"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -540,12 +718,19 @@
         {
           "name": "m",
           "kind": "choice",
-          "values": [10, 20, 30]
+          "values": [
+            10,
+            20,
+            30
+          ]
         },
         {
           "name": "mu",
           "kind": "choice",
-          "values": [0.4, 0.5]
+          "values": [
+            0.4,
+            0.5
+          ]
         }
       ],
       "constraints": [],
@@ -561,12 +746,41 @@
       ],
       "answer": "f",
       "tolerance": {},
-      "unit": "Н"
+      "unit": "Н",
+      "figure": {
+        "kind": "forces",
+        "body": "box",
+        "surface": "floor",
+        "forces": [
+          {
+            "angle": 0,
+            "size": 1,
+            "label": "F = {{f}} Н"
+          },
+          {
+            "angle": 180,
+            "size": 1,
+            "label": "F тр = ?"
+          },
+          {
+            "angle": 90,
+            "size": 1.3,
+            "label": "N"
+          },
+          {
+            "angle": -90,
+            "size": 1.3,
+            "label": "mg"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
         "statement": "Коробку массой {{m}} кг толкают горизонтальной силой {{f}} Н, но она не сдвигается. Коэффициент трения {{mu}}, $g = 10$ Н/кг. Чему равна сила трения покоя?",
-        "hints": ["Сравните силу с наибольшей силой трения покоя $\\mu mg$."],
+        "hints": [
+          "Сравните силу с наибольшей силой трения покоя $\\mu mg$."
+        ],
         "solution": "Наибольшая сила трения покоя $\\mu mg = {{fmax}}$ Н больше {{f}} Н, коробка покоится. Силы уравновешены: $F_{тр} = F = {{f}}$ Н."
       }
     }
@@ -585,7 +799,12 @@
         "statement": "Брусок равномерно тянули по доске, лежащей плашмя, затем поставили на ребро (меньшая площадь) и снова тянули равномерно. Как изменилось показание динамометра?",
         "hints": [],
         "solution": "$F_{тр} = \\mu N$, а $N = mg$ не изменилась; площадь опоры в формулу не входит.",
-        "options": ["Не изменилось", "Уменьшилось", "Увеличилось", "Стало равным нулю"]
+        "options": [
+          "Не изменилось",
+          "Уменьшилось",
+          "Увеличилось",
+          "Стало равным нулю"
+        ]
       }
     }
   },
@@ -621,17 +840,28 @@
         {
           "name": "m",
           "kind": "choice",
-          "values": [4, 5, 6]
+          "values": [
+            4,
+            5,
+            6
+          ]
         },
         {
           "name": "m2",
           "kind": "choice",
-          "values": [20, 25, 30]
+          "values": [
+            20,
+            25,
+            30
+          ]
         },
         {
           "name": "mu",
           "kind": "choice",
-          "values": [0.05, 0.1]
+          "values": [
+            0.05,
+            0.1
+          ]
         }
       ],
       "constraints": [],
@@ -655,7 +885,11 @@
       "type": "multi_choice",
       "params": [],
       "constraints": [],
-      "correct": [0, 1, 3]
+      "correct": [
+        0,
+        1,
+        3
+      ]
     },
     "texts": {
       "ru": {
@@ -681,12 +915,20 @@
         {
           "name": "m",
           "kind": "choice",
-          "values": [2, 4, 5]
+          "values": [
+            2,
+            4,
+            5
+          ]
         },
         {
           "name": "mu",
           "kind": "choice",
-          "values": [0.2, 0.3, 0.5]
+          "values": [
+            0.2,
+            0.3,
+            0.5
+          ]
         }
       ],
       "constraints": [],
@@ -698,7 +940,34 @@
       ],
       "answer": "f / (10 * m)",
       "tolerance": {},
-      "decimals": 2
+      "decimals": 2,
+      "figure": {
+        "kind": "forces",
+        "body": "box",
+        "surface": "floor",
+        "forces": [
+          {
+            "angle": 0,
+            "size": 1,
+            "label": "F = {{f}} Н"
+          },
+          {
+            "angle": 180,
+            "size": 1,
+            "label": "F тр"
+          },
+          {
+            "angle": 90,
+            "size": 1.3,
+            "label": "N"
+          },
+          {
+            "angle": -90,
+            "size": 1.3,
+            "label": "mg"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -721,7 +990,9 @@
         "statement": "Отношение силы трения скольжения к силе нормального давления называется коэффициентом ___.",
         "hints": [],
         "solution": "$\\mu = F_{тр}/N$ — безразмерная величина.",
-        "accepted": ["трения"]
+        "accepted": [
+          "трения"
+        ]
       }
     }
   },
@@ -734,12 +1005,19 @@
         {
           "name": "m1",
           "kind": "choice",
-          "values": [0.6, 0.7, 0.8]
+          "values": [
+            0.6,
+            0.7,
+            0.8
+          ]
         },
         {
           "name": "m2",
           "kind": "choice",
-          "values": [0.3, 0.4]
+          "values": [
+            0.3,
+            0.4
+          ]
         }
       ],
       "constraints": [],
@@ -787,12 +1065,20 @@
         {
           "name": "m",
           "kind": "choice",
-          "values": [200, 400, 500]
+          "values": [
+            200,
+            400,
+            500
+          ]
         },
         {
           "name": "mu",
           "kind": "choice",
-          "values": [0.2, 0.25, 0.4]
+          "values": [
+            0.2,
+            0.25,
+            0.4
+          ]
         }
       ],
       "constraints": [],
@@ -833,7 +1119,12 @@
           "Тело скользит",
           "Никакая горизонтальная сила не действует"
         ],
-        "matches": ["10 Н", "20 Н", "30 Н", "0 Н"]
+        "matches": [
+          "10 Н",
+          "20 Н",
+          "30 Н",
+          "0 Н"
+        ]
       }
     }
   },
@@ -845,8 +1136,14 @@
       "params": [],
       "constraints": [],
       "answer": "f / n",
-      "variables": ["f", "n"],
-      "range": [1, 9]
+      "variables": [
+        "f",
+        "n"
+      ],
+      "range": [
+        1,
+        9
+      ]
     },
     "texts": {
       "ru": {
@@ -865,20 +1162,36 @@
         {
           "name": "m",
           "kind": "choice",
-          "values": [2, 4, 5]
+          "values": [
+            2,
+            4,
+            5
+          ]
         },
         {
           "name": "mu",
           "kind": "choice",
-          "values": [0.2, 0.3, 0.5]
+          "values": [
+            0.2,
+            0.3,
+            0.5
+          ]
         },
         {
           "name": "f",
           "kind": "choice",
-          "values": [3, 5, 8, 12, 15]
+          "values": [
+            3,
+            5,
+            8,
+            12,
+            15
+          ]
         }
       ],
-      "constraints": ["abs(f - fmax) > 0.5"],
+      "constraints": [
+        "abs(f - fmax) > 0.5"
+      ],
       "derived": [
         {
           "name": "fmax",
@@ -887,12 +1200,41 @@
       ],
       "answer": "min(f, mu * m * 10)",
       "tolerance": {},
-      "unit": "Н"
+      "unit": "Н",
+      "figure": {
+        "kind": "forces",
+        "body": "box",
+        "surface": "floor",
+        "forces": [
+          {
+            "angle": 0,
+            "size": 1,
+            "label": "F = {{f}} Н"
+          },
+          {
+            "angle": 180,
+            "size": 1,
+            "label": "F тр = ?"
+          },
+          {
+            "angle": 90,
+            "size": 1.3,
+            "label": "N"
+          },
+          {
+            "angle": -90,
+            "size": 1.3,
+            "label": "mg"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
         "statement": "Брусок массой {{m}} кг тянут горизонтальной силой {{f}} Н. Коэффициент трения {{mu}}, $g = 10$ Н/кг. Найдите силу трения.",
-        "hints": ["Сначала найдите наибольшую силу трения покоя."],
+        "hints": [
+          "Сначала найдите наибольшую силу трения покоя."
+        ],
         "solution": "Наибольшая сила трения покоя $\\mu mg = {{fmax}}$ Н. Если $F \\le \\mu mg$, брусок покоится и $F_{тр} = F$; иначе он скользит и $F_{тр} = \\mu mg$."
       }
     }
@@ -906,12 +1248,20 @@
         {
           "name": "m",
           "kind": "choice",
-          "values": [2, 4, 5]
+          "values": [
+            2,
+            4,
+            5
+          ]
         },
         {
           "name": "mu",
           "kind": "choice",
-          "values": [0.2, 0.3, 0.4]
+          "values": [
+            0.2,
+            0.3,
+            0.4
+          ]
         }
       ],
       "constraints": [],
@@ -973,17 +1323,29 @@
         {
           "name": "m",
           "kind": "choice",
-          "values": [1, 2, 4]
+          "values": [
+            1,
+            2,
+            4
+          ]
         },
         {
           "name": "m2",
           "kind": "choice",
-          "values": [1, 2, 3]
+          "values": [
+            1,
+            2,
+            3
+          ]
         },
         {
           "name": "f",
           "kind": "choice",
-          "values": [2, 3, 6]
+          "values": [
+            2,
+            3,
+            6
+          ]
         }
       ],
       "constraints": [],
@@ -1009,12 +1371,20 @@
         {
           "name": "t",
           "kind": "choice",
-          "values": [1, 1.5, 2]
+          "values": [
+            1,
+            1.5,
+            2
+          ]
         },
         {
           "name": "mu",
           "kind": "choice",
-          "values": [0.4, 0.5, 0.6]
+          "values": [
+            0.4,
+            0.5,
+            0.6
+          ]
         }
       ],
       "constraints": [],
@@ -1063,12 +1433,20 @@
         {
           "name": "f1",
           "kind": "choice",
-          "values": [40, 60, 90]
+          "values": [
+            40,
+            60,
+            90
+          ]
         },
         {
           "name": "k",
           "kind": "choice",
-          "values": [1.5, 2, 3]
+          "values": [
+            1.5,
+            2,
+            3
+          ]
         }
       ],
       "constraints": [],
@@ -1092,7 +1470,11 @@
       "type": "multi_choice",
       "params": [],
       "constraints": [],
-      "correct": [0, 1, 2]
+      "correct": [
+        0,
+        1,
+        2
+      ]
     },
     "texts": {
       "ru": {
@@ -1118,12 +1500,19 @@
         {
           "name": "m",
           "kind": "choice",
-          "values": [0.5, 1, 1.5]
+          "values": [
+            0.5,
+            1,
+            1.5
+          ]
         },
         {
           "name": "mu",
           "kind": "choice",
-          "values": [0.2, 0.3]
+          "values": [
+            0.2,
+            0.3
+          ]
         }
       ],
       "constraints": [],
@@ -1149,12 +1538,19 @@
         {
           "name": "m",
           "kind": "choice",
-          "values": [2, 3, 5]
+          "values": [
+            2,
+            3,
+            5
+          ]
         },
         {
           "name": "mu",
           "kind": "choice",
-          "values": [0.2, 0.3]
+          "values": [
+            0.2,
+            0.3
+          ]
         }
       ],
       "constraints": [],
@@ -1208,12 +1604,20 @@
         {
           "name": "m",
           "kind": "choice",
-          "values": [50, 60, 70]
+          "values": [
+            50,
+            60,
+            70
+          ]
         },
         {
           "name": "mu",
           "kind": "choice",
-          "values": [0.02, 0.05, 0.1]
+          "values": [
+            0.02,
+            0.05,
+            0.1
+          ]
         }
       ],
       "constraints": [],
@@ -1262,17 +1666,28 @@
         {
           "name": "m",
           "kind": "choice",
-          "values": [50, 80, 100]
+          "values": [
+            50,
+            80,
+            100
+          ]
         },
         {
           "name": "mu",
           "kind": "choice",
-          "values": [0.2, 0.25, 0.3]
+          "values": [
+            0.2,
+            0.25,
+            0.3
+          ]
         },
         {
           "name": "p",
           "kind": "choice",
-          "values": [0.4, 0.5]
+          "values": [
+            0.4,
+            0.5
+          ]
         }
       ],
       "constraints": [],
@@ -1339,7 +1754,9 @@
         "statement": "При равномерном движении сила тяги равна силе ___.",
         "hints": [],
         "solution": "Равнодействующая сил равна нулю, поэтому сила тяги уравновешена силой трения.",
-        "accepted": ["трения"]
+        "accepted": [
+          "трения"
+        ]
       }
     }
   },
@@ -1352,25 +1769,43 @@
         {
           "name": "m",
           "kind": "choice",
-          "values": [2, 3, 5]
+          "values": [
+            2,
+            3,
+            5
+          ]
         },
         {
           "name": "mu",
           "kind": "choice",
-          "values": [0.2, 0.4]
+          "values": [
+            0.2,
+            0.4
+          ]
         },
         {
           "name": "f1",
           "kind": "choice",
-          "values": [10, 15, 20]
+          "values": [
+            10,
+            15,
+            20
+          ]
         },
         {
           "name": "f2",
           "kind": "choice",
-          "values": [4, 6, 12]
+          "values": [
+            4,
+            6,
+            12
+          ]
         }
       ],
-      "constraints": ["abs(abs(f1 - f2) - fmax) > 0.5", "f1 != f2"],
+      "constraints": [
+        "abs(abs(f1 - f2) - fmax) > 0.5",
+        "f1 != f2"
+      ],
       "derived": [
         {
           "name": "fmax",
@@ -1398,17 +1833,27 @@
         {
           "name": "m1",
           "kind": "choice",
-          "values": [0.5, 1]
+          "values": [
+            0.5,
+            1
+          ]
         },
         {
           "name": "m2",
           "kind": "choice",
-          "values": [1, 1.5, 2]
+          "values": [
+            1,
+            1.5,
+            2
+          ]
         },
         {
           "name": "mu",
           "kind": "choice",
-          "values": [0.2, 0.3]
+          "values": [
+            0.2,
+            0.3
+          ]
         }
       ],
       "constraints": [],
@@ -1434,17 +1879,28 @@
         {
           "name": "m1",
           "kind": "choice",
-          "values": [1, 2, 3]
+          "values": [
+            1,
+            2,
+            3
+          ]
         },
         {
           "name": "m2",
           "kind": "choice",
-          "values": [1, 2, 4]
+          "values": [
+            1,
+            2,
+            4
+          ]
         },
         {
           "name": "mu",
           "kind": "choice",
-          "values": [0.2, 0.25]
+          "values": [
+            0.2,
+            0.25
+          ]
         }
       ],
       "constraints": [],
@@ -1470,17 +1926,28 @@
         {
           "name": "m",
           "kind": "choice",
-          "values": [1, 2]
+          "values": [
+            1,
+            2
+          ]
         },
         {
           "name": "m2",
           "kind": "choice",
-          "values": [0.5, 1, 2]
+          "values": [
+            0.5,
+            1,
+            2
+          ]
         },
         {
           "name": "mu",
           "kind": "choice",
-          "values": [0.2, 0.3, 0.4]
+          "values": [
+            0.2,
+            0.3,
+            0.4
+          ]
         }
       ],
       "constraints": [],
@@ -1538,22 +2005,36 @@
         {
           "name": "m",
           "kind": "choice",
-          "values": [20, 40]
+          "values": [
+            20,
+            40
+          ]
         },
         {
           "name": "m2",
           "kind": "choice",
-          "values": [20, 40, 60]
+          "values": [
+            20,
+            40,
+            60
+          ]
         },
         {
           "name": "f",
           "kind": "choice",
-          "values": [40, 60, 80]
+          "values": [
+            40,
+            60,
+            80
+          ]
         },
         {
           "name": "k",
           "kind": "choice",
-          "values": [2, 4]
+          "values": [
+            2,
+            4
+          ]
         }
       ],
       "constraints": [],
@@ -1579,12 +2060,21 @@
         {
           "name": "f",
           "kind": "choice",
-          "values": [60, 120, 150, 300]
+          "values": [
+            60,
+            120,
+            150,
+            300
+          ]
         },
         {
           "name": "mu",
           "kind": "choice",
-          "values": [0.2, 0.3, 0.5]
+          "values": [
+            0.2,
+            0.3,
+            0.5
+          ]
         }
       ],
       "constraints": [],
@@ -1608,7 +2098,11 @@
       "type": "multi_choice",
       "params": [],
       "constraints": [],
-      "correct": [0, 1, 3]
+      "correct": [
+        0,
+        1,
+        3
+      ]
     },
     "texts": {
       "ru": {
@@ -1634,20 +2128,36 @@
         {
           "name": "m",
           "kind": "choice",
-          "values": [1, 2, 3]
+          "values": [
+            1,
+            2,
+            3
+          ]
         },
         {
           "name": "mu",
           "kind": "choice",
-          "values": [0.2, 0.3, 0.5]
+          "values": [
+            0.2,
+            0.3,
+            0.5
+          ]
         },
         {
           "name": "f",
           "kind": "choice",
-          "values": [2, 4, 7, 10, 12]
+          "values": [
+            2,
+            4,
+            7,
+            10,
+            12
+          ]
         }
       ],
-      "constraints": ["abs(f - mu * m * 10) > 0.5"],
+      "constraints": [
+        "abs(f - mu * m * 10) > 0.5"
+      ],
       "answer": "max(0, f - mu * m * 10)",
       "tolerance": {},
       "decimals": 1,
@@ -1670,12 +2180,20 @@
         {
           "name": "t",
           "kind": "choice",
-          "values": [500, 1000, 2000]
+          "values": [
+            500,
+            1000,
+            2000
+          ]
         },
         {
           "name": "p",
           "kind": "choice",
-          "values": [0.5, 1, 2]
+          "values": [
+            0.5,
+            1,
+            2
+          ]
         }
       ],
       "constraints": [],
@@ -1724,20 +2242,33 @@
         {
           "name": "m",
           "kind": "choice",
-          "values": [0.5, 1, 2]
+          "values": [
+            0.5,
+            1,
+            2
+          ]
         },
         {
           "name": "mu",
           "kind": "choice",
-          "values": [0.4, 0.5]
+          "values": [
+            0.4,
+            0.5
+          ]
         },
         {
           "name": "f",
           "kind": "choice",
-          "values": [60, 80, 100]
+          "values": [
+            60,
+            80,
+            100
+          ]
         }
       ],
-      "constraints": ["fmax >= m * 10"],
+      "constraints": [
+        "fmax >= m * 10"
+      ],
       "derived": [
         {
           "name": "fmax",
@@ -1746,12 +2277,41 @@
       ],
       "answer": "m * 10",
       "tolerance": {},
-      "unit": "Н"
+      "unit": "Н",
+      "figure": {
+        "kind": "forces",
+        "body": "box",
+        "surface": "none",
+        "forces": [
+          {
+            "angle": 180,
+            "size": 1.2,
+            "label": "F = {{f}} Н"
+          },
+          {
+            "angle": 0,
+            "size": 1.2,
+            "label": "N"
+          },
+          {
+            "angle": -90,
+            "size": 1,
+            "label": "mg"
+          },
+          {
+            "angle": 90,
+            "size": 1,
+            "label": "F тр = ?"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
         "statement": "Брусок массой {{m}} кг прижали к вертикальной стене горизонтальной силой {{f}} Н. Коэффициент трения {{mu}}, $g = 10$ Н/кг. Найдите силу трения, если брусок неподвижен.",
-        "hints": ["Сила трения на стене направлена вверх и уравновешивает силу тяжести."],
+        "hints": [
+          "Сила трения на стене направлена вверх и уравновешивает силу тяжести."
+        ],
         "solution": "Наибольшая сила трения покоя $\\mu F = {{fmax}}$ Н не меньше силы тяжести, брусок неподвижен. Трение покоя уравновешивает силу тяжести: $F_{тр} = mg$."
       }
     }
@@ -1765,19 +2325,54 @@
         {
           "name": "m",
           "kind": "choice",
-          "values": [0.5, 1, 2]
+          "values": [
+            0.5,
+            1,
+            2
+          ]
         },
         {
           "name": "mu",
           "kind": "choice",
-          "values": [0.2, 0.4, 0.5]
+          "values": [
+            0.2,
+            0.4,
+            0.5
+          ]
         }
       ],
       "constraints": [],
       "answer": "m * 10 / mu",
       "tolerance": {},
       "decimals": 1,
-      "unit": "Н"
+      "unit": "Н",
+      "figure": {
+        "kind": "forces",
+        "body": "box",
+        "surface": "none",
+        "forces": [
+          {
+            "angle": 180,
+            "size": 1.2,
+            "label": "F = ?"
+          },
+          {
+            "angle": 0,
+            "size": 1.2,
+            "label": "N"
+          },
+          {
+            "angle": -90,
+            "size": 1,
+            "label": "mg"
+          },
+          {
+            "angle": 90,
+            "size": 1,
+            "label": "F тр"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -1817,8 +2412,15 @@
       "params": [],
       "constraints": [],
       "answer": "u * m * g",
-      "variables": ["u", "m", "g"],
-      "range": [1, 9]
+      "variables": [
+        "u",
+        "m",
+        "g"
+      ],
+      "range": [
+        1,
+        9
+      ]
     },
     "texts": {
       "ru": {

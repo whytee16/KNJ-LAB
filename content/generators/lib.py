@@ -318,3 +318,62 @@ def sas(b, c, u, lab, su, extra=(), segs=(), angles=()):
     """A = (0, 0), AB = c along x, AC = b at the angle u (degrees) to AB."""
     pts = [('A', 0, 0), ('B', c, 0), ('C', f'{_e(b)} * cos({_e(u)} * pi / 180)', f'{_e(b)} * sin({_e(u)} * pi / 180)')] + list(extra)
     return cons(pts, segments=poly('A', 'B', 'C', labels=lab) + list(segs), angles=[ang('A', 'B', 'C', su)] + list(angles))
+
+
+# ---------- Stage Р3, physics helpers
+def road(lo, hi, pts=(), arrows=(), axis='x, км', numbers=True, step=None):
+    """Bodies on a road (numberline): pts [(x, label)], arrows [(from, to, label)] or (.., row)."""
+    return nline(lo, hi, axis=axis, numbers=numbers, step=step,
+                 points=[{"x": x, "label": l} for x, l in pts],
+                 arrows=[{"from": a[0], "to": a[1], **({"label": a[2]} if a[2] else {}), "row": a[3] if len(a) > 3 else 0} for a in arrows])
+
+
+def frc(fs, body='box', surface='none', incline=None):
+    """Body with forces: fs [(angle, size, label)]."""
+    f = {"kind": "forces", "body": body, "surface": surface, "forces": [{"angle": a, "size": s, **({"label": l} if l else {})} for a, s, l in fs]}
+    if incline is not None: f["incline"] = incline
+    return f
+
+
+def circ(mode, rs, source=None, A=False, V='none'):
+    f = {"kind": "circuit", "mode": mode, "resistors": list(rs), "ammeter": A, "voltmeter": V}
+    if source: f["source"] = source
+    return f
+
+
+def graph(x, y, lines=(), functions=(), points=(), ax='t, с', ay='x, м'):
+    """Process graph: lines [(points, label)], functions [(expr, label)], points [(x, y, label)]."""
+    return {"kind": "plot", "x": list(x), "y": list(y), "axes": {"x": ax, "y": ay},
+            "lines": [{"points": [list(p) for p in pts], **({"label": l} if l else {})} for pts, l in lines],
+            "functions": [{"expr": e, **({"label": l} if l else {})} for e, l in functions],
+            "points": [{"x": a, "y": b, **({"label": l} if l else {})} for a, b, l in points]}
+
+
+def instr(kind, mn, mx, step, label, value, unit=None):
+    """Measuring instrument (kind scale): ruler | beaker | thermometer | dynamometer."""
+    f = {"kind": "scale", "instrument": kind, "min": mn, "max": mx, "step": step, "label": label, "value": value}
+    if unit: f["unit"] = unit
+    return f
+
+
+def vecs(vs, pts=(), w=8, h=6):
+    """Velocity / force vectors without axes (kind field): vs [(x, y, angle, size, label, kind)]."""
+    return field(w=w, h=h, vectors=[{"at": [x, y], "angle": a, "size": s, "kind": k, **({"label": l} if l else {})} for x, y, a, s, l, k in vs],
+                 points=[{"at": [x, y], **({"label": l} if l else {})} for x, y, l in pts])
+
+
+def box3(la, lb, lc):
+    """Rectangular box (solid cuboid) with labelled length, width and height."""
+    return sol('cuboid', a=5, b=3, h=4, edges=[{"from": 'A', "to": 'B', "s": la}, {"from": 'B', "to": 'C', "s": lb}, {"from": 'C', "to": 'C₁', "s": lc}])
+
+
+def legs(marks, vs, names=None):
+    """A path split into legs (numberline 0..1): marks — inner points as fractions, vs — leg labels."""
+    xs = [0] + list(marks) + [1]
+    names = names or ['A'] + [''] * len(marks) + ['B']
+    return road(-0.05, 1.05, list(zip(xs, names)), [(xs[i], xs[i + 1], v, i % 2) for i, v in enumerate(vs)], axis=None, numbers=False)
+
+
+def steps(pts, x, y, ax='t, с', ay='v, м/с'):
+    """Step graph v(t): pts — corner points."""
+    return graph(x, y, lines=[(pts, None)], ax=ax, ay=ay)

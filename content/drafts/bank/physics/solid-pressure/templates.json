@@ -442,7 +442,31 @@
       "answer": "m * 10 / (0.25 * 0.12)",
       "tolerance": {},
       "decimals": 0,
-      "unit": "Па"
+      "unit": "Па",
+      "figure": {
+        "kind": "solid",
+        "shape": "cuboid",
+        "a": 5,
+        "b": 3,
+        "h": 4,
+        "edges": [
+          {
+            "from": "A",
+            "to": "B",
+            "s": "25 см"
+          },
+          {
+            "from": "B",
+            "to": "C",
+            "s": "12 см"
+          },
+          {
+            "from": "C",
+            "to": "C₁",
+            "s": "6,5 см"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -862,7 +886,19 @@
       "answer": "7800 * 10 * a / 100",
       "tolerance": {},
       "decimals": 0,
-      "unit": "Па"
+      "unit": "Па",
+      "figure": {
+        "kind": "solid",
+        "shape": "cube",
+        "a": 4,
+        "edges": [
+          {
+            "from": "A",
+            "to": "B",
+            "s": "{{a}} см"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -922,7 +958,31 @@
       "answer": "2600 * 10 * min(a, b, c) / 1000",
       "tolerance": {},
       "decimals": 1,
-      "unit": "кПа"
+      "unit": "кПа",
+      "figure": {
+        "kind": "solid",
+        "shape": "cuboid",
+        "a": 5,
+        "b": 3,
+        "h": 4,
+        "edges": [
+          {
+            "from": "A",
+            "to": "B",
+            "s": "{{a}} м"
+          },
+          {
+            "from": "B",
+            "to": "C",
+            "s": "{{b}} м"
+          },
+          {
+            "from": "C",
+            "to": "C₁",
+            "s": "{{c}} м"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -1398,7 +1458,31 @@
       "constraints": [],
       "answer": "max(a, b, c) / min(a, b, c)",
       "tolerance": {},
-      "decimals": 2
+      "decimals": 2,
+      "figure": {
+        "kind": "solid",
+        "shape": "cuboid",
+        "a": 5,
+        "b": 3,
+        "h": 4,
+        "edges": [
+          {
+            "from": "A",
+            "to": "B",
+            "s": "{{a}} см"
+          },
+          {
+            "from": "B",
+            "to": "C",
+            "s": "{{b}} см"
+          },
+          {
+            "from": "C",
+            "to": "C₁",
+            "s": "{{c}} см"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {

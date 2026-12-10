@@ -49,7 +49,24 @@
       "constraints": [],
       "answer": "abs(f1 - f2)",
       "tolerance": {},
-      "unit": "Н"
+      "unit": "Н",
+      "figure": {
+        "kind": "forces",
+        "body": "box",
+        "surface": "none",
+        "forces": [
+          {
+            "angle": 0,
+            "size": "f1",
+            "label": "F₁ = {{f1}} Н"
+          },
+          {
+            "angle": 180,
+            "size": "f2",
+            "label": "F₂ = {{f2}} Н"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -302,7 +319,24 @@
       "constraints": [],
       "answer": "abs(f1 - f2)",
       "tolerance": {},
-      "unit": "Н"
+      "unit": "Н",
+      "figure": {
+        "kind": "forces",
+        "body": "box",
+        "surface": "none",
+        "forces": [
+          {
+            "angle": 0,
+            "size": "f1",
+            "label": "F₁ = {{f1}} Н"
+          },
+          {
+            "angle": 180,
+            "size": "f2",
+            "label": "F₂ = {{f2}} Н"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -819,7 +853,24 @@
       "answer": "9.8 * m",
       "tolerance": {},
       "decimals": 0,
-      "unit": "Н"
+      "unit": "Н",
+      "figure": {
+        "kind": "forces",
+        "body": "box",
+        "surface": "none",
+        "forces": [
+          {
+            "angle": 90,
+            "size": 1.2,
+            "label": "T = ?"
+          },
+          {
+            "angle": -90,
+            "size": 1.2,
+            "label": "mg"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -1048,7 +1099,24 @@
       "constraints": [],
       "answer": "ft",
       "tolerance": {},
-      "unit": "кН"
+      "unit": "кН",
+      "figure": {
+        "kind": "forces",
+        "body": "box",
+        "surface": "none",
+        "forces": [
+          {
+            "angle": 0,
+            "size": 1.2,
+            "label": "F тяги = {{ft}} кН"
+          },
+          {
+            "angle": 180,
+            "size": 1.2,
+            "label": "F сопр = ?"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -1134,7 +1202,24 @@
       "answer": "m / 100 - fs",
       "tolerance": {},
       "decimals": 1,
-      "unit": "Н"
+      "unit": "Н",
+      "figure": {
+        "kind": "forces",
+        "body": "ball",
+        "surface": "none",
+        "forces": [
+          {
+            "angle": -90,
+            "size": 1.4,
+            "label": "mg"
+          },
+          {
+            "angle": 90,
+            "size": 0.6,
+            "label": "F сопр = {{fs}} Н"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -1267,7 +1352,24 @@
       ],
       "answer": "sqrt(f1^2 + f2^2)",
       "tolerance": {},
-      "unit": "Н"
+      "unit": "Н",
+      "figure": {
+        "kind": "forces",
+        "body": "box",
+        "surface": "none",
+        "forces": [
+          {
+            "angle": 0,
+            "size": "f1",
+            "label": "F₁ = {{f1}} Н"
+          },
+          {
+            "angle": 90,
+            "size": "f2",
+            "label": "F₂ = {{f2}} Н"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -1806,7 +1908,24 @@
       ],
       "answer": "sqrt(f1^2 + f2^2)",
       "tolerance": {},
-      "unit": "Н"
+      "unit": "Н",
+      "figure": {
+        "kind": "forces",
+        "body": "box",
+        "surface": "none",
+        "forces": [
+          {
+            "angle": 0,
+            "size": "f1",
+            "label": "F₁ = {{f1}} Н"
+          },
+          {
+            "angle": 90,
+            "size": "f2",
+            "label": "F₂ = {{f2}} Н"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {

@@ -805,7 +805,31 @@
       "constraints": [],
       "answer": "a * b * c",
       "tolerance": {},
-      "unit": "см³"
+      "unit": "см³",
+      "figure": {
+        "kind": "solid",
+        "shape": "cuboid",
+        "a": 5,
+        "b": 3,
+        "h": 4,
+        "edges": [
+          {
+            "from": "A",
+            "to": "B",
+            "s": "{{a}} см"
+          },
+          {
+            "from": "B",
+            "to": "C",
+            "s": "{{b}} см"
+          },
+          {
+            "from": "C",
+            "to": "C₁",
+            "s": "{{c}} см"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -893,7 +917,17 @@
       "answer": "(v2 - v1) / n",
       "tolerance": {},
       "decimals": 2,
-      "unit": "см³"
+      "unit": "см³",
+      "figure": {
+        "kind": "scale",
+        "instrument": "beaker",
+        "min": 0,
+        "max": 100,
+        "step": 2,
+        "label": 20,
+        "value": "v2",
+        "unit": "мл"
+      }
     },
     "texts": {
       "ru": {
@@ -1285,7 +1319,31 @@
       "constraints": [],
       "answer": "a * b * c",
       "tolerance": {},
-      "unit": "л"
+      "unit": "л",
+      "figure": {
+        "kind": "solid",
+        "shape": "cuboid",
+        "a": 5,
+        "b": 3,
+        "h": 4,
+        "edges": [
+          {
+            "from": "A",
+            "to": "B",
+            "s": "{{a}} дм"
+          },
+          {
+            "from": "B",
+            "to": "C",
+            "s": "{{b}} дм"
+          },
+          {
+            "from": "C",
+            "to": "C₁",
+            "s": "{{c}} дм"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -1368,7 +1426,17 @@
       "constraints": ["vm > v0 + 10"],
       "answer": "floor((vm - v0) / v)",
       "tolerance": {},
-      "unit": "шт."
+      "unit": "шт.",
+      "figure": {
+        "kind": "scale",
+        "instrument": "beaker",
+        "min": 0,
+        "max": "vm",
+        "step": 5,
+        "label": 50,
+        "value": "v0",
+        "unit": "мл"
+      }
     },
     "texts": {
       "ru": {
