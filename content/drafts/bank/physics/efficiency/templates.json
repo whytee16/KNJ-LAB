@@ -519,7 +519,25 @@
       "answer": "m * 10 * h / (l * e / 100)",
       "tolerance": {},
       "decimals": 0,
-      "unit": "Н"
+      "unit": "Н",
+      "figure": {
+        "kind": "forces",
+        "body": "box",
+        "surface": "incline",
+        "forces": [
+          {
+            "angle": "asin(h / l) * 180 / pi",
+            "size": 1,
+            "label": "F = ?"
+          },
+          {
+            "angle": -90,
+            "size": 1.2,
+            "label": "mg"
+          }
+        ],
+        "incline": "asin(h / l) * 180 / pi"
+      }
     },
     "texts": {
       "ru": {
@@ -724,7 +742,30 @@
       "answer": "f - m * 10 * h / l",
       "tolerance": {},
       "decimals": 0,
-      "unit": "Н"
+      "unit": "Н",
+      "figure": {
+        "kind": "forces",
+        "body": "box",
+        "surface": "incline",
+        "forces": [
+          {
+            "angle": "asin(h / l) * 180 / pi",
+            "size": 1,
+            "label": "F = {{f}} Н"
+          },
+          {
+            "angle": -90,
+            "size": 1.2,
+            "label": "mg"
+          },
+          {
+            "angle": "180 + asin(h / l) * 180 / pi",
+            "size": 0.6,
+            "label": "F тр = ?"
+          }
+        ],
+        "incline": "asin(h / l) * 180 / pi"
+      }
     },
     "texts": {
       "ru": {
@@ -936,7 +977,25 @@
       "answer": "m * 10 * h / (m * 10 * h + ft * l) * 100",
       "tolerance": {},
       "decimals": 0,
-      "unit": "%"
+      "unit": "%",
+      "figure": {
+        "kind": "forces",
+        "body": "box",
+        "surface": "incline",
+        "forces": [
+          {
+            "angle": "asin(h / l) * 180 / pi",
+            "size": 1,
+            "label": "F"
+          },
+          {
+            "angle": -90,
+            "size": 1.2,
+            "label": "mg"
+          }
+        ],
+        "incline": "asin(h / l) * 180 / pi"
+      }
     },
     "texts": {
       "ru": {
@@ -1356,7 +1415,25 @@
         "abs": 1
       },
       "decimals": 0,
-      "unit": "%"
+      "unit": "%",
+      "figure": {
+        "kind": "forces",
+        "body": "box",
+        "surface": "incline",
+        "forces": [
+          {
+            "angle": 30,
+            "size": 1,
+            "label": "F"
+          },
+          {
+            "angle": -90,
+            "size": 1.2,
+            "label": "mg"
+          }
+        ],
+        "incline": 30
+      }
     },
     "texts": {
       "ru": {
@@ -1564,7 +1641,25 @@
       ],
       "answer": "(f - m * 10 * h / l) / (m * 10 * sqrt(l^2 - h^2) / l)",
       "tolerance": {},
-      "decimals": 2
+      "decimals": 2,
+      "figure": {
+        "kind": "forces",
+        "body": "box",
+        "surface": "incline",
+        "forces": [
+          {
+            "angle": "asin(h / l) * 180 / pi",
+            "size": 1,
+            "label": "F = {{f}} Н"
+          },
+          {
+            "angle": -90,
+            "size": 1.2,
+            "label": "mg"
+          }
+        ],
+        "incline": "asin(h / l) * 180 / pi"
+      }
     },
     "texts": {
       "ru": {

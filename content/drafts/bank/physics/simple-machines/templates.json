@@ -235,7 +235,18 @@
       "answer": "f_small * l1 / f_big",
       "tolerance": {},
       "decimals": 1,
-      "unit": "см"
+      "unit": "см",
+      "figure": {
+        "kind": "lever",
+        "left": 3,
+        "right": 1,
+        "labels": {
+          "left": "{{l1}} см",
+          "right": "?",
+          "f1": "{{f_small}} Н",
+          "f2": "{{f_big}} Н"
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -447,7 +458,18 @@
       "answer": "p * l2 / 100 / l1",
       "tolerance": {},
       "decimals": 0,
-      "unit": "Н"
+      "unit": "Н",
+      "figure": {
+        "kind": "lever",
+        "left": 3,
+        "right": 1,
+        "labels": {
+          "left": "{{l1}} м",
+          "right": "{{l2}} см",
+          "f1": "F = ?",
+          "f2": "{{p}} Н"
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -603,7 +625,25 @@
       "answer": "p * h / l",
       "tolerance": {},
       "decimals": 0,
-      "unit": "Н"
+      "unit": "Н",
+      "figure": {
+        "kind": "forces",
+        "body": "box",
+        "surface": "incline",
+        "forces": [
+          {
+            "angle": "asin(h / l) * 180 / pi",
+            "size": 1,
+            "label": "F = ?"
+          },
+          {
+            "angle": -90,
+            "size": 1.2,
+            "label": "P = {{p}} Н"
+          }
+        ],
+        "incline": "asin(h / l) * 180 / pi"
+      }
     },
     "texts": {
       "ru": {
@@ -663,7 +703,18 @@
       "answer": "m * 10 * l1 / l2",
       "tolerance": {},
       "decimals": 1,
-      "unit": "Н"
+      "unit": "Н",
+      "figure": {
+        "kind": "lever",
+        "left": 1,
+        "right": 1.5,
+        "labels": {
+          "left": "{{l1}} см",
+          "right": "{{l2}} см",
+          "f1": "{{m}} кг",
+          "f2": "F = ?"
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -1162,7 +1213,25 @@
       "answer": "f * l / p",
       "tolerance": {},
       "decimals": 2,
-      "unit": "м"
+      "unit": "м",
+      "figure": {
+        "kind": "forces",
+        "body": "box",
+        "surface": "incline",
+        "forces": [
+          {
+            "angle": "asin(f / p) * 180 / pi",
+            "size": 1,
+            "label": "F = {{f}} Н"
+          },
+          {
+            "angle": -90,
+            "size": 1.2,
+            "label": "P = {{p}} Н"
+          }
+        ],
+        "incline": "asin(f / p) * 180 / pi"
+      }
     },
     "texts": {
       "ru": {

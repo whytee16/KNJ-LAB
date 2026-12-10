@@ -377,3 +377,8 @@ def legs(marks, vs, names=None):
 def steps(pts, x, y, ax='t, с', ay='v, м/с'):
     """Step graph v(t): pts — corner points."""
     return graph(x, y, lines=[(pts, None)], ax=ax, ay=ay)
+
+
+def incl(ang, f='F', g='mg', extra=()):
+    """Block on an incline at angle `ang` (degrees, may be an expression), pulled up along it."""
+    return frc([(ang, 1, f), (-90, 1.2, g)] + list(extra), surface='incline', incline=ang)

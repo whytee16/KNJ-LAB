@@ -379,7 +379,15 @@
       "answer": "101300 / (1000 * 9.8)",
       "tolerance": {},
       "decimals": 1,
-      "unit": "м"
+      "unit": "м",
+      "figure": {
+        "kind": "vessel",
+        "h": 10,
+        "labels": {
+          "h": "h = ?",
+          "liquid": "вода"
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -405,7 +413,15 @@
       "answer": "13600 * 9.8 * h / 1000 / 1000",
       "tolerance": {},
       "decimals": 1,
-      "unit": "кПа"
+      "unit": "кПа",
+      "figure": {
+        "kind": "vessel",
+        "h": 760,
+        "labels": {
+          "h": "{{h}} мм",
+          "liquid": "ртуть"
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -466,7 +482,15 @@
       "constraints": [],
       "answer": "100 + 1000 * 10 * h / 1000",
       "tolerance": {},
-      "unit": "кПа"
+      "unit": "кПа",
+      "figure": {
+        "kind": "vessel",
+        "h": 10,
+        "labels": {
+          "h": "{{h}} м",
+          "liquid": "вода"
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -737,7 +761,15 @@
       "answer": "p * 1000 / (1000 * 9.8)",
       "tolerance": {},
       "decimals": 1,
-      "unit": "м"
+      "unit": "м",
+      "figure": {
+        "kind": "vessel",
+        "h": 10,
+        "labels": {
+          "h": "h = ?",
+          "liquid": "вода"
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -847,7 +879,15 @@
       "answer": "p * 13.6 / 1000",
       "tolerance": {},
       "decimals": 2,
-      "unit": "м"
+      "unit": "м",
+      "figure": {
+        "kind": "vessel",
+        "h": 760,
+        "labels": {
+          "h": "{{p}} мм",
+          "liquid": "ртуть"
+        }
+      }
     },
     "texts": {
       "ru": {

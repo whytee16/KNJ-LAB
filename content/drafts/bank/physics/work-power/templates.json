@@ -19,7 +19,19 @@
       "constraints": [],
       "answer": "f * s",
       "tolerance": {},
-      "unit": "Дж"
+      "unit": "Дж",
+      "figure": {
+        "kind": "forces",
+        "body": "box",
+        "surface": "floor",
+        "forces": [
+          {
+            "angle": 0,
+            "size": 1.2,
+            "label": "F = {{f}} Н"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -49,7 +61,24 @@
       "constraints": [],
       "answer": "m * 10 * h",
       "tolerance": {},
-      "unit": "Дж"
+      "unit": "Дж",
+      "figure": {
+        "kind": "forces",
+        "body": "box",
+        "surface": "none",
+        "forces": [
+          {
+            "angle": 90,
+            "size": 1.2,
+            "label": "F"
+          },
+          {
+            "angle": -90,
+            "size": 1.2,
+            "label": "mg"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -821,7 +850,19 @@
       "constraints": [],
       "answer": "f * s * 0.5",
       "tolerance": {},
-      "unit": "Дж"
+      "unit": "Дж",
+      "figure": {
+        "kind": "forces",
+        "body": "box",
+        "surface": "floor",
+        "forces": [
+          {
+            "angle": 60,
+            "size": 1.3,
+            "label": "F = {{f}} Н"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -851,7 +892,19 @@
       "constraints": [],
       "answer": "-f * s",
       "tolerance": {},
-      "unit": "Дж"
+      "unit": "Дж",
+      "figure": {
+        "kind": "forces",
+        "body": "box",
+        "surface": "floor",
+        "forces": [
+          {
+            "angle": 180,
+            "size": 1,
+            "label": "F тр = {{f}} Н"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -1541,7 +1594,25 @@
       "answer": "m * 10 * h / l",
       "tolerance": {},
       "decimals": 1,
-      "unit": "Н"
+      "unit": "Н",
+      "figure": {
+        "kind": "forces",
+        "body": "box",
+        "surface": "incline",
+        "forces": [
+          {
+            "angle": "asin(h / l) * 180 / pi",
+            "size": 1,
+            "label": "F = ?"
+          },
+          {
+            "angle": -90,
+            "size": 1.2,
+            "label": "mg"
+          }
+        ],
+        "incline": "asin(h / l) * 180 / pi"
+      }
     },
     "texts": {
       "ru": {
