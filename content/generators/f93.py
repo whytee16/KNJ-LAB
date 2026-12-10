@@ -5,8 +5,39 @@ G = '$g = 10$ м/с², сопротивлением воздуха пренеб�
 TR = 'Считайте $\\sin 30° = 0{,}5$, $\\cos 30° \\approx 0{,}87$, $\\sin 45° = \\cos 45° \\approx 0{,}71$, $\\sin 60° \\approx 0{,}87$, $\\cos 60° = 0{,}5$.'
 
 def traj():
-    # Horizontal throw from height h with speed v: y = h - 5 x^2 / v^2.
-    return {"kind": "plot", "x": [0, 'v * sqrt(h / 5) * 1.2'], "y": [0, 'h * 1.2'], "functions": [{"expr": 'h - 5 * x^2 / v^2'}], "axes": {"x": 'x, м', "y": 'y, м'}}
+    # Horizontal throw, schematic (no grid, so the range cannot be read off): see HZ below.
+    return HZ('h = {{h}} м', 'L = ?', 'v₀ = {{v}} м/с')
+
+
+def HZ(h, l=None, v=None):
+    """Horizontal throw from a cliff: cliff height, ground to the landing point, dashed path."""
+    xs = [1, 2, 3, 4]
+    pts = [('A', 0, 4), ('O', 0, 0), ('B', 5, 0)] + [(f'P{i}', x, round(4 * (1 - (x / 5) ** 2), 2), True) for i, x in enumerate(xs)]
+    path = ['A'] + [f'P{i}' for i in range(len(xs))] + ['B']
+    segs = [{"from": 'O', "to": 'A', **({"label": h} if h else {})}, {"from": 'O', "to": 'B', **({"label": l} if l else {})}]
+    segs += [{"from": a, "to": b, "dash": True} for a, b in zip(path, path[1:])]
+    kw = {}
+    if v:
+        pts.append(('V', 1.6, 4, True))
+        kw['rays'] = [{"from": 'A', "through": 'V', "label": v}]
+    return cons(pts, segments=segs, **kw)
+
+
+def ANG(a, v=None, l=None, hmax=None):
+    """Throw at angle a (degrees) from the ground: velocity ray with the angle, dashed path."""
+    import math
+    k = math.tan(math.radians(a)) / 8
+    y = lambda x: round(k * x * (8 - x), 2)
+    xs = [1.5, 3, 4, 5, 6.5]
+    pts = [('O', 0, 0), ('B', 8, 0)] + [(f'P{i}', x, y(x), True) for i, x in enumerate(xs)]
+    pts.append(('D', round(2.2 * math.cos(math.radians(a)), 2), round(2.2 * math.sin(math.radians(a)), 2), True))
+    path = ['O'] + [f'P{i}' for i in range(len(xs))] + ['B']
+    segs = [{"from": 'O', "to": 'B', **({"label": l} if l else {})}] + [{"from": p, "to": q, "dash": True} for p, q in zip(path, path[1:])]
+    if hmax:
+        pts.append(('H', 4, 0, True))
+        segs.append({"from": 'H', "to": 'P2', "dash": True, "label": hmax})
+    return cons(pts, segments=segs, rays=[{"from": 'O', "through": 'D', **({"label": v} if v else {})}],
+                angles=[{"at": 'O', "from": 'B', "to": 'D', "s": f'{a}°'}])
 
 T = []
 # ---------- easy (horizontal throw)
@@ -81,4 +112,22 @@ T += [
  multi(H, 'Выберите факторы, увеличивающие дальность горизонтального броска.', ['Большая высота', 'Большая начальная скорость', 'Меньшее ускорение свободного падения (на Луне)', 'Большая масса тела', 'Меньшая высота'], [0, 1, 2], '$L = v_0\\sqrt{2h/g}$.'),
  formula(H, 'Запишите наибольшую высоту подъёма тела, брошенного под углом с вертикальной составляющей скорости $u$ ($g$).', 'u^2 / (2 * g)', ['u', 'g'], '$H = \\dfrac{v_y^2}{2g}$.', rng=(1, 9)),
 ]
+# R3-phys: schematic throws (construction, no grid): the asked length is «?»
+V = 'v₀ = {{v}} м/с'
+figs(T, {
+ 0: HZ('h = {{h}} м'),
+ 15: HZ('h = {{h}} м', '{{l}} м', 'v₀ = ?'),
+ 16: HZ('h = {{h}} м', None, V),
+ 30: HZ('h = {{h}} м', 'L = h', 'v₀ = ?'),
+ 35: HZ('h = {{h}} м', None, V),
+ 37: HZ('h = {{h}} м', 'L = ?', 'v = {{v}} м/с'),
+ 17: ANG(30, V),
+ 18: ANG(30, V),
+ 19: ANG(30, V, hmax='H = ?'),
+ 21: ANG(45, V, 'L = ?'),
+ 23: ANG(60, V),
+ 32: ANG(30, V, 'L = ?'),
+ 33: ANG(45, 'v₀ = ?', '{{l}} м'),
+ 57: ANG(60, V),
+})
 write('physics', 'projectile-bank', T, bank_topic='projectile-motion')

@@ -108,7 +108,53 @@
       "answer": "v^2 / r",
       "tolerance": {},
       "decimals": 1,
-      "unit": "м/с²"
+      "unit": "м/с²",
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "O",
+            "at": [0, 0]
+          },
+          {
+            "name": "A",
+            "at": [3, 0]
+          },
+          {
+            "name": "T",
+            "at": [3, 2.4],
+            "hidden": true
+          }
+        ],
+        "circles": [
+          {
+            "at": "O",
+            "r": 3
+          }
+        ],
+        "segments": [
+          {
+            "from": "O",
+            "to": "A",
+            "label": "r = {{r}} м"
+          }
+        ],
+        "rays": [
+          {
+            "from": "A",
+            "through": "T",
+            "label": "v = {{v}} м/с"
+          }
+        ],
+        "angles": [
+          {
+            "at": "A",
+            "from": "O",
+            "to": "T",
+            "right": true
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -365,7 +411,53 @@
       "answer": "2 * 3.14 * r * n",
       "tolerance": {},
       "decimals": 1,
-      "unit": "м/с"
+      "unit": "м/с",
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "O",
+            "at": [0, 0]
+          },
+          {
+            "name": "A",
+            "at": [3, 0]
+          },
+          {
+            "name": "T",
+            "at": [3, 2.4],
+            "hidden": true
+          }
+        ],
+        "circles": [
+          {
+            "at": "O",
+            "r": 3
+          }
+        ],
+        "segments": [
+          {
+            "from": "O",
+            "to": "A",
+            "label": "r = {{r}} м"
+          }
+        ],
+        "rays": [
+          {
+            "from": "A",
+            "through": "T",
+            "label": "v = ?"
+          }
+        ],
+        "angles": [
+          {
+            "at": "A",
+            "from": "O",
+            "to": "T",
+            "right": true
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -396,7 +488,39 @@
       "answer": "4 * 3.14^2 * r / t^2",
       "tolerance": {},
       "decimals": 1,
-      "unit": "м/с²"
+      "unit": "м/с²",
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "O",
+            "at": [0, 0]
+          },
+          {
+            "name": "A",
+            "at": [3, 0]
+          },
+          {
+            "name": "t",
+            "at": [3, 2.4],
+            "hidden": true
+          }
+        ],
+        "circles": [
+          {
+            "at": "O",
+            "r": 3
+          }
+        ],
+        "segments": [
+          {
+            "from": "O",
+            "to": "A",
+            "label": "r = {{r}} м"
+          }
+        ],
+        "angles": []
+      }
     },
     "texts": {
       "ru": {
@@ -427,7 +551,53 @@
       "answer": "(v / 3.6)^2 / r",
       "tolerance": {},
       "decimals": 2,
-      "unit": "м/с²"
+      "unit": "м/с²",
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "O",
+            "at": [0, 0]
+          },
+          {
+            "name": "A",
+            "at": [3, 0]
+          },
+          {
+            "name": "T",
+            "at": [3, 2.4],
+            "hidden": true
+          }
+        ],
+        "circles": [
+          {
+            "at": "O",
+            "r": 3
+          }
+        ],
+        "segments": [
+          {
+            "from": "O",
+            "to": "A",
+            "label": "r = {{r}} м"
+          }
+        ],
+        "rays": [
+          {
+            "from": "A",
+            "through": "T",
+            "label": "v = {{v}} км/ч"
+          }
+        ],
+        "angles": [
+          {
+            "at": "A",
+            "from": "O",
+            "to": "T",
+            "right": true
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -458,7 +628,53 @@
       "answer": "sqrt(a * r)",
       "tolerance": {},
       "decimals": 1,
-      "unit": "м/с"
+      "unit": "м/с",
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "O",
+            "at": [0, 0]
+          },
+          {
+            "name": "A",
+            "at": [3, 0]
+          },
+          {
+            "name": "T",
+            "at": [3, 2.4],
+            "hidden": true
+          }
+        ],
+        "circles": [
+          {
+            "at": "O",
+            "r": 3
+          }
+        ],
+        "segments": [
+          {
+            "from": "O",
+            "to": "A",
+            "label": "r = {{r}} м"
+          }
+        ],
+        "rays": [
+          {
+            "from": "A",
+            "through": "T",
+            "label": "v = ?"
+          }
+        ],
+        "angles": [
+          {
+            "at": "A",
+            "from": "O",
+            "to": "T",
+            "right": true
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -580,7 +796,53 @@
       "answer": "w * r",
       "tolerance": {},
       "decimals": 1,
-      "unit": "м/с"
+      "unit": "м/с",
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "O",
+            "at": [0, 0]
+          },
+          {
+            "name": "A",
+            "at": [3, 0]
+          },
+          {
+            "name": "T",
+            "at": [3, 2.4],
+            "hidden": true
+          }
+        ],
+        "circles": [
+          {
+            "at": "O",
+            "r": 3
+          }
+        ],
+        "segments": [
+          {
+            "from": "O",
+            "to": "A",
+            "label": "r = {{r}} м"
+          }
+        ],
+        "rays": [
+          {
+            "from": "A",
+            "through": "T",
+            "label": "v = ?"
+          }
+        ],
+        "angles": [
+          {
+            "at": "A",
+            "from": "O",
+            "to": "T",
+            "right": true
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -797,7 +1059,50 @@
       "answer": "n1 * r1 / r2",
       "tolerance": {},
       "decimals": 1,
-      "unit": "об/с"
+      "unit": "об/с",
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "O₁",
+            "at": [0, 0]
+          },
+          {
+            "name": "A",
+            "at": [1.5, 0]
+          },
+          {
+            "name": "O₂",
+            "at": [4.5, 0]
+          },
+          {
+            "name": "B",
+            "at": [4.5, 3]
+          }
+        ],
+        "circles": [
+          {
+            "at": "O₁",
+            "r": 1.5
+          },
+          {
+            "at": "O₂",
+            "r": 3
+          }
+        ],
+        "segments": [
+          {
+            "from": "O₁",
+            "to": "A",
+            "label": "{{r1}} см"
+          },
+          {
+            "from": "O₂",
+            "to": "B",
+            "label": "{{r2}} см"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -828,7 +1133,39 @@
       "answer": "2 * 3.14 * sqrt(r / a)",
       "tolerance": {},
       "decimals": 2,
-      "unit": "с"
+      "unit": "с",
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "O",
+            "at": [0, 0]
+          },
+          {
+            "name": "A",
+            "at": [3, 0]
+          },
+          {
+            "name": "T",
+            "at": [3, 2.4],
+            "hidden": true
+          }
+        ],
+        "circles": [
+          {
+            "at": "O",
+            "r": 3
+          }
+        ],
+        "segments": [
+          {
+            "from": "O",
+            "to": "A",
+            "label": "r = {{r}} м"
+          }
+        ],
+        "angles": []
+      }
     },
     "texts": {
       "ru": {
