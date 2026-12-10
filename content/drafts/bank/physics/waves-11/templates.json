@@ -102,7 +102,36 @@
       "constraints": [],
       "answer": "340 * t / 2",
       "tolerance": {},
-      "unit": "м"
+      "unit": "м",
+      "figure": {
+        "kind": "numberline",
+        "from": -0.15,
+        "to": 1.15,
+        "numbers": false,
+        "points": [
+          {
+            "x": 0,
+            "label": "человек"
+          },
+          {
+            "x": 1,
+            "label": "скала"
+          }
+        ],
+        "arrows": [
+          {
+            "from": 0,
+            "to": 1,
+            "label": "s = ?",
+            "row": 0
+          },
+          {
+            "from": 1,
+            "to": 0,
+            "row": 1
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -361,7 +390,31 @@
       "answer": "340 * t / 1000",
       "tolerance": {},
       "decimals": 2,
-      "unit": "км"
+      "unit": "км",
+      "figure": {
+        "kind": "numberline",
+        "from": -0.15,
+        "to": 1.15,
+        "numbers": false,
+        "points": [
+          {
+            "x": 0,
+            "label": "молния"
+          },
+          {
+            "x": 1,
+            "label": "наблюдатель"
+          }
+        ],
+        "arrows": [
+          {
+            "from": 0,
+            "to": 1,
+            "label": "s = ?",
+            "row": 0
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -525,7 +578,36 @@
       "answer": "3e8 * t * 1e-6 / 2 / 1000",
       "tolerance": {},
       "decimals": 1,
-      "unit": "км"
+      "unit": "км",
+      "figure": {
+        "kind": "numberline",
+        "from": -0.15,
+        "to": 1.15,
+        "numbers": false,
+        "points": [
+          {
+            "x": 0,
+            "label": "радиолокатор"
+          },
+          {
+            "x": 1,
+            "label": "цель"
+          }
+        ],
+        "arrows": [
+          {
+            "from": 0,
+            "to": 1,
+            "label": "s = ?",
+            "row": 0
+          },
+          {
+            "from": 1,
+            "to": 0,
+            "row": 1
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -1098,7 +1180,41 @@
       "answer": "340 * (t1 + t2) / 2",
       "tolerance": {},
       "decimals": 0,
-      "unit": "м"
+      "unit": "м",
+      "figure": {
+        "kind": "numberline",
+        "from": -0.15,
+        "to": 1.15,
+        "numbers": false,
+        "points": [
+          {
+            "x": 0,
+            "label": "скала"
+          },
+          {
+            "x": 0.35,
+            "label": "человек"
+          },
+          {
+            "x": 1,
+            "label": "скала"
+          }
+        ],
+        "arrows": [
+          {
+            "from": 0.35,
+            "to": 0,
+            "label": "{{t1}} с",
+            "row": 0
+          },
+          {
+            "from": 0.35,
+            "to": 1,
+            "label": "{{t2}} с",
+            "row": 1
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
