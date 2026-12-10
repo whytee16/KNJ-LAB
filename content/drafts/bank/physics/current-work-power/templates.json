@@ -120,7 +120,14 @@
       "constraints": [],
       "answer": "i^2 * r * t",
       "tolerance": {},
-      "unit": "Дж"
+      "unit": "Дж",
+      "figure": {
+        "kind": "circuit",
+        "mode": "series",
+        "resistors": ["{{r}} Ом"],
+        "ammeter": true,
+        "voltmeter": "none"
+      }
     },
     "texts": {
       "ru": {
@@ -405,7 +412,15 @@
       "answer": "u^2 / r",
       "tolerance": {},
       "decimals": 1,
-      "unit": "Вт"
+      "unit": "Вт",
+      "figure": {
+        "kind": "circuit",
+        "mode": "series",
+        "resistors": ["{{r}} Ом"],
+        "ammeter": false,
+        "voltmeter": "none",
+        "source": "{{u}} В"
+      }
     },
     "texts": {
       "ru": {
@@ -498,7 +513,15 @@
       "answer": "(u / (r1 + r2))^2 * r1",
       "tolerance": {},
       "decimals": 1,
-      "unit": "Вт"
+      "unit": "Вт",
+      "figure": {
+        "kind": "circuit",
+        "mode": "series",
+        "resistors": ["{{r1}} Ом", "{{r2}} Ом"],
+        "ammeter": false,
+        "voltmeter": "none",
+        "source": "{{u}} В"
+      }
     },
     "texts": {
       "ru": {
@@ -694,7 +717,15 @@
       "answer": "u^2 / r * t * 60 / 1000",
       "tolerance": {},
       "decimals": 0,
-      "unit": "кДж"
+      "unit": "кДж",
+      "figure": {
+        "kind": "circuit",
+        "mode": "series",
+        "resistors": ["спираль {{r}} Ом"],
+        "ammeter": false,
+        "voltmeter": "none",
+        "source": "{{u}} В"
+      }
     },
     "texts": {
       "ru": {
@@ -840,7 +871,15 @@
       "answer": "p1 * p2^2 / (p1 + p2)^2",
       "tolerance": {},
       "decimals": 1,
-      "unit": "Вт"
+      "unit": "Вт",
+      "figure": {
+        "kind": "circuit",
+        "mode": "series",
+        "resistors": ["{{p1}} Вт", "{{p2}} Вт"],
+        "ammeter": false,
+        "voltmeter": "none",
+        "source": "220 В"
+      }
     },
     "texts": {
       "ru": {
@@ -1256,7 +1295,15 @@
       "answer": "rw / (rw + r) * 100",
       "tolerance": {},
       "decimals": 1,
-      "unit": "%"
+      "unit": "%",
+      "figure": {
+        "kind": "circuit",
+        "mode": "series",
+        "resistors": ["{{rw}} Ом", "{{r}} Ом"],
+        "ammeter": false,
+        "voltmeter": "none",
+        "source": "{{u}} В"
+      }
     },
     "texts": {
       "ru": {

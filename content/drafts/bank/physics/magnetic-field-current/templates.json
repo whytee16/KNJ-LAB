@@ -435,7 +435,24 @@
       "type": "single_choice",
       "params": [],
       "constraints": [],
-      "correct": 0
+      "correct": 0,
+      "figure": {
+        "kind": "field",
+        "w": 8,
+        "h": 4,
+        "wires": [
+          {
+            "at": [2.5, 2],
+            "current": "in",
+            "label": "I₁"
+          },
+          {
+            "at": [5.5, 2],
+            "current": "in",
+            "label": "I₂"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -453,7 +470,24 @@
       "type": "single_choice",
       "params": [],
       "constraints": [],
-      "correct": 0
+      "correct": 0,
+      "figure": {
+        "kind": "field",
+        "w": 8,
+        "h": 4,
+        "wires": [
+          {
+            "at": [2.5, 2],
+            "current": "in",
+            "label": "I₁"
+          },
+          {
+            "at": [5.5, 2],
+            "current": "out",
+            "label": "I₂"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -657,7 +691,24 @@
       "answer": "b * i * l",
       "tolerance": {},
       "decimals": 2,
-      "unit": "Н"
+      "unit": "Н",
+      "figure": {
+        "kind": "field",
+        "w": 8,
+        "h": 5,
+        "uniform": {
+          "type": "B_in",
+          "label": "B = {{b}} Тл"
+        },
+        "conductors": [
+          {
+            "from": [1, 2.5],
+            "to": [7, 2.5],
+            "label": "I"
+          }
+        ],
+        "vectors": []
+      }
     },
     "texts": {
       "ru": {
@@ -699,7 +750,24 @@
       "answer": "f / (b * l)",
       "tolerance": {},
       "decimals": 1,
-      "unit": "А"
+      "unit": "А",
+      "figure": {
+        "kind": "field",
+        "w": 8,
+        "h": 5,
+        "uniform": {
+          "type": "B_in",
+          "label": "B = {{b}} Тл"
+        },
+        "conductors": [
+          {
+            "from": [1, 2.5],
+            "to": [7, 2.5],
+            "label": "I = ?"
+          }
+        ],
+        "vectors": []
+      }
     },
     "texts": {
       "ru": {
@@ -800,7 +868,39 @@
       "answer": "m / 1000 * 10 / (b * l)",
       "tolerance": {},
       "decimals": 1,
-      "unit": "А"
+      "unit": "А",
+      "figure": {
+        "kind": "field",
+        "w": 8,
+        "h": 5,
+        "uniform": {
+          "type": "B_in",
+          "label": "B = {{b}} Тл"
+        },
+        "conductors": [
+          {
+            "from": [1, 2.5],
+            "to": [7, 2.5],
+            "label": "I = ?"
+          }
+        ],
+        "vectors": [
+          {
+            "at": [5.5, 2.5],
+            "angle": 90,
+            "size": 1.6,
+            "kind": "F",
+            "label": "F"
+          },
+          {
+            "at": [5.5, 2.5],
+            "angle": -90,
+            "size": 1.6,
+            "kind": "F",
+            "label": "mg"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -1034,7 +1134,24 @@
       "answer": "b * i * l * s / 100",
       "tolerance": {},
       "decimals": 3,
-      "unit": "Дж"
+      "unit": "Дж",
+      "figure": {
+        "kind": "field",
+        "w": 8,
+        "h": 5,
+        "uniform": {
+          "type": "B_in",
+          "label": "B = {{b}} Тл"
+        },
+        "conductors": [
+          {
+            "from": [1, 2.5],
+            "to": [7, 2.5],
+            "label": "I"
+          }
+        ],
+        "vectors": []
+      }
     },
     "texts": {
       "ru": {

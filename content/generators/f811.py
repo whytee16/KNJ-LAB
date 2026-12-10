@@ -76,6 +76,18 @@ T += [
  num(H, AMP + ' Какую механическую мощность развивает проводник длиной {{l}} м с током {{i}} А в поле {{b}} Тл, двигаясь со скоростью {{v}} м/с вдоль силы?', 'b * i * l * v', 'Вт', '$P = Fv = BIlv$.', [C('l', [0.2, 0.5]), C('i', [5, 10]), C('b', [0.2, 0.5]), C('v', [1, 2])], decimals=2),
  formula(H, 'Проводник массой $m$ и длиной $l$ висит в поле $b$ так, что сила Ампера уравновешивает тяжесть ($g = 10$). Запишите ток $i$.', '10 * m / (b * l)', ['m', 'b', 'l'], '$BIl = mg$.', rng=(1, 9)),
 ]
+# R3-phys: B into the page (×), a conductor with current, wires seen end-on
+def BC(cl, b='B = {{b}} Тл', vs=()):
+    return field(w=8, h=5, uniform={"type": 'B_in', "label": b}, conductors=[{"from": [1, 2.5], "to": [7, 2.5], "label": cl}],
+                 vectors=[{"at": [5.5, 2.5], "angle": a, "size": 1.6, "kind": 'F', "label": l} for a, l in vs])
+figs(T, {
+ 20: field(w=8, h=4, wires=[{"at": [2.5, 2], "current": 'in', "label": 'I₁'}, {"at": [5.5, 2], "current": 'in', "label": 'I₂'}]),
+ 21: field(w=8, h=4, wires=[{"at": [2.5, 2], "current": 'in', "label": 'I₁'}, {"at": [5.5, 2], "current": 'out', "label": 'I₂'}]),
+ 30: BC('I'),
+ 31: BC('I = ?'),
+ 35: BC('I = ?', vs=[(90, 'F'), (-90, 'mg')]),
+ 45: BC('I'),
+})
 topic = {"slug": "magnetic-field-current", "subject": "physics", "locale": "ru",
  "title": "Магнитное поле тока. Электромагниты",
  "summary": "Опыт Эрстеда, магнитное поле прямого тока и катушки, правило буравчика, электромагниты, магнитное поле Земли, действие поля на ток.",

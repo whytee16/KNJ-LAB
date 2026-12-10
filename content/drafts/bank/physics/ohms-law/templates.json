@@ -25,7 +25,15 @@
       ],
       "answer": "u / r",
       "tolerance": {},
-      "unit": "А"
+      "unit": "А",
+      "figure": {
+        "kind": "circuit",
+        "mode": "series",
+        "resistors": ["{{r}} Ом"],
+        "ammeter": true,
+        "voltmeter": "none",
+        "source": "{{u}} В"
+      }
     },
     "texts": {
       "ru": {
@@ -158,7 +166,14 @@
       "constraints": [],
       "answer": "r / 2",
       "tolerance": {},
-      "unit": "Ом"
+      "unit": "Ом",
+      "figure": {
+        "kind": "circuit",
+        "mode": "parallel",
+        "resistors": ["{{r}} Ом", "{{r}} Ом"],
+        "ammeter": false,
+        "voltmeter": "none"
+      }
     },
     "texts": {
       "ru": {
@@ -283,7 +298,14 @@
       "constraints": [],
       "answer": "3 * r",
       "tolerance": {},
-      "unit": "Ом"
+      "unit": "Ом",
+      "figure": {
+        "kind": "circuit",
+        "mode": "series",
+        "resistors": ["{{r}} Ом", "{{r}} Ом", "{{r}} Ом"],
+        "ammeter": false,
+        "voltmeter": "none"
+      }
     },
     "texts": {
       "ru": {
@@ -456,7 +478,14 @@
       "answer": "i * r1",
       "tolerance": {},
       "decimals": 1,
-      "unit": "В"
+      "unit": "В",
+      "figure": {
+        "kind": "circuit",
+        "mode": "series",
+        "resistors": ["{{r1}} Ом", "{{r2}} Ом"],
+        "ammeter": true,
+        "voltmeter": "first"
+      }
     },
     "texts": {
       "ru": {
@@ -492,7 +521,15 @@
       "answer": "u / r1 + u / r2",
       "tolerance": {},
       "decimals": 2,
-      "unit": "А"
+      "unit": "А",
+      "figure": {
+        "kind": "circuit",
+        "mode": "parallel",
+        "resistors": ["{{r1}} Ом", "{{r2}} Ом"],
+        "ammeter": true,
+        "voltmeter": "none",
+        "source": "{{u}} В"
+      }
     },
     "texts": {
       "ru": {
@@ -528,7 +565,15 @@
       "answer": "(u - ul) / i",
       "tolerance": {},
       "decimals": 1,
-      "unit": "Ом"
+      "unit": "Ом",
+      "figure": {
+        "kind": "circuit",
+        "mode": "series",
+        "resistors": ["лампа", "R = ?"],
+        "ammeter": true,
+        "voltmeter": "none",
+        "source": "{{u}} В"
+      }
     },
     "texts": {
       "ru": {
@@ -559,7 +604,15 @@
       "answer": "3 * u / r",
       "tolerance": {},
       "decimals": 1,
-      "unit": "А"
+      "unit": "А",
+      "figure": {
+        "kind": "circuit",
+        "mode": "parallel",
+        "resistors": ["{{r}} Ом", "{{r}} Ом", "{{r}} Ом"],
+        "ammeter": true,
+        "voltmeter": "none",
+        "source": "{{u}} В"
+      }
     },
     "texts": {
       "ru": {
@@ -655,7 +708,14 @@
       "answer": "i1 * r1 / r2",
       "tolerance": {},
       "decimals": 2,
-      "unit": "А"
+      "unit": "А",
+      "figure": {
+        "kind": "circuit",
+        "mode": "parallel",
+        "resistors": ["{{r1}} Ом", "{{r2}} Ом"],
+        "ammeter": false,
+        "voltmeter": "none"
+      }
     },
     "texts": {
       "ru": {
@@ -923,7 +983,14 @@
       "answer": "r * rt / (r - rt)",
       "tolerance": {},
       "decimals": 1,
-      "unit": "Ом"
+      "unit": "Ом",
+      "figure": {
+        "kind": "circuit",
+        "mode": "parallel",
+        "resistors": ["{{r}} Ом", "R = ?"],
+        "ammeter": false,
+        "voltmeter": "none"
+      }
     },
     "texts": {
       "ru": {
@@ -959,7 +1026,15 @@
       "answer": "(u - ul) / i",
       "tolerance": {},
       "decimals": 1,
-      "unit": "Ом"
+      "unit": "Ом",
+      "figure": {
+        "kind": "circuit",
+        "mode": "series",
+        "resistors": ["лампа", "Rд = ?"],
+        "ammeter": false,
+        "voltmeter": "none",
+        "source": "{{u}} В"
+      }
     },
     "texts": {
       "ru": {
@@ -1013,7 +1088,14 @@
       "answer": "1 / (1 / r1 + 1 / r2 + 1 / r3)",
       "tolerance": {},
       "decimals": 2,
-      "unit": "Ом"
+      "unit": "Ом",
+      "figure": {
+        "kind": "circuit",
+        "mode": "parallel",
+        "resistors": ["{{r1}} Ом", "{{r2}} Ом", "{{r3}} Ом"],
+        "ammeter": false,
+        "voltmeter": "none"
+      }
     },
     "texts": {
       "ru": {
@@ -1073,7 +1155,14 @@
       "answer": "u1 * (r1 + r2) / r1",
       "tolerance": {},
       "decimals": 1,
-      "unit": "В"
+      "unit": "В",
+      "figure": {
+        "kind": "circuit",
+        "mode": "series",
+        "resistors": ["{{r1}} Ом", "{{r2}} Ом"],
+        "ammeter": false,
+        "voltmeter": "first"
+      }
     },
     "texts": {
       "ru": {
@@ -1244,7 +1333,15 @@
       "answer": "u / i - rl",
       "tolerance": {},
       "decimals": 1,
-      "unit": "Ом"
+      "unit": "Ом",
+      "figure": {
+        "kind": "circuit",
+        "mode": "series",
+        "resistors": ["{{rl}} Ом", "R = ?"],
+        "ammeter": true,
+        "voltmeter": "none",
+        "source": "{{u}} В"
+      }
     },
     "texts": {
       "ru": {
@@ -1637,7 +1734,15 @@
       "answer": "u * (1 / r1 + 1 / r2 + 1 / r3)",
       "tolerance": {},
       "decimals": 2,
-      "unit": "А"
+      "unit": "А",
+      "figure": {
+        "kind": "circuit",
+        "mode": "parallel",
+        "resistors": ["{{r1}} Ом", "{{r2}} Ом", "{{r3}} Ом"],
+        "ammeter": true,
+        "voltmeter": "none",
+        "source": "{{u}} В"
+      }
     },
     "texts": {
       "ru": {

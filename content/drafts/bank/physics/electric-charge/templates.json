@@ -321,7 +321,40 @@
       "answer": "9000000000 * (q / 1000000)^2 / r^2",
       "tolerance": {},
       "decimals": 2,
-      "unit": "Н"
+      "unit": "Н",
+      "figure": {
+        "kind": "field",
+        "w": 8,
+        "h": 3,
+        "charges": [
+          {
+            "at": [2, 1.5],
+            "sign": "+",
+            "label": "{{q}} мкКл"
+          },
+          {
+            "at": [6, 1.5],
+            "sign": "+",
+            "label": "{{q}} мкКл"
+          }
+        ],
+        "vectors": [
+          {
+            "at": [2, 1.5],
+            "angle": 180,
+            "size": 1.7,
+            "kind": "F",
+            "label": "F"
+          },
+          {
+            "at": [6, 1.5],
+            "angle": 0,
+            "size": 1.7,
+            "kind": "F",
+            "label": "F = ?"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -584,7 +617,40 @@
       "answer": "9000000000 * q1 * q2 * 1e-18 / (r / 100)^2 * 1000000",
       "tolerance": {},
       "decimals": 1,
-      "unit": "мкН"
+      "unit": "мкН",
+      "figure": {
+        "kind": "field",
+        "w": 8,
+        "h": 3,
+        "charges": [
+          {
+            "at": [2, 1.5],
+            "sign": "+",
+            "label": "{{q1}} нКл"
+          },
+          {
+            "at": [6, 1.5],
+            "sign": "+",
+            "label": "{{q2}} нКл"
+          }
+        ],
+        "vectors": [
+          {
+            "at": [2, 1.5],
+            "angle": 180,
+            "size": 1.7,
+            "kind": "F",
+            "label": "F"
+          },
+          {
+            "at": [6, 1.5],
+            "angle": 0,
+            "size": 1.7,
+            "kind": "F",
+            "label": "F = ?"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -703,7 +769,25 @@
       "constraints": [],
       "answer": "((q1 + q2) / 2)^2 / abs(q1 * q2)",
       "tolerance": {},
-      "decimals": 2
+      "decimals": 2,
+      "figure": {
+        "kind": "field",
+        "w": 8,
+        "h": 3,
+        "charges": [
+          {
+            "at": [2, 1.5],
+            "sign": "+",
+            "label": "{{q1}} нКл"
+          },
+          {
+            "at": [6, 1.5],
+            "sign": "+",
+            "label": "{{q2}} нКл"
+          }
+        ],
+        "vectors": []
+      }
     },
     "texts": {
       "ru": {
@@ -757,7 +841,40 @@
       "answer": "9000000000 * q1 * q2 * 1e-12 / (r / 100)^2",
       "tolerance": {},
       "decimals": 2,
-      "unit": "Н"
+      "unit": "Н",
+      "figure": {
+        "kind": "field",
+        "w": 8,
+        "h": 3,
+        "charges": [
+          {
+            "at": [2, 1.5],
+            "sign": "+",
+            "label": "{{q1}} мкКл"
+          },
+          {
+            "at": [6, 1.5],
+            "sign": "+",
+            "label": "{{q2}} мкКл"
+          }
+        ],
+        "vectors": [
+          {
+            "at": [2, 1.5],
+            "angle": 180,
+            "size": 1.7,
+            "kind": "F",
+            "label": "F"
+          },
+          {
+            "at": [6, 1.5],
+            "angle": 0,
+            "size": 1.7,
+            "kind": "F",
+            "label": "F = ?"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -774,7 +891,25 @@
       "type": "single_choice",
       "params": [],
       "constraints": [],
-      "correct": 0
+      "correct": 0,
+      "figure": {
+        "kind": "field",
+        "w": 8,
+        "h": 3,
+        "charges": [
+          {
+            "at": [2, 1.5],
+            "sign": "+",
+            "label": "+q"
+          },
+          {
+            "at": [6, 1.5],
+            "sign": "+",
+            "label": "+4q"
+          }
+        ],
+        "vectors": []
+      }
     },
     "texts": {
       "ru": {
@@ -969,7 +1104,33 @@
       "answer": "9000000000 * q1 * q2 * 1e-18 / (r / 100)^2 * 1000000",
       "tolerance": {},
       "decimals": 1,
-      "unit": "мкН"
+      "unit": "мкН",
+      "figure": {
+        "kind": "field",
+        "w": 8,
+        "h": 3,
+        "charges": [
+          {
+            "at": [2, 1.5],
+            "sign": "+",
+            "label": "{{q1}} нКл"
+          },
+          {
+            "at": [6, 1.5],
+            "sign": "+",
+            "label": "{{q2}} нКл"
+          }
+        ],
+        "vectors": [
+          {
+            "at": [2, 1.5],
+            "angle": 180,
+            "size": 1.7,
+            "kind": "F",
+            "label": "F"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -1165,7 +1326,38 @@
       "answer": "9000000000 * (q * 1e-9)^2 * (1 / (a / 100)^2 + 1 / (2 * a / 100)^2) * 1000000",
       "tolerance": {},
       "decimals": 1,
-      "unit": "мкН"
+      "unit": "мкН",
+      "figure": {
+        "kind": "field",
+        "w": 9,
+        "h": 3,
+        "charges": [
+          {
+            "at": [1.5, 1.5],
+            "sign": "+",
+            "label": "{{q}} нКл"
+          },
+          {
+            "at": [4.5, 1.5],
+            "sign": "+",
+            "label": "{{q}} нКл"
+          },
+          {
+            "at": [7.5, 1.5],
+            "sign": "+",
+            "label": "{{q}} нКл"
+          }
+        ],
+        "vectors": [
+          {
+            "at": [7.5, 1.5],
+            "angle": 0,
+            "size": 1.6,
+            "kind": "F",
+            "label": "F = ?"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -1276,7 +1468,29 @@
       "answer": "9000000000 * q3 * 1e-9 * (q1 + q2) * 1e-9 / (l / 200)^2 * 1000000",
       "tolerance": {},
       "decimals": 1,
-      "unit": "мкН"
+      "unit": "мкН",
+      "figure": {
+        "kind": "field",
+        "w": 9,
+        "h": 3,
+        "charges": [
+          {
+            "at": [1.5, 1.5],
+            "sign": "+",
+            "label": "{{q1}} нКл"
+          },
+          {
+            "at": [4.5, 1.5],
+            "sign": "+",
+            "label": "{{q3}} нКл"
+          },
+          {
+            "at": [7.5, 1.5],
+            "sign": "-",
+            "label": "−{{q2}} нКл"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {

@@ -77,4 +77,22 @@ T += [
  num(H, 'Резисторы {{r1}}, {{r2}}, {{r3}} Ом соединены параллельно к {{u}} В. Найдите ток через неразветвлённую часть.', 'u * (1 / r1 + 1 / r2 + 1 / r3)', 'А', '$I = U\\left(\\dfrac{1}{R_1} + \\dfrac{1}{R_2} + \\dfrac{1}{R_3}\\right)$.', [C('r1', [2, 4]), C('r2', [4, 8]), C('r3', [8, 16]), C('u', [8, 16])], decimals=2),
  formula(H, 'Сопротивления при последовательном и параллельном соединении двух резисторов равны $s$ и $p$. Запишите произведение сопротивлений $R_1R_2$.', 's * p', ['s', 'p'], '$R_p = \\dfrac{R_1R_2}{R_1 + R_2} = \\dfrac{R_1R_2}{R_s}$.', rng=(1, 9)),
 ]
+# R3-phys: circuit diagrams; the unknown resistor is labelled «?»
+O = lambda k: '{{%s}} Ом' % k
+figs(T, {
+ 0: circ('series', [O('r')], '{{u}} В', A=True),
+ 4: circ('parallel', [O('r'), O('r')]),
+ 10: circ('series', [O('r'), O('r'), O('r')]),
+ 16: circ('series', [O('r1'), O('r2')], A=True, V='first'),
+ 17: circ('parallel', [O('r1'), O('r2')], '{{u}} В', A=True),
+ 18: circ('series', ['лампа', 'R = ?'], '{{u}} В', A=True),
+ 19: circ('parallel', [O('r'), O('r'), O('r')], '{{u}} В', A=True),
+ 23: circ('parallel', [O('r1'), O('r2')]),
+ 32: circ('parallel', [O('r'), 'R = ?']),
+ 33: circ('series', ['лампа', 'Rд = ?'], '{{u}} В'),
+ 35: circ('parallel', [O('r1'), O('r2'), O('r3')]),
+ 37: circ('series', [O('r1'), O('r2')], V='first'),
+ 44: circ('series', ['{{rl}} Ом', 'R = ?'], '{{u}} В', A=True),
+ 58: circ('parallel', [O('r1'), O('r2'), O('r3')], '{{u}} В', A=True),
+})
 write('physics', 'ohms-law', T, bank_topic='ohms-law-connections')
