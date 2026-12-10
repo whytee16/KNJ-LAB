@@ -515,3 +515,11 @@ def rtri(hyp, leg_a=None, leg_b=None, angle=None):
             {"from": 'C', "to": 'B', **({"label": leg_b} if leg_b else {})}]
     angs = [{"at": 'C', "from": 'B', "to": 'A', "right": True}] + ([{"at": 'B', "from": 'A', "to": 'C', "s": angle}] if angle else [])
     return cons(pts, segments=segs, angles=angs)
+
+
+def area(fs, a, b, x, y, to_f=None):
+    """The region under the graph fs[0] (or between fs[0] and fs[to_f]) from a to b, shaded; no value
+    of the area is written."""
+    f = graph(x, y, functions=[(e, l) for e, l in fs], ax='x', ay='y')
+    f["shade"] = {"f": 0, "from": a, "to": b, **({"to_f": to_f} if to_f is not None else {})}
+    return f

@@ -113,7 +113,29 @@
       "params": [],
       "constraints": [],
       "answer": "2",
-      "tolerance": {}
+      "tolerance": {},
+      "figure": {
+        "kind": "plot",
+        "x": [-0.5, 3.6],
+        "y": [-0.5, 1.4],
+        "axes": {
+          "x": "x",
+          "y": "y"
+        },
+        "lines": [],
+        "functions": [
+          {
+            "expr": "sin(x)",
+            "label": "y = sin x"
+          }
+        ],
+        "points": [],
+        "shade": {
+          "f": 0,
+          "from": 0,
+          "to": "pi"
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -375,7 +397,29 @@
       "params": [],
       "constraints": [],
       "answer": "1",
-      "tolerance": {}
+      "tolerance": {},
+      "figure": {
+        "kind": "plot",
+        "x": [-0.5, 2],
+        "y": [-0.5, 1.4],
+        "axes": {
+          "x": "x",
+          "y": "y"
+        },
+        "lines": [],
+        "functions": [
+          {
+            "expr": "cos(x)",
+            "label": "y = cos x"
+          }
+        ],
+        "points": [],
+        "shade": {
+          "f": 0,
+          "from": 0,
+          "to": "pi / 2"
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -405,7 +449,29 @@
       "constraints": [],
       "answer": "(b^3 - a^3) / 3",
       "tolerance": {},
-      "decimals": 2
+      "decimals": 2,
+      "figure": {
+        "kind": "plot",
+        "x": [-0.5, "b + 0.5"],
+        "y": [-0.5, "b^2 + 1"],
+        "axes": {
+          "x": "x",
+          "y": "y"
+        },
+        "lines": [],
+        "functions": [
+          {
+            "expr": "x^2",
+            "label": "y = x²"
+          }
+        ],
+        "points": [],
+        "shade": {
+          "f": 0,
+          "from": "a",
+          "to": "b"
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -501,7 +567,29 @@
       ],
       "constraints": [],
       "answer": "b^4 / 4",
-      "tolerance": {}
+      "tolerance": {},
+      "figure": {
+        "kind": "plot",
+        "x": [-0.5, "b + 0.5"],
+        "y": [-1, "b^3 + 2"],
+        "axes": {
+          "x": "x",
+          "y": "y"
+        },
+        "lines": [],
+        "functions": [
+          {
+            "expr": "x^3",
+            "label": "y = x³"
+          }
+        ],
+        "points": [],
+        "shade": {
+          "f": 0,
+          "from": 0,
+          "to": "b"
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -837,7 +925,28 @@
       "constraints": [],
       "answer": "k^3 / 6",
       "tolerance": {},
-      "decimals": 2
+      "decimals": 2,
+      "figure": {
+        "kind": "plot",
+        "x": [-0.5, "k + 0.5"],
+        "y": [-1, "k^2 / 4 + 1"],
+        "axes": {
+          "x": "x",
+          "y": "y"
+        },
+        "lines": [],
+        "functions": [
+          {
+            "expr": "k * x - x^2"
+          }
+        ],
+        "points": [],
+        "shade": {
+          "f": 0,
+          "from": 0,
+          "to": "k"
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -916,7 +1025,29 @@
       "constraints": [],
       "answer": "2 * b^1.5 / 3",
       "tolerance": {},
-      "decimals": 2
+      "decimals": 2,
+      "figure": {
+        "kind": "plot",
+        "x": [-0.5, "b + 0.5"],
+        "y": [-0.5, "sqrt(b) + 0.5"],
+        "axes": {
+          "x": "x",
+          "y": "y"
+        },
+        "lines": [],
+        "functions": [
+          {
+            "expr": "sqrt(x)",
+            "label": "y = √x"
+          }
+        ],
+        "points": [],
+        "shade": {
+          "f": 0,
+          "from": 0,
+          "to": "b"
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -941,7 +1072,29 @@
       "constraints": [],
       "answer": "log(b)",
       "tolerance": {},
-      "decimals": 2
+      "decimals": 2,
+      "figure": {
+        "kind": "plot",
+        "x": [0.3, "b + 0.5"],
+        "y": [-0.3, 3],
+        "axes": {
+          "x": "x",
+          "y": "y"
+        },
+        "lines": [],
+        "functions": [
+          {
+            "expr": "1 / x",
+            "label": "y = 1/x"
+          }
+        ],
+        "points": [],
+        "shade": {
+          "f": 0,
+          "from": 1,
+          "to": "b"
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -1245,7 +1398,32 @@
       "constraints": [],
       "answer": "(4 / 3) * (c / 2)^1.5 * 2",
       "tolerance": {},
-      "decimals": 2
+      "decimals": 2,
+      "figure": {
+        "kind": "plot",
+        "x": ["-sqrt(c) - 0.3", "sqrt(c) + 0.3"],
+        "y": [-1, "c + 1"],
+        "axes": {
+          "x": "x",
+          "y": "y"
+        },
+        "lines": [],
+        "functions": [
+          {
+            "expr": "c - x^2"
+          },
+          {
+            "expr": "x^2"
+          }
+        ],
+        "points": [],
+        "shade": {
+          "f": 0,
+          "from": "-sqrt(c / 2)",
+          "to": "sqrt(c / 2)",
+          "to_f": 1
+        }
+      }
     },
     "texts": {
       "ru": {

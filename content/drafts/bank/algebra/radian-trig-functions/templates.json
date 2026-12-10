@@ -484,7 +484,49 @@
       "constraints": [],
       "answer": "r * t",
       "tolerance": {},
-      "decimals": 1
+      "decimals": 1,
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "O",
+            "at": [0, 0]
+          },
+          {
+            "name": "A",
+            "at": [3, 0]
+          },
+          {
+            "name": "B",
+            "at": ["3 * cos(t)", "3 * sin(t)"]
+          }
+        ],
+        "circles": [
+          {
+            "at": "O",
+            "r": 3
+          }
+        ],
+        "segments": [
+          {
+            "from": "O",
+            "to": "A",
+            "label": "r = {{r}}"
+          },
+          {
+            "from": "O",
+            "to": "B"
+          }
+        ],
+        "angles": [
+          {
+            "at": "O",
+            "from": "A",
+            "to": "B",
+            "s": "{{t}} рад"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -618,7 +660,49 @@
       "constraints": [],
       "answer": "r^2 * t / 2",
       "tolerance": {},
-      "decimals": 1
+      "decimals": 1,
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "O",
+            "at": [0, 0]
+          },
+          {
+            "name": "A",
+            "at": [3, 0]
+          },
+          {
+            "name": "B",
+            "at": ["3 * cos(t)", "3 * sin(t)"]
+          }
+        ],
+        "circles": [
+          {
+            "at": "O",
+            "r": 3
+          }
+        ],
+        "segments": [
+          {
+            "from": "O",
+            "to": "A",
+            "label": "r = {{r}}"
+          },
+          {
+            "from": "O",
+            "to": "B"
+          }
+        ],
+        "angles": [
+          {
+            "at": "O",
+            "from": "A",
+            "to": "B",
+            "s": "{{t}} рад"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
