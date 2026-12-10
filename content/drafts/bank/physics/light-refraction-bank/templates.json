@@ -340,7 +340,23 @@
       "constraints": [],
       "answer": "0.5 / s",
       "tolerance": {},
-      "decimals": 2
+      "decimals": 2,
+      "figure": {
+        "kind": "optics",
+        "setup": "refraction",
+        "angle": 30,
+        "n1": 1,
+        "n2": "0.5 / s",
+        "show": {
+          "refracted": true
+        },
+        "labels": {
+          "alpha": "30°",
+          "beta": "γ",
+          "top": "воздух",
+          "bottom": "стекло"
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -365,7 +381,23 @@
       "constraints": [],
       "answer": "0.5 / n",
       "tolerance": {},
-      "decimals": 2
+      "decimals": 2,
+      "figure": {
+        "kind": "optics",
+        "setup": "refraction",
+        "angle": 30,
+        "n1": 1,
+        "n2": "n",
+        "show": {
+          "refracted": true
+        },
+        "labels": {
+          "alpha": "30°",
+          "beta": "?",
+          "top": "воздух",
+          "bottom": "n = {{n}}"
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -682,7 +714,23 @@
       "constraints": [],
       "answer": "s / 1.33",
       "tolerance": {},
-      "decimals": 2
+      "decimals": 2,
+      "figure": {
+        "kind": "optics",
+        "setup": "refraction",
+        "angle": "asin(s) * 180 / pi",
+        "n1": 1,
+        "n2": 1.33,
+        "show": {
+          "refracted": true
+        },
+        "labels": {
+          "alpha": "α",
+          "beta": "?",
+          "top": "воздух",
+          "bottom": "вода"
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -707,7 +755,23 @@
       "constraints": [],
       "answer": "n1 * 0.5 / 1.33",
       "tolerance": {},
-      "decimals": 2
+      "decimals": 2,
+      "figure": {
+        "kind": "optics",
+        "setup": "refraction",
+        "angle": 30,
+        "n1": "n1",
+        "n2": 1.33,
+        "show": {
+          "refracted": true
+        },
+        "labels": {
+          "alpha": "30°",
+          "beta": "?",
+          "top": "стекло",
+          "bottom": "вода"
+        }
+      }
     },
     "texts": {
       "ru": {

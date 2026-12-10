@@ -340,7 +340,17 @@
       "answer": "d * f / (d - f)",
       "tolerance": {},
       "decimals": 1,
-      "unit": "см"
+      "unit": "см",
+      "figure": {
+        "kind": "optics",
+        "setup": "lens",
+        "f": "f",
+        "d": "d",
+        "h": "0.6 * f",
+        "labels": {
+          "object": "AB"
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -501,7 +511,17 @@
       "answer": "1 / (qd - 100 / d) * 100",
       "tolerance": {},
       "decimals": 1,
-      "unit": "см"
+      "unit": "см",
+      "figure": {
+        "kind": "optics",
+        "setup": "lens",
+        "f": "100 / qd",
+        "d": "d",
+        "h": "60 / qd",
+        "labels": {
+          "object": "AB"
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -774,7 +794,18 @@
       "answer": "d * f / (d + f)",
       "tolerance": {},
       "decimals": 1,
-      "unit": "см"
+      "unit": "см",
+      "figure": {
+        "kind": "optics",
+        "setup": "lens",
+        "lens": "diverging",
+        "f": "f",
+        "d": "d",
+        "h": "0.6 * f",
+        "labels": {
+          "object": "AB"
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -1155,7 +1186,17 @@
       "answer": "d2 * f / (d2 - f) - d1 * f / (d1 - f)",
       "tolerance": {},
       "decimals": 1,
-      "unit": "см"
+      "unit": "см",
+      "figure": {
+        "kind": "optics",
+        "setup": "lens",
+        "f": "f",
+        "d": "d1",
+        "h": "0.6 * f",
+        "labels": {
+          "object": "AB"
+        }
+      }
     },
     "texts": {
       "ru": {

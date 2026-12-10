@@ -74,4 +74,10 @@ T += [
  ch(H, 'Почему в солнечной электростанции башенного типа зеркала поворачиваются в течение дня?', ['Чтобы при движении Солнца отражённые лучи попадали на приёмник', 'Чтобы охлаждаться', 'Для очистки', 'Чтобы не сломаться от ветра'], 0, 'Угол отражения зависит от положения Солнца.'),
  formula(H, 'Зеркала образуют угол $a$. Запишите угол между падающим и дважды отражённым лучами.', '2 * a', ['a'], 'Угол $2\\alpha$.', rng=(10, 80)),
 ]
+# R3-phys: plane mirror; the reflected ray is drawn, the asked angle is «?»
+figs(T, {
+ 0: optics('mirror', angle='a', show={"reflected": True}, labels={"alpha": '{{a}}°', "gamma": '?'}),
+ 2: optics('mirror', angle='a', show={"reflected": True}, labels={"alpha": '{{a}}°'}),
+ 15: optics('mirror', angle='g / 2', show={"reflected": True}, labels={"alpha": '?'}),
+})
 write('physics', 'light-reflection-bank', T, bank_topic='light-reflection')

@@ -76,4 +76,11 @@ T += [
  multi(H, 'Действительное изображение на экране. Экран отодвинули, изображение размылось. Что можно сделать, чтобы снова получить резкое изображение (линза та же)?', ['Приблизить предмет к линзе', 'Вернуть экран', 'Передвинуть линзу', 'Закрыть половину линзы', 'Ничего нельзя'], [0, 1, 2], 'Нужно согласовать $d$ и $f$.'),
  formula(H, 'Две тонкие линзы с фокусными расстояниями $a$ и $b$ сложены вплотную. Запишите оптическую силу системы.', '1 / a + 1 / b', ['a', 'b'], '$D = D_1 + D_2 = \\dfrac{1}{a} + \\dfrac{1}{b}$.', rng=(1, 9)),
 ]
+# R3-phys: thin lens with F, 2F and the object; the image is not drawn (it is the answer)
+figs(T, {
+ 15: optics('lens', f='f', d='d', h='0.6 * f', labels={"object": 'AB'}),
+ 21: optics('lens', f='100 / qd', d='d', h='60 / qd', labels={"object": 'AB'}),
+ 32: optics('lens', lens='diverging', f='f', d='d', h='0.6 * f', labels={"object": 'AB'}),
+ 47: optics('lens', f='f', d='d1', h='0.6 * f', labels={"object": 'AB'}),
+})
 write('physics', 'thin-lens-bank', T, bank_topic='thin-lens')
