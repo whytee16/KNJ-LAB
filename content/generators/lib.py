@@ -505,3 +505,13 @@ def nl_plain(lo, hi, pts, ivs, axis='x'):
     return nline(lo, hi, numbers=False, step=f'({hi}) - ({lo})', axis=axis,
                  points=[{"x": x, "label": l, "open": o} for x, l, o in pts],
                  intervals=[{"from": a, "to": b, "row": r} for a, b, r in ivs])
+
+
+def rtri(hyp, leg_a=None, leg_b=None, angle=None):
+    """A right triangle ACB (right angle at C, legs 3:5): hypotenuse AB, legs AC (vertical) and CB;
+    angle — the label of the angle at B."""
+    pts = [('A', 0, 3), ('C', 0, 0), ('B', 5, 0)]
+    segs = [{"from": 'A', "to": 'B', "label": hyp}, {"from": 'A', "to": 'C', **({"label": leg_a} if leg_a else {})},
+            {"from": 'C', "to": 'B', **({"label": leg_b} if leg_b else {})}]
+    angs = [{"at": 'C', "from": 'B', "to": 'A', "right": True}] + ([{"at": 'B', "from": 'A', "to": 'C', "s": angle}] if angle else [])
+    return cons(pts, segments=segs, angles=angs)

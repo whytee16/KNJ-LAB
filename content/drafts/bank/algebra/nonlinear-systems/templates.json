@@ -756,7 +756,49 @@
       ],
       "answer": "max(a, b)",
       "tolerance": {},
-      "unit": "см"
+      "unit": "см",
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "A",
+            "at": [0, 3]
+          },
+          {
+            "name": "C",
+            "at": [0, 0]
+          },
+          {
+            "name": "B",
+            "at": [5, 0]
+          }
+        ],
+        "segments": [
+          {
+            "from": "A",
+            "to": "B",
+            "label": "{{c}} см"
+          },
+          {
+            "from": "A",
+            "to": "C",
+            "label": "?"
+          },
+          {
+            "from": "C",
+            "to": "B",
+            "label": "?"
+          }
+        ],
+        "angles": [
+          {
+            "at": "C",
+            "from": "B",
+            "to": "A",
+            "right": true
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {

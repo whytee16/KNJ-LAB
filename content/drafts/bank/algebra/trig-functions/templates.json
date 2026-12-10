@@ -988,7 +988,54 @@
       ],
       "constraints": [],
       "answer": "c / 2",
-      "tolerance": {}
+      "tolerance": {},
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "A",
+            "at": [0, 3]
+          },
+          {
+            "name": "C",
+            "at": [0, 0]
+          },
+          {
+            "name": "B",
+            "at": [5, 0]
+          }
+        ],
+        "segments": [
+          {
+            "from": "A",
+            "to": "B",
+            "label": "{{c}}"
+          },
+          {
+            "from": "A",
+            "to": "C",
+            "label": "?"
+          },
+          {
+            "from": "C",
+            "to": "B"
+          }
+        ],
+        "angles": [
+          {
+            "at": "C",
+            "from": "B",
+            "to": "A",
+            "right": true
+          },
+          {
+            "at": "B",
+            "from": "A",
+            "to": "C",
+            "s": "30°"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
