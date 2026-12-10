@@ -136,7 +136,52 @@
       ],
       "answer": "(p / 2 - d) / 2",
       "tolerance": {},
-      "unit": "см"
+      "unit": "см",
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "A",
+            "at": [0, 0],
+            "hidden": true
+          },
+          {
+            "name": "B",
+            "at": [5, 0],
+            "hidden": true
+          },
+          {
+            "name": "C",
+            "at": [5, 3],
+            "hidden": true
+          },
+          {
+            "name": "D",
+            "at": [0, 3],
+            "hidden": true
+          }
+        ],
+        "segments": [
+          {
+            "from": "B",
+            "to": "A",
+            "label": "x + {{d}}"
+          },
+          {
+            "from": "B",
+            "to": "C"
+          },
+          {
+            "from": "C",
+            "to": "D"
+          },
+          {
+            "from": "A",
+            "to": "D",
+            "label": "x"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -457,7 +502,43 @@
       ],
       "answer": "s / (a + b)",
       "tolerance": {},
-      "unit": "ч"
+      "unit": "ч",
+      "figure": {
+        "kind": "numberline",
+        "from": -0.15,
+        "to": 1.15,
+        "numbers": false,
+        "points": [
+          {
+            "x": 0,
+            "label": "А"
+          },
+          {
+            "x": 1,
+            "label": "Б"
+          }
+        ],
+        "arrows": [
+          {
+            "from": 0,
+            "to": 0.45,
+            "label": "{{a}} км/ч",
+            "row": 0
+          },
+          {
+            "from": 1,
+            "to": 0.55,
+            "label": "{{b}} км/ч",
+            "row": 0
+          },
+          {
+            "from": 0,
+            "to": 1,
+            "label": "{{s}} км",
+            "row": 1
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -890,7 +971,33 @@
       "answer": "a * d / (b - a)",
       "tolerance": {},
       "decimals": 2,
-      "unit": "ч"
+      "unit": "ч",
+      "figure": {
+        "kind": "numberline",
+        "from": -0.15,
+        "to": 1.15,
+        "numbers": false,
+        "points": [
+          {
+            "x": 0,
+            "label": "А"
+          }
+        ],
+        "arrows": [
+          {
+            "from": 0,
+            "to": 0.7,
+            "label": "{{a}} км/ч",
+            "row": 0
+          },
+          {
+            "from": 0,
+            "to": 0.45,
+            "label": "{{b}} км/ч",
+            "row": 1
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -1588,7 +1695,41 @@
       "answer": "2 * a * b / (a + b)",
       "tolerance": {},
       "decimals": 1,
-      "unit": "км/ч"
+      "unit": "км/ч",
+      "figure": {
+        "kind": "numberline",
+        "from": -0.15,
+        "to": 1.15,
+        "numbers": false,
+        "points": [
+          {
+            "x": 0,
+            "label": "А"
+          },
+          {
+            "x": 0.5,
+            "label": ""
+          },
+          {
+            "x": 1,
+            "label": "Б"
+          }
+        ],
+        "arrows": [
+          {
+            "from": 0,
+            "to": 0.5,
+            "label": "{{a}} км/ч",
+            "row": 0
+          },
+          {
+            "from": 0.5,
+            "to": 1,
+            "label": "{{b}} км/ч",
+            "row": 0
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {

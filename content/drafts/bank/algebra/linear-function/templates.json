@@ -932,7 +932,32 @@
       "constraints": [],
       "answer": "b^2 / (2 * abs(k))",
       "tolerance": {},
-      "decimals": 1
+      "decimals": 1,
+      "figure": {
+        "kind": "plot",
+        "x": ["min(-b / k, 0) - 1", "max(-b / k, 0) + 1"],
+        "y": [-1, "b + 1"],
+        "axes": {
+          "x": "x",
+          "y": "y"
+        },
+        "lines": [
+          {
+            "points": [
+              [0, 0],
+              ["-b / k", 0],
+              [0, "b"],
+              [0, 0]
+            ]
+          }
+        ],
+        "functions": [
+          {
+            "expr": "k * x + b"
+          }
+        ],
+        "points": []
+      }
     },
     "texts": {
       "ru": {
@@ -1349,7 +1374,38 @@
       "constraints": [],
       "answer": "h^2 / k",
       "tolerance": {},
-      "decimals": 1
+      "decimals": 1,
+      "figure": {
+        "kind": "plot",
+        "x": ["-h / k - 1", "h / k + 1"],
+        "y": [-1, "h + 1"],
+        "axes": {
+          "x": "x",
+          "y": "y"
+        },
+        "lines": [
+          {
+            "points": [
+              [0, 0],
+              ["h / k", "h"],
+              ["-h / k", "h"],
+              [0, 0]
+            ]
+          }
+        ],
+        "functions": [
+          {
+            "expr": "k * x"
+          },
+          {
+            "expr": "-k * x"
+          },
+          {
+            "expr": "h"
+          }
+        ],
+        "points": []
+      }
     },
     "texts": {
       "ru": {

@@ -18,7 +18,72 @@
       ],
       "constraints": [],
       "answer": "a + b",
-      "tolerance": {}
+      "tolerance": {},
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "O",
+            "at": [0, 0],
+            "hidden": true
+          },
+          {
+            "name": "P",
+            "at": ["(min(max(a / (a + b), 0.3), 0.75)) * 5", 0],
+            "hidden": true
+          },
+          {
+            "name": "Q",
+            "at": [5, 0],
+            "hidden": true
+          },
+          {
+            "name": "R",
+            "at": [5, 2.5],
+            "hidden": true
+          },
+          {
+            "name": "T",
+            "at": ["(min(max(a / (a + b), 0.3), 0.75)) * 5", 2.5],
+            "hidden": true
+          },
+          {
+            "name": "U",
+            "at": [0, 2.5],
+            "hidden": true
+          }
+        ],
+        "segments": [
+          {
+            "from": "P",
+            "to": "O",
+            "label": "{{a}}"
+          },
+          {
+            "from": "Q",
+            "to": "P",
+            "label": "{{b}}"
+          },
+          {
+            "from": "Q",
+            "to": "R"
+          },
+          {
+            "from": "R",
+            "to": "U"
+          },
+          {
+            "from": "O",
+            "to": "U",
+            "label": "x"
+          },
+          {
+            "from": "P",
+            "to": "T",
+            "dash": true
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -301,7 +366,81 @@
       ],
       "constraints": [],
       "answer": "(a - b) * (a + b)",
-      "tolerance": {}
+      "tolerance": {},
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "O",
+            "at": [0, 0],
+            "hidden": true
+          },
+          {
+            "name": "Q",
+            "at": [5, 0],
+            "hidden": true
+          },
+          {
+            "name": "R",
+            "at": [5, "5 - (min(max(b / a, 0.3), 0.75)) * 5"],
+            "hidden": true
+          },
+          {
+            "name": "S",
+            "at": [5, 5],
+            "hidden": true
+          },
+          {
+            "name": "U",
+            "at": [0, 5],
+            "hidden": true
+          },
+          {
+            "name": "A",
+            "at": ["5 - (min(max(b / a, 0.3), 0.75)) * 5", 5],
+            "hidden": true
+          },
+          {
+            "name": "B",
+            "at": ["5 - (min(max(b / a, 0.3), 0.75)) * 5", "5 - (min(max(b / a, 0.3), 0.75)) * 5"],
+            "hidden": true
+          }
+        ],
+        "segments": [
+          {
+            "from": "Q",
+            "to": "O",
+            "label": "{{a}}"
+          },
+          {
+            "from": "Q",
+            "to": "R"
+          },
+          {
+            "from": "R",
+            "to": "S",
+            "label": "{{b}}"
+          },
+          {
+            "from": "S",
+            "to": "U"
+          },
+          {
+            "from": "U",
+            "to": "O"
+          },
+          {
+            "from": "A",
+            "to": "B",
+            "dash": true
+          },
+          {
+            "from": "B",
+            "to": "R",
+            "dash": true
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -370,7 +509,72 @@
       ],
       "constraints": [],
       "answer": "(a + b) * x",
-      "tolerance": {}
+      "tolerance": {},
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "O",
+            "at": [0, 0],
+            "hidden": true
+          },
+          {
+            "name": "P",
+            "at": ["(min(max(a / (a + b), 0.3), 0.75)) * 5", 0],
+            "hidden": true
+          },
+          {
+            "name": "Q",
+            "at": [5, 0],
+            "hidden": true
+          },
+          {
+            "name": "R",
+            "at": [5, 2.5],
+            "hidden": true
+          },
+          {
+            "name": "T",
+            "at": ["(min(max(a / (a + b), 0.3), 0.75)) * 5", 2.5],
+            "hidden": true
+          },
+          {
+            "name": "U",
+            "at": [0, 2.5],
+            "hidden": true
+          }
+        ],
+        "segments": [
+          {
+            "from": "P",
+            "to": "O",
+            "label": "{{a}}"
+          },
+          {
+            "from": "Q",
+            "to": "P",
+            "label": "{{b}}"
+          },
+          {
+            "from": "Q",
+            "to": "R"
+          },
+          {
+            "from": "R",
+            "to": "U"
+          },
+          {
+            "from": "O",
+            "to": "U",
+            "label": "{{x}}"
+          },
+          {
+            "from": "P",
+            "to": "T",
+            "dash": true
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {

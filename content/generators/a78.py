@@ -82,6 +82,15 @@ T += [
  num(H, 'Стоимость $y$ (тг) звонка — линейная функция длительности $x$ (мин): за {{a}} мин — {{p}} тг, за {{c}} мин — {{q}} тг. Сколько стоит минута?', 'k', 'тг', '$k = \\dfrac{ {{q}} - {{p}} }{ {{c}} - {{a}} }$.', [C('k', [10, 15, 20]), C('b', [50, 100]), C('a', [2, 5]), C('c', [10, 12])], derived=[('p', 'k * a + b'), ('q', 'k * c + b')]),
  formula(H, 'Запишите формулу прямой, проходящей через $(1;\\ 1)$ и $(3;\\ -3)$.', '-2 * x + 3', ['x'], '$k = -2$, $b = 3$.', rng=(1, 9)),
 ]
+import lib
+G = lib.graph
+# R3-alg: the triangle cut off by lines (its area is asked; the vertices are not labelled)
+figs(T, {
+ 31: G(['min(-b / k, 0) - 1', 'max(-b / k, 0) + 1'], [-1, 'b + 1'], functions=[('k * x + b', None)],
+           lines=[([[0, 0], ['-b / k', 0], [0, 'b'], [0, 0]], None)], ax='x', ay='y'),
+ 46: G(['-h / k - 1', 'h / k + 1'], [-1, 'h + 1'], functions=[('k * x', None), ('-k * x', None), ('h', None)],
+           lines=[([[0, 0], ['h / k', 'h'], ['-h / k', 'h'], [0, 0]], None)], ax='x', ay='y'),
+})
 topic = {"slug": "linear-function", "subject": "algebra", "locale": "ru",
  "title": "Линейная функция и её график",
  "summary": "Функция $y = kx + b$, её график, угловой коэффициент, прямая пропорциональность, взаимное расположение прямых.",

@@ -13,7 +13,92 @@
       ],
       "constraints": [],
       "answer": "2 * a",
-      "tolerance": {}
+      "tolerance": {},
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "O",
+            "at": [0, 0],
+            "hidden": true
+          },
+          {
+            "name": "P",
+            "at": [3.5, 0],
+            "hidden": true
+          },
+          {
+            "name": "Q",
+            "at": [5, 0],
+            "hidden": true
+          },
+          {
+            "name": "R",
+            "at": [5, 3.5],
+            "hidden": true
+          },
+          {
+            "name": "S",
+            "at": [5, 5],
+            "hidden": true
+          },
+          {
+            "name": "T",
+            "at": [3.5, 5],
+            "hidden": true
+          },
+          {
+            "name": "U",
+            "at": [0, 5],
+            "hidden": true
+          },
+          {
+            "name": "V",
+            "at": [0, 3.5],
+            "hidden": true
+          }
+        ],
+        "segments": [
+          {
+            "from": "P",
+            "to": "O",
+            "label": "x"
+          },
+          {
+            "from": "Q",
+            "to": "P",
+            "label": "{{a}}"
+          },
+          {
+            "from": "Q",
+            "to": "S"
+          },
+          {
+            "from": "S",
+            "to": "U"
+          },
+          {
+            "from": "O",
+            "to": "V",
+            "label": "x"
+          },
+          {
+            "from": "V",
+            "to": "U",
+            "label": "{{a}}"
+          },
+          {
+            "from": "P",
+            "to": "T",
+            "dash": true
+          },
+          {
+            "from": "V",
+            "to": "R",
+            "dash": true
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -85,7 +170,81 @@
       ],
       "constraints": [],
       "answer": "-a^2",
-      "tolerance": {}
+      "tolerance": {},
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "O",
+            "at": [0, 0],
+            "hidden": true
+          },
+          {
+            "name": "Q",
+            "at": [5, 0],
+            "hidden": true
+          },
+          {
+            "name": "R",
+            "at": [5, 3.0],
+            "hidden": true
+          },
+          {
+            "name": "S",
+            "at": [5, 5],
+            "hidden": true
+          },
+          {
+            "name": "U",
+            "at": [0, 5],
+            "hidden": true
+          },
+          {
+            "name": "A",
+            "at": [3.0, 5],
+            "hidden": true
+          },
+          {
+            "name": "B",
+            "at": [3.0, 3.0],
+            "hidden": true
+          }
+        ],
+        "segments": [
+          {
+            "from": "Q",
+            "to": "O",
+            "label": "x"
+          },
+          {
+            "from": "Q",
+            "to": "R"
+          },
+          {
+            "from": "R",
+            "to": "S",
+            "label": "{{a}}"
+          },
+          {
+            "from": "S",
+            "to": "U"
+          },
+          {
+            "from": "U",
+            "to": "O"
+          },
+          {
+            "from": "A",
+            "to": "B",
+            "dash": true
+          },
+          {
+            "from": "B",
+            "to": "R",
+            "dash": true
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -244,7 +403,92 @@
         }
       ],
       "answer": "(a + b)^2",
-      "tolerance": {}
+      "tolerance": {},
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "O",
+            "at": [0, 0],
+            "hidden": true
+          },
+          {
+            "name": "P",
+            "at": ["(min(max(a / (a + b), 0.3), 0.75)) * 5", 0],
+            "hidden": true
+          },
+          {
+            "name": "Q",
+            "at": [5, 0],
+            "hidden": true
+          },
+          {
+            "name": "R",
+            "at": [5, "(min(max(a / (a + b), 0.3), 0.75)) * 5"],
+            "hidden": true
+          },
+          {
+            "name": "S",
+            "at": [5, 5],
+            "hidden": true
+          },
+          {
+            "name": "T",
+            "at": ["(min(max(a / (a + b), 0.3), 0.75)) * 5", 5],
+            "hidden": true
+          },
+          {
+            "name": "U",
+            "at": [0, 5],
+            "hidden": true
+          },
+          {
+            "name": "V",
+            "at": [0, "(min(max(a / (a + b), 0.3), 0.75)) * 5"],
+            "hidden": true
+          }
+        ],
+        "segments": [
+          {
+            "from": "P",
+            "to": "O",
+            "label": "{{a}}"
+          },
+          {
+            "from": "Q",
+            "to": "P",
+            "label": "{{b}}"
+          },
+          {
+            "from": "Q",
+            "to": "S"
+          },
+          {
+            "from": "S",
+            "to": "U"
+          },
+          {
+            "from": "O",
+            "to": "V",
+            "label": "{{a}}"
+          },
+          {
+            "from": "V",
+            "to": "U",
+            "label": "{{b}}"
+          },
+          {
+            "from": "P",
+            "to": "T",
+            "dash": true
+          },
+          {
+            "from": "V",
+            "to": "R",
+            "dash": true
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -605,7 +849,92 @@
       ],
       "constraints": [],
       "answer": "(a + b)^2",
-      "tolerance": {}
+      "tolerance": {},
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "O",
+            "at": [0, 0],
+            "hidden": true
+          },
+          {
+            "name": "P",
+            "at": ["(min(max(a / (a + b), 0.3), 0.75)) * 5", 0],
+            "hidden": true
+          },
+          {
+            "name": "Q",
+            "at": [5, 0],
+            "hidden": true
+          },
+          {
+            "name": "R",
+            "at": [5, "(min(max(a / (a + b), 0.3), 0.75)) * 5"],
+            "hidden": true
+          },
+          {
+            "name": "S",
+            "at": [5, 5],
+            "hidden": true
+          },
+          {
+            "name": "T",
+            "at": ["(min(max(a / (a + b), 0.3), 0.75)) * 5", 5],
+            "hidden": true
+          },
+          {
+            "name": "U",
+            "at": [0, 5],
+            "hidden": true
+          },
+          {
+            "name": "V",
+            "at": [0, "(min(max(a / (a + b), 0.3), 0.75)) * 5"],
+            "hidden": true
+          }
+        ],
+        "segments": [
+          {
+            "from": "P",
+            "to": "O",
+            "label": "{{a}}"
+          },
+          {
+            "from": "Q",
+            "to": "P",
+            "label": "{{b}}"
+          },
+          {
+            "from": "Q",
+            "to": "S"
+          },
+          {
+            "from": "S",
+            "to": "U"
+          },
+          {
+            "from": "O",
+            "to": "V",
+            "label": "{{a}}"
+          },
+          {
+            "from": "V",
+            "to": "U",
+            "label": "{{b}}"
+          },
+          {
+            "from": "P",
+            "to": "T",
+            "dash": true
+          },
+          {
+            "from": "V",
+            "to": "R",
+            "dash": true
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -634,7 +963,81 @@
       ],
       "constraints": [],
       "answer": "a^2 - b^2",
-      "tolerance": {}
+      "tolerance": {},
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "O",
+            "at": [0, 0],
+            "hidden": true
+          },
+          {
+            "name": "Q",
+            "at": [5, 0],
+            "hidden": true
+          },
+          {
+            "name": "R",
+            "at": [5, "5 - (min(max(b / a, 0.3), 0.75)) * 5"],
+            "hidden": true
+          },
+          {
+            "name": "S",
+            "at": [5, 5],
+            "hidden": true
+          },
+          {
+            "name": "U",
+            "at": [0, 5],
+            "hidden": true
+          },
+          {
+            "name": "A",
+            "at": ["5 - (min(max(b / a, 0.3), 0.75)) * 5", 5],
+            "hidden": true
+          },
+          {
+            "name": "B",
+            "at": ["5 - (min(max(b / a, 0.3), 0.75)) * 5", "5 - (min(max(b / a, 0.3), 0.75)) * 5"],
+            "hidden": true
+          }
+        ],
+        "segments": [
+          {
+            "from": "Q",
+            "to": "O",
+            "label": "{{a}}"
+          },
+          {
+            "from": "Q",
+            "to": "R"
+          },
+          {
+            "from": "R",
+            "to": "S",
+            "label": "{{b}}"
+          },
+          {
+            "from": "S",
+            "to": "U"
+          },
+          {
+            "from": "U",
+            "to": "O"
+          },
+          {
+            "from": "A",
+            "to": "B",
+            "dash": true
+          },
+          {
+            "from": "B",
+            "to": "R",
+            "dash": true
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {

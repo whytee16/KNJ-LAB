@@ -81,6 +81,12 @@ T += [
  num(H, 'Решите систему $\\begin{cases} x + y + z = {{s}} \\\\ x - y = {{d}} \\\\ y - z = {{e}} \\end{cases}$. Найдите $x$.', 'x', '', 'Выразите $x$ и $z$ через $y$.', [C('x', [5, 7, 9]), C('y', [3, 4]), C('z', [1, 2])], derived=[('s', 'x + y + z'), ('d', 'x - y'), ('e', 'y - z')]),
  formula(H, 'Решите систему $ax + y = 1$, $x - y = 0$ относительно $x$ (буква a).', '1 / (a + 1)', ['a'], '$x = y$, $(a + 1)x = 1$.', rng=(1, 9)),
 ]
+# R3-alg: a rectangle with the sides from the statement
+REC = lambda w, l: cons([p + (True,) for p in [('A', 0, 0), ('B', 5, 0), ('C', 5, 3), ('D', 0, 3)]],
+                        segments=[{"from": 'B', "to": 'A', "label": l}, {"from": 'B', "to": 'C'}, {"from": 'C', "to": 'D'}, {"from": 'A', "to": 'D', "label": w}])
+figs(T, {
+ 41: REC('y', 'y + {{d}}'),
+})
 topic = {"slug": "linear-systems", "subject": "algebra", "locale": "ru",
  "title": "Системы линейных уравнений",
  "summary": "Системы двух линейных уравнений: графический способ, подстановка, сложение; число решений; задачи.",

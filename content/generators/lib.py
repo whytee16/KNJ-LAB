@@ -460,3 +460,40 @@ def pendulum(thread, deg=20, h=None, angle=False):
     if angle:
         kw['angles'] = [{"at": 'O', "from": 'A', "to": 'B', "s": f'{deg}°', **({"right": True} if deg == 90 else {})}]
     return cons(pts, segments=segs, **kw)
+
+
+# Stage Р3, algebra: areas, only the sides are labelled. k is the share of the first part (a number or an
+# expression of the params, kept within 0.3..0.75 so that both parts stay visible).
+def _k(k):
+    return k if isinstance(k, (int, float)) else f'min(max({k}, 0.3), 0.75)'
+
+
+def _at(k, v):
+    return round(k * v, 3) if isinstance(k, (int, float)) else f'({k}) * {v}'
+
+
+def sq_sum(x, a, k=0.7):
+    """A square with side x + a cut into x², two rectangles and a²: (x + a)²."""
+    k = _k(k); c = _at(k, 5)
+    pts = [('O', 0, 0), ('P', c, 0), ('Q', 5, 0), ('R', 5, c), ('S', 5, 5), ('T', c, 5), ('U', 0, 5), ('V', 0, c)]
+    pts = [p + (True,) for p in pts]
+    return cons(pts, segments=[{"from": 'P', "to": 'O', "label": x}, {"from": 'Q', "to": 'P', "label": a}, {"from": 'Q', "to": 'S'},
+                               {"from": 'S', "to": 'U'}, {"from": 'O', "to": 'V', "label": x}, {"from": 'V', "to": 'U', "label": a},
+                               {"from": 'P', "to": 'T', "dash": True}, {"from": 'V', "to": 'R', "dash": True}])
+
+
+def sq_diff(a, b, k=0.4):
+    """A square with side a and a corner square b marked off (dashed): a² − b². k = b / a."""
+    k = _k(k); c = f'5 - {_at(k, 5)}' if isinstance(k, str) else round(5 - 5 * k, 3)
+    pts = [p + (True,) for p in [('O', 0, 0), ('Q', 5, 0), ('R', 5, c), ('S', 5, 5), ('U', 0, 5), ('A', c, 5), ('B', c, c)]]
+    return cons(pts, segments=[{"from": 'Q', "to": 'O', "label": a}, {"from": 'Q', "to": 'R'}, {"from": 'R', "to": 'S', "label": b},
+                               {"from": 'S', "to": 'U'}, {"from": 'U', "to": 'O'}, {"from": 'A', "to": 'B', "dash": True},
+                               {"from": 'B', "to": 'R', "dash": True}])
+
+
+def rect_sum(h, a, b, k=0.6):
+    """A rectangle of height h made of widths a and b: h·a + h·b = h(a + b)."""
+    k = _k(k); c = _at(k, 5)
+    pts = [p + (True,) for p in [('O', 0, 0), ('P', c, 0), ('Q', 5, 0), ('R', 5, 2.5), ('T', c, 2.5), ('U', 0, 2.5)]]
+    return cons(pts, segments=[{"from": 'P', "to": 'O', "label": a}, {"from": 'Q', "to": 'P', "label": b}, {"from": 'Q', "to": 'R'},
+                               {"from": 'R', "to": 'U'}, {"from": 'O', "to": 'U', "label": h}, {"from": 'P', "to": 'T', "dash": True}])
