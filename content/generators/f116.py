@@ -75,6 +75,18 @@ T += [
  formula(H, 'Запишите радиус светлого круга на поверхности воды от источника на глубине $h$ при показателе преломления $n$.', 'h / sqrt(n^2 - 1)', ['h', 'n'], rng=(2, 9), sol='$R = h\\operatorname{tg}\\alpha_0 = \\dfrac{h}{\\sqrt{n^2 - 1}}$.'),
 ]
 
+# R3-phys: boundary, mirror, lens; what is asked for is «?» or not drawn
+R = lambda a, n1, n2, top, bot, la, show=None, lb='?': optics('refraction', angle=a, n1=n1, n2=n2, show=show or {"refracted": True},
+                                                              labels={"alpha": la, "beta": lb, "top": top, "bottom": bot})
+L = lambda f, d, lens='converging': optics('lens', lens=lens, f=f, d=d, h='0.15 * (' + d + ' + ' + f + ')', labels={"object": 'AB'})
+figs(T, {
+ 15: R('a', 1, 'n', 'воздух', 'n = {{n}}', '{{a}}°'),
+ 36: R('a', 1, 'n', 'воздух', 'n = {{n}}', '{{a}}°', {"refracted": True, "reflected": True}, 'β'),
+ 17: L('f', 'd'),
+ 18: L('f', 'd'),
+ 32: L('f', 'd', 'diverging'),
+ 57: L('100 / dd', 'd', 'diverging'),
+})
 topic = {"slug": "geometric-optics-11", "subject": "physics", "locale": "ru",
  "title": "Геометрическая оптика: отражение, преломление, линзы",
  "summary": "Законы отражения и преломления, показатель преломления, полное внутреннее отражение, дисперсия, тонкие линзы и формула линзы, построение изображений, оптические приборы и глаз.",

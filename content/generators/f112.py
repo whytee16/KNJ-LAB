@@ -87,6 +87,15 @@ T += [
  formula(H, 'Запишите амплитуду ЭДС в рамке из $n$ витков с площадью 1 м², вращающейся с угловой скоростью $w$ в поле $b$.', 'n * b * w', ['n', 'b', 'w'], '$\\mathcal E_{max} = NBS\\omega$.'),
 ]
 
+# R3-phys: a conductor moving across B (into the page) with its velocity; length is labelled on the conductor
+MOV = lambda: field(w=8, h=5, uniform={"type": 'B_in', "label": 'B = {{b}} Тл'}, conductors=[{"from": [3, 1], "to": [3, 4]}],
+                    vectors=[{"at": [3, 2.5], "angle": 0, "size": 2, "kind": 'v', "label": 'v = {{v}} м/с'}])
+figs(T, {
+ 2: MOV(),
+ 17: MOV(),
+ 31: MOV(),
+ 46: MOV(),
+})
 topic = {"slug": "induction-11", "subject": "physics", "locale": "ru",
  "title": "Электромагнитная индукция. Самоиндукция. Энергия магнитного поля",
  "summary": "Магнитный поток, закон Фарадея и правило Ленца, ЭДС в движущемся проводнике, заряд, прошедший по контуру, самоиндукция, индуктивность и энергия магнитного поля.",

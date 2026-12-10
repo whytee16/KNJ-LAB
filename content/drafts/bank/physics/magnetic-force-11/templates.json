@@ -25,7 +25,23 @@
       "answer": "b * i * l",
       "tolerance": {},
       "decimals": 3,
-      "unit": "Н"
+      "unit": "Н",
+      "figure": {
+        "kind": "field",
+        "w": 8,
+        "h": 5,
+        "uniform": {
+          "type": "B_in",
+          "label": "B = {{b}} Тл"
+        },
+        "conductors": [
+          {
+            "from": [1, 2.5],
+            "to": [7, 2.5],
+            "label": "I"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -61,7 +77,23 @@
       "answer": "f / (i * l)",
       "tolerance": {},
       "decimals": 3,
-      "unit": "Тл"
+      "unit": "Тл",
+      "figure": {
+        "kind": "field",
+        "w": 8,
+        "h": 5,
+        "uniform": {
+          "type": "B_in",
+          "label": "B = ?"
+        },
+        "conductors": [
+          {
+            "from": [1, 2.5],
+            "to": [7, 2.5],
+            "label": "I"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -92,7 +124,31 @@
       "answer": "1.6e-19 * v * 1e6 * b / 1e-14",
       "tolerance": {},
       "decimals": 2,
-      "unit": "·10⁻¹⁴ Н"
+      "unit": "·10⁻¹⁴ Н",
+      "figure": {
+        "kind": "field",
+        "w": 8,
+        "h": 5,
+        "uniform": {
+          "type": "B_in",
+          "label": "B = {{b}} Тл"
+        },
+        "charges": [
+          {
+            "at": [2, 2.5],
+            "sign": "+"
+          }
+        ],
+        "vectors": [
+          {
+            "at": [2, 2.5],
+            "angle": 0,
+            "size": 2.2,
+            "kind": "v",
+            "label": "v = {{v}}·10⁶ м/с"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -313,7 +369,31 @@
       "answer": "1.6e-19 * v * 1e6 * b * 1e-3 / 1e-15",
       "tolerance": {},
       "decimals": 2,
-      "unit": "·10⁻¹⁵ Н"
+      "unit": "·10⁻¹⁵ Н",
+      "figure": {
+        "kind": "field",
+        "w": 8,
+        "h": 5,
+        "uniform": {
+          "type": "B_in",
+          "label": "B = {{b}} мТл"
+        },
+        "charges": [
+          {
+            "at": [2, 2.5],
+            "sign": "-"
+          }
+        ],
+        "vectors": [
+          {
+            "at": [2, 2.5],
+            "angle": 0,
+            "size": 2.2,
+            "kind": "v",
+            "label": "v = {{v}}·10⁶ м/с"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -409,7 +489,31 @@
       "answer": "1.67e-27 * v * 1e6 / (1.6e-19 * b) * 100",
       "tolerance": {},
       "decimals": 1,
-      "unit": "см"
+      "unit": "см",
+      "figure": {
+        "kind": "field",
+        "w": 8,
+        "h": 5,
+        "uniform": {
+          "type": "B_in",
+          "label": "B = {{b}} Тл"
+        },
+        "charges": [
+          {
+            "at": [2, 2.5],
+            "sign": "+"
+          }
+        ],
+        "vectors": [
+          {
+            "at": [2, 2.5],
+            "angle": 0,
+            "size": 2.2,
+            "kind": "v",
+            "label": "v = {{v}}·10⁶ м/с"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -817,7 +921,31 @@
       "answer": "sqrt(2 * 9.1e-31 * 1.6e-19 * u) / (1.6e-19 * b * 1e-3) * 1000",
       "tolerance": {},
       "decimals": 2,
-      "unit": "мм"
+      "unit": "мм",
+      "figure": {
+        "kind": "field",
+        "w": 8,
+        "h": 5,
+        "uniform": {
+          "type": "B_in",
+          "label": "B = {{b}} мТл"
+        },
+        "charges": [
+          {
+            "at": [2, 2.5],
+            "sign": "-"
+          }
+        ],
+        "vectors": [
+          {
+            "at": [2, 2.5],
+            "angle": 0,
+            "size": 2.2,
+            "kind": "v",
+            "label": "v"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -1177,7 +1305,25 @@
       "answer": "2e-7 * i / (r / 100) * 1e6",
       "tolerance": {},
       "decimals": 1,
-      "unit": "мкТл"
+      "unit": "мкТл",
+      "figure": {
+        "kind": "field",
+        "w": 8,
+        "h": 4,
+        "wires": [
+          {
+            "at": [2, 2],
+            "current": "in",
+            "label": "I = {{i}} А"
+          }
+        ],
+        "points": [
+          {
+            "at": [6, 2],
+            "label": "B = ?"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -1263,7 +1409,31 @@
       "answer": "sqrt(2 * 1.67e-27 * 1.6e-19 * u * 1000) / (1.6e-19 * b) * 100",
       "tolerance": {},
       "decimals": 2,
-      "unit": "см"
+      "unit": "см",
+      "figure": {
+        "kind": "field",
+        "w": 8,
+        "h": 5,
+        "uniform": {
+          "type": "B_in",
+          "label": "B = {{b}} Тл"
+        },
+        "charges": [
+          {
+            "at": [2, 2.5],
+            "sign": "+"
+          }
+        ],
+        "vectors": [
+          {
+            "at": [2, 2.5],
+            "angle": 0,
+            "size": 2.2,
+            "kind": "v",
+            "label": "v"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {

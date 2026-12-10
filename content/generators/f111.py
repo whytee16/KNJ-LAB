@@ -78,6 +78,22 @@ T += [
  formula(H, 'Запишите период обращения частицы с массой $m$ и зарядом $q$ в поле $b$.', '2 * pi * m / (q * b)', ['m', 'q', 'b'], '$T = 2\\pi m/(qB)$.'),
 ]
 
+# R3-phys: B into the page; a conductor with current or a charged particle with its velocity (the force is not drawn)
+def BC(cl, b='B = {{b}} Тл'):
+    return field(w=8, h=5, uniform={"type": 'B_in', "label": b}, conductors=[{"from": [1, 2.5], "to": [7, 2.5], "label": cl}])
+def PQ(sign, v='v', b='B = {{b}} Тл'):
+    return field(w=8, h=5, uniform={"type": 'B_in', "label": b}, charges=[{"at": [2, 2.5], "sign": sign}],
+                 vectors=[{"at": [2, 2.5], "angle": 0, "size": 2.2, "kind": 'v', "label": v}])
+figs(T, {
+ 0: BC('I'),
+ 1: BC('I', 'B = ?'),
+ 2: PQ('+', 'v = {{v}}·10⁶ м/с'),
+ 11: PQ('-', 'v = {{v}}·10⁶ м/с', 'B = {{b}} мТл'),
+ 15: PQ('+', 'v = {{v}}·10⁶ м/с'),
+ 30: PQ('-', 'v', 'B = {{b}} мТл'),
+ 45: PQ('+', 'v', 'B = {{b}} Тл'),
+ 42: field(w=8, h=4, wires=[{"at": [2, 2], "current": 'in', "label": 'I = {{i}} А'}], points=[{"at": [6, 2], "label": 'B = ?'}]),
+})
 topic = {"slug": "magnetic-force-11", "subject": "physics", "locale": "ru",
  "title": "Магнитное поле. Силы Ампера и Лоренца",
  "summary": "Индукция магнитного поля и магнитный поток, сила Ампера и вращающий момент рамки, сила Лоренца и движение заряженных частиц по окружности и винтовой линии, масс-спектрометр и циклотрон.",

@@ -371,7 +371,23 @@
       "constraints": [],
       "answer": "sin(a * pi / 180) / n",
       "tolerance": {},
-      "decimals": 3
+      "decimals": 3,
+      "figure": {
+        "kind": "optics",
+        "setup": "refraction",
+        "angle": "a",
+        "n1": 1,
+        "n2": "n",
+        "show": {
+          "refracted": true
+        },
+        "labels": {
+          "alpha": "{{a}}°",
+          "beta": "?",
+          "top": "воздух",
+          "bottom": "n = {{n}}"
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -427,7 +443,18 @@
       "answer": "d * f / (d - f)",
       "tolerance": {},
       "decimals": 1,
-      "unit": "см"
+      "unit": "см",
+      "figure": {
+        "kind": "optics",
+        "setup": "lens",
+        "lens": "converging",
+        "f": "f",
+        "d": "d",
+        "h": "0.15 * (d + f)",
+        "labels": {
+          "object": "AB"
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -457,7 +484,18 @@
       "constraints": ["d > f"],
       "answer": "f / (d - f)",
       "tolerance": {},
-      "decimals": 2
+      "decimals": 2,
+      "figure": {
+        "kind": "optics",
+        "setup": "lens",
+        "lens": "converging",
+        "f": "f",
+        "d": "d",
+        "h": "0.15 * (d + f)",
+        "labels": {
+          "object": "AB"
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -812,7 +850,18 @@
       "answer": "d * f / (d + f)",
       "tolerance": {},
       "decimals": 1,
-      "unit": "см"
+      "unit": "см",
+      "figure": {
+        "kind": "optics",
+        "setup": "lens",
+        "lens": "diverging",
+        "f": "f",
+        "d": "d",
+        "h": "0.15 * (d + f)",
+        "labels": {
+          "object": "AB"
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -925,7 +974,24 @@
       "answer": "180 - a - asin(sin(a * pi / 180) / n) * 180 / pi",
       "tolerance": {},
       "decimals": 1,
-      "unit": "°"
+      "unit": "°",
+      "figure": {
+        "kind": "optics",
+        "setup": "refraction",
+        "angle": "a",
+        "n1": 1,
+        "n2": "n",
+        "show": {
+          "refracted": true,
+          "reflected": true
+        },
+        "labels": {
+          "alpha": "{{a}}°",
+          "beta": "β",
+          "top": "воздух",
+          "bottom": "n = {{n}}"
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -1449,7 +1515,18 @@
       "constraints": [],
       "answer": "(100 / (100 / d + dd)) / d",
       "tolerance": {},
-      "decimals": 3
+      "decimals": 3,
+      "figure": {
+        "kind": "optics",
+        "setup": "lens",
+        "lens": "diverging",
+        "f": "100 / dd",
+        "d": "d",
+        "h": "0.15 * (d + 100 / dd)",
+        "labels": {
+          "object": "AB"
+        }
+      }
     },
     "texts": {
       "ru": {
