@@ -398,3 +398,65 @@ def tchange(t1, t2, l1, l2, lab=None):
     """Temperature change t1 -> t2 on a temperature line."""
     sp = f'abs(({t2}) - ({t1}))'
     return road(f'min({t1}, {t2}) - 0.15 * {sp}', f'max({t1}, {t2}) + 0.15 * {sp}', [(t1, l1), (t2, l2)], [(t1, t2, lab)], axis='t, °C', numbers=False)
+
+
+# --- Stage Р3, schematic mechanics (construction / numberline, no grid: lengths cannot be read off) ---
+import math as _m
+
+
+def seg_path(l0, l1, arr):
+    """A straight path: labels at the start and the end, the distance over an arrow."""
+    return road(-0.15, 1.15, [(0, l0), (1, l1)], [(0, 1, arr)], axis=None, numbers=False)
+
+
+def throw_h(h, l=None, v=None):
+    """Horizontal throw from a cliff: cliff height, ground to the landing point, dashed path."""
+    xs = [1, 2, 3, 4]
+    pts = [('A', 0, 4), ('O', 0, 0), ('B', 5, 0)] + [(f'P{i}', x, round(4 * (1 - (x / 5) ** 2), 2), True) for i, x in enumerate(xs)]
+    path = ['A'] + [f'P{i}' for i in range(len(xs))] + ['B']
+    segs = [{"from": 'O', "to": 'A', **({"label": h} if h else {})}, {"from": 'O', "to": 'B', **({"label": l} if l else {})}]
+    segs += [{"from": a, "to": b, "dash": True} for a, b in zip(path, path[1:])]
+    kw = {}
+    if v:
+        pts.append(('V', 1.6, 4, True))
+        kw['rays'] = [{"from": 'A', "through": 'V', "label": v}]
+    return cons(pts, segments=segs, **kw)
+
+
+def throw_a(a, v=None, l=None, hmax=None):
+    """Throw at angle a (degrees) from the ground: velocity ray with the angle, dashed path."""
+    k = _m.tan(_m.radians(a)) / 8
+    y = lambda x: round(k * x * (8 - x), 2)
+    xs = [1.5, 3, 4, 5, 6.5]
+    pts = [('O', 0, 0), ('B', 8, 0)] + [(f'P{i}', x, y(x), True) for i, x in enumerate(xs)]
+    pts.append(('D', round(2.2 * _m.cos(_m.radians(a)), 2), round(2.2 * _m.sin(_m.radians(a)), 2), True))
+    path = ['O'] + [f'P{i}' for i in range(len(xs))] + ['B']
+    segs = [{"from": 'O', "to": 'B', **({"label": l} if l else {})}] + [{"from": p, "to": q, "dash": True} for p, q in zip(path, path[1:])]
+    if hmax:
+        pts.append(('H', 4, 0, True))
+        segs.append({"from": 'H', "to": 'P2', "dash": True, "label": hmax})
+    return cons(pts, segments=segs, rays=[{"from": 'O', "through": 'D', **({"label": v} if v else {})}],
+                angles=[{"at": 'O', "from": 'B', "to": 'D', "s": f'{a}°'}])
+
+
+def circle_v(rl, vl=None):
+    """A circle with the radius and the velocity tangent at a point."""
+    pts = [('O', 0, 0), ('A', 3, 0), ('T', 3, 2.4, True)]
+    return cons(pts, circles=[{"at": 'O', "r": 3}], segments=[{"from": 'O', "to": 'A', "label": rl}],
+                **({"rays": [{"from": 'A', "through": 'T', "label": vl}]} if vl else {}),
+                angles=[{"at": 'A', "from": 'O', "to": 'T', "right": True}] if vl else [])
+
+
+def pendulum(thread, deg=20, h=None, angle=False):
+    """A pendulum: point of suspension O, the vertical OA (dashed), the thread OB deflected by deg.
+    h — label of the height of B above A; angle — mark the deflection angle."""
+    bx, by = round(4 * _m.sin(_m.radians(deg)), 2), round(4 - 4 * _m.cos(_m.radians(deg)), 2)
+    pts = [('O', 0, 4), ('A', 0, 0), ('B', bx, by)]
+    segs = [{"from": 'O', "to": 'A', "dash": True}, {"from": 'O', "to": 'B', **({"label": thread} if thread else {})}]
+    kw = {}
+    if h:
+        pts += [('H', bx, 0, True), ('G', -0.8, 0, True), ('E', bx + 0.8, 0, True)]
+        segs += [{"from": 'B', "to": 'H', "dash": True, "label": h}, {"from": 'G', "to": 'E', "dash": True}]
+    if angle:
+        kw['angles'] = [{"at": 'O', "from": 'A', "to": 'B', "s": f'{deg}°', **({"right": True} if deg == 90 else {})}]
+    return cons(pts, segments=segs, **kw)

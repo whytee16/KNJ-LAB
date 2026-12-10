@@ -77,19 +77,8 @@ T += [
  formula(H, 'Шарик на нити длиной $l$ отклонили на угол с косинусом $c$. Запишите скорость в нижней точке ($g$).', 'sqrt(2 * g * l * (1 - c))', ['g', 'l', 'c'], '$h = l(1 - \\cos\\alpha)$.', rng=(0.1, 0.9)),
 ]
 # R3-phys: forces, a braking path, a pendulum (construction: point of suspension, thread, angle)
-import math
-SEG = lambda l0, l1, arr: road(-0.15, 1.15, [(0, l0), (1, l1)], [(0, 1, arr)], axis=None, numbers=False)
-def PEN(deg, thread, h=None):
-    bx, by = round(4 * math.sin(math.radians(deg)), 2), round(4 - 4 * math.cos(math.radians(deg)), 2)
-    pts = [('O', 0, 4), ('A', 0, 0), ('B', bx, by)]
-    segs = [{"from": 'O', "to": 'A', "dash": True}, {"from": 'O', "to": 'B', **({"label": thread} if thread else {})}]
-    kw = {}
-    if h:
-        pts.append(('H', bx, 0, True)); pts.append(('G', -0.8, 0, True)); pts.append(('E', bx + 0.8, 0, True))
-        segs += [{"from": 'B', "to": 'H', "dash": True, "label": h}, {"from": 'G', "to": 'E', "dash": True}]
-    else:
-        kw['angles'] = [{"at": 'O', "from": 'A', "to": 'B', "s": f'{deg}°', **({"right": True} if deg == 90 else {})}]
-    return cons(pts, segments=segs, **kw)
+SEG = seg_path
+PEN = lambda deg, thread, h=None: pendulum(thread, deg, h, angle=not h)
 figs(T, {
  3: frc([(60, 1.4, 'F = {{f}} Н')], surface='floor'),
  15: SEG('v₀ = {{v}} м/с', 'v = 0', ''),

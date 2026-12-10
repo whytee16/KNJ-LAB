@@ -81,10 +81,7 @@ T += [
  formula(H, 'Две пружины жёсткостью $a$ и $b$ соединены последовательно, груз $m$. Запишите период.', '2 * pi * sqrt(m * (a + b) / (a * b))', ['m', 'a', 'b'], 'Последовательное соединение пружин.', rng=(1, 9)),
 ]
 # R3-phys: a mathematical pendulum (construction): point of suspension, thread, small deflection
-import math
-def PEN(thread, deg=20):
-    bx, by = round(4 * math.sin(math.radians(deg)), 2), round(4 - 4 * math.cos(math.radians(deg)), 2)
-    return cons([('O', 0, 4), ('A', 0, 0), ('B', bx, by)], segments=[{"from": 'O', "to": 'A', "dash": True}, {"from": 'O', "to": 'B', "label": thread}])
+PEN = pendulum
 figs(T, {
  15: PEN('l = {{l}} м'),
  19: PEN('l = ?'),

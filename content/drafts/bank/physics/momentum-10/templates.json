@@ -117,7 +117,31 @@
       "answer": "m1 * v / (m1 + m2)",
       "tolerance": {},
       "decimals": 2,
-      "unit": "м/с"
+      "unit": "м/с",
+      "figure": {
+        "kind": "numberline",
+        "from": 0,
+        "to": 10,
+        "numbers": false,
+        "points": [
+          {
+            "x": 2,
+            "label": "{{m1}} кг"
+          },
+          {
+            "x": 7,
+            "label": "{{m2}} кг"
+          }
+        ],
+        "arrows": [
+          {
+            "from": 2,
+            "to": 4.5,
+            "label": "{{v}} м/с",
+            "row": 0
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -311,7 +335,37 @@
       "constraints": [],
       "answer": "m * abs(v1 - v2)",
       "tolerance": {},
-      "unit": "кг·м/с"
+      "unit": "кг·м/с",
+      "figure": {
+        "kind": "numberline",
+        "from": 0,
+        "to": 10,
+        "numbers": false,
+        "points": [
+          {
+            "x": 2,
+            "label": "{{m}} кг"
+          },
+          {
+            "x": 8,
+            "label": "{{m}} кг"
+          }
+        ],
+        "arrows": [
+          {
+            "from": 2,
+            "to": 4.5,
+            "label": "{{v1}} м/с",
+            "row": 0
+          },
+          {
+            "from": 8,
+            "to": 5.5,
+            "label": "{{v2}} м/с",
+            "row": 1
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -386,7 +440,37 @@
       "answer": "mk * v / m",
       "tolerance": {},
       "decimals": 2,
-      "unit": "м/с"
+      "unit": "м/с",
+      "figure": {
+        "kind": "numberline",
+        "from": -1,
+        "to": 11,
+        "numbers": false,
+        "points": [
+          {
+            "x": 2.5,
+            "label": "мальчик {{m}} кг"
+          },
+          {
+            "x": 7.5,
+            "label": "камень {{mk}} кг"
+          }
+        ],
+        "arrows": [
+          {
+            "from": 7.5,
+            "to": 10.5,
+            "label": "{{v}} м/с",
+            "row": 0
+          },
+          {
+            "from": 2.5,
+            "to": -0.5,
+            "label": "u = ?",
+            "row": 1
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -427,7 +511,37 @@
       "answer": "abs(m1 * v1 - m2 * v2) / (m1 + m2)",
       "tolerance": {},
       "decimals": 2,
-      "unit": "м/с"
+      "unit": "м/с",
+      "figure": {
+        "kind": "numberline",
+        "from": 0,
+        "to": 10,
+        "numbers": false,
+        "points": [
+          {
+            "x": 2,
+            "label": "{{m1}} кг"
+          },
+          {
+            "x": 8,
+            "label": "{{m2}} кг"
+          }
+        ],
+        "arrows": [
+          {
+            "from": 2,
+            "to": 4.5,
+            "label": "{{v1}} м/с",
+            "row": 0
+          },
+          {
+            "from": 8,
+            "to": 5.5,
+            "label": "{{v2}} м/с",
+            "row": 1
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -463,7 +577,37 @@
       "answer": "ms * v / m",
       "tolerance": {},
       "decimals": 2,
-      "unit": "м/с"
+      "unit": "м/с",
+      "figure": {
+        "kind": "numberline",
+        "from": -1,
+        "to": 11,
+        "numbers": false,
+        "points": [
+          {
+            "x": 2.5,
+            "label": "пушка {{m}} кг"
+          },
+          {
+            "x": 7.5,
+            "label": "снаряд {{ms}} кг"
+          }
+        ],
+        "arrows": [
+          {
+            "from": 7.5,
+            "to": 10.5,
+            "label": "{{v}} м/с",
+            "row": 0
+          },
+          {
+            "from": 2.5,
+            "to": -0.5,
+            "label": "u = ?",
+            "row": 1
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -600,7 +744,31 @@
       "answer": "m * v / (m + mt)",
       "tolerance": {},
       "decimals": 2,
-      "unit": "м/с"
+      "unit": "м/с",
+      "figure": {
+        "kind": "numberline",
+        "from": 0,
+        "to": 10,
+        "numbers": false,
+        "points": [
+          {
+            "x": 2,
+            "label": "{{m}} кг"
+          },
+          {
+            "x": 7,
+            "label": "тележка {{mt}} кг"
+          }
+        ],
+        "arrows": [
+          {
+            "from": 2,
+            "to": 4.5,
+            "label": "{{v}} м/с",
+            "row": 0
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -641,7 +809,37 @@
       "answer": "abs(m * v - mt * u) / (m + mt)",
       "tolerance": {},
       "decimals": 2,
-      "unit": "м/с"
+      "unit": "м/с",
+      "figure": {
+        "kind": "numberline",
+        "from": 0,
+        "to": 10,
+        "numbers": false,
+        "points": [
+          {
+            "x": 2,
+            "label": "{{m}} кг"
+          },
+          {
+            "x": 8,
+            "label": "тележка {{mt}} кг"
+          }
+        ],
+        "arrows": [
+          {
+            "from": 2,
+            "to": 4.5,
+            "label": "{{v}} м/с",
+            "row": 0
+          },
+          {
+            "from": 8,
+            "to": 5.5,
+            "label": "{{u}} м/с",
+            "row": 1
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -924,7 +1122,31 @@
       "answer": "m / 1000 * v / (m / 1000 + mb)",
       "tolerance": {},
       "decimals": 2,
-      "unit": "м/с"
+      "unit": "м/с",
+      "figure": {
+        "kind": "numberline",
+        "from": 0,
+        "to": 10,
+        "numbers": false,
+        "points": [
+          {
+            "x": 2,
+            "label": "пуля {{m}} г"
+          },
+          {
+            "x": 7,
+            "label": "брусок {{mb}} кг"
+          }
+        ],
+        "arrows": [
+          {
+            "from": 2,
+            "to": 4.5,
+            "label": "{{v}} м/с",
+            "row": 0
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -1303,7 +1525,31 @@
       "answer": "2 * m1 * v / (m1 + m2)",
       "tolerance": {},
       "decimals": 2,
-      "unit": "м/с"
+      "unit": "м/с",
+      "figure": {
+        "kind": "numberline",
+        "from": 0,
+        "to": 10,
+        "numbers": false,
+        "points": [
+          {
+            "x": 2,
+            "label": "{{m1}} кг"
+          },
+          {
+            "x": 7,
+            "label": "{{m2}} кг"
+          }
+        ],
+        "arrows": [
+          {
+            "from": 2,
+            "to": 4.5,
+            "label": "{{v}} м/с",
+            "row": 0
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -1339,7 +1585,31 @@
       "answer": "abs(m1 - m2) * v / (m1 + m2)",
       "tolerance": {},
       "decimals": 2,
-      "unit": "м/с"
+      "unit": "м/с",
+      "figure": {
+        "kind": "numberline",
+        "from": 0,
+        "to": 10,
+        "numbers": false,
+        "points": [
+          {
+            "x": 2,
+            "label": "{{m1}} кг"
+          },
+          {
+            "x": 7,
+            "label": "{{m2}} кг"
+          }
+        ],
+        "arrows": [
+          {
+            "from": 2,
+            "to": 4.5,
+            "label": "{{v}} м/с",
+            "row": 0
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -1483,7 +1753,31 @@
       "answer": "100 * mb / (mb + m / 1000)",
       "tolerance": {},
       "decimals": 2,
-      "unit": "%"
+      "unit": "%",
+      "figure": {
+        "kind": "numberline",
+        "from": 0,
+        "to": 10,
+        "numbers": false,
+        "points": [
+          {
+            "x": 2,
+            "label": "пуля {{m}} г"
+          },
+          {
+            "x": 7,
+            "label": "брусок {{mb}} кг"
+          }
+        ],
+        "arrows": [
+          {
+            "from": 2,
+            "to": 4.5,
+            "label": "{{v}} м/с",
+            "row": 0
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {

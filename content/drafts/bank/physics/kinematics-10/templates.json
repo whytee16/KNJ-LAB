@@ -174,7 +174,31 @@
       "constraints": [],
       "answer": "a * t^2 / 2",
       "tolerance": {},
-      "unit": "м"
+      "unit": "м",
+      "figure": {
+        "kind": "numberline",
+        "from": -0.15,
+        "to": 1.15,
+        "numbers": false,
+        "points": [
+          {
+            "x": 0,
+            "label": "v₀ = 0"
+          },
+          {
+            "x": 1,
+            "label": ""
+          }
+        ],
+        "arrows": [
+          {
+            "from": 0,
+            "to": 1,
+            "label": "s = ?",
+            "row": 0
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -323,7 +347,30 @@
       "answer": "a * t",
       "tolerance": {},
       "decimals": 1,
-      "unit": "м/с"
+      "unit": "м/с",
+      "figure": {
+        "kind": "numberline",
+        "from": -0.15,
+        "to": 1.15,
+        "numbers": false,
+        "points": [
+          {
+            "x": 0,
+            "label": "v₀ = ?"
+          },
+          {
+            "x": 1,
+            "label": "v = 0"
+          }
+        ],
+        "arrows": [
+          {
+            "from": 0,
+            "to": 1,
+            "row": 0
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -423,7 +470,31 @@
       "constraints": [],
       "answer": "v0 * t + a * t^2 / 2",
       "tolerance": {},
-      "unit": "м"
+      "unit": "м",
+      "figure": {
+        "kind": "numberline",
+        "from": -0.15,
+        "to": 1.15,
+        "numbers": false,
+        "points": [
+          {
+            "x": 0,
+            "label": "v₀ = {{v0}} м/с"
+          },
+          {
+            "x": 1,
+            "label": ""
+          }
+        ],
+        "arrows": [
+          {
+            "from": 0,
+            "to": 1,
+            "label": "s = ?",
+            "row": 0
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -454,7 +525,31 @@
       "answer": "v^2 / (2 * a)",
       "tolerance": {},
       "decimals": 1,
-      "unit": "м"
+      "unit": "м",
+      "figure": {
+        "kind": "numberline",
+        "from": -0.15,
+        "to": 1.15,
+        "numbers": false,
+        "points": [
+          {
+            "x": 0,
+            "label": "v₀ = {{v}} м/с"
+          },
+          {
+            "x": 1,
+            "label": "v = 0"
+          }
+        ],
+        "arrows": [
+          {
+            "from": 0,
+            "to": 1,
+            "label": "s = ?",
+            "row": 0
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -642,7 +737,31 @@
       "answer": "2 * s / t^2",
       "tolerance": {},
       "decimals": 2,
-      "unit": "м/с²"
+      "unit": "м/с²",
+      "figure": {
+        "kind": "numberline",
+        "from": -0.15,
+        "to": 1.15,
+        "numbers": false,
+        "points": [
+          {
+            "x": 0,
+            "label": "v₀ = 0"
+          },
+          {
+            "x": 1,
+            "label": ""
+          }
+        ],
+        "arrows": [
+          {
+            "from": 0,
+            "to": 1,
+            "label": "s = {{s}} м",
+            "row": 0
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -746,7 +865,29 @@
       "answer": "sqrt(v^2 + u^2)",
       "tolerance": {},
       "decimals": 2,
-      "unit": "м/с"
+      "unit": "м/с",
+      "figure": {
+        "kind": "field",
+        "w": 8,
+        "h": 5,
+        "vectors": [
+          {
+            "at": [3, 1],
+            "angle": 90,
+            "size": 3,
+            "kind": "v",
+            "label": "v = {{v}} м/с"
+          },
+          {
+            "at": [3, 1],
+            "angle": 0,
+            "size": 2.5,
+            "kind": "v",
+            "label": "u = {{u}} м/с"
+          }
+        ],
+        "points": []
+      }
     },
     "texts": {
       "ru": {
@@ -944,7 +1085,37 @@
       "answer": "d / (v1 + v2)",
       "tolerance": {},
       "decimals": 1,
-      "unit": "с"
+      "unit": "с",
+      "figure": {
+        "kind": "numberline",
+        "from": -0.1,
+        "to": 1.1,
+        "numbers": false,
+        "points": [
+          {
+            "x": 0,
+            "label": "x = 0"
+          },
+          {
+            "x": 1,
+            "label": "x = {{d}} м"
+          }
+        ],
+        "arrows": [
+          {
+            "from": 0,
+            "to": 0.3,
+            "label": "{{v1}} м/с",
+            "row": 0
+          },
+          {
+            "from": 1,
+            "to": 0.7,
+            "label": "{{v2}} м/с",
+            "row": 1
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -1166,7 +1337,31 @@
       "answer": "2 * s / v",
       "tolerance": {},
       "decimals": 1,
-      "unit": "с"
+      "unit": "с",
+      "figure": {
+        "kind": "numberline",
+        "from": -0.15,
+        "to": 1.15,
+        "numbers": false,
+        "points": [
+          {
+            "x": 0,
+            "label": "v₀ = 0"
+          },
+          {
+            "x": 1,
+            "label": "v = {{v}} м/с"
+          }
+        ],
+        "arrows": [
+          {
+            "from": 0,
+            "to": 1,
+            "label": "s = {{s}} м",
+            "row": 0
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -1344,7 +1539,29 @@
       "answer": "l * u / v",
       "tolerance": {},
       "decimals": 1,
-      "unit": "м"
+      "unit": "м",
+      "figure": {
+        "kind": "field",
+        "w": 8,
+        "h": 5,
+        "vectors": [
+          {
+            "at": [3, 1],
+            "angle": 90,
+            "size": 3,
+            "kind": "v",
+            "label": "v = {{v}} м/с"
+          },
+          {
+            "at": [3, 1],
+            "angle": 0,
+            "size": 2.5,
+            "kind": "v",
+            "label": "u = {{u}} м/с"
+          }
+        ],
+        "points": []
+      }
     },
     "texts": {
       "ru": {

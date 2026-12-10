@@ -87,6 +87,20 @@ T += [
  formula(H, 'Запишите расстояние от первого груза до центра масс двух грузов $m$ и $n$, закреплённых на концах лёгкого стержня длиной $l$.', 'n * l / (m + n)', ['n', 'l', 'm'], '$x_c = \\dfrac{m \\cdot 0 + n l}{m + n}$.'),
 ]
 
+# R3-phys: a beam with supports / loads at given distances (construction, to scale along the beam)
+def BEAM(marks, total='l = {{l}} м'):
+    """marks: [(name, x as a fraction expression of the length 0..8, label of the part from the previous mark)]"""
+    pts = [('A', 0, 0)] + [(n, x, 0) for n, x, _ in marks] + [('L', 0, -0.9, True), ('R', 8, -0.9, True)]
+    names = ['A'] + [n for n, _, _ in marks]
+    segs = [{"from": p, "to": q, **({"label": lab} if lab else {})} for p, q, lab in zip(names, names[1:], [m[2] for m in marks])]
+    segs.append({"from": 'L', "to": 'R', "dash": True, "label": total})
+    return cons(pts, segments=segs)
+figs(T, {
+ 4: frc([(90, 1.2, 'T = ?'), (-90, 1.2, 'mg')]),
+ 18: frc([(120, 1.2, 'T'), (60, 1.2, 'T'), (-90, 1.3, 'mg')]),
+ 20: {"kind": "lever", "left": 'a / 100', "right": 'l - a / 100', "labels": {"left": '{{a}} см', "f1": '{{f}} Н', "f2": 'F = ?'}},
+ 16: BEAM([('M', '8 * a / l', 'a = {{a}} м'), ('B', 8, None)]),
+})
 topic = {"slug": "statics-10", "subject": "physics", "locale": "ru",
  "title": "Статика: условия равновесия, момент силы",
  "summary": "Условия равновесия твёрдого тела, момент силы и правило моментов, центр тяжести и центр масс, виды равновесия, задачи о балках, кронштейнах и лестницах.",

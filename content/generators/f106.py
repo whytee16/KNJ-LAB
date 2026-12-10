@@ -83,6 +83,16 @@ T += [
  formula(H, 'Запишите наименьшую скорость в нижней точке, при которой шарик на нити длиной $l$ сделает полный оборот (ускорение $g$).', 'sqrt(5 * g * l)', ['g', 'l'], 'В верхней точке $v^2 = gl$.'),
 ]
 
+# R3-phys: forces with an angle, a pendulum released from the horizontal, an incline, a braking path
+figs(T, {
+ 0: frc([(0, 1.4, 'F = {{f}} Н')], surface='floor'),
+ 15: frc([(60, 1.4, 'F = {{f}} Н')], surface='floor'),
+ 51: frc([(30, 1.4, 'F = {{f}} Н'), (180, 0.7, 'F тр'), (90, 1, 'N'), (-90, 1.2, 'mg')], surface='floor'),
+ 28: seg_path('v₀ = {{v}} м/с', 'v = 0', ''),
+ 32: pendulum('l = {{l}} м', 90, angle=True),
+ 33: pendulum('', 90, angle=True),
+ 42: frc([('90 + asin(h / l) * 180 / pi', 1, 'N'), (-90, 1.3, 'mg'), ('asin(h / l) * 180 / pi', 0.6, 'F тр')], surface='incline', incline='asin(h / l) * 180 / pi'),
+})
 topic = {"slug": "energy-10", "subject": "physics", "locale": "ru",
  "title": "Работа, мощность, энергия. Закон сохранения энергии",
  "summary": "Работа постоянной силы и силы упругости, мощность, кинетическая и потенциальная энергия, теорема о кинетической энергии, закон сохранения механической энергии и работа сил трения.",

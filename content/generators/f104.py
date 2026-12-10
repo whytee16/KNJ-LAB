@@ -86,6 +86,19 @@ T += [
  formula(H, 'Запишите наименьший коэффициент трения, при котором брусок удерживается на наклонной плоскости ($s$ — синус угла, $c$ — косинус).', 's / c', ['s', 'c'], '$\\mu \\ge \\operatorname{tg}\\alpha$.', rng=(0.1, 0.9)),
 ]
 
+# R3-phys: a block on an incline (30°): N, mg, friction and the pulling force where the statement has them
+N, G = (120, 1, 'N'), (-90, 1.3, 'mg')
+I = lambda *fs: frc(list(fs), surface='incline', incline=30)
+figs(T, {
+ 1: I(N, G),
+ 2: I((120, 1, 'N = ?'), G),
+ 14: I(N, G),
+ 19: I((30, 1.2, 'F = ?'), N, G),
+ 28: I(N, G),
+ 32: I(N, G, (210, 0.6, 'F тр')),
+ 42: I((30, 1.3, 'F = ?'), N, G, (210, 0.6, 'F тр')),
+ 51: I((0, 1.2, 'F = ?'), N, G),
+})
 topic = {"slug": "connected-incline-10", "subject": "physics", "locale": "ru",
  "title": "Связанные тела. Наклонная плоскость",
  "summary": "Движение по наклонной плоскости с трением и без, системы связанных тел, машина Атвуда, бруски друг на друге.",

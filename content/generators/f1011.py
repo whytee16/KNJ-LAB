@@ -78,6 +78,18 @@ T += [
  formula(H, 'Запишите расстояние от заряда $a$ до точки между зарядами $a$ и $b$ (одного знака), где напряжённость равна нулю; расстояние между зарядами $r$.', 'r * sqrt(a) / (sqrt(a) + sqrt(b))', ['r', 'a', 'b'], '$\\dfrac{a}{x^2} = \\dfrac{b}{(r - x)^2}$.'),
 ]
 
+# R3-phys: point charges and points where the field is asked; a dust grain in a uniform field
+Q = lambda at, s, l: {"at": at, "sign": s, "label": l}
+figs(T, {
+ 0: field(w=8, h=3, charges=[Q([2, 1.5], '+', '{{q}} мкКл'), Q([6, 1.5], '+', '{{q}} мкКл')],
+          vectors=[{"at": [2, 1.5], "angle": 180, "size": 1.7, "kind": 'F', "label": 'F'}, {"at": [6, 1.5], "angle": 0, "size": 1.7, "kind": 'F', "label": 'F = ?'}]),
+ 1: field(w=8, h=3, charges=[Q([2, 1.5], '+', '{{q}} нКл')], points=[{"at": [6, 1.5], "label": 'A: E = ?'}]),
+ 21: field(w=8, h=3, charges=[Q([1.5, 1.5], '+', '+{{q}} нКл'), Q([6.5, 1.5], '-', '−{{q}} нКл')], points=[{"at": [4, 1.5], "label": 'E = ?'}]),
+ 32: field(w=8, h=3, charges=[Q([1.5, 1.5], '+', '+{{q1}} нКл'), Q([6.5, 1.5], '-', '−{{q2}} нКл')], points=[{"at": [4, 1.5], "label": 'φ = ?'}]),
+ 20: field(w=8, h=5, uniform={"type": 'E', "angle": 90, "label": 'E = ?'},
+           vectors=[{"at": [4, 2.5], "angle": 90, "size": 1.4, "kind": 'F', "label": 'qE'}, {"at": [4, 2.5], "angle": -90, "size": 1.4, "kind": 'F', "label": 'mg'}],
+           points=[{"at": [4, 2.5]}]),
+})
 topic = {"slug": "electrostatics", "subject": "physics", "locale": "ru",
  "title": "Электростатика: закон Кулона, напряжённость, потенциал",
  "summary": "Закон сохранения заряда, закон Кулона, напряжённость и принцип суперпозиции, работа поля, потенциал и разность потенциалов, проводники и диэлектрики в электростатическом поле.",

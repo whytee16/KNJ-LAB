@@ -77,11 +77,7 @@ T += [
  formula(H, 'Две точки движутся по окружности в одну сторону с периодами $a < b$. Запишите время до первой встречи.', 'a * b / (b - a)', ['a', 'b'], '$t(1/a - 1/b) = 1$.', rng=(1, 9)),
 ]
 # R3-phys: a circle with the radius and the velocity tangent at a point (construction, no grid)
-def CIRC(rl, vl=None):
-    pts = [('O', 0, 0), ('A', 3, 0), ('T', 3, 2.4, True)]
-    return cons(pts, circles=[{"at": 'O', "r": 3}], segments=[{"from": 'O', "to": 'A', "label": rl}],
-                **({"rays": [{"from": 'A', "through": 'T', "label": vl}]} if vl else {}),
-                angles=[{"at": 'A', "from": 'O', "to": 'T', "right": True}] if vl else [])
+CIRC = circle_v
 figs(T, {
  3: CIRC('r = {{r}} м', 'v = {{v}} м/с'),
  15: CIRC('r = {{r}} м', 'v = ?'),

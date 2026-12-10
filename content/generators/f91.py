@@ -78,7 +78,7 @@ T += [
  formula(H, 'Первое тело движется равномерно со скоростью $v$, второе стартует из той же точки с ускорением $a$. Запишите время встречи.', '2 * v / a', ['v', 'a'], '$vt = at^2/2$.', rng=(1, 9)),
 ]
 # R3-phys: a straight path from start to finish: speeds at the ends, the distance over an arrow
-SEG = lambda l0, l1, arr: road(-0.15, 1.15, [(0, l0), (1, l1)], [(0, 1, arr)], axis=None, numbers=False)
+SEG = seg_path
 figs(T, {
  2: SEG('v₀ = 0', '', 's = ?'),
  15: SEG('v₀ = {{v0}} м/с', '', 's = ?'),

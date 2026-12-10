@@ -19,7 +19,19 @@
       "constraints": [],
       "answer": "f * s",
       "tolerance": {},
-      "unit": "Дж"
+      "unit": "Дж",
+      "figure": {
+        "kind": "forces",
+        "body": "box",
+        "surface": "floor",
+        "forces": [
+          {
+            "angle": 0,
+            "size": 1.4,
+            "label": "F = {{f}} Н"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -378,7 +390,19 @@
       "constraints": [],
       "answer": "f * s * 0.5",
       "tolerance": {},
-      "unit": "Дж"
+      "unit": "Дж",
+      "figure": {
+        "kind": "forces",
+        "body": "box",
+        "surface": "floor",
+        "forces": [
+          {
+            "angle": 60,
+            "size": 1.4,
+            "label": "F = {{f}} Н"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -745,7 +769,30 @@
       "answer": "-m * v^2 / 2",
       "tolerance": {},
       "decimals": 2,
-      "unit": "Дж"
+      "unit": "Дж",
+      "figure": {
+        "kind": "numberline",
+        "from": -0.15,
+        "to": 1.15,
+        "numbers": false,
+        "points": [
+          {
+            "x": 0,
+            "label": "v₀ = {{v}} м/с"
+          },
+          {
+            "x": 1,
+            "label": "v = 0"
+          }
+        ],
+        "arrows": [
+          {
+            "from": 0,
+            "to": 1,
+            "row": 0
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -861,7 +908,45 @@
       "answer": "sqrt(20 * l)",
       "tolerance": {},
       "decimals": 2,
-      "unit": "м/с"
+      "unit": "м/с",
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "O",
+            "at": [0, 4]
+          },
+          {
+            "name": "A",
+            "at": [0, 0]
+          },
+          {
+            "name": "B",
+            "at": [4.0, 4.0]
+          }
+        ],
+        "segments": [
+          {
+            "from": "O",
+            "to": "A",
+            "dash": true
+          },
+          {
+            "from": "O",
+            "to": "B",
+            "label": "l = {{l}} м"
+          }
+        ],
+        "angles": [
+          {
+            "at": "O",
+            "from": "A",
+            "to": "B",
+            "s": "90°",
+            "right": true
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -886,7 +971,44 @@
       "constraints": [],
       "answer": "3 * m * 10",
       "tolerance": {},
-      "unit": "Н"
+      "unit": "Н",
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "O",
+            "at": [0, 4]
+          },
+          {
+            "name": "A",
+            "at": [0, 0]
+          },
+          {
+            "name": "B",
+            "at": [4.0, 4.0]
+          }
+        ],
+        "segments": [
+          {
+            "from": "O",
+            "to": "A",
+            "dash": true
+          },
+          {
+            "from": "O",
+            "to": "B"
+          }
+        ],
+        "angles": [
+          {
+            "at": "O",
+            "from": "A",
+            "to": "B",
+            "s": "90°",
+            "right": true
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -1129,7 +1251,30 @@
       "answer": "sqrt(2 * 10 * (h - mu * sqrt(l^2 - h^2)))",
       "tolerance": {},
       "decimals": 2,
-      "unit": "м/с"
+      "unit": "м/с",
+      "figure": {
+        "kind": "forces",
+        "body": "box",
+        "surface": "incline",
+        "forces": [
+          {
+            "angle": "90 + asin(h / l) * 180 / pi",
+            "size": 1,
+            "label": "N"
+          },
+          {
+            "angle": -90,
+            "size": 1.3,
+            "label": "mg"
+          },
+          {
+            "angle": "asin(h / l) * 180 / pi",
+            "size": 0.6,
+            "label": "F тр"
+          }
+        ],
+        "incline": "asin(h / l) * 180 / pi"
+      }
     },
     "texts": {
       "ru": {
@@ -1426,7 +1571,34 @@
       "answer": "mu * (m * 10 - f * 0.5) * s",
       "tolerance": {},
       "decimals": 1,
-      "unit": "Дж"
+      "unit": "Дж",
+      "figure": {
+        "kind": "forces",
+        "body": "box",
+        "surface": "floor",
+        "forces": [
+          {
+            "angle": 30,
+            "size": 1.4,
+            "label": "F = {{f}} Н"
+          },
+          {
+            "angle": 180,
+            "size": 0.7,
+            "label": "F тр"
+          },
+          {
+            "angle": 90,
+            "size": 1,
+            "label": "N"
+          },
+          {
+            "angle": -90,
+            "size": 1.2,
+            "label": "mg"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {

@@ -77,7 +77,53 @@
       "answer": "v^2 / r",
       "tolerance": {},
       "decimals": 2,
-      "unit": "м/с²"
+      "unit": "м/с²",
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "O",
+            "at": [0, 0]
+          },
+          {
+            "name": "A",
+            "at": [3, 0]
+          },
+          {
+            "name": "T",
+            "at": [3, 2.4],
+            "hidden": true
+          }
+        ],
+        "circles": [
+          {
+            "at": "O",
+            "r": 3
+          }
+        ],
+        "segments": [
+          {
+            "from": "O",
+            "to": "A",
+            "label": "r = {{r}} м"
+          }
+        ],
+        "rays": [
+          {
+            "from": "A",
+            "through": "T",
+            "label": "v = {{v}} м/с"
+          }
+        ],
+        "angles": [
+          {
+            "at": "A",
+            "from": "O",
+            "to": "T",
+            "right": true
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -108,7 +154,53 @@
       "answer": "w * r",
       "tolerance": {},
       "decimals": 2,
-      "unit": "м/с"
+      "unit": "м/с",
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "O",
+            "at": [0, 0]
+          },
+          {
+            "name": "A",
+            "at": [3, 0]
+          },
+          {
+            "name": "T",
+            "at": [3, 2.4],
+            "hidden": true
+          }
+        ],
+        "circles": [
+          {
+            "at": "O",
+            "r": 3
+          }
+        ],
+        "segments": [
+          {
+            "from": "O",
+            "to": "A",
+            "label": "r = {{r}} м"
+          }
+        ],
+        "rays": [
+          {
+            "from": "A",
+            "through": "T",
+            "label": "v = ?"
+          }
+        ],
+        "angles": [
+          {
+            "at": "A",
+            "from": "O",
+            "to": "T",
+            "right": true
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -133,7 +225,102 @@
       "constraints": [],
       "answer": "v^2 / 10",
       "tolerance": {},
-      "unit": "м"
+      "unit": "м",
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "O",
+            "at": [0, 0]
+          },
+          {
+            "name": "B",
+            "at": [8, 0]
+          },
+          {
+            "name": "P0",
+            "at": [1.5, 1.22],
+            "hidden": true
+          },
+          {
+            "name": "P1",
+            "at": [3, 1.87],
+            "hidden": true
+          },
+          {
+            "name": "P2",
+            "at": [4, 2.0],
+            "hidden": true
+          },
+          {
+            "name": "P3",
+            "at": [5, 1.87],
+            "hidden": true
+          },
+          {
+            "name": "P4",
+            "at": [6.5, 1.22],
+            "hidden": true
+          },
+          {
+            "name": "D",
+            "at": [1.56, 1.56],
+            "hidden": true
+          }
+        ],
+        "segments": [
+          {
+            "from": "O",
+            "to": "B",
+            "label": "L = ?"
+          },
+          {
+            "from": "O",
+            "to": "P0",
+            "dash": true
+          },
+          {
+            "from": "P0",
+            "to": "P1",
+            "dash": true
+          },
+          {
+            "from": "P1",
+            "to": "P2",
+            "dash": true
+          },
+          {
+            "from": "P2",
+            "to": "P3",
+            "dash": true
+          },
+          {
+            "from": "P3",
+            "to": "P4",
+            "dash": true
+          },
+          {
+            "from": "P4",
+            "to": "B",
+            "dash": true
+          }
+        ],
+        "rays": [
+          {
+            "from": "O",
+            "through": "D",
+            "label": "v₀ = {{v}} м/с"
+          }
+        ],
+        "angles": [
+          {
+            "at": "O",
+            "from": "B",
+            "to": "D",
+            "s": "45°"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -302,7 +489,80 @@
       "constraints": [],
       "answer": "sqrt(h / 5)",
       "tolerance": {},
-      "unit": "с"
+      "unit": "с",
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "A",
+            "at": [0, 4]
+          },
+          {
+            "name": "O",
+            "at": [0, 0]
+          },
+          {
+            "name": "B",
+            "at": [5, 0]
+          },
+          {
+            "name": "P0",
+            "at": [1, 3.84],
+            "hidden": true
+          },
+          {
+            "name": "P1",
+            "at": [2, 3.36],
+            "hidden": true
+          },
+          {
+            "name": "P2",
+            "at": [3, 2.56],
+            "hidden": true
+          },
+          {
+            "name": "P3",
+            "at": [4, 1.44],
+            "hidden": true
+          }
+        ],
+        "segments": [
+          {
+            "from": "O",
+            "to": "A",
+            "label": "h = {{h}} м"
+          },
+          {
+            "from": "O",
+            "to": "B"
+          },
+          {
+            "from": "A",
+            "to": "P0",
+            "dash": true
+          },
+          {
+            "from": "P0",
+            "to": "P1",
+            "dash": true
+          },
+          {
+            "from": "P1",
+            "to": "P2",
+            "dash": true
+          },
+          {
+            "from": "P2",
+            "to": "P3",
+            "dash": true
+          },
+          {
+            "from": "P3",
+            "to": "B",
+            "dash": true
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -392,7 +652,101 @@
       "constraints": [],
       "answer": "v * 0.5",
       "tolerance": {},
-      "unit": "м/с"
+      "unit": "м/с",
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "O",
+            "at": [0, 0]
+          },
+          {
+            "name": "B",
+            "at": [8, 0]
+          },
+          {
+            "name": "P0",
+            "at": [1.5, 0.7],
+            "hidden": true
+          },
+          {
+            "name": "P1",
+            "at": [3, 1.08],
+            "hidden": true
+          },
+          {
+            "name": "P2",
+            "at": [4, 1.15],
+            "hidden": true
+          },
+          {
+            "name": "P3",
+            "at": [5, 1.08],
+            "hidden": true
+          },
+          {
+            "name": "P4",
+            "at": [6.5, 0.7],
+            "hidden": true
+          },
+          {
+            "name": "D",
+            "at": [1.91, 1.1],
+            "hidden": true
+          }
+        ],
+        "segments": [
+          {
+            "from": "O",
+            "to": "B"
+          },
+          {
+            "from": "O",
+            "to": "P0",
+            "dash": true
+          },
+          {
+            "from": "P0",
+            "to": "P1",
+            "dash": true
+          },
+          {
+            "from": "P1",
+            "to": "P2",
+            "dash": true
+          },
+          {
+            "from": "P2",
+            "to": "P3",
+            "dash": true
+          },
+          {
+            "from": "P3",
+            "to": "P4",
+            "dash": true
+          },
+          {
+            "from": "P4",
+            "to": "B",
+            "dash": true
+          }
+        ],
+        "rays": [
+          {
+            "from": "O",
+            "through": "D",
+            "label": "v₀ = {{v}} м/с"
+          }
+        ],
+        "angles": [
+          {
+            "at": "O",
+            "from": "B",
+            "to": "D",
+            "s": "30°"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -418,7 +772,101 @@
       "answer": "2 * v * 0.87 / 10",
       "tolerance": {},
       "decimals": 2,
-      "unit": "с"
+      "unit": "с",
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "O",
+            "at": [0, 0]
+          },
+          {
+            "name": "B",
+            "at": [8, 0]
+          },
+          {
+            "name": "P0",
+            "at": [1.5, 2.11],
+            "hidden": true
+          },
+          {
+            "name": "P1",
+            "at": [3, 3.25],
+            "hidden": true
+          },
+          {
+            "name": "P2",
+            "at": [4, 3.46],
+            "hidden": true
+          },
+          {
+            "name": "P3",
+            "at": [5, 3.25],
+            "hidden": true
+          },
+          {
+            "name": "P4",
+            "at": [6.5, 2.11],
+            "hidden": true
+          },
+          {
+            "name": "D",
+            "at": [1.1, 1.91],
+            "hidden": true
+          }
+        ],
+        "segments": [
+          {
+            "from": "O",
+            "to": "B"
+          },
+          {
+            "from": "O",
+            "to": "P0",
+            "dash": true
+          },
+          {
+            "from": "P0",
+            "to": "P1",
+            "dash": true
+          },
+          {
+            "from": "P1",
+            "to": "P2",
+            "dash": true
+          },
+          {
+            "from": "P2",
+            "to": "P3",
+            "dash": true
+          },
+          {
+            "from": "P3",
+            "to": "P4",
+            "dash": true
+          },
+          {
+            "from": "P4",
+            "to": "B",
+            "dash": true
+          }
+        ],
+        "rays": [
+          {
+            "from": "O",
+            "through": "D",
+            "label": "v₀ = {{v}} м/с"
+          }
+        ],
+        "angles": [
+          {
+            "at": "O",
+            "from": "B",
+            "to": "D",
+            "s": "60°"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -444,7 +892,112 @@
       "answer": "(v * 0.5)^2 / 20",
       "tolerance": {},
       "decimals": 2,
-      "unit": "м"
+      "unit": "м",
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "O",
+            "at": [0, 0]
+          },
+          {
+            "name": "B",
+            "at": [8, 0]
+          },
+          {
+            "name": "P0",
+            "at": [1.5, 0.7],
+            "hidden": true
+          },
+          {
+            "name": "P1",
+            "at": [3, 1.08],
+            "hidden": true
+          },
+          {
+            "name": "P2",
+            "at": [4, 1.15],
+            "hidden": true
+          },
+          {
+            "name": "P3",
+            "at": [5, 1.08],
+            "hidden": true
+          },
+          {
+            "name": "P4",
+            "at": [6.5, 0.7],
+            "hidden": true
+          },
+          {
+            "name": "D",
+            "at": [1.91, 1.1],
+            "hidden": true
+          },
+          {
+            "name": "H",
+            "at": [4, 0],
+            "hidden": true
+          }
+        ],
+        "segments": [
+          {
+            "from": "O",
+            "to": "B"
+          },
+          {
+            "from": "O",
+            "to": "P0",
+            "dash": true
+          },
+          {
+            "from": "P0",
+            "to": "P1",
+            "dash": true
+          },
+          {
+            "from": "P1",
+            "to": "P2",
+            "dash": true
+          },
+          {
+            "from": "P2",
+            "to": "P3",
+            "dash": true
+          },
+          {
+            "from": "P3",
+            "to": "P4",
+            "dash": true
+          },
+          {
+            "from": "P4",
+            "to": "B",
+            "dash": true
+          },
+          {
+            "from": "H",
+            "to": "P2",
+            "dash": true,
+            "label": "H = ?"
+          }
+        ],
+        "rays": [
+          {
+            "from": "O",
+            "through": "D",
+            "label": "v₀ = {{v}} м/с"
+          }
+        ],
+        "angles": [
+          {
+            "at": "O",
+            "from": "B",
+            "to": "D",
+            "s": "30°"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -474,7 +1027,93 @@
       "constraints": [],
       "answer": "v * sqrt(h / 5)",
       "tolerance": {},
-      "unit": "м"
+      "unit": "м",
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "A",
+            "at": [0, 4]
+          },
+          {
+            "name": "O",
+            "at": [0, 0]
+          },
+          {
+            "name": "B",
+            "at": [5, 0]
+          },
+          {
+            "name": "P0",
+            "at": [1, 3.84],
+            "hidden": true
+          },
+          {
+            "name": "P1",
+            "at": [2, 3.36],
+            "hidden": true
+          },
+          {
+            "name": "P2",
+            "at": [3, 2.56],
+            "hidden": true
+          },
+          {
+            "name": "P3",
+            "at": [4, 1.44],
+            "hidden": true
+          },
+          {
+            "name": "V",
+            "at": [1.6, 4],
+            "hidden": true
+          }
+        ],
+        "segments": [
+          {
+            "from": "O",
+            "to": "A",
+            "label": "h = {{h}} м"
+          },
+          {
+            "from": "O",
+            "to": "B",
+            "label": "L = ?"
+          },
+          {
+            "from": "A",
+            "to": "P0",
+            "dash": true
+          },
+          {
+            "from": "P0",
+            "to": "P1",
+            "dash": true
+          },
+          {
+            "from": "P1",
+            "to": "P2",
+            "dash": true
+          },
+          {
+            "from": "P2",
+            "to": "P3",
+            "dash": true
+          },
+          {
+            "from": "P3",
+            "to": "B",
+            "dash": true
+          }
+        ],
+        "rays": [
+          {
+            "from": "A",
+            "through": "V",
+            "label": "v₀ = {{v}} м/с"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -505,7 +1144,53 @@
       "answer": "2 * 3.14 * r * n",
       "tolerance": {},
       "decimals": 2,
-      "unit": "м/с"
+      "unit": "м/с",
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "O",
+            "at": [0, 0]
+          },
+          {
+            "name": "A",
+            "at": [3, 0]
+          },
+          {
+            "name": "T",
+            "at": [3, 2.4],
+            "hidden": true
+          }
+        ],
+        "circles": [
+          {
+            "at": "O",
+            "r": 3
+          }
+        ],
+        "segments": [
+          {
+            "from": "O",
+            "to": "A",
+            "label": "r = {{r}} м"
+          }
+        ],
+        "rays": [
+          {
+            "from": "A",
+            "through": "T",
+            "label": "v = ?"
+          }
+        ],
+        "angles": [
+          {
+            "at": "A",
+            "from": "O",
+            "to": "T",
+            "right": true
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -536,7 +1221,39 @@
       "answer": "w^2 * r",
       "tolerance": {},
       "decimals": 2,
-      "unit": "м/с²"
+      "unit": "м/с²",
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "O",
+            "at": [0, 0]
+          },
+          {
+            "name": "A",
+            "at": [3, 0]
+          },
+          {
+            "name": "T",
+            "at": [3, 2.4],
+            "hidden": true
+          }
+        ],
+        "circles": [
+          {
+            "at": "O",
+            "r": 3
+          }
+        ],
+        "segments": [
+          {
+            "from": "O",
+            "to": "A",
+            "label": "r = {{r}} м"
+          }
+        ],
+        "angles": []
+      }
     },
     "texts": {
       "ru": {
@@ -567,7 +1284,53 @@
       "answer": "(v / 3.6)^2 / r",
       "tolerance": {},
       "decimals": 2,
-      "unit": "м/с²"
+      "unit": "м/с²",
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "O",
+            "at": [0, 0]
+          },
+          {
+            "name": "A",
+            "at": [3, 0]
+          },
+          {
+            "name": "T",
+            "at": [3, 2.4],
+            "hidden": true
+          }
+        ],
+        "circles": [
+          {
+            "at": "O",
+            "r": 3
+          }
+        ],
+        "segments": [
+          {
+            "from": "O",
+            "to": "A",
+            "label": "r = {{r}} м"
+          }
+        ],
+        "rays": [
+          {
+            "from": "A",
+            "through": "T",
+            "label": "v = {{v}} км/ч"
+          }
+        ],
+        "angles": [
+          {
+            "at": "A",
+            "from": "O",
+            "to": "T",
+            "right": true
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -806,7 +1569,102 @@
       "answer": "v^2 * 0.87 / 10",
       "tolerance": {},
       "decimals": 1,
-      "unit": "м"
+      "unit": "м",
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "O",
+            "at": [0, 0]
+          },
+          {
+            "name": "B",
+            "at": [8, 0]
+          },
+          {
+            "name": "P0",
+            "at": [1.5, 0.7],
+            "hidden": true
+          },
+          {
+            "name": "P1",
+            "at": [3, 1.08],
+            "hidden": true
+          },
+          {
+            "name": "P2",
+            "at": [4, 1.15],
+            "hidden": true
+          },
+          {
+            "name": "P3",
+            "at": [5, 1.08],
+            "hidden": true
+          },
+          {
+            "name": "P4",
+            "at": [6.5, 0.7],
+            "hidden": true
+          },
+          {
+            "name": "D",
+            "at": [1.91, 1.1],
+            "hidden": true
+          }
+        ],
+        "segments": [
+          {
+            "from": "O",
+            "to": "B",
+            "label": "L = ?"
+          },
+          {
+            "from": "O",
+            "to": "P0",
+            "dash": true
+          },
+          {
+            "from": "P0",
+            "to": "P1",
+            "dash": true
+          },
+          {
+            "from": "P1",
+            "to": "P2",
+            "dash": true
+          },
+          {
+            "from": "P2",
+            "to": "P3",
+            "dash": true
+          },
+          {
+            "from": "P3",
+            "to": "P4",
+            "dash": true
+          },
+          {
+            "from": "P4",
+            "to": "B",
+            "dash": true
+          }
+        ],
+        "rays": [
+          {
+            "from": "O",
+            "through": "D",
+            "label": "v₀ = {{v}} м/с"
+          }
+        ],
+        "angles": [
+          {
+            "at": "O",
+            "from": "B",
+            "to": "D",
+            "s": "30°"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -831,7 +1689,112 @@
       "constraints": [],
       "answer": "l / 4",
       "tolerance": {},
-      "unit": "м"
+      "unit": "м",
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "O",
+            "at": [0, 0]
+          },
+          {
+            "name": "B",
+            "at": [8, 0]
+          },
+          {
+            "name": "P0",
+            "at": [1.5, 1.22],
+            "hidden": true
+          },
+          {
+            "name": "P1",
+            "at": [3, 1.87],
+            "hidden": true
+          },
+          {
+            "name": "P2",
+            "at": [4, 2.0],
+            "hidden": true
+          },
+          {
+            "name": "P3",
+            "at": [5, 1.87],
+            "hidden": true
+          },
+          {
+            "name": "P4",
+            "at": [6.5, 1.22],
+            "hidden": true
+          },
+          {
+            "name": "D",
+            "at": [1.56, 1.56],
+            "hidden": true
+          },
+          {
+            "name": "H",
+            "at": [4, 0],
+            "hidden": true
+          }
+        ],
+        "segments": [
+          {
+            "from": "O",
+            "to": "B",
+            "label": "{{l}} м"
+          },
+          {
+            "from": "O",
+            "to": "P0",
+            "dash": true
+          },
+          {
+            "from": "P0",
+            "to": "P1",
+            "dash": true
+          },
+          {
+            "from": "P1",
+            "to": "P2",
+            "dash": true
+          },
+          {
+            "from": "P2",
+            "to": "P3",
+            "dash": true
+          },
+          {
+            "from": "P3",
+            "to": "P4",
+            "dash": true
+          },
+          {
+            "from": "P4",
+            "to": "B",
+            "dash": true
+          },
+          {
+            "from": "H",
+            "to": "P2",
+            "dash": true,
+            "label": "H = ?"
+          }
+        ],
+        "rays": [
+          {
+            "from": "O",
+            "through": "D"
+          }
+        ],
+        "angles": [
+          {
+            "at": "O",
+            "from": "B",
+            "to": "D",
+            "s": "45°"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -1059,7 +2022,93 @@
       "answer": "v * sqrt(h / 5)",
       "tolerance": {},
       "decimals": 0,
-      "unit": "м"
+      "unit": "м",
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "A",
+            "at": [0, 4]
+          },
+          {
+            "name": "O",
+            "at": [0, 0]
+          },
+          {
+            "name": "B",
+            "at": [5, 0]
+          },
+          {
+            "name": "P0",
+            "at": [1, 3.84],
+            "hidden": true
+          },
+          {
+            "name": "P1",
+            "at": [2, 3.36],
+            "hidden": true
+          },
+          {
+            "name": "P2",
+            "at": [3, 2.56],
+            "hidden": true
+          },
+          {
+            "name": "P3",
+            "at": [4, 1.44],
+            "hidden": true
+          },
+          {
+            "name": "V",
+            "at": [1.6, 4],
+            "hidden": true
+          }
+        ],
+        "segments": [
+          {
+            "from": "O",
+            "to": "A",
+            "label": "h = {{h}} м"
+          },
+          {
+            "from": "O",
+            "to": "B",
+            "label": "L = ?"
+          },
+          {
+            "from": "A",
+            "to": "P0",
+            "dash": true
+          },
+          {
+            "from": "P0",
+            "to": "P1",
+            "dash": true
+          },
+          {
+            "from": "P1",
+            "to": "P2",
+            "dash": true
+          },
+          {
+            "from": "P2",
+            "to": "P3",
+            "dash": true
+          },
+          {
+            "from": "P3",
+            "to": "B",
+            "dash": true
+          }
+        ],
+        "rays": [
+          {
+            "from": "A",
+            "through": "V",
+            "label": "v = {{v}} м/с"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -1110,7 +2159,101 @@
       "constraints": [],
       "answer": "v * 0.5",
       "tolerance": {},
-      "unit": "м/с"
+      "unit": "м/с",
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "O",
+            "at": [0, 0]
+          },
+          {
+            "name": "B",
+            "at": [8, 0]
+          },
+          {
+            "name": "P0",
+            "at": [1.5, 2.11],
+            "hidden": true
+          },
+          {
+            "name": "P1",
+            "at": [3, 3.25],
+            "hidden": true
+          },
+          {
+            "name": "P2",
+            "at": [4, 3.46],
+            "hidden": true
+          },
+          {
+            "name": "P3",
+            "at": [5, 3.25],
+            "hidden": true
+          },
+          {
+            "name": "P4",
+            "at": [6.5, 2.11],
+            "hidden": true
+          },
+          {
+            "name": "D",
+            "at": [1.1, 1.91],
+            "hidden": true
+          }
+        ],
+        "segments": [
+          {
+            "from": "O",
+            "to": "B"
+          },
+          {
+            "from": "O",
+            "to": "P0",
+            "dash": true
+          },
+          {
+            "from": "P0",
+            "to": "P1",
+            "dash": true
+          },
+          {
+            "from": "P1",
+            "to": "P2",
+            "dash": true
+          },
+          {
+            "from": "P2",
+            "to": "P3",
+            "dash": true
+          },
+          {
+            "from": "P3",
+            "to": "P4",
+            "dash": true
+          },
+          {
+            "from": "P4",
+            "to": "B",
+            "dash": true
+          }
+        ],
+        "rays": [
+          {
+            "from": "O",
+            "through": "D",
+            "label": "v₀ = {{v}} м/с"
+          }
+        ],
+        "angles": [
+          {
+            "at": "O",
+            "from": "B",
+            "to": "D",
+            "s": "60°"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -1191,7 +2334,101 @@
       "answer": "v * 0.71 * t - 5 * t^2",
       "tolerance": {},
       "decimals": 2,
-      "unit": "м"
+      "unit": "м",
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "O",
+            "at": [0, 0]
+          },
+          {
+            "name": "B",
+            "at": [8, 0]
+          },
+          {
+            "name": "P0",
+            "at": [1.5, 1.22],
+            "hidden": true
+          },
+          {
+            "name": "P1",
+            "at": [3, 1.87],
+            "hidden": true
+          },
+          {
+            "name": "P2",
+            "at": [4, 2.0],
+            "hidden": true
+          },
+          {
+            "name": "P3",
+            "at": [5, 1.87],
+            "hidden": true
+          },
+          {
+            "name": "P4",
+            "at": [6.5, 1.22],
+            "hidden": true
+          },
+          {
+            "name": "D",
+            "at": [1.56, 1.56],
+            "hidden": true
+          }
+        ],
+        "segments": [
+          {
+            "from": "O",
+            "to": "B"
+          },
+          {
+            "from": "O",
+            "to": "P0",
+            "dash": true
+          },
+          {
+            "from": "P0",
+            "to": "P1",
+            "dash": true
+          },
+          {
+            "from": "P1",
+            "to": "P2",
+            "dash": true
+          },
+          {
+            "from": "P2",
+            "to": "P3",
+            "dash": true
+          },
+          {
+            "from": "P3",
+            "to": "P4",
+            "dash": true
+          },
+          {
+            "from": "P4",
+            "to": "B",
+            "dash": true
+          }
+        ],
+        "rays": [
+          {
+            "from": "O",
+            "through": "D",
+            "label": "v₀ = {{v}} м/с"
+          }
+        ],
+        "angles": [
+          {
+            "at": "O",
+            "from": "B",
+            "to": "D",
+            "s": "45°"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -1269,7 +2506,39 @@
       "constraints": [],
       "answer": "4 * 10 * n^2 * r",
       "tolerance": {},
-      "unit": "м/с²"
+      "unit": "м/с²",
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "O",
+            "at": [0, 0]
+          },
+          {
+            "name": "A",
+            "at": [3, 0]
+          },
+          {
+            "name": "T",
+            "at": [3, 2.4],
+            "hidden": true
+          }
+        ],
+        "circles": [
+          {
+            "at": "O",
+            "r": 3
+          }
+        ],
+        "segments": [
+          {
+            "from": "O",
+            "to": "A",
+            "label": "r = {{r}} м"
+          }
+        ],
+        "angles": []
+      }
     },
     "texts": {
       "ru": {

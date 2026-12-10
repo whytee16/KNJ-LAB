@@ -100,7 +100,15 @@
       "answer": "e - i * r",
       "tolerance": {},
       "decimals": 1,
-      "unit": "В"
+      "unit": "В",
+      "figure": {
+        "kind": "circuit",
+        "mode": "series",
+        "resistors": ["R"],
+        "ammeter": true,
+        "voltmeter": "total",
+        "source": "ε, r"
+      }
     },
     "texts": {
       "ru": {
@@ -324,7 +332,14 @@
       "answer": "i^2 * rr",
       "tolerance": {},
       "decimals": 2,
-      "unit": "Вт"
+      "unit": "Вт",
+      "figure": {
+        "kind": "circuit",
+        "mode": "series",
+        "resistors": ["{{rr}} Ом"],
+        "ammeter": true,
+        "voltmeter": "none"
+      }
     },
     "texts": {
       "ru": {
@@ -603,7 +618,15 @@
       "answer": "100 * rr / (rr + r)",
       "tolerance": {},
       "decimals": 1,
-      "unit": "%"
+      "unit": "%",
+      "figure": {
+        "kind": "circuit",
+        "mode": "series",
+        "resistors": ["{{rr}} Ом"],
+        "ammeter": false,
+        "voltmeter": "none",
+        "source": "ε, r = {{r}} Ом"
+      }
     },
     "texts": {
       "ru": {
@@ -1215,7 +1238,15 @@
       "answer": "(e / (rr + r))^2 * rr * t * 60 / 1000",
       "tolerance": {},
       "decimals": 1,
-      "unit": "кДж"
+      "unit": "кДж",
+      "figure": {
+        "kind": "circuit",
+        "mode": "series",
+        "resistors": ["чайник {{rr}} Ом"],
+        "ammeter": false,
+        "voltmeter": "none",
+        "source": "ε, r"
+      }
     },
     "texts": {
       "ru": {
@@ -1341,7 +1372,15 @@
       "answer": "(e - u) / i",
       "tolerance": {},
       "decimals": 2,
-      "unit": "Ом"
+      "unit": "Ом",
+      "figure": {
+        "kind": "circuit",
+        "mode": "series",
+        "resistors": ["{{rr}} Ом"],
+        "ammeter": true,
+        "voltmeter": "none",
+        "source": "ε"
+      }
     },
     "texts": {
       "ru": {

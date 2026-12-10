@@ -3,25 +3,31 @@ E, M, S, H = 'easy', 'medium', 'sufficient', 'hard'
 
 R = '$R = 8{,}31$ Дж/(моль·К)'
 
+def proc(ax, ay, pts, label, origin=False):
+    """Process graph as a schematic (construction, no grid: the state values cannot be read off).
+    pts — the curve from state 1 to state 2 (first and last are the named states)."""
+    P = [('O', 0, 0), ('X', 7, 0, True), ('Y', 0, 5.5, True), ('1', *pts[0])]
+    P += [(f'c{k}', x, y, True) for k, (x, y) in enumerate(pts[1:-1])] + [('2', *pts[-1])]
+    names = ['1'] + [f'c{k}' for k in range(len(pts) - 2)] + ['2']
+    segs = [{"from": a, "to": b} for a, b in zip(names, names[1:])]
+    segs[len(segs) // 2]["label"] = label
+    if origin:
+        segs.insert(0, {"from": 'O', "to": '1', "dash": True})
+    return cons(P, segments=segs, rays=[{"from": 'O', "through": 'X', "label": ax}, {"from": 'O', "through": 'Y', "label": ay}])
+
+
 def iso_t():
-    # Isotherm through (v1, p1): p = p1 v1 / V.
-    return {"kind": "plot", "x": [0, 'v2 * 1.25'], "y": [0, 'p1 * 1.3'],
-            "functions": [{"expr": 'p1 * v1 / x', "label": 'T = const'}],
-            "points": [{"x": 'v1', "y": 'p1', "label": '1'}, {"x": 'v2', "y": 'p1 * v1 / v2', "label": '2'}],
-            "axes": {"x": 'V, л', "y": 'p, кПа'}}
+    # Isotherm p = const / V from state 1 to state 2 (expansion).
+    return proc('V', 'p', [(1.5, 4), (2, 3), (3, 2), (4, 1.5)], 'T = const')
+
 
 def iso_p():
-    # Isobar V(T): straight line through the origin.
-    return {"kind": "plot", "x": [0, 't2 * 1.2'], "y": [0, 'v1 * t2 / t1 * 1.3'],
-            "lines": [{"points": [[0, 0], ['t2 * 1.1', 'v1 * t2 / t1 * 1.1']], "label": 'p = const'}],
-            "points": [{"x": 't1', "y": 'v1', "label": '1'}, {"x": 't2', "y": 'v1 * t2 / t1', "label": '2'}],
-            "axes": {"x": 'T, К', "y": 'V, л'}}
+    # Isobar V(T): a straight line through the origin.
+    return proc('T', 'V', [(2, 1.6), (5, 4)], 'p = const', origin=True)
+
 
 def iso_v():
-    return {"kind": "plot", "x": [0, 't2 * 1.2'], "y": [0, 'p1 * t2 / t1 * 1.3'],
-            "lines": [{"points": [[0, 0], ['t2 * 1.1', 'p1 * t2 / t1 * 1.1']], "label": 'V = const'}],
-            "points": [{"x": 't1', "y": 'p1', "label": '1'}, {"x": 't2', "y": 'p1 * t2 / t1', "label": '2'}],
-            "axes": {"x": 'T, К', "y": 'p, кПа'}}
+    return proc('T', 'p', [(2, 1.6), (5, 4)], 'V = const', origin=True)
 
 T = []
 # ---------- easy
@@ -97,6 +103,16 @@ T += [
  formula(H, 'Запишите конечную температуру газа: начальная $t$, давление выросло в $a$ раз, объём — в $b$ раз.', 't * a * b', ['t', 'a', 'b'], '$T \\sim pV$.'),
 ]
 
+# R3-phys: schematic process graphs (no grid), the states 1 → 2 as in the statement
+figs(T, {
+ 0: proc('V', 'p', [(4, 1.5), (3, 2), (2, 3), (1.5, 4)], 'T = const'),
+ 1: iso_p(),
+ 2: iso_v(),
+ 18: iso_v(),
+ 21: iso_p(),
+ 42: iso_v(),
+ 43: iso_p(),
+})
 topic = {"slug": "ideal-gas", "subject": "physics", "locale": "ru",
  "title": "Уравнение состояния идеального газа. Газовые законы",
  "summary": "Уравнение Менделеева — Клапейрона, изотермический, изобарный и изохорный процессы и их графики, закон Дальтона, задачи с баллонами, поршнями и столбиками жидкости.",

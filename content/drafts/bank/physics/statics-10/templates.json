@@ -153,7 +153,24 @@
       "constraints": [],
       "answer": "m * 10",
       "tolerance": {},
-      "unit": "Н"
+      "unit": "Н",
+      "figure": {
+        "kind": "forces",
+        "body": "box",
+        "surface": "none",
+        "forces": [
+          {
+            "angle": 90,
+            "size": 1.2,
+            "label": "T = ?"
+          },
+          {
+            "angle": -90,
+            "size": 1.2,
+            "label": "mg"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -457,7 +474,51 @@
       "answer": "10 * (m * l / 2 + mg * a) / l",
       "tolerance": {},
       "decimals": 1,
-      "unit": "Н"
+      "unit": "Н",
+      "figure": {
+        "kind": "construction",
+        "points": [
+          {
+            "name": "A",
+            "at": [0, 0]
+          },
+          {
+            "name": "M",
+            "at": ["8 * a / l", 0]
+          },
+          {
+            "name": "B",
+            "at": [8, 0]
+          },
+          {
+            "name": "L",
+            "at": [0, -0.9],
+            "hidden": true
+          },
+          {
+            "name": "R",
+            "at": [8, -0.9],
+            "hidden": true
+          }
+        ],
+        "segments": [
+          {
+            "from": "A",
+            "to": "M",
+            "label": "a = {{a}} м"
+          },
+          {
+            "from": "M",
+            "to": "B"
+          },
+          {
+            "from": "L",
+            "to": "R",
+            "dash": true,
+            "label": "l = {{l}} м"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -530,7 +591,29 @@
       "answer": "m * 10 / (2 * 0.87)",
       "tolerance": {},
       "decimals": 1,
-      "unit": "Н"
+      "unit": "Н",
+      "figure": {
+        "kind": "forces",
+        "body": "box",
+        "surface": "none",
+        "forces": [
+          {
+            "angle": 120,
+            "size": 1.2,
+            "label": "T"
+          },
+          {
+            "angle": 60,
+            "size": 1.2,
+            "label": "T"
+          },
+          {
+            "angle": -90,
+            "size": 1.3,
+            "label": "mg"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -619,7 +702,17 @@
       "answer": "f * (a / 100) / (l - a / 100)",
       "tolerance": {},
       "decimals": 1,
-      "unit": "Н"
+      "unit": "Н",
+      "figure": {
+        "kind": "lever",
+        "left": "a / 100",
+        "right": "l - a / 100",
+        "labels": {
+          "left": "{{a}} см",
+          "f1": "{{f}} Н",
+          "f2": "F = ?"
+        }
+      }
     },
     "texts": {
       "ru": {
