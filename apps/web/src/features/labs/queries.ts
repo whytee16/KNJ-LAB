@@ -1,6 +1,7 @@
 import 'server-only';
 import type { Locale } from '@knj/i18n';
 import { labModel, parseParams, type Values } from '@knj/physics';
+import { kitLab } from './kit/registry';
 import type { Difficulty } from '@knj/task-engine';
 import { pickLocale } from '@/features/content/queries';
 import { createUserClient } from '@/lib/supabase/server';
@@ -30,7 +31,7 @@ type ListRow = {
 function toItem(row: ListRow, locale: Locale): LabListItem | null {
   const text = pickLocale(row.lab_translations, locale);
   // A lab is listed only when it has texts and a model in code.
-  if (!text || !labModel(row.code)) return null;
+  if (!text || (!labModel(row.code) && !kitLab(row.code))) return null;
   return {
     id: row.id,
     code: row.code,
@@ -80,13 +81,15 @@ export interface LabPageData {
   steps: string[];
   hints: string[];
   defaultParams: Values;
+  /** Raw default_params: a kit lab's scene state, validated by its model (ADR-0017). */
+  defaultState: unknown;
   topics: { slug: string; title: string }[];
   questions: { templateId: string; difficulty: Difficulty }[];
 }
 
 export async function getLab(code: string, locale: Locale): Promise<LabPageData | null> {
   const model = labModel(code);
-  if (!model) return null;
+  if (!model && !kitLab(code)) return null;
   const supabase = await createUserClient();
   const { data } = await supabase
     .from('labs')
@@ -110,7 +113,8 @@ export async function getLab(code: string, locale: Locale): Promise<LabPageData 
     goal: text.goal,
     steps: text.steps,
     hints: text.hints,
-    defaultParams: parseParams(model, data.default_params),
+    defaultParams: model ? parseParams(model, data.default_params) : {},
+    defaultState: data.default_params,
     topics: data.lab_topics
       .map((lt) => {
         const title = pickLocale(lt.topics?.topic_contents, locale)?.title;

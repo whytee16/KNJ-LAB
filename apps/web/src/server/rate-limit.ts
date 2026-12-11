@@ -23,6 +23,7 @@ export const limits = {
   answer: { max: 60, windowSeconds: 60 },
   report: { max: 10, windowSeconds: 3600 },
   labSave: { max: 120, windowSeconds: 600 },
+  labCheck: { max: 30, windowSeconds: 600 },
 } satisfies Record<string, Limit>;
 
 /**

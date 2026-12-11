@@ -2,7 +2,8 @@
 
 import type { Answer } from '@knj/task-engine';
 import type { Locale } from '@knj/i18n';
-import { Button, cn } from '@knj/ui';
+import { Button, buttonVariants, cn } from '@knj/ui';
+import { Link } from '@/i18n/navigation';
 import { useTranslations } from 'next-intl';
 import { TaskFigure } from './figure';
 import { useRouter } from 'next/navigation';
@@ -92,6 +93,20 @@ export function TaskView({
     <div className="flex flex-col gap-6">
       <div className="prose-topic" dangerouslySetInnerHTML={{ __html: prompt.statementHtml }} />
       {prompt.figure ? <TaskFigure figure={prompt.figure} label={t('figure')} /> : null}
+      {prompt.labHref ? (
+        <div>
+          {/* A new tab keeps the trainer as it is: the student comes back to the same task. */}
+          <Link
+            href={prompt.labHref}
+            target="_blank"
+            rel="noopener"
+            className={cn(buttonVariants({ variant: 'secondary', size: 'sm' }), 'min-h-11')}
+            data-testid="check-in-lab"
+          >
+            {t('checkInLab')}
+          </Link>
+        </div>
+      ) : null}
 
       <form
         // Submitted manually (not via `action`): React would reset the form after the action and

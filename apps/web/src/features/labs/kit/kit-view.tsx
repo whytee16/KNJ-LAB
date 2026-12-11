@@ -1,0 +1,19 @@
+'use client';
+
+import dynamic from 'next/dynamic';
+import type { ComponentType } from 'react';
+import type { KitViewProps } from './kit-frame';
+
+// Each kit lab is its own chunk (ADR-0008, ADR-0017).
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const VIEWS: Record<string, ComponentType<KitViewProps<any>>> = {
+  'average-speed': dynamic(() => import('./average-speed-lab')),
+};
+
+export const hasKitView = (code: string) => Object.hasOwn(VIEWS, code);
+
+/** Picks the view of a kit lab by code. */
+export function KitLabView(props: KitViewProps<object>) {
+  const View = VIEWS[props.code];
+  return View ? <View {...props} /> : null;
+}

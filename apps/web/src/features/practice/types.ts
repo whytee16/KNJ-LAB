@@ -13,4 +13,6 @@ export interface RenderedPrompt {
   hintsHtml: string[];
   /** Drawing laid out by the engine (plain data, no HTML). */
   figure?: FigureScene;
+  /** «Проверить в лаборатории» (ADR-0017): path of the lab opened with this task's numbers. */
+  labHref?: string;
 }

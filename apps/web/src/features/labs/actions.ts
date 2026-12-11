@@ -1,15 +1,18 @@
 'use server';
 
 import { isLocale, type Locale } from '@knj/i18n';
+import { parseState } from '@knj/lab-kit';
 import { labModel, parseParams } from '@knj/physics';
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { z } from 'zod';
 import { createAdminClient } from '@/lib/supabase/admin';
+import type { Json } from '@/lib/supabase/database.types';
 import { getCurrentUser } from '@/server/authz';
 import { hit } from '@/server/rate-limit';
 import { labAccess, usableQuestions } from './access';
 import { getLab } from './queries';
+import { kitLab } from './kit/registry';
 import { openLabAttemptId } from './server';
 
 const saveSchema = z.object({
@@ -29,14 +32,18 @@ export async function saveLabSession(input: unknown): Promise<SaveLabResult> {
   const parsed = saveSchema.safeParse(input);
   if (!parsed.success) return { ok: false };
   const model = labModel(parsed.data.code);
+  const kit = model ? null : kitLab(parsed.data.code);
   const user = await getCurrentUser();
-  if (!model || !user || user.role !== 'student') return { ok: false };
+  if ((!model && !kit) || !user || user.role !== 'student') return { ok: false };
   const lab = await getLab(parsed.data.code, 'ru');
   if (!lab || lab.status !== 'published') return { ok: false };
   if (!(await labAccess(lab, user)).student) return { ok: false };
   if (!(await hit('labSave', `student:${user.id}`))) return { ok: false };
 
-  const params = parseParams(model, parsed.data.params);
+  // Flat lab parameters (ADR-0008) or a kit lab's scene state (ADR-0017), validated by the model.
+  const params = (
+    model ? parseParams(model, parsed.data.params) : parseState(kit!, parsed.data.params)
+  ) as NonNullable<Json>;
   const attemptId = await openLabAttemptId(user.id, lab.id);
   const admin = createAdminClient();
 

@@ -80,7 +80,7 @@ test(
               where draft_key = ${`bank/geometry/${slug}#3`}`;
 
       write(true);
-      assert.match(run(), /1 figures added/);
+      assert.match(run(), /1 figures or lab links added/);
       assert.deepEqual(await figures(), [true, false, false]);
       // A second run changes nothing.
       assert.doesNotMatch(run(), /figures added/);

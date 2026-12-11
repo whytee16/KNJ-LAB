@@ -18,6 +18,17 @@ export interface TaskPrompt {
   hints: string[];
   /** Laid-out drawing (plain primitives) when the template has a figure. */
   figure?: FigureScene;
+  /** The lab with this task's numbers (ADR-0017): given values only, never the answer. */
+  lab?: PromptLab;
+}
+
+export interface PromptLab {
+  code: string;
+  values: Record<string, number>;
+  options: Record<string, string | number | boolean>;
+  ask: string;
+  unit?: string;
+  tolerance?: { abs?: number; rel?: number };
 }
 
 /** Stored server-side only (task_instance_keys). */
@@ -107,6 +118,27 @@ export function generateTask(
       if (e instanceof FigureError) throw new GenerationError(`figure: ${e.message}`);
       throw e;
     }
+  }
+  if (spec.lab) {
+    const values: Record<string, number> = {};
+    for (const [key, expr] of Object.entries(spec.lab.values)) {
+      const v = tryEvalReal(expr, params);
+      if (v === null) throw new GenerationError(`lab value ${key} is not a real number`);
+      values[key] = Math.round(v * 1e12) / 1e12;
+    }
+    prompt.lab = {
+      code: spec.lab.code,
+      values,
+      options: { ...spec.lab.options },
+      ask: spec.lab.ask,
+      ...(spec.lab.unit ? { unit: spec.lab.unit } : {}),
+      ...(spec.lab.tolerance
+        ? { tolerance: spec.lab.tolerance }
+        : spec.type === 'number' &&
+            (spec.tolerance.abs !== undefined || spec.tolerance.rel !== undefined)
+          ? { tolerance: spec.tolerance }
+          : {}),
+    };
   }
   let expected: Expected;
 

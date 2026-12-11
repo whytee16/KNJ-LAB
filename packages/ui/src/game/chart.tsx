@@ -1,6 +1,12 @@
 'use client';
 
-import { useEffect, useRef, useState, type RefObject } from 'react';
+import {
+  useEffect,
+  useRef,
+  useState,
+  type PointerEvent as ReactPointerEvent,
+  type RefObject,
+} from 'react';
 
 /**
  * Width of an element in CSS pixels (updates on resize). Drawings use it as their viewBox width,
@@ -45,6 +51,26 @@ export function ticks(max: number, target = 5): number[] {
   return out;
 }
 
+/**
+ * Value, slope and area (trapezoids from the first point) of a polyline at x — for the chart
+ * probe. Exported for tests.
+ */
+export function readSeries(series: { x: number; y: number }[], x: number) {
+  let i = 1;
+  while (i < series.length - 1 && series[i]!.x < x) i++;
+  const a = series[i - 1]!;
+  const b = series[i]!;
+  const k = b.x === a.x ? 0 : (x - a.x) / (b.x - a.x);
+  const y = a.y + k * (b.y - a.y);
+  const slope = b.x === a.x ? 0 : (b.y - a.y) / (b.x - a.x);
+  let area = 0;
+  const upTo = series.slice(0, i);
+  for (let j = 1; j < upTo.length; j++)
+    area += ((upTo[j]!.y + upTo[j - 1]!.y) / 2) * (upTo[j]!.x - upTo[j - 1]!.x);
+  area += ((a.y + y) / 2) * (x - a.x);
+  return { x, y, slope, area, upTo: [...upTo, { x, y }] };
+}
+
 const H = 240;
 const M = { l: 48, r: 16, t: 12, b: 40 };
 const fmt = (n: number) => String(Number(n.toFixed(2))).replace('.', ',');
@@ -65,6 +91,7 @@ export function GameChart({
   more,
   label,
   yMin = 0,
+  probe,
 }: {
   title: string;
   xLabel: string;
@@ -84,7 +111,15 @@ export function GameChart({
   label?: string;
   /** Lower bound of the y axis (negative for oscillations); ticks are symmetric then. */
   yMin?: number;
+  /**
+   * Interactive reading (lab kit, ADR-0017): a cursor with the value under it, and toggles for the
+   * tangent at the cursor (slope) and the shaded area under the line from its start to the cursor.
+   */
+  probe?: { tangent: string; area: string; slope: string; areaValue: string };
 }) {
+  const [cursor, setCursor] = useState<number | null>(null);
+  const [showTangent, setShowTangent] = useState(false);
+  const [showArea, setShowArea] = useState(false);
   const [ref, W] = useMeasuredWidth<HTMLElement>(560);
   const xs = ticks(xMax, W < 400 ? 4 : 6);
   const ysUp = ticks(yMax, yMin < 0 ? 3 : 5);
@@ -106,6 +141,16 @@ export function GameChart({
   const path = (pts: { x: number; y: number }[]) =>
     pts.map((p, i) => `${i ? 'L' : 'M'}${px(p.x).toFixed(1)},${py(p.y).toFixed(1)}`).join('');
   const d = path(series);
+  const probeAt =
+    cursor === null || !probe || series.length < 2 ? null : readSeries(series, cursor);
+  const onPointer = (e: ReactPointerEvent<SVGSVGElement>) => {
+    if (!probe || series.length < 2) return;
+    const box = e.currentTarget.getBoundingClientRect();
+    const x = ((((e.clientX - box.left) / box.width) * W - M.l) / (W - M.l - M.r)) * xTop;
+    const first = series[0]!.x;
+    const last = series[series.length - 1]!.x;
+    setCursor(Math.min(last, Math.max(first, x)));
+  };
   const toneClass = {
     info: 'stroke-info',
     success: 'stroke-success',
@@ -119,7 +164,9 @@ export function GameChart({
         viewBox={`0 0 ${W} ${H}`}
         role="img"
         aria-label={`${title}. ${description}`}
-        className="w-full"
+        className={probe ? 'w-full touch-none' : 'w-full'}
+        onPointerMove={probe ? onPointer : undefined}
+        onPointerDown={probe ? onPointer : undefined}
       >
         <g className="text-border" stroke="currentColor" strokeWidth="1">
           {xs.map((v) => (
@@ -162,6 +209,13 @@ export function GameChart({
             strokeDasharray={m.tone === 'muted' ? '5 4' : undefined}
           />
         ))}
+        {probeAt && showArea ? (
+          <path
+            d={`${path(probeAt.upTo)}L${px(probeAt.x).toFixed(1)},${py(Math.max(yBottom, 0)).toFixed(1)}L${px(series[0]!.x).toFixed(1)},${py(Math.max(yBottom, 0)).toFixed(1)}Z`}
+            className="fill-accent/15"
+            data-testid="chart-area"
+          />
+        ) : null}
         <path
           d={d}
           fill="none"
@@ -169,6 +223,36 @@ export function GameChart({
           strokeWidth="2.5"
           strokeLinejoin="round"
         />
+        {probeAt ? (
+          <g data-testid="chart-cursor">
+            <line
+              x1={px(probeAt.x)}
+              x2={px(probeAt.x)}
+              y1={M.t}
+              y2={H - M.b}
+              className="stroke-text-muted"
+              strokeDasharray="3 3"
+            />
+            {showTangent ? (
+              <line
+                x1={px(probeAt.x - xTop * 0.15)}
+                y1={py(probeAt.y - probeAt.slope * xTop * 0.15)}
+                x2={px(probeAt.x + xTop * 0.15)}
+                y2={py(probeAt.y + probeAt.slope * xTop * 0.15)}
+                className="stroke-info"
+                strokeWidth="2"
+                data-testid="chart-tangent"
+              />
+            ) : null}
+            <circle
+              cx={px(probeAt.x)}
+              cy={py(probeAt.y)}
+              r="4"
+              className="fill-surface stroke-accent"
+              strokeWidth="2"
+            />
+          </g>
+        ) : null}
         {marker ? (
           <circle
             cx={px(marker.x)}
@@ -179,6 +263,37 @@ export function GameChart({
           />
         ) : null}
       </svg>
+      {probe && series.length > 1 ? (
+        <div className="flex flex-wrap items-center gap-2 text-xs">
+          <button
+            type="button"
+            aria-pressed={showTangent}
+            onClick={() => setShowTangent((v) => !v)}
+            className={`min-h-11 rounded-md border px-3 ${showTangent ? 'border-accent bg-accent text-accent-contrast' : 'border-border text-text-muted'}`}
+          >
+            {probe.tangent}
+          </button>
+          <button
+            type="button"
+            aria-pressed={showArea}
+            onClick={() => setShowArea((v) => !v)}
+            className={`min-h-11 rounded-md border px-3 ${showArea ? 'border-accent bg-accent text-accent-contrast' : 'border-border text-text-muted'}`}
+          >
+            {probe.area}
+          </button>
+          {probeAt ? (
+            <span
+              className="font-num tabular-nums text-text-muted"
+              aria-live="polite"
+              data-testid="chart-readout"
+            >
+              {xLabel.split(',')[0]} = {fmt(probeAt.x)}; {yLabel.split(',')[0]} = {fmt(probeAt.y)}
+              {showTangent ? `; ${probe.slope} = ${fmt(probeAt.slope)}` : ''}
+              {showArea ? `; ${probe.areaValue} = ${fmt(probeAt.area)}` : ''}
+            </span>
+          ) : null}
+        </div>
+      ) : null}
       {more?.length ? (
         <ul className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-text-muted">
           {label ? (

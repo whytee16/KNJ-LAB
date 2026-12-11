@@ -142,6 +142,23 @@ def figs(T, m):
         T[i]['spec']['figure'] = f
 
 
+def lab(code, ask, tol=None, options=None, unit=None, **values):
+    """«Проверить в лаборатории» (ADR-0017): lab code, asked quantity, given values as mathjs
+    expressions over params (never the answer), literal options."""
+    l = {"code": code, "values": {k: str(v) for k, v in values.items()}, "ask": ask}
+    if options: l["options"] = options
+    if tol: l["tolerance"] = tol
+    if unit: l["unit"] = unit
+    return l
+
+
+def labs(T, m):
+    """Links existing templates (by index) to a lab; order and draft keys stay as they are."""
+    for i, l in m.items():
+        assert 0 <= i < len(T) and 'lab' not in T[i]['spec'], i
+        T[i]['spec']['lab'] = l
+
+
 def _cs(deg, r):
     if isinstance(deg, (int, float)):
         import math

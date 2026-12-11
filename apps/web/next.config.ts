@@ -20,7 +20,7 @@ const config: NextConfig = {
   output: process.env.NEXT_OUTPUT === 'standalone' ? 'standalone' : undefined,
   poweredByHeader: false,
   reactStrictMode: true,
-  transpilePackages: ['@knj/ui', '@knj/i18n', '@knj/physics'],
+  transpilePackages: ['@knj/ui', '@knj/i18n', '@knj/physics', '@knj/lab-kit'],
   async headers() {
     return [{ source: '/:path*', headers: securityHeaders }];
   },

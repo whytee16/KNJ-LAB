@@ -7,7 +7,13 @@ import { useCallback, useEffect, useRef, useState } from 'react';
  * Model time τ for an animated lab: runs from 0 (or the pause point) to `duration` on the fixed-step
  * clock. At rest τ = duration, so the lab shows the end state. Reduced motion jumps to the end.
  */
-export function useModelTime(duration: number, restAt: 'end' | 'start' = 'end') {
+export function useModelTime(duration: number, restAt: 'end' | 'start' = 'end', speed = 1) {
+  // Time speed (×0,1 … ×2, lab kit): scales real time fed to the fixed-step clock, so the model
+  // passes through the same states at any speed.
+  const speedRef = useRef(speed);
+  useEffect(() => {
+    speedRef.current = speed;
+  }, [speed]);
   const rest = (d: number) => (restAt === 'end' ? d : 0);
   const [tau, setTau] = useState(() => rest(duration));
   const [running, setRunning] = useState(false);
@@ -33,7 +39,7 @@ export function useModelTime(duration: number, restAt: 'end' | 'start' = 'end') 
     setRunning(true);
     let last = performance.now();
     const step = (time: number) => {
-      clock.current.advance((time - last) / 1000);
+      clock.current.advance(((time - last) / 1000) * speedRef.current);
       last = time;
       const next = Math.min(start + clock.current.time, duration);
       setTau(next);

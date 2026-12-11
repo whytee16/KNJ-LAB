@@ -30,6 +30,34 @@ export const paramSchema = z.discriminatedUnion('kind', [
 ]);
 export type ParamDef = z.infer<typeof paramSchema>;
 
+const labKey = z.string().regex(/^[a-zA-Z][a-zA-Z0-9_]{0,23}$/);
+
+/**
+ * «Проверить в лаборатории» (ADR-0017): the lab opened with the task's numbers. `values` are
+ * mathjs expressions over params (given quantities only, never the answer); `options` are
+ * literals (e.g. a base shape). `ask` names the quantity the lab checks.
+ */
+export const labLinkSchema = z
+  .object({
+    code: z
+      .string()
+      .regex(/^[a-z0-9]+(-[a-z0-9]+)*$/)
+      .max(60),
+    values: z.record(labKey, z.string().min(1).max(200)).default({}),
+    options: z.record(labKey, z.union([z.string().max(40), z.number(), z.boolean()])).default({}),
+    ask: labKey,
+    /** Unit of the answer when it differs from the lab's own (e.g. km/h); lab-kit unit code. */
+    unit: z
+      .string()
+      .regex(/^[a-zA-Z0-9/%]{1,8}$/)
+      .optional(),
+    tolerance: z
+      .object({ abs: z.number().min(0).optional(), rel: z.number().min(0).max(0.5).optional() })
+      .optional(),
+  })
+  .refine((l) => !(l.ask in l.values), { message: 'validation.labAskGiven', path: ['values'] });
+export type LabLink = z.infer<typeof labLinkSchema>;
+
 const base = {
   params: z.array(paramSchema).max(10).default([]),
   /** mathjs boolean expressions over the params, e.g. "a != 0", "b > a". */
@@ -45,6 +73,7 @@ const base = {
     .default([]),
   /** A drawing built from the params (ADR-0012); never shows the answer. */
   figure: figureSchema.optional(),
+  lab: labLinkSchema.optional(),
 };
 
 /** `spec` column of task_templates, per type. Texts (statement, options…) live per locale. */

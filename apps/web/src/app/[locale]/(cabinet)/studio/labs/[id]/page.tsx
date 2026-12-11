@@ -1,4 +1,5 @@
 import { labModel, parseParams, type ParamSpec } from '@knj/physics';
+import { kitLab } from '@/features/labs/kit/registry';
 import { buttonVariants, Card, Container } from '@knj/ui';
 import { getTranslations } from 'next-intl/server';
 import { notFound } from 'next/navigation';
@@ -26,7 +27,8 @@ export default async function EditLabPage({ params }: PageProps<'/[locale]/studi
     .eq('id', id)
     .maybeSingle();
   const model = lab ? labModel(lab.code) : null;
-  if (!lab || !model) notFound();
+  // Kit labs (ADR-0017) have a scene instead of flat parameters: only texts and links are edited.
+  if (!lab || (!model && !kitLab(lab.code))) notFound();
   const t = await getTranslations('studio.labs');
   const labs = await getTranslations('labs');
   const all = await getTranslations();
@@ -36,7 +38,7 @@ export default async function EditLabPage({ params }: PageProps<'/[locale]/studi
 
   const ru = lab.lab_translations.find((x) => x.locale === 'ru');
   const kk = lab.lab_translations.find((x) => x.locale === 'kk');
-  const defaults = parseParams(model, lab.default_params);
+  const defaults = model ? parseParams(model, lab.default_params) : {};
   const initial: Record<string, string> = {
     titleRu: ru?.title ?? '',
     goalRu: ru?.goal ?? '',
@@ -51,14 +53,16 @@ export default async function EditLabPage({ params }: PageProps<'/[locale]/studi
     isFreeDemo: lab.is_free_demo ? 'on' : '',
     ...Object.fromEntries(Object.entries(defaults).map(([k, v]) => [`param_${k}`, String(v)])),
   };
-  const params_ = (Object.entries(model.params) as [string, ParamSpec][]).map(([key, spec]) => {
-    const unit = labs(`units.${UNIT_KEY[spec.unit]}`);
-    return {
-      key,
-      label: `${all(`labs.models.${camel(lab.code)}.params.${key}` as 'labs.title')}, ${unit}`,
-      hint: t('paramHint', { min: spec.min, max: spec.max, step: spec.step }),
-    };
-  });
+  const params_ = (model ? (Object.entries(model.params) as [string, ParamSpec][]) : []).map(
+    ([key, spec]) => {
+      const unit = labs(`units.${UNIT_KEY[spec.unit]}`);
+      return {
+        key,
+        label: `${all(`labs.models.${camel(lab.code)}.params.${key}` as 'labs.title')}, ${unit}`,
+        hint: t('paramHint', { min: spec.min, max: spec.max, step: spec.step }),
+      };
+    },
+  );
 
   const topicOptions = await allTopicOptions();
   const linkedTopicIds = lab.lab_topics.map((x) => x.topic_id);

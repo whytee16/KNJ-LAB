@@ -77,3 +77,4 @@ export {
   type ScenarioChart,
 } from './scenarios/index.ts';
 export * from './optics/index.ts';
+export * from './kit/index.ts';

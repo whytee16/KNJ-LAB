@@ -317,7 +317,7 @@ export type Database = {
           kind: string;
           locale?: Database['public']['Enums']['app_locale'];
           note?: string | null;
-          passed?: boolean | null;
+          passed?: never;
           pedagogy_ok: boolean;
           reviewer_id?: string | null;
           target_id: string;
@@ -331,7 +331,7 @@ export type Database = {
           kind?: string;
           locale?: Database['public']['Enums']['app_locale'];
           note?: string | null;
-          passed?: boolean | null;
+          passed?: never;
           pedagogy_ok?: boolean;
           reviewer_id?: string | null;
           target_id?: string;
@@ -687,6 +687,62 @@ export type Database = {
             isOneToOne: false;
             referencedRelation: 'subjects';
             referencedColumns: ['code'];
+          },
+        ];
+      };
+      lab_checks: {
+        Row: {
+          ask: string;
+          created_at: string;
+          id: string;
+          instance_id: string | null;
+          lab_id: string;
+          mistake: string | null;
+          status: string;
+          student_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          ask: string;
+          created_at?: string;
+          id?: string;
+          instance_id?: string | null;
+          lab_id: string;
+          mistake?: string | null;
+          status: string;
+          student_id: string;
+        };
+        Update: {
+          ask?: string;
+          created_at?: string;
+          id?: string;
+          instance_id?: string | null;
+          lab_id?: string;
+          mistake?: string | null;
+          status?: string;
+          student_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'lab_checks_instance_id_fkey';
+            columns: ['instance_id'];
+            isOneToOne: false;
+            referencedRelation: 'task_instances';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'lab_checks_lab_id_fkey';
+            columns: ['lab_id'];
+            isOneToOne: false;
+            referencedRelation: 'labs';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'lab_checks_student_id_fkey';
+            columns: ['student_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
           },
         ];
       };
@@ -1229,6 +1285,7 @@ export type Database = {
           created_at: string;
           created_by: string | null;
           difficulty: Database['public']['Enums']['difficulty'];
+          draft_key: string | null;
           id: string;
           published_at: string | null;
           reviewed_by: string | null;
@@ -1246,6 +1303,7 @@ export type Database = {
           created_at?: string;
           created_by?: string | null;
           difficulty: Database['public']['Enums']['difficulty'];
+          draft_key?: string | null;
           id?: string;
           published_at?: string | null;
           reviewed_by?: string | null;
@@ -1262,6 +1320,7 @@ export type Database = {
           created_at?: string;
           created_by?: string | null;
           difficulty?: Database['public']['Enums']['difficulty'];
+          draft_key?: string | null;
           id?: string;
           published_at?: string | null;
           reviewed_by?: string | null;
@@ -1679,7 +1738,7 @@ export type Database = {
           created_at: string;
           difficulty_ok: boolean;
           is_current: boolean;
-          note: string | null;
+          note: string;
           passed: boolean;
           pedagogy_ok: boolean;
         }[];

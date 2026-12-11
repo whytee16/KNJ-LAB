@@ -174,17 +174,20 @@ try {
             on conflict (draft_key) do nothing
             returning id`;
           if (!tpl) {
-            // A figure added to the draft later reaches the database only while the template is an
-            // untouched draft: still ai_draft, not published, no figure yet and the rest of the spec
+            // A figure or a lab link added to the draft later reaches the database only while the
+            // template is an untouched draft: still ai_draft, not published, and the rest of the spec
             // exactly as imported. Anything a teacher has edited or checked is left alone.
-            const fig = (t.spec as { figure?: unknown }).figure;
-            if (fig) {
+            const spec = t.spec as { figure?: unknown; lab?: unknown };
+            if (spec.figure || spec.lab) {
+              const json = tx.json(t.spec as never);
               const done = await tx`
                 update public.task_templates
-                   set spec = ${tx.json(t.spec as never)}, updated_at = now()
+                   set spec = ${json}, updated_at = now()
                  where draft_key = ${key} and content_origin = 'ai_draft' and status = 'draft'
-                   and not spec ? 'figure'
-                   and spec = ${tx.json(t.spec as never)}::jsonb - 'figure'`;
+                   and spec - 'figure' - 'lab' = ${json}::jsonb - 'figure' - 'lab'
+                   and (not spec ? 'figure' or spec -> 'figure' = ${json}::jsonb -> 'figure')
+                   and (not spec ? 'lab' or spec -> 'lab' = ${json}::jsonb -> 'lab')
+                   and spec <> ${json}::jsonb`;
               figures += done.count;
             }
             continue;
@@ -198,7 +201,7 @@ try {
         }
         console.log(
           `${name}: ${created} templates created (ai_draft, draft), ${templates.length - created} already there` +
-            (figures ? `, ${figures} figures added` : ''),
+            (figures ? `, ${figures} figures or lab links added` : ''),
         );
       } else if (templates.length) console.log(`${name}: templates skipped (no topic)`);
     }

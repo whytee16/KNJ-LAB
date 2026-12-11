@@ -79,6 +79,16 @@ export const ohmLab: LabModel<{ U: number; R: number }, { I: number; P: number }
 3. Сообщения `labs.models.<code>.*` (RU/KK), миграция регистрации, черновики в `content/drafts/physics/<code>/`. Методист проверяет и публикует их «проверкой комплекта» на странице лаборатории.
 4. Если нужной раскладки сцены нет, добавить её в `apps/web/src/features/labs/scenario/layout.ts` и в оба вида (3D и 2D).
 
+## 8. Набор лабораторий ([ADR-0017](docs/adr/0017-lab-kit.md))
+
+Лаборатории по спецификации (Ф-01 … М-16) строятся на общем наборе:
+
+1. **Модель** — `KitLab` в `packages/physics/src/kit/` (или `packages/geometry`): zod-схема состояния, `limits`, `defaultState`, `fromPreset({values, options})`, `solve(state) → {values, issues, explain}`, `asks` (искомые величины и их единицы), `mistake` (типичные ошибки), `assumptions`. Общие части — в `@knj/lab-kit`: замечания трёх видов (`impossible`, `accident`, `note`, тексты `labs.kit.issue.<key>`), приборы с честной ценой деления, проверка ответа (1 %, «проверь единицы»), RK4 с событиями, метод Гаусса, CSV.
+2. **Вид** — `apps/web/src/features/labs/kit/<code>-lab.tsx` в `KitFrame`: режим задачи и свободный режим, карточка задачи с серверной проверкой, замечания, «Как считала модель». Компоненты `@knj/ui/game`: `LabModeSwitch`, `LabTaskCard`, `LabIssues`, `InstrumentDial`, `LabSpeed`, `LabTable`, `GameChart` с курсором, касательной и площадью.
+3. **Регистрация** — `PHYSICS_KIT_LABS`, `KIT_LABS` и `VIEWS` в вебе, миграция строки `labs`, черновик `content/drafts/physics/<code>/lab.json`.
+4. **Связь с задачами** — `lab('<code>', '<ask>', unit=…, options=…, **values)` в генераторе; `check-drafts` проверяет, что модель даёт ответ шаблона.
+5. **Тесты** — модель (формулы учебника, все замечания, типичные ошибки), e2e: задача → лаборатория → проверка.
+
 ## 5. Чек-лист приёмки лаборатории
 
 - [ ] Использует только компоненты `packages/ui/game` и токены

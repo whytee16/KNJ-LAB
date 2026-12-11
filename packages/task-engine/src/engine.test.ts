@@ -71,6 +71,47 @@ describe('generation', () => {
     expect(right?.text).toBe('три');
   });
 
+  it('passes the task numbers to its lab, without the answer', () => {
+    const speed = taskSpecSchema.parse({
+      type: 'number',
+      params: [
+        { name: 's', kind: 'int', min: 10, max: 90 },
+        { name: 't', kind: 'int', min: 2, max: 9 },
+      ],
+      answer: 's / t',
+      tolerance: { rel: 0.02 },
+      lab: {
+        code: 'average-speed',
+        values: { s1: 's', t1: 't', half: 's / 2' },
+        options: { mode: 'segments' },
+        ask: 'vAvg',
+      },
+    });
+    const t = generateTask(
+      speed,
+      taskTextsSchema.parse({ statement: '{{s}} м за {{t}} с' }),
+      3,
+      'ru',
+    );
+    expect(t.prompt.lab).toEqual({
+      code: 'average-speed',
+      values: { s1: t.params.s, t1: t.params.t, half: t.params.s! / 2 },
+      options: { mode: 'segments' },
+      ask: 'vAvg',
+      tolerance: { rel: 0.02 },
+    });
+    expect(JSON.stringify(t.prompt.lab)).not.toContain('"value"');
+  });
+
+  it('rejects a lab link that gives the asked quantity', () => {
+    const r = taskSpecSchema.safeParse({
+      type: 'number',
+      answer: '1',
+      lab: { code: 'average-speed', values: { vAvg: '1' }, ask: 'vAvg' },
+    });
+    expect(r.success).toBe(false);
+  });
+
   it('sandboxes template expressions', () => {
     const evil = taskSpecSchema.parse({ ...linear, answer: 'evaluate("1+1")' });
     expect(() => generateTask(evil, linearTexts, 1, 'ru')).toThrow();

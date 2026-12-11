@@ -100,6 +100,21 @@
             "row": 1
           }
         ]
+      },
+      "lab": {
+        "code": "average-speed",
+        "values": {
+          "s1": "s1",
+          "t1": "t1",
+          "s2": "s2",
+          "t2": "t2"
+        },
+        "ask": "vAvg",
+        "options": {
+          "units": "kmh",
+          "vehicle": "walker"
+        },
+        "unit": "km/h"
       }
     },
     "texts": {
@@ -162,6 +177,21 @@
         ],
         "functions": [],
         "points": []
+      },
+      "lab": {
+        "code": "average-speed",
+        "values": {
+          "t1": "t1",
+          "v1": "v1",
+          "t2": "t2",
+          "v2": "v2"
+        },
+        "ask": "vAvg",
+        "options": {
+          "units": "kmh",
+          "vehicle": "bike"
+        },
+        "unit": "km/h"
       }
     },
     "texts": {
@@ -447,7 +477,24 @@
       "answer": "s / (t1 + t0 + t2)",
       "tolerance": {},
       "decimals": 2,
-      "unit": "км/ч"
+      "unit": "км/ч",
+      "lab": {
+        "code": "average-speed",
+        "values": {
+          "s1": "s - s2",
+          "t1": "t1",
+          "v2": "0",
+          "t2": "t0",
+          "s3": "s2",
+          "t3": "t2"
+        },
+        "ask": "vAvg",
+        "options": {
+          "units": "kmh",
+          "vehicle": "bike"
+        },
+        "unit": "km/h"
+      }
     },
     "texts": {
       "ru": {
@@ -1042,7 +1089,21 @@
       "answer": "(s1 + s2 / 1000) / (s1 / v1 + t2 / 3600)",
       "tolerance": {},
       "decimals": 1,
-      "unit": "км/ч"
+      "unit": "км/ч",
+      "lab": {
+        "code": "average-speed",
+        "values": {
+          "s1": "s1",
+          "v1": "v1",
+          "s2": "s2 / 1000",
+          "t2": "t2 / 3600"
+        },
+        "ask": "vAvg",
+        "options": {
+          "units": "kmh"
+        },
+        "unit": "km/h"
+      }
     },
     "texts": {
       "ru": {
@@ -1155,6 +1216,21 @@
         ],
         "functions": [],
         "points": []
+      },
+      "lab": {
+        "code": "average-speed",
+        "values": {
+          "t1": "t1 / 60",
+          "v1": "v1",
+          "t2": "t2 / 60",
+          "v2": "v2"
+        },
+        "ask": "vAvg",
+        "options": {
+          "units": "kmh",
+          "vehicle": "walker"
+        },
+        "unit": "km/h"
       }
     },
     "texts": {
@@ -1256,7 +1332,18 @@
       "answer": "(v1 * t1 + v2 * t2) / (t1 + t2)",
       "tolerance": {},
       "decimals": 2,
-      "unit": "м/с"
+      "unit": "м/с",
+      "lab": {
+        "code": "average-speed",
+        "values": {
+          "t1": "t1",
+          "v1": "v1",
+          "t2": "t2",
+          "v2": "v2"
+        },
+        "ask": "vAvg",
+        "unit": "m/s"
+      }
     },
     "texts": {
       "ru": {
@@ -1501,6 +1588,21 @@
             "row": 1
           }
         ]
+      },
+      "lab": {
+        "code": "average-speed",
+        "values": {
+          "s1": "l1",
+          "v1": "v1",
+          "s2": "l2",
+          "v2": "v2"
+        },
+        "ask": "vAvg",
+        "options": {
+          "units": "kmh",
+          "vehicle": "bike"
+        },
+        "unit": "km/h"
       }
     },
     "texts": {
@@ -1754,7 +1856,24 @@
       "answer": "(d1 + d2) / (d1 / v1 + t0 / 60 + d2 / v2)",
       "tolerance": {},
       "decimals": 1,
-      "unit": "км/ч"
+      "unit": "км/ч",
+      "lab": {
+        "code": "average-speed",
+        "values": {
+          "s1": "d1",
+          "v1": "v1",
+          "v2": "0",
+          "t2": "t0 / 60",
+          "s3": "d2",
+          "v3": "v2"
+        },
+        "ask": "vAvg",
+        "options": {
+          "units": "kmh",
+          "vehicle": "walker"
+        },
+        "unit": "km/h"
+      }
     },
     "texts": {
       "ru": {
@@ -1823,7 +1942,25 @@
       "answer": "4 * l / (t1 + t2 + t3 + t4)",
       "tolerance": {},
       "decimals": 2,
-      "unit": "м/с"
+      "unit": "м/с",
+      "lab": {
+        "code": "average-speed",
+        "values": {
+          "s1": "l",
+          "t1": "t1",
+          "s2": "l",
+          "t2": "t2",
+          "s3": "l",
+          "t3": "t3",
+          "s4": "l",
+          "t4": "t4"
+        },
+        "ask": "vAvg",
+        "options": {
+          "vehicle": "walker"
+        },
+        "unit": "m/s"
+      }
     },
     "texts": {
       "ru": {
@@ -2227,7 +2364,22 @@
       "answer": "(s1 + s2) / (s1 / v1 + s2 / v2)",
       "tolerance": {},
       "decimals": 1,
-      "unit": "км/ч"
+      "unit": "км/ч",
+      "lab": {
+        "code": "average-speed",
+        "values": {
+          "s1": "s1",
+          "v1": "v1",
+          "s2": "s2",
+          "v2": "v2",
+          "dir2": "-1"
+        },
+        "ask": "vAvg",
+        "options": {
+          "units": "kmh"
+        },
+        "unit": "km/h"
+      }
     },
     "texts": {
       "ru": {

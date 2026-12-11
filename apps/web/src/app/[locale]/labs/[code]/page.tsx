@@ -1,5 +1,6 @@
 // Monospaced instrument face for numbers in the lab workbench (self-hosted, OFL).
 import '@fontsource-variable/jetbrains-mono';
+import { parseState } from '@knj/lab-kit';
 import { labModel, parseParams } from '@knj/physics';
 import { Alert, Badge, buttonVariants, Container } from '@knj/ui';
 import { GameHeader, GameHints, GameInstructions, GameNavigation } from '@knj/ui/game';
@@ -7,6 +8,9 @@ import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { labAccess } from '@/features/labs/access';
+import { KitLabView } from '@/features/labs/kit/kit-view';
+import { kitLab } from '@/features/labs/kit/registry';
+import { loadLabTask, type LabTask } from '@/features/labs/kit/task';
 import { LabQuestionsBlock } from '@/features/labs/lab-questions';
 import { LabView } from '@/features/labs/lab-view';
 import { getLab } from '@/features/labs/queries';
@@ -25,12 +29,17 @@ export async function generateMetadata({
   return lab ? { title: lab.title, description: lab.goal || undefined } : {};
 }
 
-export default async function LabPage({ params }: PageProps<'/[locale]/labs/[code]'>) {
+export default async function LabPage({
+  params,
+  searchParams,
+}: PageProps<'/[locale]/labs/[code]'>) {
   const locale = await pageLocale(params);
   const { code } = await params;
   const model = labModel(code);
-  const lab = model ? await getLab(code, locale) : null;
-  if (!model || !lab) notFound();
+  // Labs of the specification (ADR-0017): a scene state instead of flat parameters.
+  const kit = model ? null : kitLab(code);
+  const lab = model || kit ? await getLab(code, locale) : null;
+  if ((!model && !kit) || !lab) notFound();
   const t = await getTranslations('labs');
   const s = await getTranslations('studio.subjects');
   const all = await getTranslations();
@@ -38,6 +47,8 @@ export default async function LabPage({ params }: PageProps<'/[locale]/labs/[cod
   const access = await labAccess(lab, user);
 
   let initial = lab.defaultParams;
+  let kitInitial: object | null = kit ? parseState(kit, lab.defaultState) : null;
+  let task: LabTask | null = null;
   if (access.student && user) {
     const supabase = await createUserClient();
     const { data: last } = await supabase
@@ -48,7 +59,11 @@ export default async function LabPage({ params }: PageProps<'/[locale]/labs/[cod
       .order('updated_at', { ascending: false })
       .limit(1)
       .maybeSingle();
-    if (last) initial = parseParams(model, last.params);
+    if (last && model) initial = parseParams(model, last.params);
+    if (last && kit) kitInitial = parseState(kit, last.params);
+    // «Проверить в лаборатории»: the task's numbers are read from the student's own task instance.
+    const taskId = (await searchParams).task;
+    if (kit && typeof taskId === 'string') task = await loadLabTask(taskId, user.id, code);
   }
 
   const header = (
@@ -80,7 +95,7 @@ export default async function LabPage({ params }: PageProps<'/[locale]/labs/[cod
         stepsLabel={t('steps')}
         steps={lab.steps}
         assumptionsLabel={t('assumptionsTitle')}
-        assumptions={model.assumptions.map((key) => all(key as 'labs.title'))}
+        assumptions={(model ?? kit)!.assumptions.map((key) => all(key as 'labs.title'))}
       />
       <GameHints title={t('hint')} hints={lab.hints} />
     </>
@@ -105,7 +120,19 @@ export default async function LabPage({ params }: PageProps<'/[locale]/labs/[cod
   return (
     <PublicShell>
       <Container className="py-8 md:py-12">
-        {access.open ? (
+        {access.open && kit ? (
+          <KitLabView
+            code={code}
+            header={header}
+            initial={kitInitial!}
+            canSave={access.student}
+            task={task}
+          >
+            {below}
+            <LabQuestionsBlock lab={lab} user={user} access={access} locale={locale} />
+            {navigation}
+          </KitLabView>
+        ) : access.open ? (
           <LabView
             code={code}
             locale={locale}

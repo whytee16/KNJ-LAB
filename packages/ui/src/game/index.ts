@@ -29,3 +29,19 @@ export {
   type ValueItem,
 } from './workbench.tsx';
 export { LabIcons, type LabIconName } from './icons.tsx';
+export { readSeries } from './chart.tsx';
+export {
+  LabModeSwitch,
+  LabTaskCard,
+  LabIssues,
+  InstrumentDial,
+  LabSpeed,
+  LabTable,
+  LAB_SPEEDS,
+  fmtNum,
+  type LabMode,
+  type LabCheckStatus,
+  type LabCheckView,
+  type LabIssueView,
+  type InstrumentReadingView,
+} from './kit.tsx';

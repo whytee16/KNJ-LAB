@@ -1,0 +1,10 @@
+import type { KitLab } from '@knj/lab-kit';
+import { averageSpeed } from './average-speed.ts';
+
+export * from './average-speed.ts';
+
+/** Physics labs of the specification (ADR-0017), by `labs.code`. */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export const PHYSICS_KIT_LABS: Record<string, KitLab<any>> = {
+  [averageSpeed.code]: averageSpeed,
+};

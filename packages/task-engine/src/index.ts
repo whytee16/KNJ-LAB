@@ -7,6 +7,7 @@ export {
   GenerationError,
   type GeneratedTask,
   type TaskPrompt,
+  type PromptLab,
   type Expected,
 } from './generate.ts';
 export { checkAnswer, type Answer, type CheckResult } from './check/index.ts';

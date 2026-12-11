@@ -7,6 +7,11 @@ import { join, relative, sep } from 'node:path';
 import { validateTemplate } from '../packages/task-engine/src/validate.ts';
 import { generateTask } from '../packages/task-engine/src/generate.ts';
 import { taskSpecSchema, taskTextsSchema } from '../packages/task-engine/src/spec.ts';
+import { labExpected } from '../packages/lab-kit/src/task-check.ts';
+import { PHYSICS_KIT_LABS } from '../packages/physics/src/kit/index.ts';
+
+// Kit labs a task may link to (ADR-0017); the lab's answer must agree with the task's answer.
+const KIT_LABS: Record<string, Parameters<typeof labExpected>[0]> = { ...PHYSICS_KIT_LABS };
 
 const RUNS = Number(process.env.CHECK_RUNS ?? 200);
 const root = join(import.meta.dirname, '..', 'content', 'drafts');
@@ -14,7 +19,7 @@ const root = join(import.meta.dirname, '..', 'content', 'drafts');
 type Draft = {
   type: string;
   difficulty: string;
-  spec: { figure?: unknown };
+  spec: { figure?: unknown; lab?: unknown };
   texts: Record<string, unknown>;
 };
 
@@ -33,6 +38,7 @@ const warnings: string[] = [];
 let errors = 0;
 let total = 0;
 let figures = 0;
+let labLinks = 0;
 const byLevel: Record<string, number> = {};
 const byType: Record<string, number> = {};
 for (const bundle of bundles.sort()) {
@@ -58,6 +64,7 @@ for (const bundle of bundles.sort()) {
     byLevel[t.difficulty] = (byLevel[t.difficulty] ?? 0) + 1;
     byType[t.type] = (byType[t.type] ?? 0) + 1;
     if (t.spec?.figure) figures++;
+    if (t.spec?.lab) labLinks++;
     const report = validateTemplate(t.spec, t.texts, RUNS);
     if (!report.ok) {
       errors++;
@@ -71,6 +78,25 @@ for (const bundle of bundles.sort()) {
     const texts = taskTextsSchema.parse(t.texts.ru);
     for (let seed = 1; seed <= 60; seed++) {
       const task = generateTask(spec, texts, seed, 'ru');
+      const link = task.prompt.lab;
+      if (link) {
+        const lab = KIT_LABS[link.code];
+        const exp = lab ? labExpected(lab, link) : null;
+        const want = task.expected.type === 'number' ? task.expected.value : NaN;
+        const agree =
+          exp?.ok &&
+          Number.isFinite(want) &&
+          Math.abs(exp.value - want) <= 0.01 * Math.max(Math.abs(want), 1e-9);
+        if (!agree) {
+          errors++;
+          console.error(
+            `${relative(root, file)} #${i + 1}: lab ${link.code} disagrees with the task (seed ${seed}): ${
+              exp ? (exp.ok ? `lab ${exp.value}, task ${want}` : exp.reason) : 'unknown lab'
+            }`,
+          );
+          break;
+        }
+      }
       const shown = [task.prompt.statement, ...(task.prompt.options ?? []).map((o) => o.text)];
       const long = shown.join(' ').match(/\d+[,.{}]+\d{4,}/);
       if (long) {
@@ -84,7 +110,7 @@ for (const bundle of bundles.sort()) {
   });
 }
 console.log(
-  `${bundles.length} bundles, ${total} templates, ${figures} with figures, ${RUNS} runs each`,
+  `${bundles.length} bundles, ${total} templates, ${figures} with figures, ${labLinks} lab links, ${RUNS} runs each`,
 );
 console.log(`levels: ${JSON.stringify(byLevel)}`);
 console.log(`types: ${JSON.stringify(byType)}`);

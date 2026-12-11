@@ -1,6 +1,5 @@
 'use client';
 
-import type { Values } from '@knj/physics';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { saveLabSession } from './actions';
 
@@ -10,7 +9,8 @@ export type SaveStatus = 'idle' | 'pending' | 'saved' | 'error';
  * Saves the student's parameters (debounced) and time spent (every 30 s while the tab is visible).
  * Disabled for visitors and non-students: nothing leaves the browser then.
  */
-export function useLabSession(code: string, params: Values, enabled: boolean): SaveStatus {
+/** `params` are flat lab parameters or, for a kit lab, its scene state (ADR-0017). */
+export function useLabSession(code: string, params: object, enabled: boolean): SaveStatus {
   const sessionId = useRef<string | null>(null);
   const started = useRef(0);
   const latest = useRef(params);

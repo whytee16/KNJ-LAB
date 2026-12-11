@@ -91,4 +91,18 @@ topic = {"slug": "average-speed", "subject": "physics", "locale": "ru",
  "objectives": ["находить среднюю скорость по пути и времени", "отличать среднюю скорость от среднего арифметического скоростей", "решать задачи с участками, остановками и графиками пути"],
  "theory": "## Неравномерное движение\n\nЕсли тело за равные промежутки времени проходит **разные** пути, движение **неравномерное**. Для него вводят **среднюю скорость**.\n\n## Средняя скорость\n\n$$\nv_{ср} = \\frac{s}{t},\n$$\n\nгде $s$ — **весь** путь, $t$ — **всё** время движения, включая остановки.\n\nДля нескольких участков:\n\n$$\nv_{ср} = \\frac{s_1 + s_2 + \\ldots}{t_1 + t_2 + \\ldots}.\n$$\n\n## Два частых случая\n\n- **Половина времени** со скоростью $v_1$, половина — со скоростью $v_2$: $v_{ср} = \\dfrac{v_1 + v_2}{2}$.\n- **Половина пути** со скоростью $v_1$, половина — со скоростью $v_2$: $v_{ср} = \\dfrac{2 v_1 v_2}{v_1 + v_2}$.\n\nВо втором случае средняя скорость меньше среднего арифметического: на медленном участке тело проводит больше времени.\n\n## График пути\n\nНа графике $s(t)$ средняя скорость за интервал равна приращению пути, делённому на длительность интервала. Горизонтальный участок графика — остановка.",
  "mistakes": ["находят среднее арифметическое скоростей вместо отношения пути ко времени", "не учитывают время остановок", "забывают перевести единицы перед сложением путей и времён"]}
+# «Проверить в лаборатории» (ADR-0017): given numbers only, the asked value stays on the server
+KMH = {'units': 'kmh'}
+labs(T, {
+ 1: lab('average-speed', 'vAvg', unit='km/h', options={**KMH, 'vehicle': 'walker'}, s1='s1', t1='t1', s2='s2', t2='t2'),
+ 2: lab('average-speed', 'vAvg', unit='km/h', options={**KMH, 'vehicle': 'bike'}, t1='t1', v1='v1', t2='t2', v2='v2'),
+ 10: lab('average-speed', 'vAvg', unit='km/h', options={**KMH, 'vehicle': 'bike'}, s1='s - s2', t1='t1', v2=0, t2='t0', s3='s2', t3='t2'),
+ 23: lab('average-speed', 'vAvg', unit='km/h', options=KMH, s1='s1', v1='v1', s2='s2 / 1000', t2='t2 / 3600'),
+ 25: lab('average-speed', 'vAvg', unit='km/h', options={**KMH, 'vehicle': 'walker'}, t1='t1 / 60', v1='v1', t2='t2 / 60', v2='v2'),
+ 28: lab('average-speed', 'vAvg', unit='m/s', t1='t1', v1='v1', t2='t2', v2='v2'),
+ 33: lab('average-speed', 'vAvg', unit='km/h', options={**KMH, 'vehicle': 'bike'}, s1='l1', v1='v1', s2='l2', v2='v2'),
+ 38: lab('average-speed', 'vAvg', unit='km/h', options={**KMH, 'vehicle': 'walker'}, s1='d1', v1='v1', v2=0, t2='t0 / 60', s3='d2', v3='v2'),
+ 40: lab('average-speed', 'vAvg', unit='m/s', options={'vehicle': 'walker'}, s1='l', t1='t1', s2='l', t2='t2', s3='l', t3='t3', s4='l', t4='t4'),
+ 50: lab('average-speed', 'vAvg', unit='km/h', options=KMH, s1='s1', v1='v1', s2='s2', v2='v2', dir2=-1),
+})
 write('physics', 'average-speed', T, topic=topic)

@@ -1,6 +1,7 @@
 'use server';
 
 import { labModel, type ParamSpec } from '@knj/physics';
+import { kitLab } from '@/features/labs/kit/registry';
 import { revalidatePath } from 'next/cache';
 import { z } from 'zod';
 import { createUserClient } from '@/lib/supabase/server';
@@ -53,7 +54,7 @@ export async function saveLab(_prev: FormState, form: FormData): Promise<FormSta
     .eq('id', v.labId ?? '')
     .maybeSingle();
   const model = lab ? labModel(lab.code) : null;
-  if (!lab || !model) return errorState('auth.errors.generic', v);
+  if (!lab || (!model && !kitLab(lab.code))) return errorState('auth.errors.generic', v);
 
   const parsed = textSchema.safeParse(v);
   const fieldErrors: Record<string, string> = {};
@@ -62,7 +63,7 @@ export async function saveLab(_prev: FormState, form: FormData): Promise<FormSta
     fieldErrors[String(issue.path[0])] = issue.message;
   }
   const params: Record<string, number> = {};
-  for (const [key, spec] of Object.entries(model.params) as [string, ParamSpec][]) {
+  for (const [key, spec] of (model ? Object.entries(model.params) : []) as [string, ParamSpec][]) {
     const n = Number(String(v[`param_${key}`] ?? '').replace(',', '.'));
     if (!Number.isFinite(n) || n < spec.min || n > spec.max)
       fieldErrors[`param_${key}`] = 'studio.labs.paramRange';
@@ -80,7 +81,12 @@ export async function saveLab(_prev: FormState, form: FormData): Promise<FormSta
 
   const { data: updated, error } = await supabase
     .from('labs')
-    .update({ default_params: params, is_free_demo: v.isFreeDemo === 'on', grade_from: p.grade })
+    // A kit lab keeps its default scene (default_params) as registered.
+    .update({
+      ...(model ? { default_params: params } : {}),
+      is_free_demo: v.isFreeDemo === 'on',
+      grade_from: p.grade,
+    })
     .eq('id', lab.id)
     .select('id');
   if (error) return errorState('auth.errors.generic', v);
