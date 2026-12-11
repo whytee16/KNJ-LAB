@@ -413,6 +413,13 @@
             "label": "l = {{l}} м"
           }
         ]
+      },
+      "lab": {
+        "code": "pendulum",
+        "values": {
+          "l": "l"
+        },
+        "ask": "T"
       }
     },
     "texts": {
@@ -535,6 +542,16 @@
             "label": "l = ?"
           }
         ]
+      },
+      "lab": {
+        "code": "pendulum",
+        "values": {
+          "T": "t"
+        },
+        "ask": "l",
+        "tolerance": {
+          "abs": 0.005
+        }
       }
     },
     "texts": {
@@ -762,6 +779,14 @@
             "label": "l = {{l}} м"
           }
         ]
+      },
+      "lab": {
+        "code": "pendulum",
+        "values": {
+          "l": "l",
+          "duration": "t * 60"
+        },
+        "ask": "N"
       }
     },
     "texts": {
@@ -1079,7 +1104,15 @@
       "answer": "t * sqrt(10 / 3.7)",
       "tolerance": {},
       "decimals": 2,
-      "unit": "с"
+      "unit": "с",
+      "lab": {
+        "code": "pendulum",
+        "values": {
+          "l": "10 * t^2 / (4 * pi^2)",
+          "g": "3.7"
+        },
+        "ask": "T"
+      }
     },
     "texts": {
       "ru": {
@@ -1162,6 +1195,17 @@
             "label": "l = {{l}} м"
           }
         ]
+      },
+      "lab": {
+        "code": "pendulum",
+        "values": {
+          "l": "l",
+          "a": "a"
+        },
+        "ask": "T",
+        "options": {
+          "frame": "elevator"
+        }
       }
     },
     "texts": {
@@ -1236,7 +1280,15 @@
       "answer": "a / 100 * sqrt(10 / l)",
       "tolerance": {},
       "decimals": 3,
-      "unit": "м/с"
+      "unit": "м/с",
+      "lab": {
+        "code": "pendulum",
+        "values": {
+          "l": "l",
+          "angle": "a / 100 / l * 180 / pi"
+        },
+        "ask": "vmax"
+      }
     },
     "texts": {
       "ru": {
@@ -1391,6 +1443,17 @@
             "label": "l = {{l}} м"
           }
         ]
+      },
+      "lab": {
+        "code": "pendulum",
+        "values": {
+          "l": "l",
+          "a": "a"
+        },
+        "ask": "T",
+        "options": {
+          "frame": "wagon"
+        }
       }
     },
     "texts": {

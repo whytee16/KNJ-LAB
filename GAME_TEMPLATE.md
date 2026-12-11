@@ -93,6 +93,8 @@ export const ohmLab: LabModel<{ U: number; R: number }, { I: number; P: number }
 
 **Блоки (Ф-08, `code = pulleys`).** Модель — `packages/physics/src/kit/pulleys.ts`: тела (грузы, бруски, рука, обод массивного блока) и нити с коэффициентами связи; каждая фаза движения — одна линейная система (`solveLinear`) для ускорений, натяжений и трения покоя; события фаз — пол, блок, остановка, обрыв. Вид — `apps/web/src/features/labs/kit/pulleys-lab.tsx`. Связь с задачами — `lab('pulleys', '<ask>', options={'scheme': …}, m1=…, m2=…)`.
 
+**Маятник (Ф-17, `code = pendulum`).** Модель — `packages/physics/src/kit/pendulum.ts` (экспорт `swing`, чтобы не путать со старой моделью `math-pendulum`): RK4 по точному уравнению, точный период через AGM, системы отсчёта лифта и вагона, нить, которая не толкает и может порваться. Вид — `apps/web/src/features/labs/kit/pendulum-lab.tsx`. Связь с задачами — `lab('pendulum', '<ask>', options={'frame': …}, l=…, T=…, a=…)`; в задаче угол по умолчанию 5°.
+
 ## 5. Чек-лист приёмки лаборатории
 
 - [ ] Использует только компоненты `packages/ui/game` и токены

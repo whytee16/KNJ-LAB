@@ -87,10 +87,15 @@ for (const bundle of bundles.sort()) {
         const lab = KIT_LABS[link.code];
         const exp = lab ? labExpected(lab, link) : null;
         const want = task.expected.type === 'number' ? task.expected.value : NaN;
+        // The task's own lab tolerance (e.g. an answer rounded to 0,01) or 1 %.
+        const tol = link.tolerance;
+        const diff = exp?.ok ? Math.abs(exp.value - want) : Infinity;
         const agree =
           exp?.ok &&
           Number.isFinite(want) &&
-          Math.abs(exp.value - want) <= 0.01 * Math.max(Math.abs(want), 1e-9);
+          (diff <= 0.01 * Math.max(Math.abs(want), 1e-9) ||
+            (tol?.abs !== undefined && diff <= tol.abs + 1e-12) ||
+            (tol?.rel !== undefined && diff <= tol.rel * Math.abs(want) + 1e-12));
         if (!agree) {
           errors++;
           console.error(

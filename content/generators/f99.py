@@ -90,4 +90,16 @@ figs(T, {
  49: PEN('l = {{l}} м'),
  55: PEN('l = {{l}} м'),
 })
+
+# «Проверить в лаборатории» Ф-17 «Маятник» (ADR-0017): only the given numbers go to the lab
+labs(T, {
+ 15: lab('pendulum', 'T', l='l'),
+ 19: lab('pendulum', 'l', tol={'abs': 0.005}, T='t'),  # the task rounds to 0,01 m
+ 27: lab('pendulum', 'N', l='l', duration='t * 60'),
+ 40: lab('pendulum', 'T', l='10 * t^2 / (4 * pi^2)', g=3.7),
+ 42: lab('pendulum', 'T', options={'frame': 'elevator'}, l='l', a='a'),
+ 45: lab('pendulum', 'vmax', l='l', angle='a / 100 / l * 180 / pi'),
+ 49: lab('pendulum', 'T', options={'frame': 'wagon'}, l='l', a='a'),
+})
+
 write('physics', 'pendulums-bank', T, bank_topic='pendulums')
