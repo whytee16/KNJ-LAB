@@ -88,6 +88,24 @@ T += [
  formula(H, 'Найдите расстояние от середины отрезка до плоскости, если его концы лежат по разные стороны от неё на расстояниях $a$ и $b$, причём $a > b$.', '(a - b) / 2', ['a', 'b'], 'Разность расстояний пополам.'),
 ]
 
+# R3-stereo: the body from the statement; the asked side is «?», sections only as described
+OT = lambda n, a, b, t: {"name": n, "on": [a, b], "t": t}
+EL = lambda *e: [{"from": a, "to": b, "s": s} for a, b, s in e]
+PS = lambda t, n=4: [OT(x, 'S', v, t) for x, v in zip('KLMN', 'ABCD'[:n])]
+CUBE = lambda pts, sec, e: sol('cube', a=4, points=pts, section=sec, edges=e)
+figs(T, {
+ 3: sol('cube', a=4),
+ 17: pyr4(PS('p / (p + q)'), list('KLMN'), EL(('A', 'B', '{{a}} см'), ('K', 'L', '?'))),
+ 19: tetra(points=[OT('M', 'D', 'A', 1 / 3), OT('N', 'D', 'B', 1 / 3), OT('K', 'D', 'C', 1 / 3)], section=['M', 'N', 'K']),
+ 20: tetra([('M', 'N')], [MID('M', 'A', 'B'), MID('N', 'A', 'D')]),
+ 26: pyr4(PS(0.5), list('KLMN')),
+ 27: CUBE([MID('M', 'A', 'B'), MID('N', 'B', 'C'), MID('N₁', 'B₁', 'C₁'), MID('M₁', 'A₁', 'B₁')], ['M', 'N', 'N₁', 'M₁'], EL(('A', 'A₁', '{{a}} см'))),
+ 33: sol('pyramid', n=3, a=4, h=4, points=PS(0.5, 3), section=list('KLM'), edges=EL(('A', 'B', '{{a}} см'))),
+ 35: CUBE([MID('M', 'A', 'B'), MID('N', 'A', 'D'), MID('N₁', 'A₁', 'D₁'), MID('M₁', 'A₁', 'B₁')], ['M', 'N', 'N₁', 'M₁'], EL(('A', 'A₁', '{{a}} см'))),
+ 45: tetra(points=[MID('K', 'D', 'A'), MID('L', 'A', 'B'), MID('M', 'B', 'C'), MID('N', 'D', 'C')], section=list('KLMN'), edges=EL(('A', 'C', '{{a}} см'))),
+ 48: pyr4(PS('sqrt(s1 / s2)'), list('KLMN')),
+ 49: CUBE([MID('M', 'B', 'A'), MID('N', 'B', 'C'), MID('K', 'B', 'B₁')], ['M', 'N', 'K'], EL(('A', 'A₁', '{{a}} см'))),
+})
 topic = {"slug": "parallel-space", "subject": "geometry", "locale": "ru",
  "title": "Параллельность прямых и плоскостей",
  "summary": "Параллельные прямые в пространстве, параллельность прямой и плоскости, параллельность плоскостей, их признаки и свойства; сечения тетраэдра и пирамиды, параллельные граням; параллельное проектирование.",

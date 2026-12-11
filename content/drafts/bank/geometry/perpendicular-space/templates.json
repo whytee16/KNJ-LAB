@@ -82,7 +82,18 @@
       "type": "single_choice",
       "params": [],
       "constraints": [],
-      "correct": 0
+      "correct": 0,
+      "figure": {
+        "kind": "solid",
+        "shape": "cube",
+        "a": 4,
+        "segments": [
+          {
+            "from": "A",
+            "to": "A₁"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -274,7 +285,13 @@
       "params": [],
       "constraints": [],
       "answer": "4",
-      "tolerance": {}
+      "tolerance": {},
+      "figure": {
+        "kind": "solid",
+        "shape": "cube",
+        "a": 4,
+        "segments": []
+      }
     },
     "texts": {
       "ru": {
@@ -493,7 +510,21 @@
       "type": "single_choice",
       "params": [],
       "constraints": [],
-      "correct": 0
+      "correct": 0,
+      "figure": {
+        "kind": "solid",
+        "shape": "pyramid",
+        "n": 4,
+        "a": 4,
+        "h": 4,
+        "apex": "vertex",
+        "segments": [
+          {
+            "from": "S",
+            "to": "C"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -566,7 +597,43 @@
       "answer": "sqrt(l^2 - a^2 / 3)",
       "tolerance": {},
       "decimals": 2,
-      "unit": "см"
+      "unit": "см",
+      "figure": {
+        "kind": "solid",
+        "shape": "pyramid",
+        "n": 3,
+        "a": 4,
+        "h": 3.5,
+        "segments": [
+          {
+            "from": "S",
+            "to": "O"
+          }
+        ],
+        "points": [
+          {
+            "name": "O",
+            "of": ["A", "B", "C"]
+          }
+        ],
+        "edges": [
+          {
+            "from": "S",
+            "to": "A",
+            "s": "{{l}} см"
+          },
+          {
+            "from": "A",
+            "to": "B",
+            "s": "{{a}} см"
+          },
+          {
+            "from": "S",
+            "to": "O",
+            "s": "?"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -597,7 +664,43 @@
       "answer": "sqrt(l^2 - a^2 / 2)",
       "tolerance": {},
       "decimals": 2,
-      "unit": "см"
+      "unit": "см",
+      "figure": {
+        "kind": "solid",
+        "shape": "pyramid",
+        "n": 4,
+        "a": 4,
+        "h": 3.5,
+        "segments": [
+          {
+            "from": "S",
+            "to": "O"
+          }
+        ],
+        "points": [
+          {
+            "name": "O",
+            "of": ["A", "B", "C", "D"]
+          }
+        ],
+        "edges": [
+          {
+            "from": "S",
+            "to": "B",
+            "s": "{{l}} см"
+          },
+          {
+            "from": "A",
+            "to": "B",
+            "s": "{{a}} см"
+          },
+          {
+            "from": "S",
+            "to": "O",
+            "s": "?"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -1205,7 +1308,51 @@
       "answer": "sqrt(l^2 - a^2 / 12)",
       "tolerance": {},
       "decimals": 2,
-      "unit": "см"
+      "unit": "см",
+      "figure": {
+        "kind": "solid",
+        "shape": "pyramid",
+        "n": 3,
+        "a": 4,
+        "h": 3.5,
+        "segments": [
+          {
+            "from": "S",
+            "to": "O"
+          },
+          {
+            "from": "S",
+            "to": "K"
+          }
+        ],
+        "points": [
+          {
+            "name": "O",
+            "of": ["A", "B", "C"]
+          },
+          {
+            "name": "K",
+            "on": ["B", "C"]
+          }
+        ],
+        "edges": [
+          {
+            "from": "S",
+            "to": "K",
+            "s": "{{l}} см"
+          },
+          {
+            "from": "A",
+            "to": "B",
+            "s": "{{a}} см"
+          },
+          {
+            "from": "S",
+            "to": "O",
+            "s": "?"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -1241,7 +1388,34 @@
       "answer": "sqrt(h^2 + b^2)",
       "tolerance": {},
       "decimals": 2,
-      "unit": "см"
+      "unit": "см",
+      "figure": {
+        "kind": "solid",
+        "shape": "pyramid",
+        "n": 4,
+        "a": 4,
+        "b": 4.5,
+        "h": 4,
+        "apex": "vertex",
+        "segments": [],
+        "edges": [
+          {
+            "from": "S",
+            "to": "A",
+            "s": "{{h}} см"
+          },
+          {
+            "from": "A",
+            "to": "B",
+            "s": "{{a}} см"
+          },
+          {
+            "from": "A",
+            "to": "D",
+            "s": "{{b}} см"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -1352,7 +1526,49 @@
       "answer": "sqrt(h^2 + b^2 - a^2 / 4)",
       "tolerance": {},
       "decimals": 2,
-      "unit": "см"
+      "unit": "см",
+      "figure": {
+        "kind": "solid",
+        "shape": "pyramid",
+        "n": 3,
+        "a": 4,
+        "h": 4,
+        "apex": "vertex",
+        "turn": -40,
+        "segments": [
+          {
+            "from": "S",
+            "to": "K"
+          },
+          {
+            "from": "A",
+            "to": "K"
+          }
+        ],
+        "points": [
+          {
+            "name": "K",
+            "on": ["B", "C"]
+          }
+        ],
+        "edges": [
+          {
+            "from": "S",
+            "to": "A",
+            "s": "{{h}} см"
+          },
+          {
+            "from": "A",
+            "to": "B",
+            "s": "{{b}} см"
+          },
+          {
+            "from": "S",
+            "to": "K",
+            "s": "?"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -1377,7 +1593,39 @@
       "constraints": [],
       "answer": "sqrt(h^2 + 144)",
       "tolerance": {},
-      "decimals": 2
+      "decimals": 2,
+      "figure": {
+        "kind": "solid",
+        "shape": "pyramid",
+        "n": 3,
+        "a": 4,
+        "h": 4,
+        "apex": "vertex",
+        "turn": -40,
+        "segments": [],
+        "edges": [
+          {
+            "from": "S",
+            "to": "A",
+            "s": "{{h}}"
+          },
+          {
+            "from": "A",
+            "to": "B",
+            "s": "13"
+          },
+          {
+            "from": "B",
+            "to": "C",
+            "s": "14"
+          },
+          {
+            "from": "A",
+            "to": "C",
+            "s": "15"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -1408,7 +1656,28 @@
       "answer": "a * h + a * sqrt(h^2 + a^2)",
       "tolerance": {},
       "decimals": 2,
-      "unit": "см²"
+      "unit": "см²",
+      "figure": {
+        "kind": "solid",
+        "shape": "pyramid",
+        "n": 4,
+        "a": 4,
+        "h": 4,
+        "apex": "vertex",
+        "segments": [],
+        "edges": [
+          {
+            "from": "S",
+            "to": "A",
+            "s": "{{h}} см"
+          },
+          {
+            "from": "A",
+            "to": "B",
+            "s": "{{a}} см"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -1635,7 +1904,50 @@
       "answer": "sqrt(l^2 - (a^2 + b^2) / 4)",
       "tolerance": {},
       "decimals": 2,
-      "unit": "см"
+      "unit": "см",
+      "figure": {
+        "kind": "solid",
+        "shape": "pyramid",
+        "n": 3,
+        "a": 3,
+        "b": 4,
+        "h": 3.5,
+        "apex": "circum",
+        "points": [
+          {
+            "name": "O",
+            "on": ["A", "B"]
+          }
+        ],
+        "segments": [
+          {
+            "from": "S",
+            "to": "O"
+          }
+        ],
+        "edges": [
+          {
+            "from": "S",
+            "to": "C",
+            "s": "{{l}} см"
+          },
+          {
+            "from": "C",
+            "to": "A",
+            "s": "{{a}} см"
+          },
+          {
+            "from": "C",
+            "to": "B",
+            "s": "{{b}} см"
+          },
+          {
+            "from": "S",
+            "to": "O",
+            "s": "?"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -1708,7 +2020,45 @@
       "constraints": [],
       "answer": "sqrt(h^2 + 3 * a^2 / 4)",
       "variables": ["h", "a"],
-      "range": [1, 10]
+      "range": [1, 10],
+      "figure": {
+        "kind": "solid",
+        "shape": "pyramid",
+        "n": 3,
+        "a": 4,
+        "h": 4,
+        "apex": "vertex",
+        "turn": -40,
+        "segments": [
+          {
+            "from": "S",
+            "to": "K"
+          }
+        ],
+        "points": [
+          {
+            "name": "K",
+            "on": ["B", "C"]
+          }
+        ],
+        "edges": [
+          {
+            "from": "S",
+            "to": "A",
+            "s": "h"
+          },
+          {
+            "from": "A",
+            "to": "B",
+            "s": "a"
+          },
+          {
+            "from": "S",
+            "to": "K",
+            "s": "?"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {

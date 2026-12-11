@@ -98,6 +98,24 @@ T += [
  formula(H, 'Ребро $SA$ пирамиды $SABC$ перпендикулярно основанию — правильному треугольнику со стороной $a$, $SA = h$. Запишите расстояние от $S$ до прямой $BC$.', 'sqrt(h^2 + 3 * a^2 / 4)', ['h', 'a'], 'Теорема о трёх перпендикулярах.'),
 ]
 
+# R3-stereo: the asked distance is «?»; a perpendicular is drawn only when the statement names it
+EL = lambda *e: [{"from": a, "to": b, "s": s} for a, b, s in e]
+REG = lambda n, segs, pts, e, **kw: sol('pyramid', n=n, a=4, h=3.5, segments=seg(segs), points=pts, edges=e, **kw)
+figs(T, {
+ 2: cube(('A', 'A₁')),
+ 11: cube(),
+ 18: spyr(4, segs=[('S', 'C')]),
+ 20: REG(3, [('S', 'O')], [CEN('O', 'A', 'B', 'C')], EL(('S', 'A', '{{l}} см'), ('A', 'B', '{{a}} см'), ('S', 'O', '?'))),
+ 21: REG(4, [('S', 'O')], [CEN('O', 'A', 'B', 'C', 'D')], EL(('S', 'B', '{{l}} см'), ('A', 'B', '{{a}} см'), ('S', 'O', '?'))),
+ 41: REG(3, [('S', 'O'), ('S', 'K')], [CEN('O', 'A', 'B', 'C'), MID('K', 'B', 'C')], EL(('S', 'K', '{{l}} см'), ('A', 'B', '{{a}} см'), ('S', 'O', '?'))),
+ 42: spyr(4, b=4.5, edges=[{"from": 'S', "to": 'A', "s": '{{h}} см'}, {"from": 'A', "to": 'B', "s": '{{a}} см'}, {"from": 'A', "to": 'D', "s": '{{b}} см'}]),
+ 46: spyr(3, segs=[('S', 'K'), ('A', 'K')], points=[MID('K', 'B', 'C')], edges=EL(('S', 'A', '{{h}} см'), ('A', 'B', '{{b}} см'), ('S', 'K', '?'))),
+ 47: spyr(3, edges=EL(('S', 'A', '{{h}}'), ('A', 'B', '13'), ('B', 'C', '14'), ('A', 'C', '15'))),
+ 48: spyr(4, edges=EL(('S', 'A', '{{h}} см'), ('A', 'B', '{{a}} см'))),
+ 56: sol('pyramid', n=3, a=3, b=4, h=3.5, apex='circum', points=[MID('O', 'A', 'B')], segments=seg([('S', 'O')]),
+        edges=EL(('S', 'C', '{{l}} см'), ('C', 'A', '{{a}} см'), ('C', 'B', '{{b}} см'), ('S', 'O', '?'))),
+ 59: spyr(3, segs=[('S', 'K')], points=[MID('K', 'B', 'C')], edges=EL(('S', 'A', 'h'), ('A', 'B', 'a'), ('S', 'K', '?'))),
+})
 topic = {"slug": "perpendicular-space", "subject": "geometry", "locale": "ru",
  "title": "Перпендикулярность прямых и плоскостей",
  "summary": "Перпендикулярность прямой и плоскости, перпендикуляр и наклонные, теорема о трёх перпендикулярах, перпендикулярность плоскостей.",

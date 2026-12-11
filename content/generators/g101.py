@@ -86,6 +86,25 @@ T += [
  num(H, 'Сколько диагоналей граней у куба?', '12', '', 'По 2 в каждой из 6 граней.'),
 ]
 
+# R3-stereo: the body from the statement; the section is drawn only when the statement names it
+MP = lambda n, a, b: {"name": n, "on": [a, b]}
+EA = lambda a, b, s='{{a}} см': [{"from": a, "to": b, "s": s}]
+figs(T, {
+ 17: cube(('A', 'B')),
+ 18: tetra(),
+ 23: cube(),
+ 41: tetra(points=[MP('M', 'A', 'B'), MP('N', 'B', 'C'), MP('K', 'B', 'D')]),
+ 42: sol('cube', a=4, points=[MP('M', 'B', 'A'), MP('N', 'B', 'C'), MP('K', 'B', 'B₁')], section=['M', 'N', 'K'], edges=EA('A', 'A₁')),
+ 44: cube(('A', 'C')),
+ 47: cube(),
+ 49: sol('cube', a=4, points=[MP('K', 'A', 'B'), MP('L', 'B', 'C'), MP('M', 'C', 'C₁'), MP('N', 'C₁', 'D₁'), MP('P', 'D₁', 'A₁'), MP('Q', 'A₁', 'A')],
+        section=['K', 'L', 'M', 'N', 'P', 'Q'], edges=EA('A', 'A₁')),
+ 50: cube(points=[MP('M', 'A', 'A₁'), MP('N', 'C', 'C₁')]),
+ 55: sol('pyramid', n=3, a=4, h=3.27, turn=-25, vertices=['A', 'B', 'C', 'D'], points=[MP('K', 'A', 'C'), MP('L', 'B', 'C'), MP('M', 'B', 'D'), MP('N', 'A', 'D')],
+        section=['K', 'L', 'M', 'N'], edges=EA('A', 'B')),
+ 56: sol('pyramid', n=3, a=4, h=3.27, turn=-25, vertices=['A', 'B', 'C', 'D'], points=[MP('K', 'A', 'C'), MP('L', 'B', 'C'), MP('M', 'B', 'D'), MP('N', 'A', 'D')],
+        section=['K', 'L', 'M', 'N'], edges=EA('A', 'B')),
+})
 topic = {"slug": "stereometry-axioms", "subject": "geometry", "locale": "ru",
  "title": "Аксиомы стереометрии. Взаимное расположение прямых и плоскостей",
  "summary": "Основные фигуры пространства, аксиомы стереометрии и следствия из них, взаимное расположение двух прямых (пересекающиеся, параллельные, скрещивающиеся), прямой и плоскости, двух плоскостей; простейшие многогранники и их сечения.",
