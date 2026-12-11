@@ -99,6 +99,30 @@ T += [
  formula(H, 'Запишите объём правильной четырёхугольной пирамиды со стороной основания $a$ и высотой $h$.', 'a^2 * h / 3', ['a', 'h'], '$\\dfrac13 S h$.'),
 ]
 
+# R3-stereo: the given lengths and angles on the body; the asked one is «?» or not labelled
+MP = lambda n, a, b: {"name": n, "on": [a, b]}
+AN = lambda at, a, b, s: [{"at": at, "from": a, "to": b, "s": s}]
+def RP(n, segs=(), pts=None, e=(), an=None, h=None):
+    return sol('pyramid', n=n, a=4, h=h or (4 if n == 4 else 3.5), turn={3: -25, 6: 15}.get(n),
+               segments=seg(segs) if segs else None, points=pts, edges=LAB(*e), angles=an)
+O4 = CEN('O', 'A', 'B', 'C', 'D')
+BOX = lambda segs=(), e=(): sol('cuboid', a=5, b=3.5, h=3, segments=seg(segs) if segs else None, edges=LAB(*e))
+FR = lambda n, e: sol('frustum', n=n, a=4, top=2, h=3, turn=-40 if n == 3 else None, edges=LAB(*e))
+figs(T, {
+ 13: cube(edges=LAB(('A', 'B', '?'))),
+ 14: BOX(e=(('A', 'B', '{{a}} см'), ('B', 'C', '{{b}} см'), ('A', 'A₁', '?'))),
+ 19: RP(4, e=(('A', 'B', '{{a}} см'), ('S', 'A', '{{l}} см'))),
+ 23: BOX([('A', 'C₁')], (('A', 'B', '{{a}} см'), ('B', 'C', '{{b}} см'), ('A', 'C₁', '{{d}} см'))),
+ 28: FR(4, (('A', 'B', 'a'), ('A₁', 'B₁', 'b'))),
+ 31: RP(4, [('S', 'O'), ('S', 'M'), ('O', 'M')], [O4, MP('M', 'B', 'C')], (('A', 'B', '{{a}}'),), AN('M', 'O', 'S', '{{x}}°')),
+ 32: RP(4, [('S', 'O'), ('A', 'O')], [O4], (('A', 'B', '{{a}}'),), AN('A', 'O', 'S', '{{x}}°')),
+ 38: cube(section=['A₁', 'B', 'D']),
+ 43: RP(3, e=(('A', 'B', 'a'),), h=3.27),
+ 46: FR(3, (('A', 'B', '{{a}}'), ('A₁', 'B₁', '{{b}}'))),
+ 51: RP(4, e=(('A', 'B', '{{a}}'),), h=2.83),
+ 52: sol('cube', a=4, points=[MP('M', 'B', 'A'), MP('N', 'B', 'C'), MP('K', 'B', 'B₁')], section=['M', 'N', 'K']),
+ 59: RP(4, [('S', 'O')], [O4], (('A', 'B', 'a'), ('S', 'O', 'h'))),
+})
 topic = {"slug": "polyhedra-volumes", "subject": "geometry", "locale": "ru",
  "title": "Объёмы многогранников",
  "summary": "Объём куба, прямоугольного параллелепипеда, призмы, пирамиды и усечённой пирамиды; равновеликие тела; отношение объёмов подобных тел.",

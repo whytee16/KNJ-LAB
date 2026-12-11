@@ -103,6 +103,29 @@ T += [
  formula(H, 'Запишите площадь полной поверхности конуса, делённую на $\\pi$, через радиус $r$ и образующую $l$.', 'r * (r + l)', ['r', 'l'], '$\\pi r^2 + \\pi r l$.'),
 ]
 
+# R3-stereo: radius, height, slant height from the statement; the asked one is «?» or not labelled
+TC = lambda r1, r2, h=None, l=None, section=None: sol('truncated_cone', r=3, r2=1.5, h=3, vertices=CYL_V, section=section,
+    segments=[{"from": a, "to": b, "label": s} for a, b, s in (('O', 'A', r1), ('O₁', 'A₁', r2), ('O', 'O₁', h), ('A', 'A₁', l)) if s])
+figs(T, {
+ 1: cyl('{{r}} см', '{{h}} см'),
+ 4: cone('{{r}} см', l='{{l}} см'),
+ 13: cyl(h='{{h}} см'),
+ 14: cone('{{r}} см', l='{{l}} см'),
+ 16: cyl(axial=True),
+ 19: cone('{{r}} см', '{{h}} см'),
+ 21: TC('{{r1}}', '{{r2}}', l='{{l}}'),
+ 28: cone('r', 'h'),
+ 30: sol('cylinder', r=2, h=4, vertices=CYL_V, section=['A', 'B', 'B₁', 'A₁'], segments=[{"from": 'A', "to": 'B₁', "label": '{{d}} см'}],
+        angles=[{"at": 'A', "from": 'B', "to": 'B₁', "s": '{{x}}°'}]),
+ 35: TC('{{r1}}', '{{r2}}', '{{h}}', section=['A', 'B', 'B₁', 'A₁']),
+ 36: TC('{{r1}}', '{{r2}}', '{{h}}'),
+ 37: cone('{{r}}', '{{h}}'),
+ 43: TC('a', 'b', 'h'),
+ 44: cyl(h='{{h}} см'),
+ 48: TC('{{r1}}', '{{r2}}', '?'),
+ 50: cyl('{{r}} см', '?'),
+ 59: cone('r', l='l'),
+})
 topic = {"slug": "cylinder-cone", "subject": "geometry", "locale": "ru",
  "title": "Цилиндр и конус",
  "summary": "Цилиндр, конус и усечённый конус как тела вращения; элементы, осевые и другие сечения, развёртки, площадь боковой и полной поверхности.",

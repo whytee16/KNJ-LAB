@@ -82,6 +82,8 @@ T += [
  formula(H, 'Площадь большого круга шара равна $q$. Запишите площадь сферы.', '4 * q', ['q'], '$4\\pi R^2 = 4 \\cdot \\pi R^2$.'),
 ]
 
+# R3-stereo: the ball with its radius from the statement (or «?» when asked); sections of a ball are not drawn by the engine
+figs(T, {i: ball('{{r}} см') for i in (1, 2, 16, 17, 18, 20, 33)} | {12: ball('?'), 15: ball('?'), 34: ball('{{r}}'), 43: ball('r'), 49: ball('{{r}}')})
 topic = {"slug": "sphere-ball", "subject": "geometry", "locale": "ru",
  "title": "Шар и сфера",
  "summary": "Сфера и шар, уравнение сферы, сечения шара плоскостью, большой круг, касательная плоскость, площадь сферы.",
