@@ -129,4 +129,24 @@ topic = {"slug": "polyhedra-volumes", "subject": "geometry", "locale": "ru",
  "objectives": ["вычислять объёмы призмы, пирамиды и усечённой пирамиды", "находить объём по связанным элементам: диагонали, углам, рёбрам", "применять отношение объёмов подобных тел"],
  "theory": "## Формулы\n\n- Прямоугольный параллелепипед: $V = abc$, куб: $V = a^3$.\n- Призма: $V = S h$; наклонная: $V = S_\\perp l$.\n- Пирамида: $V = \\dfrac13 S h$.\n- Усечённая пирамида: $V = \\dfrac h3(S_1 + S_2 + \\sqrt{S_1 S_2})$.\n- Правильный тетраэдр: $V = \\dfrac{a^3\\sqrt2}{12}$.\n\n## Подобие\n\nОбъёмы подобных тел относятся как куб коэффициента подобия.",
  "mistakes": ["забывают множитель $\\dfrac13$ для пирамиды", "берут боковое ребро наклонной призмы вместо высоты", "считают, что объёмы подобных тел относятся как квадраты коэффициента", "в усечённой пирамиде пропускают слагаемое $\\sqrt{S_1S_2}$"]}
+
+# «Проверить в лаборатории» М-16 (ADR-0017).
+G = lambda ask, opts, **v: lab('geometry', ask, tol=GTOL, options=opts, **v)
+PYR = {'figure': 'pyramid', 'base': 'regular'}
+PR = {'figure': 'prism', 'base': 'regular'}
+labs(T, {
+    0: G('volume', {'figure': 'cube'}, a='a'),
+    1: G('volume', {'figure': 'cuboid'}, a='a', b='b', c='c'),
+    4: G('volume', PYR, n=4, a='a', h='h'),
+    5: G('volume', PR, n=3, a='a', h='h'),
+    17: G('volume', PR, n=6, a='a', h='h'),
+    18: G('volume', PYR, n=3, a='a', edge='a'),
+    19: G('volume', PYR, n=4, a='a', edge='l'),
+    20: G('volume', PYR, n=3, a='a', h='h'),
+    21: G('volume', {'figure': 'frustum'}, n=4, a1='a', a2='b', h='h'),
+    46: G('volume', {'figure': 'frustum'}, n=3, a1='a', a2='b', h='h'),
+    49: G('volume', PYR, n=6, a='a', edge='l'),
+    51: G('volume', PYR, n=4, a='a', edge='a'),
+})
+
 write('geometry', 'polyhedra-volumes', T, topic=topic)

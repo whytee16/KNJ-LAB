@@ -8,6 +8,7 @@ import type { KitViewProps } from './kit-frame';
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const VIEWS: Record<string, ComponentType<KitViewProps<any>>> = {
   'average-speed': dynamic(() => import('./average-speed-lab')),
+  geometry: dynamic(() => import('./geometry/geometry-lab')),
 };
 
 export const hasKitView = (code: string) => Object.hasOwn(VIEWS, code);

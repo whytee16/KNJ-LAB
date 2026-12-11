@@ -131,4 +131,20 @@ topic = {"slug": "law-sines-cosines", "subject": "geometry", "locale": "ru",
  "objectives": ["применять теоремы синусов и косинусов", "определять вид треугольника по сторонам", "решать треугольники по различным данным"],
  "theory": "## Теорема косинусов\n\n$$\na^2 = b^2 + c^2 - 2bc\\cos A.\n$$\n\nПри $A = 90°$ получается теорема Пифагора. Если $a^2 > b^2 + c^2$, угол $A$ тупой.\n\n## Теорема синусов\n\n$$\n\\frac{a}{\\sin A} = \\frac{b}{\\sin B} = \\frac{c}{\\sin C} = 2R.\n$$\n\n## Значения\n\n$\\cos 120° = -\\dfrac{1}{2}$, $\\sin 120° = \\dfrac{\\sqrt3}{2}$, $\\sin(180° - \\alpha) = \\sin\\alpha$, $\\cos(180° - \\alpha) = -\\cos\\alpha$.\n\n**Пример.** $b = 5$, $c = 8$, $A = 60°$: $a^2 = 25 + 64 - 40 = 49$, $a = 7$.",
  "mistakes": ["теряют знак у косинуса тупого угла", "подставляют угол, не лежащий между сторонами", "путают $R$ и $2R$ в теореме синусов"]}
+
+# «Проверить в лаборатории» М-16 (ADR-0017).
+TR = {'figure': 'triangle'}
+G = lambda ask, opts, **v: lab('geometry', ask, tol=GTOL, options=opts, **v)
+labs(T, {
+    0: G('a', TR, b='b', c='c', A='u'),
+    17: G('a', TR, b='b', c='c', A=60),
+    18: G('a', TR, b='b', c='c', A=120),
+    26: G('R', TR, A='u', B='w', c='c'),
+    30: G('d2', {'figure': 'parallelogram'}, a='a', b='b', angle=60),
+    31: G('d1', {'figure': 'parallelogram'}, a='a', b='b', angle=60),
+    32: G('mA', TR, a='a', b='b', c='c'),
+    33: G('R', TR, b='b', c='c', A=60),
+    56: G('area', TR, b='b', c='c', A='u'),
+})
+
 write('geometry', 'law-sines-cosines', T, topic=topic)

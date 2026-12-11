@@ -128,4 +128,20 @@ topic = {"slug": "triangle-area-sine", "subject": "geometry", "locale": "ru",
  "objectives": ["вычислять площадь треугольника по двум сторонам и углу", "применять формулу Герона", "находить радиусы вписанной и описанной окружностей через площадь"],
  "theory": "## Формулы площади\n\n$$\nS = \\frac{1}{2}ab\\sin C, \\qquad S = \\sqrt{p(p - a)(p - b)(p - c)}, \\quad p = \\frac{a + b + c}{2}.\n$$\n\n## Через окружности\n\n$$\nS = pr, \\qquad S = \\frac{abc}{4R}.\n$$\n\n**Пример.** Стороны 13, 14, 15: $p = 21$, $S = \\sqrt{21 \\cdot 8 \\cdot 7 \\cdot 6} = 84$, $r = 84 / 21 = 4$.",
  "mistakes": ["подставляют периметр вместо полупериметра", "берут угол, не лежащий между сторонами", "путают формулы $S = pr$ и $S = abc/(4R)$"]}
+
+# «Проверить в лаборатории» М-16 (ADR-0017).
+TR = {'figure': 'triangle'}
+G = lambda ask, opts, **v: lab('geometry', ask, tol=GTOL, options=opts, **v)
+labs(T, {
+    0: G('area', TR, a='a', b='b', C=30),
+    2: G('area', TR, a='a', b='b', C=150),
+    4: G('area', TR, a='a', b='b', c='c'),
+    14: G('area', TR, a='a', b='b', C=45),
+    16: G('hC', TR, a='a', b='b', c='c'),
+    17: G('r', TR, a='a', b='b', c='c'),
+    18: G('R', TR, a='a', b='b', c='c'),
+    34: G('area', TR, a='a', b='b', C=60),
+    43: G('area', TR, b='b', c='c', A=120),
+})
+
 write('geometry', 'triangle-area-sine', T, topic=topic)

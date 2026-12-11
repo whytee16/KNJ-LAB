@@ -1,9 +1,13 @@
 import type { KitLab, KitUnit } from '@knj/lab-kit';
+import { geometryLab } from '@knj/geometry';
 import { PHYSICS_KIT_LABS } from '@knj/physics';
 
 /** Labs of the specification (ADR-0017) by `labs.code`; models live in the packages. */
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-export const KIT_LABS: Record<string, KitLab<any>> = { ...PHYSICS_KIT_LABS };
+export const KIT_LABS: Record<string, KitLab<any>> = {
+  ...PHYSICS_KIT_LABS,
+  [geometryLab.code]: geometryLab,
+};
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export function kitLab(code: string): KitLab<any> | null {

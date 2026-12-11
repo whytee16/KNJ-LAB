@@ -55,7 +55,22 @@
       "answer": "sqrt(a^2 + b^2 + c^2)",
       "tolerance": {},
       "decimals": 2,
-      "unit": "см"
+      "unit": "см",
+      "lab": {
+        "code": "geometry",
+        "values": {
+          "a": "a",
+          "b": "b",
+          "c": "c"
+        },
+        "ask": "diagonal",
+        "options": {
+          "figure": "cuboid"
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -92,7 +107,20 @@
       "answer": "a * sqrt(3)",
       "tolerance": {},
       "decimals": 2,
-      "unit": "см"
+      "unit": "см",
+      "lab": {
+        "code": "geometry",
+        "values": {
+          "a": "a"
+        },
+        "ask": "diagonal",
+        "options": {
+          "figure": "cube"
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -131,7 +159,23 @@
       },
       "answer": "3 * a * h",
       "tolerance": {},
-      "unit": "см²"
+      "unit": "см²",
+      "lab": {
+        "code": "geometry",
+        "values": {
+          "n": "3",
+          "a": "a",
+          "h": "h"
+        },
+        "ask": "lateral",
+        "options": {
+          "figure": "prism",
+          "base": "regular"
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -169,7 +213,23 @@
       },
       "answer": "2 * a^2 + 4 * a * h",
       "tolerance": {},
-      "unit": "см²"
+      "unit": "см²",
+      "lab": {
+        "code": "geometry",
+        "values": {
+          "n": "4",
+          "a": "a",
+          "h": "h"
+        },
+        "ask": "surface",
+        "options": {
+          "figure": "prism",
+          "base": "regular"
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -399,6 +459,19 @@
             "s": "{{a}} см"
           }
         ]
+      },
+      "lab": {
+        "code": "geometry",
+        "values": {
+          "a": "a"
+        },
+        "ask": "surface",
+        "options": {
+          "figure": "cube"
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
       }
     },
     "texts": {
@@ -579,6 +652,22 @@
             "s": "{{h}} см"
           }
         ]
+      },
+      "lab": {
+        "code": "geometry",
+        "values": {
+          "n": "3",
+          "a": "a",
+          "h": "h"
+        },
+        "ask": "surface",
+        "options": {
+          "figure": "prism",
+          "base": "regular"
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
       }
     },
     "texts": {
@@ -639,6 +728,21 @@
             "s": "{{c}} см"
           }
         ]
+      },
+      "lab": {
+        "code": "geometry",
+        "values": {
+          "a": "a",
+          "b": "b",
+          "c": "c"
+        },
+        "ask": "surface",
+        "options": {
+          "figure": "cuboid"
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
       }
     },
     "texts": {
@@ -721,7 +825,21 @@
       "answer": "a^2 * sqrt(2)",
       "tolerance": {},
       "decimals": 2,
-      "unit": "см²"
+      "unit": "см²",
+      "lab": {
+        "code": "geometry",
+        "values": {
+          "a": "a"
+        },
+        "ask": "sectionArea",
+        "options": {
+          "figure": "cube",
+          "section": "A,A1,C1"
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
+      }
     },
     "texts": {
       "ru": {

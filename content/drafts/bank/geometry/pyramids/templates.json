@@ -8,7 +8,7 @@
         {
           "name": "a",
           "kind": "choice",
-          "values": [4, 6, 8, 10]
+          "values": [4, 6, 8]
         },
         {
           "name": "k",
@@ -46,7 +46,23 @@
       },
       "answer": "2 * a * k",
       "tolerance": {},
-      "unit": "см²"
+      "unit": "см²",
+      "lab": {
+        "code": "geometry",
+        "values": {
+          "n": "4",
+          "a": "a",
+          "apothem": "k"
+        },
+        "ask": "lateral",
+        "options": {
+          "figure": "pyramid",
+          "base": "regular"
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -108,7 +124,23 @@
       "answer": "sqrt(h^2 + a^2 / 4)",
       "tolerance": {},
       "decimals": 2,
-      "unit": "см"
+      "unit": "см",
+      "lab": {
+        "code": "geometry",
+        "values": {
+          "n": "4",
+          "a": "a",
+          "h": "h"
+        },
+        "ask": "apothem",
+        "options": {
+          "figure": "pyramid",
+          "base": "regular"
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -317,7 +349,23 @@
       },
       "answer": "3 * a * k / 2",
       "tolerance": {},
-      "unit": "см²"
+      "unit": "см²",
+      "lab": {
+        "code": "geometry",
+        "values": {
+          "n": "3",
+          "a": "a",
+          "apothem": "k"
+        },
+        "ask": "lateral",
+        "options": {
+          "figure": "pyramid",
+          "base": "regular"
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -353,7 +401,7 @@
         {
           "name": "a",
           "kind": "choice",
-          "values": [4, 6, 8, 10]
+          "values": [4, 6, 8]
         },
         {
           "name": "k",
@@ -399,6 +447,22 @@
             "s": "{{a}} см"
           }
         ]
+      },
+      "lab": {
+        "code": "geometry",
+        "values": {
+          "n": "4",
+          "a": "a",
+          "apothem": "k"
+        },
+        "ask": "surface",
+        "options": {
+          "figure": "pyramid",
+          "base": "regular"
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
       }
     },
     "texts": {
@@ -473,7 +537,7 @@
         {
           "name": "k",
           "kind": "choice",
-          "values": [3, 5]
+          "values": [5, 6]
         }
       ],
       "constraints": [],
@@ -541,7 +605,23 @@
       "answer": "sqrt(l^2 - a^2 / 2)",
       "tolerance": {},
       "decimals": 2,
-      "unit": "см"
+      "unit": "см",
+      "lab": {
+        "code": "geometry",
+        "values": {
+          "n": "4",
+          "a": "a",
+          "edge": "l"
+        },
+        "ask": "height",
+        "options": {
+          "figure": "pyramid",
+          "base": "regular"
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -612,6 +692,22 @@
             "s": "?"
           }
         ]
+      },
+      "lab": {
+        "code": "geometry",
+        "values": {
+          "n": "4",
+          "a": "a",
+          "edge": "l"
+        },
+        "ask": "apothem",
+        "options": {
+          "figure": "pyramid",
+          "base": "regular"
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
       }
     },
     "texts": {
@@ -674,7 +770,23 @@
       },
       "answer": "sqrt(h^2 + a^2 / 12)",
       "tolerance": {},
-      "decimals": 2
+      "decimals": 2,
+      "lab": {
+        "code": "geometry",
+        "values": {
+          "n": "3",
+          "a": "a",
+          "h": "h"
+        },
+        "ask": "apothem",
+        "options": {
+          "figure": "pyramid",
+          "base": "regular"
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -741,6 +853,22 @@
             "s": "?"
           }
         ]
+      },
+      "lab": {
+        "code": "geometry",
+        "values": {
+          "n": "3",
+          "a": "a",
+          "h": "h"
+        },
+        "ask": "edge",
+        "options": {
+          "figure": "pyramid",
+          "base": "regular"
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
       }
     },
     "texts": {
@@ -779,7 +907,23 @@
       },
       "answer": "sqrt(h^2 + a^2)",
       "tolerance": {},
-      "decimals": 2
+      "decimals": 2,
+      "lab": {
+        "code": "geometry",
+        "values": {
+          "n": "6",
+          "a": "a",
+          "h": "h"
+        },
+        "ask": "edge",
+        "options": {
+          "figure": "pyramid",
+          "base": "regular"
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -854,6 +998,22 @@
             "s": "?"
           }
         ]
+      },
+      "lab": {
+        "code": "geometry",
+        "values": {
+          "n": "6",
+          "a": "a",
+          "h": "h"
+        },
+        "ask": "apothem",
+        "options": {
+          "figure": "pyramid",
+          "base": "regular"
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
       }
     },
     "texts": {
@@ -916,6 +1076,22 @@
             "s": "{{a}} см"
           }
         ]
+      },
+      "lab": {
+        "code": "geometry",
+        "values": {
+          "n": "4",
+          "a": "a",
+          "h": "h"
+        },
+        "ask": "surface",
+        "options": {
+          "figure": "pyramid",
+          "base": "regular"
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
       }
     },
     "texts": {
@@ -959,7 +1135,23 @@
       },
       "answer": "sqrt(h^2 + (a - b)^2 / 4)",
       "tolerance": {},
-      "decimals": 2
+      "decimals": 2,
+      "lab": {
+        "code": "geometry",
+        "values": {
+          "n": "4",
+          "a1": "a",
+          "a2": "b",
+          "h": "h"
+        },
+        "ask": "apothem",
+        "options": {
+          "figure": "frustum"
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -1019,6 +1211,22 @@
             "s": "?"
           }
         ]
+      },
+      "lab": {
+        "code": "geometry",
+        "values": {
+          "n": "4",
+          "a1": "a",
+          "a2": "b",
+          "h": "h"
+        },
+        "ask": "edge",
+        "options": {
+          "figure": "frustum"
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
       }
     },
     "texts": {
@@ -1267,6 +1475,22 @@
             "s": "{{a}} см"
           }
         ]
+      },
+      "lab": {
+        "code": "geometry",
+        "values": {
+          "n": "3",
+          "a": "a",
+          "edge": "l"
+        },
+        "ask": "lateral",
+        "options": {
+          "figure": "pyramid",
+          "base": "regular"
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
       }
     },
     "texts": {
@@ -1370,6 +1594,22 @@
             "s": "{{a}}"
           }
         ]
+      },
+      "lab": {
+        "code": "geometry",
+        "values": {
+          "n": "6",
+          "a": "a",
+          "h": "h"
+        },
+        "ask": "lateral",
+        "options": {
+          "figure": "pyramid",
+          "base": "regular"
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
       }
     },
     "texts": {
@@ -1425,6 +1665,22 @@
             "s": "{{b}}"
           }
         ]
+      },
+      "lab": {
+        "code": "geometry",
+        "values": {
+          "n": "4",
+          "a1": "a",
+          "a2": "b",
+          "h": "h"
+        },
+        "ask": "lateral",
+        "options": {
+          "figure": "frustum"
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
       }
     },
     "texts": {
@@ -1480,6 +1736,22 @@
             "s": "{{b}}"
           }
         ]
+      },
+      "lab": {
+        "code": "geometry",
+        "values": {
+          "n": "4",
+          "a1": "a",
+          "a2": "b",
+          "h": "h"
+        },
+        "ask": "surface",
+        "options": {
+          "figure": "frustum"
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
       }
     },
     "texts": {
@@ -1524,7 +1796,23 @@
       },
       "answer": "sqrt(h^2 + (a - b)^2 / 12)",
       "tolerance": {},
-      "decimals": 2
+      "decimals": 2,
+      "lab": {
+        "code": "geometry",
+        "values": {
+          "n": "3",
+          "a1": "a",
+          "a2": "b",
+          "h": "h"
+        },
+        "ask": "apothem",
+        "options": {
+          "figure": "frustum"
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -1567,7 +1855,23 @@
       },
       "answer": "sqrt(l^2 - (a^2 + b^2) / 4)",
       "tolerance": {},
-      "decimals": 2
+      "decimals": 2,
+      "lab": {
+        "code": "geometry",
+        "values": {
+          "a": "a",
+          "b": "b",
+          "edge": "l"
+        },
+        "ask": "height",
+        "options": {
+          "figure": "pyramid",
+          "base": "rect"
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -2013,6 +2317,22 @@
             "s": "{{a}} см"
           }
         ]
+      },
+      "lab": {
+        "code": "geometry",
+        "values": {
+          "n": "4",
+          "a": "a",
+          "edge": "a"
+        },
+        "ask": "surface",
+        "options": {
+          "figure": "pyramid",
+          "base": "regular"
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
       }
     },
     "texts": {

@@ -26,7 +26,20 @@
       },
       "answer": "a^3",
       "tolerance": {},
-      "unit": "см³"
+      "unit": "см³",
+      "lab": {
+        "code": "geometry",
+        "values": {
+          "a": "a"
+        },
+        "ask": "volume",
+        "options": {
+          "figure": "cube"
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -85,7 +98,22 @@
       },
       "answer": "a * b * c",
       "tolerance": {},
-      "unit": "см³"
+      "unit": "см³",
+      "lab": {
+        "code": "geometry",
+        "values": {
+          "a": "a",
+          "b": "b",
+          "c": "c"
+        },
+        "ask": "volume",
+        "options": {
+          "figure": "cuboid"
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -196,7 +224,23 @@
       "answer": "a^2 * h / 3",
       "tolerance": {},
       "decimals": 2,
-      "unit": "см³"
+      "unit": "см³",
+      "lab": {
+        "code": "geometry",
+        "values": {
+          "n": "4",
+          "a": "a",
+          "h": "h"
+        },
+        "ask": "volume",
+        "options": {
+          "figure": "pyramid",
+          "base": "regular"
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -235,7 +279,23 @@
       "answer": "a^2 * sqrt(3) / 4 * h",
       "tolerance": {},
       "decimals": 2,
-      "unit": "см³"
+      "unit": "см³",
+      "lab": {
+        "code": "geometry",
+        "values": {
+          "n": "3",
+          "a": "a",
+          "h": "h"
+        },
+        "ask": "volume",
+        "options": {
+          "figure": "prism",
+          "base": "regular"
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -578,7 +638,23 @@
       "answer": "3 * sqrt(3) / 2 * a^2 * h",
       "tolerance": {},
       "decimals": 2,
-      "unit": "см³"
+      "unit": "см³",
+      "lab": {
+        "code": "geometry",
+        "values": {
+          "n": "6",
+          "a": "a",
+          "h": "h"
+        },
+        "ask": "volume",
+        "options": {
+          "figure": "prism",
+          "base": "regular"
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -613,7 +689,23 @@
       "answer": "a^3 * sqrt(2) / 12",
       "tolerance": {},
       "decimals": 2,
-      "unit": "см³"
+      "unit": "см³",
+      "lab": {
+        "code": "geometry",
+        "values": {
+          "n": "3",
+          "a": "a",
+          "edge": "a"
+        },
+        "ask": "volume",
+        "options": {
+          "figure": "pyramid",
+          "base": "regular"
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -663,6 +755,22 @@
             "s": "{{l}} см"
           }
         ]
+      },
+      "lab": {
+        "code": "geometry",
+        "values": {
+          "n": "4",
+          "a": "a",
+          "edge": "l"
+        },
+        "ask": "volume",
+        "options": {
+          "figure": "pyramid",
+          "base": "regular"
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
       }
     },
     "texts": {
@@ -714,7 +822,23 @@
       "answer": "a^2 * h * sqrt(3) / 12",
       "tolerance": {},
       "decimals": 2,
-      "unit": "см³"
+      "unit": "см³",
+      "lab": {
+        "code": "geometry",
+        "values": {
+          "n": "3",
+          "a": "a",
+          "h": "h"
+        },
+        "ask": "volume",
+        "options": {
+          "figure": "pyramid",
+          "base": "regular"
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -758,7 +882,23 @@
       "answer": "h * (a^2 + a * b + b^2) / 3",
       "tolerance": {},
       "decimals": 2,
-      "unit": "см³"
+      "unit": "см³",
+      "lab": {
+        "code": "geometry",
+        "values": {
+          "n": "4",
+          "a1": "a",
+          "a2": "b",
+          "h": "h"
+        },
+        "ask": "volume",
+        "options": {
+          "figure": "frustum"
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -1653,6 +1793,22 @@
             "s": "{{b}}"
           }
         ]
+      },
+      "lab": {
+        "code": "geometry",
+        "values": {
+          "n": "3",
+          "a1": "a",
+          "a2": "b",
+          "h": "h"
+        },
+        "ask": "volume",
+        "options": {
+          "figure": "frustum"
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
       }
     },
     "texts": {
@@ -1771,7 +1927,23 @@
       },
       "answer": "sqrt(3) / 2 * a^2 * sqrt(l^2 - a^2)",
       "tolerance": {},
-      "decimals": 2
+      "decimals": 2,
+      "lab": {
+        "code": "geometry",
+        "values": {
+          "n": "6",
+          "a": "a",
+          "edge": "l"
+        },
+        "ask": "volume",
+        "options": {
+          "figure": "pyramid",
+          "base": "regular"
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -1835,6 +2007,22 @@
             "s": "{{a}}"
           }
         ]
+      },
+      "lab": {
+        "code": "geometry",
+        "values": {
+          "n": "4",
+          "a": "a",
+          "edge": "a"
+        },
+        "ask": "volume",
+        "options": {
+          "figure": "pyramid",
+          "base": "regular"
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
       }
     },
     "texts": {

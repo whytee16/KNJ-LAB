@@ -142,6 +142,10 @@ def figs(T, m):
         T[i]['spec']['figure'] = f
 
 
+# Geometry links: answers are often rounded to hundredths, so 0.5 % instead of the default 1 %.
+GTOL = {'rel': 0.005}
+
+
 def lab(code, ask, tol=None, options=None, unit=None, **values):
     """«Проверить в лаборатории» (ADR-0017): lab code, asked quantity, given values as mathjs
     expressions over params (never the answer), literal options."""
