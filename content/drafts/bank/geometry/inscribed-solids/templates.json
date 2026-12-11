@@ -457,7 +457,21 @@
       "answer": "sqrt(a^2 + b^2 + c^2) / 2",
       "tolerance": {},
       "decimals": 2,
-      "unit": "см"
+      "unit": "см",
+      "figure": {
+        "kind": "solid",
+        "shape": "sphere",
+        "r": 2.92,
+        "dims": {
+          "r": "?"
+        },
+        "inner": {
+          "shape": "cuboid",
+          "a": 4,
+          "b": 3,
+          "h": 3
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -561,7 +575,16 @@
       "answer": "s / 6",
       "tolerance": {},
       "decimals": 2,
-      "unit": "см²"
+      "unit": "см²",
+      "figure": {
+        "kind": "solid",
+        "shape": "cube",
+        "a": 4,
+        "inner": {
+          "shape": "sphere",
+          "r": 2
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -775,7 +798,16 @@
       "type": "single_choice",
       "params": [],
       "constraints": [],
-      "correct": 0
+      "correct": 0,
+      "figure": {
+        "kind": "solid",
+        "shape": "cube",
+        "a": 4,
+        "inner": {
+          "shape": "sphere",
+          "r": 2
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -895,7 +927,21 @@
       "constraints": [],
       "answer": "sqrt(a^2 + b^2 + c^2) / 2",
       "variables": ["a", "b", "c"],
-      "range": [1, 10]
+      "range": [1, 10],
+      "figure": {
+        "kind": "solid",
+        "shape": "sphere",
+        "r": 2.92,
+        "dims": {
+          "r": "?"
+        },
+        "inner": {
+          "shape": "cuboid",
+          "a": 4,
+          "b": 3,
+          "h": 3
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -1078,7 +1124,39 @@
       "answer": "a * h / (a + sqrt(a^2 + 4 * h^2))",
       "tolerance": {},
       "decimals": 2,
-      "unit": "см"
+      "unit": "см",
+      "figure": {
+        "kind": "solid",
+        "shape": "pyramid",
+        "n": 4,
+        "a": 4,
+        "h": 4,
+        "inner": {
+          "shape": "sphere",
+          "r": 1.24,
+          "z": 1.24
+        },
+        "points": [
+          {
+            "name": "O",
+            "of": ["A", "B", "C", "D"]
+          }
+        ],
+        "segments": [
+          {
+            "from": "S",
+            "to": "O",
+            "label": "{{h}} см"
+          }
+        ],
+        "edges": [
+          {
+            "from": "A",
+            "to": "B",
+            "s": "{{a}} см"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -1220,7 +1298,22 @@
       "answer": "sqrt(a^2 / 3 + h^2 / 4)",
       "tolerance": {},
       "decimals": 2,
-      "unit": "см"
+      "unit": "см",
+      "figure": {
+        "kind": "solid",
+        "shape": "sphere",
+        "r": 3.06,
+        "dims": {
+          "r": "?"
+        },
+        "inner": {
+          "shape": "prism",
+          "n": 3,
+          "a": 4,
+          "h": 4,
+          "turn": -40
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -1324,7 +1417,17 @@
       "type": "single_choice",
       "params": [],
       "constraints": [],
-      "correct": 0
+      "correct": 0,
+      "figure": {
+        "kind": "solid",
+        "shape": "cylinder",
+        "r": 2,
+        "h": 4,
+        "inner": {
+          "shape": "sphere",
+          "r": 2
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -1413,7 +1516,25 @@
       "constraints": [],
       "answer": "(r^2 + h^2) / (2 * h)",
       "variables": ["r", "h"],
-      "range": [1, 10]
+      "range": [1, 10],
+      "figure": {
+        "kind": "solid",
+        "shape": "sphere",
+        "r": 3,
+        "dims": {
+          "r": "?"
+        },
+        "inner": {
+          "shape": "cone",
+          "r": 2.83,
+          "h": 4,
+          "z": -1,
+          "dims": {
+            "r": "r",
+            "h": "h"
+          }
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -1899,7 +2020,27 @@
       "constraints": [],
       "answer": "2 * r / sqrt(3)",
       "variables": ["r"],
-      "range": [1, 10]
+      "range": [1, 10],
+      "figure": {
+        "kind": "solid",
+        "shape": "sphere",
+        "r": 3.46,
+        "dims": {
+          "r": "r"
+        },
+        "inner": {
+          "shape": "cube",
+          "a": 4,
+          "vertices": ["A", "B", "C", "D", "A₁", "B₁", "C₁", "D₁"]
+        },
+        "edges": [
+          {
+            "from": "A",
+            "to": "B",
+            "s": "?"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {

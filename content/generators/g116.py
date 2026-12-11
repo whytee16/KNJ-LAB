@@ -145,6 +145,20 @@ T += [
  formula(H, 'Запишите ребро куба, вписанного в шар радиуса $r$.', '2 * r / sqrt(3)', ['r'], 'Диагональ куба $a\\sqrt3 = 2r$.'),
 ]
 
+# R3-stereo: the combination from the statement; the asked radius or edge is «?» or not labelled
+BOX_IN_BALL = lambda R: sol('sphere', r=2.92, dims=dims(r=R), inner=inner('cuboid', a=4, b=3, h=3))
+figs(T, {
+ 14: BOX_IN_BALL('?'),
+ 17: ball_in_cube(),
+ 23: ball_in_cube(),
+ 28: BOX_IN_BALL('?'),
+ 33: sol('pyramid', n=4, a=4, h=4, inner=inner('sphere', r=1.24, z=1.24), points=[{"name": 'O', "of": ['A', 'B', 'C', 'D']}],
+        segments=[{"from": 'S', "to": 'O', "label": '{{h}} см'}], edges=[{"from": 'A', "to": 'B', "s": '{{a}} см'}]),
+ 37: sol('sphere', r=3.06, dims=dims(r='?'), inner=inner('prism', n=3, a=4, h=4, turn=-40)),
+ 40: ball_in_cyl(),
+ 44: cone_in_ball('?', 'r', 'h'),
+ 59: cube_in_ball('?', 'r'),
+})
 topic = {"slug": "inscribed-solids", "subject": "geometry", "locale": "ru",
  "title": "Комбинации тел",
  "summary": "Вписанные и описанные шары многогранников и тел вращения; многогранники, вписанные в цилиндр и конус; наибольший объём вписанного тела.",

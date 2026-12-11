@@ -157,7 +157,29 @@
       "constraints": [],
       "answer": "(x1 + x2) / 2",
       "tolerance": {},
-      "decimals": 1
+      "decimals": 1,
+      "figure": {
+        "kind": "solid",
+        "shape": "axes",
+        "points": [
+          {
+            "name": "A",
+            "at": ["x1", "y1", "z1"],
+            "drop": true
+          },
+          {
+            "name": "B",
+            "at": ["x2", "y2", "z2"],
+            "drop": true
+          }
+        ],
+        "segments": [
+          {
+            "from": "A",
+            "to": "B"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -206,7 +228,29 @@
       ],
       "constraints": [],
       "answer": "z2 - z1",
-      "tolerance": {}
+      "tolerance": {},
+      "figure": {
+        "kind": "solid",
+        "shape": "axes",
+        "points": [
+          {
+            "name": "A",
+            "at": ["x1", "y1", "z1"],
+            "drop": true
+          },
+          {
+            "name": "B",
+            "at": ["x2", "y2", "z2"],
+            "drop": true
+          }
+        ],
+        "segments": [
+          {
+            "from": "A",
+            "to": "B"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -724,7 +768,23 @@
       "constraints": [],
       "answer": "(x2^2 + y2^2 + z2^2 - x1^2 - y1^2 - z1^2) / (2 * (x2 - x1))",
       "tolerance": {},
-      "decimals": 2
+      "decimals": 2,
+      "figure": {
+        "kind": "solid",
+        "shape": "axes",
+        "points": [
+          {
+            "name": "A",
+            "at": ["x1", "y1", "z1"],
+            "drop": true
+          },
+          {
+            "name": "B",
+            "at": ["x2", "y2", "z2"],
+            "drop": true
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -773,7 +833,23 @@
       ],
       "constraints": [],
       "answer": "2 * m1 - x",
-      "tolerance": {}
+      "tolerance": {},
+      "figure": {
+        "kind": "solid",
+        "shape": "axes",
+        "points": [
+          {
+            "name": "A",
+            "at": ["x", "y", "z"],
+            "drop": true
+          },
+          {
+            "name": "M",
+            "at": ["m1", "m2", "m3"],
+            "drop": true
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -872,7 +948,38 @@
       ],
       "constraints": [],
       "answer": "z1 + 7 - z2",
-      "tolerance": {}
+      "tolerance": {},
+      "figure": {
+        "kind": "solid",
+        "shape": "axes",
+        "points": [
+          {
+            "name": "A",
+            "at": ["x1", "y1", "z1"],
+            "drop": true
+          },
+          {
+            "name": "B",
+            "at": ["x2", "y2", "z2"],
+            "drop": true
+          },
+          {
+            "name": "C",
+            "at": [0, 1, 7],
+            "drop": false
+          }
+        ],
+        "segments": [
+          {
+            "from": "A",
+            "to": "B"
+          },
+          {
+            "from": "B",
+            "to": "C"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -1215,7 +1322,29 @@
       "constraints": [],
       "answer": "sqrt((x2 - x1)^2 + (y2 - y1)^2 + (z2 - z1)^2) / 2",
       "tolerance": {},
-      "decimals": 2
+      "decimals": 2,
+      "figure": {
+        "kind": "solid",
+        "shape": "axes",
+        "points": [
+          {
+            "name": "A",
+            "at": ["x1", "y1", "z1"],
+            "drop": true
+          },
+          {
+            "name": "B",
+            "at": ["x2", "y2", "z2"],
+            "drop": true
+          }
+        ],
+        "segments": [
+          {
+            "from": "A",
+            "to": "B"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -1504,7 +1633,29 @@
       "answer": "asin(abs(z2 - z1) / sqrt((x2 - x1)^2 + (y2 - y1)^2 + (z2 - z1)^2)) * 180 / pi",
       "tolerance": {},
       "decimals": 1,
-      "unit": "°"
+      "unit": "°",
+      "figure": {
+        "kind": "solid",
+        "shape": "axes",
+        "points": [
+          {
+            "name": "A",
+            "at": ["x1", "y1", "z1"],
+            "drop": true
+          },
+          {
+            "name": "B",
+            "at": ["x2", "y2", "z2"],
+            "drop": true
+          }
+        ],
+        "segments": [
+          {
+            "from": "A",
+            "to": "B"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -1583,7 +1734,18 @@
       "answer": "asin(1 / sqrt(3)) * 180 / pi",
       "tolerance": {},
       "decimals": 1,
-      "unit": "°"
+      "unit": "°",
+      "figure": {
+        "kind": "solid",
+        "shape": "cube",
+        "a": 4,
+        "segments": [
+          {
+            "from": "B₁",
+            "to": "D"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -1633,7 +1795,38 @@
       "constraints": [],
       "answer": "sqrt((x1 - 2 * x2)^2 + (y1 + 1 - 2 * y2)^2 + (z1 + 7 - 2 * z2)^2)",
       "tolerance": {},
-      "decimals": 2
+      "decimals": 2,
+      "figure": {
+        "kind": "solid",
+        "shape": "axes",
+        "points": [
+          {
+            "name": "A",
+            "at": ["x1", "y1", "z1"],
+            "drop": true
+          },
+          {
+            "name": "B",
+            "at": ["x2", "y2", "z2"],
+            "drop": true
+          },
+          {
+            "name": "C",
+            "at": [0, 1, 7],
+            "drop": false
+          }
+        ],
+        "segments": [
+          {
+            "from": "A",
+            "to": "B"
+          },
+          {
+            "from": "B",
+            "to": "C"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -1758,7 +1951,23 @@
       "constraints": [],
       "answer": "(x2^2 + y2^2 + z2^2 - x1^2 - y1^2 - z1^2) / (2 * (z2 - z1))",
       "tolerance": {},
-      "decimals": 2
+      "decimals": 2,
+      "figure": {
+        "kind": "solid",
+        "shape": "axes",
+        "points": [
+          {
+            "name": "A",
+            "at": ["x1", "y1", "z1"],
+            "drop": true
+          },
+          {
+            "name": "B",
+            "at": ["x2", "y2", "z2"],
+            "drop": true
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {

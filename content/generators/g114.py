@@ -98,6 +98,26 @@ T += [
  formula(H, 'Запишите объём усечённого конуса, делённый на $\\pi$, через радиусы оснований $a$, $b$ и высоту $h$.', 'h * (a^2 + a * b + b^2) / 3', ['h', 'a', 'b'], '$V = \\dfrac13\\pi h(a^2 + ab + b^2)$.'),
 ]
 
+# R3-stereo: radius, height, slant height from the statement; the asked one is «?» or not labelled
+BALL = lambda r: sol('sphere', r=3, dims={"r": r})
+CONE_V = ['O', 'S', 'A', 'B']
+figs(T, {
+ 3: cyl('{{r}} см', '?'),
+ 4: cone(h='{{h}} см'),
+ 14: BALL('?'),
+ 20: cyl('{{r}} см'),
+ 22: sol('cone', r=2, h=4, vertices=CONE_V, dims={"r": '{{r}}'}, segments=[{"from": 'S', "to": 'A'}], angles=[{"at": 'A', "from": 'O', "to": 'S', "s": '{{x}}°'}]),
+ 23: cyl('{{r1}} см', '{{h}} см'),
+ 28: cone('r', 'h'),
+ 30: BALL('{{r}}'),
+ 37: BALL('{{r}}'),
+ 43: BALL('r'),
+ 45: sol('cone', r=2, h=4, vertices=CONE_V, section=['A', 'B', 'S'], dims={"l": '{{l}}'}, angles=[{"at": 'S', "from": 'A', "to": 'B', "s": '{{x}}°'}]),
+ 48: sol('truncated_cone', r=3, r2=1.5, h=3, vertices=CYL_V, segments=[{"from": 'O', "to": 'B', "label": '{{r1}}'}, {"from": 'O₁', "to": 'B₁', "label": '{{r2}}'}, {"from": 'B', "to": 'B₁'}],
+        angles=[{"at": 'B', "from": 'O', "to": 'B₁', "s": '{{x}}°'}]),
+ 58: cone('{{r}}', '{{h}}'),
+ 59: tcone('a', 'b', 'h'),
+})
 topic = {"slug": "round-bodies-volumes", "subject": "geometry", "locale": "ru",
  "title": "Объёмы тел вращения",
  "summary": "Объёмы цилиндра, конуса, усечённого конуса и шара; шаровой сегмент и сектор; тела, полученные вращением; теорема Архимеда.",

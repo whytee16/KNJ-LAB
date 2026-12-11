@@ -163,7 +163,18 @@
       ],
       "constraints": [],
       "answer": "z + c",
-      "tolerance": {}
+      "tolerance": {},
+      "figure": {
+        "kind": "solid",
+        "shape": "axes",
+        "points": [
+          {
+            "name": "A",
+            "at": ["x", "y", "z"],
+            "drop": true
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -197,7 +208,18 @@
       ],
       "constraints": [],
       "answer": "-x + y + z",
-      "tolerance": {}
+      "tolerance": {},
+      "figure": {
+        "kind": "solid",
+        "shape": "axes",
+        "points": [
+          {
+            "name": "A",
+            "at": ["x", "y", "z"],
+            "drop": true
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -539,7 +561,18 @@
       "constraints": [],
       "answer": "2 * sqrt(x^2 + y^2)",
       "tolerance": {},
-      "decimals": 2
+      "decimals": 2,
+      "figure": {
+        "kind": "solid",
+        "shape": "axes",
+        "points": [
+          {
+            "name": "A",
+            "at": ["x", "y", "z"],
+            "drop": true
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -588,7 +621,23 @@
       ],
       "constraints": [],
       "answer": "2 * x2 - x1",
-      "tolerance": {}
+      "tolerance": {},
+      "figure": {
+        "kind": "solid",
+        "shape": "axes",
+        "points": [
+          {
+            "name": "A",
+            "at": ["x1", "y1", "z1"],
+            "drop": true
+          },
+          {
+            "name": "M",
+            "at": ["x2", "y2", "z2"],
+            "drop": true
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -965,7 +1014,18 @@
       ],
       "constraints": [],
       "answer": "-z",
-      "tolerance": {}
+      "tolerance": {},
+      "figure": {
+        "kind": "solid",
+        "shape": "axes",
+        "points": [
+          {
+            "name": "A",
+            "at": ["x", "y", "z"],
+            "drop": true
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -1046,7 +1106,19 @@
       "constraints": [],
       "answer": "(abs(k) * a)^3",
       "tolerance": {},
-      "unit": "см³"
+      "unit": "см³",
+      "figure": {
+        "kind": "solid",
+        "shape": "cube",
+        "a": 4,
+        "edges": [
+          {
+            "from": "A",
+            "to": "B",
+            "s": "{{a}} см"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -1095,7 +1167,23 @@
       ],
       "constraints": [],
       "answer": "2 * z2 - z1",
-      "tolerance": {}
+      "tolerance": {},
+      "figure": {
+        "kind": "solid",
+        "shape": "axes",
+        "points": [
+          {
+            "name": "A",
+            "at": ["x1", "y1", "z1"],
+            "drop": true
+          },
+          {
+            "name": "M",
+            "at": ["x2", "y2", "z2"],
+            "drop": true
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -1135,7 +1223,23 @@
       "constraints": [],
       "answer": "(z1 + z2) / 2",
       "tolerance": {},
-      "decimals": 1
+      "decimals": 1,
+      "figure": {
+        "kind": "solid",
+        "shape": "axes",
+        "points": [
+          {
+            "name": "A",
+            "at": ["x", "y", "z1"],
+            "drop": true
+          },
+          {
+            "name": "B",
+            "at": ["x", "y", "z2"],
+            "drop": false
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -1387,7 +1491,18 @@
       ],
       "constraints": [],
       "answer": "y",
-      "tolerance": {}
+      "tolerance": {},
+      "figure": {
+        "kind": "solid",
+        "shape": "axes",
+        "points": [
+          {
+            "name": "A",
+            "at": ["x", "y", "z"],
+            "drop": true
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -1426,7 +1541,18 @@
       ],
       "constraints": [],
       "answer": "2 * c - z",
-      "tolerance": {}
+      "tolerance": {},
+      "figure": {
+        "kind": "solid",
+        "shape": "axes",
+        "points": [
+          {
+            "name": "A",
+            "at": ["x", "y", "z"],
+            "drop": true
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -1470,7 +1596,18 @@
       ],
       "constraints": [],
       "answer": "2 * b - y",
-      "tolerance": {}
+      "tolerance": {},
+      "figure": {
+        "kind": "solid",
+        "shape": "axes",
+        "points": [
+          {
+            "name": "A",
+            "at": ["x", "y", "z"],
+            "drop": true
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -1559,7 +1696,23 @@
       ],
       "constraints": [],
       "answer": "x1 + k * (x2 - x1)",
-      "tolerance": {}
+      "tolerance": {},
+      "figure": {
+        "kind": "solid",
+        "shape": "axes",
+        "points": [
+          {
+            "name": "A",
+            "at": ["x2", "y2", "z2"],
+            "drop": true
+          },
+          {
+            "name": "M",
+            "at": ["x1", "y1", "z1"],
+            "drop": true
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {

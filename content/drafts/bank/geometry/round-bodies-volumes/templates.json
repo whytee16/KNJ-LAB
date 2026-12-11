@@ -135,7 +135,17 @@
       "answer": "v / r^2",
       "tolerance": {},
       "decimals": 2,
-      "unit": "см"
+      "unit": "см",
+      "figure": {
+        "kind": "solid",
+        "shape": "cylinder",
+        "r": 2,
+        "h": 4,
+        "dims": {
+          "r": "{{r}} см",
+          "h": "?"
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -166,7 +176,16 @@
       "answer": "(d / 2)^2 * h / 3",
       "tolerance": {},
       "decimals": 2,
-      "unit": "см³"
+      "unit": "см³",
+      "figure": {
+        "kind": "solid",
+        "shape": "cone",
+        "r": 2,
+        "h": 4,
+        "dims": {
+          "h": "{{h}} см"
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -391,7 +410,15 @@
       "constraints": [],
       "answer": "cbrt(3 * v / 4)",
       "tolerance": {},
-      "unit": "см"
+      "unit": "см",
+      "figure": {
+        "kind": "solid",
+        "shape": "sphere",
+        "r": 3,
+        "dims": {
+          "r": "?"
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -610,7 +637,16 @@
       "answer": "r * s / 2",
       "tolerance": {},
       "decimals": 2,
-      "unit": "см³"
+      "unit": "см³",
+      "figure": {
+        "kind": "solid",
+        "shape": "cylinder",
+        "r": 2,
+        "h": 4,
+        "dims": {
+          "r": "{{r}} см"
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -666,7 +702,31 @@
       "constraints": [],
       "answer": "r^3 * tan(x * pi / 180) / 3",
       "tolerance": {},
-      "decimals": 2
+      "decimals": 2,
+      "figure": {
+        "kind": "solid",
+        "shape": "cone",
+        "r": 2,
+        "h": 4,
+        "vertices": ["O", "S", "A", "B"],
+        "dims": {
+          "r": "{{r}}"
+        },
+        "segments": [
+          {
+            "from": "S",
+            "to": "A"
+          }
+        ],
+        "angles": [
+          {
+            "at": "A",
+            "from": "O",
+            "to": "S",
+            "s": "{{x}}°"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -702,7 +762,17 @@
       "answer": "h * r1^2 / r2^2",
       "tolerance": {},
       "decimals": 2,
-      "unit": "см"
+      "unit": "см",
+      "figure": {
+        "kind": "solid",
+        "shape": "cylinder",
+        "r": 2,
+        "h": 4,
+        "dims": {
+          "r": "{{r1}} см",
+          "h": "{{h}} см"
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -808,7 +878,17 @@
       "constraints": [],
       "answer": "r^2 * h / 3",
       "variables": ["r", "h"],
-      "range": [1, 10]
+      "range": [1, 10],
+      "figure": {
+        "kind": "solid",
+        "shape": "cone",
+        "r": 2,
+        "h": 4,
+        "dims": {
+          "r": "r",
+          "h": "h"
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -855,7 +935,15 @@
       "constraints": [],
       "answer": "h^2 * (r - h / 3)",
       "tolerance": {},
-      "decimals": 2
+      "decimals": 2,
+      "figure": {
+        "kind": "solid",
+        "shape": "sphere",
+        "r": 3,
+        "dims": {
+          "r": "{{r}}"
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -1062,7 +1150,15 @@
       "constraints": [],
       "answer": "(r - d)^2 * (r - (r - d) / 3)",
       "tolerance": {},
-      "decimals": 2
+      "decimals": 2,
+      "figure": {
+        "kind": "solid",
+        "shape": "sphere",
+        "r": 3,
+        "dims": {
+          "r": "{{r}}"
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -1185,7 +1281,15 @@
       "constraints": [],
       "answer": "h^2 * (r - h / 3)",
       "variables": ["h", "r"],
-      "range": [1, 10]
+      "range": [1, 10],
+      "figure": {
+        "kind": "solid",
+        "shape": "sphere",
+        "r": 3,
+        "dims": {
+          "r": "r"
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -1240,7 +1344,26 @@
       "constraints": [],
       "answer": "(l * sin(x * pi / 360))^2 * l * cos(x * pi / 360) / 3",
       "tolerance": {},
-      "decimals": 2
+      "decimals": 2,
+      "figure": {
+        "kind": "solid",
+        "shape": "cone",
+        "r": 2,
+        "h": 4,
+        "vertices": ["O", "S", "A", "B"],
+        "section": ["A", "B", "S"],
+        "dims": {
+          "l": "{{l}}"
+        },
+        "angles": [
+          {
+            "at": "S",
+            "from": "A",
+            "to": "B",
+            "s": "{{x}}°"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -1325,7 +1448,39 @@
       "constraints": [],
       "answer": "(r1 - r2) * tan(x * pi / 180) * (r1^2 + r1 * r2 + r2^2) / 3",
       "tolerance": {},
-      "decimals": 2
+      "decimals": 2,
+      "figure": {
+        "kind": "solid",
+        "shape": "truncated_cone",
+        "r": 3,
+        "r2": 1.5,
+        "h": 3,
+        "vertices": ["O", "O₁", "A", "B", "A₁", "B₁"],
+        "segments": [
+          {
+            "from": "O",
+            "to": "B",
+            "label": "{{r1}}"
+          },
+          {
+            "from": "O₁",
+            "to": "B₁",
+            "label": "{{r2}}"
+          },
+          {
+            "from": "B",
+            "to": "B₁"
+          }
+        ],
+        "angles": [
+          {
+            "at": "B",
+            "from": "O",
+            "to": "B₁",
+            "s": "{{x}}°"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -1583,7 +1738,17 @@
       "constraints": [],
       "answer": "cbrt(r^2 * h / 4)",
       "tolerance": {},
-      "decimals": 2
+      "decimals": 2,
+      "figure": {
+        "kind": "solid",
+        "shape": "cone",
+        "r": 2,
+        "h": 4,
+        "dims": {
+          "r": "{{r}}",
+          "h": "{{h}}"
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -1602,7 +1767,32 @@
       "constraints": [],
       "answer": "h * (a^2 + a * b + b^2) / 3",
       "variables": ["h", "a", "b"],
-      "range": [1, 10]
+      "range": [1, 10],
+      "figure": {
+        "kind": "solid",
+        "shape": "truncated_cone",
+        "r": 3,
+        "r2": 1.5,
+        "h": 3,
+        "vertices": ["O", "O₁", "A", "B", "A₁", "B₁"],
+        "segments": [
+          {
+            "from": "O",
+            "to": "B",
+            "label": "a"
+          },
+          {
+            "from": "O₁",
+            "to": "B₁",
+            "label": "b"
+          },
+          {
+            "from": "O",
+            "to": "O₁",
+            "label": "h"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {

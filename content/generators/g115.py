@@ -93,6 +93,20 @@ T += [
  formula(H, 'Запишите расстояние от точки $(x; y; z)$ до плоскости $2x - y + 2z = 0$.', 'abs(2 * x - y + 2 * z) / 3', ['x', 'y', 'z'], '$\\sqrt{4 + 1 + 4} = 3$.'),
 ]
 
+# R3-stereo: only the given points on the axes (no scale); the point that is asked for is not drawn
+PA, PB = ('A', 'x1', 'y1', 'z1', True), ('B', 'x2', 'y2', 'z2', True)
+figs(T, {
+ 2: axes(PA, PB, segs=[('A', 'B')]),
+ 3: axes(PA, PB, segs=[('A', 'B')]),
+ 19: axes(PA, PB),
+ 20: axes(('A', 'x', 'y', 'z', True), ('M', 'm1', 'm2', 'm3', True)),
+ 22: axes(PA, PB, ('C', 0, 1, 7, False), segs=[('A', 'B'), ('B', 'C')]),
+ 34: axes(PA, PB, segs=[('A', 'B')]),
+ 44: axes(PA, PB, segs=[('A', 'B')]),
+ 47: cube(('B₁', 'D')),
+ 48: axes(PA, PB, ('C', 0, 1, 7, False), segs=[('A', 'B'), ('B', 'C')]),
+ 51: axes(PA, PB),
+})
 topic = {"slug": "space-coordinates", "subject": "geometry", "locale": "ru",
  "title": "Координаты и векторы в пространстве",
  "summary": "Прямоугольная система координат в пространстве, расстояние между точками, середина отрезка, координаты вектора, скалярное произведение, угол между векторами, уравнение плоскости.",
