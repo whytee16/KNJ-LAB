@@ -105,4 +105,18 @@ topic = {"slug": "connected-incline-10", "subject": "physics", "locale": "ru",
  "objectives": ["раскладывать силы на оси вдоль и поперёк наклонной плоскости", "составлять систему уравнений для связанных тел", "находить ускорение и силу натяжения нити"],
  "theory": "## Наклонная плоскость\n\nОсь $x$ — вдоль плоскости, ось $y$ — перпендикулярно:\n\n- $N = mg\\cos\\alpha$ (если других сил поперёк нет);\n- без трения $a = g\\sin\\alpha$;\n- скольжение вниз $a = g(\\sin\\alpha - \\mu\\cos\\alpha)$, движение вверх по инерции $a = g(\\sin\\alpha + \\mu\\cos\\alpha)$;\n- брусок покоится, если $\\mu \\ge \\operatorname{tg}\\alpha$.\n\n## Связанные тела\n\nДля каждого тела — свой рисунок сил и своё уравнение второго закона. Невесомая нерастяжимая нить: ускорения равны по модулю, натяжение одинаково по всей нити.\n\n**Машина Атвуда:** $a = g\\dfrac{m_2 - m_1}{m_1 + m_2}$, $T = \\dfrac{2m_1m_2g}{m_1 + m_2}$.\n\n**Брусок на столе и висящий груз:** $a = \\dfrac{(m_2 - \\mu m_1)g}{m_1 + m_2}$.",
  "mistakes": ["направляют силу трения не против движения", "считают $N = mg$ на наклонной плоскости", "берут натяжение нити равным силе тяжести висящего груза", "записывают одно уравнение для системы и ищут из него натяжение"]}
+
+# «Проверить в лаборатории» Ф-08 «Блоки» (ADR-0017): only the given numbers go to the lab
+ATW, TAB, INC = {'scheme': 'atwood'}, {'scheme': 'table'}, {'scheme': 'incline'}
+labs(T, {
+ 11: lab('pulleys', 'a', options=ATW, m1='m1', m2='m2'),
+ 16: lab('pulleys', 'T', options=ATW, m1='m1', m2='m2'),
+ 17: lab('pulleys', 'a', options=TAB, m1='m1', m2='m2'),
+ 18: lab('pulleys', 'T', options=TAB, m1='m1', m2='m2'),
+ 31: lab('pulleys', 'a', options=TAB, m1='m1', m2='m2', mu='mu'),
+ 34: lab('pulleys', 'a', options=INC, m1='m1', m2='m2', angle=30),
+ 41: lab('pulleys', 'a', options=ATW, m1='m + dm', m2='m'),
+ 46: lab('pulleys', 'a', options=INC, m1='m1', m2='m2', mu='mu', angle=30),
+})
+
 write('physics', 'connected-incline-10', T, topic=topic)

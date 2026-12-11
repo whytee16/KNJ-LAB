@@ -9,6 +9,7 @@ import type { KitViewProps } from './kit-frame';
 const VIEWS: Record<string, ComponentType<KitViewProps<any>>> = {
   'average-speed': dynamic(() => import('./average-speed-lab')),
   geometry: dynamic(() => import('./geometry/geometry-lab')),
+  pulleys: dynamic(() => import('./pulleys-lab')),
 };
 
 export const hasKitView = (code: string) => Object.hasOwn(VIEWS, code);

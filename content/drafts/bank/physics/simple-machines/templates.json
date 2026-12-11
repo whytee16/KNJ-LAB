@@ -132,7 +132,17 @@
       "constraints": [],
       "answer": "p / 2",
       "tolerance": {},
-      "unit": "Н"
+      "unit": "Н",
+      "lab": {
+        "code": "pulleys",
+        "values": {
+          "m1": "p / 10"
+        },
+        "ask": "Feq",
+        "options": {
+          "scheme": "movable"
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -494,7 +504,17 @@
       "constraints": [],
       "answer": "m * 10 / 2",
       "tolerance": {},
-      "unit": "Н"
+      "unit": "Н",
+      "lab": {
+        "code": "pulleys",
+        "values": {
+          "m1": "m"
+        },
+        "ask": "Feq",
+        "options": {
+          "scheme": "movable"
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -519,7 +539,17 @@
       "constraints": [],
       "answer": "2 * h",
       "tolerance": {},
-      "unit": "м"
+      "unit": "м",
+      "lab": {
+        "code": "pulleys",
+        "values": {
+          "lift": "h"
+        },
+        "ask": "handPath",
+        "options": {
+          "scheme": "movable"
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -1516,7 +1546,18 @@
       "answer": "m * 10 / k",
       "tolerance": {},
       "decimals": 0,
-      "unit": "Н"
+      "unit": "Н",
+      "lab": {
+        "code": "pulleys",
+        "values": {
+          "m1": "m",
+          "n": "k"
+        },
+        "ask": "Feq",
+        "options": {
+          "scheme": "polyspast"
+        }
+      }
     },
     "texts": {
       "ru": {
