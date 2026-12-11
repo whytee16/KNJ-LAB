@@ -96,6 +96,35 @@ T += [
  formula(H, 'Запишите расстояние от вершины $A$ куба с ребром $a$ до плоскости $A_1BD$.', 'a / sqrt(3)', ['a'], 'Треть диагонали куба.'),
 ]
 
+# R3-stereo: the body with the given lengths; the asked distance is not drawn
+EL = lambda *e: [{"from": a, "to": b, "s": s} for a, b, s in e]
+CA = lambda s='{{a}} см': EL(('A', 'A₁', s))
+CUB = lambda segs=(), section=None, e=None: sol('cube', a=4, segments=seg(segs), section=section, edges=e or CA())
+BOX = lambda segs=(), section=None: sol('cuboid', a=5, b=3.5, h=3, segments=seg(segs), section=section,
+                                        edges=EL(('A', 'B', '{{a}}'), ('A', 'D', '{{b}}'), ('A', 'A₁', '{{c}}')))
+def RP(n, segs=(), pts=None, e=None, an=None):
+    return sol('pyramid', n=n, a=4, h=4 if n == 4 else 3.5, turn=-25 if n == 3 else None, segments=seg(segs), points=pts, edges=e, angles=an)
+O3, O4 = CEN('O', 'A', 'B', 'C'), CEN('O', 'A', 'B', 'C', 'D')
+figs(T, {
+ 2: CUB(),
+ 20: BOX([('B', 'D')]),
+ 21: BOX(),
+ 28: RP(4, [('S', 'O')], [O4], EL(('A', 'B', 'a'), ('S', 'O', 'h'))),
+ 31: CUB([('A₁', 'B'), ('A₁', 'D'), ('B', 'D'), ('C', 'B₁'), ('C', 'D₁'), ('B₁', 'D₁')]),
+ 32: CUB(section=['A₁', 'B', 'D']),
+ 33: RP(4, [('S', 'O')], [O4], EL(('A', 'B', '{{a}}'), ('S', 'O', '{{h}}'))),
+ 35: RP(3, [('S', 'O')], [O3], EL(('A', 'B', '{{a}}'), ('S', 'O', '{{h}}'))),
+ 36: sol('prism', n=6, a=2.5, h=4, segments=seg([('A', 'C')]), edges=EL(('A', 'B', '{{a}} см'))),
+ 37: sol('prism', n=3, a=3, b=4, h=4, edges=EL(('C', 'A', '{{a}}'), ('C', 'B', '{{b}}'))),
+ 47: CUB([('B', 'D₁'), ('A', 'C')]),
+ 48: RP(4, [('S', 'O')], [O4], EL(('A', 'B', '{{a}}'), ('S', 'O', '{{h}}'))),
+ 49: tetra(points=[MID('M', 'D', 'A')]) | {"edges": EL(('A', 'B', '{{a}} см'))},
+ 50: BOX(section=['A₁', 'B', 'D']),
+ 51: sol('prism', n=6, a=2.5, h=4, edges=EL(('A', 'B', '{{a}}'), ('A', 'A₁', '{{h}}'))),
+ 52: sol('prism', n=3, a=4, h=4, segments=seg([('B', 'C₁')]), edges=EL(('A', 'B', '{{a}} см'))),
+ 58: RP(4, [('S', 'O'), ('S', 'K'), ('O', 'K')], [O4, MID('K', 'B', 'C')], EL(('A', 'B', '{{a}} см'),), [{"at": 'K', "from": 'O', "to": 'S', "s": '{{x}}°'}]),
+ 59: CUB(section=['A₁', 'B', 'D'], e=CA('a')),
+})
 topic = {"slug": "distances-space", "subject": "geometry", "locale": "ru",
  "title": "Расстояния в пространстве",
  "summary": "Расстояние от точки до прямой и до плоскости, между параллельными плоскостями, между прямой и параллельной ей плоскостью, между скрещивающимися прямыми; метод объёмов.",

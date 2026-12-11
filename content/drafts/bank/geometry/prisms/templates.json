@@ -387,7 +387,19 @@
       "constraints": [],
       "answer": "6 * a^2",
       "tolerance": {},
-      "unit": "см²"
+      "unit": "см²",
+      "figure": {
+        "kind": "solid",
+        "shape": "cube",
+        "a": 4,
+        "edges": [
+          {
+            "from": "A",
+            "to": "B",
+            "s": "{{a}} см"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -546,7 +558,28 @@
       "answer": "3 * a * h + a^2 * sqrt(3) / 2",
       "tolerance": {},
       "decimals": 2,
-      "unit": "см²"
+      "unit": "см²",
+      "figure": {
+        "kind": "solid",
+        "shape": "prism",
+        "n": 3,
+        "a": 4,
+        "h": 5,
+        "turn": -40,
+        "segments": [],
+        "edges": [
+          {
+            "from": "A",
+            "to": "B",
+            "s": "{{a}} см"
+          },
+          {
+            "from": "A",
+            "to": "A₁",
+            "s": "{{h}} см"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -581,7 +614,32 @@
       "constraints": [],
       "answer": "2 * (a * b + b * c + a * c)",
       "tolerance": {},
-      "unit": "см²"
+      "unit": "см²",
+      "figure": {
+        "kind": "solid",
+        "shape": "cuboid",
+        "a": 5,
+        "b": 3.5,
+        "h": 3,
+        "segments": [],
+        "edges": [
+          {
+            "from": "A",
+            "to": "B",
+            "s": "{{a}} см"
+          },
+          {
+            "from": "A",
+            "to": "D",
+            "s": "{{b}} см"
+          },
+          {
+            "from": "A",
+            "to": "A₁",
+            "s": "{{c}} см"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -607,7 +665,30 @@
       "answer": "d / sqrt(3)",
       "tolerance": {},
       "decimals": 2,
-      "unit": "см"
+      "unit": "см",
+      "figure": {
+        "kind": "solid",
+        "shape": "cube",
+        "a": 4,
+        "segments": [
+          {
+            "from": "A",
+            "to": "C₁"
+          }
+        ],
+        "edges": [
+          {
+            "from": "A",
+            "to": "C₁",
+            "s": "{{d}} см"
+          },
+          {
+            "from": "A",
+            "to": "B",
+            "s": "?"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -752,7 +833,37 @@
       "answer": "sqrt(d^2 - 2 * a^2)",
       "tolerance": {},
       "decimals": 2,
-      "unit": "см"
+      "unit": "см",
+      "figure": {
+        "kind": "solid",
+        "shape": "cuboid",
+        "a": 3.5,
+        "b": 3.5,
+        "h": 5,
+        "segments": [
+          {
+            "from": "A",
+            "to": "C₁"
+          }
+        ],
+        "edges": [
+          {
+            "from": "A",
+            "to": "C₁",
+            "s": "{{d}} см"
+          },
+          {
+            "from": "A",
+            "to": "B",
+            "s": "{{a}} см"
+          },
+          {
+            "from": "A",
+            "to": "A₁",
+            "s": "?"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -936,7 +1047,39 @@
       "answer": "2 * sqrt(2) * d^2 * sin(x * pi / 180) * cos(x * pi / 180)",
       "tolerance": {},
       "decimals": 2,
-      "unit": "см²"
+      "unit": "см²",
+      "figure": {
+        "kind": "solid",
+        "shape": "prism",
+        "n": 4,
+        "a": 3.5,
+        "h": 5,
+        "segments": [
+          {
+            "from": "A",
+            "to": "C₁"
+          },
+          {
+            "from": "A",
+            "to": "C"
+          }
+        ],
+        "edges": [
+          {
+            "from": "A",
+            "to": "C₁",
+            "s": "{{d}} см"
+          }
+        ],
+        "angles": [
+          {
+            "at": "A",
+            "from": "C",
+            "to": "C₁",
+            "s": "{{x}}°"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -1124,7 +1267,49 @@
       "answer": "sqrt(a^2 + b^2) * tan(x * pi / 180)",
       "tolerance": {},
       "decimals": 2,
-      "unit": "см"
+      "unit": "см",
+      "figure": {
+        "kind": "solid",
+        "shape": "cuboid",
+        "a": 5,
+        "b": 3.5,
+        "h": 3.5,
+        "segments": [
+          {
+            "from": "A",
+            "to": "C₁"
+          },
+          {
+            "from": "A",
+            "to": "C"
+          }
+        ],
+        "edges": [
+          {
+            "from": "A",
+            "to": "B",
+            "s": "{{a}} см"
+          },
+          {
+            "from": "B",
+            "to": "C",
+            "s": "{{b}} см"
+          },
+          {
+            "from": "A",
+            "to": "A₁",
+            "s": "?"
+          }
+        ],
+        "angles": [
+          {
+            "at": "A",
+            "from": "C",
+            "to": "C₁",
+            "s": "{{x}}°"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -1282,7 +1467,38 @@
       "constraints": [],
       "answer": "sqrt(4 * a^2 + h^2)",
       "variables": ["a", "h"],
-      "range": [1, 10]
+      "range": [1, 10],
+      "figure": {
+        "kind": "solid",
+        "shape": "prism",
+        "n": 6,
+        "a": 3,
+        "h": 5,
+        "turn": 30,
+        "segments": [
+          {
+            "from": "A",
+            "to": "D₁"
+          }
+        ],
+        "edges": [
+          {
+            "from": "A",
+            "to": "B",
+            "s": "a"
+          },
+          {
+            "from": "A",
+            "to": "A₁",
+            "s": "h"
+          },
+          {
+            "from": "A",
+            "to": "D₁",
+            "s": "?"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -1433,7 +1649,46 @@
       "answer": "3 * sqrt(3) * a^2 / 4",
       "tolerance": {},
       "decimals": 2,
-      "unit": "см²"
+      "unit": "см²",
+      "figure": {
+        "kind": "solid",
+        "shape": "cube",
+        "a": 4,
+        "points": [
+          {
+            "name": "K",
+            "on": ["A", "B"]
+          },
+          {
+            "name": "L",
+            "on": ["B", "C"]
+          },
+          {
+            "name": "M",
+            "on": ["C", "C₁"]
+          },
+          {
+            "name": "N",
+            "on": ["C₁", "D₁"]
+          },
+          {
+            "name": "P",
+            "on": ["D₁", "A₁"]
+          },
+          {
+            "name": "Q",
+            "on": ["A₁", "A"]
+          }
+        ],
+        "section": ["K", "L", "M", "N", "P", "Q"],
+        "edges": [
+          {
+            "from": "B",
+            "to": "B₁",
+            "s": "{{a}} см"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -1495,7 +1750,33 @@
       "answer": "asin(a * sqrt(3) / 2 / sqrt(a^2 + h^2)) * 180 / pi",
       "tolerance": {},
       "decimals": 1,
-      "unit": "°"
+      "unit": "°",
+      "figure": {
+        "kind": "solid",
+        "shape": "prism",
+        "n": 3,
+        "a": 4,
+        "h": 5,
+        "turn": -40,
+        "segments": [
+          {
+            "from": "A",
+            "to": "B₁"
+          }
+        ],
+        "edges": [
+          {
+            "from": "A",
+            "to": "B",
+            "s": "{{a}}"
+          },
+          {
+            "from": "A",
+            "to": "A₁",
+            "s": "{{h}}"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -1709,7 +1990,28 @@
       "constraints": [],
       "answer": "3 * a * h + sqrt(3) / 2 * a^2",
       "variables": ["a", "h"],
-      "range": [1, 10]
+      "range": [1, 10],
+      "figure": {
+        "kind": "solid",
+        "shape": "prism",
+        "n": 3,
+        "a": 4,
+        "h": 5,
+        "turn": -40,
+        "segments": [],
+        "edges": [
+          {
+            "from": "A",
+            "to": "B",
+            "s": "a"
+          },
+          {
+            "from": "A",
+            "to": "A₁",
+            "s": "h"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {

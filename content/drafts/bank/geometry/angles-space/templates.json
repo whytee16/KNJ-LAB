@@ -667,7 +667,58 @@
       "constraints": [],
       "answer": "2 * h",
       "tolerance": {},
-      "unit": "см"
+      "unit": "см",
+      "figure": {
+        "kind": "solid",
+        "shape": "pyramid",
+        "n": 4,
+        "a": 4,
+        "h": 4,
+        "segments": [
+          {
+            "from": "S",
+            "to": "O"
+          },
+          {
+            "from": "S",
+            "to": "K"
+          },
+          {
+            "from": "O",
+            "to": "K"
+          }
+        ],
+        "points": [
+          {
+            "name": "O",
+            "of": ["A", "B", "C", "D"]
+          },
+          {
+            "name": "K",
+            "on": ["B", "C"]
+          }
+        ],
+        "edges": [
+          {
+            "from": "S",
+            "to": "O",
+            "s": "{{h}} см"
+          },
+          {
+            "from": "A",
+            "to": "B",
+            "s": "?"
+          }
+        ],
+        "angles": [
+          {
+            "at": "K",
+            "from": "O",
+            "to": "S",
+            "s": "45°"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -867,7 +918,14 @@
       "type": "single_choice",
       "params": [],
       "constraints": [],
-      "correct": 0
+      "correct": 0,
+      "figure": {
+        "kind": "solid",
+        "shape": "cube",
+        "a": 4,
+        "segments": [],
+        "section": ["B", "B₁", "D₁", "D"]
+      }
     },
     "texts": {
       "ru": {
@@ -970,7 +1028,51 @@
       "answer": "atan(sqrt(3) * h / a) * 180 / pi",
       "tolerance": {},
       "decimals": 1,
-      "unit": "°"
+      "unit": "°",
+      "figure": {
+        "kind": "solid",
+        "shape": "pyramid",
+        "n": 3,
+        "a": 4,
+        "h": 3.5,
+        "turn": -25,
+        "segments": [
+          {
+            "from": "S",
+            "to": "O"
+          },
+          {
+            "from": "A",
+            "to": "O"
+          }
+        ],
+        "points": [
+          {
+            "name": "O",
+            "of": ["A", "B", "C"]
+          }
+        ],
+        "edges": [
+          {
+            "from": "S",
+            "to": "O",
+            "s": "{{h}}"
+          },
+          {
+            "from": "A",
+            "to": "B",
+            "s": "{{a}}"
+          }
+        ],
+        "angles": [
+          {
+            "at": "A",
+            "from": "O",
+            "to": "S",
+            "s": "?"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -990,7 +1092,40 @@
       "answer": "acos(1 / sqrt(3)) * 180 / pi",
       "tolerance": {},
       "decimals": 1,
-      "unit": "°"
+      "unit": "°",
+      "figure": {
+        "kind": "solid",
+        "shape": "pyramid",
+        "n": 3,
+        "a": 4,
+        "h": 3.27,
+        "turn": -25,
+        "segments": [
+          {
+            "from": "S",
+            "to": "O"
+          },
+          {
+            "from": "A",
+            "to": "O"
+          }
+        ],
+        "points": [
+          {
+            "name": "O",
+            "of": ["A", "B", "C"]
+          }
+        ],
+        "edges": [],
+        "angles": [
+          {
+            "at": "A",
+            "from": "O",
+            "to": "S",
+            "s": "?"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -1010,7 +1145,40 @@
       "answer": "acos(1 / 3) * 180 / pi",
       "tolerance": {},
       "decimals": 1,
-      "unit": "°"
+      "unit": "°",
+      "figure": {
+        "kind": "solid",
+        "shape": "pyramid",
+        "n": 3,
+        "a": 4,
+        "h": 3.27,
+        "turn": -25,
+        "segments": [
+          {
+            "from": "S",
+            "to": "K"
+          },
+          {
+            "from": "A",
+            "to": "K"
+          }
+        ],
+        "points": [
+          {
+            "name": "K",
+            "on": ["B", "C"]
+          }
+        ],
+        "edges": [],
+        "angles": [
+          {
+            "at": "K",
+            "from": "A",
+            "to": "S",
+            "s": "?"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -1308,7 +1476,58 @@
       "constraints": [],
       "answer": "2 * h / a",
       "variables": ["h", "a"],
-      "range": [1, 10]
+      "range": [1, 10],
+      "figure": {
+        "kind": "solid",
+        "shape": "pyramid",
+        "n": 4,
+        "a": 4,
+        "h": 4,
+        "segments": [
+          {
+            "from": "S",
+            "to": "O"
+          },
+          {
+            "from": "S",
+            "to": "K"
+          },
+          {
+            "from": "O",
+            "to": "K"
+          }
+        ],
+        "points": [
+          {
+            "name": "O",
+            "of": ["A", "B", "C", "D"]
+          },
+          {
+            "name": "K",
+            "on": ["B", "C"]
+          }
+        ],
+        "edges": [
+          {
+            "from": "S",
+            "to": "O",
+            "s": "h"
+          },
+          {
+            "from": "A",
+            "to": "B",
+            "s": "a"
+          }
+        ],
+        "angles": [
+          {
+            "at": "K",
+            "from": "O",
+            "to": "S",
+            "s": "?"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -1344,7 +1563,45 @@
       "answer": "asin(b / sqrt(a^2 + b^2 + c^2)) * 180 / pi",
       "tolerance": {},
       "decimals": 1,
-      "unit": "°"
+      "unit": "°",
+      "figure": {
+        "kind": "solid",
+        "shape": "cuboid",
+        "a": 5,
+        "b": 3,
+        "h": 4,
+        "segments": [
+          {
+            "from": "A",
+            "to": "C₁"
+          },
+          {
+            "from": "B₁",
+            "to": "C₁"
+          },
+          {
+            "from": "A",
+            "to": "B₁"
+          }
+        ],
+        "edges": [
+          {
+            "from": "A",
+            "to": "B",
+            "s": "{{a}}"
+          },
+          {
+            "from": "B",
+            "to": "C",
+            "s": "{{b}}"
+          },
+          {
+            "from": "A",
+            "to": "A₁",
+            "s": "{{c}}"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -1395,7 +1652,56 @@
       "answer": "acos(1 / 3) * 180 / pi",
       "tolerance": {},
       "decimals": 1,
-      "unit": "°"
+      "unit": "°",
+      "figure": {
+        "kind": "solid",
+        "shape": "cube",
+        "a": 4,
+        "segments": [
+          {
+            "from": "A₁",
+            "to": "B"
+          },
+          {
+            "from": "A₁",
+            "to": "D"
+          },
+          {
+            "from": "C₁",
+            "to": "B"
+          },
+          {
+            "from": "C₁",
+            "to": "D"
+          },
+          {
+            "from": "B",
+            "to": "D"
+          },
+          {
+            "from": "A₁",
+            "to": "O"
+          },
+          {
+            "from": "C₁",
+            "to": "O"
+          }
+        ],
+        "points": [
+          {
+            "name": "O",
+            "on": ["B", "D"]
+          }
+        ],
+        "angles": [
+          {
+            "at": "O",
+            "from": "A₁",
+            "to": "C₁",
+            "s": "?"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -1425,7 +1731,59 @@
       "constraints": [],
       "answer": "a / (2 * sqrt(3)) * tan(x * pi / 180)",
       "tolerance": {},
-      "decimals": 2
+      "decimals": 2,
+      "figure": {
+        "kind": "solid",
+        "shape": "pyramid",
+        "n": 3,
+        "a": 4,
+        "h": 3.5,
+        "turn": -25,
+        "segments": [
+          {
+            "from": "S",
+            "to": "O"
+          },
+          {
+            "from": "S",
+            "to": "K"
+          },
+          {
+            "from": "O",
+            "to": "K"
+          }
+        ],
+        "points": [
+          {
+            "name": "O",
+            "of": ["A", "B", "C"]
+          },
+          {
+            "name": "K",
+            "on": ["B", "C"]
+          }
+        ],
+        "edges": [
+          {
+            "from": "A",
+            "to": "B",
+            "s": "{{a}}"
+          },
+          {
+            "from": "S",
+            "to": "O",
+            "s": "?"
+          }
+        ],
+        "angles": [
+          {
+            "at": "K",
+            "from": "O",
+            "to": "S",
+            "s": "{{x}}°"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -1544,7 +1902,39 @@
       "constraints": [],
       "answer": "45",
       "tolerance": {},
-      "unit": "°"
+      "unit": "°",
+      "figure": {
+        "kind": "solid",
+        "shape": "pyramid",
+        "n": 4,
+        "a": 4,
+        "h": 2.83,
+        "segments": [
+          {
+            "from": "S",
+            "to": "O"
+          },
+          {
+            "from": "A",
+            "to": "O"
+          }
+        ],
+        "points": [
+          {
+            "name": "O",
+            "of": ["A", "B", "C", "D"]
+          }
+        ],
+        "edges": [],
+        "angles": [
+          {
+            "at": "A",
+            "from": "O",
+            "to": "S",
+            "s": "?"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {
@@ -1684,7 +2074,53 @@
       "answer": "a^2 / cos(x * pi / 180)",
       "tolerance": {},
       "decimals": 2,
-      "unit": "см²"
+      "unit": "см²",
+      "figure": {
+        "kind": "solid",
+        "shape": "pyramid",
+        "n": 4,
+        "a": 4,
+        "h": 4,
+        "segments": [
+          {
+            "from": "S",
+            "to": "O"
+          },
+          {
+            "from": "S",
+            "to": "K"
+          },
+          {
+            "from": "O",
+            "to": "K"
+          }
+        ],
+        "points": [
+          {
+            "name": "O",
+            "of": ["A", "B", "C", "D"]
+          },
+          {
+            "name": "K",
+            "on": ["B", "C"]
+          }
+        ],
+        "edges": [
+          {
+            "from": "A",
+            "to": "B",
+            "s": "{{a}} см"
+          }
+        ],
+        "angles": [
+          {
+            "at": "K",
+            "from": "O",
+            "to": "S",
+            "s": "{{x}}°"
+          }
+        ]
+      }
     },
     "texts": {
       "ru": {

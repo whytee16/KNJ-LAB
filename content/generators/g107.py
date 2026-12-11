@@ -98,6 +98,37 @@ T += [
  formula(H, 'Запишите апофему правильной четырёхугольной усечённой пирамиды со сторонами оснований $a$, $b$ и высотой $h$.', 'sqrt(h^2 + (a - b)^2 / 4)', ['h', 'a', 'b'], 'Проекция апофемы $\\dfrac{a - b}{2}$.'),
 ]
 
+# R3-stereo: the given lengths and angles on the body; the asked one is «?»
+EL = lambda *e: [{"from": a, "to": b, "s": s} for a, b, s in e]
+AN = lambda at, a, b, s: [{"at": at, "from": a, "to": b, "s": s}]
+def RP(n, segs=(), pts=None, e=(), an=None, h=None):
+    return sol('pyramid', n=n, a=4 if n != 6 else 3, h=h or (4 if n == 4 else 3.5), turn=TURN.get(n),
+               segments=seg(list(segs)) if segs else None, points=pts, edges=EL(*e), angles=an)
+O3, O4, O6 = CEN('O', 'A', 'B', 'C'), CEN('O', 'A', 'B', 'C', 'D'), CEN('O', 'A', 'B', 'C', 'D', 'E', 'F')
+M3, MAB = MID('M', 'B', 'C'), MID('M', 'A', 'B')
+FR = lambda segs=(), pts=None, e=(), section=None: sol('frustum', n=4, a=4, top=2, h=3, segments=seg(list(segs)) if segs else None,
+                                                      points=pts, edges=EL(*e), section=section)
+MM1 = [MID('M', 'B', 'C'), MID('M₁', 'B₁', 'C₁')]
+figs(T, {
+ 12: RP(4, [('S', 'M')], OM4, (('S', 'M', '{{k}} см'), ('A', 'B', '{{a}} см'))),
+ 16: RP(4, [('S', 'M')], OM4, (('S', 'A', '{{l}} см'), ('A', 'B', '{{a}} см'), ('S', 'M', '?'))),
+ 18: RP(3, [('S', 'O')], [O3], (('S', 'O', '{{h}}'), ('A', 'B', '{{a}}'), ('S', 'A', '?'))),
+ 20: RP(6, [('S', 'O'), ('S', 'M')], [O6, M3], (('S', 'O', '{{h}}'), ('A', 'B', '{{a}}'), ('S', 'M', '?'))),
+ 21: RP(4, [('S', 'O')], OM4[:1], (('S', 'O', '{{h}} см'), ('A', 'B', '{{a}} см'))),
+ 23: FR(e=(('A', 'B', '{{a}}'), ('A₁', 'B₁', '{{b}}'), ('A', 'A₁', '?'))),
+ 30: RP(4, [('S', 'O'), ('A', 'O')], OM4[:1], (('S', 'A', '{{l}} см'), ('A', 'B', '?')), AN('A', 'O', 'S', '{{x}}°')),
+ 31: RP(3, (), None, (('S', 'A', '{{l}} см'), ('A', 'B', '{{a}} см'))),
+ 32: RP(3, (), None, (('A', 'B', '{{a}} см'),), h=3.27),
+ 33: RP(6, [('S', 'O')], [O6], (('S', 'O', '{{h}}'), ('A', 'B', '{{a}}'))),
+ 34: FR(e=(('A', 'B', '{{a}}'), ('A₁', 'B₁', '{{b}}'))),
+ 35: FR(e=(('A', 'B', '{{a}}'), ('A₁', 'B₁', '{{b}}'))),
+ 43: FR([('M', 'M₁')], MM1, (('A', 'B', 'a'), ('A₁', 'B₁', 'b'), ('M', 'M₁', 'k'))),
+ 44: RP(3, [('S', 'O'), ('A', 'O')], [O3], (('S', 'A', '{{l}} см'), ('A', 'B', '?')), AN('A', 'O', 'S', '{{x}}°')),
+ 49: RP(4, (), None, (('A', 'B', '{{a}} см'),), h=2.83),
+ 50: FR(pts=[MID(x, v, v + '₁') for x, v in zip('KLMN', 'ABCD')], e=(('A', 'B', '{{a}}'), ('A₁', 'B₁', '{{b}}')), section=list('KLMN')),
+ 52: RP(3, [('S', 'O'), ('S', 'M'), ('O', 'M')], [O3, M3], (('S', 'M', '{{k}}'), ('A', 'B', '?')), AN('M', 'O', 'S', '{{x}}°')),
+ 59: FR([('M', 'M₁')], MM1, (('A', 'B', 'a'), ('A₁', 'B₁', 'b'), ('M', 'M₁', '?'))),
+})
 topic = {"slug": "pyramids", "subject": "geometry", "locale": "ru",
  "title": "Пирамида: правильная и усечённая",
  "summary": "Пирамида, правильная пирамида, апофема; площадь боковой и полной поверхности; положение вершины при равных рёбрах и равных углах наклона граней; усечённая пирамида.",

@@ -95,6 +95,25 @@ T += [
  formula(H, 'Запишите площадь полной поверхности правильной треугольной призмы со стороной основания $a$ и высотой $h$.', '3 * a * h + sqrt(3) / 2 * a^2', ['a', 'h'], '$3ah + 2 \\cdot \\dfrac{a^2\\sqrt3}{4}$.'),
 ]
 
+# R3-stereo: the given lengths on the body; the asked one is «?» or not labelled
+MP = lambda n, a, b: {"name": n, "on": [a, b]}
+BOX = lambda a, b, h, segs=(), e=(), an=None: sol('cuboid', a=a, b=b, h=h, segments=seg(segs), edges=LAB(*e), angles=an)
+figs(T, {
+ 13: sol('cube', a=4, edges=LAB(('A', 'B', '{{a}} см'))),
+ 17: prism(3, edges=LAB(('A', 'B', '{{a}} см'), ('A', 'A₁', '{{h}} см'))),
+ 18: BOX(5, 3.5, 3, e=(('A', 'B', '{{a}} см'), ('A', 'D', '{{b}} см'), ('A', 'A₁', '{{c}} см'))),
+ 19: sol('cube', a=4, segments=seg([('A', 'C₁')]), edges=LAB(('A', 'C₁', '{{d}} см'), ('A', 'B', '?'))),
+ 23: BOX(3.5, 3.5, 5, [('A', 'C₁')], (('A', 'C₁', '{{d}} см'), ('A', 'B', '{{a}} см'), ('A', 'A₁', '?'))),
+ 31: sol('prism', n=4, a=3.5, h=5, segments=seg([('A', 'C₁'), ('A', 'C')]), edges=LAB(('A', 'C₁', '{{d}} см')),
+        angles=[{"at": 'A', "from": 'C', "to": 'C₁', "s": '{{x}}°'}]),
+ 36: BOX(5, 3.5, 3.5, [('A', 'C₁'), ('A', 'C')], (('A', 'B', '{{a}} см'), ('B', 'C', '{{b}} см'), ('A', 'A₁', '?')),
+        [{"at": 'A', "from": 'C', "to": 'C₁', "s": '{{x}}°'}]),
+ 43: prism(6, segs=[('A', 'D₁')], edges=LAB(('A', 'B', 'a'), ('A', 'A₁', 'h'), ('A', 'D₁', '?'))),
+ 48: sol('cube', a=4, points=[MP('K', 'A', 'B'), MP('L', 'B', 'C'), MP('M', 'C', 'C₁'), MP('N', 'C₁', 'D₁'), MP('P', 'D₁', 'A₁'), MP('Q', 'A₁', 'A')],
+        section=['K', 'L', 'M', 'N', 'P', 'Q'], edges=LAB(('B', 'B₁', '{{a}} см'))),
+ 50: prism(3, segs=[('A', 'B₁')], edges=LAB(('A', 'B', '{{a}}'), ('A', 'A₁', '{{h}}'))),
+ 59: prism(3, edges=LAB(('A', 'B', 'a'), ('A', 'A₁', 'h'))),
+})
 topic = {"slug": "prisms", "subject": "geometry", "locale": "ru",
  "title": "Призма и параллелепипед",
  "summary": "Прямая, наклонная и правильная призма; параллелепипед и прямоугольный параллелепипед, куб; диагонали, площадь боковой и полной поверхности, простые сечения.",

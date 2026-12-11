@@ -98,7 +98,7 @@ figs(T, {
  44: cube(('A', 'C')),
  47: cube(),
  49: sol('cube', a=4, points=[MP('K', 'A', 'B'), MP('L', 'B', 'C'), MP('M', 'C', 'C₁'), MP('N', 'C₁', 'D₁'), MP('P', 'D₁', 'A₁'), MP('Q', 'A₁', 'A')],
-        section=['K', 'L', 'M', 'N', 'P', 'Q'], edges=EA('A', 'A₁')),
+        section=['K', 'L', 'M', 'N', 'P', 'Q'], edges=EA('B', 'B₁')),
  50: cube(points=[MP('M', 'A', 'A₁'), MP('N', 'C', 'C₁')]),
  55: sol('pyramid', n=3, a=4, h=3.27, turn=-25, vertices=['A', 'B', 'C', 'D'], points=[MP('K', 'A', 'C'), MP('L', 'B', 'C'), MP('M', 'B', 'D'), MP('N', 'A', 'D')],
         section=['K', 'L', 'M', 'N'], edges=EA('A', 'B')),
