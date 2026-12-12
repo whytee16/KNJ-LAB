@@ -127,27 +127,27 @@ export async function StudentDashboard({
           {h('overview')}
         </h2>
         <dl className="grid divide-ink-line sm:grid-cols-3 sm:divide-x">
-          <div className="flex items-center justify-between gap-4 p-6 md:p-7">
-            <div>
-              <dt className="text-sm text-ink-muted">{h('gradeLabel')}</dt>
-              <dd className="mt-2 text-4xl font-bold tracking-tight font-num">
+          <div className="p-6 md:p-7">
+            <dt className="text-sm text-ink-muted">{h('gradeLabel')}</dt>
+            <dd className="mt-2 flex items-center justify-between gap-4">
+              <span className="text-4xl font-bold tracking-tight font-num">
                 {student ? student.grade : '—'}
-              </dd>
-            </div>
-            {student ? (
-              <span className="rounded-full border border-ink-line px-3 py-1 text-xs text-ink-muted">
-                {student.username}
               </span>
-            ) : null}
+              {student ? (
+                <span className="rounded-full border border-ink-line px-3 py-1 text-xs text-ink-muted">
+                  {student.username}
+                </span>
+              ) : null}
+            </dd>
           </div>
           <div className="p-6 md:p-7">
             <dt className="text-sm text-ink-muted">{h('activeRuns')}</dt>
             <dd className="mt-2 text-4xl font-bold tracking-tight font-num">{activeRuns}</dd>
           </div>
-          <div className="flex items-center justify-between gap-4 p-6 md:p-7">
-            <div className="min-w-0">
-              <dt className="text-sm text-ink-muted">{h('lastTest')}</dt>
-              <dd className="mt-2">
+          <div className="p-6 md:p-7">
+            <dt className="text-sm text-ink-muted">{h('lastTest')}</dt>
+            <dd className="mt-2 flex items-center justify-between gap-4">
+              <span className="min-w-0">
                 {lastPct !== null ? (
                   <span className="text-4xl font-bold tracking-tight font-num">{lastPct}%</span>
                 ) : (
@@ -156,9 +156,9 @@ export async function StudentDashboard({
                 {last ? (
                   <span className="mt-1 block truncate text-xs text-ink-muted">{last.title}</span>
                 ) : null}
-              </dd>
-            </div>
-            <ScoreRing pct={lastPct} />
+              </span>
+              <ScoreRing pct={lastPct} />
+            </dd>
           </div>
         </dl>
       </section>
