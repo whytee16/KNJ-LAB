@@ -28,7 +28,10 @@ export function LanguageSwitcher({ persist = false }: { persist?: boolean }) {
   }
 
   return (
-    <nav aria-label={t('language')} className="flex rounded-md border border-border p-0.5">
+    <nav
+      aria-label={t('language')}
+      className="flex rounded-full border border-border/70 bg-surface p-1 shadow-card"
+    >
       {routing.locales.map((locale) => (
         <a
           key={locale}
@@ -38,9 +41,9 @@ export function LanguageSwitcher({ persist = false }: { persist?: boolean }) {
           onClick={(e) => void switchTo(e, locale)}
           aria-current={locale === active ? 'true' : undefined}
           className={cn(
-            'inline-flex min-h-9 items-center rounded-sm px-2.5 text-sm font-medium transition-colors',
+            'inline-flex min-h-9 items-center rounded-full px-3 text-sm font-medium transition-colors',
             locale === active
-              ? 'bg-text text-bg'
+              ? 'bg-ink text-ink-text'
               : 'text-text-muted hover:bg-surface-muted hover:text-text',
           )}
         >

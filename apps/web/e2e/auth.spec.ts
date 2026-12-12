@@ -112,7 +112,8 @@ test('student signs in with the username and cannot open the parent cabinet', as
   await signIn(page, child.username, child.password);
   await expect(page).toHaveURL(/\/ru\/app$/);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(`Привет, ${child.name}!`);
-  await expect(page.getByText('8 класс')).toBeVisible();
+  // The grade shows in the overview block and in the subject cards of the student home.
+  await expect(page.getByRole('link', { name: 'Алгебра Темы 8 класса' })).toBeVisible();
   await expectNoSeriousA11yIssues(page);
 
   await page.goto('/ru/parent');
