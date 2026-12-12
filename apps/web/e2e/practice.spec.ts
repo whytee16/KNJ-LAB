@@ -203,9 +203,8 @@ test('the report takes the task off the shelf until the reviewer rejects it', as
   ).toHaveCount(0);
   // A false report: rejecting it returns the unchanged task to students.
   await report.getByRole('button', { name: 'Отклонить' }).click();
-  await expect(
-    reviewerPage.getByText('Сообщение отклонено, задача снова показывается ученикам.'),
-  ).toBeVisible();
+  // Rejected reports leave the open queue (the page refreshes, so the card and its message go).
+  await expect(report).toHaveCount(0);
   await studentPage.goto(`/ru/topics/${topic.slug}`);
   await expect(
     studentPage.getByTestId('level-easy').getByRole('button', { name: 'Решать' }),
