@@ -49,6 +49,36 @@
   --font-num: 'JetBrains Mono Variable', ui-monospace, 'SFMono-Regular', monospace;
 }
 
+/*
+ * Lab studio (owner decision 12.12.2026, reference "horizontal spring"): the lab block is a dark
+ * studio inside the light site. The scope switches the tokens to the documented dark palette, so
+ * panels, charts, readouts and the 3D scene inside it are dark; the page around stays light.
+ */
+.lab-studio {
+  --bg: #0f0e0c;
+  --surface: #1a1815;
+  --surface-muted: #24211d;
+  --border: #38322b;
+  --text: #f3eee6;
+  --text-muted: #b3aa9c;
+  --accent: #ff8a3d;
+  --accent-hover: #ffa366;
+  --accent-contrast: #14120f;
+  --success: #4cc47f;
+  --danger: #ff6b5c;
+  --warning: #f0b44c;
+  --info: #6aa8f0;
+  --subject-algebra: #8f8ff0;
+  --subject-geometry: #3cc2b1;
+  --subject-physics: #ff8a4c;
+  --lab-grid: #3a332b;
+  --lab-metal: #c9c4bc;
+  --lab-wood: #8a5f33;
+  --font-num: 'JetBrains Mono Variable', ui-monospace, 'SFMono-Regular', monospace;
+  color-scheme: dark;
+  color: var(--text);
+}
+
 @theme inline {
   --color-bg: var(--bg);
   --color-surface: var(--surface);

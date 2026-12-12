@@ -104,8 +104,10 @@ export const useTokens = () => useContext(TokensContext)!;
  * Visual look of a scene. `classic` is the approved look of November 2026; `lab` is the
  * engineering look of the lab design system (docs/lab-design-system.md): white-blue backdrop,
  * metric grid, axes, soft shadows, realistic apparatus. Opt-in per lab while it is reviewed.
+ * `studio` is the dark studio of the owner's reference (12.12.2026): a lit metal stage in a dark
+ * room, realistic materials, bright vectors; used inside a `.lab-studio` scope (dark tokens).
  */
-export type SceneLook = 'classic' | 'lab';
+export type SceneLook = 'classic' | 'lab' | 'studio';
 const LookContext = createContext<SceneLook>('classic');
 export const useSceneLook = () => useContext(LookContext);
 
@@ -251,10 +253,13 @@ export function Label3D({
   position,
   text,
   className,
+  plain,
 }: {
   position: [number, number, number];
   text: string;
   className?: string;
+  /** Text only, without the chip (scale numbers, captions on surfaces). */
+  plain?: boolean;
 }) {
   const overlay = useContext(OverlayContext);
   const look = useContext(LookContext);
@@ -272,12 +277,14 @@ export function Label3D({
   useEffect(() => {
     if (!el) return;
     el.className =
-      (look === 'lab'
-        ? 'font-num pointer-events-none absolute top-0 left-0 rounded-sm border border-border/80 bg-surface/90 px-1.5 py-1 text-[0.75rem] leading-none font-medium whitespace-nowrap text-text '
-        : 'pointer-events-none absolute top-0 left-0 rounded bg-surface/80 px-1 text-xs whitespace-nowrap text-text ') +
+      (plain
+        ? 'font-num pointer-events-none absolute top-0 left-0 text-[0.8rem] leading-none whitespace-nowrap text-text-muted '
+        : look !== 'classic'
+          ? 'font-num pointer-events-none absolute top-0 left-0 rounded-sm border border-border/80 bg-surface/90 px-1.5 py-1 text-[0.75rem] leading-none font-medium whitespace-nowrap text-text '
+          : 'pointer-events-none absolute top-0 left-0 rounded bg-surface/80 px-1 text-xs whitespace-nowrap text-text ') +
       (className ?? '');
     el.textContent = text;
-  }, [el, text, className, look]);
+  }, [el, text, className, look, plain]);
   useFrame(() => {
     if (!el) return;
     v.set(...position).project(camera);
@@ -302,7 +309,7 @@ export function Arrow3D({
   const look = useContext(LookContext);
   const tk = useContext(TokensContext);
   // Lab look, dark theme: a faint additive halo around the shaft (the "instrument" glow).
-  const glow = look === 'lab' && tk?.dark;
+  const glow = look === 'studio' || (look === 'lab' && tk?.dark);
   const a = new THREE.Vector3(...from);
   const dir = new THREE.Vector3(...to).sub(a);
   const len = dir.length();
@@ -424,12 +431,13 @@ class Helix extends THREE.Curve<THREE.Vector3> {
   constructor(
     private coils: number,
     private radius: number,
+    private length = 1,
   ) {
     super();
   }
   override getPoint(t: number, target = new THREE.Vector3()) {
     const a = t * this.coils * Math.PI * 2;
-    return target.set(t, this.radius * Math.cos(a), this.radius * Math.sin(a));
+    return target.set(t * this.length, this.radius * Math.cos(a), this.radius * Math.sin(a));
   }
 }
 
@@ -442,6 +450,9 @@ export function Spring3D({
   wire = 0.03,
   color,
   segments = 240,
+  metalness = 0,
+  roughness = 1,
+  shadows,
 }: {
   from: [number, number, number];
   length: number;
@@ -450,15 +461,35 @@ export function Spring3D({
   wire?: number;
   color: string;
   segments?: number;
+  metalness?: number;
+  roughness?: number;
+  shadows?: boolean;
 }) {
+  // Realistic (metal) springs are built at their real length, so the wire stays round when the
+  // spring stretches; the classic look scales a unit spring (cheaper, the wire flattens).
+  const real = metalness > 0;
+  const len = Math.max(length, 0.01);
+  const built = real ? Math.round(len * 100) / 100 : 1;
   const geometry = useMemo(
-    () => new THREE.TubeGeometry(new Helix(coils, radius), segments, wire, 6, false),
-    [coils, radius, wire, segments],
+    () =>
+      new THREE.TubeGeometry(
+        new Helix(coils, radius, built),
+        segments,
+        wire,
+        real ? 12 : 6,
+        false,
+      ),
+    [coils, radius, wire, segments, real, built],
   );
   useEffect(() => () => geometry.dispose(), [geometry]);
   return (
-    <mesh geometry={geometry} position={from} scale={[Math.max(length, 0.01), 1, 1]}>
-      <meshStandardMaterial color={color} />
+    <mesh
+      geometry={geometry}
+      position={from}
+      scale={[real ? len / built : len, 1, 1]}
+      castShadow={shadows}
+    >
+      <meshStandardMaterial color={color} metalness={metalness} roughness={roughness} />
     </mesh>
   );
 }
@@ -820,6 +851,159 @@ function AxesGizmo() {
   return null;
 }
 
+/** Canvas texture helper (browser only); `draw` paints on a square canvas of `px` pixels. */
+function useCanvasTexture(px: number, draw: (ctx: CanvasRenderingContext2D) => void, deps: unknown[]) {
+  const texture = useMemo(() => {
+    if (typeof document === 'undefined') return null;
+    const canvas = document.createElement('canvas');
+    canvas.width = canvas.height = px;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return null;
+    draw(ctx);
+    const t = new THREE.CanvasTexture(canvas);
+    t.colorSpace = THREE.SRGBColorSpace;
+    return t;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, deps);
+  useEffect(() => () => texture?.dispose(), [texture]);
+  return texture;
+}
+
+/**
+ * Studio light: a soft key light from above and in front with shadows, a cool rim light from
+ * behind that outlines metal edges, a dim fill and (high quality) studio reflections, so the
+ * spring, the stand and the stage read as polished metal.
+ */
+function StudioLights({
+  high,
+  extent,
+  target,
+}: {
+  high: boolean;
+  extent: number;
+  target: [number, number, number];
+}) {
+  const { gl, scene } = useThree();
+  const key = useRef<THREE.DirectionalLight>(null);
+  useEffect(() => {
+    const pmrem = new THREE.PMREMGenerator(gl);
+    const room = new RoomEnvironment();
+    const env = pmrem.fromScene(room, 0.04).texture;
+    scene.environment = env;
+    scene.environmentIntensity = high ? 0.45 : 0.3;
+    return () => {
+      scene.environment = null;
+      env.dispose();
+      room.dispose();
+      pmrem.dispose();
+    };
+  }, [gl, scene, high]);
+  const [tx, ty, tz] = target;
+  useEffect(() => {
+    const l = key.current;
+    if (!l) return;
+    l.target.position.set(tx, ty, tz);
+    l.target.updateMatrixWorld();
+    const cam = l.shadow.camera;
+    cam.left = -extent;
+    cam.right = extent;
+    cam.top = extent;
+    cam.bottom = -extent;
+    cam.near = 1;
+    cam.far = 80;
+    cam.updateProjectionMatrix();
+  }, [tx, ty, tz, extent]);
+  return (
+    <>
+      <hemisphereLight args={['#d9d4cc', '#0c0b0a', 0.35]} />
+      <directionalLight
+        ref={key}
+        position={[tx + 3, ty + 14, tz + 9]}
+        intensity={2.4}
+        castShadow={high}
+        shadow-mapSize={[2048, 2048]}
+        shadow-bias={-0.0004}
+        shadow-normalBias={0.03}
+        shadow-radius={6}
+      />
+      <directionalLight position={[tx - 6, ty + 5, tz - 10]} intensity={1.2} color="#dfe6f2" />
+      <directionalLight position={[tx + 10, ty + 2, tz + 4]} intensity={0.35} />
+    </>
+  );
+}
+
+/**
+ * Studio stage: a brushed-metal table lit in a pool under the key light, fading into a dark
+ * room, and a soft glow on the backdrop behind the experiment. No grid: the lab draws its own
+ * scale where it measures.
+ */
+function StudioStage({ size, shadows }: { size: number; shadows: boolean }) {
+  const tk = useTokens();
+  const floor = useCanvasTexture(
+    1024,
+    (ctx) => {
+      const px = 1024;
+      ctx.fillStyle = '#35322e';
+      ctx.fillRect(0, 0, px, px);
+      // Brushed grain along x.
+      for (let i = 0; i < 2600; i++) {
+        const y = Math.random() * px;
+        const l = 40 + Math.random() * 260;
+        const x = Math.random() * px;
+        const c = Math.random() < 0.5 ? 255 : 0;
+        ctx.strokeStyle = `rgba(${c},${c},${c},${0.02 + Math.random() * 0.05})`;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(x, y);
+        ctx.lineTo(x + l, y);
+        ctx.stroke();
+      }
+      // Pool of light in the middle, dark towards the edges.
+      const g = ctx.createRadialGradient(px / 2, px / 2, px * 0.05, px / 2, px / 2, px * 0.5);
+      g.addColorStop(0, 'rgba(255,255,255,0.10)');
+      g.addColorStop(0.55, 'rgba(0,0,0,0.25)');
+      g.addColorStop(1, 'rgba(0,0,0,0.92)');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, px, px);
+    },
+    [],
+  );
+  const backdrop = useCanvasTexture(
+    512,
+    (ctx) => {
+      const px = 512;
+      ctx.fillStyle = tk.page;
+      ctx.fillRect(0, 0, px, px);
+      const g = ctx.createRadialGradient(px * 0.45, px * 0.55, 0, px * 0.45, px * 0.55, px * 0.6);
+      g.addColorStop(0, 'rgba(120,116,110,0.55)');
+      g.addColorStop(0.5, 'rgba(60,57,54,0.25)');
+      g.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, px, px);
+    },
+    [tk.page],
+  );
+  return (
+    <>
+      <fog attach="fog" args={[tk.page, size * 1.2, size * 3]} />
+      <mesh rotation-x={-Math.PI / 2} position={[0, -0.02, 0]} receiveShadow={shadows}>
+        <planeGeometry args={[size * 2.4, size * 2.4]} />
+        <meshStandardMaterial
+          color="#ffffff"
+          map={floor}
+          metalness={0.3}
+          roughness={0.55}
+          envMapIntensity={0.35}
+        />
+      </mesh>
+      <mesh position={[0, size * 0.6, -size * 0.9]}>
+        <planeGeometry args={[size * 5, size * 2.4]} />
+        <meshBasicMaterial map={backdrop} fog={false} toneMapped={false} />
+      </mesh>
+    </>
+  );
+}
+
 /** Imperative camera actions for toolbars outside the canvas (zoom buttons, default view). */
 export interface SceneCamera {
   reset: () => void;
@@ -895,6 +1079,7 @@ export function GameScene3D({
   const [resetKey, setResetKey] = useState(0);
   const high = quality === 'high';
   const lab = look === 'lab';
+  const studio = look === 'studio';
   const alive = useRef(true);
   useEffect(() => {
     alive.current = true;
@@ -911,6 +1096,7 @@ export function GameScene3D({
         className={cn(
           // The lab look always uses the lab palette, also on pages not yet moved to the workbench.
           lab && 'lab-theme',
+          studio && 'lab-studio',
           'relative w-full overflow-hidden rounded-md bg-surface',
           height ? undefined : 'h-[clamp(260px,50svh,460px)]',
         )}
@@ -921,12 +1107,12 @@ export function GameScene3D({
       >
         <Canvas
           dpr={high ? [1, 2] : 1}
-          shadows={high ? (lab ? 'soft' : true) : false}
+          shadows={high ? (lab || studio ? 'soft' : true) : false}
           gl={{ antialias: high, powerPreference: high ? 'high-performance' : 'low-power' }}
           camera={{ position: camera, fov: 45, near: 0.1, far: 500 }}
           onCreated={({ gl }) => {
             // Neutral tone mapping keeps the brand colours close to their tokens (ACES darkens them).
-            if (lab) gl.toneMapping = THREE.NeutralToneMapping;
+            if (lab || studio) gl.toneMapping = THREE.NeutralToneMapping;
             gl.domElement.addEventListener('webglcontextlost', (e) => {
               e.preventDefault();
               // Unmounting the canvas (switch to 2D) releases the context too: not a failure.
@@ -937,8 +1123,10 @@ export function GameScene3D({
           <LookContext.Provider value={look}>
             <TokensContext.Provider value={tokens}>
               <OverlayContext.Provider value={overlay}>
-                <color attach="background" args={[lab ? tokens.page : tokens.bg]} />
-                {lab ? (
+                <color attach="background" args={[lab || studio ? tokens.page : tokens.bg]} />
+                {studio ? (
+                  <StudioLights high={high} extent={shadowExtent} target={target} />
+                ) : lab ? (
                   <LabLights high={high} extent={shadowExtent} target={target} />
                 ) : (
                   <>
@@ -946,7 +1134,11 @@ export function GameScene3D({
                     <directionalLight position={[8, 14, 10]} intensity={1.4} castShadow={high} />
                   </>
                 )}
-                {room && !lab ? (
+                {studio ? (
+                  ground ? (
+                    <StudioStage size={gridSize} shadows={high} />
+                  ) : null
+                ) : room && !lab ? (
                   <Room3D spec={room} shadows={high} />
                 ) : !ground ? null : lab ? (
                   <LabGround size={gridSize} unit={gridUnit} shadows={high} />
