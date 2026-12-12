@@ -95,4 +95,21 @@ figs(T, {
  44: circ('series', ['{{rl}} Ом', 'R = ?'], '{{u}} В', A=True),
  58: circ('parallel', [O('r1'), O('r2'), O('r3')], '{{u}} В', A=True),
 })
+
+# «Проверить в лаборатории» Ф-30 «Свободная плата» (ADR-0017): only the given numbers go to the lab
+SER = {'scheme': 'series'}
+PAR = {'scheme': 'parallel'}
+labs(T, {
+ 0: lab('board', 'I', options=SER, E='u', R1='r'),
+ 2: lab('board', 'R', options=SER, R1='r1', R2='r2'),
+ 3: lab('board', 'R', options=PAR, R1='r1', R2='r2'),
+ 4: lab('board', 'R', options=PAR, R1='r', R2='r'),
+ 10: lab('board', 'R', options=SER, R1='r', R2='r', R3='r'),
+ 15: lab('board', 'I', options=SER, E='u', R1='r1', R2='r2'),
+ 17: lab('board', 'I', options=PAR, E='u', R1='r1', R2='r2'),
+ 19: lab('board', 'I', options=PAR, E='u', R1='r', R2='r', R3='r'),
+ 35: lab('board', 'R', options=PAR, R1='r1', R2='r2', R3='r3'),
+ 58: lab('board', 'I', options=PAR, E='u', R1='r1', R2='r2', R3='r3'),
+})
+
 write('physics', 'ohms-law', T, bank_topic='ohms-law-connections')

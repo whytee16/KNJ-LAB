@@ -1,0 +1,194 @@
+import { checkLabTask } from '@knj/lab-kit';
+import { describe, expect, it } from 'vitest';
+import {
+  board,
+  boardPreset,
+  isSource,
+  powerOf,
+  runBoard,
+  type BoardElement,
+  type BoardState,
+} from './board.ts';
+
+const keys = (s: BoardState) => board.solve(s).issues.map((i) => i.key);
+const near = (a: number | undefined, b: number, rel = 1e-3) =>
+  expect(Math.abs((a ?? NaN) - b)).toBeLessThanOrEqual(rel * Math.max(1, Math.abs(b)));
+
+/** A loop: source on the left column, elements along the top, wires back. */
+function loop(source: Partial<BoardElement>, top: Partial<BoardElement>[]): BoardState {
+  const els: BoardElement[] = [];
+  let k = 0;
+  const add = (e: Partial<BoardElement>) =>
+    els.push({
+      id: `e${++k}`,
+      kind: 'wire',
+      x: 0,
+      y: 0,
+      dir: 'h',
+      rev: false,
+      ...e,
+    } as BoardElement);
+  add({ kind: 'battery', x: 0, y: 0, dir: 'v', emf: 12, r: 0, ...source });
+  top.forEach((e, i) => add({ x: i, y: 1, dir: 'h', ...e }));
+  const end = top.length;
+  add({ kind: 'wire', x: end, y: 0, dir: 'v' });
+  for (let x = 0; x < end; x++) add({ kind: 'wire', x, y: 0, dir: 'h' });
+  return { elements: els, on: true, burnt: [] };
+}
+
+describe('board (Ф-30)', () => {
+  it('series and parallel presets match Ohm law', () => {
+    const s = board.solve(boardPreset('series', 12, 0, [2, 4], true)).values;
+    near(s.R, 6);
+    near(s.I, 2);
+    near(s.A, 2);
+    near(s.V, 12);
+    near(s.U1, 4);
+    near(s.U2, 8);
+    const p = board.solve(boardPreset('parallel', 12, 0, [3, 6, 6], true)).values;
+    near(p.R, 1.5);
+    near(p.I, 8);
+    near(p.I1, 4);
+    near(p.I3, 2);
+  });
+
+  it('full circuit law, terminal voltage and efficiency', () => {
+    const v = board.solve(boardPreset('series', 12, 1, [5], true)).values;
+    near(v.I, 2);
+    near(v.U, 10);
+    near(v.eta, 100 * (10 / 12));
+    near(v.P, 20);
+  });
+
+  it('an unbalanced bridge (mixed circuit) gives the textbook 1,4 Ω', () => {
+    // T = (0,1) top, B = (0,0)/(1,0) bottom; C = (1,1), D = (1,2); R5 joins C and D.
+    const e = (
+      id: string,
+      kind: BoardElement['kind'],
+      x: number,
+      y: number,
+      dir: 'h' | 'v',
+      p = {},
+    ) => ({ id, kind, x, y, dir, rev: false, ...p }) as BoardElement;
+    const s: BoardState = {
+      on: true,
+      burnt: [],
+      elements: [
+        e('s', 'battery', 0, 0, 'v', { rev: true, emf: 10, r: 0 }),
+        e('r1', 'resistor', 0, 1, 'h', { R: 1 }),
+        e('r3', 'resistor', 1, 0, 'v', { R: 2 }),
+        e('w0', 'wire', 0, 0, 'h'),
+        e('w1', 'wire', 0, 1, 'v'),
+        e('r2', 'resistor', 0, 2, 'h', { R: 2 }),
+        e('w2', 'wire', 1, 2, 'h'),
+        e('w3', 'wire', 2, 1, 'v'),
+        e('r4', 'resistor', 2, 0, 'v', { R: 1 }),
+        e('w4', 'wire', 1, 0, 'h'),
+        e('r5', 'resistor', 1, 1, 'v', { R: 1 }),
+      ],
+    };
+    const v = board.solve(s).values;
+    near(v.R, 1.4, 1e-6);
+    near(v.I, 10 / 1.4, 1e-6);
+    const run = runBoard(s);
+    const Psrc = s.elements.filter(isSource).reduce((a, x) => a + powerOf(run, x), 0);
+    const Pload = s.elements.filter((x) => !isSource(x)).reduce((a, x) => a + powerOf(run, x), 0);
+    near(Psrc, Pload, 1e-9);
+  });
+
+  it('energy is conserved with two real sources', () => {
+    const s = loop({ emf: 9, r: 1 }, [
+      { kind: 'resistor', R: 4 },
+      { kind: 'battery', emf: 3, r: 0.5, rev: true },
+      { kind: 'lamp', un: 6, in: 1 },
+    ]);
+    const run = runBoard(s);
+    const Psrc = s.elements.filter(isSource).reduce((a, e) => a + powerOf(run, e), 0);
+    const Pload = s.elements.filter((e) => !isSource(e)).reduce((a, e) => a + powerOf(run, e), 0);
+    near(Psrc, Pload, 1e-9);
+    expect(Psrc).toBeGreaterThan(0);
+  });
+
+  it('an ideal source in short circuit, or two ideal sources in parallel, is impossible', () => {
+    expect(keys(loop({ emf: 12, r: 0 }, [{ kind: 'wire' }]))).toContain('infiniteCurrent');
+    const two = boardPreset('series', 12, 0, [5], true);
+    two.elements.push({
+      id: 'b2',
+      kind: 'battery',
+      x: 0,
+      y: 1,
+      dir: 'v',
+      rev: false,
+      emf: 9,
+      r: 0,
+    });
+    two.elements = two.elements.filter((e) => e.kind !== 'voltmeter');
+    expect(keys(two)).toContain('infiniteCurrent');
+  });
+
+  it('a real source shorted: current ε/r and an accident', () => {
+    const s = loop({ emf: 4.5, r: 0.5 }, [{ kind: 'wire' }]);
+    const sol = board.solve(s);
+    near(sol.values.I, 9);
+    expect(sol.issues.map((i) => i.key)).toContain('shortCircuit');
+  });
+
+  it('a lamp over 1,5 of its rated current burns and opens the circuit', () => {
+    const s = loop({ emf: 12, r: 0 }, [{ kind: 'lamp', un: 3.5, in: 0.28 }]);
+    const sol = board.solve(s);
+    expect(sol.issues.map((i) => i.key)).toContain('lampBurnt');
+    near(sol.values.I, 0);
+    expect(sol.issues.map((i) => i.key)).toContain('openCircuit');
+    // A rated lamp just glows.
+    expect(keys(loop({ emf: 3.5, r: 0 }, [{ kind: 'lamp', un: 3.5, in: 0.28 }]))).not.toContain(
+      'lampBurnt',
+    );
+  });
+
+  it('an ammeter in parallel with a lamp burns; a fuse blows', () => {
+    // An ammeter right across a source: almost no resistance, almost all the current.
+    const s = loop({ emf: 4.5, r: 0.5 }, [{ kind: 'ammeter', range: 0 }]);
+    expect(keys(s)).toContain('ammeterBurnt');
+    const f = loop({ emf: 6, r: 0 }, [
+      { kind: 'fuse', imax: 1 },
+      { kind: 'resistor', R: 2 },
+    ]);
+    expect(keys(f)).toContain('fuseBlown');
+  });
+
+  it('a voltmeter in series shows nearly the EMF and the circuit has no current', () => {
+    const s = loop({ emf: 12, r: 0 }, [
+      { kind: 'lamp', un: 12, in: 0.5 },
+      { kind: 'voltmeter', range: 1 },
+    ]);
+    const sol = board.solve(s);
+    expect(sol.issues.map((i) => i.key)).toContain('voltmeterSeries');
+    near(Math.abs(sol.values.V ?? 0), 12);
+    near(sol.values.I, 0);
+  });
+
+  it('off: nothing flows and nothing is checked; too many elements', () => {
+    const s = { ...loop({ emf: 12, r: 0 }, [{ kind: 'wire' }]), on: false };
+    expect(board.solve(s).issues).toHaveLength(0);
+    const many = boardPreset('series', 12, 0, [1], true);
+    for (let i = 0; i < 30; i++)
+      many.elements.push({ id: `x${i}`, kind: 'wire', x: i % 6, y: 3, dir: 'h', rev: false });
+    expect(keys(many)).toContain('tooMany');
+  });
+
+  it('task presets and checks, typical mistakes', () => {
+    const link = {
+      code: 'board',
+      values: { E: 12, r: 1, R1: 3, R2: 6 },
+      options: { scheme: 'parallel' },
+      ask: 'I',
+    };
+    // R = 2, I = 12 / 3 = 4.
+    expect(checkLabTask(board, link, 4).status).toBe('correct');
+    const st = board.fromPreset({ values: link.values, options: link.options });
+    expect(board.mistake!(st, 'I', 6)).toBe('noInternal');
+    expect(board.mistake!(st, 'R', 9)).toBe('seriesForParallel');
+    expect(board.mistake!(st, 'U', 12)).toBe('emfForTerminal');
+    expect(board.mistake!(st, 'eta', (100 * 1) / 3)).toBe('etaInverted');
+  });
+});

@@ -33,6 +33,17 @@
         "ammeter": true,
         "voltmeter": "none",
         "source": "{{u}} В"
+      },
+      "lab": {
+        "code": "board",
+        "values": {
+          "E": "u",
+          "R1": "r"
+        },
+        "ask": "I",
+        "options": {
+          "scheme": "series"
+        }
       }
     },
     "texts": {
@@ -102,7 +113,18 @@
       },
       "answer": "r1 + r2",
       "tolerance": {},
-      "unit": "Ом"
+      "unit": "Ом",
+      "lab": {
+        "code": "board",
+        "values": {
+          "R1": "r1",
+          "R2": "r2"
+        },
+        "ask": "R",
+        "options": {
+          "scheme": "series"
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -141,7 +163,18 @@
       "answer": "r1 * r2 / (r1 + r2)",
       "tolerance": {},
       "decimals": 2,
-      "unit": "Ом"
+      "unit": "Ом",
+      "lab": {
+        "code": "board",
+        "values": {
+          "R1": "r1",
+          "R2": "r2"
+        },
+        "ask": "R",
+        "options": {
+          "scheme": "parallel"
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -173,6 +206,17 @@
         "resistors": ["{{r}} Ом", "{{r}} Ом"],
         "ammeter": false,
         "voltmeter": "none"
+      },
+      "lab": {
+        "code": "board",
+        "values": {
+          "R1": "r",
+          "R2": "r"
+        },
+        "ask": "R",
+        "options": {
+          "scheme": "parallel"
+        }
       }
     },
     "texts": {
@@ -305,6 +349,18 @@
         "resistors": ["{{r}} Ом", "{{r}} Ом", "{{r}} Ом"],
         "ammeter": false,
         "voltmeter": "none"
+      },
+      "lab": {
+        "code": "board",
+        "values": {
+          "R1": "r",
+          "R2": "r",
+          "R3": "r"
+        },
+        "ask": "R",
+        "options": {
+          "scheme": "series"
+        }
       }
     },
     "texts": {
@@ -442,7 +498,19 @@
       },
       "answer": "u / (r1 + r2)",
       "tolerance": {},
-      "unit": "А"
+      "unit": "А",
+      "lab": {
+        "code": "board",
+        "values": {
+          "E": "u",
+          "R1": "r1",
+          "R2": "r2"
+        },
+        "ask": "I",
+        "options": {
+          "scheme": "series"
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -529,6 +597,18 @@
         "ammeter": true,
         "voltmeter": "none",
         "source": "{{u}} В"
+      },
+      "lab": {
+        "code": "board",
+        "values": {
+          "E": "u",
+          "R1": "r1",
+          "R2": "r2"
+        },
+        "ask": "I",
+        "options": {
+          "scheme": "parallel"
+        }
       }
     },
     "texts": {
@@ -612,6 +692,19 @@
         "ammeter": true,
         "voltmeter": "none",
         "source": "{{u}} В"
+      },
+      "lab": {
+        "code": "board",
+        "values": {
+          "E": "u",
+          "R1": "r",
+          "R2": "r",
+          "R3": "r"
+        },
+        "ask": "I",
+        "options": {
+          "scheme": "parallel"
+        }
       }
     },
     "texts": {
@@ -1095,6 +1188,18 @@
         "resistors": ["{{r1}} Ом", "{{r2}} Ом", "{{r3}} Ом"],
         "ammeter": false,
         "voltmeter": "none"
+      },
+      "lab": {
+        "code": "board",
+        "values": {
+          "R1": "r1",
+          "R2": "r2",
+          "R3": "r3"
+        },
+        "ask": "R",
+        "options": {
+          "scheme": "parallel"
+        }
       }
     },
     "texts": {
@@ -1742,6 +1847,19 @@
         "ammeter": true,
         "voltmeter": "none",
         "source": "{{u}} В"
+      },
+      "lab": {
+        "code": "board",
+        "values": {
+          "E": "u",
+          "R1": "r1",
+          "R2": "r2",
+          "R3": "r3"
+        },
+        "ask": "I",
+        "options": {
+          "scheme": "parallel"
+        }
       }
     },
     "texts": {

@@ -97,6 +97,8 @@ export const ohmLab: LabModel<{ U: number; R: number }, { I: number; P: number }
 
 **Калориметр (Ф-23, `code = calorimeter`).** Модель — `packages/physics/src/kit/calorimeter.ts`: тепловой баланс через энтальпию с фазовыми переходами воды, неизвестная c или C по измеренной температуре. Вид — `apps/web/src/features/labs/kit/calorimeter-lab.tsx`. Связь с задачами — `lab('calorimeter', '<ask>', options={'kind1': 'water', 'kind2': 'ice'}, m1=…, t1=…, m2=…, t2=…, tMeasured=…)`; тело k — `m<k>`, `t<k>`, `c<k>`, вещество — `kind<k>`.
 
+**Свободная плата (Ф-30, `code = board`).** Модель — `packages/physics/src/kit/board.ts`: элементы на рёбрах сетки, метод узловых потенциалов (`solveLinear`), аварии пересчитывают цепь. Вид — `apps/web/src/features/labs/kit/board-lab.tsx`. Связь с задачами — `lab('board', '<ask>', options={'scheme': 'series' | 'parallel'}, E=…, r=…, R1=…, R2=…)`; спрашивать можно `R`, `I`, `U`, `P`, `eta`, `A`, `V`, `I1`–`I3`, `U1`–`U3`, `P1`, `P2`.
+
 ## 5. Чек-лист приёмки лаборатории
 
 - [ ] Использует только компоненты `packages/ui/game` и токены

@@ -1,0 +1,136 @@
+import { expect, test, type Browser, type BrowserContext, type Page } from '@playwright/test';
+import postgres from 'postgres';
+import { createFamily, createPublishedTopic, signIn } from './staff';
+
+// Ф-30 «Свободная плата» (ADR-0017): a full-circuit task opens with its board; the ammeter and
+// the source current stay hidden until the server accepts the answer; in free mode wires added
+// by taps short a resistor and then the ideal source.
+test.describe.configure({ mode: 'serial' });
+
+const DB =
+  process.env.E2E_DATABASE_URL ?? 'postgresql://postgres:postgres@127.0.0.1:54322/postgres';
+const run = Date.now().toString(36);
+const password = 'BoardLab2026pass';
+const topic = { slug: `board-${run}`, title: `Плата ${run}` };
+let family: Awaited<ReturnType<typeof createFamily>>;
+
+const contexts: BrowserContext[] = [];
+let use: object;
+async function newPage(browser: Browser): Promise<Page> {
+  const ctx = await browser.newContext(use);
+  contexts.push(ctx);
+  return ctx.newPage();
+}
+
+test.beforeAll(async ({}, testInfo) => {
+  use = testInfo.project.use;
+  family = await createFamily(run, password);
+  const topicId = await createPublishedTopic(topic.slug, topic.title);
+  const sql = postgres(DB, { max: 1, onnotice: () => undefined });
+  try {
+    const [lab] = await sql<{ id: string }[]>`select id from public.labs where code = 'board'`;
+    // Projects run in parallel: the texts are replaced in one statement.
+    await sql`delete from public.lab_translations where lab_id = ${lab!.id} and content_origin = 'ai_draft'`;
+    await sql`insert into public.lab_translations (lab_id, locale, title, goal, steps, hints)
+              values (${lab!.id}, 'ru', 'Свободная плата: постоянный ток', 'Цель', ${['Шаг']}, ${[]})
+              on conflict (lab_id, locale) do nothing`;
+    await sql`update public.labs set status = 'published', published_at = now(), is_free_demo = true
+              where id = ${lab!.id}`;
+    // ε = 12 V, r = 1 Ω, R = 5 Ω: I = 2 A; without r it is 2,4 A.
+    const spec = {
+      type: 'number',
+      params: [],
+      constraints: [],
+      answer: '12 / (5 + 1)',
+      tolerance: {},
+      unit: 'А',
+      lab: {
+        code: 'board',
+        values: { E: '12', r: '1', R1: '5' },
+        options: { scheme: 'series' },
+        ask: 'I',
+      },
+    };
+    const [t] = await sql<{ id: string }[]>`
+      insert into public.task_templates (topic_id, type, difficulty, spec, status, published_at)
+      values (${topicId}, 'number', 'easy', ${sql.json(spec)}, 'published', now()) returning id`;
+    await sql`insert into public.task_template_texts (template_id, locale, texts)
+              values (${t!.id}, 'ru', ${sql.json({
+                statement:
+                  'ЭДС источника 12 В, внутреннее сопротивление 1 Ом, внешнее 5 Ом. Найдите силу тока.',
+                solution: 'I = ε/(R + r)',
+              })})`;
+  } finally {
+    await sql.end();
+  }
+});
+test.afterAll(async () => {
+  for (const c of contexts) await c.close();
+});
+
+test('a full-circuit task opens with its board, the current is hidden until it is right', async ({
+  browser,
+}) => {
+  const page = await newPage(browser);
+  await signIn(page, family.username, password);
+  await expect(page).toHaveURL(/\/ru\/app$/);
+  await page.goto(`/ru/app/trainer/${topic.slug}`);
+  await page.getByRole('button', { name: 'Начать' }).click();
+  const href = (await page.getByTestId('check-in-lab').getAttribute('href'))!;
+  expect(href).toMatch(/^\/ru\/labs\/board\?task=[0-9a-f-]{36}$/);
+
+  await page.goto(href);
+  await expect(page.getByTestId('lab-mode-task')).toHaveAttribute('aria-checked', 'true');
+  await expect(page.locator('[data-kind="resistor"]')).toHaveCount(1);
+  await expect(page.locator('[data-kind="resistor"]')).toContainText('5 Ом');
+  await expect(page.locator('[data-kind="ammeter"]')).toContainText('?');
+  await expect(page.getByTestId('readout-I')).toContainText('?');
+
+  await page.getByTestId('lab-answer').fill('2,4');
+  await page.getByTestId('lab-check').click();
+  await expect(page.getByTestId('lab-check-result')).toHaveAttribute('data-status', 'mistake');
+  await expect(page.getByTestId('lab-check-result')).toContainText('внутреннее сопротивление');
+  await expect(page.getByTestId('readout-I')).toContainText('?');
+
+  await page.getByTestId('lab-answer').fill('2');
+  await page.getByTestId('lab-check').click();
+  await expect(page.getByTestId('lab-check-result')).toHaveAttribute('data-status', 'correct');
+  await expect(page.getByTestId('readout-I')).toContainText('2 А');
+  await expect(page.locator('[data-kind="ammeter"]')).toContainText('2 А');
+
+  const sql = postgres(DB, { max: 1, onnotice: () => undefined });
+  try {
+    const rows = await sql<{ status: string; mistake: string | null }[]>`
+      select status, mistake from public.lab_checks where student_id = ${family.studentId}
+      order by created_at`;
+    expect(rows.map((r) => r.status)).toEqual(['mistake', 'correct']);
+    expect(rows[0]!.mistake).toBe('noInternal');
+  } finally {
+    await sql.end();
+  }
+});
+
+test('free mode: wires short a resistor, then the ideal source', async ({ browser }) => {
+  const page = await newPage(browser);
+  await page.goto('/ru/labs/board');
+  await expect(page.getByTestId('board-scene')).toBeVisible();
+  // 4,5 V on 10 Ω + 5 Ω: I = 0,3 A.
+  await expect(page.getByTestId('readout-I')).toContainText('0,3 А');
+  await expect(page.locator('[data-flow]').first()).toBeAttached();
+
+  await page.getByTestId('board-tool').selectOption('wire');
+  await page.getByTestId('slot-2-0-v').click();
+  await page.getByTestId('slot-2-1-v').click();
+  // R2 is shorted: 4,5 / 10 = 0,45 A.
+  await expect(page.getByTestId('readout-I')).toContainText('0,45 А');
+
+  await page.getByTestId('slot-1-1-h').click();
+  await expect(page.getByTestId('lab-issues')).toContainText('бесконечным');
+  await expect(page.getByTestId('board-selected')).toBeVisible();
+  await page.getByTestId('board-delete').click();
+  await expect(page.getByTestId('kit-lab')).not.toContainText('бесконечным');
+
+  await page.getByTestId('board-power').click();
+  await expect(page.getByTestId('board-power')).toHaveText('Включить');
+  await expect(page.getByTestId('readout-I')).toContainText('—');
+});

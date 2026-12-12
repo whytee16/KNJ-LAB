@@ -33,7 +33,19 @@
       "answer": "e / (rr + r)",
       "tolerance": {},
       "decimals": 2,
-      "unit": "А"
+      "unit": "А",
+      "lab": {
+        "code": "board",
+        "values": {
+          "E": "e",
+          "r": "r",
+          "R1": "rr"
+        },
+        "ask": "I",
+        "options": {
+          "scheme": "series"
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -183,7 +195,19 @@
       "answer": "e / (r1 + r2)",
       "tolerance": {},
       "decimals": 2,
-      "unit": "А"
+      "unit": "А",
+      "lab": {
+        "code": "board",
+        "values": {
+          "E": "e",
+          "R1": "r1",
+          "R2": "r2"
+        },
+        "ask": "I",
+        "options": {
+          "scheme": "series"
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -538,7 +562,20 @@
       "answer": "e / (rr / 2 + r)",
       "tolerance": {},
       "decimals": 2,
-      "unit": "А"
+      "unit": "А",
+      "lab": {
+        "code": "board",
+        "values": {
+          "E": "e",
+          "r": "r",
+          "R1": "rr",
+          "R2": "rr"
+        },
+        "ask": "I",
+        "options": {
+          "scheme": "parallel"
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -587,7 +624,20 @@
       "answer": "e * r2 / (r1 + r2 + r)",
       "tolerance": {},
       "decimals": 2,
-      "unit": "В"
+      "unit": "В",
+      "lab": {
+        "code": "board",
+        "values": {
+          "E": "e",
+          "r": "r",
+          "R1": "r1",
+          "R2": "r2"
+        },
+        "ask": "U2",
+        "options": {
+          "scheme": "series"
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -626,6 +676,18 @@
         "ammeter": false,
         "voltmeter": "none",
         "source": "ε, r = {{r}} Ом"
+      },
+      "lab": {
+        "code": "board",
+        "values": {
+          "E": "12",
+          "r": "r",
+          "R1": "rr"
+        },
+        "ask": "eta",
+        "options": {
+          "scheme": "series"
+        }
       }
     },
     "texts": {
@@ -1037,7 +1099,20 @@
       "answer": "e / (r1 * r2 / (r1 + r2) + r) * r2 / (r1 + r2)",
       "tolerance": {},
       "decimals": 2,
-      "unit": "А"
+      "unit": "А",
+      "lab": {
+        "code": "board",
+        "values": {
+          "E": "e",
+          "r": "r",
+          "R1": "r1",
+          "R2": "r2"
+        },
+        "ask": "I1",
+        "options": {
+          "scheme": "parallel"
+        }
+      }
     },
     "texts": {
       "ru": {

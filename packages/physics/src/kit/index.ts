@@ -1,11 +1,13 @@
 import type { KitLab } from '@knj/lab-kit';
 import { averageSpeed } from './average-speed.ts';
 import { calorimeter } from './calorimeter.ts';
+import { board } from './board.ts';
 import { swing } from './pendulum.ts';
 import { pulleys } from './pulleys.ts';
 
 export * from './average-speed.ts';
 export * from './calorimeter.ts';
+export * from './board.ts';
 export * from './pendulum.ts';
 export * from './pulleys.ts';
 
@@ -16,4 +18,5 @@ export const PHYSICS_KIT_LABS: Record<string, KitLab<any>> = {
   [pulleys.code]: pulleys,
   [swing.code]: swing,
   [calorimeter.code]: calorimeter,
+  [board.code]: board,
 };
