@@ -8,13 +8,7 @@ import { FormAlert } from '@/features/forms/form-alert';
 import { idle } from '@/features/forms/form-state';
 import { SubmitButton } from '@/features/forms/submit-button';
 import { ExpertReviewForm, ReviewCriteria } from './expert-review';
-import {
-  markLabBundleReviewed,
-  markTopicBundleReviewed,
-  publishLabBundle,
-  publishTopicBundle,
-  type BundleState,
-} from './review-actions';
+import { markLabBundleReviewed, publishLabBundle, type BundleState } from './review-actions';
 
 /**
  * Shown on automatically prepared drafts: they cannot be published until a teacher passes them
@@ -105,60 +99,6 @@ export function LabBundlePanel({
           <input type="hidden" name="labId" value={labId} />
           <FormAlert state={publishState} />
           <SubmitButton size="sm">{t('bundlePublish', { count: pendingPublish })}</SubmitButton>
-        </form>
-      ) : null}
-    </div>
-  );
-}
-
-/** Topic bundle: the topic text and all its task templates — confirm, then publish together. */
-export function TopicBundlePanel({
-  locale,
-  topicId,
-  pendingReview,
-  pendingPublish,
-}: {
-  locale: Locale;
-  topicId: string;
-  pendingReview: number;
-  pendingPublish: number;
-}) {
-  const t = useTranslations('studio.aiDraft');
-  const [reviewState, review] = useActionState<BundleState, FormData>(
-    markTopicBundleReviewed,
-    idle,
-  );
-  const [publishState, publish] = useActionState<BundleState, FormData>(publishTopicBundle, idle);
-  if (!pendingReview && !pendingPublish && publishState.status !== 'success') return null;
-  return (
-    <div
-      className="flex flex-col gap-2 rounded-md border border-border p-3"
-      data-testid="topic-bundle"
-    >
-      <p className="text-sm font-medium">{t('topicBundleTitle')}</p>
-      {reviewState.status === 'success' && publishState.status !== 'success' ? (
-        <FormAlert state={reviewState} />
-      ) : null}
-      {publishState.status === 'success' ? <FormAlert state={publishState} /> : null}
-      {pendingReview ? (
-        <form action={review} className="flex flex-col gap-2">
-          <input type="hidden" name="locale" value={locale} />
-          <input type="hidden" name="topicId" value={topicId} />
-          <ReviewCriteria requireAll />
-          <FormAlert state={reviewState} />
-          <SubmitButton size="sm" variant="secondary">
-            {t('bundleReview', { count: pendingReview })}
-          </SubmitButton>
-        </form>
-      ) : null}
-      {!pendingReview && pendingPublish ? (
-        <form action={publish} className="flex flex-col gap-2">
-          <input type="hidden" name="locale" value={locale} />
-          <input type="hidden" name="topicId" value={topicId} />
-          <FormAlert state={publishState} />
-          <SubmitButton size="sm">
-            {t('topicBundlePublish', { count: pendingPublish })}
-          </SubmitButton>
         </form>
       ) : null}
     </div>

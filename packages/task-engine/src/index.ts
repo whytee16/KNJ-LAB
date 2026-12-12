@@ -25,3 +25,4 @@ export {
   type Pt,
   type Tone,
 } from './figure.ts';
+export * from './autocheck.ts';

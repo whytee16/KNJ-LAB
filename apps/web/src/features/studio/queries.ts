@@ -51,7 +51,7 @@ export async function getTopicForEditor(id: string) {
   const { data, error } = await supabase
     .from('topics')
     .select(
-      'id, slug, subject_code, topic_drafts(*), topic_contents(locale, version, published_at, title, checked_at)',
+      'id, slug, subject_code, topic_drafts(*), topic_contents(locale, version, published_at, title, checked_at, checked_method)',
     )
     .eq('id', id)
     .maybeSingle();

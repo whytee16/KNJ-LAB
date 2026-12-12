@@ -3,9 +3,10 @@ import { Alert, Card, Container, cn } from '@knj/ui';
 import { getTranslations } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { TopicContent } from '@/features/content/topic-content';
-import { AiDraftNotice, AiReviewedNote, TopicBundlePanel } from '@/features/studio/ai-draft-notice';
+import { AiDraftNotice, AiReviewedNote } from '@/features/studio/ai-draft-notice';
+import { AutocheckPanel } from '@/features/studio/autocheck-panel';
 import { ExpertReviewPanel } from '@/features/studio/expert-review';
-import { latestReview } from '@/features/studio/review-queries';
+import { latestAutocheck, latestReview } from '@/features/studio/review-queries';
 import { createUserClient } from '@/lib/supabase/server';
 import { StatusBadge } from '@/features/studio/status-badge';
 import { TopicEditor } from '@/features/studio/topic-editor';
@@ -43,11 +44,14 @@ export default async function TopicEditorPage({
     await createUserClient()
   )
     .from('task_templates')
-    .select('status, content_origin')
-    .eq('topic_id', id);
+    .select('id, status, content_origin')
+    .eq('topic_id', id)
+    .order('created_at');
   const ruDraft = topic.topic_drafts.find((d) => d.locale === 'ru');
   const review = draft ? await latestReview('topic', id, lang) : null;
   const ruPublished = topic.topic_contents.some((c) => c.locale === 'ru');
+  const autocheck = await latestAutocheck(id);
+  const templateNumbers = Object.fromEntries((templates ?? []).map((x, i) => [x.id, i + 1]));
 
   return (
     <Container className="flex flex-col gap-8 py-10">
@@ -106,7 +110,13 @@ export default async function TopicEditorPage({
             </p>
             {published ? (
               <p className="text-sm text-text-muted">
-                {published.checked_at ? t('publishedChecked') : t('publishedUnchecked')}
+                {published.checked_at
+                  ? t(
+                      published.checked_method === 'bundle'
+                        ? 'publishedBundle'
+                        : 'publishedChecked',
+                    )
+                  : t('publishedUnchecked')}
               </p>
             ) : null}
             {draft?.content_origin === 'ai_draft' ? (
@@ -129,16 +139,13 @@ export default async function TopicEditorPage({
                 <span className="font-medium">{t('reviewNote')}:</span> {draft.review_note}
               </Alert>
             ) : null}
-            {canReview &&
-            (ruDraft?.content_origin !== 'human' ||
-              (templates ?? []).some((x) => x.content_origin !== 'human')) ? (
-              <TopicBundlePanel
+            {lang === 'ru' ? (
+              <AutocheckPanel
                 locale={locale}
                 topicId={id}
-                pendingReview={
-                  (ruDraft?.content_origin === 'ai_draft' ? 1 : 0) +
-                  (templates ?? []).filter((x) => x.content_origin === 'ai_draft').length
-                }
+                latest={autocheck}
+                canApprove={canReview}
+                templateNumbers={templateNumbers}
                 pendingPublish={
                   (templates ?? []).filter((x) => x.status !== 'published').length +
                   (ruDraft && (ruDraft.status !== 'approved' || !ruPublished) ? 1 : 0)

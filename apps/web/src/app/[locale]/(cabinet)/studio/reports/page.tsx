@@ -14,7 +14,7 @@ export default async function ReportsPage({ params }: PageProps<'/[locale]/studi
   const supabase = await createUserClient();
   const { data: reports } = await supabase
     .from('content_reports')
-    .select('id, message, created_at, template_id')
+    .select('id, message, created_at, template_id, suspended_version')
     .eq('status', 'open')
     .order('created_at', { ascending: false })
     .limit(100);
@@ -30,6 +30,11 @@ export default async function ReportsPage({ params }: PageProps<'/[locale]/studi
               <Card className="flex flex-col gap-3 p-4">
                 <p className="text-sm text-text-muted">{date(r.created_at)}</p>
                 <p className="whitespace-pre-line">{r.message}</p>
+                {r.suspended_version !== null ? (
+                  <p className="text-sm text-warning" data-testid="report-suspended">
+                    {t('suspended')}
+                  </p>
+                ) : null}
                 {r.template_id ? (
                   <Link
                     href={`/studio/tasks/${r.template_id}`}
