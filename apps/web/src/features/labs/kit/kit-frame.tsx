@@ -160,7 +160,11 @@ export function KitFrame<S extends object>({
         />
       ) : null}
       <LabIssues
-        items={solution.issues.map((i) => ({ kind: i.kind, text: issueText(i) }))}
+        items={solution.issues
+          // Notes describe the outcome («лёд растаял не весь») and could give the answer away:
+          // in task mode they appear only after the answer is revealed.
+          .filter((i) => !(hidden && i.kind === 'note'))
+          .map((i) => ({ kind: i.kind, text: issueText(i) }))}
         labels={{
           impossible: t('issueKind.impossible'),
           accident: t('issueKind.accident'),

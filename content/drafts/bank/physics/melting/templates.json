@@ -907,7 +907,21 @@
       "answer": "(4.2 * mw * t - 340 * mi) / (4.2 * (mw + mi))",
       "tolerance": {},
       "decimals": 1,
-      "unit": "°C"
+      "unit": "°C",
+      "lab": {
+        "code": "calorimeter",
+        "values": {
+          "m1": "mw",
+          "t1": "t",
+          "m2": "mi",
+          "t2": "0"
+        },
+        "ask": "tFinal",
+        "options": {
+          "kind1": "water",
+          "kind2": "ice"
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -1349,7 +1363,21 @@
       "answer": "max(0, (4.2 * mw * t - 340 * mi) / (4.2 * (mw + mi)))",
       "tolerance": {},
       "decimals": 1,
-      "unit": "°C"
+      "unit": "°C",
+      "lab": {
+        "code": "calorimeter",
+        "values": {
+          "m1": "mw",
+          "t1": "t",
+          "m2": "mi",
+          "t2": "0"
+        },
+        "ask": "tFinal",
+        "options": {
+          "kind1": "water",
+          "kind2": "ice"
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -1385,7 +1413,24 @@
       "answer": "min(mi, 4.2 * mw * t / 340)",
       "tolerance": {},
       "decimals": 2,
-      "unit": "кг"
+      "unit": "кг",
+      "lab": {
+        "code": "calorimeter",
+        "values": {
+          "m1": "mw",
+          "t1": "t",
+          "m2": "mi",
+          "t2": "0"
+        },
+        "ask": "melted",
+        "options": {
+          "kind1": "water",
+          "kind2": "ice"
+        },
+        "tolerance": {
+          "abs": 0.005
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -1532,7 +1577,21 @@
       "answer": "(4.2 * mw * t - 2.1 * mi * (-ti) - 340 * mi) / (4.2 * (mw + mi))",
       "tolerance": {},
       "decimals": 1,
-      "unit": "°C"
+      "unit": "°C",
+      "lab": {
+        "code": "calorimeter",
+        "values": {
+          "m1": "mw",
+          "t1": "t",
+          "m2": "mi",
+          "t2": "ti"
+        },
+        "ask": "tFinal",
+        "options": {
+          "kind1": "water",
+          "kind2": "ice"
+        }
+      }
     },
     "texts": {
       "ru": {

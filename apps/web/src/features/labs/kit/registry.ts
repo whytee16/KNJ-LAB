@@ -48,4 +48,6 @@ export const KIT_UNIT_KEY: Record<KitUnit, string> = {
   cm2: 'cm2',
   m3: 'm3',
   cm3: 'cm3',
+  'J/kgC': 'JkgC',
+  'J/C': 'JC',
 };

@@ -95,6 +95,8 @@ export const ohmLab: LabModel<{ U: number; R: number }, { I: number; P: number }
 
 **Маятник (Ф-17, `code = pendulum`).** Модель — `packages/physics/src/kit/pendulum.ts` (экспорт `swing`, чтобы не путать со старой моделью `math-pendulum`): RK4 по точному уравнению, точный период через AGM, системы отсчёта лифта и вагона, нить, которая не толкает и может порваться. Вид — `apps/web/src/features/labs/kit/pendulum-lab.tsx`. Связь с задачами — `lab('pendulum', '<ask>', options={'frame': …}, l=…, T=…, a=…)`; в задаче угол по умолчанию 5°.
 
+**Калориметр (Ф-23, `code = calorimeter`).** Модель — `packages/physics/src/kit/calorimeter.ts`: тепловой баланс через энтальпию с фазовыми переходами воды, неизвестная c или C по измеренной температуре. Вид — `apps/web/src/features/labs/kit/calorimeter-lab.tsx`. Связь с задачами — `lab('calorimeter', '<ask>', options={'kind1': 'water', 'kind2': 'ice'}, m1=…, t1=…, m2=…, t2=…, tMeasured=…)`; тело k — `m<k>`, `t<k>`, `c<k>`, вещество — `kind<k>`.
+
 ## 5. Чек-лист приёмки лаборатории
 
 - [ ] Использует только компоненты `packages/ui/game` и токены

@@ -98,4 +98,17 @@ topic = {"slug": "heat-balance", "subject": "physics", "locale": "ru",
  "objectives": ["составлять уравнение теплового баланса", "находить температуру смеси, массу и удельную теплоёмкость", "учитывать калориметр и потери"],
  "theory": "## Тепловое равновесие\n\nПри теплообмене горячие тела остывают, холодные нагреваются, пока температуры не станут **одинаковыми**.\n\n## Уравнение теплового баланса\n\nЕсли система теплоизолирована,\n\n$$\nQ_{отд} = Q_{пол}, \\quad \\text{или} \\quad Q_1 + Q_2 + \\dots = 0.\n$$\n\nДля смешивания воды масс $m_1$, $m_2$ при $t_1$, $t_2$:\n\n$$\n\\theta = \\frac{m_1 t_1 + m_2 t_2}{m_1 + m_2}.\n$$\n\nВ общем случае учитывают $c_i m_i$ каждого тела, в том числе калориметра (его теплоёмкость $C_к$).\n\n## Потери\n\nЕсли часть теплоты уходит в окружающую среду, в уравнение добавляют долю потерь.",
  "mistakes": ["забывают про калориметр", "путают температуру смеси и изменение температуры", "в уравнении берут разность температур с неправильным знаком"]}
+
+# «Проверить в лаборатории» Ф-23 «Калориметр» (ADR-0017): only the given numbers go to the lab
+WAT = {'kind2': 'water'}
+labs(T, {
+ 16: lab('calorimeter', 'tFinal', options={'kind1': 'copper', **WAT}, m1='m', t1=100, m2='mw', t2='t1'),
+ 18: lab('calorimeter', 'c', options={'kind1': 'other', **WAT}, m1='m', t1=100, m2='mw', t2='t1', tMeasured='th'),
+ 25: lab('calorimeter', 'tFinal', tol={'abs': 0.5}, options={'kind1': 'other', 'kind2': 'oil'}, m1='m', t1='t1', c1=500, m2='mo', t2='t2'),
+ 30: lab('calorimeter', 'tFinal', options={'kind1': 'copper', **WAT, 'kind3': 'aluminium'},
+         m1='m', t1=100, m2='mw', t2='t1', m3='mk', t3='t1'),
+ 45: lab('calorimeter', 'C', options={'kind1': 'iron', **WAT, 'calUnknown': True},
+         m1='m', t1='t2', m2='mw', t2='t1', tMeasured='th'),
+})
+
 write('physics', 'heat-balance', T, topic=topic)

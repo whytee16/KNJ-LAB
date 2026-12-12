@@ -667,6 +667,20 @@
             "row": 1
           }
         ]
+      },
+      "lab": {
+        "code": "calorimeter",
+        "values": {
+          "m1": "m",
+          "t1": "100",
+          "m2": "mw",
+          "t2": "t1"
+        },
+        "ask": "tFinal",
+        "options": {
+          "kind1": "copper",
+          "kind2": "water"
+        }
       }
     },
     "texts": {
@@ -827,6 +841,21 @@
             "row": 1
           }
         ]
+      },
+      "lab": {
+        "code": "calorimeter",
+        "values": {
+          "m1": "m",
+          "t1": "100",
+          "m2": "mw",
+          "t2": "t1",
+          "tMeasured": "th"
+        },
+        "ask": "c",
+        "options": {
+          "kind1": "other",
+          "kind2": "water"
+        }
       }
     },
     "texts": {
@@ -1106,6 +1135,24 @@
             "row": 1
           }
         ]
+      },
+      "lab": {
+        "code": "calorimeter",
+        "values": {
+          "m1": "m",
+          "t1": "t1",
+          "c1": "500",
+          "m2": "mo",
+          "t2": "t2"
+        },
+        "ask": "tFinal",
+        "options": {
+          "kind1": "other",
+          "kind2": "oil"
+        },
+        "tolerance": {
+          "abs": 0.5
+        }
       }
     },
     "texts": {
@@ -1269,7 +1316,24 @@
       "answer": "(400 * m * 100 + (920 * mk + 4200 * mw) * t1) / (400 * m + 920 * mk + 4200 * mw)",
       "tolerance": {},
       "decimals": 1,
-      "unit": "°C"
+      "unit": "°C",
+      "lab": {
+        "code": "calorimeter",
+        "values": {
+          "m1": "m",
+          "t1": "100",
+          "m2": "mw",
+          "t2": "t1",
+          "m3": "mk",
+          "t3": "t1"
+        },
+        "ask": "tFinal",
+        "options": {
+          "kind1": "copper",
+          "kind2": "water",
+          "kind3": "aluminium"
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -1809,7 +1873,23 @@
         "abs": 30
       },
       "decimals": 0,
-      "unit": "Дж/°C"
+      "unit": "Дж/°C",
+      "lab": {
+        "code": "calorimeter",
+        "values": {
+          "m1": "m",
+          "t1": "t2",
+          "m2": "mw",
+          "t2": "t1",
+          "tMeasured": "th"
+        },
+        "ask": "C",
+        "options": {
+          "kind1": "iron",
+          "kind2": "water",
+          "calUnknown": true
+        }
+      }
     },
     "texts": {
       "ru": {

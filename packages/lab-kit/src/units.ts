@@ -31,7 +31,9 @@ export type KitUnit =
   | 'm2'
   | 'cm2'
   | 'm3'
-  | 'cm3';
+  | 'cm3'
+  | 'J/kgC'
+  | 'J/C';
 
 /**
  * Ratios that mean «the number is right, the unit is not»: powers of ten (cm↔m, g↔kg, kJ↔J),
@@ -81,6 +83,8 @@ export const SI_FACTOR: Record<KitUnit, number> = {
   cm2: 1e-4,
   m3: 1,
   cm3: 1e-6,
+  'J/kgC': 1,
+  'J/C': 1,
 };
 
 /** Same physical dimension: the task may ask in km/h what the model keeps in m/s. */
