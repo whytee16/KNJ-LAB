@@ -6,7 +6,7 @@ export function SiteFooter() {
   const t = useTranslations('footer');
   const email = env().NEXT_PUBLIC_CONTACT_EMAIL;
   return (
-    <footer id="contacts" className="border-t border-border py-12">
+    <footer id="contacts" className="mt-16 border-t border-border/70 bg-sidebar py-12">
       <Container className="grid gap-8 md:grid-cols-[2fr_1fr]">
         <div>
           <p className="text-lg font-bold tracking-tight">
