@@ -18,6 +18,7 @@ const reviewer = `pr-${run}@example.test`;
 const admin = `pa-${run}@example.test`;
 const topic = { slug: `practice-${run}`, title: `Практика ${run}` };
 let family: Awaited<ReturnType<typeof createFamily>>;
+let topicId: string;
 
 const contexts: BrowserContext[] = [];
 let use: object;
@@ -37,7 +38,7 @@ test.beforeAll(async ({}, testInfo) => {
   await createStaff(manager, password, 'content_manager', 'Автор');
   await createStaff(reviewer, password, 'reviewer', 'Методист');
   await createStaff(admin, password, 'admin', 'Админ');
-  await createPublishedTopic(topic.slug, topic.title);
+  topicId = await createPublishedTopic(topic.slug, topic.title);
   family = await createFamily(run, password);
 });
 test.afterAll(async () => {
@@ -117,6 +118,17 @@ test('reviewer publishes the templates', async ({ browser }) => {
   }
 });
 
+test('the automatic check of the topic flags only what needs reading', async () => {
+  await reviewerPage.goto(`/ru/studio/topics/${topicId}`);
+  const panel = reviewerPage.getByTestId('autocheck');
+  await expect(panel).toContainText('Автопроверку ещё не запускали.');
+  await panel.getByRole('button', { name: 'Запустить автопроверку' }).click();
+  await expect(panel.getByTestId('autocheck-summary')).toContainText('Ошибок: 0');
+  // Two templates have no solution: a warning to read, not an error.
+  await expect(panel.getByTestId('autocheck-flags')).toContainText('нет решения');
+  await expect(panel.getByLabel('Помеченные места прочитаны', { exact: false })).toBeVisible();
+});
+
 test('the topic page shows a worked example from the published templates', async ({ browser }) => {
   const page = await newPage(browser);
   await page.goto(`/ru/topics/${topic.slug}`);
@@ -175,7 +187,29 @@ test('student reports an error in a task', async () => {
   await studentPage.getByText('Сообщить об ошибке в задаче').click();
   await studentPage.getByLabel('Что не так?').fill(`Опечатка в условии ${run}`);
   await studentPage.getByRole('button', { name: 'Отправить' }).click();
-  await expect(studentPage.getByText('Спасибо! Методист проверит задачу.')).toBeVisible();
+  await expect(
+    studentPage.getByText('Спасибо! Задача убрана из показа, пока методист её не проверит.'),
+  ).toBeVisible();
+});
+
+test('the report takes the task off the shelf until the reviewer rejects it', async () => {
+  await reviewerPage.goto('/ru/studio/reports');
+  const report = reviewerPage.locator('li').filter({ hasText: `Опечатка в условии ${run}` });
+  await expect(report.getByTestId('report-suspended')).toBeVisible();
+  // The only easy template is off the shelf: the free level has nothing to solve.
+  await studentPage.goto(`/ru/topics/${topic.slug}`);
+  await expect(
+    studentPage.getByTestId('level-easy').getByRole('button', { name: 'Решать' }),
+  ).toHaveCount(0);
+  // A false report: rejecting it returns the unchanged task to students.
+  await report.getByRole('button', { name: 'Отклонить' }).click();
+  await expect(
+    reviewerPage.getByText('Сообщение отклонено, задача снова показывается ученикам.'),
+  ).toBeVisible();
+  await studentPage.goto(`/ru/topics/${topic.slug}`);
+  await expect(
+    studentPage.getByTestId('level-easy').getByRole('button', { name: 'Решать' }),
+  ).toBeVisible();
 });
 
 test('paid levels need a pass', async () => {
@@ -317,13 +351,4 @@ test("parent sees the child's statistics and results", async ({ browser }) => {
   await expect(stats).toContainText('Решено задач:');
   await stats.getByRole('link', { name: testTitle }).first().click();
   await expect(page.getByTestId('result-score')).toBeVisible();
-});
-
-test('reviewer resolves the error report', async () => {
-  await reviewerPage.goto('/ru/studio/reports');
-  const report = reviewerPage.locator('li').filter({ hasText: `Опечатка в условии ${run}` });
-  await expect(report).toBeVisible();
-  await report.getByRole('button', { name: 'Исправлено' }).click();
-  // Resolved reports leave the open queue.
-  await expect(report).toHaveCount(0);
 });

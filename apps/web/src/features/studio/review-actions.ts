@@ -193,32 +193,6 @@ async function topicBundle(topicId: string) {
   return { supabase, draft, templates: templates ?? [] };
 }
 
-/** Records the teacher's passing check for the topic text (RU) and every task template of the topic. */
-export async function markTopicBundleReviewed(
-  _prev: BundleState,
-  form: FormData,
-): Promise<BundleState> {
-  if (!(await actingReviewer())) return errorState('auth.errors.forbidden');
-  const topicId = String(form.get('topicId') ?? '');
-  if (!z.uuid().safeParse(topicId).success) return errorState('auth.errors.generic');
-  const checks = bundleChecks(form);
-  if (!checks) return errorState('studio.review.bundleAllRequired');
-  const { supabase, draft, templates } = await topicBundle(topicId);
-  let count = 0;
-  if (draft?.content_origin === 'ai_draft') {
-    const { error } = await recordReview(supabase, 'topic', topicId, 'ru', checks);
-    if (error) return reviewError(error);
-    count++;
-  }
-  for (const t of templates.filter((x) => x.content_origin === 'ai_draft')) {
-    const { error } = await recordReview(supabase, 'template', t.id, 'ru', checks);
-    if (error) return reviewError(error);
-    count++;
-  }
-  revalidatePath('/[locale]/studio', 'layout');
-  return { status: 'success', messageKey: 'studio.aiDraft.bundleConfirmed', count };
-}
-
 /** Publishes the topic (RU: submit → publish) and all its task templates; unchecked drafts are refused. */
 export async function publishTopicBundle(_prev: BundleState, form: FormData): Promise<BundleState> {
   if (!(await actingReviewer())) return errorState('auth.errors.forbidden');

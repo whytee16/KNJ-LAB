@@ -2,14 +2,17 @@ import { getFormatter, getTranslations } from 'next-intl/server';
 
 /**
  * Source and review status of a published topic (pipeline step «Публикация», ADR-0016):
- * where the material comes from and whether a teacher has checked this exact text.
+ * where the material comes from and whether a teacher has checked this exact text, by hand or
+ * by approving the topic after the automatic check (ADR-0018).
  */
 export async function TopicProvenance({
   source,
   checkedAt,
+  checkedMethod = null,
 }: {
   source: string | null;
   checkedAt: string | null;
+  checkedMethod?: string | null;
 }) {
   const t = await getTranslations('topic.provenance');
   const format = await getFormatter();
@@ -26,7 +29,7 @@ export async function TopicProvenance({
         <dt>{t('review')}:</dt>
         <dd className={checkedAt ? 'text-success' : undefined}>
           {checkedAt
-            ? t('checked', {
+            ? t(checkedMethod === 'bundle' ? 'checkedBundle' : 'checked', {
                 date: format.dateTime(new Date(checkedAt), {
                   dateStyle: 'long',
                   timeZone: 'Asia/Almaty',
