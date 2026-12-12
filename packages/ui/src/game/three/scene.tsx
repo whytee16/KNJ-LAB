@@ -472,13 +472,7 @@ export function Spring3D({
   const built = real ? Math.round(len * 100) / 100 : 1;
   const geometry = useMemo(
     () =>
-      new THREE.TubeGeometry(
-        new Helix(coils, radius, built),
-        segments,
-        wire,
-        real ? 12 : 6,
-        false,
-      ),
+      new THREE.TubeGeometry(new Helix(coils, radius, built), segments, wire, real ? 12 : 6, false),
     [coils, radius, wire, segments, real, built],
   );
   useEffect(() => () => geometry.dispose(), [geometry]);
@@ -852,7 +846,11 @@ function AxesGizmo() {
 }
 
 /** Canvas texture helper (browser only); `draw` paints on a square canvas of `px` pixels. */
-function useCanvasTexture(px: number, draw: (ctx: CanvasRenderingContext2D) => void, deps: unknown[]) {
+function useCanvasTexture(
+  px: number,
+  draw: (ctx: CanvasRenderingContext2D) => void,
+  deps: unknown[],
+) {
   const texture = useMemo(() => {
     if (typeof document === 'undefined') return null;
     const canvas = document.createElement('canvas');
