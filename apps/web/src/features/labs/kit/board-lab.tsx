@@ -1,10 +1,8 @@
 'use client';
 
-import { readInstrument, type Issue } from '@knj/lab-kit';
+import type { Issue } from '@knj/lab-kit';
 import {
   BOARD_AMMETER,
-  BOARD_GX,
-  BOARD_GY,
   BOARD_KINDS,
   BOARD_LIMITS,
   BOARD_VOLTMETER,
@@ -18,22 +16,99 @@ import {
   voltage,
   type BoardElement,
   type BoardKind,
-  type BoardRun,
   type BoardState,
 } from '@knj/physics';
-import { fmtNum, GameChart, useMeasuredWidth } from '@knj/ui/game';
+import { cn } from '@knj/ui';
+import { fmtNum, GameChart } from '@knj/ui/game';
+import { type SceneCamera, useViewMode, ViewToggle } from '@knj/ui/game3d';
+import {
+  Check,
+  Circle,
+  Focus,
+  MousePointer2,
+  Pause,
+  Play,
+  Rotate3d,
+  Scan,
+  ZoomIn,
+  ZoomOut,
+} from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import { useEffect, useMemo, useState } from 'react';
+import dynamic from 'next/dynamic';
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type PointerEvent as RPointerEvent,
+} from 'react';
+import { LabThemeToggle } from '../lab-theme';
+import { Board, caption, ElementFields, type BoardT } from './board-2d';
+import {
+  edgeFrame,
+  experimentSteps,
+  fresh,
+  freeSlots,
+  lampCircuit,
+  lampPowerCurve,
+  nearestSlot,
+  nextId,
+  ratedPower,
+  resistorBands,
+  type ExperimentSteps,
+  type Slot,
+} from './board-geometry';
+import { EXPLODABLE, type PartKey } from './board-parts3d';
+import type { BoardPicker } from './board-scene3d';
 import { Readout, Select } from './geometry/shared';
 import { KitFrame, type KitViewProps } from './kit-frame';
-import { NumField } from './num-field';
 
-type T = ReturnType<typeof useTranslations<'labs.kit.board'>>;
 type K = ReturnType<typeof useTranslations<'labs.kit'>>;
 
 const BURN_KEYS = new Set(['lampBurnt', 'fuseBlown', 'ammeterBurnt', 'voltmeterBurnt']);
+const SCENE_HEIGHT = 'clamp(400px, min(64svh, 78vw), 620px)';
+/** The parts of the experiment first, the rest of the kit after them. */
+const PALETTE: BoardKind[] = [
+  'battery',
+  'wire',
+  'resistor',
+  'lamp',
+  'switch',
+  'ammeter',
+  'voltmeter',
+  'rheostat',
+];
+const SPEEDS = [
+  { v: 1, key: 'speed1' },
+  { v: 0.25, key: 'speed025' },
+  { v: 0.1, key: 'speed01' },
+] as const;
+/** Seconds of the experiment kept in the I(t) record. */
+const LOG_SPAN = 20;
 
-/** Ф-30 «Свободная плата» (lab specification, ADR-0017). */
+function StudioLoading() {
+  const t = useTranslations('labs.view');
+  return (
+    <div
+      className="flex items-center justify-center bg-bg text-sm text-text-muted"
+      style={{ height: SCENE_HEIGHT }}
+    >
+      {t('loading')}
+    </div>
+  );
+}
+
+const BoardScene3D = dynamic(() => import('./board-scene3d'), {
+  ssr: false,
+  loading: StudioLoading,
+});
+
+/**
+ * Ф-30 «Свободная плата» (lab specification, ADR-0017) as the circuit studio (owner's brief,
+ * 13.12.2026): the 3D world with the board, the object inspector, the controls of the
+ * experiment and live analytics. The flat board with school symbols stays as the 2D view.
+ */
 export default function BoardLab(props: KitViewProps<BoardState>) {
   const t = useTranslations('labs.kit.board');
   const k = useTranslations('labs.kit');
@@ -42,7 +117,7 @@ export default function BoardLab(props: KitViewProps<BoardState>) {
       lab={board}
       {...props}
       render={({ state, setState, solution, hidden }) => (
-        <Scene
+        <Studio
           state={state}
           setState={setState}
           values={solution.values}
@@ -56,34 +131,78 @@ export default function BoardLab(props: KitViewProps<BoardState>) {
   );
 }
 
-/** Defaults of a new element of a kind. */
-function fresh(kind: BoardKind): Partial<BoardElement> {
-  switch (kind) {
-    case 'battery':
-      return { emf: 4.5, r: 0.5 };
-    case 'resistor':
-      return { R: 10 };
-    case 'rheostat':
-      return { R: 20, pos: 0.5 };
-    case 'lamp':
-      return { un: 3.5, in: 0.28 };
-    case 'heater':
-      return { un: 12, pn: 24 };
-    case 'switch':
-      return { closed: true };
-    case 'fuse':
-      return { imax: 2 };
-    case 'ammeter':
-    case 'voltmeter':
-      return { range: 1, ideal: true };
-    case 'capacitor':
-      return { C: 1e-4 };
-    default:
-      return {};
-  }
+/** Small school symbol of a part for the palette. */
+function KindIcon({ kind }: { kind: BoardKind }) {
+  const s = {
+    stroke: 'currentColor',
+    strokeWidth: 1.8,
+    fill: 'none',
+    strokeLinecap: 'round' as const,
+  };
+  const body = (() => {
+    switch (kind) {
+      case 'battery':
+        return (
+          <>
+            <path d="M2 12h8M14 12h8" {...s} />
+            <path d="M10 6v12" {...s} />
+            <path d="M14 9v6" {...s} strokeWidth={3.2} />
+          </>
+        );
+      case 'wire':
+        return <path d="M3 15c5-7 13-7 18 0" {...s} />;
+      case 'resistor':
+      case 'rheostat':
+        return (
+          <>
+            <path d="M2 12h4M18 12h4" {...s} />
+            <rect x="6" y="9" width="12" height="6" rx="1" {...s} />
+            {kind === 'rheostat' ? <path d="M7 19 17 5" {...s} /> : null}
+          </>
+        );
+      case 'lamp':
+        return (
+          <>
+            <circle cx="12" cy="12" r="6" {...s} />
+            <path d="m8 8 8 8M16 8l-8 8M2 12h4M18 12h4" {...s} />
+          </>
+        );
+      case 'switch':
+        return (
+          <>
+            <path d="M2 14h5M17 14h5M7 14l9-6" {...s} />
+            <circle cx="7" cy="14" r="1.3" fill="currentColor" />
+            <circle cx="17" cy="14" r="1.3" fill="currentColor" />
+          </>
+        );
+      default:
+        return (
+          <>
+            <circle cx="12" cy="12" r="6.5" {...s} />
+            <path d="M2 12h3.5M18.5 12H22" {...s} />
+            <text
+              x="12"
+              y="15.5"
+              textAnchor="middle"
+              fontSize="9"
+              fontWeight="700"
+              fill="currentColor"
+              stroke="none"
+            >
+              {kind === 'ammeter' ? 'A' : 'V'}
+            </text>
+          </>
+        );
+    }
+  })();
+  return (
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+      {body}
+    </svg>
+  );
 }
 
-function Scene({
+function Studio({
   state,
   setState,
   values,
@@ -97,15 +216,35 @@ function Scene({
   values: Record<string, number>;
   issues: Issue[];
   hidden: string | null;
-  t: T;
+  t: BoardT;
   k: K;
 }) {
   const u = (x: string) => k(`units.${x}` as 'units.m');
+  const lt = useTranslations('labs');
+  const view = useViewMode();
+  const camera = useRef<SceneCamera | null>(null);
+  const picker = useRef<BoardPicker | null>(null);
+  const onPicker = useCallback((p: BoardPicker | null) => {
+    picker.current = p;
+  }, []);
   const [tool, setTool] = useState<'select' | BoardKind>('select');
   const [selected, setSelected] = useState<string | null>(null);
+  const [xray, setXray] = useState(false);
+  const [charges, setCharges] = useState(true);
+  const [speed, setSpeed] = useState(1);
+  const [paused, setPaused] = useState(false);
+  const [explodeId, setExplodeId] = useState<string | null>(null);
+  const [spin, setSpin] = useState(false);
+  const [ghost, setGhost] = useState<{ kind: BoardKind; slot: Slot } | null>(null);
+  const three = view.ready && view.view === '3d' && view.quality !== '2d';
+
   const ok = !issues.some((i) => i.kind === 'impossible');
   const run = useMemo(() => (ok && state.on ? runBoard(state) : null), [state, ok]);
   const set = (p: Partial<BoardState>) => setState({ ...state, ...p });
+  const stateRef = useRef(state);
+  useEffect(() => {
+    stateRef.current = state;
+  });
 
   // A burnt element stays burnt until «Заменить».
   useEffect(() => {
@@ -113,6 +252,10 @@ function Scene({
     const add = ids.filter((id) => !state.burnt.includes(id));
     if (add.length) setState({ ...state, burnt: [...state.burnt, ...add] });
   }, [issues]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  useEffect(() => {
+    camera.current?.spin?.(spin && three);
+  }, [spin, three]);
 
   // In task mode the readings that give the asked value directly are masked.
   const hideI = hidden !== null && (hidden === 'I' || hidden === 'A' || /^I\d$/.test(hidden));
@@ -135,158 +278,693 @@ function Scene({
     return n >= 0 ? `${letter}${n + 1}` : t(`short.${e.kind}` as 'short.lamp');
   };
 
-  const place = (x: number, y: number, dir: 'h' | 'v') => {
-    if (tool === 'select') return;
-    const n = Math.max(0, ...state.elements.map((e) => Number(e.id.slice(1)) || 0)) + 1;
-    const el = { id: `e${n}`, kind: tool, x, y, dir, rev: false, ...fresh(tool) } as BoardElement;
-    set({ elements: [...state.elements, el] });
+  const place = (slot: Slot, kind: BoardKind) => {
+    const s = stateRef.current;
+    const el = { id: nextId(s), kind, ...slot, rev: false, ...fresh(kind) } as BoardElement;
+    setState({ ...s, elements: [...s.elements, el] });
     setSelected(el.id);
+  };
+  const move = (id: string, slot: Slot) => {
+    const s = stateRef.current;
+    setState({ ...s, elements: s.elements.map((e) => (e.id === id ? { ...e, ...slot } : e)) });
   };
   const sel = state.elements.find((e) => e.id === selected) ?? null;
   const patch = (p: Partial<BoardElement>) =>
     sel && set({ elements: state.elements.map((e) => (e.id === sel.id ? { ...e, ...p } : e)) });
+  const select = (id: string | null) => {
+    setSelected(id);
+    if (id !== explodeId) setExplodeId(null);
+  };
+
+  // Steps of the experiment; the last two are things the student does with a glowing lamp.
+  const steps = experimentSteps(state, run);
+  const [did, setDid] = useState({ toggle: false, vary: false });
+  const prev = useRef<{ state: BoardState; lit: boolean } | null>(null);
+  useEffect(() => {
+    const p = prev.current;
+    if (p && p.lit) {
+      const opened = state.elements.some(
+        (e) =>
+          e.kind === 'switch' &&
+          e.closed === false &&
+          p.state.elements.find((q) => q.id === e.id)?.closed !== false,
+      );
+      const varied = state.elements.some(
+        (e) =>
+          (e.kind === 'resistor' || e.kind === 'rheostat') &&
+          p.state.elements.some(
+            (q) => q.id === e.id && (q.R !== e.R || q.pos !== e.pos) && steps.lit,
+          ),
+      );
+      if ((opened && !did.toggle) || (varied && !did.vary))
+        setDid({ toggle: did.toggle || opened, vary: did.vary || varied });
+    }
+    prev.current = { state, lit: steps.lit };
+  }, [state]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Dragging a part from the palette onto the board (3D); a tap just picks the tool.
+  const startDrag = (kind: BoardKind) => (ev: RPointerEvent<HTMLButtonElement>) => {
+    if (!three || ev.button !== 0) return;
+    const sx = ev.clientX;
+    const sy = ev.clientY;
+    let moved = false;
+    let slot: Slot | null = null;
+    const mv = (e: PointerEvent) => {
+      if (!moved && Math.hypot(e.clientX - sx, e.clientY - sy) < 8) return;
+      moved = true;
+      const pt = picker.current?.(e.clientX, e.clientY);
+      slot = pt ? nearestSlot(pt[0], pt[1], freeSlots(stateRef.current)) : null;
+      setGhost(slot ? { kind, slot } : null);
+    };
+    const up = () => {
+      window.removeEventListener('pointermove', mv);
+      window.removeEventListener('pointerup', up);
+      window.removeEventListener('pointercancel', up);
+      setGhost(null);
+      if (moved && slot) {
+        place(slot, kind);
+        setTool('select');
+      }
+    };
+    window.addEventListener('pointermove', mv);
+    window.addEventListener('pointerup', up);
+    window.addEventListener('pointercancel', up);
+  };
+
+  const needle = (e: BoardElement): number | null => {
+    if (e.kind !== 'ammeter' && e.kind !== 'voltmeter') return null;
+    if (!run || state.burnt.includes(e.id)) return null;
+    if ((e.kind === 'ammeter' && hideI) || (e.kind === 'voltmeter' && hideU)) return null;
+    const spec = e.kind === 'ammeter' ? BOARD_AMMETER : BOARD_VOLTMETER;
+    const max = spec.ranges[e.range ?? 1]?.max ?? 1;
+    return meterValue(run, e) / max;
+  };
+  const caption3d = (e: BoardElement) =>
+    e.kind === 'wire' && (e.material ?? 'ideal') === 'ideal'
+      ? ''
+      : caption(e, run, label(e), hideI, hideU);
 
   const src = state.elements.find(isSource);
   const E = src?.emf ?? 0;
   const r = src?.r ?? 0;
   const Rext = values.R;
+  const animSpeed = paused ? 0 : speed;
+  const iconButton =
+    'grid size-11 place-items-center rounded-full border border-border bg-surface/85 text-text backdrop-blur transition-colors duration-150 hover:bg-surface-muted aria-pressed:border-accent aria-pressed:text-accent';
+  const chip = (on: boolean) =>
+    cn(
+      'inline-flex min-h-11 items-center gap-2 rounded-full border px-4 text-sm transition-colors duration-150',
+      on
+        ? 'border-accent bg-accent/15 font-semibold text-text'
+        : 'border-border text-text-muted hover:bg-surface-muted',
+    );
+
+  const palette = (vertical: boolean) => (
+    <div
+      role="toolbar"
+      aria-label={t('studio.palette')}
+      aria-orientation={vertical ? 'vertical' : 'horizontal'}
+      className={cn(
+        'flex gap-1.5 rounded-full border border-border/80 bg-bg/80 p-1.5 backdrop-blur-md',
+        vertical ? 'flex-col' : 'w-fit max-w-full flex-row overflow-x-auto',
+      )}
+    >
+      <button
+        type="button"
+        aria-pressed={tool === 'select'}
+        aria-label={t('studio.pointer')}
+        title={t('studio.pointer')}
+        onClick={() => setTool('select')}
+        className={cn(
+          'grid size-11 place-items-center rounded-full transition-colors duration-150',
+          tool === 'select' ? 'bg-text text-bg' : 'text-text hover:bg-surface-muted',
+        )}
+      >
+        <MousePointer2 aria-hidden="true" size={18} />
+      </button>
+      {PALETTE.map((kd) => (
+        <button
+          key={kd}
+          type="button"
+          aria-pressed={tool === kd}
+          aria-label={t(`kinds.${kd}`)}
+          title={t(`kinds.${kd}`)}
+          onPointerDown={startDrag(kd)}
+          onClick={() => setTool(kd)}
+          className={cn(
+            'grid size-11 touch-none place-items-center rounded-full transition-colors duration-150',
+            tool === kd ? 'bg-accent text-accent-contrast' : 'text-text hover:bg-surface-muted',
+          )}
+          data-testid={`palette-${kd}`}
+        >
+          <KindIcon kind={kd} />
+        </button>
+      ))}
+    </div>
+  );
+
+  const selBurnt = sel ? state.burnt.includes(sel.id) : false;
+  const ohmEl =
+    sel && isLoad(sel) ? sel : (state.elements.find((e) => e.kind === 'lamp') ?? loads[0] ?? null);
+  const lamp = state.elements.find((e) => e.kind === 'lamp' && !state.burnt.includes(e.id));
+  const knob = sel?.kind === 'resistor' ? sel : state.elements.find((e) => e.kind === 'resistor');
+  const curve =
+    hidden === null && lamp && knob && state.on
+      ? lampPowerCurve(state, lamp.id, knob.id, Math.max(30, 3 * (knob.R ?? 10)))
+      : null;
 
   return (
     <div className="flex flex-col gap-6">
-      <section className="flex flex-col gap-3">
-        <div className="flex flex-wrap items-end gap-3">
-          <button
-            type="button"
-            className={`min-h-11 rounded-md px-4 text-sm font-semibold ${
-              state.on ? 'bg-accent text-accent-contrast' : 'border border-border'
-            }`}
-            onClick={() => set({ on: !state.on })}
-            aria-pressed={state.on}
-            data-testid="board-power"
-          >
-            {state.on ? t('off') : t('on')}
-          </button>
-          <Select
-            label={t('tool')}
-            value={tool}
-            options={[
-              { value: 'select', label: t('select') },
-              ...BOARD_KINDS.map((kd) => ({ value: kd, label: t(`kinds.${kd}`) })),
-            ]}
-            onChange={setTool}
-            testId="board-tool"
-          />
-          <span className="text-xs text-text-muted" data-testid="board-count">
-            {t('count', {
-              n: state.elements.length,
-              max: BOARD_LIMITS.elements,
-              s: state.elements.filter(isSource).length,
-              smax: BOARD_LIMITS.sources,
-            })}
-          </span>
-        </div>
-        <p className="text-xs text-text-muted">
-          {tool === 'select' ? t('hintSelect') : t('hintPlace')}
-        </p>
-        <Board
-          state={state}
-          run={run}
-          tool={tool}
-          selected={selected}
-          onSelect={setSelected}
-          onPlace={place}
-          label={label}
-          hideI={hideI}
-          hideU={hideU}
-          sceneLabel={t('sceneLabel')}
-          burntText={t('burnt')}
-        />
-      </section>
+      <section
+        aria-label={t('studio.label')}
+        className="lab-studio overflow-hidden rounded-xl bg-bg text-text shadow-raised"
+        data-testid="lab-studio"
+      >
+        <div className="grid lg:grid-cols-[minmax(0,1fr)_21rem]">
+          {/* 3D world. */}
+          <div className="min-w-0">
+            <div className="relative">
+              {three ? (
+                <BoardScene3D
+                  quality={view.quality === 'high' ? 'high' : 'low'}
+                  onFps={view.reportFps}
+                  onContextLost={view.lost}
+                  height={SCENE_HEIGHT}
+                  label={t('studio.scene3d')}
+                  resetLabel={lt('view.resetCamera')}
+                  state={state}
+                  run={run}
+                  selected={selected}
+                  tool={tool}
+                  xray={xray}
+                  charges={charges}
+                  speed={animSpeed}
+                  explodeId={explodeId}
+                  ghost={ghost}
+                  caption={caption3d}
+                  partName={(p: PartKey) => t(`parts.${p}`)}
+                  burntText={t('burnt')}
+                  needle={needle}
+                  onSelect={select}
+                  onPlace={(s) => tool !== 'select' && place(s, tool)}
+                  onMove={move}
+                  cameraRef={camera}
+                  onPicker={onPicker}
+                />
+              ) : (
+                <div className="flex flex-col gap-3 p-4 pt-20">
+                  {palette(false)}
+                  <Board
+                    state={state}
+                    run={run}
+                    tool={tool}
+                    selected={selected}
+                    onSelect={select}
+                    onPlace={(x, y, dir) => tool !== 'select' && place({ x, y, dir }, tool)}
+                    label={label}
+                    hideI={hideI}
+                    hideU={hideU}
+                    sceneLabel={t('sceneLabel')}
+                    burntText={t('burnt')}
+                  />
+                </div>
+              )}
+              {three ? (
+                <div className="absolute top-4 left-4 max-md:hidden">{palette(true)}</div>
+              ) : null}
+              <div className="absolute top-4 right-4 flex items-center gap-2">
+                <LabThemeToggle />
+                <ViewToggle
+                  view={view.view}
+                  canUse3d={view.webgl}
+                  onChange={view.choose}
+                  label={lt('view.label')}
+                />
+              </div>
+              {three ? (
+                <>
+                  <p className="pointer-events-none absolute bottom-4 left-20 max-w-xs text-xs text-text-muted max-sm:hidden">
+                    {tool === 'select' ? t('studio.hint3d') : t('hintPlace')}
+                  </p>
+                  <div
+                    role="group"
+                    aria-label={lt('workbench.navigation')}
+                    className="absolute right-4 bottom-4 flex items-center gap-2"
+                  >
+                    <button
+                      type="button"
+                      onClick={() => camera.current?.zoom(0.8)}
+                      aria-label={lt('workbench.zoomIn')}
+                      title={lt('workbench.zoomIn')}
+                      className={iconButton}
+                    >
+                      <ZoomIn aria-hidden="true" size={18} />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => camera.current?.zoom(1.25)}
+                      aria-label={lt('workbench.zoomOut')}
+                      title={lt('workbench.zoomOut')}
+                      className={iconButton}
+                    >
+                      <ZoomOut aria-hidden="true" size={18} />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setSpin(!spin)}
+                      aria-pressed={spin}
+                      aria-label={t('studio.spin')}
+                      title={t('studio.spin')}
+                      className={iconButton}
+                      data-testid="board-spin"
+                    >
+                      <Rotate3d aria-hidden="true" size={18} />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSpin(false);
+                        camera.current?.reset();
+                      }}
+                      aria-label={lt('view.resetCamera')}
+                      title={lt('view.resetCamera')}
+                      className={iconButton}
+                    >
+                      <Scan aria-hidden="true" size={18} />
+                    </button>
+                  </div>
+                </>
+              ) : null}
+              {view.degraded ? (
+                <p className="absolute bottom-20 left-4 max-w-sm rounded-md bg-surface/90 px-3 py-2 text-xs text-text-muted">
+                  {lt('view.degraded')}
+                </p>
+              ) : null}
+            </div>
+            {three ? <div className="p-3 md:hidden">{palette(false)}</div> : null}
+          </div>
 
-      {sel ? (
-        <section
-          className="flex flex-col gap-3 rounded-md border border-border p-3"
-          aria-labelledby="board-sel"
-          data-testid="board-selected"
-        >
-          <h2 id="board-sel" className="text-sm font-semibold">
-            {`${label(sel)} · ${t(`kinds.${sel.kind}`)}`}
-          </h2>
-          <ElementFields e={sel} patch={patch} t={t} u={u} />
-          {run && !state.burnt.includes(sel.id) ? (
-            <div className="grid grid-cols-3 gap-2" data-testid="board-sel-values">
-              <Readout label={t('value.I')}>
-                {hideI
-                  ? '?'
-                  : `${fmtNum(Math.abs(isSource(sel) ? sourceCurrent(run, sel) : (run.I[sel.id] ?? 0)), 3)} ${u('A')}`}
+          {/* Object inspector. */}
+          <aside
+            aria-labelledby="board-inspector"
+            className="flex flex-col gap-4 border-t border-border/70 p-4 md:p-5 lg:border-t-0 lg:border-l"
+          >
+            <h2
+              id="board-inspector"
+              className="text-xs font-semibold tracking-wide text-text-muted uppercase"
+            >
+              {t('studio.inspector')}
+            </h2>
+            {sel ? (
+              <div className="flex flex-col gap-4" data-testid="board-selected">
+                <div>
+                  <p className="text-lg font-semibold" id="board-sel">
+                    {label(sel) === t(`kinds.${sel.kind}`)
+                      ? label(sel)
+                      : `${label(sel)} · ${t(`kinds.${sel.kind}`)}`}
+                  </p>
+                  {selBurnt ? <p className="text-sm text-danger">{t('burnt')}</p> : null}
+                </div>
+                {sel.kind === 'switch' ? (
+                  <button
+                    type="button"
+                    onClick={() => patch({ closed: sel.closed === false })}
+                    className="inline-flex min-h-11 items-center justify-center rounded-full bg-accent px-5 font-semibold text-accent-contrast transition-colors duration-150 hover:bg-accent-hover"
+                    data-testid="board-toggle"
+                  >
+                    {sel.closed === false ? t('studio.close') : t('studio.open')}
+                  </button>
+                ) : null}
+                <ElementFields e={sel} patch={patch} t={t} u={u} />
+                {run && !selBurnt ? (
+                  <dl className="grid grid-cols-3 gap-2" data-testid="board-sel-values">
+                    {(
+                      [
+                        [
+                          'I',
+                          hideI
+                            ? '?'
+                            : `${fmtNum(Math.abs(isSource(sel) ? sourceCurrent(run, sel) : (run.I[sel.id] ?? 0)), 3)} ${u('A')}`,
+                          'text-warning',
+                        ],
+                        [
+                          'U',
+                          hideU ? '?' : `${fmtNum(Math.abs(voltage(run, sel)), 3)} ${u('V')}`,
+                          'text-info',
+                        ],
+                        [
+                          'P',
+                          hideP || hideI || hideU
+                            ? '?'
+                            : `${fmtNum(Math.abs(powerOf(run, sel)), 3)} ${u('W')}`,
+                          'text-success',
+                        ],
+                      ] as const
+                    ).map(([q, v, tone]) => (
+                      <div
+                        key={q}
+                        className="rounded-md border border-border/70 bg-surface px-2.5 py-2"
+                      >
+                        <dt className="text-xs text-text-muted">{t(`value.${q}`)}</dt>
+                        <dd className={cn('font-num text-sm font-semibold', tone)}>{v}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                ) : null}
+                {sel.kind === 'lamp' && run && !selBurnt && !(hideP || hideI || hideU) ? (
+                  <p className="text-sm text-text-muted" data-testid="board-brightness">
+                    {t('studio.brightness', {
+                      p: fmtNum((100 * Math.abs(powerOf(run, sel))) / ratedPower(sel), 0),
+                    })}
+                  </p>
+                ) : null}
+                {sel.kind === 'resistor' ? (
+                  <p className="text-sm text-text-muted">
+                    {t('studio.bands', {
+                      bands: resistorBands(sel.R ?? 10)
+                        .map((b) => t(`bands.${b}`))
+                        .join(', '),
+                    })}
+                  </p>
+                ) : null}
+                {sel.kind === 'battery' ? (
+                  <p className="text-sm text-text-muted">{t('studio.polarity')}</p>
+                ) : null}
+                <div className="flex flex-wrap gap-2">
+                  {three && EXPLODABLE.has(sel.kind) ? (
+                    <button
+                      type="button"
+                      aria-pressed={explodeId === sel.id}
+                      onClick={() => {
+                        const on = explodeId !== sel.id;
+                        setExplodeId(on ? sel.id : null);
+                        if (on) {
+                          // Come closer to see the parts.
+                          const { at } = edgeFrame(sel);
+                          setXray(false);
+                          setSpin(false);
+                          camera.current?.focus?.([at[0], 1.4, at[2]], 5.2);
+                        }
+                      }}
+                      className={chip(explodeId === sel.id)}
+                      data-testid="board-explode"
+                    >
+                      {explodeId === sel.id ? t('studio.assemble') : t('studio.explode')}
+                    </button>
+                  ) : null}
+                  {three ? (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const { at } = edgeFrame(sel);
+                        setSpin(false);
+                        camera.current?.focus?.([at[0], 0.7, at[2]], 4);
+                      }}
+                      className={chip(false)}
+                    >
+                      <Focus aria-hidden="true" size={16} />
+                      {t('studio.focus')}
+                    </button>
+                  ) : null}
+                  {isSource(sel) || sel.kind === 'ammeter' || sel.kind === 'voltmeter' ? (
+                    <button
+                      type="button"
+                      className={chip(false)}
+                      onClick={() => patch({ rev: !sel.rev })}
+                      data-testid="board-flip"
+                    >
+                      {t('flip')}
+                    </button>
+                  ) : null}
+                  {selBurnt ? (
+                    <button
+                      type="button"
+                      className={chip(false)}
+                      onClick={() => set({ burnt: state.burnt.filter((id) => id !== sel.id) })}
+                      data-testid="board-replace"
+                    >
+                      {t('replace')}
+                    </button>
+                  ) : null}
+                  <button
+                    type="button"
+                    className={chip(false)}
+                    onClick={() => {
+                      set({
+                        elements: state.elements.filter((e) => e.id !== sel.id),
+                        burnt: state.burnt.filter((id) => id !== sel.id),
+                      });
+                      select(null);
+                    }}
+                    data-testid="board-delete"
+                  >
+                    {t('delete')}
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <p className="text-sm text-text-muted">{t('studio.nothing')}</p>
+            )}
+            <div className="mt-auto flex flex-col gap-2 border-t border-border/70 pt-4">
+              <h3 className="text-sm font-semibold">{t('studio.parts')}</h3>
+              {state.elements.length ? (
+                <ul className="flex max-h-56 flex-wrap gap-1.5 overflow-y-auto">
+                  {state.elements
+                    .filter((e) => e.kind !== 'wire')
+                    .map((e) => (
+                      <li key={e.id}>
+                        <button
+                          type="button"
+                          aria-pressed={e.id === selected}
+                          onClick={() => select(e.id === selected ? null : e.id)}
+                          className={cn(
+                            'min-h-9 rounded-full border px-3 text-sm',
+                            e.id === selected
+                              ? 'border-accent text-text'
+                              : 'border-border text-text-muted hover:bg-surface-muted',
+                            state.burnt.includes(e.id) && 'text-danger',
+                          )}
+                          data-part-kind={e.kind}
+                        >
+                          {label(e)}
+                        </button>
+                      </li>
+                    ))}
+                </ul>
+              ) : (
+                <p className="text-sm text-text-muted">{t('studio.empty')}</p>
+              )}
+            </div>
+          </aside>
+        </div>
+
+        <div className="grid gap-4 border-t border-border/70 p-4 md:p-5 lg:grid-cols-[21rem_minmax(0,1fr)]">
+          {/* Experiment controls. */}
+          <div
+            role="group"
+            aria-labelledby="board-controls"
+            className="flex flex-col gap-4 rounded-lg border border-border/70 bg-surface p-4"
+          >
+            <h2 id="board-controls" className="text-sm font-semibold">
+              {t('studio.controls')}
+            </h2>
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                className={cn(
+                  'inline-flex min-h-11 items-center rounded-full px-5 text-sm font-semibold transition-colors duration-150',
+                  state.on
+                    ? 'bg-accent text-accent-contrast hover:bg-accent-hover'
+                    : 'border border-border hover:bg-surface-muted',
+                )}
+                onClick={() => set({ on: !state.on })}
+                aria-pressed={state.on}
+                data-testid="board-power"
+              >
+                {state.on ? t('off') : t('on')}
+              </button>
+              <button
+                type="button"
+                onClick={() => setPaused(!paused)}
+                className={chip(false)}
+                data-testid="board-pause"
+              >
+                {paused ? (
+                  <Play aria-hidden="true" size={16} />
+                ) : (
+                  <Pause aria-hidden="true" size={16} />
+                )}
+                {paused ? lt('run') : lt('pause')}
+              </button>
+            </div>
+            <div role="group" aria-label={t('studio.speed')} className="flex flex-col gap-1.5">
+              <span className="text-xs text-text-muted">{t('studio.speed')}</span>
+              <div className="flex gap-1.5">
+                {SPEEDS.map((s) => (
+                  <button
+                    key={s.v}
+                    type="button"
+                    aria-pressed={speed === s.v}
+                    onClick={() => setSpeed(s.v)}
+                    className={cn(chip(speed === s.v), 'font-num px-3')}
+                    data-testid={`board-${s.key}`}
+                  >
+                    {t(`studio.${s.key}`)}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <div className="flex flex-wrap gap-1.5">
+              {three ? (
+                <button
+                  type="button"
+                  aria-pressed={xray}
+                  onClick={() => {
+                    setXray(!xray);
+                    setExplodeId(null);
+                  }}
+                  className={chip(xray)}
+                  data-testid="board-xray"
+                >
+                  {t('studio.xray')}
+                </button>
+              ) : null}
+              <button
+                type="button"
+                aria-pressed={charges}
+                onClick={() => setCharges(!charges)}
+                className={chip(charges)}
+                data-testid="board-charges"
+              >
+                {t('studio.charges')}
+              </button>
+            </div>
+            <div className="flex flex-wrap items-end gap-3">
+              <Select
+                label={t('tool')}
+                value={tool}
+                options={[
+                  { value: 'select', label: t('select') },
+                  ...BOARD_KINDS.map((kd) => ({ value: kd, label: t(`kinds.${kd}`) })),
+                ]}
+                onChange={setTool}
+                testId="board-tool"
+              />
+              <span className="pb-3 text-xs text-text-muted" data-testid="board-count">
+                {t('count', {
+                  n: state.elements.length,
+                  max: BOARD_LIMITS.elements,
+                  s: state.elements.filter(isSource).length,
+                  smax: BOARD_LIMITS.sources,
+                })}
+              </span>
+            </div>
+            <p className="text-xs text-text-muted">
+              {tool === 'select' ? t('hintSelect') : t('hintPlace')}
+            </p>
+            {hidden === null ? (
+              <div className="flex flex-col gap-2 border-t border-border/70 pt-4">
+                <h3 className="text-sm font-semibold">{t('studio.experiment')}</h3>
+                <p className="text-xs text-text-muted">{t('studio.experimentLead')}</p>
+                <div className="flex flex-wrap gap-1.5">
+                  <button
+                    type="button"
+                    className={chip(false)}
+                    onClick={() => {
+                      setState({ elements: [], on: true, burnt: [] });
+                      setDid({ toggle: false, vary: false });
+                      select(null);
+                    }}
+                    data-testid="board-empty"
+                  >
+                    {t('studio.fromScratch')}
+                  </button>
+                  <button
+                    type="button"
+                    className={chip(false)}
+                    onClick={() => {
+                      setState(lampCircuit());
+                      select(null);
+                    }}
+                    data-testid="board-ready"
+                  >
+                    {t('studio.ready')}
+                  </button>
+                </div>
+                <StepList steps={steps} did={did} t={t} />
+              </div>
+            ) : null}
+          </div>
+
+          {/* Live analytics. */}
+          <div
+            role="group"
+            aria-labelledby="board-analytics"
+            className="flex min-w-0 flex-col gap-4 rounded-lg border border-border/70 bg-surface p-4"
+          >
+            <h2 id="board-analytics" className="text-sm font-semibold">
+              {t('studio.analytics')}
+            </h2>
+            <div className="grid grid-cols-2 gap-2 sm:grid-cols-5" data-testid="board-values">
+              <Readout label={t('value.Isrc')} testId="readout-I">
+                {hideI ? '?' : show('I', u('A'))}
               </Readout>
-              <Readout label={t('value.U')}>
-                {hideU ? '?' : `${fmtNum(Math.abs(voltage(run, sel)), 3)} ${u('V')}`}
+              <Readout label={t('value.Usrc')} testId="readout-U">
+                {hideU ? '?' : show('U', u('V'))}
               </Readout>
-              <Readout label={t('value.P')}>
-                {hideP || hideI || hideU
-                  ? '?'
-                  : `${fmtNum(Math.abs(powerOf(run, sel)), 3)} ${u('W')}`}
+              <Readout label={t('value.R')} testId="readout-R">
+                {/* An open circuit: the model's U / I is astronomically large. */}
+                {(values.R ?? 0) > 1e9 && hidden !== 'R' ? '∞' : show('R', u('Ohm'))}
+              </Readout>
+              <Readout label={t('value.Pext')} testId="readout-P">
+                {hideP ? '?' : show('P', u('W'))}
+              </Readout>
+              <Readout label={t('value.eta')} testId="readout-eta">
+                {hideU ? '?' : show('eta', '%', 1)}
               </Readout>
             </div>
-          ) : null}
-          <div className="flex flex-wrap gap-2">
-            {isSource(sel) || sel.kind === 'ammeter' || sel.kind === 'voltmeter' ? (
-              <button
-                type="button"
-                className="min-h-11 rounded-md border border-border px-3 text-sm"
-                onClick={() => patch({ rev: !sel.rev })}
-                data-testid="board-flip"
-              >
-                {t('flip')}
-              </button>
+            {hidden === null ? (
+              <>
+                <div className="grid gap-4 xl:grid-cols-2">
+                  <CurrentLog
+                    I={state.on && values.I !== undefined ? Math.abs(values.I) : 0}
+                    speed={animSpeed}
+                    t={t}
+                    u={u}
+                  />
+                  {curve && lamp && knob ? (
+                    <GameChart
+                      title={t('studio.chartLamp', { R: label(knob) })}
+                      xLabel={`R, ${u('Ohm')}`}
+                      yLabel={`P, ${u('W')}`}
+                      series={curve}
+                      xMax={curve[curve.length - 1]!.x}
+                      yMax={Math.max(ratedPower(lamp) * 1.6, ...curve.map((p) => p.y)) * 1.05}
+                      marker={
+                        run && !state.burnt.includes(lamp.id)
+                          ? { x: knob.R ?? 10, y: Math.abs(powerOf(run, lamp)) }
+                          : undefined
+                      }
+                      description={t('studio.chartLampText')}
+                    />
+                  ) : null}
+                </div>
+                <div className="grid items-start gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)]">
+                  {ohmEl && run && !state.burnt.includes(ohmEl.id) ? (
+                    <OhmCard e={ohmEl} name={label(ohmEl)} run={run} t={t} u={u} />
+                  ) : null}
+                  <Explanation
+                    state={state}
+                    run={run}
+                    values={values}
+                    issues={issues}
+                    t={t}
+                    u={u}
+                  />
+                </div>
+              </>
             ) : null}
-            {state.burnt.includes(sel.id) ? (
-              <button
-                type="button"
-                className="min-h-11 rounded-md border border-border px-3 text-sm"
-                onClick={() => set({ burnt: state.burnt.filter((id) => id !== sel.id) })}
-                data-testid="board-replace"
-              >
-                {t('replace')}
-              </button>
-            ) : null}
-            <button
-              type="button"
-              className="min-h-11 rounded-md border border-border px-3 text-sm"
-              onClick={() => {
-                set({
-                  elements: state.elements.filter((e) => e.id !== sel.id),
-                  burnt: state.burnt.filter((id) => id !== sel.id),
-                });
-                setSelected(null);
-              }}
-              data-testid="board-delete"
-            >
-              {t('delete')}
-            </button>
           </div>
-        </section>
-      ) : null}
-
-      <section className="flex flex-col gap-2">
-        <h2 className="text-sm font-semibold">{t('results')}</h2>
-        <div className="grid grid-cols-2 gap-2 sm:grid-cols-5" data-testid="board-values">
-          <Readout label={t('value.Isrc')} testId="readout-I">
-            {hideI ? '?' : show('I', u('A'))}
-          </Readout>
-          <Readout label={t('value.Usrc')} testId="readout-U">
-            {hideU ? '?' : show('U', u('V'))}
-          </Readout>
-          <Readout label={t('value.R')} testId="readout-R">
-            {show('R', u('Ohm'))}
-          </Readout>
-          <Readout label={t('value.Pext')} testId="readout-P">
-            {hideP ? '?' : show('P', u('W'))}
-          </Readout>
-          <Readout label={t('value.eta')} testId="readout-eta">
-            {hideU ? '?' : show('eta', '%', 1)}
-          </Readout>
         </div>
       </section>
 
@@ -324,623 +1002,204 @@ function Scene({
   );
 }
 
-function ElementFields({
+function StepList({
+  steps,
+  did,
+  t,
+}: {
+  steps: ExperimentSteps;
+  did: { toggle: boolean; vary: boolean };
+  t: BoardT;
+}) {
+  const all = [
+    ['battery', steps.battery],
+    ['resistor', steps.resistor],
+    ['lamp', steps.lamp],
+    ['switch', steps.switch],
+    ['closed', steps.closed],
+    ['lit', steps.lit],
+    ['toggle', did.toggle],
+    ['vary', did.vary],
+  ] as const;
+  return (
+    <ol className="flex flex-col gap-1.5" data-testid="board-steps">
+      {all.map(([key, done]) => (
+        <li
+          key={key}
+          className={cn('flex items-start gap-2 text-sm', done ? 'text-text' : 'text-text-muted')}
+          data-done={done || undefined}
+        >
+          {done ? (
+            <Check aria-hidden="true" size={16} className="mt-0.5 shrink-0 text-success" />
+          ) : (
+            <Circle aria-hidden="true" size={16} className="mt-0.5 shrink-0" />
+          )}
+          <span>
+            {t(`steps.${key}`)}
+            <span className="sr-only">{done ? ` — ${t('steps.done')}` : ''}</span>
+          </span>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+/** Ohm's law for one part with its live numbers from the model. */
+function OhmCard({
   e,
-  patch,
+  name,
+  run,
   t,
   u,
 }: {
   e: BoardElement;
-  patch: (p: Partial<BoardElement>) => void;
-  t: T;
+  name: string;
+  run: NonNullable<ReturnType<typeof runBoard>>;
+  t: BoardT;
   u: (x: string) => string;
 }) {
-  const num = (
-    key: keyof BoardElement,
-    unit: string,
-    min: number,
-    max: number,
-    value: number,
-    scale = 1,
-  ) => (
-    <NumField
-      key={key}
-      label={t(`field.${key}` as 'field.R')}
-      unit={unit}
-      value={Math.round(value * scale * 1e6) / 1e6}
-      min={min}
-      max={max}
-      allowEmpty={false}
-      onChange={(v) => v !== undefined && patch({ [key]: v / scale })}
-      testId={`board-f-${key}`}
-    />
-  );
-  const range = (ranges: { max: number }[], unit: string) => (
-    <Select
-      label={t('field.range')}
-      value={String(e.range ?? 1)}
-      options={ranges.map((x, i) => ({ value: String(i), label: `${fmtNum(x.max, 2)} ${unit}` }))}
-      onChange={(v) => patch({ range: Number(v) })}
-      testId="board-f-range"
-    />
-  );
-  const ideal = (
-    <Select
-      label={t('field.ideal')}
-      value={e.ideal === false ? 'real' : 'ideal'}
-      options={[
-        { value: 'ideal', label: t('ideal') },
-        { value: 'real', label: e.kind === 'ammeter' ? t('realA') : t('realV') },
-      ]}
-      onChange={(v) => patch({ ideal: v === 'ideal' })}
-      testId="board-f-ideal"
-    />
-  );
+  const I = Math.abs(run.I[e.id] ?? 0);
+  const U = Math.abs(voltage(run, e));
+  const R = I > 1e-9 ? U / I : null;
   return (
-    <div className="flex flex-wrap items-end gap-2">
-      {e.kind === 'battery' ? (
-        <>
-          {num('emf', u('V'), 0, 250, e.emf ?? 4.5)}
-          {num('r', u('Ohm'), 0, 100, e.r ?? 0)}
-        </>
-      ) : null}
-      {e.kind === 'resistor' ? (
-        <>
-          {num('R', u('Ohm'), 0.1, 1e6, e.R ?? 10)}
-          <NumField
-            label={t('field.pmax')}
-            unit={u('W')}
-            value={e.pmax}
-            min={0.25}
-            max={1e4}
-            onChange={(pmax) => patch({ pmax })}
-            testId="board-f-pmax"
-          />
-        </>
-      ) : null}
-      {e.kind === 'rheostat' ? (
-        <>
-          {num('R', u('Ohm'), 1, 1000, e.R ?? 20)}
-          {num('pos', '%', 0, 100, e.pos ?? 0.5, 100)}
-        </>
-      ) : null}
-      {e.kind === 'lamp' ? (
-        <>
-          {num('un', u('V'), 0.5, 1000, e.un ?? 3.5)}
-          {num('in', u('A'), 0.01, 100, e.in ?? 0.28)}
-        </>
-      ) : null}
-      {e.kind === 'heater' ? (
-        <>
-          {num('un', u('V'), 0.5, 1000, e.un ?? 12)}
-          {num('pn', u('W'), 1, 1e5, e.pn ?? 24)}
-        </>
-      ) : null}
-      {e.kind === 'fuse' ? num('imax', u('A'), 0.5, 10, e.imax ?? 2) : null}
-      {e.kind === 'switch' ? (
-        <Select
-          label={t('field.closed')}
-          value={e.closed === false ? 'open' : 'closed'}
-          options={[
-            { value: 'closed', label: t('closed') },
-            { value: 'open', label: t('open') },
-          ]}
-          onChange={(v) => patch({ closed: v === 'closed' })}
-          testId="board-f-closed"
-        />
-      ) : null}
-      {e.kind === 'ammeter' ? (
-        <>
-          {range(BOARD_AMMETER.ranges, u('A'))}
-          {ideal}
-        </>
-      ) : null}
-      {e.kind === 'voltmeter' ? (
-        <>
-          {range(BOARD_VOLTMETER.ranges, u('V'))}
-          {ideal}
-        </>
-      ) : null}
-      {e.kind === 'wire' ? (
-        <>
-          <Select
-            label={t('field.material')}
-            value={e.material ?? 'ideal'}
-            options={(['ideal', 'copper', 'aluminium', 'nickelin', 'nichrome'] as const).map(
-              (m) => ({
-                value: m,
-                label: t(`materials.${m}`),
-              }),
-            )}
-            onChange={(material) => patch({ material })}
-            testId="board-f-material"
-          />
-          {e.material && e.material !== 'ideal' ? (
-            <>
-              {num('l', u('m'), 0.01, 1000, e.l ?? 1)}
-              {num('S', 'мм²', 0.01, 100, e.S ?? 1)}
-            </>
-          ) : null}
-        </>
-      ) : null}
-      {e.kind === 'capacitor' ? num('C', 'мкФ', 0.001, 1e6, e.C ?? 1e-4, 1e6) : null}
+    <div
+      className="flex flex-col justify-center gap-2 rounded-md border border-border/70 bg-bg px-4 py-3 text-center"
+      data-testid="board-ohm"
+    >
+      <p className="text-xs text-text-muted">{t('studio.ohm', { name })}</p>
+      <p className="font-num text-lg text-success">{'I = U / R'}</p>
+      <p className="font-num text-sm text-text">
+        {R === null
+          ? `I = 0 ${u('A')}`
+          : `${fmtNum(I, 3)} ${u('A')} = ${fmtNum(U, 3)} ${u('V')} / ${fmtNum(R, 3)} ${u('Ohm')}`}
+      </p>
     </div>
   );
 }
 
-// ---------- the board
-
-function Board({
+/** What happens in the circuit, in words, with the model's numbers. */
+function Explanation({
   state,
   run,
-  tool,
-  selected,
-  onSelect,
-  onPlace,
-  label,
-  hideI,
-  hideU,
-  sceneLabel,
-  burntText,
+  values,
+  issues,
+  t,
+  u,
 }: {
   state: BoardState;
-  run: BoardRun | null;
-  tool: 'select' | BoardKind;
-  selected: string | null;
-  onSelect: (id: string | null) => void;
-  onPlace: (x: number, y: number, dir: 'h' | 'v') => void;
-  label: (e: BoardElement) => string;
-  hideI: boolean;
-  hideU: boolean;
-  sceneLabel: string;
-  burntText: string;
+  run: ReturnType<typeof runBoard> | null;
+  values: Record<string, number>;
+  issues: Issue[];
+  t: BoardT;
+  u: (x: string) => string;
 }) {
-  const [ref, W] = useMeasuredWidth<HTMLDivElement>(640);
-  const cell = Math.min(110, (W - 96) / (BOARD_GX - 1));
-  const ox = (W - cell * (BOARD_GX - 1)) / 2;
-  const oy = 34;
-  const H = oy * 2 + cell * (BOARD_GY - 1);
-  const P = (x: number, y: number) => [ox + x * cell, oy + (BOARD_GY - 1 - y) * cell] as const;
-  const taken = new Set(state.elements.map((e) => `${e.x},${e.y},${e.dir}`));
-  const slots: { x: number; y: number; dir: 'h' | 'v' }[] = [];
-  for (let x = 0; x < BOARD_GX; x++)
-    for (let y = 0; y < BOARD_GY; y++) {
-      if (x < BOARD_GX - 1 && !taken.has(`${x},${y},h`)) slots.push({ x, y, dir: 'h' });
-      if (y < BOARD_GY - 1 && !taken.has(`${x},${y},v`)) slots.push({ x, y, dir: 'v' });
+  const src = state.elements.find(isSource);
+  const lines: string[] = [];
+  if (!src) lines.push(t('explain.noSource'));
+  else if (!state.on) lines.push(t('explain.off'));
+  else if (issues.some((i) => i.kind === 'impossible')) lines.push(t('explain.impossible'));
+  else if (!run || values.I === undefined || Math.abs(values.I) < 1e-9) {
+    lines.push(t('explain.open'));
+    if (state.elements.some((e) => e.kind === 'switch' && e.closed === false))
+      lines.push(t('explain.openSwitch'));
+  } else {
+    lines.push(
+      t('explain.closed', {
+        E: fmtNum(src.emf ?? 4.5, 3),
+        I: fmtNum(Math.abs(values.I), 3),
+        u: u('A'),
+        v: u('V'),
+      }),
+    );
+    lines.push(t('explain.series'));
+    for (const lamp of state.elements.filter((e) => e.kind === 'lamp')) {
+      if (state.burnt.includes(lamp.id)) {
+        lines.push(t('explain.burnt'));
+        continue;
+      }
+      const P = Math.abs(powerOf(run, lamp));
+      const pct = (100 * P) / ratedPower(lamp);
+      lines.push(
+        t(pct >= 95 ? 'explain.lampFull' : pct >= 40 ? 'explain.lampBright' : 'explain.lampDim', {
+          U: fmtNum(Math.abs(voltage(run, lamp)), 3),
+          P: fmtNum(P, 3),
+          pct: fmtNum(pct, 0),
+        }),
+      );
+      break;
     }
-  const used = new Set<string>();
-  for (const e of state.elements) {
-    used.add(`${e.x},${e.y}`);
-    used.add(e.dir === 'h' ? `${e.x + 1},${e.y}` : `${e.x},${e.y + 1}`);
+    if (state.elements.some((e) => e.kind === 'resistor' || e.kind === 'rheostat'))
+      lines.push(t('explain.resistor'));
+    lines.push(t('explain.charges'));
   }
-
   return (
-    <div ref={ref} className="overflow-hidden rounded-md border border-border bg-surface">
-      <svg
-        viewBox={`0 0 ${W} ${H}`}
-        className="block w-full touch-manipulation"
-        role="img"
-        aria-label={sceneLabel}
-        data-testid="board-scene"
-      >
-        {Array.from({ length: BOARD_GX * BOARD_GY }, (_, i) => {
-          const x = i % BOARD_GX;
-          const y = Math.floor(i / BOARD_GX);
-          const [px, py] = P(x, y);
-          return (
-            <circle
-              key={i}
-              cx={px}
-              cy={py}
-              r={used.has(`${x},${y}`) ? 3 : 1.6}
-              className={used.has(`${x},${y}`) ? 'fill-text' : 'fill-text-muted'}
-            />
-          );
-        })}
-        {tool !== 'select'
-          ? slots.map((s) => {
-              const [x1, y1] = P(s.x, s.y);
-              const [x2, y2] = s.dir === 'h' ? P(s.x + 1, s.y) : P(s.x, s.y + 1);
-              return (
-                <g
-                  key={`${s.x},${s.y},${s.dir}`}
-                  onClick={() => onPlace(s.x, s.y, s.dir)}
-                  className="cursor-pointer"
-                  data-testid={`slot-${s.x}-${s.y}-${s.dir}`}
-                >
-                  <line
-                    x1={x1}
-                    y1={y1}
-                    x2={x2}
-                    y2={y2}
-                    className="stroke-border"
-                    strokeDasharray="3 5"
-                  />
-                  <Hit x1={x1} y1={y1} x2={x2} y2={y2} w={22} />
-                </g>
-              );
-            })
-          : null}
-        {state.elements.map((e) => {
-          const [x1, y1] = P(e.x, e.y);
-          const [x2, y2] = e.dir === 'h' ? P(e.x + 1, e.y) : P(e.x, e.y + 1);
-          const burnt = state.burnt.includes(e.id);
-          const I = run && !burnt ? (run.I[e.id] ?? 0) : 0;
-          return (
-            <g
-              key={e.id}
-              onClick={() => onSelect(e.id === selected ? null : e.id)}
-              className="cursor-pointer"
-              data-testid={`el-${e.id}`}
-              data-kind={e.kind}
-              data-burnt={burnt || undefined}
-            >
-              <Hit x1={x1} y1={y1} x2={x2} y2={y2} w={24} />
-              <Symbol
-                e={e}
-                x1={x1}
-                y1={y1}
-                x2={x2}
-                y2={y2}
-                L={cell}
-                selected={e.id === selected}
-                burnt={burnt}
-                glow={glowOf(e, run, burnt)}
-              />
-              {Math.abs(I) > 1e-6 ? <Flow x1={x1} y1={y1} x2={x2} y2={y2} I={I} /> : null}
-              <text
-                // Captions go outwards on the edges of the board, so neighbours do not overlap.
-                x={(x1 + x2) / 2 + (e.dir === 'h' ? 0 : e.x === 0 ? -cell * 0.18 : cell * 0.18)}
-                y={(y1 + y2) / 2 + (e.dir === 'h' ? (e.y === 0 ? cell * 0.32 : -cell * 0.2) : 4)}
-                textAnchor={e.dir === 'h' ? 'middle' : e.x === 0 ? 'end' : 'start'}
-                className={`${cell < 70 ? 'text-[9px]' : 'text-[11px]'} ${burnt ? 'fill-danger' : 'fill-text'}`}
-              >
-                {e.kind === 'wire' && (e.material ?? 'ideal') === 'ideal'
-                  ? ''
-                  : burnt
-                    ? burntText
-                    : caption(e, run, label(e), hideI, hideU)}
-              </text>
-            </g>
-          );
-        })}
-      </svg>
+    <div className="flex flex-col gap-2" data-testid="board-explain">
+      <h3 className="text-sm font-semibold">{t('studio.explainTitle')}</h3>
+      {lines.map((l, i) => (
+        <p key={i} className="text-sm text-text-muted">
+          {l}
+        </p>
+      ))}
     </div>
   );
 }
 
-/** A transparent tap target around an edge (a bare line has an empty box). */
-function Hit({ x1, y1, x2, y2, w }: { x1: number; y1: number; x2: number; y2: number; w: number }) {
-  return (
-    <rect
-      x={Math.min(x1, x2) - (x1 === x2 ? w / 2 : 0)}
-      y={Math.min(y1, y2) - (y1 === y2 ? w / 2 : 0)}
-      width={Math.abs(x2 - x1) || w}
-      height={Math.abs(y2 - y1) || w}
-      fill="transparent"
-    />
-  );
-}
-
-/** Lamp brightness 0…1 by power over the rated one. */
-function glowOf(e: BoardElement, run: BoardRun | null, burnt: boolean): number {
-  if (!run || burnt || (e.kind !== 'lamp' && e.kind !== 'heater')) return 0;
-  const Pn = e.kind === 'lamp' ? (e.un ?? 3.5) * (e.in ?? 0.28) : (e.pn ?? 24);
-  return Math.min(1, Math.abs(powerOf(run, e)) / Pn);
-}
-
-function caption(
-  e: BoardElement,
-  run: BoardRun | null,
-  name: string,
-  hideI: boolean,
-  hideU: boolean,
-): string {
-  const f = (x: number) => fmtNum(x, 3);
-  switch (e.kind) {
-    case 'battery':
-      return `ε ${f(e.emf ?? 4.5)} В${(e.r ?? 0) > 0 ? `, r ${f(e.r!)}` : ''}`;
-    case 'resistor':
-      return `${name} ${f(e.R ?? 10)} Ом`;
-    case 'rheostat':
-      return `${name} ${f((e.R ?? 20) * (e.pos ?? 0.5))} Ом`;
-    case 'lamp':
-      return `${name} ${f(e.un ?? 3.5)} В ${f(e.in ?? 0.28)} А`;
-    case 'heater':
-      return `${name} ${f(e.pn ?? 24)} Вт`;
-    case 'fuse':
-      return `${f(e.imax ?? 2)} А`;
-    case 'switch':
-      return e.closed === false ? 'K ⌐' : 'K';
-    case 'capacitor':
-      return 'C';
-    case 'wire':
-      return `${f(((e.material === 'copper' ? 0.017 : e.material === 'aluminium' ? 0.028 : e.material === 'nickelin' ? 0.42 : 1.1) * (e.l ?? 1)) / (e.S ?? 1))} Ом`;
-    case 'ammeter':
-    case 'voltmeter': {
-      if ((e.kind === 'ammeter' && hideI) || (e.kind === 'voltmeter' && hideU)) return '?';
-      if (!run) return e.kind === 'ammeter' ? 'A' : 'V';
-      const spec = e.kind === 'ammeter' ? BOARD_AMMETER : BOARD_VOLTMETER;
-      const rd = readInstrument(spec, meterValue(run, e), e.range ?? 1);
-      if (rd.overflow) return 'OL';
-      if (rd.reversed) return '←0';
-      return `${fmtNum(rd.shown, 3)} ${e.kind === 'ammeter' ? 'А' : 'В'}`;
-    }
-  }
-}
-
-/** Charges moving along an element: speed ∝ current, from «+» to «−». */
-function Flow({
-  x1,
-  y1,
-  x2,
-  y2,
+/** Record of the source current over the time of the experiment (slow motion stretches it). */
+function CurrentLog({
   I,
+  speed,
+  t,
+  u,
 }: {
-  x1: number;
-  y1: number;
-  x2: number;
-  y2: number;
   I: number;
+  speed: number;
+  t: BoardT;
+  u: (x: string) => string;
 }) {
-  const dur = Math.max(0.15, Math.min(4, 1.2 / Math.abs(I)));
+  const [log, setLog] = useState<{ x: number; y: number }[]>([]);
+  const cur = useRef(I);
+  useEffect(() => {
+    cur.current = I;
+  }, [I]);
+  const clock = useRef(0);
+  useEffect(() => {
+    let raf = 0;
+    let last = performance.now();
+    let acc = 0;
+    const tick = (now: number) => {
+      const dt = Math.min(0.1, (now - last) / 1000) * speed;
+      last = now;
+      clock.current += dt;
+      acc += dt;
+      if (acc >= 0.1) {
+        acc = 0;
+        const tNow = clock.current;
+        setLog((l) => [...l.filter((p) => p.x > tNow - LOG_SPAN), { x: tNow, y: cur.current }]);
+      }
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [speed]);
+  const t0 = Math.max(0, (log[log.length - 1]?.x ?? 0) - LOG_SPAN);
+  const pts = log.map((p) => ({ x: p.x - t0, y: p.y }));
+  const top = Math.max(0.1, ...pts.map((p) => p.y)) * 1.2;
   return (
-    <line
-      x1={x1}
-      y1={y1}
-      x2={x2}
-      y2={y2}
-      className="stroke-warning"
-      strokeWidth={3}
-      strokeLinecap="round"
-      strokeDasharray="0.1 14"
-      pointerEvents="none"
-      data-flow
-    >
-      <animate
-        attributeName="stroke-dashoffset"
-        from="0"
-        to={I > 0 ? '-14.1' : '14.1'}
-        dur={`${dur}s`}
-        repeatCount="indefinite"
-      />
-    </line>
-  );
-}
-
-/** School (ГОСТ-style) symbol of an element along its edge. */
-function Symbol({
-  e,
-  x1,
-  y1,
-  x2,
-  y2,
-  L,
-  selected,
-  burnt,
-  glow,
-}: {
-  e: BoardElement;
-  x1: number;
-  y1: number;
-  x2: number;
-  y2: number;
-  L: number;
-  selected: boolean;
-  burnt: boolean;
-  glow: number;
-}) {
-  const mx = (x1 + x2) / 2;
-  const my = (y1 + y2) / 2;
-  const ang = (Math.atan2(y2 - y1, x2 - x1) * 180) / Math.PI;
-  const h = L / 2;
-  const tone = burnt ? 'stroke-danger' : selected ? 'stroke-accent' : 'stroke-text';
-  const sw = selected ? 2.4 : 1.8;
-  const lead = (gap: number) => (
-    <>
-      <line x1={-h} y1={0} x2={-gap} y2={0} className={tone} strokeWidth={sw} />
-      <line x1={gap} y1={0} x2={h} y2={0} className={tone} strokeWidth={sw} />
-    </>
-  );
-  // «+» at a (local −h) unless rev.
-  const plus = e.rev ? 1 : -1;
-  let body: React.ReactNode;
-  switch (e.kind) {
-    case 'wire':
-      body =
-        (e.material ?? 'ideal') === 'ideal' ? (
-          <line x1={-h} y1={0} x2={h} y2={0} className={tone} strokeWidth={sw} />
-        ) : (
-          <>
-            {lead(L * 0.22)}
-            <path
-              d={`M ${-L * 0.22} 0 ${Array.from({ length: 6 }, (_, i) => `L ${-L * 0.22 + ((i + 0.5) * L * 0.44) / 6} ${i % 2 ? 5 : -5}`).join(' ')} L ${L * 0.22} 0`}
-              fill="none"
-              className={tone}
-              strokeWidth={sw}
-            />
-          </>
-        );
-      break;
-    case 'resistor':
-    case 'rheostat':
-    case 'heater':
-      body = (
-        <>
-          {lead(L * 0.22)}
-          <rect
-            x={-L * 0.22}
-            y={-L * 0.07}
-            width={L * 0.44}
-            height={L * 0.14}
-            fill="var(--color-bg, transparent)"
-            className={`${tone} ${e.kind === 'heater' && glow > 0 ? 'fill-danger/30' : ''}`}
-            strokeWidth={sw}
-            fillOpacity={e.kind === 'heater' ? glow : 1}
-          />
-          {e.kind === 'rheostat' ? (
-            <line
-              x1={-L * 0.2}
-              y1={L * 0.14}
-              x2={L * 0.2}
-              y2={-L * 0.14}
-              className={tone}
-              strokeWidth={1.4}
-            />
-          ) : null}
-        </>
-      );
-      break;
-    case 'lamp':
-      body = (
-        <>
-          {lead(L * 0.14)}
-          <circle r={L * 0.2} className="fill-warning" opacity={0.15 + 0.8 * glow} />
-          <circle r={L * 0.14} fill="none" className={tone} strokeWidth={sw} />
-          <line
-            x1={-L * 0.1}
-            y1={-L * 0.1}
-            x2={L * 0.1}
-            y2={L * 0.1}
-            className={tone}
-            strokeWidth={sw}
-          />
-          <line
-            x1={-L * 0.1}
-            y1={L * 0.1}
-            x2={L * 0.1}
-            y2={-L * 0.1}
-            className={tone}
-            strokeWidth={sw}
-          />
-        </>
-      );
-      break;
-    case 'battery':
-      body = (
-        <>
-          {lead(L * 0.05)}
-          <line
-            x1={plus * L * 0.05}
-            y1={-L * 0.16}
-            x2={plus * L * 0.05}
-            y2={L * 0.16}
-            className={tone}
-            strokeWidth={1.6}
-          />
-          <line
-            x1={-plus * L * 0.05}
-            y1={-L * 0.08}
-            x2={-plus * L * 0.05}
-            y2={L * 0.08}
-            className={tone}
-            strokeWidth={4}
-          />
-          <text
-            x={plus * L * 0.14}
-            y={-L * 0.12}
-            textAnchor="middle"
-            className="fill-text text-[11px]"
-            transform={`rotate(${-ang} ${plus * L * 0.14} ${-L * 0.12})`}
-          >
-            +
-          </text>
-        </>
-      );
-      break;
-    case 'capacitor':
-      body = (
-        <>
-          {lead(L * 0.04)}
-          <line
-            x1={-L * 0.04}
-            y1={-L * 0.13}
-            x2={-L * 0.04}
-            y2={L * 0.13}
-            className={tone}
-            strokeWidth={2}
-          />
-          <line
-            x1={L * 0.04}
-            y1={-L * 0.13}
-            x2={L * 0.04}
-            y2={L * 0.13}
-            className={tone}
-            strokeWidth={2}
-          />
-        </>
-      );
-      break;
-    case 'switch':
-      body = (
-        <>
-          {lead(L * 0.16)}
-          <circle cx={-L * 0.16} r={2.5} className="fill-text" />
-          <circle cx={L * 0.16} r={2.5} className="fill-text" />
-          <line
-            x1={-L * 0.16}
-            y1={0}
-            x2={e.closed === false ? L * 0.12 : L * 0.16}
-            y2={e.closed === false ? -L * 0.16 : 0}
-            className={tone}
-            strokeWidth={sw}
-          />
-        </>
-      );
-      break;
-    case 'fuse':
-      body = (
-        <>
-          {lead(L * 0.16)}
-          <rect
-            x={-L * 0.16}
-            y={-L * 0.06}
-            width={L * 0.32}
-            height={L * 0.12}
-            fill="none"
-            className={tone}
-            strokeWidth={sw}
-          />
-          <line x1={-L * 0.16} y1={0} x2={L * 0.16} y2={0} className={tone} strokeWidth={1} />
-        </>
-      );
-      break;
-    case 'ammeter':
-    case 'voltmeter':
-      body = (
-        <>
-          {lead(L * 0.14)}
-          <circle r={L * 0.14} className={`${tone} fill-surface`} strokeWidth={sw} />
-          <text
-            y={4}
-            textAnchor="middle"
-            className="fill-text text-xs font-semibold"
-            transform={`rotate(${-ang})`}
-          >
-            {e.kind === 'ammeter' ? 'A' : 'V'}
-          </text>
-          <text
-            x={plus * L * 0.2}
-            y={-L * 0.08}
-            textAnchor="middle"
-            className="fill-text text-[10px]"
-            transform={`rotate(${-ang} ${plus * L * 0.2} ${-L * 0.08})`}
-          >
-            +
-          </text>
-        </>
-      );
-      break;
-  }
-  return (
-    <g transform={`translate(${mx} ${my}) rotate(${ang})`} opacity={burnt ? 0.6 : 1}>
-      {body}
-      {burnt ? (
-        <g className="stroke-danger" strokeWidth={2}>
-          <line x1={-L * 0.12} y1={-L * 0.12} x2={L * 0.12} y2={L * 0.12} />
-          <line x1={-L * 0.12} y1={L * 0.12} x2={L * 0.12} y2={-L * 0.12} />
-        </g>
-      ) : null}
-    </g>
+    <GameChart
+      title={t('studio.chartI')}
+      xLabel={`t, ${u('s')}`}
+      yLabel={`I, ${u('A')}`}
+      series={
+        pts.length > 1
+          ? pts
+          : [
+              { x: 0, y: I },
+              { x: 0.01, y: I },
+            ]
+      }
+      xMax={LOG_SPAN}
+      yMax={top}
+      description={t('studio.chartIText')}
+    />
   );
 }
