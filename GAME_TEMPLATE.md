@@ -101,6 +101,8 @@ export const ohmLab: LabModel<{ U: number; R: number }, { I: number; P: number }
 
 **Печь и нагреватель (Ф-24, `code = stove`).** Модель — `packages/physics/src/kit/stove.ts`: этапы нагрева, плавления и кипения вместе с сосудом, КПД нагревателя, теплота сгорания топлива. Вид — `apps/web/src/features/labs/kit/stove-lab.tsx`. Связь с задачами — `lab('stove', '<ask>', options={'heat': 'electric' | 'fuel', 'fuel': 'gas', 'content': 'water' | 'ice' | 'lead' | …, 'target': 'temp' | 'melt' | 'boil', 'etaUnknown': True}, P=…, time=…, eta=…, m=…, t0=…, tTarget=…, mf=…)`; спрашивать можно `tEnd`, `Q`, `Qneed`, `tau`, `mFuel`, `eta`, `melted`, `boiled`, `waterLeft`. В задачах сосуда по умолчанию нет.
 
+**Равноускоренное движение (Ф-02, `code = accel`).** Модель — `packages/physics/src/kit/accel.ts`: точная x(t) с остановкой при торможении или разворотом, ворота, стоп-линия, препятствие, второе тело. Вид — `apps/web/src/features/labs/kit/accel-lab.tsx`. Связь с задачами — `lab('accel', '<ask>', options={'mode': 'brake' | 'const', 'units': 'kmh'}, v0=…, a=…, T=…, v=…, s=…, n=…, gate1=…, v0_2=…, a_2=…, start_2=…)`; неизвестные v₀, a, T модель находит из v и s. Спрашивать можно `x`, `v`, `speed`, `path`, `displacement`, `vAvg`, `a`, `aMod`, `v0`, `T`, `tStop`, `brakeDist`, `xStop`, `tGate1`, `vGate1`, `sN`, `meetTime`, `meetX`, `vMeet2`, `gap`, `vCrash`. Ускорение при торможении передаётся со знаком минус (`a='-a'`).
+
 ## 5. Чек-лист приёмки лаборатории
 
 - [ ] Использует только компоненты `packages/ui/game` и токены

@@ -18,6 +18,7 @@ export function NumField({
   min = 0,
   max = Number.MAX_SAFE_INTEGER,
   allowEmpty = true,
+  placeholder = '?',
   testId,
 }: {
   label: string;
@@ -27,6 +28,8 @@ export function NumField({
   min?: number;
   max?: number;
   allowEmpty?: boolean;
+  /** Shown in an empty field: «?» for an unknown, «—» for an optional thing that is absent. */
+  placeholder?: string;
   testId?: string;
 }) {
   const id = useId();
@@ -53,7 +56,7 @@ export function NumField({
           inputMode="decimal"
           autoComplete="off"
           value={text}
-          placeholder="?"
+          placeholder={placeholder}
           data-testid={testId}
           onFocus={() => setDraft(show(value))}
           onChange={(e) => {
