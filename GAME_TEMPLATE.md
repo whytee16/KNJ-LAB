@@ -103,6 +103,8 @@ export const ohmLab: LabModel<{ U: number; R: number }, { I: number; P: number }
 
 **Равноускоренное движение (Ф-02, `code = accel`).** Модель — `packages/physics/src/kit/accel.ts`: точная x(t) с остановкой при торможении или разворотом, ворота, стоп-линия, препятствие, второе тело. Вид — `apps/web/src/features/labs/kit/accel-lab.tsx`. Связь с задачами — `lab('accel', '<ask>', options={'mode': 'brake' | 'const', 'units': 'kmh'}, v0=…, a=…, T=…, v=…, s=…, n=…, gate1=…, v0_2=…, a_2=…, start_2=…)`; неизвестные v₀, a, T модель находит из v и s. Спрашивать можно `x`, `v`, `speed`, `path`, `displacement`, `vAvg`, `a`, `aMod`, `v0`, `T`, `tStop`, `brakeDist`, `xStop`, `tGate1`, `vGate1`, `sN`, `meetTime`, `meetX`, `vMeet2`, `gap`, `vCrash`. Ускорение при торможении передаётся со знаком минус (`a='-a'`).
 
+**Свободное падение и бросок тела (Ф-03, `code = throw`).** Модель — `packages/physics/src/kit/throw.ts`: бросок с высоты h под углом α (−90…90°), g Земли, Луны или Марса, мишень, стена, второй снаряд с задержкой. Вид — `apps/web/src/features/labs/kit/throw-lab.tsx`. Связь с задачами — `lab('throw', '<ask>', v0=…, angle=…, h=…, g=10, t=…, mark=…, n=…, T=…, L=…, H=…, v=…, targetX=…, targetY=…, wallX=…, wallH=…, v0_2=…, angle_2=…, h_2=…, delay_2=…)`; угол 90 — вверх, −90 — вниз, 0 — горизонтально; неизвестные v₀ или h модель находит из T, L, H или v. Спрашивать можно `tFlight`, `L`, `H`, `rise`, `tUp`, `vEnd`, `impactAngle`, `vTop`, `vx`, `vy0`, `v0`, `h`, `xAt`, `yAt`, `vAt`, `vyAt`, `tMarkUp`, `tMarkDown`, `vMark`, `sN`, `sLast`, `aimLow`, `aimHigh`, `meetTime`, `meetY`, `gap`, `dtLand`. g по умолчанию 10, как в банке.
+
 ## 5. Чек-лист приёмки лаборатории
 
 - [ ] Использует только компоненты `packages/ui/game` и токены

@@ -110,6 +110,24 @@ figs(T, {
  18: throw_h('h = {{h}} м', 'L = ?', V),
  41: throw_h('h = {{h}} м', 'L = ?', 'v = {{v}} м/с'),
 })
+# «Проверить в лаборатории» (Ф-03, ADR-0017): горизонтальный бросок и бросок под углом, g = 10.
+F = dict(g=10)
+labs(T, {
+ 4: lab('throw', 'L', v0='v', angle=45, **F),
+ 11: lab('throw', 'tFlight', v0=5, angle=0, h='h', **F),
+ 15: lab('throw', 'vy0', v0='v', angle=30, **F),
+ 16: lab('throw', 'tFlight', v0='v', angle=60, **F),
+ 17: lab('throw', 'H', v0='v', angle=30, **F),
+ 18: lab('throw', 'L', v0='v', angle=0, h='h', **F),
+ 30: lab('throw', 'vEnd', v0='v', angle=0, h='h', **F),
+ 31: lab('throw', 'L', v0='v', angle=30, **F),
+ 32: lab('throw', 'H', angle=45, L='l', **F),
+ 43: lab('throw', 'vTop', v0='v', angle=60, **F),
+ 45: lab('throw', 'vEnd', angle=0, h='h', L='l', **F),
+ 50: lab('throw', 'tFlight', v0='v', angle=45, h='h', **F),
+ 57: lab('throw', 'L', v0='v', angle=30, h='h', **F),
+})
+
 topic = {"slug": "projectile-circular-10", "subject": "physics", "locale": "ru",
  "title": "Движение под углом к горизонту. Движение по окружности",
  "summary": "Бросок горизонтально и под углом к горизонту как сложение двух движений; равномерное движение по окружности: период, частота, угловая скорость, центростремительное ускорение.",

@@ -320,6 +320,15 @@
             "s": "45°"
           }
         ]
+      },
+      "lab": {
+        "code": "throw",
+        "values": {
+          "v0": "v",
+          "angle": "45",
+          "g": "10"
+        },
+        "ask": "L"
       }
     },
     "texts": {
@@ -562,6 +571,16 @@
             "dash": true
           }
         ]
+      },
+      "lab": {
+        "code": "throw",
+        "values": {
+          "v0": "5",
+          "angle": "0",
+          "h": "h",
+          "g": "10"
+        },
+        "ask": "tFlight"
       }
     },
     "texts": {
@@ -746,6 +765,15 @@
             "s": "30°"
           }
         ]
+      },
+      "lab": {
+        "code": "throw",
+        "values": {
+          "v0": "v",
+          "angle": "30",
+          "g": "10"
+        },
+        "ask": "vy0"
       }
     },
     "texts": {
@@ -866,6 +894,15 @@
             "s": "60°"
           }
         ]
+      },
+      "lab": {
+        "code": "throw",
+        "values": {
+          "v0": "v",
+          "angle": "60",
+          "g": "10"
+        },
+        "ask": "tFlight"
       }
     },
     "texts": {
@@ -997,6 +1034,15 @@
             "s": "30°"
           }
         ]
+      },
+      "lab": {
+        "code": "throw",
+        "values": {
+          "v0": "v",
+          "angle": "30",
+          "g": "10"
+        },
+        "ask": "H"
       }
     },
     "texts": {
@@ -1113,6 +1159,16 @@
             "label": "v₀ = {{v}} м/с"
           }
         ]
+      },
+      "lab": {
+        "code": "throw",
+        "values": {
+          "v0": "v",
+          "angle": "0",
+          "h": "h",
+          "g": "10"
+        },
+        "ask": "L"
       }
     },
     "texts": {
@@ -1543,7 +1599,17 @@
       "answer": "sqrt(v^2 + 20 * h)",
       "tolerance": {},
       "decimals": 1,
-      "unit": "м/с"
+      "unit": "м/с",
+      "lab": {
+        "code": "throw",
+        "values": {
+          "v0": "v",
+          "angle": "0",
+          "h": "h",
+          "g": "10"
+        },
+        "ask": "vEnd"
+      }
     },
     "texts": {
       "ru": {
@@ -1664,6 +1730,15 @@
             "s": "30°"
           }
         ]
+      },
+      "lab": {
+        "code": "throw",
+        "values": {
+          "v0": "v",
+          "angle": "30",
+          "g": "10"
+        },
+        "ask": "L"
       }
     },
     "texts": {
@@ -1794,6 +1869,15 @@
             "s": "45°"
           }
         ]
+      },
+      "lab": {
+        "code": "throw",
+        "values": {
+          "angle": "45",
+          "L": "l",
+          "g": "10"
+        },
+        "ask": "H"
       }
     },
     "texts": {
@@ -2253,6 +2337,15 @@
             "s": "60°"
           }
         ]
+      },
+      "lab": {
+        "code": "throw",
+        "values": {
+          "v0": "v",
+          "angle": "60",
+          "g": "10"
+        },
+        "ask": "vTop"
       }
     },
     "texts": {
@@ -2303,7 +2396,17 @@
       "answer": "sqrt((l / sqrt(h / 5))^2 + 20 * h)",
       "tolerance": {},
       "decimals": 1,
-      "unit": "м/с"
+      "unit": "м/с",
+      "lab": {
+        "code": "throw",
+        "values": {
+          "angle": "0",
+          "h": "h",
+          "L": "l",
+          "g": "10"
+        },
+        "ask": "vEnd"
+      }
     },
     "texts": {
       "ru": {
@@ -2569,7 +2672,17 @@
       "answer": "(v * 0.71 + sqrt((v * 0.71)^2 + 20 * h)) / 10",
       "tolerance": {},
       "decimals": 2,
-      "unit": "с"
+      "unit": "с",
+      "lab": {
+        "code": "throw",
+        "values": {
+          "v0": "v",
+          "angle": "45",
+          "h": "h",
+          "g": "10"
+        },
+        "ask": "tFlight"
+      }
     },
     "texts": {
       "ru": {
@@ -2720,7 +2833,17 @@
       "answer": "v * 0.87 * (v * 0.5 + sqrt((v * 0.5)^2 + 20 * h)) / 10",
       "tolerance": {},
       "decimals": 1,
-      "unit": "м"
+      "unit": "м",
+      "lab": {
+        "code": "throw",
+        "values": {
+          "v0": "v",
+          "angle": "30",
+          "h": "h",
+          "g": "10"
+        },
+        "ask": "L"
+      }
     },
     "texts": {
       "ru": {

@@ -76,6 +76,32 @@ T += [
  multi(H, 'Выберите верные утверждения об ускорении свободного падения.', ['Оно зависит от высоты над Землёй', 'На полюсах оно чуть больше, чем на экваторе', 'На Луне оно меньше', 'Оно одинаково на всех планетах', 'Оно зависит от массы падающего тела'], [0, 1, 2], '$g = GM/R^2$.'),
  formula(H, 'Тело падает с высоты $h$ без начальной скорости. Запишите путь, пройденный за последнюю секунду ($g$ — ускорение).', 'h - g * (sqrt(2 * h / g) - 1)^2 / 2', ['h', 'g'], 'Вычитаем путь за первые $T - 1$ секунд.', rng=(20, 30)),
 ]
+# «Проверить в лаборатории» (Ф-03, ADR-0017): падение и бросок вверх/вниз, g = 10.
+F = dict(g=10)
+labs(T, {
+ 0: lab('throw', 'vAt', v0=0, angle=-90, h=500, t='t', **F),
+ 2: lab('throw', 'h', v0=0, angle=-90, T='t', **F),
+ 3: lab('throw', 'tUp', v0='v', angle=90, **F),
+ 4: lab('throw', 'rise', v0='v', angle=90, **F),
+ 12: lab('throw', 'vEnd', v0=0, angle=-90, T='t', **F),
+ 15: lab('throw', 'vEnd', v0=0, angle=-90, h='h', **F),
+ 16: lab('throw', 'tFlight', v0=0, angle=-90, h='h', **F),
+ 17: lab('throw', 'tFlight', v0='v', angle=90, **F),
+ 18: lab('throw', 'vEnd', v0='v0', angle=-90, h='h', **F),
+ 19: lab('throw', 'sN', v0=0, angle=-90, h=500, n='n', **F),
+ 23: lab('throw', 'yAt', v0='v', angle=90, t='t', **F),
+ 30: lab('throw', 'sLast', v0=0, angle=-90, h='h', **F),
+ 31: lab('throw', 'tFlight', v0='v', angle=90, h='h', **F),
+ 32: lab('throw', 'v0', angle=90, T='t', **F),
+ 33: lab('throw', 'gap', v0=0, angle=-90, h=500, v0_2=0, angle_2=-90, delay_2='dt', t='t + dt', **F),
+ 35: lab('throw', 'h', v0=0, angle=-90, T='t', **F),
+ 37: lab('throw', 'h', v0=0, angle=-90, T='sqrt(h / 5)', g=1.6),
+ 41: lab('throw', 'tMarkDown', v0='v', angle=90, mark='h', **F),
+ 46: lab('throw', 'meetTime', v0='v1', angle=90, v0_2='v2', angle_2=90, delay_2='dt', **F),
+ 51: lab('throw', 'dtLand', v0='v', angle=-90, h='h', v0_2='v', angle_2=90, **F),
+ 55: lab('throw', 'tFlight', v0='u', angle=90, h='h', **F),
+})
+
 topic = {"slug": "free-fall", "subject": "physics", "locale": "ru",
  "title": "Свободное падение. Движение тела, брошенного вертикально",
  "summary": "Свободное падение, ускорение свободного падения, бросок вверх и вниз.",

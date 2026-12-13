@@ -14,7 +14,18 @@
       "constraints": [],
       "answer": "10 * t",
       "tolerance": {},
-      "unit": "м/с"
+      "unit": "м/с",
+      "lab": {
+        "code": "throw",
+        "values": {
+          "v0": "0",
+          "angle": "-90",
+          "h": "500",
+          "t": "t",
+          "g": "10"
+        },
+        "ask": "vAt"
+      }
     },
     "texts": {
       "ru": {
@@ -64,7 +75,17 @@
       "constraints": [],
       "answer": "5 * t^2",
       "tolerance": {},
-      "unit": "м"
+      "unit": "м",
+      "lab": {
+        "code": "throw",
+        "values": {
+          "v0": "0",
+          "angle": "-90",
+          "T": "t",
+          "g": "10"
+        },
+        "ask": "h"
+      }
     },
     "texts": {
       "ru": {
@@ -90,7 +111,16 @@
       "answer": "v / 10",
       "tolerance": {},
       "decimals": 1,
-      "unit": "с"
+      "unit": "с",
+      "lab": {
+        "code": "throw",
+        "values": {
+          "v0": "v",
+          "angle": "90",
+          "g": "10"
+        },
+        "ask": "tUp"
+      }
     },
     "texts": {
       "ru": {
@@ -115,7 +145,16 @@
       "constraints": [],
       "answer": "v^2 / 20",
       "tolerance": {},
-      "unit": "м"
+      "unit": "м",
+      "lab": {
+        "code": "throw",
+        "values": {
+          "v0": "v",
+          "angle": "90",
+          "g": "10"
+        },
+        "ask": "rise"
+      }
     },
     "texts": {
       "ru": {
@@ -280,7 +319,17 @@
       "constraints": [],
       "answer": "10 * t",
       "tolerance": {},
-      "unit": "м/с"
+      "unit": "м/с",
+      "lab": {
+        "code": "throw",
+        "values": {
+          "v0": "0",
+          "angle": "-90",
+          "T": "t",
+          "g": "10"
+        },
+        "ask": "vEnd"
+      }
     },
     "texts": {
       "ru": {
@@ -340,7 +389,17 @@
       "constraints": [],
       "answer": "sqrt(20 * h)",
       "tolerance": {},
-      "unit": "м/с"
+      "unit": "м/с",
+      "lab": {
+        "code": "throw",
+        "values": {
+          "v0": "0",
+          "angle": "-90",
+          "h": "h",
+          "g": "10"
+        },
+        "ask": "vEnd"
+      }
     },
     "texts": {
       "ru": {
@@ -365,7 +424,17 @@
       "constraints": [],
       "answer": "sqrt(h / 5)",
       "tolerance": {},
-      "unit": "с"
+      "unit": "с",
+      "lab": {
+        "code": "throw",
+        "values": {
+          "v0": "0",
+          "angle": "-90",
+          "h": "h",
+          "g": "10"
+        },
+        "ask": "tFlight"
+      }
     },
     "texts": {
       "ru": {
@@ -390,7 +459,16 @@
       "constraints": [],
       "answer": "2 * v / 10",
       "tolerance": {},
-      "unit": "с"
+      "unit": "с",
+      "lab": {
+        "code": "throw",
+        "values": {
+          "v0": "v",
+          "angle": "90",
+          "g": "10"
+        },
+        "ask": "tFlight"
+      }
     },
     "texts": {
       "ru": {
@@ -421,7 +499,17 @@
       "answer": "sqrt(v0^2 + 20 * h)",
       "tolerance": {},
       "decimals": 1,
-      "unit": "м/с"
+      "unit": "м/с",
+      "lab": {
+        "code": "throw",
+        "values": {
+          "v0": "v0",
+          "angle": "-90",
+          "h": "h",
+          "g": "10"
+        },
+        "ask": "vEnd"
+      }
     },
     "texts": {
       "ru": {
@@ -446,7 +534,18 @@
       "constraints": [],
       "answer": "5 * (2 * n - 1)",
       "tolerance": {},
-      "unit": "м"
+      "unit": "м",
+      "lab": {
+        "code": "throw",
+        "values": {
+          "v0": "0",
+          "angle": "-90",
+          "h": "500",
+          "n": "n",
+          "g": "10"
+        },
+        "ask": "sN"
+      }
     },
     "texts": {
       "ru": {
@@ -544,7 +643,17 @@
       "constraints": ["v * t - 5 * t^2 > 0"],
       "answer": "v * t - 5 * t^2",
       "tolerance": {},
-      "unit": "м"
+      "unit": "м",
+      "lab": {
+        "code": "throw",
+        "values": {
+          "v0": "v",
+          "angle": "90",
+          "t": "t",
+          "g": "10"
+        },
+        "ask": "yAt"
+      }
     },
     "texts": {
       "ru": {
@@ -689,7 +798,17 @@
       "constraints": [],
       "answer": "h - 5 * (sqrt(h / 5) - 1)^2",
       "tolerance": {},
-      "unit": "м"
+      "unit": "м",
+      "lab": {
+        "code": "throw",
+        "values": {
+          "v0": "0",
+          "angle": "-90",
+          "h": "h",
+          "g": "10"
+        },
+        "ask": "sLast"
+      }
     },
     "texts": {
       "ru": {
@@ -720,7 +839,17 @@
       "answer": "(v + sqrt(v^2 + 20 * h)) / 10",
       "tolerance": {},
       "decimals": 2,
-      "unit": "с"
+      "unit": "с",
+      "lab": {
+        "code": "throw",
+        "values": {
+          "v0": "v",
+          "angle": "90",
+          "h": "h",
+          "g": "10"
+        },
+        "ask": "tFlight"
+      }
     },
     "texts": {
       "ru": {
@@ -745,7 +874,16 @@
       "constraints": [],
       "answer": "5 * t",
       "tolerance": {},
-      "unit": "м/с"
+      "unit": "м/с",
+      "lab": {
+        "code": "throw",
+        "values": {
+          "angle": "90",
+          "T": "t",
+          "g": "10"
+        },
+        "ask": "v0"
+      }
     },
     "texts": {
       "ru": {
@@ -775,7 +913,21 @@
       "constraints": [],
       "answer": "5 * ((t + dt)^2 - t^2)",
       "tolerance": {},
-      "unit": "м"
+      "unit": "м",
+      "lab": {
+        "code": "throw",
+        "values": {
+          "v0": "0",
+          "angle": "-90",
+          "h": "500",
+          "v0_2": "0",
+          "angle_2": "-90",
+          "delay_2": "dt",
+          "t": "t + dt",
+          "g": "10"
+        },
+        "ask": "gap"
+      }
     },
     "texts": {
       "ru": {
@@ -824,7 +976,17 @@
       "answer": "5 * t^2",
       "tolerance": {},
       "decimals": 1,
-      "unit": "м"
+      "unit": "м",
+      "lab": {
+        "code": "throw",
+        "values": {
+          "v0": "0",
+          "angle": "-90",
+          "T": "t",
+          "g": "10"
+        },
+        "ask": "h"
+      }
     },
     "texts": {
       "ru": {
@@ -874,7 +1036,17 @@
       "answer": "h * 1.6 / 10",
       "tolerance": {},
       "decimals": 1,
-      "unit": "м"
+      "unit": "м",
+      "lab": {
+        "code": "throw",
+        "values": {
+          "v0": "0",
+          "angle": "-90",
+          "T": "sqrt(h / 5)",
+          "g": "1.6"
+        },
+        "ask": "h"
+      }
     },
     "texts": {
       "ru": {
@@ -957,7 +1129,17 @@
       "answer": "(v + sqrt(v^2 - 20 * h)) / 10",
       "tolerance": {},
       "decimals": 2,
-      "unit": "с"
+      "unit": "с",
+      "lab": {
+        "code": "throw",
+        "values": {
+          "v0": "v",
+          "angle": "90",
+          "mark": "h",
+          "g": "10"
+        },
+        "ask": "tMarkDown"
+      }
     },
     "texts": {
       "ru": {
@@ -1086,7 +1268,19 @@
       "answer": "(v2 * dt + 5 * dt^2) / (v2 - v1 + 10 * dt)",
       "tolerance": {},
       "decimals": 2,
-      "unit": "с"
+      "unit": "с",
+      "lab": {
+        "code": "throw",
+        "values": {
+          "v0": "v1",
+          "angle": "90",
+          "v0_2": "v2",
+          "angle_2": "90",
+          "delay_2": "dt",
+          "g": "10"
+        },
+        "ask": "meetTime"
+      }
     },
     "texts": {
       "ru": {
@@ -1225,7 +1419,19 @@
       "constraints": [],
       "answer": "2 * v / 10",
       "tolerance": {},
-      "unit": "с"
+      "unit": "с",
+      "lab": {
+        "code": "throw",
+        "values": {
+          "v0": "v",
+          "angle": "-90",
+          "h": "h",
+          "v0_2": "v",
+          "angle_2": "90",
+          "g": "10"
+        },
+        "ask": "dtLand"
+      }
     },
     "texts": {
       "ru": {
@@ -1308,7 +1514,17 @@
       "answer": "(u + sqrt(u^2 + 20 * h)) / 10",
       "tolerance": {},
       "decimals": 2,
-      "unit": "с"
+      "unit": "с",
+      "lab": {
+        "code": "throw",
+        "values": {
+          "v0": "u",
+          "angle": "90",
+          "h": "h",
+          "g": "10"
+        },
+        "ask": "tFlight"
+      }
     },
     "texts": {
       "ru": {
