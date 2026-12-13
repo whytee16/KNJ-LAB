@@ -80,6 +80,8 @@ test('a full-circuit task opens with its board, the current is hidden until it i
   expect(href).toMatch(/^\/ru\/labs\/board\?task=[0-9a-f-]{36}$/);
 
   await page.goto(href);
+  // The flat board with school symbols (the 3D studio has its own spec).
+  await page.getByRole('button', { name: '2D', exact: true }).click();
   await expect(page.getByTestId('lab-mode-task')).toHaveAttribute('aria-checked', 'true');
   await expect(page.locator('[data-kind="resistor"]')).toHaveCount(1);
   await expect(page.locator('[data-kind="resistor"]')).toContainText('5 Ом');
@@ -113,6 +115,7 @@ test('a full-circuit task opens with its board, the current is hidden until it i
 test('free mode: wires short a resistor, then the ideal source', async ({ browser }) => {
   const page = await newPage(browser);
   await page.goto('/ru/labs/board');
+  await page.getByRole('button', { name: '2D', exact: true }).click();
   await expect(page.getByTestId('board-scene')).toBeVisible();
   // 4,5 V on 10 Ω + 5 Ω: I = 0,3 A.
   await expect(page.getByTestId('readout-I')).toContainText('0,3 А');
@@ -138,6 +141,8 @@ test('free mode: wires short a resistor, then the ideal source', async ({ browse
 test('the real board look shows the same circuit with dial meters', async ({ browser }) => {
   const page = await newPage(browser);
   await page.goto('/ru/labs/board');
+  // The flat looks live in the 2D view of the circuit studio.
+  await page.getByRole('button', { name: '2D', exact: true }).click();
   // The school diagram is the default, as in textbooks and the ЕНТ.
   await expect(page.getByTestId('board-scene')).toHaveAttribute('data-look', 'scheme');
   await page.getByTestId('board-look').selectOption('real');

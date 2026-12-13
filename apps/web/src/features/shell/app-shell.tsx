@@ -3,6 +3,7 @@ import { ArrowUpRight, Menu } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
 import type { ReactNode } from 'react';
 import { SignOutButton } from '@/features/auth/sign-out-button';
+import { LabThemeSetting } from '@/features/labs/lab-theme';
 import { LanguageSwitcher } from '@/features/marketing/language-switcher';
 import { Link } from '@/i18n/navigation';
 import type { AppRole } from '@/server/redirects';
@@ -79,6 +80,7 @@ export async function AppShell({
                 </span>
               </Link>
             ) : null}
+            <LabThemeSetting className="mt-4" />
           </div>
         </div>
       </aside>
@@ -96,6 +98,7 @@ export async function AppShell({
                 </summary>
                 <div className="absolute left-0 mt-2 w-72 rounded-lg border border-border/70 bg-sidebar p-3 shadow-raised">
                   <SidebarNav role={user.role} />
+                  <LabThemeSetting className="mt-4 border-t border-border/70 pt-3" />
                 </div>
               </details>
               <BrandMark />

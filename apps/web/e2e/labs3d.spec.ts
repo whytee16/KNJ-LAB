@@ -287,6 +287,9 @@ test('spring pendulum: period does not depend on the amplitude, energy grows as 
   await page.getByRole('button', { name: 'Запуск' }).click();
   await expect(page.getByTestId('readout-x')).not.toContainText('0,2', { timeout: 5000 });
   await page.getByRole('button', { name: 'Пауза' }).click();
+  // Slow motion for reading the numbers (they also refresh only four times a second).
+  await page.getByTestId('spring-x01').click();
+  await expect(page.getByTestId('spring-x01')).toHaveAttribute('aria-pressed', 'true');
 
   await page.getByRole('button', { name: '2D' }).click();
   await expect(page.getByTestId('scene-2d')).toBeVisible();

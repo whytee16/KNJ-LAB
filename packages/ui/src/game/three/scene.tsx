@@ -91,7 +91,19 @@ export function useSceneTokens(el?: Element | null): SceneTokens {
     const update = () => setTokens(readTokens(el));
     update();
     mq?.addEventListener('change', update);
-    return () => mq?.removeEventListener('change', update);
+    // The lab theme (light / dark studio) is switched on <html data-lab-theme>.
+    const mo =
+      typeof MutationObserver === 'undefined'
+        ? null
+        : new MutationObserver(() => requestAnimationFrame(update));
+    mo?.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['data-lab-theme'],
+    });
+    return () => {
+      mq?.removeEventListener('change', update);
+      mo?.disconnect();
+    };
   }, [el]);
   return tokens;
 }
@@ -191,6 +203,32 @@ function Controls({
         const len = THREE.MathUtils.clamp(offset.length() * factor, 2, 200);
         camera.position.copy(controls.target).add(offset.setLength(len));
         controls.update();
+      },
+      focus: (point, distance) => {
+        const to = new THREE.Vector3(...point);
+        const offset = camera.position.clone().sub(controls.target).setLength(distance);
+        const end = to.clone().add(offset);
+        if (prefersReducedMotion()) {
+          glide.current = null;
+          camera.position.copy(end);
+          controls.target.copy(to);
+          controls.update();
+          return;
+        }
+        glide.current = {
+          from: camera.position.clone(),
+          to: end,
+          fromTarget: controls.target.clone(),
+          toTarget: to,
+          start: performance.now(),
+        };
+      },
+      lock: (on: boolean) => {
+        controls.enabled = !on;
+      },
+      spin: (on: boolean) => {
+        controls.autoRotate = on && !prefersReducedMotion();
+        controls.autoRotateSpeed = 1.2;
       },
     };
     return () => {
@@ -911,9 +949,12 @@ function StudioLights({
     cam.far = 80;
     cam.updateProjectionMatrix();
   }, [tx, ty, tz, extent]);
+  const tk = useTokens();
   return (
     <>
-      <hemisphereLight args={['#d9d4cc', '#0c0b0a', 0.35]} />
+      <hemisphereLight
+        args={tk.dark ? ['#d9d4cc', '#0c0b0a', 0.35] : ['#fffaf2', '#b8ad9c', 0.9]}
+      />
       <directionalLight
         ref={key}
         position={[tx + 3, ty + 14, tz + 9]}
@@ -941,7 +982,7 @@ function StudioStage({ size, shadows }: { size: number; shadows: boolean }) {
     1024,
     (ctx) => {
       const px = 1024;
-      ctx.fillStyle = '#35322e';
+      ctx.fillStyle = tk.dark ? '#35322e' : '#d9d2c6';
       ctx.fillRect(0, 0, px, px);
       // Brushed grain along x.
       for (let i = 0; i < 2600; i++) {
@@ -958,13 +999,22 @@ function StudioStage({ size, shadows }: { size: number; shadows: boolean }) {
       }
       // Pool of light in the middle, dark towards the edges.
       const g = ctx.createRadialGradient(px / 2, px / 2, px * 0.05, px / 2, px / 2, px * 0.5);
-      g.addColorStop(0, 'rgba(255,255,255,0.10)');
-      g.addColorStop(0.55, 'rgba(0,0,0,0.25)');
-      g.addColorStop(1, 'rgba(0,0,0,0.92)');
+      if (tk.dark) {
+        g.addColorStop(0, 'rgba(255,255,255,0.10)');
+        g.addColorStop(0.55, 'rgba(0,0,0,0.25)');
+        g.addColorStop(1, 'rgba(0,0,0,0.92)');
+      } else {
+        // Light studio: the table fades into the light room instead of the dark.
+        const c = new THREE.Color(tk.page);
+        const rgb = `${Math.round(c.r * 255)},${Math.round(c.g * 255)},${Math.round(c.b * 255)}`;
+        g.addColorStop(0, 'rgba(255,255,255,0.18)');
+        g.addColorStop(0.6, `rgba(${rgb},0.2)`);
+        g.addColorStop(1, `rgba(${rgb},0.95)`);
+      }
       ctx.fillStyle = g;
       ctx.fillRect(0, 0, px, px);
     },
-    [],
+    [tk.dark, tk.page],
   );
   const backdrop = useCanvasTexture(
     512,
@@ -973,13 +1023,13 @@ function StudioStage({ size, shadows }: { size: number; shadows: boolean }) {
       ctx.fillStyle = tk.page;
       ctx.fillRect(0, 0, px, px);
       const g = ctx.createRadialGradient(px * 0.45, px * 0.55, 0, px * 0.45, px * 0.55, px * 0.6);
-      g.addColorStop(0, 'rgba(120,116,110,0.55)');
-      g.addColorStop(0.5, 'rgba(60,57,54,0.25)');
+      g.addColorStop(0, tk.dark ? 'rgba(120,116,110,0.55)' : 'rgba(255,255,255,0.7)');
+      g.addColorStop(0.5, tk.dark ? 'rgba(60,57,54,0.25)' : 'rgba(255,255,255,0.25)');
       g.addColorStop(1, 'rgba(0,0,0,0)');
       ctx.fillStyle = g;
       ctx.fillRect(0, 0, px, px);
     },
-    [tk.page],
+    [tk.page, tk.dark],
   );
   return (
     <>
@@ -1007,6 +1057,12 @@ export interface SceneCamera {
   reset: () => void;
   /** Factor below 1 moves closer, above 1 moves away. */
   zoom: (factor: number) => void;
+  /** Glides the view to look at a point from the given distance (zoom to a detail). */
+  focus?: (point: [number, number, number], distance: number) => void;
+  /** Stops the orbit while a body is dragged in the scene. */
+  lock?: (on: boolean) => void;
+  /** Slow turn around the target (360° view); off with reduced motion. */
+  spin?: (on: boolean) => void;
 }
 
 /**
