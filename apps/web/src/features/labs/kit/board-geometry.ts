@@ -262,3 +262,17 @@ export function lampPowerCurve(
   }
   return out;
 }
+
+/** Camera of the studio framing the assembled circuit (the whole board when it is empty). */
+export function fitFrame(state: BoardState): { camera: V3; target: V3; width: number } {
+  const pts = state.elements.flatMap((e) => edgeEnds(e));
+  const all = pts.length >= 2 ? pts : [nodeAt(0, 0), nodeAt(BOARD_GX - 1, BOARD_GY - 1)];
+  const xs = all.map((p) => p[0]);
+  const zs = all.map((p) => p[2]);
+  const [x0, x1, z0, z1] = [Math.min(...xs), Math.max(...xs), Math.min(...zs), Math.max(...zs)];
+  const cx = (x0 + x1) / 2;
+  const cz = (z0 + z1) / 2;
+  const width = Math.max(x1 - x0, (z1 - z0) * 1.6) + 2.6;
+  const target: V3 = [cx, 0.75, cz + 0.1];
+  return { camera: [cx, target[1] + 2.7, cz + 4.9], target, width };
+}

@@ -33,7 +33,17 @@ import {
   type Slot,
   type V3,
 } from './board-geometry';
-import { EXPLODABLE, LEAD_H, Part, Post, useEased, wireArc, type PartKey } from './board-parts3d';
+import {
+  batteryPath,
+  EXPLODABLE,
+  LAMP_PATH,
+  LEAD_H,
+  Part,
+  Post,
+  useEased,
+  wireArc,
+  type PartKey,
+} from './board-parts3d';
 
 /** Point on the board under a screen point (client px), or null outside the scene. */
 export type BoardPicker = (clientX: number, clientY: number) => [number, number] | null;
@@ -65,6 +75,8 @@ export interface BoardSceneProps {
   onPlace: (slot: Slot) => void;
   onMove: (id: string, slot: Slot) => void;
   cameraRef: RefObject<SceneCamera | null>;
+  /** Default view: framed on the circuit (see fitFrame). */
+  frame: { camera: V3; target: V3; width: number };
   /** Receives the board picker (for dragging parts in from the palette). */
   onPicker: (p: BoardPicker | null) => void;
 }
@@ -79,44 +91,83 @@ function toWorld(s: Slot, p: V3): V3 {
   return [at[0] + v.x, at[1] + v.y, at[2] + v.z];
 }
 
+const poly = (pts: V3[]) => {
+  const path = new THREE.CurvePath<THREE.Vector3>();
+  for (let i = 1; i < pts.length; i++)
+    path.add(
+      new THREE.LineCurve3(new THREE.Vector3(...pts[i - 1]!), new THREE.Vector3(...pts[i]!)),
+    );
+  return path;
+};
+const LAMP = poly(LAMP_PATH);
+const CELL = poly(batteryPath(false));
+const CELL_REV = poly(batteryPath(true));
+
 /** Path of the conditional charges through a device (local frame, a → b). */
-const PATHS: Partial<Record<BoardKind, THREE.Curve<THREE.Vector3>>> = (() => {
-  const H = EDGE / 2;
-  const poly = (pts: V3[]) => {
-    const path = new THREE.CurvePath<THREE.Vector3>();
-    for (let i = 1; i < pts.length; i++)
-      path.add(
-        new THREE.LineCurve3(new THREE.Vector3(...pts[i - 1]!), new THREE.Vector3(...pts[i]!)),
-      );
-    return path;
-  };
-  return {
-    wire: wireArc,
-    // Through the support wires and the filament.
-    lamp: poly([
-      [-H, LEAD_H, 0],
-      [-0.11, LEAD_H, 0],
-      [-0.11, 0.88, 0],
-      [0.11, 0.88, 0],
-      [0.11, LEAD_H, 0],
-      [H, LEAD_H, 0],
-    ]),
-    battery: poly([
-      [-H, LEAD_H, 0],
-      [-0.72, LEAD_H, 0],
-      [-0.66, 0.38, 0],
-      [0.66, 0.38, 0],
-      [0.72, LEAD_H, 0],
-      [H, LEAD_H, 0],
-    ]),
-  };
-})();
+function pathOf(e: BoardElement): THREE.Curve<THREE.Vector3> {
+  if (e.kind === 'wire') return wireArc;
+  if (e.kind === 'lamp') return LAMP;
+  if (e.kind === 'battery') return e.rev ? CELL_REV : CELL;
+  return STRAIGHT;
+}
 const STRAIGHT = new THREE.LineCurve3(
   new THREE.Vector3(-EDGE / 2, LEAD_H, 0),
   new THREE.Vector3(EDGE / 2, LEAD_H, 0),
 );
 
 const PER_EDGE = 5;
+
+/** Marble texture, drawn once per theme: soft clouds and thin veins. */
+function useMarble(dark: boolean) {
+  const tex = useMemo(() => {
+    if (typeof document === 'undefined') return null;
+    const px = 1024;
+    const c = document.createElement('canvas');
+    c.width = c.height = px;
+    const g = c.getContext('2d');
+    if (!g) return null;
+    // A fixed seed: the same table every time.
+    let seed = 7;
+    const rnd = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
+    g.fillStyle = dark ? '#1c1b1a' : '#f1eee9';
+    g.fillRect(0, 0, px, px);
+    for (let i = 0; i < 60; i++) {
+      const x = rnd() * px;
+      const y = rnd() * px;
+      const r = 60 + rnd() * 220;
+      const grad = g.createRadialGradient(x, y, 0, x, y, r);
+      const tone = dark ? '255,255,255' : '120,110,100';
+      grad.addColorStop(0, `rgba(${tone},${dark ? 0.035 : 0.05})`);
+      grad.addColorStop(1, `rgba(${tone},0)`);
+      g.fillStyle = grad;
+      g.fillRect(x - r, y - r, 2 * r, 2 * r);
+    }
+    for (let v = 0; v < 26; v++) {
+      let x = rnd() * px;
+      let y = rnd() * px;
+      let a = rnd() * Math.PI * 2;
+      g.strokeStyle = dark
+        ? `rgba(235,228,215,${0.05 + rnd() * 0.12})`
+        : `rgba(90,82,74,${0.05 + rnd() * 0.14})`;
+      g.lineWidth = 0.6 + rnd() * 1.8;
+      g.beginPath();
+      g.moveTo(x, y);
+      for (let k = 0; k < 40; k++) {
+        a += (rnd() - 0.5) * 0.6;
+        x += Math.cos(a) * 14;
+        y += Math.sin(a) * 14;
+        g.lineTo(x, y);
+      }
+      g.stroke();
+    }
+    const t = new THREE.CanvasTexture(c);
+    t.colorSpace = THREE.SRGBColorSpace;
+    t.anisotropy = 8;
+    return t;
+  }, [dark]);
+  useEffect(() => () => tex?.dispose(), [tex]);
+  return tex;
+}
 
 /** Conditional charges: speed and direction from the model's current (see chargeSpeed). */
 function Charges({
@@ -134,6 +185,7 @@ function Charges({
   skip: string | null;
 }) {
   const mesh = useRef<THREE.InstancedMesh>(null);
+  const halo = useRef<THREE.InstancedMesh>(null);
   const phase = useRef(new Map<string, number>());
   const max = Math.max(1, state.elements.length * PER_EDGE);
   const tmp = useMemo(() => new THREE.Object3D(), []);
@@ -150,7 +202,7 @@ function Charges({
       // The model's current runs a → b (inside a cell: from «−» to «+»).
       const ph = (phase.current.get(e.id) ?? Math.random()) + v * speed * Math.min(dt, 0.1);
       phase.current.set(e.id, ph);
-      const curve = PATHS[e.kind] ?? STRAIGHT;
+      const curve = pathOf(e);
       const { at, turn } = edgeFrame(e);
       for (let k = 0; k < PER_EDGE; k++) {
         const s = (((ph + k / PER_EDGE) % 1) + 1) % 1;
@@ -159,17 +211,42 @@ function Charges({
         p.applyAxisAngle(THREE.Object3D.DEFAULT_UP, turn);
         tmp.position.set(at[0] + p.x, at[1] + p.y, at[2] + p.z);
         tmp.updateMatrix();
-        m.setMatrixAt(n++, tmp.matrix);
+        m.setMatrixAt(n, tmp.matrix);
+        halo.current?.setMatrixAt(n, tmp.matrix);
+        n++;
       }
     }
     m.count = n;
     m.instanceMatrix.needsUpdate = true;
+    if (halo.current) {
+      halo.current.count = n;
+      halo.current.instanceMatrix.needsUpdate = true;
+    }
   });
   return (
-    <instancedMesh key={max} ref={mesh} args={[undefined, undefined, max]} frustumCulled={false}>
-      <sphereGeometry args={[bright ? 0.07 : 0.055, 10, 8]} />
-      <meshBasicMaterial color="#ffc24d" toneMapped={false} />
-    </instancedMesh>
+    <>
+      <instancedMesh key={max} ref={mesh} args={[undefined, undefined, max]} frustumCulled={false}>
+        <sphereGeometry args={[bright ? 0.055 : 0.045, 10, 8]} />
+        <meshBasicMaterial color="#ffe2a3" toneMapped={false} />
+      </instancedMesh>
+      {/* Soft glow around each charge. */}
+      <instancedMesh
+        key={`h${max}`}
+        ref={halo}
+        args={[undefined, undefined, max]}
+        frustumCulled={false}
+      >
+        <sphereGeometry args={[0.08, 12, 8]} />
+        <meshBasicMaterial
+          color="#ffad3d"
+          transparent
+          opacity={0.22}
+          depthWrite={false}
+          blending={THREE.AdditiveBlending}
+          toneMapped={false}
+        />
+      </instancedMesh>
+    </>
   );
 }
 
@@ -239,8 +316,12 @@ function Element3D({
   const { at, turn } = edgeFrame(e);
   // Slow motion slows the taking apart too; paused it stays as it is.
   const explode = useEased(exploded ? 1 : 0, 3 * Math.max(speed, 0.05));
-  const glow = glowOf(e, run, burnt);
-  const tall = e.kind === 'lamp' ? 1.45 : e.kind === 'capacitor' ? 1.1 : 1;
+  const glow =
+    e.kind === 'wire'
+      ? Math.min(1, Math.abs(run && !burnt ? (run.I[e.id] ?? 0) : 0) / 0.5)
+      : glowOf(e, run, burnt);
+  const tall =
+    e.kind === 'lamp' ? 1.95 : e.kind === 'battery' ? 1.6 : e.kind === 'capacitor' ? 1.1 : 1;
   return (
     <group>
       <group
@@ -257,10 +338,22 @@ function Element3D({
           <meshBasicMaterial transparent opacity={0} depthWrite={false} />
         </mesh>
         {selected ? (
-          <mesh position={[0, 0.006, 0]} rotation={[-Math.PI / 2, 0, 0]}>
-            <planeGeometry args={[EDGE * 0.86, 0.78]} />
-            <meshBasicMaterial color={tk.accent} transparent opacity={0.2} depthWrite={false} />
-          </mesh>
+          // Accent frame on the table around the selected part.
+          <group position={[0, 0.006, 0]}>
+            {(
+              [
+                [0, 0.42, EDGE * 0.9, 0.03],
+                [0, -0.42, EDGE * 0.9, 0.03],
+                [EDGE * 0.45, 0, 0.03, 0.87],
+                [-EDGE * 0.45, 0, 0.03, 0.87],
+              ] as const
+            ).map(([x, z, w, d], i) => (
+              <mesh key={i} position={[x, 0, z]} rotation={[-Math.PI / 2, 0, 0]}>
+                <planeGeometry args={[w, d]} />
+                <meshBasicMaterial color={tk.accent} toneMapped={false} />
+              </mesh>
+            ))}
+          </group>
         ) : null}
         <Part
           e={e}
@@ -303,9 +396,9 @@ export default function BoardScene3D(props: BoardSceneProps) {
       onContextLost={props.onContextLost}
       label={props.label}
       resetLabel={props.resetLabel}
-      camera={[-0.5, 6.4, 8.4]}
-      target={[-0.5, 0.3, -0.4]}
-      fitWidth={BOARD_W * 0.92}
+      camera={props.frame.camera}
+      target={props.frame.target}
+      fitWidth={props.frame.width}
       gridSize={14}
       shadowExtent={8}
       look="studio"
@@ -386,39 +479,37 @@ function World({
   }, [cameraRef, pickRef, onMove]);
 
   const placing = tool !== 'select';
-  const plate = tk.dark ? '#232826' : '#bfb29c';
-  const groove = tk.dark ? '#3a423e' : '#a6987f';
+  const marble = useMarble(tk.dark);
 
   return (
     <group>
-      {/* Board plate. */}
+      {/* Marble table top (the owner's reference: dark marble, white marble in the light theme). */}
       <RoundedBox3D
-        size={[BOARD_W, TOP, BOARD_D]}
-        radius={0.12}
+        size={[BOARD_W + 2.4, TOP, BOARD_D + 2.4]}
+        radius={0.1}
         position={[0, TOP / 2, 0]}
-        color={plate}
-        roughness={0.7}
+        color={tk.dark ? '#262422' : '#ece8e2'}
+        roughness={0.28}
+        metalness={0.05}
+        map={marble}
         shadows={quality === 'high'}
       />
-      {/* Grooves of the free edges; dashed in accent while a part is being placed. */}
-      {free.map((s) => {
-        const { at, turn } = edgeFrame(s);
-        return (
-          <mesh
-            key={slotKey(s)}
-            position={[at[0], TOP + 0.004, at[2]]}
-            rotation={[-Math.PI / 2, 0, -turn]}
-          >
-            <planeGeometry args={[EDGE - 0.4, placing ? 0.07 : 0.035]} />
-            <meshBasicMaterial
-              color={placing ? tk.accent : groove}
-              transparent
-              opacity={placing ? 0.55 : 0.9}
-              depthWrite={false}
-            />
-          </mesh>
-        );
-      })}
+      {/* Free edges are marked only while a part is being placed. */}
+      {placing
+        ? free.map((s) => {
+            const { at, turn } = edgeFrame(s);
+            return (
+              <mesh
+                key={slotKey(s)}
+                position={[at[0], TOP + 0.004, at[2]]}
+                rotation={[-Math.PI / 2, 0, -turn]}
+              >
+                <planeGeometry args={[EDGE - 0.4, 0.06]} />
+                <meshBasicMaterial color={tk.accent} transparent opacity={0.6} depthWrite={false} />
+              </mesh>
+            );
+          })
+        : null}
       {/* Catches taps on the board: place a part or clear the selection. */}
       <mesh
         position={[0, TOP + 0.01, 0]}

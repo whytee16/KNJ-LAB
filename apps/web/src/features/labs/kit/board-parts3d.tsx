@@ -6,21 +6,26 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { bandColor, EDGE, resistorBands, type V3 } from './board-geometry';
 
 /**
- * 3D apparatus of the circuit studio. Each part is drawn in its edge's frame: local x runs from
- * node a (−EDGE/2) to node b (+EDGE/2), y up from the board's top. `xray` makes the shells
- * see-through, `explode` (0…1) takes the device apart so its inner parts can be named.
- * Drawing only: brightness and readings come from the board model.
+ * 3D apparatus of the circuit studio, modelled on the owner's reference (13.12.2026): chrome
+ * binding posts, bare copper wires, an upright cell with a gold «+» half, a pear-shaped lamp
+ * on a chrome socket, a ceramic resistor with its colour code, a knife switch on a steel base.
+ * Each part is drawn in its edge's frame: local x runs from node a (−EDGE/2) to node b
+ * (+EDGE/2), y up from the table. `xray` makes the shells see-through, `explode` (0…1) takes
+ * the device apart. Drawing only: brightness and readings come from the board model.
  */
 
 const HALF = EDGE / 2;
-/** Height of the leads above the board, where they meet the terminals. */
-export const LEAD_H = 0.3;
+/** Height of the leads above the table, where they enter the binding posts. */
+export const LEAD_H = 0.34;
 
-const METAL = '#b9b4aa';
+const CHROME = '#d9d6d0';
+const STEEL = '#a9a7a3';
 const BRASS = '#c9a45a';
-const COPPER = '#c77b47';
-const PLASTIC = '#2b2826';
+const GOLD = '#c99a3c';
+const COPPER = '#d4904f';
+const PLASTIC = '#1f1e1d';
 const PORCELAIN = '#ebe5da';
+const CERAMIC = '#dcc6a0';
 
 /** Part names shown in the exploded view (keys of labs.kit.board.parts). */
 export type PartKey =
@@ -48,7 +53,7 @@ export interface PartProps {
   xray: boolean;
   /** 0 assembled … 1 taken apart. */
   explode: number;
-  /** Lamp / heater brightness 0…1 from the model. */
+  /** Lamp / heater brightness 0…1 from the model; for a wire, its current 0…1. */
   glow: number;
   burnt: boolean;
   /** Meter needle 0…1 of the scale (from the model reading), null when off. */
@@ -58,21 +63,35 @@ export interface PartProps {
   label: (key: PartKey, at: V3) => ReactNode;
 }
 
+const chrome = (props: { xray?: boolean } = {}) => (
+  <meshStandardMaterial
+    color={CHROME}
+    metalness={1}
+    roughness={0.16}
+    transparent={props.xray}
+    opacity={props.xray ? 0.14 : 1}
+    depthWrite={!props.xray}
+  />
+);
+
 /** Material of an outer shell: see-through in the X-ray mode. */
 function Shell({
   color,
   xray,
   metal = 0,
   rough = 0.5,
+  map,
 }: {
   color: string;
   xray: boolean;
   metal?: number;
   rough?: number;
+  map?: THREE.Texture | null;
 }) {
   return (
     <meshStandardMaterial
-      color={color}
+      color={map ? '#ffffff' : color}
+      map={map ?? null}
       metalness={metal}
       roughness={rough}
       transparent
@@ -108,14 +127,38 @@ function Rod({
   );
 }
 
-/** Bare metal lead from a node to the body of a device. */
-function Lead({ from, to, y = LEAD_H }: { from: number; to: number; y?: number }) {
+/** Bare copper lead along a smooth path (local points). */
+function Lead({ pts, r = 0.026, glow = 0 }: { pts: V3[]; r?: number; glow?: number }) {
+  const key = pts.flat().join(',');
+  const geo = useMemo(() => {
+    const curve = new THREE.CatmullRomCurve3(
+      pts.map((p) => new THREE.Vector3(...p)),
+      false,
+      'centripetal',
+    );
+    return new THREE.TubeGeometry(curve, Math.max(12, pts.length * 10), r, 8, false);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [key, r]);
+  useEffect(() => () => geo.dispose(), [geo]);
   return (
-    <Rod from={from} to={to} r={0.022} y={y} seg={8}>
-      <meshStandardMaterial color={METAL} metalness={0.85} roughness={0.3} />
-    </Rod>
+    <mesh geometry={geo} castShadow>
+      <meshStandardMaterial
+        color={COPPER}
+        metalness={0.95}
+        roughness={0.22}
+        emissive="#ff9a3c"
+        emissiveIntensity={glow * 0.35}
+      />
+    </mesh>
   );
 }
+
+/** Straight lead from a binding post to the body of a device. */
+const straight = (from: number, to: number, y = LEAD_H): V3[] => [
+  [from, y, 0],
+  [(from + to) / 2, y, 0],
+  [to, y, 0],
+];
 
 /** Helix along local x (filament, resistive film, rheostat winding). */
 class Helix extends THREE.Curve<THREE.Vector3> {
@@ -154,13 +197,17 @@ function Coil({
 }) {
   const geo = useMemo(() => {
     const curve = new Helix(len, radius, turns);
-    const part = new THREE.CurvePath<THREE.Vector3>();
     const pts = curve.getPoints(Math.max(24, turns * 14)).filter((_, i, all) => {
       const t = i / (all.length - 1);
       return t >= from && t <= to;
     });
-    part.add(new THREE.CatmullRomCurve3(pts));
-    return new THREE.TubeGeometry(part, Math.max(24, turns * 14), tube, 6, false);
+    return new THREE.TubeGeometry(
+      new THREE.CatmullRomCurve3(pts),
+      Math.max(24, turns * 14),
+      tube,
+      6,
+      false,
+    );
   }, [len, radius, turns, tube, from, to]);
   useEffect(() => () => geo.dispose(), [geo]);
   return (
@@ -168,6 +215,22 @@ function Coil({
       {children}
     </mesh>
   );
+}
+
+/** Lathe (body of revolution) from a profile of [radius, height] points. */
+function useLathe(profile: [number, number][], seg = 48) {
+  const key = profile.flat().join(',');
+  const geo = useMemo(
+    () =>
+      new THREE.LatheGeometry(
+        profile.map(([r, y]) => new THREE.Vector2(r, y)),
+        seg,
+      ),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [key, seg],
+  );
+  useEffect(() => () => geo.dispose(), [geo]);
+  return geo;
 }
 
 /** Eases a value towards a target in the frame loop (assembling, the switch blade). */
@@ -189,53 +252,110 @@ export function useEased(target: number, rate: number): number {
   return v;
 }
 
-// ---------- lamp
+/** A canvas texture made once (labels and decals on the apparatus). */
+function useDecal(w: number, h: number, draw: (g: CanvasRenderingContext2D) => void, key: string) {
+  const tex = useMemo(() => {
+    if (typeof document === 'undefined') return null;
+    const c = document.createElement('canvas');
+    c.width = w;
+    c.height = h;
+    const g = c.getContext('2d');
+    if (!g) return null;
+    draw(g);
+    const t = new THREE.CanvasTexture(c);
+    t.colorSpace = THREE.SRGBColorSpace;
+    t.anisotropy = 4;
+    return t;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [key]);
+  useEffect(() => () => tex?.dispose(), [tex]);
+  return tex;
+}
+
+// ---------- lamp: chrome socket, pear-shaped glass bulb, tungsten coil
+
+const BULB: [number, number][] = [
+  [0.13, 0],
+  [0.135, 0.06],
+  [0.16, 0.16],
+  [0.24, 0.3],
+  [0.34, 0.45],
+  [0.4, 0.6],
+  [0.41, 0.72],
+  [0.38, 0.86],
+  [0.3, 0.98],
+  [0.17, 1.05],
+  [0.001, 1.08],
+];
+const SOCKET: [number, number][] = (() => {
+  const p: [number, number][] = [[0.001, 0]];
+  p.push([0.2, 0], [0.2, 0.04]);
+  for (let i = 0; i < 6; i++) p.push([0.205, 0.07 + i * 0.05], [0.188, 0.095 + i * 0.05]);
+  p.push([0.18, 0.38], [0.14, 0.42], [0.001, 0.42]);
+  return p;
+})();
+/** Socket top, filament height. */
+const SOCK_TOP = 0.5;
+const FIL_Y = 1.02;
+
+/** Where the charges go through a lamp (support wires and the coil). */
+export const LAMP_PATH: V3[] = [
+  [-HALF, LEAD_H, 0],
+  [-0.3, LEAD_H, 0],
+  [-0.1, SOCK_TOP, 0],
+  [-0.11, FIL_Y, 0],
+  [0.11, FIL_Y, 0],
+  [0.1, SOCK_TOP, 0],
+  [0.3, LEAD_H, 0],
+  [HALF, LEAD_H, 0],
+];
 
 function Lamp({ xray, explode: x, glow, burnt, high, label }: PartProps) {
-  const lift = 0.35 * x;
-  const glass = 0.62 + lift + 1.15 * x;
-  const fil = 0.88 + lift + 0.7 * x;
-  const sup = lift + 0.42 * x;
-  const sock = lift + 0.18 * x;
+  const bulbGeo = useLathe(BULB, 56);
+  const sockGeo = useLathe(SOCKET, 40);
+  const lift = 0.3 * x;
+  const glass = SOCK_TOP + lift + 1.1 * x;
+  const fil = FIL_Y + lift + 0.75 * x;
+  const sup = lift + 0.45 * x;
+  const sock = lift + 0.15 * x;
   const hot = burnt ? 0 : glow;
-  const filamentColor = new THREE.Color('#6b625a').lerp(new THREE.Color('#ffd7a1'), hot);
+  const filamentColor = new THREE.Color('#5d564f').lerp(new THREE.Color('#fff1d6'), hot);
   return (
     <group>
-      <Lead from={-HALF} to={-0.27} />
-      <Lead from={0.27} to={HALF} />
-      {/* Holder with two terminal screws. */}
-      <RoundedBox3D size={[0.66, 0.2, 0.5]} radius={0.05} position={[0, 0.1, 0]} color={PLASTIC} />
-      {[-0.27, 0.27].map((sx) => (
-        <mesh key={sx} position={[sx, LEAD_H - 0.06, 0]}>
-          <cylinderGeometry args={[0.06, 0.06, 0.12, 12]} />
-          <meshStandardMaterial color={BRASS} metalness={0.8} roughness={0.35} />
+      <Lead pts={straight(-HALF, -0.27)} />
+      <Lead pts={straight(0.27, HALF)} />
+      {/* Round chrome plinth with two terminal knobs. */}
+      <mesh position={[0, 0.04, 0]} castShadow receiveShadow>
+        <cylinderGeometry args={[0.33, 0.35, 0.08, 40]} />
+        {chrome()}
+      </mesh>
+      {[-1, 1].map((s) => (
+        <mesh key={s} position={[s * 0.27, LEAD_H, 0]} rotation={[0, 0, Math.PI / 2]} castShadow>
+          <cylinderGeometry args={[0.055, 0.055, 0.1, 16]} />
+          {chrome()}
         </mesh>
       ))}
-      {/* Bottom contact (inside the holder until taken apart). */}
-      <mesh position={[0, 0.2 + lift * 0.4, 0.55 * x]}>
-        <cylinderGeometry args={[0.06, 0.07, 0.05, 14]} />
-        <meshStandardMaterial color={BRASS} metalness={0.85} roughness={0.3} />
+      {/* Bottom contact (inside the socket until taken apart). */}
+      <mesh position={[0, 0.1, 0.6 * x]}>
+        <cylinderGeometry args={[0.06, 0.07, 0.04, 16]} />
+        <meshStandardMaterial color={BRASS} metalness={0.9} roughness={0.3} />
       </mesh>
-      {/* Screw base. */}
-      <group position={[0, 0.2 + sock, 0]}>
-        <mesh position={[0, 0.16, 0]} castShadow>
-          <cylinderGeometry args={[0.16, 0.15, 0.32, 24]} />
-          <Shell color={METAL} xray={xray} metal={0.85} rough={0.3} />
-        </mesh>
-        {[0.06, 0.14, 0.22].map((ty) => (
-          <mesh key={ty} position={[0, ty, 0]} rotation={[Math.PI / 2, 0, 0]}>
-            <torusGeometry args={[0.162, 0.014, 6, 24]} />
-            <Shell color={METAL} xray={xray} metal={0.85} rough={0.3} />
-          </mesh>
-        ))}
-      </group>
+      {/* Threaded chrome socket. */}
+      <mesh geometry={sockGeo} position={[0, 0.08 + sock, 0]} castShadow>
+        <Shell color={CHROME} xray={xray} metal={1} rough={0.18} />
+      </mesh>
       {/* Support wires that carry the current up to the filament. */}
       {[-0.11, 0.11].map((sx) => (
-        <mesh key={sx} position={[sx, 0.7 + sup, 0]}>
-          <cylinderGeometry args={[0.01, 0.01, 0.36, 6]} />
-          <meshStandardMaterial color={METAL} metalness={0.8} roughness={0.35} />
+        <mesh key={sx} position={[sx, (SOCK_TOP + FIL_Y) / 2 + sup, 0]}>
+          <cylinderGeometry args={[0.009, 0.009, FIL_Y - SOCK_TOP, 6]} />
+          <meshStandardMaterial color={CHROME} metalness={0.9} roughness={0.3} />
         </mesh>
       ))}
+      {/* Glass stem under the filament. */}
+      <mesh position={[0, SOCK_TOP + 0.18 + sup, 0]}>
+        <cylinderGeometry args={[0.035, 0.06, 0.36, 12]} />
+        <meshStandardMaterial color="#e8eef0" transparent opacity={0.35} roughness={0.05} />
+      </mesh>
       {/* Filament: a tungsten coil, glowing with the power from the model. */}
       {[burnt ? [0, 0.42] : [0, 1], burnt ? [0.58, 1] : null]
         .filter((p): p is number[] => p !== null)
@@ -243,63 +363,53 @@ function Lamp({ xray, explode: x, glow, burnt, high, label }: PartProps) {
           <Coil
             key={a}
             len={0.22}
-            radius={0.03}
-            turns={10}
-            tube={0.011}
+            radius={0.028}
+            turns={11}
+            tube={0.008}
             position={[0, fil, 0]}
             from={a}
             to={b}
           >
             <meshStandardMaterial
               color={filamentColor}
-              emissive={'#ffae55'}
-              emissiveIntensity={hot * 7}
+              emissive="#ffb35c"
+              emissiveIntensity={hot * 9}
               toneMapped={hot < 0.05}
             />
           </Coil>
         ))}
-      {/* Glass bulb. */}
-      <group position={[0, glass, 0]}>
-        <mesh>
-          <sphereGeometry args={[0.36, 32, 24]} />
-          <meshPhysicalMaterial
-            color="#fff8ee"
-            roughness={0.05}
-            metalness={0}
-            transparent
-            opacity={xray ? 0.08 : 0.22 + 0.25 * hot}
-            emissive="#ffb060"
-            emissiveIntensity={hot * 0.9}
-            depthWrite={false}
-          />
-        </mesh>
-        <mesh position={[0, -0.33, 0]}>
-          <cylinderGeometry args={[0.15, 0.17, 0.16, 24, 1, true]} />
-          <meshPhysicalMaterial
-            color="#fff8ee"
-            roughness={0.05}
-            transparent
-            opacity={xray ? 0.08 : 0.25}
-            depthWrite={false}
-            side={THREE.DoubleSide}
-          />
-        </mesh>
-      </group>
+      {/* Pear-shaped glass bulb. */}
+      <mesh geometry={bulbGeo} position={[0, glass, 0]}>
+        <meshPhysicalMaterial
+          color="#ffffff"
+          roughness={0.02}
+          metalness={0}
+          clearcoat={1}
+          clearcoatRoughness={0.05}
+          envMapIntensity={1.4}
+          transparent
+          opacity={xray ? 0.06 : 0.14 + 0.08 * hot}
+          emissive="#ffb060"
+          emissiveIntensity={hot * 0.25}
+          depthWrite={false}
+          side={THREE.DoubleSide}
+        />
+      </mesh>
       {hot > 0.01 ? (
         <>
           <pointLight
             position={[0, fil, 0.05]}
             color="#ffb469"
-            intensity={hot * (high ? 6 : 4)}
-            distance={6}
-            decay={1.6}
+            intensity={hot * (high ? 7 : 5)}
+            distance={5}
+            decay={1.8}
           />
           <mesh position={[0, fil, 0]}>
-            <sphereGeometry args={[0.3 + 0.15 * hot, 24, 16]} />
+            <sphereGeometry args={[0.16 + 0.06 * hot, 24, 16]} />
             <meshBasicMaterial
-              color="#ffb060"
+              color="#ffc070"
               transparent
-              opacity={0.12 * hot * (1 - x)}
+              opacity={0.3 * hot * (1 - x)}
               depthWrite={false}
               blending={THREE.AdditiveBlending}
               toneMapped={false}
@@ -309,234 +419,323 @@ function Lamp({ xray, explode: x, glow, burnt, high, label }: PartProps) {
       ) : null}
       {x > 0.6 ? (
         <>
-          {label('bulb', [0.45, glass + 0.25, 0])}
+          {label('bulb', [0.55, glass + 0.85, 0])}
           {label('filament', [-0.8, fil + 0.05, 0])}
-          {label('supports', [0.65, 0.7 + sup, 0])}
-          {label('base', [-0.65, 0.36 + sock, 0])}
-          {label('contact', [0.4, 0.2 + lift * 0.4, 0.55])}
+          {label('supports', [0.65, (SOCK_TOP + FIL_Y) / 2 + sup, 0])}
+          {label('base', [-0.7, 0.3 + sock, 0])}
+          {label('contact', [0.45, 0.1, 0.6])}
         </>
       ) : null}
     </group>
   );
 }
 
-// ---------- battery (a cell in a holder)
+// ---------- battery: an upright cell, gold «+» half, black «−» half
 
-function Battery({ e, xray, explode: x, label }: PartProps) {
-  // «+» at node a (local −x) unless reversed.
-  const plus = e.rev ? 1 : -1;
-  const y = 0.38;
+/** Where the charges go through a cell: in at «−» (bottom), up the rod, out at «+» (top). */
+export function batteryPath(rev: boolean | undefined): V3[] {
+  // «+» (the top) is at node a unless reversed.
+  const top = rev ? 1 : -1;
+  const p: V3[] = [
+    [top * HALF, LEAD_H, 0],
+    [top * 0.62, LEAD_H + 0.12, -0.3],
+    [top * 0.2, CELL_TOP * 0.7, -0.42],
+    [top * 0.05, CELL_TOP + 0.24, -0.2],
+    [0, CELL_TOP + 0.08, 0],
+    [0, 0.12, 0],
+    [-top * 0.36, 0.12, 0],
+    [-top * HALF, LEAD_H, 0],
+  ];
+  // Paths run a → b.
+  return top < 0 ? p : p.reverse();
+}
+const CELL_R = 0.3;
+const CELL_TOP = 1.2;
+
+function Battery({ e, xray, explode: x, label, turn }: PartProps & { turn: number }) {
+  const top = e.rev ? 1 : -1;
+  const decal = useDecal(
+    512,
+    256,
+    (g) => {
+      const grad = g.createLinearGradient(0, 0, 512, 0);
+      grad.addColorStop(0, '#8a6420');
+      grad.addColorStop(0.35, '#e4bb62');
+      grad.addColorStop(0.5, '#f3d488');
+      grad.addColorStop(0.65, '#e4bb62');
+      grad.addColorStop(1, '#8a6420');
+      g.fillStyle = grad;
+      g.fillRect(0, 0, 512, 256);
+      g.fillStyle = '#1a1917';
+      g.fillRect(256 - 46, 128 - 12, 92, 24);
+      g.fillRect(256 - 12, 128 - 46, 24, 92);
+    },
+    'cell-gold',
+  );
+  const can = 1.35 * x;
+  const paste = 0.7 * x;
+  const upper = CELL_TOP - 0.06 - 0.55; // gold half from here to the top
   return (
     <group>
-      <Lead from={-HALF} to={-0.72} />
-      <Lead from={0.72} to={HALF} />
-      <RoundedBox3D size={[1.6, 0.1, 0.56]} radius={0.04} position={[0, 0.05, 0]} color={PLASTIC} />
-      {[-0.75, 0.75].map((cx) => (
-        <RoundedBox3D
-          key={cx}
-          size={[0.06, 0.5, 0.34]}
-          radius={0.02}
-          position={[cx, 0.3, 0]}
-          color={BRASS}
-          metalness={0.8}
-          roughness={0.35}
-        />
-      ))}
-      {/* Carbon rod: the «+» electrode. */}
-      <Rod from={-0.66} to={0.66} r={0.05} y={y + 0.0 * x}>
+      <Lead
+        pts={[
+          [top * HALF, LEAD_H, 0],
+          [top * 0.62, LEAD_H + 0.12, -0.3],
+          [top * 0.2, CELL_TOP * 0.7, -0.42],
+          [top * 0.05, CELL_TOP + 0.24, -0.2],
+          [0, CELL_TOP + 0.08, 0],
+        ]}
+      />
+      <Lead
+        pts={[
+          [-top * 0.36, 0.12, 0],
+          [-top * 0.62, 0.2, 0],
+          [-top * HALF, LEAD_H, 0],
+        ]}
+      />
+      {/* Holder: a black ring with the «−» contact. */}
+      <mesh position={[0, 0.05, 0]} castShadow receiveShadow>
+        <cylinderGeometry args={[CELL_R + 0.07, CELL_R + 0.09, 0.1, 40]} />
+        <meshStandardMaterial color={PLASTIC} roughness={0.45} metalness={0.2} />
+      </mesh>
+      <mesh position={[-top * 0.36, 0.12, 0]}>
+        <boxGeometry args={[0.16, 0.03, 0.12]} />
+        {chrome()}
+      </mesh>
+      {/* Carbon rod: the «+» electrode in the middle. */}
+      <mesh position={[0, (0.12 + CELL_TOP) / 2, 0]}>
+        <cylinderGeometry args={[0.045, 0.045, CELL_TOP - 0.14, 12]} />
         <meshStandardMaterial color="#1d1c1b" roughness={0.6} />
-      </Rod>
+      </mesh>
       {/* Paste of the electrolyte around the rod. */}
-      <Rod from={-0.6} to={0.6} r={0.2} y={y + 0.42 * x}>
+      <mesh position={[0, (0.14 + CELL_TOP - 0.08) / 2 + paste, 0]}>
+        <cylinderGeometry args={[CELL_R - 0.06, CELL_R - 0.06, CELL_TOP - 0.24, 32]} />
         <meshStandardMaterial
           color="#6f5d3d"
           roughness={0.9}
           transparent
           opacity={xray ? 0.45 : 1}
         />
-      </Rod>
-      {/* Zinc can (the «−» electrode) with the label. */}
-      <group position={[0, y + 0.95 * x, 0]}>
-        <Rod from={-0.64} to={0.64} r={0.26} y={0} seg={32}>
-          <Shell color="#2d2c2f" xray={xray} metal={0.5} rough={0.35} />
-        </Rod>
-        <Rod from={plus * 0.64} to={plus * 0.1} r={0.262} y={0} seg={32}>
-          <Shell color="#c4552a" xray={xray} metal={0.2} rough={0.4} />
-        </Rod>
-        {/* «+» mark on the label. */}
-        {xray ? null : (
-          <group position={[plus * 0.4, 0.265, 0]}>
-            <mesh>
-              <boxGeometry args={[0.16, 0.012, 0.04]} />
-              <meshStandardMaterial color="#f3eee6" />
-            </mesh>
-            <mesh>
-              <boxGeometry args={[0.04, 0.012, 0.16]} />
-              <meshStandardMaterial color="#f3eee6" />
-            </mesh>
-          </group>
-        )}
+      </mesh>
+      {/* Zinc can («−») with the label: black lower half, gold «+» half facing the viewer. */}
+      <group position={[0, can, 0]} rotation={[0, -turn, 0]}>
+        <mesh position={[0, (0.1 + upper) / 2, 0]} castShadow>
+          <cylinderGeometry args={[CELL_R, CELL_R, upper - 0.1, 48]} />
+          <Shell color="#161616" xray={xray} metal={0.6} rough={0.28} />
+        </mesh>
+        <mesh
+          position={[0, (upper + CELL_TOP - 0.04) / 2, 0]}
+          rotation={[0, Math.PI, 0]}
+          castShadow
+        >
+          <cylinderGeometry args={[CELL_R, CELL_R, CELL_TOP - 0.04 - upper, 48]} />
+          <Shell color={GOLD} xray={xray} metal={0.85} rough={0.22} map={decal} />
+        </mesh>
+        <mesh position={[0, CELL_TOP - 0.02, 0]}>
+          <cylinderGeometry args={[CELL_R - 0.02, CELL_R, 0.04, 48]} />
+          {chrome({ xray })}
+        </mesh>
       </group>
-      {/* «+» cap on the rod. */}
-      <Rod from={plus * 0.64} to={plus * (0.72 + 0.3 * x)} r={0.08} y={y}>
-        <meshStandardMaterial color={METAL} metalness={0.9} roughness={0.25} />
-      </Rod>
+      {/* «+» terminal on top of the rod. */}
+      <mesh position={[0, CELL_TOP + 0.04 + 0.25 * x, 0]} castShadow>
+        <cylinderGeometry args={[0.1, 0.11, 0.08, 24]} />
+        {chrome()}
+      </mesh>
       {x > 0.6 ? (
         <>
-          {label('can', [0, y + 0.95 * x + 0.4, 0])}
-          {label('paste', [-0.25, y + 0.42 * x + 0.05, 0.4])}
-          {label('rod', [0.25, y - 0.05, 0.45])}
-          {label('cap', [plus * 1.05, y + 0.2, 0])}
+          {label('can', [0.6, can + 0.9, 0])}
+          {label('paste', [-0.62, 0.75 + paste, 0])}
+          {label('rod', [0.55, 0.35, 0.3])}
+          {label('cap', [-0.45, CELL_TOP + 0.3 + 0.25 * x, 0])}
         </>
       ) : null}
     </group>
   );
 }
 
-// ---------- resistor
+// ---------- resistor: ceramic body with colour bands on copper leads
+
+const RES: [number, number][] = [
+  [0.001, -0.5],
+  [0.12, -0.5],
+  [0.165, -0.47],
+  [0.178, -0.39],
+  [0.162, -0.29],
+  [0.145, -0.2],
+  [0.142, 0],
+  [0.145, 0.2],
+  [0.162, 0.29],
+  [0.178, 0.39],
+  [0.165, 0.47],
+  [0.12, 0.5],
+  [0.001, 0.5],
+];
+const BAND_AT = [-0.2, -0.08, 0.04, 0.3];
 
 function Resistor({ e, xray, explode: x, label }: PartProps) {
+  const body = useLathe(RES, 40);
   const bands = resistorBands(e.R ?? 10);
-  const coat = 0.7 * x;
+  const coat = 0.8 * x;
+  const radiusAt = (y: number) => (Math.abs(y) > 0.25 ? 0.18 : 0.148);
   return (
     <group>
-      <Lead from={-HALF} to={-0.38 - 0.3 * x} />
-      <Lead from={0.38 + 0.3 * x} to={HALF} />
+      <Lead pts={straight(-HALF, -0.5 - 0.3 * x)} />
+      <Lead pts={straight(0.5 + 0.3 * x, HALF)} />
       {/* Ceramic core and the resistive film wound on it. */}
-      <Rod from={-0.3} to={0.3} r={0.08}>
+      <Rod from={-0.42} to={0.42} r={0.09}>
         <meshStandardMaterial color={PORCELAIN} roughness={0.7} />
       </Rod>
-      <Coil len={0.56} radius={0.088} turns={9} tube={0.012} position={[0, LEAD_H, 0]}>
+      <Coil len={0.7} radius={0.098} turns={11} tube={0.013} position={[0, LEAD_H, 0]}>
         <meshStandardMaterial color="#3b2e25" roughness={0.6} />
       </Coil>
       {/* Metal caps with the leads. */}
       {[-1, 1].map((s) => (
-        <Rod key={s} from={s * 0.27 + s * 0.3 * x} to={s * 0.4 + s * 0.3 * x} r={0.135}>
-          <Shell color="#d3bd94" xray={xray} metal={0.3} rough={0.45} />
+        <Rod key={s} from={s * (0.4 + 0.3 * x)} to={s * (0.5 + 0.3 * x)} r={0.12}>
+          <meshStandardMaterial color={STEEL} metalness={0.9} roughness={0.3} />
         </Rod>
       ))}
       {/* Lacquer coat with the colour code of R. */}
       <group position={[0, coat, 0]}>
-        <Rod from={-0.28} to={0.28} r={0.125}>
-          <Shell color="#d8c29d" xray={xray} rough={0.5} />
-        </Rod>
+        <mesh geometry={body} position={[0, LEAD_H, 0]} rotation={[0, 0, Math.PI / 2]} castShadow>
+          <Shell color={CERAMIC} xray={xray} rough={0.42} />
+        </mesh>
         {[...bands, 'gold' as const].map((b, i) => (
           <Rod
             key={i}
-            from={[-0.2, -0.1, 0, 0.18][i]! - 0.03}
-            to={[-0.2, -0.1, 0, 0.18][i]! + 0.03}
-            r={0.128}
+            from={BAND_AT[i]! - 0.035}
+            to={BAND_AT[i]! + 0.035}
+            r={radiusAt(BAND_AT[i]!) + 0.004}
           >
-            <Shell color={bandColor(b)} xray={xray} rough={0.4} metal={b === 'gold' ? 0.6 : 0} />
+            <Shell color={bandColor(b)} xray={xray} rough={0.35} metal={b === 'gold' ? 0.7 : 0} />
           </Rod>
         ))}
       </group>
       {x > 0.6 ? (
         <>
-          {label('coat', [0, LEAD_H + coat + 0.25, 0])}
-          {label('ceramic', [-0.1, LEAD_H - 0.25, 0.35])}
-          {label('film', [0.15, LEAD_H + 0.22, 0.2])}
-          {label('leads', [0.75, LEAD_H + 0.25, 0])}
+          {label('coat', [0, LEAD_H + coat + 0.3, 0])}
+          {label('ceramic', [-0.15, LEAD_H - 0.25, 0.35])}
+          {label('film', [0.2, LEAD_H + 0.25, 0.25])}
+          {label('leads', [0.95, LEAD_H + 0.25, 0])}
         </>
       ) : null}
     </group>
   );
 }
 
-// ---------- knife switch
+// ---------- knife switch on a steel base
 
 function Switch({ e, xray, explode: x, label }: PartProps) {
-  const angle = useEased(e.closed === false ? 0.95 : 0, 8);
-  const up = 0.55 * x;
+  const angle = useEased(e.closed === false ? 0.9 : 0, 8);
+  const up = 0.6 * x;
+  const posts = 0.28 * x;
   return (
     <group>
-      <Lead from={-HALF} to={-0.42} />
-      <Lead from={0.42} to={HALF} />
+      <Lead pts={straight(-HALF, -0.42)} />
+      <Lead pts={straight(0.42, HALF)} />
       <RoundedBox3D
-        size={[1.15, 0.08, 0.46]}
+        size={[1.2, 0.07, 0.56]}
         radius={0.03}
-        position={[0, 0.04, 0]}
-        color={PORCELAIN}
-        roughness={0.35}
+        position={[0, 0.035, 0]}
+        color={STEEL}
+        metalness={0.85}
+        roughness={0.32}
+        shadows
       />
-      {/* Fixed contacts: the hinge and the jaws. */}
-      {[-0.42, 0.42].map((cx) => (
+      {[
+        [-0.5, -0.2],
+        [-0.5, 0.2],
+        [0.5, -0.2],
+        [0.5, 0.2],
+      ].map(([sx, sz]) => (
+        <mesh key={`${sx},${sz}`} position={[sx!, 0.08, sz!]}>
+          <cylinderGeometry args={[0.035, 0.035, 0.02, 12]} />
+          {chrome()}
+        </mesh>
+      ))}
+      {/* Fixed contacts: the hinge block and the jaws. */}
+      <RoundedBox3D
+        size={[0.14, 0.3, 0.2]}
+        radius={0.025}
+        position={[-0.42, 0.22 + posts, 0]}
+        color={CHROME}
+        metalness={1}
+        roughness={0.18}
+        shadows
+      />
+      {[-0.055, 0.055].map((jz) => (
         <RoundedBox3D
-          key={cx}
-          size={[0.1, 0.26, 0.16]}
-          radius={0.02}
-          position={[cx, 0.2 + 0.25 * x, 0]}
-          color={BRASS}
-          metalness={0.8}
-          roughness={0.35}
+          key={jz}
+          size={[0.12, 0.3, 0.03]}
+          radius={0.01}
+          position={[0.42, 0.22 + posts, jz]}
+          color={CHROME}
+          metalness={1}
+          roughness={0.18}
+          shadows
         />
       ))}
-      {/* Blade on the hinge; the handle at its free end. */}
-      <group position={[-0.42, LEAD_H + up, 0]} rotation={[0, 0, angle]}>
-        <mesh position={[0.43, 0, 0]} castShadow>
-          <boxGeometry args={[0.86, 0.03, 0.07]} />
-          <Shell color={COPPER} xray={xray} metal={0.85} rough={0.3} />
+      {/* Blade on the hinge; the black handle at its free end. */}
+      <group position={[-0.42, LEAD_H + 0.02 + up, 0]} rotation={[0, 0, angle]}>
+        <mesh position={[0.44, 0, 0]} castShadow>
+          <boxGeometry args={[0.88, 0.035, 0.07]} />
+          <Shell color={CHROME} xray={xray} metal={1} rough={0.15} />
         </mesh>
-        <mesh position={[0.86, 0.12, 0]} castShadow>
-          <cylinderGeometry args={[0.045, 0.045, 0.24, 12]} />
-          <meshStandardMaterial color={PLASTIC} roughness={0.5} />
+        <mesh position={[0.9, 0.1, 0]} castShadow>
+          <cylinderGeometry args={[0.025, 0.03, 0.16, 12]} />
+          <meshStandardMaterial color={PLASTIC} roughness={0.4} />
+        </mesh>
+        <mesh position={[0.9, 0.2, 0]} castShadow>
+          <sphereGeometry args={[0.07, 20, 14]} />
+          <meshStandardMaterial color={PLASTIC} roughness={0.3} />
         </mesh>
       </group>
       {x > 0.6 ? (
         <>
-          {label('blade', [0, LEAD_H + up + 0.3, 0])}
-          {label('jaws', [0.6, 0.45 + 0.25 * x, 0.2])}
-          {label('plinth', [0, 0.05, 0.45])}
+          {label('blade', [0, LEAD_H + up + 0.35, 0])}
+          {label('jaws', [0.7, 0.45 + posts, 0.25])}
+          {label('plinth', [0, 0.05, 0.5])}
         </>
       ) : null}
     </group>
   );
 }
 
-// ---------- wires and the rest of the kit
+// ---------- wires
 
 const WIRE_COLOR: Record<string, string> = {
-  ideal: '#b3412a',
+  ideal: COPPER,
   copper: COPPER,
   aluminium: '#c9ccd1',
   nickelin: '#9aa0a6',
   nichrome: '#8a8f94',
 };
 
-/** Arc of a wire between two terminals (also the path of its charges). */
+/** Arc of a wire between two posts (also the path of its charges). */
 export const wireArc = new THREE.QuadraticBezierCurve3(
   new THREE.Vector3(-HALF, LEAD_H, 0),
-  new THREE.Vector3(0, LEAD_H + 0.32, 0),
+  new THREE.Vector3(0, LEAD_H + 0.12, 0),
   new THREE.Vector3(HALF, LEAD_H, 0),
 );
 
-function Wire({ e, xray }: PartProps) {
-  const geo = useMemo(() => new THREE.TubeGeometry(wireArc, 32, 0.05, 10, false), []);
-  const core = useMemo(() => new THREE.TubeGeometry(wireArc, 32, 0.018, 6, false), []);
-  useEffect(
-    () => () => {
-      geo.dispose();
-      core.dispose();
-    },
-    [geo, core],
-  );
+function Wire({ e, xray, glow }: PartProps) {
   const m = e.material ?? 'ideal';
+  const geo = useMemo(
+    () => new THREE.TubeGeometry(wireArc, 32, m === 'ideal' ? 0.032 : 0.022, 10, false),
+    [m],
+  );
+  useEffect(() => () => geo.dispose(), [geo]);
   return (
-    <group>
-      <mesh geometry={geo} castShadow>
-        <Shell
-          color={WIRE_COLOR[m] ?? WIRE_COLOR.ideal!}
-          xray={xray && m === 'ideal'}
-          metal={m === 'ideal' ? 0.05 : 0.8}
-          rough={m === 'ideal' ? 0.45 : 0.3}
-        />
-      </mesh>
-      {xray && m === 'ideal' ? (
-        <mesh geometry={core}>
-          <meshStandardMaterial color={COPPER} metalness={0.85} roughness={0.3} />
-        </mesh>
-      ) : null}
-    </group>
+    <mesh geometry={geo} castShadow>
+      <meshStandardMaterial
+        color={WIRE_COLOR[m] ?? COPPER}
+        metalness={0.95}
+        roughness={0.2}
+        emissive="#ff9a3c"
+        emissiveIntensity={glow * 0.35}
+        transparent={xray}
+        opacity={xray ? 0.55 : 1}
+      />
+    </mesh>
   );
 }
 
@@ -580,8 +779,8 @@ function Meter({ e, needle, turn }: PartProps & { turn: number }) {
   const a = useEased(needle === null ? -0.6 : -0.6 + 1.2 * Math.min(1, Math.max(0, needle)), 6);
   return (
     <group>
-      <Lead from={-HALF} to={-0.3} />
-      <Lead from={0.3} to={HALF} />
+      <Lead pts={straight(-HALF, -0.3)} />
+      <Lead pts={straight(0.3, HALF)} />
       {/* The body always faces the viewer, whichever way its edge runs. */}
       <group rotation={[0, -turn, 0]}>
         <RoundedBox3D
@@ -609,8 +808,8 @@ function Rheostat({ e, xray }: PartProps) {
   const pos = e.pos ?? 0.5;
   return (
     <group>
-      <Lead from={-HALF} to={-0.7} />
-      <Lead from={0.7} to={HALF} />
+      <Lead pts={straight(-HALF, -0.7)} />
+      <Lead pts={straight(0.7, HALF)} />
       {[-0.72, 0.72].map((cx) => (
         <RoundedBox3D
           key={cx}
@@ -627,7 +826,7 @@ function Rheostat({ e, xray }: PartProps) {
         <meshStandardMaterial color="#9aa0a6" metalness={0.8} roughness={0.35} />
       </Coil>
       <Rod from={-0.7} to={0.7} r={0.025} y={0.62}>
-        <meshStandardMaterial color={METAL} metalness={0.9} roughness={0.25} />
+        <meshStandardMaterial color={CHROME} metalness={0.9} roughness={0.25} />
       </Rod>
       <RoundedBox3D
         size={[0.12, 0.16, 0.2]}
@@ -651,8 +850,8 @@ function Heater({ glow, burnt }: PartProps) {
   const c = new THREE.Color('#8a8f94').lerp(new THREE.Color('#ff6a2a'), hot);
   return (
     <group>
-      <Lead from={-HALF} to={-0.45} />
-      <Lead from={0.45} to={HALF} />
+      <Lead pts={straight(-HALF, -0.45)} />
+      <Lead pts={straight(0.45, HALF)} />
       <RoundedBox3D
         size={[1.0, 0.06, 0.5]}
         radius={0.02}
@@ -670,8 +869,8 @@ function Heater({ glow, burnt }: PartProps) {
 function Fuse({ burnt }: PartProps) {
   return (
     <group>
-      <Lead from={-HALF} to={-0.32} />
-      <Lead from={0.32} to={HALF} />
+      <Lead pts={straight(-HALF, -0.32)} />
+      <Lead pts={straight(0.32, HALF)} />
       <Rod from={-0.26} to={0.26} r={0.09}>
         <meshPhysicalMaterial
           color="#ffffff"
@@ -683,12 +882,12 @@ function Fuse({ burnt }: PartProps) {
       </Rod>
       {[-1, 1].map((s) => (
         <Rod key={s} from={s * 0.24} to={s * 0.34} r={0.095}>
-          <meshStandardMaterial color={METAL} metalness={0.9} roughness={0.25} />
+          <meshStandardMaterial color={CHROME} metalness={0.9} roughness={0.25} />
         </Rod>
       ))}
       {burnt ? null : (
         <Rod from={-0.25} to={0.25} r={0.008}>
-          <meshStandardMaterial color={METAL} metalness={0.9} roughness={0.3} />
+          <meshStandardMaterial color={CHROME} metalness={0.9} roughness={0.3} />
         </Rod>
       )}
     </group>
@@ -698,15 +897,15 @@ function Fuse({ burnt }: PartProps) {
 function Capacitor() {
   return (
     <group>
-      <Lead from={-HALF} to={-0.08} />
-      <Lead from={0.08} to={HALF} />
+      <Lead pts={straight(-HALF, -0.08)} />
+      <Lead pts={straight(0.08, HALF)} />
       <mesh position={[0, 0.55, 0]} castShadow>
         <cylinderGeometry args={[0.2, 0.2, 0.5, 24]} />
         <meshStandardMaterial color="#2f5fa8" roughness={0.4} />
       </mesh>
       <mesh position={[0, 0.81, 0]}>
         <cylinderGeometry args={[0.19, 0.19, 0.02, 24]} />
-        <meshStandardMaterial color={METAL} metalness={0.9} roughness={0.25} />
+        <meshStandardMaterial color={CHROME} metalness={0.9} roughness={0.25} />
       </mesh>
     </group>
   );
@@ -739,26 +938,38 @@ export function Part(props: PartProps & { turn: number }) {
   }
 }
 
-/** Brass terminal post at a node of the board. */
+/** Chrome binding post at a used node; a small flush stud at a free one. */
 export function Post({ at, used }: { at: V3; used: boolean }) {
   const tk = useTokens();
-  return (
-    <group position={at}>
-      <mesh position={[0, 0.15, 0]} castShadow>
-        <cylinderGeometry args={[0.1, 0.12, 0.3, 16]} />
+  if (!used)
+    return (
+      <mesh position={[at[0], at[1] + 0.006, at[2]]}>
+        <cylinderGeometry args={[0.07, 0.07, 0.012, 20]} />
         <meshStandardMaterial
-          color={used ? BRASS : tk.dark ? '#5d564c' : '#a39a8c'}
-          metalness={used ? 0.8 : 0.4}
+          color={tk.dark ? '#5a5650' : '#9c958a'}
+          metalness={0.8}
           roughness={0.35}
         />
       </mesh>
-      <mesh position={[0, 0.31, 0]}>
-        <cylinderGeometry args={[0.13, 0.13, 0.04, 6]} />
-        <meshStandardMaterial
-          color={used ? BRASS : tk.dark ? '#4a443c' : '#b5ac9e'}
-          metalness={0.7}
-          roughness={0.35}
-        />
+    );
+  return (
+    <group position={at}>
+      {/* Hex nut, knurled shaft and the round cap. */}
+      <mesh position={[0, 0.035, 0]} castShadow receiveShadow>
+        <cylinderGeometry args={[0.14, 0.14, 0.07, 6]} />
+        {chrome()}
+      </mesh>
+      <mesh position={[0, 0.22, 0]} castShadow>
+        <cylinderGeometry args={[0.095, 0.095, 0.3, 18]} />
+        <meshStandardMaterial color={CHROME} metalness={1} roughness={0.28} flatShading />
+      </mesh>
+      <mesh position={[0, 0.41, 0]} castShadow>
+        <cylinderGeometry args={[0.105, 0.115, 0.08, 28]} />
+        {chrome()}
+      </mesh>
+      <mesh position={[0, 0.455, 0]}>
+        <sphereGeometry args={[0.104, 24, 8, 0, Math.PI * 2, 0, Math.PI / 2]} />
+        {chrome()}
       </mesh>
     </group>
   );

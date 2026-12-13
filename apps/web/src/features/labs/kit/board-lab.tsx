@@ -48,6 +48,7 @@ import { Board, caption, ElementFields, type BoardT } from './board-2d';
 import {
   edgeFrame,
   experimentSteps,
+  fitFrame,
   fresh,
   freeSlots,
   lampCircuit,
@@ -236,6 +237,7 @@ function Studio({
   const [explodeId, setExplodeId] = useState<string | null>(null);
   const [spin, setSpin] = useState(false);
   const [ghost, setGhost] = useState<{ kind: BoardKind; slot: Slot } | null>(null);
+  const [frame, setFrame] = useState(() => fitFrame(state));
   const three = view.ready && view.view === '3d' && view.quality !== '2d';
 
   const ok = !issues.some((i) => i.kind === 'impossible');
@@ -359,10 +361,13 @@ function Studio({
     const max = spec.ranges[e.range ?? 1]?.max ?? 1;
     return meterValue(run, e) / max;
   };
-  const caption3d = (e: BoardElement) =>
-    e.kind === 'wire' && (e.material ?? 'ideal') === 'ideal'
-      ? ''
-      : caption(e, run, label(e), hideI, hideU);
+  const caption3d = (e: BoardElement) => {
+    if (e.kind === 'wire' && (e.material ?? 'ideal') === 'ideal') return '';
+    // Over a glowing lamp: its live voltage and power, as in the owner's reference.
+    if (e.kind === 'lamp' && run && !state.burnt.includes(e.id) && !(hideU || hideP || hideI))
+      return `${label(e)} · ${fmtNum(Math.abs(voltage(run, e)), 3)} ${u('V')} · ${fmtNum(Math.abs(powerOf(run, e)), 3)} ${u('W')}`;
+    return caption(e, run, label(e), hideI, hideU);
+  };
 
   const src = state.elements.find(isSource);
   const E = src?.emf ?? 0;
@@ -469,6 +474,7 @@ function Studio({
                   onPlace={(s) => tool !== 'select' && place(s, tool)}
                   onMove={move}
                   cameraRef={camera}
+                  frame={frame}
                   onPicker={onPicker}
                 />
               ) : (
@@ -871,7 +877,9 @@ function Studio({
                     type="button"
                     className={chip(false)}
                     onClick={() => {
-                      setState({ elements: [], on: true, burnt: [] });
+                      const next = { elements: [], on: true, burnt: [] };
+                      setState(next);
+                      setFrame(fitFrame(next));
                       setDid({ toggle: false, vary: false });
                       select(null);
                     }}
@@ -883,7 +891,9 @@ function Studio({
                     type="button"
                     className={chip(false)}
                     onClick={() => {
-                      setState(lampCircuit());
+                      const next = lampCircuit();
+                      setState(next);
+                      setFrame(fitFrame(next));
                       select(null);
                     }}
                     data-testid="board-ready"
