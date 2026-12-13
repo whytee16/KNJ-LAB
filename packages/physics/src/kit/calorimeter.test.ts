@@ -130,9 +130,9 @@ describe('Ф-23 calorimeter: inverse tasks and impossible states', () => {
     expect(keys(solve([{ kind: 'ice', m: 0.1, t: 5 }]))).toContain('iceAbove0');
     expect(keys(solve([{ kind: 'water', m: 0.1, t: -10 }]))).toContain('waterRange');
     expect(keys(solve([{ kind: 'lead', m: 0.1, t: 500 }]))).toContain('metalMolten');
-    expect(
-      keys(solve([1, 2, 3].map(() => ({ kind: 'water' as const, m: 5, t: 20 })))),
-    ).toContain('doesNotFit');
+    expect(keys(solve([1, 2, 3].map(() => ({ kind: 'water' as const, m: 5, t: 20 }))))).toContain(
+      'doesNotFit',
+    );
     expect(solve([{ kind: 'lead', m: 0.1, t: 500 }]).values.tFinal).toBeUndefined();
   });
 });

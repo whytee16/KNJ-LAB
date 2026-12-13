@@ -227,8 +227,52 @@ export type Database = {
           },
         ];
       };
+      content_autochecks: {
+        Row: {
+          created_at: string;
+          errors: number;
+          flags: Json;
+          id: string;
+          locale: Database['public']['Enums']['app_locale'];
+          ran_by: string | null;
+          runs: number;
+          template_versions: Json;
+          topic_id: string;
+          topic_version: string | null;
+          warnings: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          errors: number;
+          flags: Json;
+          id?: string;
+          locale?: Database['public']['Enums']['app_locale'];
+          ran_by?: string | null;
+          runs: number;
+          template_versions: Json;
+          topic_id: string;
+          topic_version?: string | null;
+          warnings: number;
+        };
+        Update: {
+          created_at?: string;
+          errors?: number;
+          flags?: Json;
+          id?: string;
+          locale?: Database['public']['Enums']['app_locale'];
+          ran_by?: string | null;
+          runs?: number;
+          template_versions?: Json;
+          topic_id?: string;
+          topic_version?: string | null;
+          warnings?: number;
+        };
+        Relationships: [];
+      };
       content_reports: {
         Row: {
+          suspended_version: number | null;
           created_at: string;
           id: string;
           instance_id: string | null;
@@ -241,6 +285,7 @@ export type Database = {
         };
         ComputedFields: never;
         Insert: {
+          suspended_version?: number | null;
           created_at?: string;
           id?: string;
           instance_id?: string | null;
@@ -252,6 +297,7 @@ export type Database = {
           template_id?: string | null;
         };
         Update: {
+          suspended_version?: number | null;
           created_at?: string;
           id?: string;
           instance_id?: string | null;
@@ -295,6 +341,8 @@ export type Database = {
       };
       content_reviews: {
         Row: {
+          autocheck_id: string | null;
+          method: string;
           correctness_ok: boolean;
           created_at: string;
           difficulty_ok: boolean;
@@ -310,6 +358,8 @@ export type Database = {
         };
         ComputedFields: never;
         Insert: {
+          autocheck_id?: string | null;
+          method?: string;
           correctness_ok: boolean;
           created_at?: string;
           difficulty_ok: boolean;
@@ -324,6 +374,8 @@ export type Database = {
           target_version: string;
         };
         Update: {
+          autocheck_id?: string | null;
+          method?: string;
           correctness_ok?: boolean;
           created_at?: string;
           difficulty_ok?: boolean;
@@ -1281,6 +1333,7 @@ export type Database = {
       };
       task_templates: {
         Row: {
+          suspended_report_id: string | null;
           content_origin: Database['public']['Enums']['content_origin'];
           created_at: string;
           created_by: string | null;
@@ -1299,6 +1352,7 @@ export type Database = {
         };
         ComputedFields: never;
         Insert: {
+          suspended_report_id?: string | null;
           content_origin?: Database['public']['Enums']['content_origin'];
           created_at?: string;
           created_by?: string | null;
@@ -1316,6 +1370,7 @@ export type Database = {
           version?: number;
         };
         Update: {
+          suspended_report_id?: string | null;
           content_origin?: Database['public']['Enums']['content_origin'];
           created_at?: string;
           created_by?: string | null;
@@ -1479,6 +1534,7 @@ export type Database = {
       };
       topic_contents: {
         Row: {
+          checked_method: string | null;
           checked_at: string | null;
           locale: Database['public']['Enums']['app_locale'];
           mistakes: string[];
@@ -1494,6 +1550,7 @@ export type Database = {
         };
         ComputedFields: never;
         Insert: {
+          checked_method?: string | null;
           checked_at?: string | null;
           locale: Database['public']['Enums']['app_locale'];
           mistakes?: string[];
@@ -1508,6 +1565,7 @@ export type Database = {
           version?: number;
         };
         Update: {
+          checked_method?: string | null;
           checked_at?: string | null;
           locale?: Database['public']['Enums']['app_locale'];
           mistakes?: string[];
@@ -1727,6 +1785,15 @@ export type Database = {
       [_ in never]: never;
     };
     Functions: {
+      approve_topic_bundle: {
+        Args: {
+          p_autocheck: string;
+          p_flags_read?: boolean;
+          p_locale: Database['public']['Enums']['app_locale'];
+          p_topic: string;
+        };
+        Returns: number;
+      };
       content_review_status: {
         Args: {
           p_id: string;
@@ -1806,6 +1873,18 @@ export type Database = {
         };
         Returns: undefined;
       };
+      record_topic_autocheck: {
+        Args: {
+          p_flags: Json;
+          p_locale: Database['public']['Enums']['app_locale'];
+          p_runs: number;
+          p_template_versions: Json;
+          p_topic: string;
+          p_topic_version: string | null;
+        };
+        Returns: string;
+      };
+      reject_content_report: { Args: { p_report: string }; Returns: boolean };
       review_content: {
         Args: {
           p_correct: boolean;
@@ -1817,6 +1896,10 @@ export type Database = {
           p_pedagogy: boolean;
         };
         Returns: string;
+      };
+      topic_autocheck_state: {
+        Args: { p_locale?: Database['public']['Enums']['app_locale']; p_topic: string };
+        Returns: { template_versions: Json; topic_version: string | null }[];
       };
       revoke_entitlement: { Args: { p_id: string }; Returns: undefined };
       set_formula_status: {

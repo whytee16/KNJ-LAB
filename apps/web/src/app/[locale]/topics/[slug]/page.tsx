@@ -90,7 +90,13 @@ export default async function TopicPage({
           theoryHtml={html}
           headingLevel={1}
         />
-        {topic.draft ? null : <TopicProvenance source={topic.source} checkedAt={topic.checkedAt} />}
+        {topic.draft ? null : (
+          <TopicProvenance
+            source={topic.source}
+            checkedAt={topic.checkedAt}
+            checkedMethod={topic.checkedMethod}
+          />
+        )}
         <TopicExamples topicId={topic.id} locale={locale} includeDrafts={staff} />
         <TopicLabs topicId={topic.id} locale={locale} />
         {staff ? (

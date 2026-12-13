@@ -20,6 +20,14 @@
   --subject-algebra: #4a4ac4;
   --subject-geometry: #0b6b61;
   --subject-physics: #a8380a;
+  /* Dark "ink" surfaces: the active navigation pill and one feature block per screen. */
+  --ink: #221e19;
+  --ink-raised: #2e2923;
+  --ink-text: #faf6ef;
+  --ink-muted: #c2b8a9;
+  --ink-line: #3d372f;
+  /* Sidebar ground: a step darker than --bg. */
+  --sidebar: #f3ede3;
   color-scheme: light;
 }
 
@@ -41,6 +49,36 @@
   --font-num: 'JetBrains Mono Variable', ui-monospace, 'SFMono-Regular', monospace;
 }
 
+/*
+ * Lab studio (owner decision 12.12.2026, reference "horizontal spring"): the lab block is a dark
+ * studio inside the light site. The scope switches the tokens to the documented dark palette, so
+ * panels, charts, readouts and the 3D scene inside it are dark; the page around stays light.
+ */
+.lab-studio {
+  --bg: #0f0e0c;
+  --surface: #1a1815;
+  --surface-muted: #24211d;
+  --border: #38322b;
+  --text: #f3eee6;
+  --text-muted: #b3aa9c;
+  --accent: #ff8a3d;
+  --accent-hover: #ffa366;
+  --accent-contrast: #14120f;
+  --success: #4cc47f;
+  --danger: #ff6b5c;
+  --warning: #f0b44c;
+  --info: #6aa8f0;
+  --subject-algebra: #8f8ff0;
+  --subject-geometry: #3cc2b1;
+  --subject-physics: #ff8a4c;
+  --lab-grid: #3a332b;
+  --lab-metal: #c9c4bc;
+  --lab-wood: #8a5f33;
+  --font-num: 'JetBrains Mono Variable', ui-monospace, 'SFMono-Regular', monospace;
+  color-scheme: dark;
+  color: var(--text);
+}
+
 @theme inline {
   --color-bg: var(--bg);
   --color-surface: var(--surface);
@@ -58,14 +96,24 @@
   --color-algebra: var(--subject-algebra);
   --color-geometry: var(--subject-geometry);
   --color-physics: var(--subject-physics);
+  --color-ink: var(--ink);
+  --color-ink-raised: var(--ink-raised);
+  --color-ink-text: var(--ink-text);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-line: var(--ink-line);
+  --color-sidebar: var(--sidebar);
 
   --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
 
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 16px;
+  /* Soft, generous rounding (owner's reference dashboards, 12.12.2026). */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
 
-  --shadow-card: 0 1px 2px rgb(28 26 23 / 0.04);
+  /* One soft, low shadow for cards; a deeper one for raised and floating elements. */
+  --shadow-card: 0 1px 2px rgb(28 26 23 / 0.04), 0 8px 24px -16px rgb(28 26 23 / 0.16);
+  --shadow-raised: 0 2px 4px rgb(28 26 23 / 0.05), 0 18px 40px -20px rgb(28 26 23 / 0.28);
 }
 
 /* Font for numbers and units: the lab palette sets a monospaced face, elsewhere it is Inter. */

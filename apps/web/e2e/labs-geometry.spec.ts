@@ -114,7 +114,9 @@ test('a stereometry task opens as the solid, the volume is hidden until it is ri
 
 async function tapPoint(page: Page, name: string) {
   // Centre the drawing: the site header is sticky and would cover the top of it.
-  await page.getByTestId('plane-canvas').evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+  await page
+    .getByTestId('plane-canvas')
+    .evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
   const box = (await page.getByTestId(`pt-${name}`).locator('circle').boundingBox())!;
   await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
 }

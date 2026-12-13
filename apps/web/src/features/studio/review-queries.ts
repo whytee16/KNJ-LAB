@@ -16,3 +16,57 @@ export async function latestReview(
   });
   return data?.[0] ?? null;
 }
+
+/** The latest automatic check of a topic (ADR-0018) and whether it applies to the current versions. */
+export interface LatestAutocheck {
+  id: string;
+  created_at: string;
+  errors: number;
+  warnings: number;
+  runs: number;
+  flags: AutocheckFlagRow[];
+  is_current: boolean;
+}
+
+export interface AutocheckFlagRow {
+  level: 'error' | 'warn';
+  code: string;
+  template?: string;
+  locale?: string;
+  seed?: number;
+  detail?: string;
+}
+
+export async function latestAutocheck(topicId: string): Promise<LatestAutocheck | null> {
+  const supabase = await createUserClient();
+  const [{ data: row }, { data: state }] = await Promise.all([
+    supabase
+      .from('content_autochecks')
+      .select('id, created_at, errors, warnings, runs, flags, topic_version, template_versions')
+      .eq('topic_id', topicId)
+      .eq('locale', 'ru')
+      .order('created_at', { ascending: false })
+      .limit(1)
+      .maybeSingle(),
+    supabase.rpc('topic_autocheck_state', { p_topic: topicId, p_locale: 'ru' }),
+  ]);
+  if (!row) return null;
+  const now = state?.[0];
+  const sameVersions =
+    JSON.stringify(sortKeys(row.template_versions)) ===
+    JSON.stringify(sortKeys(now?.template_versions ?? null));
+  return {
+    id: row.id,
+    created_at: row.created_at,
+    errors: row.errors,
+    warnings: row.warnings,
+    runs: row.runs,
+    flags: Array.isArray(row.flags) ? (row.flags as unknown as AutocheckFlagRow[]) : [],
+    is_current: Boolean(now) && row.topic_version === now!.topic_version && sameVersions,
+  };
+}
+
+function sortKeys(v: unknown): unknown {
+  if (!v || typeof v !== 'object' || Array.isArray(v)) return v;
+  return Object.fromEntries(Object.entries(v).sort(([a], [b]) => a.localeCompare(b)));
+}

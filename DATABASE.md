@@ -138,6 +138,15 @@ link_status:     pending | active | revoked
 - `content_review_status(kind, id, locale)` — последняя проверка и признак `is_current`.
 - `mark_content_reviewed` удалена, её роль выполняет `review_content`.
 
+### Автопроверка и одобрение темы (ADR-0018)
+
+Миграция `20261217090000_autochecks.sql`:
+
+- `content_autochecks`: результат автопроверки темы (`packages/task-engine/src/autocheck.ts`): `topic_id`, `locale`, `topic_version` (хеш текста), `template_versions` (`{id: версия}` всех шаблонов темы), `flags` (массив пометок `{level, code, template, detail}`), `errors`, `warnings`, `runs`, `ran_by`. Пишет только `record_topic_autocheck(...)` (сотрудник с aal2, аудит `content.autochecked`); результат для изменившихся версий отклоняется. `topic_autocheck_state(topic, locale)` отдаёт студии текущие версии.
+- `approve_topic_bundle(topic, locale, autocheck, flags_read)`: reviewer/admin с aal2. Отказывает, если в автопроверке есть ошибки, если пометки не прочитаны или если тема/шаблоны изменились после неё. Пишет пройденную проверку (`content_reviews.method = 'bundle'`, `autocheck_id`) для текста темы и всех шаблонов, снимает `ai_draft`; аудит `content.bundle_approved`.
+- `topic_contents.checked_method` (`manual` / `bundle`) заполняется при публикации; на сайте «автопроверка и методист, <дата>».
+- Жалоба ученика (`content_reports`) на опубликованный шаблон переводит его в `in_review` (`task_templates.suspended_report_id`, `content_reports.suspended_version`), задача перестаёт выдаваться. `reject_content_report(report)` (reviewer/admin с aal2) возвращает шаблон в показ, если его версия не менялась.
+
 ## 8. Монетизация
 
 | Таблица             | Ключевые поля                                                                                                                                             |

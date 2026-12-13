@@ -122,6 +122,8 @@ export interface TopicPageData {
   source: string | null;
   /** When a teacher passed this exact text; null — not checked. */
   checkedAt: string | null;
+  /** manual: three criteria by hand; bundle: automatic check + methodist (ADR-0018). */
+  checkedMethod: string | null;
 }
 
 /**
@@ -161,6 +163,7 @@ export async function getTopicPage(
         published_at: null,
         published_by: null,
         checked_at: null,
+        checked_method: null,
       };
       draft = true;
     }
@@ -182,6 +185,7 @@ export async function getTopicPage(
     draft,
     source: content.source,
     checkedAt: content.checked_at,
+    checkedMethod: content.checked_method,
     placement: section
       ? {
           grade: section.grade,

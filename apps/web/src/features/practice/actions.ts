@@ -2,7 +2,6 @@
 
 import { DIFFICULTIES, type Answer, type Difficulty } from '@knj/task-engine';
 import { isLocale, type Locale } from '@knj/i18n';
-import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { z } from 'zod';
 import { createAdminClient } from '@/lib/supabase/admin';
@@ -148,6 +147,8 @@ export async function reportTaskError(_prev: FormState, form: FormData): Promise
     message: parsed.data.message,
   });
   if (error) return errorState('auth.errors.generic');
-  revalidatePath('/[locale]/studio/reports', 'page');
+  // No revalidatePath here: the report takes the task off the shelf (ADR-0018), and refreshing the
+  // student's page would swap the trainer for «no tasks» before the thank-you is shown. The
+  // studio reports page is rendered per request anyway.
   return { status: 'success', messageKey: 'practice.report.sent' };
 }

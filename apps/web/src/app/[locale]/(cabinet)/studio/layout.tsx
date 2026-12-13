@@ -1,6 +1,5 @@
 import { headers } from 'next/headers';
 import type { ReactNode } from 'react';
-import { StudioNav } from '@/features/studio/studio-nav';
 import { pageLocale } from '@/features/shell/page-locale';
 import { requireStaff } from '@/server/authz';
 
@@ -14,11 +13,7 @@ export default async function StudioLayout({
 }) {
   const locale = await pageLocale(params);
   const next = (await headers()).get('x-pathname') ?? `/${locale}/studio`;
-  const user = await requireStaff(locale, next);
-  return (
-    <>
-      <StudioNav role={user.role} />
-      {children}
-    </>
-  );
+  await requireStaff(locale, next);
+  // Studio sections live in the cabinet sidebar (features/shell/nav-items.ts).
+  return children;
 }
