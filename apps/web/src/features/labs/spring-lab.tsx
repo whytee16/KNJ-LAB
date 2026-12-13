@@ -2,11 +2,13 @@
 
 import { springAt, springPendulum, type SpringParams } from '@knj/physics';
 import type { Locale } from '@knj/i18n';
+import { cn } from '@knj/ui';
 import { GameChart, GameReadouts, ParamControl } from '@knj/ui/game';
+import { type SceneCamera, useViewMode, ViewToggle } from '@knj/ui/game3d';
+import { Pause, Play, RotateCcw, Scan } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import dynamic from 'next/dynamic';
-import { useCallback, useMemo, useState, type ReactNode } from 'react';
-import { LabFrame3D, SceneLoading } from './lab-frame-3d';
+import { useCallback, useMemo, useRef, useState, type ReactNode } from 'react';
 import { SpringSide2D } from './spring-views';
 import { unitText } from './units';
 import { useLabSession } from './use-lab-session';
@@ -15,12 +17,30 @@ import { useModelTime } from './use-model-time';
 const RANGE_KEYS = ['m', 'k', 'A'] as const;
 const RESULT_KEYS = ['T', 'omega', 'nu', 'E', 'vMax', 'aMax'] as const;
 const PERIODS = 10;
+const SCENE_HEIGHT = 'clamp(300px, min(62svh, 80vw), 600px)';
+
+function StudioLoading() {
+  const t = useTranslations('labs.view');
+  return (
+    <div
+      className="flex items-center justify-center bg-bg text-sm text-text-muted"
+      style={{ height: SCENE_HEIGHT }}
+    >
+      {t('loading')}
+    </div>
+  );
+}
 
 const SpringScene3D = dynamic(() => import('./spring-scene3d'), {
   ssr: false,
-  loading: SceneLoading,
+  loading: StudioLoading,
 });
 
+/**
+ * Spring pendulum in the dark lab studio (owner's reference, 12.12.2026): the scene across the
+ * whole block with the parameters over it, the controls of the experiment at the bottom of the
+ * scene, then a live x(t) chart and the instant values with Hooke's law.
+ */
 export default function SpringLab({
   code,
   locale,
@@ -41,15 +61,27 @@ export default function SpringLab({
   const t = useTranslations('labs');
   const m = useTranslations('labs.models.springPendulum');
   const [params, setParams] = useState(initial);
+  const [forces, setForces] = useState(true);
   const result = springPendulum.compute(params);
   const time = useModelTime(PERIODS * result.T, 'start');
   const saveStatus = useLabSession(code, params, canSave);
+  const view = useViewMode();
+  const camera = useRef<SceneCamera | null>(null);
 
   const nf = useMemo(
     () => new Intl.NumberFormat(locale === 'kk' ? 'kk-KZ' : 'ru-RU', { maximumFractionDigits: 3 }),
     [locale],
   );
+  const nf1 = useMemo(
+    () =>
+      new Intl.NumberFormat(locale === 'kk' ? 'kk-KZ' : 'ru-RU', {
+        minimumFractionDigits: 1,
+        maximumFractionDigits: 1,
+      }),
+    [locale],
+  );
   const format = useCallback((n: number) => nf.format(Math.abs(n) < 1e-9 ? 0 : n), [nf]);
+  const fixed1 = useCallback((n: number) => nf1.format(Math.abs(n) < 5e-3 ? 0 : n), [nf1]);
   const unit = (u: Parameters<typeof unitText>[1]) => unitText(t, u);
 
   const now = springAt(params, time.tau);
@@ -63,8 +95,10 @@ export default function SpringLab({
     time.restart(PERIODS * springPendulum.compute(defaults).T);
   };
 
-  const times = Array.from({ length: 241 }, (_, i) => (3 * result.T * i) / 240);
+  const span = 3 * result.T;
+  const times = Array.from({ length: 241 }, (_, i) => (span * i) / 240);
   const states = times.map((tt) => ({ t: tt, ...springAt(params, tt) }));
+  const cm = unit('cm');
 
   const controls = RANGE_KEYS.map((key) => {
     const spec = springPendulum.params[key];
@@ -86,43 +120,238 @@ export default function SpringLab({
     );
   });
 
-  const below = (
-    <>
-      <GameReadouts
-        title={t('readouts')}
-        items={[
-          {
-            id: 'tau',
-            label: m('readouts.tau'),
-            symbol: 't',
-            value: format(time.tau),
-            unit: unit('s'),
-          },
-          { id: 'x', label: m('readouts.x'), symbol: 'x', value: format(now.x), unit: unit('m') },
-          {
-            id: 'speed',
-            label: m('readouts.v'),
-            symbol: 'v',
-            value: format(now.v),
-            unit: unit('m/s'),
-          },
-          { id: 'F', label: m('readouts.F'), symbol: 'F', value: format(now.F), unit: unit('N') },
-          {
-            id: 'Ek',
-            label: m('readouts.Ek'),
-            symbol: 'Eк',
-            value: format(now.Ek),
-            unit: unit('J'),
-          },
-          {
-            id: 'Ep',
-            label: m('readouts.Ep'),
-            symbol: 'Eп',
-            value: format(now.Ep),
-            unit: unit('J'),
-          },
-        ]}
-      />
+  const live = [
+    {
+      id: 'x',
+      label: m('readouts.x'),
+      symbol: 'x',
+      value: `${fixed1(now.x * 100)} ${cm}`,
+      tone: 'text-info',
+    },
+    {
+      id: 'v',
+      label: m('readouts.v'),
+      symbol: 'v',
+      value: `${fixed1(now.v * 100)} ${cm}/${unit('s')}`,
+      tone: 'text-success',
+    },
+    {
+      id: 'a',
+      label: m('readouts.a'),
+      symbol: 'a',
+      value: `${fixed1(now.a * 100)} ${cm}/${unit('s')}²`,
+      tone: 'text-danger',
+    },
+  ];
+  const energy = [
+    {
+      id: 'F',
+      label: m('readouts.F'),
+      symbol: 'F',
+      value: `${format(now.F)} ${unit('N')}`,
+      tone: 'text-success',
+    },
+    {
+      id: 'Ek',
+      label: m('readouts.Ek'),
+      symbol: 'Eк',
+      value: `${format(now.Ek)} ${unit('J')}`,
+      tone: 'text-text',
+    },
+    {
+      id: 'Ep',
+      label: m('readouts.Ep'),
+      symbol: 'Eп',
+      value: `${format(now.Ep)} ${unit('J')}`,
+      tone: 'text-text',
+    },
+  ];
+  const valueRow = (r: (typeof live)[number]) => (
+    <div
+      key={r.id}
+      className="flex items-baseline justify-between gap-3 py-1.5"
+      data-testid={`readout-${r.id}`}
+    >
+      <dt className="text-sm text-text-muted">
+        {r.label} <span className="italic">{r.symbol}</span>
+      </dt>
+      <dd className={cn('font-num text-sm font-semibold whitespace-nowrap tabular-nums', r.tone)}>
+        {r.value}
+      </dd>
+    </div>
+  );
+
+  const iconButton =
+    'grid size-11 place-items-center rounded-full border border-border bg-surface/80 text-text backdrop-blur transition-colors duration-150 hover:bg-surface-muted';
+
+  const sceneLabels = {
+    v: m('vectorV'),
+    F: `${m('vectorF')}${m('fSub')}`,
+    eq: m('equilibrium'),
+    mass: `${format(params.m)} ${unit('kg')}`,
+    x: `${fixed1(now.x * 100)} ${cm}`,
+    axis: 'x',
+    cm: (n: number) => String(n),
+  };
+
+  return (
+    <div className="flex flex-col gap-6">
+      {header}
+      <section
+        aria-label={t('workspace')}
+        className="lab-studio overflow-hidden rounded-xl bg-bg text-text shadow-raised"
+        data-testid="lab-studio"
+      >
+        <div className="relative">
+          <div className="relative">
+            {view.ready && view.view === '3d' && view.quality !== '2d' ? (
+              <SpringScene3D
+                quality={view.quality}
+                onFps={view.reportFps}
+                onContextLost={view.lost}
+                params={params}
+                x={now.x}
+                v={now.v}
+                F={now.F}
+                forces={forces}
+                label={m('scene3d')}
+                labels={sceneLabels}
+                cameraRef={camera}
+                height={SCENE_HEIGHT}
+              />
+            ) : (
+              <div className="px-4 pt-20 pb-24 lg:pl-[22rem]">
+                <SpringSide2D
+                  params={params}
+                  x={now.x}
+                  label={m('scene2d')}
+                  eqLabel={m('equilibrium')}
+                />
+              </div>
+            )}
+
+            <div className="absolute top-4 right-4">
+              <ViewToggle
+                view={view.view}
+                canUse3d={view.webgl}
+                onChange={view.choose}
+                label={t('view.label')}
+              />
+            </div>
+            {/* Experiment controls. */}
+            <div
+              role="group"
+              aria-label={t('workbench.transport')}
+              className="absolute right-4 bottom-4 flex items-center gap-2"
+            >
+              <button
+                type="button"
+                onClick={time.running ? time.stop : time.run}
+                className="inline-flex min-h-11 items-center gap-2 rounded-full bg-accent px-5 font-semibold text-accent-contrast shadow-raised transition-colors duration-150 hover:bg-accent-hover"
+              >
+                {time.running ? (
+                  <Pause aria-hidden="true" size={18} />
+                ) : (
+                  <Play aria-hidden="true" size={18} />
+                )}
+                {time.running ? t('pause') : t('run')}
+              </button>
+              <button
+                type="button"
+                onClick={reset}
+                aria-label={t('reset')}
+                title={t('reset')}
+                className={iconButton}
+              >
+                <RotateCcw aria-hidden="true" size={18} />
+              </button>
+              {view.view === '3d' ? (
+                <button
+                  type="button"
+                  onClick={() => camera.current?.reset()}
+                  aria-label={t('view.resetCamera')}
+                  title={t('view.resetCamera')}
+                  className={iconButton}
+                >
+                  <Scan aria-hidden="true" size={18} />
+                </button>
+              ) : null}
+            </div>
+          </div>
+
+          {/* Parameters over the scene (below it on narrow screens). */}
+          <div className="flex flex-col gap-4 border-b border-border/70 p-4 lg:absolute lg:top-5 lg:left-5 lg:w-80 lg:rounded-lg lg:border lg:bg-bg/75 lg:p-5 lg:backdrop-blur-md">
+            <p className="text-sm text-text-muted">{m('lead')}</p>
+            {controls}
+            <label className="flex min-h-11 cursor-pointer items-center gap-3 text-sm">
+              <input
+                type="checkbox"
+                checked={forces}
+                onChange={(e) => setForces(e.target.checked)}
+                className="size-5 accent-[var(--accent)]"
+              />
+              {m('showVectors')}
+            </label>
+            <p className="text-xs text-text-muted" aria-live="polite" data-testid="save-status">
+              {!canSave
+                ? t('notSaved')
+                : saveStatus === 'pending'
+                  ? t('saving')
+                  : saveStatus === 'saved'
+                    ? t('savedNow')
+                    : saveStatus === 'error'
+                      ? t('saveFailed')
+                      : t('questions.saved')}
+            </p>
+          </div>
+
+          {view.degraded ? (
+            <p className="absolute bottom-4 left-4 max-w-sm rounded-md bg-surface/90 px-3 py-2 text-xs text-text-muted lg:left-[22rem]">
+              {t('view.degraded')}
+            </p>
+          ) : null}
+        </div>
+
+        <div className="grid gap-4 border-t border-border/70 p-4 md:p-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
+          <div className="rounded-lg border border-border/70 bg-surface p-4">
+            <GameChart
+              title={m('xTitle')}
+              xLabel={`t, ${unit('s')}`}
+              yLabel={`x, ${cm}`}
+              series={states.map((s) => ({ x: s.t, y: s.x * 100 }))}
+              xMax={span}
+              yMax={params.A * 100}
+              yMin={-params.A * 100}
+              marker={time.tau <= span ? { x: time.tau, y: now.x * 100 } : undefined}
+              description={m('xDescription', { T: format(result.T), A: format(params.A) })}
+            />
+          </div>
+          <div className="grid gap-4 rounded-lg border border-border/70 bg-surface p-4 sm:grid-cols-2">
+            <dl className="flex flex-col">
+              {valueRow({
+                id: 'tau',
+                label: m('readouts.tau'),
+                symbol: 't',
+                value: `${format(time.tau)} ${unit('s')}`,
+                tone: 'text-text',
+              })}
+              {live.map(valueRow)}
+            </dl>
+            <div className="flex flex-col gap-3 sm:border-l sm:border-border/70 sm:pl-4">
+              <dl className="flex flex-col">{energy.map(valueRow)}</dl>
+              <div className="mt-auto rounded-md border border-border/70 bg-bg px-4 py-3 text-center">
+                <p className="text-xs text-text-muted">{m('hooke')}</p>
+                <p className="font-num mt-1 text-lg text-success">
+                  {'F'}
+                  <sub className="text-xs">{m('fSub')}</sub>
+                  {' = −k·x'}
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <GameReadouts
         title={m('resultsTitle')}
         items={RESULT_KEYS.map((k) => ({
@@ -133,71 +362,29 @@ export default function SpringLab({
           unit: unit(springPendulum.results[k].unit),
         }))}
       />
-      <div className="grid gap-4 md:grid-cols-2">
-        <GameChart
-          title={m('xTitle')}
-          xLabel={`t, ${unit('s')}`}
-          yLabel={`x, ${unit('m')}`}
-          series={states.map((s) => ({ x: s.t, y: s.x }))}
-          xMax={3 * result.T}
-          yMax={params.A}
-          yMin={-params.A}
-          marker={time.tau <= 3 * result.T ? { x: time.tau, y: now.x } : undefined}
-          description={m('xDescription', { T: format(result.T), A: format(params.A) })}
-        />
-        <GameChart
-          title={m('energyTitle')}
-          xLabel={`t, ${unit('s')}`}
-          yLabel={`E, ${unit('J')}`}
-          label={m('energyTotal')}
-          series={states.map((s) => ({ x: s.t, y: result.E }))}
-          more={[
-            {
-              points: states.map((s) => ({ x: s.t, y: s.Ek })),
-              tone: 'success',
-              label: m('energyKinetic'),
-            },
-            {
-              points: states.map((s) => ({ x: s.t, y: s.Ep })),
-              tone: 'info',
-              label: m('energyPotential'),
-            },
-          ]}
-          xMax={3 * result.T}
-          yMax={Math.max(result.E, 1e-6) * 1.05}
-          description={m('energyDescription', { E: format(result.E) })}
-        />
-      </div>
-    </>
-  );
-
-  const labels = { v: m('vectorV'), F: m('vectorF'), eq: m('equilibrium') };
-  return (
-    <LabFrame3D
-      header={header}
-      controls={controls}
-      running={time.running}
-      onRun={time.run}
-      onPause={time.stop}
-      onReset={reset}
-      canSave={canSave}
-      saveStatus={saveStatus}
-      scene3d={(h) => (
-        <SpringScene3D
-          {...h}
-          params={params}
-          x={now.x}
-          v={now.v}
-          F={now.F}
-          label={m('scene3d')}
-          resetLabel={t('view.resetCamera')}
-          labels={labels}
-        />
-      )}
-      scene2d={<SpringSide2D params={params} x={now.x} label={m('scene2d')} eqLabel={labels.eq} />}
-      below={below}
-    >
+      <GameChart
+        title={m('energyTitle')}
+        xLabel={`t, ${unit('s')}`}
+        yLabel={`E, ${unit('J')}`}
+        label={m('energyTotal')}
+        series={states.map((s) => ({ x: s.t, y: result.E }))}
+        more={[
+          {
+            points: states.map((s) => ({ x: s.t, y: s.Ek })),
+            tone: 'success',
+            label: m('energyKinetic'),
+          },
+          {
+            points: states.map((s) => ({ x: s.t, y: s.Ep })),
+            tone: 'info',
+            label: m('energyPotential'),
+          },
+        ]}
+        xMax={span}
+        yMax={Math.max(result.E, 1e-6) * 1.05}
+        description={m('energyDescription', { E: format(result.E) })}
+      />
       {children}
-    </LabFrame3D>
+    </div>
   );
 }
