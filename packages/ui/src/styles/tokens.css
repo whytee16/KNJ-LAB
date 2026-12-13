@@ -79,6 +79,34 @@
   color: var(--text);
 }
 
+/*
+ * Light studio (owner decision 13.12.2026): one platform setting, chosen once by the student, puts
+ * every lab studio into the light palette. The setting lives in the `knj-lab-theme` cookie and is
+ * set on <html data-lab-theme> by the server, so the page never flashes the other palette.
+ */
+[data-lab-theme='light'] .lab-studio {
+  --bg: #efe8dc;
+  --surface: #fbf8f3;
+  --surface-muted: #e7dfd1;
+  --border: #d6ccbc;
+  --text: #1c1a17;
+  --text-muted: #574f45;
+  --accent: #a84508;
+  --accent-hover: #8f3a06;
+  --accent-contrast: #ffffff;
+  --success: #186a3b;
+  --danger: #b53628;
+  --warning: #8a5a12;
+  --info: #2b6cb0;
+  --subject-algebra: #4a4ac4;
+  --subject-geometry: #0b6b61;
+  --subject-physics: #a8380a;
+  --lab-grid: #d6ccbb;
+  --lab-metal: #b9b3aa;
+  --lab-wood: #b07a3f;
+  color-scheme: light;
+}
+
 @theme inline {
   --color-bg: var(--bg);
   --color-surface: var(--surface);

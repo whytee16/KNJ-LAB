@@ -9,14 +9,21 @@ import { Pause, Play, RotateCcw, Scan } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import dynamic from 'next/dynamic';
 import { useCallback, useMemo, useRef, useState, type ReactNode } from 'react';
+import { LabThemeToggle } from './lab-theme';
 import { SpringSide2D } from './spring-views';
 import { unitText } from './units';
 import { useLabSession } from './use-lab-session';
 import { useModelTime } from './use-model-time';
+import { useReadableTau } from './use-readable';
 
 const RANGE_KEYS = ['m', 'k', 'A'] as const;
 const RESULT_KEYS = ['T', 'omega', 'nu', 'E', 'vMax', 'aMax'] as const;
 const PERIODS = 10;
+const SPEEDS = [
+  { v: 1, key: 'x1' },
+  { v: 0.25, key: 'x025' },
+  { v: 0.1, key: 'x01' },
+] as const;
 const SCENE_HEIGHT = 'clamp(300px, min(62svh, 80vw), 600px)';
 
 function StudioLoading() {
@@ -63,7 +70,8 @@ export default function SpringLab({
   const [params, setParams] = useState(initial);
   const [forces, setForces] = useState(true);
   const result = springPendulum.compute(params);
-  const time = useModelTime(PERIODS * result.T, 'start');
+  const [speed, setSpeed] = useState(1);
+  const time = useModelTime(PERIODS * result.T, 'start', speed);
   const saveStatus = useLabSession(code, params, canSave);
   const view = useViewMode();
   const camera = useRef<SceneCamera | null>(null);
@@ -85,6 +93,9 @@ export default function SpringLab({
   const unit = (u: Parameters<typeof unitText>[1]) => unitText(t, u);
 
   const now = springAt(params, time.tau);
+  // Numbers on screen refresh four times a second while it runs, so they can be read.
+  const readTau = useReadableTau(time.tau, time.running);
+  const shown = springAt(params, readTau);
   const change = (key: keyof SpringParams, value: number) => {
     const next = { ...params, [key]: value };
     setParams(next);
@@ -125,21 +136,21 @@ export default function SpringLab({
       id: 'x',
       label: m('readouts.x'),
       symbol: 'x',
-      value: `${fixed1(now.x * 100)} ${cm}`,
+      value: `${fixed1(shown.x * 100)} ${cm}`,
       tone: 'text-info',
     },
     {
       id: 'v',
       label: m('readouts.v'),
       symbol: 'v',
-      value: `${fixed1(now.v * 100)} ${cm}/${unit('s')}`,
+      value: `${fixed1(shown.v * 100)} ${cm}/${unit('s')}`,
       tone: 'text-success',
     },
     {
       id: 'a',
       label: m('readouts.a'),
       symbol: 'a',
-      value: `${fixed1(now.a * 100)} ${cm}/${unit('s')}²`,
+      value: `${fixed1(shown.a * 100)} ${cm}/${unit('s')}²`,
       tone: 'text-danger',
     },
   ];
@@ -148,21 +159,21 @@ export default function SpringLab({
       id: 'F',
       label: m('readouts.F'),
       symbol: 'F',
-      value: `${format(now.F)} ${unit('N')}`,
+      value: `${format(shown.F)} ${unit('N')}`,
       tone: 'text-success',
     },
     {
       id: 'Ek',
       label: m('readouts.Ek'),
       symbol: 'Eк',
-      value: `${format(now.Ek)} ${unit('J')}`,
+      value: `${format(shown.Ek)} ${unit('J')}`,
       tone: 'text-text',
     },
     {
       id: 'Ep',
       label: m('readouts.Ep'),
       symbol: 'Eп',
-      value: `${format(now.Ep)} ${unit('J')}`,
+      value: `${format(shown.Ep)} ${unit('J')}`,
       tone: 'text-text',
     },
   ];
@@ -189,7 +200,7 @@ export default function SpringLab({
     F: `${m('vectorF')}${m('fSub')}`,
     eq: m('equilibrium'),
     mass: `${format(params.m)} ${unit('kg')}`,
-    x: `${fixed1(now.x * 100)} ${cm}`,
+    x: `${fixed1(shown.x * 100)} ${cm}`,
     axis: 'x',
     cm: (n: number) => String(n),
   };
@@ -199,7 +210,7 @@ export default function SpringLab({
       {header}
       <section
         aria-label={t('workspace')}
-        className="lab-studio overflow-hidden rounded-xl bg-bg text-text shadow-raised"
+        className="lab-studio overflow-clip rounded-xl bg-bg text-text shadow-raised"
         data-testid="lab-studio"
       >
         <div className="relative">
@@ -230,7 +241,8 @@ export default function SpringLab({
               </div>
             )}
 
-            <div className="absolute top-4 right-4">
+            <div className="absolute top-4 right-4 flex items-center gap-2">
+              <LabThemeToggle />
               <ViewToggle
                 view={view.view}
                 canUse3d={view.webgl}
@@ -242,12 +254,36 @@ export default function SpringLab({
             <div
               role="group"
               aria-label={t('workbench.transport')}
-              className="absolute right-4 bottom-4 flex items-center gap-2"
+              className="absolute right-4 bottom-4 flex max-w-[calc(100%-2rem)] flex-wrap items-center justify-end gap-2"
             >
+              <div
+                role="group"
+                aria-label={t('speed.title')}
+                title={t('speed.title')}
+                className="flex rounded-full border border-border bg-surface/80 p-0.5 backdrop-blur"
+              >
+                {SPEEDS.map((sp) => (
+                  <button
+                    key={sp.v}
+                    type="button"
+                    aria-pressed={speed === sp.v}
+                    onClick={() => setSpeed(sp.v)}
+                    className={cn(
+                      'font-num grid h-10 min-w-9 place-items-center rounded-full px-1.5 text-sm transition-colors duration-150 sm:min-w-11 sm:px-2',
+                      speed === sp.v
+                        ? 'bg-accent font-semibold text-accent-contrast'
+                        : 'text-text-muted hover:bg-surface-muted',
+                    )}
+                    data-testid={`spring-${sp.key}`}
+                  >
+                    {t(`speed.${sp.key}`)}
+                  </button>
+                ))}
+              </div>
               <button
                 type="button"
                 onClick={time.running ? time.stop : time.run}
-                className="inline-flex min-h-11 items-center gap-2 rounded-full bg-accent px-5 font-semibold text-accent-contrast shadow-raised transition-colors duration-150 hover:bg-accent-hover"
+                className="inline-flex min-h-11 items-center gap-2 rounded-full bg-accent px-4 font-semibold text-accent-contrast shadow-raised sm:px-5 transition-colors duration-150 hover:bg-accent-hover"
               >
                 {time.running ? (
                   <Pause aria-hidden="true" size={18} />
@@ -332,7 +368,7 @@ export default function SpringLab({
                 id: 'tau',
                 label: m('readouts.tau'),
                 symbol: 't',
-                value: `${format(time.tau)} ${unit('s')}`,
+                value: `${format(readTau)} ${unit('s')}`,
                 tone: 'text-text',
               })}
               {live.map(valueRow)}
