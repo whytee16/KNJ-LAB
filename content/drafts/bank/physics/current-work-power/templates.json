@@ -621,7 +621,26 @@
       "answer": "4200 * m * (100 - t1) / (p * e / 100) / 60",
       "tolerance": {},
       "decimals": 1,
-      "unit": "мин"
+      "unit": "мин",
+      "lab": {
+        "code": "stove",
+        "values": {
+          "P": "p",
+          "eta": "e / 100",
+          "m": "m",
+          "t0": "t1",
+          "tTarget": "100"
+        },
+        "ask": "tau",
+        "options": {
+          "content": "water",
+          "target": "temp"
+        },
+        "tolerance": {
+          "abs": 0.05
+        },
+        "unit": "min"
+      }
     },
     "texts": {
       "ru": {

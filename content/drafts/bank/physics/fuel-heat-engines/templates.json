@@ -550,7 +550,25 @@
       "answer": "340000 * m / (27000000 * e / 100)",
       "tolerance": {},
       "decimals": 2,
-      "unit": "кг"
+      "unit": "кг",
+      "lab": {
+        "code": "stove",
+        "values": {
+          "eta": "e / 100",
+          "m": "m",
+          "t0": "0"
+        },
+        "ask": "mFuel",
+        "options": {
+          "heat": "fuel",
+          "fuel": "coal",
+          "content": "ice",
+          "target": "melt"
+        },
+        "tolerance": {
+          "abs": 0.005
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -1124,7 +1142,27 @@
       "answer": "4200 * mw * (100 - t1) / (44000000 * e / 100) * 1000",
       "tolerance": {},
       "decimals": 1,
-      "unit": "г"
+      "unit": "г",
+      "lab": {
+        "code": "stove",
+        "values": {
+          "eta": "e / 100",
+          "m": "mw",
+          "t0": "t1",
+          "tTarget": "100"
+        },
+        "ask": "mFuel",
+        "options": {
+          "heat": "fuel",
+          "fuel": "gas",
+          "content": "water",
+          "target": "temp"
+        },
+        "tolerance": {
+          "abs": 0.05
+        },
+        "unit": "g"
+      }
     },
     "texts": {
       "ru": {

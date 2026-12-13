@@ -109,7 +109,7 @@ export function GameChart({
   }[];
   /** Legend label of the main line (shown when there are extra lines). */
   label?: string;
-  /** Lower bound of the y axis (negative for oscillations); ticks are symmetric then. */
+  /** Lower bound of the y axis (negative for oscillations); below zero the ticks reach just past it. */
   yMin?: number;
   /**
    * Interactive reading (lab kit, ADR-0017): a cursor with the value under it, and toggles for the
@@ -123,19 +123,17 @@ export function GameChart({
   const [ref, W] = useMeasuredWidth<HTMLElement>(560);
   const xs = ticks(xMax, W < 400 ? 4 : 6);
   const ysUp = ticks(yMax, yMin < 0 ? 3 : 5);
-  const ys =
-    yMin < 0
-      ? [
-          ...ysUp
-            .slice(1)
-            .map((v) => -v)
-            .reverse(),
-          ...ysUp,
-        ]
-      : ysUp;
+  // Below zero the ticks go with the same step only as far as yMin needs (symmetric when yMin = −yMax).
+  const step = ysUp[1] ?? 1;
+  const down: number[] = [];
+  for (let v = step; yMin < 0 && down.length < ysUp.length - 1; v += step) {
+    down.push(-Number(v.toFixed(6)));
+    if (v >= -yMin - step * 1e-9) break;
+  }
+  const ys = [...down.reverse(), ...ysUp];
   const xTop = xs[xs.length - 1]! || 1;
   const yTop = ys[ys.length - 1]! || 1;
-  const yBottom = yMin < 0 ? -yTop : 0;
+  const yBottom = ys[0]!;
   const px = (x: number) => M.l + (x / xTop) * (W - M.l - M.r);
   const py = (y: number) => H - M.b - ((y - yBottom) / (yTop - yBottom)) * (H - M.t - M.b);
   const path = (pts: { x: number; y: number }[]) =>

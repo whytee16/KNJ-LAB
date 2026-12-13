@@ -103,4 +103,13 @@ labs(T, {
  45: lab('calorimeter', 'tFinal', options={'kind1': 'ice', 'kind2': 'steam'}, m1='mi', t1=0, m2='mp', t2=100),
 })
 
+
+# «Проверить в лаборатории» Ф-24 «Печь и нагреватель» (ADR-0017): only the given numbers go to the lab
+BOIL = {'content': 'water', 'target': 'boil'}
+labs(T, {
+ 15: lab('stove', 'Qneed', tol={'abs': 0.5}, unit='kJ', options=BOIL, m='m', t0='t'),
+ 22: lab('stove', 'tau', tol={'abs': 0.5}, unit='min', options=BOIL, m='m', t0=100, P='p'),
+ 30: lab('stove', 'tau', tol={'abs': 0.05}, unit='min', options=BOIL, m='m', t0=100, P='p', eta='e / 100'),
+})
+
 write('physics', 'vaporization', T, topic=topic)

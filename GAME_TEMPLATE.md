@@ -99,6 +99,8 @@ export const ohmLab: LabModel<{ U: number; R: number }, { I: number; P: number }
 
 **Свободная плата (Ф-30, `code = board`).** Модель — `packages/physics/src/kit/board.ts`: элементы на рёбрах сетки, метод узловых потенциалов (`solveLinear`), аварии пересчитывают цепь. Вид — `apps/web/src/features/labs/kit/board-lab.tsx`. Связь с задачами — `lab('board', '<ask>', options={'scheme': 'series' | 'parallel'}, E=…, r=…, R1=…, R2=…)`; спрашивать можно `R`, `I`, `U`, `P`, `eta`, `A`, `V`, `I1`–`I3`, `U1`–`U3`, `P1`, `P2`.
 
+**Печь и нагреватель (Ф-24, `code = stove`).** Модель — `packages/physics/src/kit/stove.ts`: этапы нагрева, плавления и кипения вместе с сосудом, КПД нагревателя, теплота сгорания топлива. Вид — `apps/web/src/features/labs/kit/stove-lab.tsx`. Связь с задачами — `lab('stove', '<ask>', options={'heat': 'electric' | 'fuel', 'fuel': 'gas', 'content': 'water' | 'ice' | 'lead' | …, 'target': 'temp' | 'melt' | 'boil', 'etaUnknown': True}, P=…, time=…, eta=…, m=…, t0=…, tTarget=…, mf=…)`; спрашивать можно `tEnd`, `Q`, `Qneed`, `tau`, `mFuel`, `eta`, `melted`, `boiled`, `waterLeft`. В задачах сосуда по умолчанию нет.
+
 ## 5. Чек-лист приёмки лаборатории
 
 - [ ] Использует только компоненты `packages/ui/game` и токены

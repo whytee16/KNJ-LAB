@@ -1278,11 +1278,30 @@
           "values": [5, 6, 8]
         }
       ],
-      "constraints": [],
+      "constraints": ["4200 * m * (100 - t1) / (p * 1000 * tm * 60) <= 0.95"],
       "answer": "4200 * m * (100 - t1) / (p * 1000 * tm * 60) * 100",
       "tolerance": {},
       "decimals": 0,
-      "unit": "%"
+      "unit": "%",
+      "lab": {
+        "code": "stove",
+        "values": {
+          "P": "p * 1000",
+          "time": "tm * 60",
+          "m": "m",
+          "t0": "t1",
+          "tTarget": "100"
+        },
+        "ask": "eta",
+        "options": {
+          "content": "water",
+          "target": "temp",
+          "etaUnknown": true
+        },
+        "tolerance": {
+          "abs": 0.5
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -1447,7 +1466,26 @@
       "answer": "4200 * v * (t2 - t1) / (p * e / 100) / 60",
       "tolerance": {},
       "decimals": 1,
-      "unit": "мин"
+      "unit": "мин",
+      "lab": {
+        "code": "stove",
+        "values": {
+          "P": "p",
+          "eta": "e / 100",
+          "m": "v",
+          "t0": "t1",
+          "tTarget": "t2"
+        },
+        "ask": "tau",
+        "options": {
+          "content": "water",
+          "target": "temp"
+        },
+        "tolerance": {
+          "abs": 0.05
+        },
+        "unit": "min"
+      }
     },
     "texts": {
       "ru": {

@@ -100,4 +100,11 @@ labs(T, {
  18: lab('board', 'P1', options={'scheme': 'series'}, E='u', R1='r1', R2='r2'),
 })
 
+
+# «Проверить в лаборатории» Ф-24 «Печь и нагреватель» (ADR-0017): only the given numbers go to the lab
+labs(T, {
+ 21: lab('stove', 'tau', tol={'abs': 0.05}, unit='min', options={'content': 'water', 'target': 'temp'},
+         P='p', eta='e / 100', m='m', t0='t1', tTarget=100),
+})
+
 write('physics', 'current-work-power', T, topic=topic)

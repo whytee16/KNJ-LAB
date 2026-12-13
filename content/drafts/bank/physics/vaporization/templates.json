@@ -411,6 +411,22 @@
         ],
         "functions": [],
         "points": []
+      },
+      "lab": {
+        "code": "stove",
+        "values": {
+          "m": "m",
+          "t0": "t"
+        },
+        "ask": "Qneed",
+        "options": {
+          "content": "water",
+          "target": "boil"
+        },
+        "tolerance": {
+          "abs": 0.5
+        },
+        "unit": "kJ"
       }
     },
     "texts": {
@@ -621,7 +637,24 @@
       "answer": "2300000 * m / p / 60",
       "tolerance": {},
       "decimals": 0,
-      "unit": "мин"
+      "unit": "мин",
+      "lab": {
+        "code": "stove",
+        "values": {
+          "m": "m",
+          "t0": "100",
+          "P": "p"
+        },
+        "ask": "tau",
+        "options": {
+          "content": "water",
+          "target": "boil"
+        },
+        "tolerance": {
+          "abs": 0.5
+        },
+        "unit": "min"
+      }
     },
     "texts": {
       "ru": {
@@ -886,7 +919,25 @@
       "answer": "2300000 * m / (p * e / 100) / 60",
       "tolerance": {},
       "decimals": 1,
-      "unit": "мин"
+      "unit": "мин",
+      "lab": {
+        "code": "stove",
+        "values": {
+          "m": "m",
+          "t0": "100",
+          "P": "p",
+          "eta": "e / 100"
+        },
+        "ask": "tau",
+        "options": {
+          "content": "water",
+          "target": "boil"
+        },
+        "tolerance": {
+          "abs": 0.05
+        },
+        "unit": "min"
+      }
     },
     "texts": {
       "ru": {

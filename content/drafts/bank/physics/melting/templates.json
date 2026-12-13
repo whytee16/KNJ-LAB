@@ -14,7 +14,20 @@
       "constraints": [],
       "answer": "340 * m",
       "tolerance": {},
-      "unit": "кДж"
+      "unit": "кДж",
+      "lab": {
+        "code": "stove",
+        "values": {
+          "m": "m",
+          "t0": "0"
+        },
+        "ask": "Qneed",
+        "options": {
+          "content": "ice",
+          "target": "melt"
+        },
+        "unit": "kJ"
+      }
     },
     "texts": {
       "ru": {
@@ -240,7 +253,20 @@
       "constraints": [],
       "answer": "25 * m",
       "tolerance": {},
-      "unit": "кДж"
+      "unit": "кДж",
+      "lab": {
+        "code": "stove",
+        "values": {
+          "m": "m",
+          "t0": "327"
+        },
+        "ask": "Qneed",
+        "options": {
+          "content": "lead",
+          "target": "melt"
+        },
+        "unit": "kJ"
+      }
     },
     "texts": {
       "ru": {
@@ -424,6 +450,22 @@
         ],
         "functions": [],
         "points": []
+      },
+      "lab": {
+        "code": "stove",
+        "values": {
+          "m": "m",
+          "t0": "t0"
+        },
+        "ask": "Qneed",
+        "options": {
+          "content": "ice",
+          "target": "melt"
+        },
+        "tolerance": {
+          "abs": 0.05
+        },
+        "unit": "kJ"
       }
     },
     "texts": {
@@ -702,6 +744,22 @@
         ],
         "functions": [],
         "points": []
+      },
+      "lab": {
+        "code": "stove",
+        "values": {
+          "m": "m",
+          "t0": "t0"
+        },
+        "ask": "Qneed",
+        "options": {
+          "content": "lead",
+          "target": "melt"
+        },
+        "tolerance": {
+          "abs": 0.5
+        },
+        "unit": "kJ"
       }
     },
     "texts": {
@@ -984,11 +1042,29 @@
           "values": [10, 15, 20]
         }
       ],
-      "constraints": [],
+      "constraints": ["340000 * m / (p * tm * 60) <= 0.95"],
       "answer": "340000 * m / (p * tm * 60) * 100",
       "tolerance": {},
       "decimals": 0,
-      "unit": "%"
+      "unit": "%",
+      "lab": {
+        "code": "stove",
+        "values": {
+          "P": "p",
+          "time": "tm * 60",
+          "m": "m",
+          "t0": "0"
+        },
+        "ask": "eta",
+        "options": {
+          "content": "ice",
+          "target": "melt",
+          "etaUnknown": true
+        },
+        "tolerance": {
+          "abs": 0.5
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -1062,6 +1138,22 @@
         ],
         "functions": [],
         "points": []
+      },
+      "lab": {
+        "code": "stove",
+        "values": {
+          "m": "m",
+          "t0": "t0"
+        },
+        "ask": "Qneed",
+        "options": {
+          "content": "tin",
+          "target": "melt"
+        },
+        "tolerance": {
+          "abs": 0.05
+        },
+        "unit": "kJ"
       }
     },
     "texts": {
