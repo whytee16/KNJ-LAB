@@ -137,3 +137,16 @@ test('free mode: wires short a resistor, then the ideal source', async ({ browse
   await expect(page.getByTestId('board-power')).toHaveText('Включить');
   await expect(page.getByTestId('readout-I')).toContainText('—');
 });
+
+test('the real board look shows the same circuit with dial meters', async ({ browser }) => {
+  const page = await newPage(browser);
+  await page.goto('/ru/labs/board');
+  // The flat looks live in the 2D view of the circuit studio.
+  await page.getByRole('button', { name: '2D', exact: true }).click();
+  // The school diagram is the default, as in textbooks and the ЕНТ.
+  await expect(page.getByTestId('board-scene')).toHaveAttribute('data-look', 'scheme');
+  await page.getByTestId('board-look').selectOption('real');
+  await expect(page.getByTestId('board-scene')).toHaveAttribute('data-look', 'real');
+  await expect(page.locator('[data-needle]').first()).toBeVisible();
+  await expect(page.getByTestId('readout-I')).not.toContainText('—');
+});

@@ -13,6 +13,7 @@ const VIEWS: Record<string, ComponentType<KitViewProps<any>>> = {
   pendulum: dynamic(() => import('./pendulum-lab')),
   calorimeter: dynamic(() => import('./calorimeter-lab')),
   board: dynamic(() => import('./board-lab')),
+  accel: dynamic(() => import('./accel-lab')),
   stove: dynamic(() => import('./stove-lab')),
 };
 

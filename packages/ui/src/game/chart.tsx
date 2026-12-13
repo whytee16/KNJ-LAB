@@ -126,7 +126,7 @@ export function GameChart({
   // Below zero the ticks go with the same step only as far as yMin needs (symmetric when yMin = −yMax).
   const step = ysUp[1] ?? 1;
   const down: number[] = [];
-  for (let v = step; yMin < 0 && down.length < ysUp.length - 1; v += step) {
+  for (let v = step; yMin < 0 && down.length < 40; v += step) {
     down.push(-Number(v.toFixed(6)));
     if (v >= -yMin - step * 1e-9) break;
   }

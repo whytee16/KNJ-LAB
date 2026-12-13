@@ -96,4 +96,29 @@ topic = {"slug": "accelerated-motion", "subject": "physics", "locale": "ru",
  "objectives": ["вычислять ускорение, скорость и путь при равноускоренном движении", "читать графики $v(t)$", "решать задачи на торможение и «догонялки»"],
  "theory": "## Ускорение\n\n$$\na = \\frac{v - v_0}{t}\\ (\\text{м/с}^2).\n$$\n\nПри разгоне ускорение направлено по скорости, при торможении — против.\n\n## Формулы\n\n$$\nv = v_0 + at, \\quad s = v_0 t + \\frac{at^2}{2}, \\quad v^2 - v_0^2 = 2as.\n$$\n\nКоордината: $x = x_0 + v_0t + \\dfrac{at^2}{2}$.\n\nИз покоя пути за последовательные равные промежутки времени относятся как $1 : 3 : 5 : \\dots$\n\n## График скорости\n\nГрафик $v(t)$ — прямая; её наклон — ускорение, площадь под графиком — пройденный путь.",
  "mistakes": ["не переводят км/ч в м/с", "забывают знак ускорения при торможении", "используют $s = vt$ для неравномерного движения"]}
+
+# «Проверить в лаборатории» Ф-02 «Равноускоренное движение» (ADR-0017): only the given numbers go to the lab
+KMH = {'units': 'kmh'}
+labs(T, {
+ 0: lab('accel', 'a', v0=0, v='v', T='t'),
+ 1: lab('accel', 'v', tol={'abs': 0.05}, v0=0, a='a', T='t'),
+ 2: lab('accel', 'path', v0=0, a='a', T='t'),
+ 3: lab('accel', 'a', tol={'abs': 0.05}, v0='v0', v='v0 + a * t', T='t'),
+ 10: lab('accel', 'tStop', v0='v0', a='-a'),
+ 13: lab('accel', 'aMod', tol={'abs': 0.05}, v0='v', v=0, T='t'),
+ 15: lab('accel', 'path', v0='v0', a='a', T='t'),
+ 16: lab('accel', 'brakeDist', tol={'abs': 0.05}, v0='v0', a='-a'),
+ 17: lab('accel', 'path', tol={'abs': 0.5}, v0=0, a='a', v='v'),
+ 18: lab('accel', 'a', tol={'abs': 0.005}, options=KMH, v0='v0', v='v', T='t'),
+ 23: lab('accel', 'v0', tol={'abs': 0.15}, a='a', s='s', v='v'),
+ 25: lab('accel', 'T', tol={'abs': 0.05}, v0=0, a='a', s='s'),
+ 32: lab('accel', 'v0', T='t', v=0, s='s'),
+ 33: lab('accel', 'gap', v0=0, a='a1', v0_2=0, a_2='a2', T='t'),
+ 35: lab('accel', 'a', tol={'abs': 0.005}, v0='v0', v='v', s='s'),
+ 41: lab('accel', 'T', tol={'abs': 0.05}, options=KMH, a='a', v0='v0', v='v'),
+ 47: lab('accel', 'meetTime', v0='v', a=0, v0_2=0, a_2='a'),
+ 48: lab('accel', 'vMeet2', v0='v', a=0, v0_2=0, a_2='a'),
+ 58: lab('accel', 'tStop', tol={'abs': 0.05}, options=KMH, v0='v0', v=0, s='s'),
+})
+
 write('physics', 'accelerated-motion', T, topic=topic)

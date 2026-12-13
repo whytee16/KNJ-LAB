@@ -229,6 +229,8 @@ function Studio({
     picker.current = p;
   }, []);
   const [tool, setTool] = useState<'select' | BoardKind>('select');
+  // The flat look is a view preference: the school diagram by default, as in textbooks and the ЕНТ.
+  const [look, setLook] = useState<'scheme' | 'real'>('scheme');
   const [selected, setSelected] = useState<string | null>(null);
   const [xray, setXray] = useState(false);
   const [charges, setCharges] = useState(true);
@@ -492,6 +494,7 @@ function Studio({
                     hideU={hideU}
                     sceneLabel={t('sceneLabel')}
                     burntText={t('burnt')}
+                    look={look}
                   />
                 </div>
               )}
@@ -856,6 +859,18 @@ function Studio({
                 onChange={setTool}
                 testId="board-tool"
               />
+              {three ? null : (
+                <Select
+                  label={t('look')}
+                  value={look}
+                  options={[
+                    { value: 'scheme', label: t('looks.scheme') },
+                    { value: 'real', label: t('looks.real') },
+                  ]}
+                  onChange={setLook}
+                  testId="board-look"
+                />
+              )}
               <span className="pb-3 text-xs text-text-muted" data-testid="board-count">
                 {t('count', {
                   n: state.elements.length,

@@ -19,7 +19,16 @@
       "constraints": [],
       "answer": "a * t",
       "tolerance": {},
-      "unit": "м/с"
+      "unit": "м/с",
+      "lab": {
+        "code": "accel",
+        "values": {
+          "v0": "0",
+          "a": "a",
+          "T": "t"
+        },
+        "ask": "v"
+      }
     },
     "texts": {
       "ru": {
@@ -198,6 +207,15 @@
             "row": 0
           }
         ]
+      },
+      "lab": {
+        "code": "accel",
+        "values": {
+          "v0": "0",
+          "a": "a",
+          "T": "t"
+        },
+        "ask": "path"
       }
     },
     "texts": {
@@ -370,6 +388,18 @@
             "row": 0
           }
         ]
+      },
+      "lab": {
+        "code": "accel",
+        "values": {
+          "a": "-a",
+          "v": "0",
+          "T": "t"
+        },
+        "ask": "v0",
+        "tolerance": {
+          "abs": 0.05
+        }
       }
     },
     "texts": {
@@ -494,6 +524,15 @@
             "row": 0
           }
         ]
+      },
+      "lab": {
+        "code": "accel",
+        "values": {
+          "v0": "v0",
+          "a": "a",
+          "T": "t"
+        },
+        "ask": "path"
       }
     },
     "texts": {
@@ -549,6 +588,17 @@
             "row": 0
           }
         ]
+      },
+      "lab": {
+        "code": "accel",
+        "values": {
+          "v0": "v",
+          "a": "-a"
+        },
+        "ask": "brakeDist",
+        "tolerance": {
+          "abs": 0.05
+        }
       }
     },
     "texts": {
@@ -1146,7 +1196,20 @@
       "answer": "2 * v / a",
       "tolerance": {},
       "decimals": 1,
-      "unit": "с"
+      "unit": "с",
+      "lab": {
+        "code": "accel",
+        "values": {
+          "v0": "v",
+          "a": "0",
+          "v0_2": "0",
+          "a_2": "a"
+        },
+        "ask": "meetTime",
+        "tolerance": {
+          "abs": 0.05
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -1207,7 +1270,22 @@
       "answer": "(v2 - v1) / 3.6 / t",
       "tolerance": {},
       "decimals": 2,
-      "unit": "м/с²"
+      "unit": "м/с²",
+      "lab": {
+        "code": "accel",
+        "values": {
+          "v0": "v1",
+          "v": "v2",
+          "T": "t"
+        },
+        "ask": "a",
+        "options": {
+          "units": "kmh"
+        },
+        "tolerance": {
+          "abs": 0.005
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -1361,6 +1439,18 @@
             "row": 0
           }
         ]
+      },
+      "lab": {
+        "code": "accel",
+        "values": {
+          "v0": "0",
+          "s": "s",
+          "v": "v"
+        },
+        "ask": "T",
+        "tolerance": {
+          "abs": 0.05
+        }
       }
     },
     "texts": {

@@ -180,6 +180,7 @@ export function Board({
   hideU,
   sceneLabel,
   burntText,
+  look,
 }: {
   state: BoardState;
   run: BoardRun | null;
@@ -192,6 +193,7 @@ export function Board({
   hideU: boolean;
   sceneLabel: string;
   burntText: string;
+  look: 'scheme' | 'real';
 }) {
   const [ref, W] = useMeasuredWidth<HTMLDivElement>(640);
   const cell = Math.min(110, (W - 96) / (BOARD_GX - 1));
@@ -220,7 +222,18 @@ export function Board({
         role="img"
         aria-label={sceneLabel}
         data-testid="board-scene"
+        data-look={look}
       >
+        {look === 'real' ? (
+          <rect
+            x={ox - cell * 0.35}
+            y={oy - cell * 0.3}
+            width={cell * (BOARD_GX - 1) + cell * 0.7}
+            height={cell * (BOARD_GY - 1) + cell * 0.6}
+            rx={10}
+            className="fill-success/10 stroke-success/40"
+          />
+        ) : null}
         {Array.from({ length: BOARD_GX * BOARD_GY }, (_, i) => {
           const x = i % BOARD_GX;
           const y = Math.floor(i / BOARD_GX);
@@ -274,17 +287,32 @@ export function Board({
               data-burnt={burnt || undefined}
             >
               <Hit x1={x1} y1={y1} x2={x2} y2={y2} w={24} />
-              <Symbol
-                e={e}
-                x1={x1}
-                y1={y1}
-                x2={x2}
-                y2={y2}
-                L={cell}
-                selected={e.id === selected}
-                burnt={burnt}
-                glow={glowOf(e, run, burnt)}
-              />
+              {look === 'real' ? (
+                <Real
+                  e={e}
+                  x1={x1}
+                  y1={y1}
+                  x2={x2}
+                  y2={y2}
+                  L={cell}
+                  selected={e.id === selected}
+                  burnt={burnt}
+                  glow={glowOf(e, run, burnt)}
+                  needle={needleOf(e, run, burnt, hideI, hideU)}
+                />
+              ) : (
+                <Symbol
+                  e={e}
+                  x1={x1}
+                  y1={y1}
+                  x2={x2}
+                  y2={y2}
+                  L={cell}
+                  selected={e.id === selected}
+                  burnt={burnt}
+                  glow={glowOf(e, run, burnt)}
+                />
+              )}
               {Math.abs(I) > 1e-6 ? <Flow x1={x1} y1={y1} x2={x2} y2={y2} I={I} /> : null}
               <text
                 // Captions go outwards on the edges of the board, so neighbours do not overlap.
@@ -625,6 +653,400 @@ function Symbol({
   }
   return (
     <g transform={`translate(${mx} ${my}) rotate(${ang})`} opacity={burnt ? 0.6 : 1}>
+      {body}
+      {burnt ? (
+        <g className="stroke-danger" strokeWidth={2}>
+          <line x1={-L * 0.12} y1={-L * 0.12} x2={L * 0.12} y2={L * 0.12} />
+          <line x1={-L * 0.12} y1={L * 0.12} x2={L * 0.12} y2={-L * 0.12} />
+        </g>
+      ) : null}
+    </g>
+  );
+}
+
+/** Needle of a dial meter as a fraction of the range (−0.08…1.08), or null when hidden or off. */
+function needleOf(
+  e: BoardElement,
+  run: BoardRun | null,
+  burnt: boolean,
+  hideI: boolean,
+  hideU: boolean,
+): number | null {
+  if (e.kind !== 'ammeter' && e.kind !== 'voltmeter') return null;
+  if ((e.kind === 'ammeter' && hideI) || (e.kind === 'voltmeter' && hideU)) return null;
+  if (!run || burnt) return 0;
+  const spec = e.kind === 'ammeter' ? BOARD_AMMETER : BOARD_VOLTMETER;
+  const max = spec.ranges[e.range ?? 1]?.max ?? spec.ranges[0]!.max;
+  const v = meterValue(run, e) * (e.rev ? -1 : 1);
+  return Math.max(-0.08, Math.min(1.08, v / max));
+}
+
+/** Colour bands of a resistor by its value (two digits and a multiplier). */
+const BAND = [
+  '#000000',
+  '#7a4a1f',
+  '#d03030',
+  '#e07a1f',
+  '#e0c020',
+  '#2e9a3e',
+  '#2e5fd0',
+  '#7a3fb8',
+  '#808080',
+  '#f0f0f0',
+];
+function bands(R: number): string[] {
+  if (!(R > 0)) return [BAND[0]!, BAND[0]!, BAND[0]!];
+  const exp = Math.floor(Math.log10(R)) - 1;
+  const two = Math.round(R / 10 ** exp);
+  const d1 = Math.min(9, Math.floor(two / 10));
+  const d2 = two % 10;
+  return [BAND[d1]!, BAND[d2]!, BAND[Math.max(0, Math.min(9, exp))]!];
+}
+
+/** The «real board» look (owner's decision): parts as they look on a school lab table. */
+function Real({
+  e,
+  x1,
+  y1,
+  x2,
+  y2,
+  L,
+  selected,
+  burnt,
+  glow,
+  needle,
+}: {
+  e: BoardElement;
+  x1: number;
+  y1: number;
+  x2: number;
+  y2: number;
+  L: number;
+  selected: boolean;
+  burnt: boolean;
+  glow: number;
+  needle: number | null;
+}) {
+  const mx = (x1 + x2) / 2;
+  const my = (y1 + y2) / 2;
+  const ang = (Math.atan2(y2 - y1, x2 - x1) * 180) / Math.PI;
+  const h = L / 2;
+  const ring = selected ? 'stroke-accent' : 'stroke-text/60';
+  const plus = e.rev ? 1 : -1;
+  const lead = (gap: number, tone = 'stroke-danger') => (
+    <>
+      <line
+        x1={-h}
+        y1={0}
+        x2={-gap}
+        y2={0}
+        className={tone}
+        strokeWidth={4}
+        strokeLinecap="round"
+      />
+      <line x1={gap} y1={0} x2={h} y2={0} className={tone} strokeWidth={4} strokeLinecap="round" />
+    </>
+  );
+  const upright = (node: React.ReactNode, x = 0, y = 0) => (
+    <g transform={`translate(${x} ${y}) rotate(${-ang})`}>{node}</g>
+  );
+  let body: React.ReactNode;
+  switch (e.kind) {
+    case 'wire':
+      body =
+        (e.material ?? 'ideal') === 'ideal' ? (
+          <line
+            x1={-h}
+            y1={0}
+            x2={h}
+            y2={0}
+            className="stroke-danger"
+            strokeWidth={4}
+            strokeLinecap="round"
+          />
+        ) : (
+          <>
+            {lead(L * 0.3)}
+            <path
+              d={`M ${-L * 0.3} 0 ${Array.from({ length: 9 }, (_, i) => `Q ${-L * 0.3 + ((i + 0.5) * L * 0.6) / 9} ${i % 2 ? 7 : -7} ${-L * 0.3 + ((i + 1) * L * 0.6) / 9} 0`).join(' ')}`}
+              fill="none"
+              className="stroke-warning"
+              strokeWidth={2}
+            />
+          </>
+        );
+      break;
+    case 'resistor': {
+      const [b1, b2, b3] = bands(e.R ?? 10);
+      body = (
+        <>
+          {lead(L * 0.2, 'stroke-text-muted')}
+          <rect
+            x={-L * 0.2}
+            y={-L * 0.075}
+            width={L * 0.4}
+            height={L * 0.15}
+            rx={L * 0.06}
+            fill="#d9c49a"
+            className={ring}
+            strokeWidth={1.2}
+          />
+          {[b1, b2, b3].map((c, i) => (
+            <rect
+              key={i}
+              x={-L * 0.12 + i * L * 0.07}
+              y={-L * 0.075}
+              width={L * 0.035}
+              height={L * 0.15}
+              fill={c}
+            />
+          ))}
+        </>
+      );
+      break;
+    }
+    case 'rheostat':
+    case 'heater': {
+      const hot = e.kind === 'heater' ? glow : 0;
+      body = (
+        <>
+          {lead(L * 0.26, 'stroke-text-muted')}
+          <rect
+            x={-L * 0.26}
+            y={-L * 0.1}
+            width={L * 0.52}
+            height={L * 0.2}
+            rx={4}
+            className={`fill-surface ${ring}`}
+            strokeWidth={1.2}
+          />
+          {Array.from({ length: 12 }, (_, i) => (
+            <line
+              key={i}
+              x1={-L * 0.23 + (i * L * 0.46) / 11}
+              y1={-L * 0.08}
+              x2={-L * 0.23 + (i * L * 0.46) / 11}
+              y2={L * 0.08}
+              className={hot > 0.05 ? 'stroke-danger' : 'stroke-warning'}
+              strokeWidth={1.6}
+              opacity={0.5 + 0.5 * hot}
+            />
+          ))}
+          {e.kind === 'rheostat' ? (
+            <rect
+              x={-L * 0.26 + (e.pos ?? 0.5) * L * 0.52 - 4}
+              y={-L * 0.16}
+              width={8}
+              height={L * 0.1}
+              rx={2}
+              className="fill-text"
+            />
+          ) : null}
+        </>
+      );
+      break;
+    }
+    case 'lamp':
+      body = (
+        <>
+          {lead(L * 0.1, 'stroke-text-muted')}
+          {upright(
+            <>
+              <circle cy={-L * 0.06} r={L * 0.24} className="fill-warning" opacity={0.6 * glow} />
+              <circle
+                cy={-L * 0.06}
+                r={L * 0.13}
+                className={`fill-surface ${ring}`}
+                strokeWidth={1.4}
+                fillOpacity={0.8}
+              />
+              <path
+                d={`M ${-L * 0.05} ${-L * 0.03} q ${L * 0.025} ${-L * 0.06} ${L * 0.05} 0 q ${L * 0.025} ${-L * 0.06} ${L * 0.05} 0`}
+                fill="none"
+                className={glow > 0.05 ? 'stroke-warning' : 'stroke-text-muted'}
+                strokeWidth={1.4}
+              />
+              <rect
+                x={-L * 0.07}
+                y={L * 0.06}
+                width={L * 0.14}
+                height={L * 0.1}
+                rx={2}
+                className="fill-text-muted"
+              />
+            </>,
+          )}
+        </>
+      );
+      break;
+    case 'battery':
+      body = (
+        <>
+          {lead(L * 0.22, 'stroke-text-muted')}
+          <rect
+            x={-L * 0.22}
+            y={-L * 0.1}
+            width={L * 0.44}
+            height={L * 0.2}
+            rx={L * 0.04}
+            className={`fill-info ${ring}`}
+            strokeWidth={1.2}
+          />
+          <rect
+            x={plus * L * 0.22 - (plus < 0 ? 4 : 0)}
+            y={-L * 0.04}
+            width={4}
+            height={L * 0.08}
+            className="fill-text-muted"
+          />
+          {upright(
+            <text y={4} textAnchor="middle" className="fill-surface text-[11px] font-semibold">
+              {'+'}
+            </text>,
+            plus * L * 0.14,
+            0,
+          )}
+        </>
+      );
+      break;
+    case 'capacitor':
+      body = (
+        <>
+          {lead(L * 0.12, 'stroke-text-muted')}
+          {upright(
+            <rect
+              x={-L * 0.09}
+              y={-L * 0.14}
+              width={L * 0.18}
+              height={L * 0.26}
+              rx={L * 0.05}
+              className={`fill-info/70 ${ring}`}
+              strokeWidth={1.2}
+            />,
+          )}
+        </>
+      );
+      break;
+    case 'switch':
+      body = (
+        <>
+          {lead(L * 0.18)}
+          <rect
+            x={-L * 0.22}
+            y={-L * 0.05}
+            width={L * 0.44}
+            height={L * 0.1}
+            rx={3}
+            className="fill-text-muted/40"
+          />
+          <circle cx={-L * 0.16} r={3.5} className="fill-text" />
+          <circle cx={L * 0.16} r={3.5} className="fill-text" />
+          <line
+            x1={-L * 0.16}
+            y1={0}
+            x2={e.closed === false ? L * 0.08 : L * 0.16}
+            y2={e.closed === false ? -L * 0.2 : 0}
+            className={selected ? 'stroke-accent' : 'stroke-text'}
+            strokeWidth={4}
+            strokeLinecap="round"
+          />
+        </>
+      );
+      break;
+    case 'fuse':
+      body = (
+        <>
+          {lead(L * 0.18)}
+          <rect
+            x={-L * 0.18}
+            y={-L * 0.06}
+            width={L * 0.36}
+            height={L * 0.12}
+            rx={L * 0.06}
+            className={`fill-surface ${ring}`}
+            fillOpacity={0.6}
+            strokeWidth={1.2}
+          />
+          <rect
+            x={-L * 0.18}
+            y={-L * 0.06}
+            width={L * 0.06}
+            height={L * 0.12}
+            className="fill-text-muted"
+          />
+          <rect
+            x={L * 0.12}
+            y={-L * 0.06}
+            width={L * 0.06}
+            height={L * 0.12}
+            className="fill-text-muted"
+          />
+          <line
+            x1={-L * 0.12}
+            y1={0}
+            x2={L * 0.12}
+            y2={0}
+            className="stroke-text-muted"
+            strokeWidth={1}
+          />
+        </>
+      );
+      break;
+    case 'ammeter':
+    case 'voltmeter': {
+      const r = L * 0.2;
+      const a = needle === null ? null : (-150 + 120 * needle) * (Math.PI / 180);
+      body = (
+        <>
+          {lead(r * 0.9, 'stroke-text-muted')}
+          {upright(
+            <>
+              <rect
+                x={-r}
+                y={-r}
+                width={2 * r}
+                height={2 * r}
+                rx={6}
+                className={`fill-surface ${ring}`}
+                strokeWidth={1.4}
+              />
+              <path
+                d={`M ${r * 0.75 * Math.cos((-150 * Math.PI) / 180)} ${r * 0.75 * Math.sin((-150 * Math.PI) / 180) + r * 0.45} A ${r * 0.75} ${r * 0.75} 0 0 1 ${r * 0.75 * Math.cos((-30 * Math.PI) / 180)} ${r * 0.75 * Math.sin((-30 * Math.PI) / 180) + r * 0.45}`}
+                fill="none"
+                className="stroke-text-muted"
+                strokeWidth={1}
+              />
+              {a === null ? (
+                <text y={r * 0.2} textAnchor="middle" className="fill-text text-xs font-semibold">
+                  {'?'}
+                </text>
+              ) : (
+                <line
+                  x1={0}
+                  y1={r * 0.45}
+                  x2={r * 0.8 * Math.cos(a)}
+                  y2={r * 0.45 + r * 0.8 * Math.sin(a)}
+                  className="stroke-danger"
+                  strokeWidth={1.6}
+                  data-needle={needle}
+                />
+              )}
+              <text
+                y={r * 0.85}
+                textAnchor="middle"
+                className="fill-text text-[10px] font-semibold"
+              >
+                {e.kind === 'ammeter' ? 'A' : 'V'}
+              </text>
+            </>,
+          )}
+        </>
+      );
+      break;
+    }
+  }
+  return (
+    <g transform={`translate(${mx} ${my}) rotate(${ang})`} opacity={burnt ? 0.55 : 1}>
       {body}
       {burnt ? (
         <g className="stroke-danger" strokeWidth={2}>
