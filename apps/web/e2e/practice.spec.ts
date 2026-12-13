@@ -47,7 +47,9 @@ test.afterAll(async () => {
 
 async function createTemplate(page: Page, fill: (p: Page) => Promise<void>) {
   await page.goto('/ru/studio/tasks/new');
-  await page.getByLabel('Тема').selectOption({ label: `${topic.title} (algebra)` });
+  await page
+    .getByLabel('Тема', { exact: true })
+    .selectOption({ label: `${topic.title} (algebra)` });
   await fill(page);
   await page.getByRole('button', { name: 'Создать шаблон' }).click();
   await expect(page).toHaveURL(/\/ru\/studio\/tasks\/[0-9a-f-]{36}$/);
@@ -66,7 +68,9 @@ test('content manager creates task templates of three types', async ({ browser }
 
   // Invalid parameter line is reported with its number.
   await managerPage.goto('/ru/studio/tasks/new');
-  await managerPage.getByLabel('Тема').selectOption({ label: `${topic.title} (algebra)` });
+  await managerPage
+    .getByLabel('Тема', { exact: true })
+    .selectOption({ label: `${topic.title} (algebra)` });
   await managerPage.getByLabel('Параметры').fill('a: int 1..9\nb: integer 5');
   await managerPage.getByLabel('Ответ (выражение)').fill('a+b');
   await managerPage.getByRole('group', { name: 'Русский' }).getByLabel('Условие').fill('x');
@@ -264,7 +268,9 @@ const testTitle = `Контрольная ${run}`;
 test('content manager builds an exam and the reviewer publishes it', async () => {
   await managerPage.goto('/ru/studio/tests/new');
   await managerPage.getByLabel('Название (рус.)').fill(testTitle);
-  await managerPage.getByLabel('Тема').selectOption({ label: `${topic.title} (algebra)` });
+  await managerPage
+    .getByLabel('Тема', { exact: true })
+    .selectOption({ label: `${topic.title} (algebra)` });
   await managerPage.getByLabel('Режим').selectOption('exam');
   await managerPage.getByLabel('Время, минут').fill('5');
   await managerPage.getByLabel('Лёгкий').fill('2');
