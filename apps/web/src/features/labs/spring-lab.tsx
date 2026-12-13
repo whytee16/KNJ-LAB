@@ -210,7 +210,7 @@ export default function SpringLab({
       {header}
       <section
         aria-label={t('workspace')}
-        className="lab-studio overflow-hidden rounded-xl bg-bg text-text shadow-raised"
+        className="lab-studio overflow-clip rounded-xl bg-bg text-text shadow-raised"
         data-testid="lab-studio"
       >
         <div className="relative">

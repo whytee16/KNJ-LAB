@@ -442,7 +442,7 @@ function Studio({
     <div className="flex flex-col gap-6">
       <section
         aria-label={t('studio.label')}
-        className="lab-studio overflow-hidden rounded-xl bg-bg text-text shadow-raised"
+        className="lab-studio overflow-clip rounded-xl bg-bg text-text shadow-raised"
         data-testid="lab-studio"
       >
         <div className="grid lg:grid-cols-[minmax(0,1fr)_21rem]">
