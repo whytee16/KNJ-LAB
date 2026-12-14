@@ -318,7 +318,7 @@ test('circuit: Ohm law, series and parallel rules, the switch and the meters', a
   await expect(page.getByTestId('scene-3d')).toHaveAttribute('data-look', 'studio');
   const studioBg = () =>
     page.getByTestId('lab-studio').evaluate((e) => getComputedStyle(e).backgroundColor);
-  expect(await studioBg()).toBe('rgb(239, 232, 220)');
+  expect(await studioBg()).toBe('rgb(237, 231, 220)');
   await page.getByTestId('lab-theme').click();
   await expect.poll(studioBg).toBe('rgb(15, 14, 12)');
 

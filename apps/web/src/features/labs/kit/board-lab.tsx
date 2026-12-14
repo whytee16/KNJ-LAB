@@ -48,6 +48,7 @@ import {
   type PointerEvent as RPointerEvent,
 } from 'react';
 import { LabThemeToggle } from '../lab-theme';
+import { LabFullscreenToggle } from '../lab-fullscreen';
 import { Board, caption, ElementFields, type BoardT } from './board-2d';
 import {
   edgeFrame,
@@ -516,6 +517,7 @@ function Studio({
               ) : null}
               <div className="absolute top-4 right-4 flex items-center gap-2">
                 <LabThemeToggle />
+                <LabFullscreenToggle />
                 <ViewToggle
                   view={view.view}
                   canUse3d={view.webgl}

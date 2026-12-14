@@ -26,6 +26,7 @@ import { CircuitSide2D } from './circuit-side2d';
 import { fitFrame } from './kit/board-geometry';
 import type { PartKey } from './kit/board-parts3d';
 import { LabThemeToggle } from './lab-theme';
+import { LabFullscreenToggle } from './lab-fullscreen';
 import { dialNeedle, ohmBoard, ohmSolverState } from './ohm-board';
 import { unitText } from './units';
 import { useLabSession } from './use-lab-session';
@@ -254,6 +255,7 @@ export default function CircuitLab({
 
             <div className="absolute top-4 right-4 flex items-center gap-2">
               <LabThemeToggle />
+              <LabFullscreenToggle />
               <ViewToggle
                 view={view.view}
                 canUse3d={view.webgl}

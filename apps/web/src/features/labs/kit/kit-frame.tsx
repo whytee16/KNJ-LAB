@@ -14,6 +14,7 @@ import katex from 'katex';
 import { useTranslations } from 'next-intl';
 import { useMemo, useState, type ReactNode } from 'react';
 import { LabThemeToggle } from '../lab-theme';
+import { LabFullscreenToggle } from '../lab-fullscreen';
 import { useLabSession } from '../use-lab-session';
 import { checkLabAnswer } from './actions';
 import { KIT_UNIT_KEY } from './registry';
@@ -199,6 +200,7 @@ export function KitFrame<S extends object>({
         >
           <div className="flex justify-end">
             <LabThemeToggle />
+            <LabFullscreenToggle />
           </div>
           <StudioFrameContext.Provider value={true}>
             {render({ state, setState, solution, mode, hidden, conceal, issueText })}

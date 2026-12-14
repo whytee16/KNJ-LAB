@@ -3,20 +3,20 @@ name: KNJ LAB
 version: 1.0 (вариант A «Текущий, доведённый»)
 source_of_truth: DESIGN_SYSTEM.md, packages/ui/src/styles/tokens.css
 colors:
-  light:
-    bg: '#FAF6EF'
+  light: # контрастнее с 14.12.2026 (решение владельца)
+    bg: '#F5EFE5'
     surface: '#FFFFFF'
-    surface-muted: '#F2ECE2'
-    border: '#E4DCCF'
-    text: '#1C1A17'
-    text-muted: '#5E574D'
-    accent: '#A84508'
-    accent-hover: '#8F3A06'
+    surface-muted: '#EDE6DA'
+    border: '#CFC3B1'
+    text: '#14120E'
+    text-muted: '#4A443B'
+    accent: '#9E4007'
+    accent-hover: '#853505'
     accent-contrast: '#FFFFFF'
     success: '#186A3B'
-    danger: '#B53628'
-    warning: '#8A5A12'
-    info: '#2B6CB0'
+    danger: '#A93224'
+    warning: '#7D5210'
+    info: '#255F9E'
     subject-algebra: '#4A4AC4'
     subject-geometry: '#0B6B61'
     subject-physics: '#A8380A'
