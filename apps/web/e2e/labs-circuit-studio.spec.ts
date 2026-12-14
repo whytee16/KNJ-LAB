@@ -85,6 +85,12 @@ test('the oscilloscope shows the source and a chosen part over time', async ({ b
 
 test('the studio opens full-screen and returns', async ({ browser }) => {
   const page = await newPage(browser);
+  // Headless Chromium in CI grants or refuses the Fullscreen API at random, so the test runs the
+  // window-covering mode that the lab uses where the API is missing (iPhone Safari); the button,
+  // its state and the way back are the same.
+  await page.addInitScript(() =>
+    Object.defineProperty(Document.prototype, 'fullscreenEnabled', { get: () => false }),
+  );
   await page.goto('/ru/labs/board');
   const full = () =>
     page.evaluate(

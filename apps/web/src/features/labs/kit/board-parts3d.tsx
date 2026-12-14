@@ -3,7 +3,7 @@
 import { BOARD_AMMETER, BOARD_VOLTMETER, type BoardElement } from '@knj/physics';
 import { RoundedBox3D, THREE, useFrame, useTokens } from '@knj/ui/game3d';
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { bandColor, EDGE, resistorBands, type V3 } from './board-geometry';
+import { bandColor, EDGE, LED_COLOR, resistorBands, type V3 } from './board-geometry';
 
 /**
  * 3D apparatus of the circuit studio, modelled on the owner's reference (13.12.2026): chrome
@@ -1087,6 +1087,121 @@ function Capacitor() {
   );
 }
 
+/**
+ * LED on a small holder: a 5 mm lens on two legs. The anode («+», red dot) faces node a unless
+ * rev. Its light is the model's current over the rated 20 mA.
+ */
+function Led({ e, xray, glow, burnt, high }: PartProps) {
+  const c = LED_COLOR[e.color ?? 'red'];
+  const anode = e.rev ? 1 : -1;
+  const lit = burnt ? 0 : glow;
+  return (
+    <group>
+      <Lead pts={straight(-HALF, -0.26)} />
+      <Lead pts={straight(0.26, HALF)} />
+      <RoundedBox3D
+        size={[0.62, 0.24, 0.42]}
+        radius={0.04}
+        position={[0, 0.12, 0]}
+        color={PLASTIC}
+        roughness={0.55}
+        shadows
+      />
+      {/* Polarity dots on the holder: red «+» (anode), black «−». */}
+      {[anode, -anode].map((sx, i) => (
+        <mesh key={i} position={[sx * 0.2, 0.245, 0.12]}>
+          <cylinderGeometry args={[0.04, 0.04, 0.01, 16]} />
+          <meshStandardMaterial color={i === 0 ? '#d63a2c' : '#0e0e0e'} roughness={0.4} />
+        </mesh>
+      ))}
+      {/* Legs: the anode's is longer, as on a real LED. */}
+      {[anode, -anode].map((sx, i) => (
+        <mesh key={`l${i}`} position={[sx * 0.04, 0.3 + (i === 0 ? 0.03 : 0), 0]}>
+          <cylinderGeometry args={[0.008, 0.008, i === 0 ? 0.18 : 0.12, 6]} />
+          <meshStandardMaterial color={STEEL} metalness={0.9} roughness={0.3} />
+        </mesh>
+      ))}
+      <group position={[0, 0.44, 0]}>
+        <mesh castShadow>
+          <cylinderGeometry args={[0.1, 0.11, 0.18, 24]} />
+          <meshPhysicalMaterial
+            color={burnt ? '#3a3633' : c}
+            emissive={c}
+            emissiveIntensity={lit * 2.4}
+            roughness={0.15}
+            transmission={xray ? 0 : 0.2}
+            transparent
+            opacity={xray ? 0.3 : 0.85}
+            toneMapped={lit < 0.05}
+          />
+        </mesh>
+        <mesh position={[0, 0.09, 0]}>
+          <sphereGeometry args={[0.1, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2]} />
+          <meshPhysicalMaterial
+            color={burnt ? '#3a3633' : c}
+            emissive={c}
+            emissiveIntensity={lit * 2.4}
+            roughness={0.15}
+            transparent
+            opacity={xray ? 0.3 : 0.85}
+            toneMapped={lit < 0.05}
+          />
+        </mesh>
+        {lit > 0.02 ? (
+          <>
+            {/* Soft halo and real light on the table. */}
+            <mesh position={[0, 0.06, 0]}>
+              <sphereGeometry args={[0.18 + 0.12 * lit, 20, 12]} />
+              <meshBasicMaterial
+                color={c}
+                transparent
+                opacity={0.18 * lit}
+                depthWrite={false}
+                blending={THREE.AdditiveBlending}
+                toneMapped={false}
+              />
+            </mesh>
+            {high ? <pointLight color={c} intensity={1.6 * lit} distance={2.2} decay={2} /> : null}
+          </>
+        ) : null}
+      </group>
+    </group>
+  );
+}
+
+/** Push button: a red cap in a black housing; it goes down while pressed. */
+function Button({ e, xray }: PartProps) {
+  const down = useEased(e.closed ? 1 : 0, 18);
+  return (
+    <group>
+      <Lead pts={straight(-HALF, -0.3)} />
+      <Lead pts={straight(0.3, HALF)} />
+      <RoundedBox3D
+        size={[0.66, 0.2, 0.5]}
+        radius={0.05}
+        position={[0, 0.1, 0]}
+        color={PLASTIC}
+        roughness={0.55}
+        shadows
+      />
+      <mesh position={[0, 0.25, 0]} castShadow>
+        <cylinderGeometry args={[0.17, 0.19, 0.1, 28]} />
+        <Shell color="#2a2826" xray={xray} rough={0.45} />
+      </mesh>
+      <mesh position={[0, 0.36 - 0.07 * down, 0]} castShadow>
+        <cylinderGeometry args={[0.13, 0.13, 0.12, 28]} />
+        <meshStandardMaterial color="#c8302a" roughness={0.35} />
+      </mesh>
+      {/* Contact bridge under the cap: touches both contacts when pressed. */}
+      {xray ? (
+        <Rod from={-0.16} to={0.16} r={0.015} y={0.2 - 0.05 * down}>
+          <meshStandardMaterial color={COPPER} metalness={0.9} roughness={0.25} />
+        </Rod>
+      ) : null}
+    </group>
+  );
+}
+
 /** The apparatus of one board element, in its edge frame. */
 export function Part(props: PartProps & { turn: number }) {
   switch (props.e.kind) {
@@ -1111,6 +1226,10 @@ export function Part(props: PartProps & { turn: number }) {
       return <Fuse {...props} />;
     case 'capacitor':
       return <Capacitor />;
+    case 'led':
+      return <Led {...props} />;
+    case 'button':
+      return <Button {...props} />;
   }
 }
 

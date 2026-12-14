@@ -48,18 +48,27 @@ export function LabFullscreenToggle({ className }: { className?: string }) {
   // Leaving the page in the pseudo mode must give the page its scroll back.
   useEffect(() => () => void (document.documentElement.style.overflow = ''), []);
 
+  const enterPseudo = (el: HTMLElement) => {
+    el.setAttribute(PSEUDO, '');
+    document.documentElement.style.overflow = 'hidden';
+    setFull(true);
+  };
+
   const toggle = () => {
     const el = studio();
     if (!el) return;
     if (el.hasAttribute(PSEUDO)) return leavePseudo();
-    if (document.fullscreenElement) return void document.exitFullscreen();
-    if (document.fullscreenEnabled && el.requestFullscreen) {
-      void el.requestFullscreen().catch(() => undefined);
+    if (document.fullscreenElement) {
+      // If the browser refuses to leave, the change event never comes: show the real state.
+      void document.exitFullscreen().catch(() => setFull(document.fullscreenElement === el));
       return;
     }
-    el.setAttribute(PSEUDO, '');
-    document.documentElement.style.overflow = 'hidden';
-    setFull(true);
+    if (document.fullscreenEnabled && el.requestFullscreen) {
+      // A browser may refuse (settings, an embedded frame): then cover the window instead.
+      void el.requestFullscreen().catch(() => enterPseudo(el));
+      return;
+    }
+    enterPseudo(el);
   };
 
   const label = full ? t('exit') : t('enter');
