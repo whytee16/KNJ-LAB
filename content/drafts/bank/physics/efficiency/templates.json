@@ -439,7 +439,17 @@
         "abs": 1
       },
       "decimals": 0,
-      "unit": "%"
+      "unit": "%",
+      "lab": {
+        "code": "slope",
+        "values": {
+          "L": "l",
+          "h": "h",
+          "m": "m",
+          "F": "f"
+        },
+        "ask": "eff"
+      }
     },
     "texts": {
       "ru": {
@@ -537,6 +547,16 @@
           }
         ],
         "incline": "asin(h / l) * 180 / pi"
+      },
+      "lab": {
+        "code": "slope",
+        "values": {
+          "eff": "e",
+          "h": "h",
+          "L": "l",
+          "m": "m"
+        },
+        "ask": "Fup"
       }
     },
     "texts": {
@@ -765,6 +785,19 @@
           }
         ],
         "incline": "asin(h / l) * 180 / pi"
+      },
+      "lab": {
+        "code": "slope",
+        "values": {
+          "L": "l",
+          "h": "h",
+          "m": "m",
+          "F": "f"
+        },
+        "ask": "frictionKin",
+        "options": {
+          "uniform": true
+        }
       }
     },
     "texts": {
@@ -995,6 +1028,16 @@
           }
         ],
         "incline": "asin(h / l) * 180 / pi"
+      },
+      "lab": {
+        "code": "slope",
+        "values": {
+          "L": "l",
+          "h": "h",
+          "m": "m",
+          "mu": "ft * l / (m * 10 * sqrt(l^2 - h^2))"
+        },
+        "ask": "eff"
       }
     },
     "texts": {
@@ -1363,7 +1406,17 @@
       "answer": "m * 10 * h * (100 / e - 1)",
       "tolerance": {},
       "decimals": 0,
-      "unit": "Дж"
+      "unit": "Дж",
+      "lab": {
+        "code": "slope",
+        "values": {
+          "eff": "e",
+          "h": "h",
+          "m": "m",
+          "alpha": "30"
+        },
+        "ask": "Afr"
+      }
     },
     "texts": {
       "ru": {
@@ -1433,6 +1486,15 @@
           }
         ],
         "incline": 30
+      },
+      "lab": {
+        "code": "slope",
+        "values": {
+          "alpha": "30",
+          "m": "m",
+          "mu": "mu"
+        },
+        "ask": "eff"
       }
     },
     "texts": {

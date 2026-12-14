@@ -119,4 +119,10 @@ labs(T, {
  30: lab('newton', 'a', m='m', F='f', mu='mu'),
  37: lab('newton', 'a', options=E, m='m', P='p'),
 })
+# «Проверить в лаборатории» (Ф-07, ADR-0017): наклонная плоскость, g = 10.
+labs(T, {
+ 35: lab('slope', 'a', alpha=30, m='m', mu=0),
+ 47: lab('slope', 'a', alpha=30, mu='mu'),
+ 57: lab('slope', 'a', options={'start': 'bottom'}, alpha=30, m='m', F='f', mu=0),
+})
 write('physics', 'newton-laws', T, topic=topic)

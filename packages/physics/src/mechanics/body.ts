@@ -122,3 +122,89 @@ export function solvePulledBody(s: PulledBodySpec): PulledBodyResult {
   ];
   return { N, drive, fStaticMax, fKinetic, detached, a1, tStop, moves, a, friction, forces };
 }
+
+export interface SlopeBodySpec {
+  m: number;
+  g: number;
+  /** Slope angle to the horizon, degrees (0…90). */
+  alpha: number;
+  /**
+   * Applied force, N, and its angle above the slope line pointing up the slope, degrees: 0 — along
+   * the slope upwards, −α — a horizontal push into the hill, 180 — along the slope downwards.
+   */
+  F: number;
+  phi: number;
+  muS: number;
+  muK: number;
+  /** Initial velocity along the slope, m/s: > 0 — up, < 0 — down. */
+  v0?: number;
+}
+
+export interface SlopeBodyResult {
+  /** N = mg·cosα − F·sinφ (0 when the force lifts the body off the slope). */
+  N: number;
+  /** Drive along the slope (up positive): F·cosφ − mg·sinα. */
+  drive: number;
+  fStaticMax: number;
+  fKinetic: number;
+  detached: boolean;
+  /** Phase 1 (only with v0 ≠ 0): sliding against the velocity, signed acceleration a1, until tStop. */
+  a1: number;
+  tStop: number | null;
+  /** Phase 2 (from rest): moves or stays; signed acceleration (up positive), friction magnitude. */
+  moves: boolean;
+  a: number;
+  friction: number;
+  forces: ForceVec[];
+}
+
+/**
+ * A body on an inclined plane (the «body» solver, ADR-0010), axis along the slope, up positive.
+ * At rest the static friction balances the drive while |drive| ≤ μ_s·N — a body on a slope with
+ * tgα ≤ μ stays. A body pushed up first slows down with a = −(g·sinα + μg·cosα) (friction and
+ * gravity together), stops, and then either stays or slides down with the smaller g(sinα − μcosα).
+ */
+export function solveSlopeBody(s: SlopeBodySpec): SlopeBodyResult {
+  const raw = s.m * s.g * cosD(s.alpha) - s.F * sinD(s.phi);
+  const detached = raw < -1e-9;
+  const N = Math.max(0, raw);
+  const drive = s.F * cosD(s.phi) - s.m * s.g * sinD(s.alpha);
+  const fStaticMax = s.muS * N;
+  const fKinetic = s.muK * N;
+  const v0 = s.v0 ?? 0;
+  let a1 = 0;
+  let tStop: number | null = null;
+  if (v0 !== 0) {
+    a1 = (drive - Math.sign(v0) * fKinetic) / s.m;
+    if (Math.sign(a1) === -Math.sign(v0) && a1 !== 0) tStop = Math.abs(v0 / a1);
+  }
+  const atRest = v0 === 0 || tStop !== null;
+  const moves = !atRest || Math.abs(drive) > fStaticMax + 1e-12;
+  const a = !atRest ? a1 : moves ? (drive - Math.sign(drive) * fKinetic) / s.m : 0;
+  const friction = !atRest || moves ? fKinetic : Math.abs(drive);
+  // Scene coordinates: the slope rises to the right; u — up the slope, n — the outward normal.
+  const u = { x: cosD(s.alpha), y: sinD(s.alpha) };
+  const n = { x: -sinD(s.alpha), y: cosD(s.alpha) };
+  const along = (k: number) => ({ x: k * u.x, y: k * u.y });
+  const dir = !atRest ? -Math.sign(v0) : -Math.sign(drive);
+  const Fu = s.F * cosD(s.phi);
+  const Fn = s.F * sinD(s.phi);
+  const forces: ForceVec[] = [
+    { body: 'block', kind: 'gravity', x: 0, y: -s.m * s.g },
+    ...(N > 1e-12 ? [{ body: 'block', kind: 'normal' as const, x: N * n.x, y: N * n.y }] : []),
+    ...(s.F
+      ? [
+          {
+            body: 'block',
+            kind: 'applied' as const,
+            x: Fu * u.x + Fn * n.x,
+            y: Fu * u.y + Fn * n.y,
+          },
+        ]
+      : []),
+    ...(friction > 1e-12 && dir !== 0
+      ? [{ body: 'block', kind: 'friction' as const, ...along(dir * friction) }]
+      : []),
+  ];
+  return { N, drive, fStaticMax, fKinetic, detached, a1, tStop, moves, a, friction, forces };
+}

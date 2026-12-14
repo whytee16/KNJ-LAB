@@ -11,9 +11,12 @@ export { solveEquilibrium, type EquilibriumResult, type EquilibriumSpec } from '
 export {
   solveSupportedBody,
   solvePulledBody,
+  solveSlopeBody,
   elevatorAt,
   type PulledBodyResult,
   type PulledBodySpec,
+  type SlopeBodyResult,
+  type SlopeBodySpec,
   type SupportedBodyResult,
   type SupportedBodySpec,
 } from './body.ts';

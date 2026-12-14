@@ -119,4 +119,10 @@ labs(T, {
  46: lab('pulleys', 'a', options=INC, m1='m1', m2='m2', mu='mu', angle=30),
 })
 
+# «Проверить в лаборатории» (Ф-07, ADR-0017): наклонная плоскость, g = 10.
+labs(T, {
+ 0: lab('slope', 'a', alpha=30, mu=0),
+ 1: lab('slope', 'mgSin', alpha=30, m='m', mu=0),
+ 2: lab('slope', 'N', alpha=30, m='m', mu=0),
+})
 write('physics', 'connected-incline-10', T, topic=topic)

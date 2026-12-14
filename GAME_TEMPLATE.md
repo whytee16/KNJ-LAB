@@ -107,6 +107,8 @@ export const ohmLab: LabModel<{ U: number; R: number }, { I: number; P: number }
 
 **Законы Ньютона и трение (Ф-06, `code = newton`).** Модель — `packages/physics/src/kit/newton.ts` на решателе `solvePulledBody` (`mechanics/body.ts`): брусок с динамометром под углом β, лифт с весами, два динамометра. Вид — `apps/web/src/features/labs/kit/newton-lab.tsx`. Связь с задачами — `lab('newton', '<ask>', options={...}, m=…, m2=…, F=…, beta=…, F2=…, mu=…, muK=…, v0=…, T=…, g=…, a=…, P=…, ff=…, N=…)`; опции `scene` (`table`, `elevator`, `pair`), `uniform` (брусок движется равномерно), `sliding`. Неизвестные μ, F, m модель находит из равномерного движения, силы трения или ускорения; в лифте a — из веса P. Спрашивать можно `a`, `friction`, `frictionMax`, `frictionKin`, `N`, `Fmin`, `F`, `resultant`, `mu`, `m`, `v`, `s`, `tStop`, `sStop`, `decel`, `P`, `tension`, `overload`, `F1`. g по умолчанию 10, как в банке.
 
+**Наклонная плоскость (Ф-07, `code = slope`).** Модель — `packages/physics/src/kit/slope.ts` на решателе `solveSlopeBody` (`mechanics/body.ts`). Вид — `apps/web/src/features/labs/kit/slope-lab.tsx`. Связь с задачами — `lab('slope', '<ask>', options={...}, alpha=…, L=…, h=…, m=…, p=…, F=…, mu=…, muK=…, v0=…, T=…, g=…, a=…, eff=…, ff=…)`; опции `force` (`along`, `horizontal`), `start` (`top`, `bottom`), `dir` (`up`, `down`), `uniform`. Угол модель находит из h и L, μ — из КПД, силы трения, ускорения или равномерного подъёма. Спрашивать можно `a`, `aBack`, `mgSin`, `N`, `friction`, `frictionKin`, `frictionMax`, `Fup`, `Fhold`, `alphaSlip`, `eff`, `Afr`, `Q`, `h`, `tEnd`, `vEnd`, `tStop`, `sStop`, `vAt`, `xAt`, `mu`. g по умолчанию 10.
+
 ## 5. Чек-лист приёмки лаборатории
 
 - [ ] Использует только компоненты `packages/ui/game` и токены

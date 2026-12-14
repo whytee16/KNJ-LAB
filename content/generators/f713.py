@@ -101,4 +101,9 @@ labs(T, {
  50: lab('pulleys', 'Feq', options={'scheme': 'polyspast'}, m1='m', n='k'),
 })
 
+# «Проверить в лаборатории» (Ф-07, ADR-0017): наклонная плоскость, g = 10.
+labs(T, {
+ 21: lab('slope', 'Fup', L='l', h='h', p='p', mu=0),
+ 40: lab('slope', 'h', options={'uniform': True}, L='l', p='p', F='f', mu=0),
+})
 write('physics', 'simple-machines', T, topic=topic)

@@ -673,6 +673,16 @@
           }
         ],
         "incline": "asin(h / l) * 180 / pi"
+      },
+      "lab": {
+        "code": "slope",
+        "values": {
+          "L": "l",
+          "h": "h",
+          "p": "p",
+          "mu": "0"
+        },
+        "ask": "Fup"
       }
     },
     "texts": {
@@ -1261,6 +1271,19 @@
           }
         ],
         "incline": "asin(f / p) * 180 / pi"
+      },
+      "lab": {
+        "code": "slope",
+        "values": {
+          "L": "l",
+          "p": "p",
+          "F": "f",
+          "mu": "0"
+        },
+        "ask": "h",
+        "options": {
+          "uniform": true
+        }
       }
     },
     "texts": {
