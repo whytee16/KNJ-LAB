@@ -61,6 +61,14 @@ test('the ready circuit: inspector, exploded lamp, switch and the explanation', 
   await expect(page.getByTestId('board-explain')).toContainText('нет источника тока');
 });
 
+test('the guided Ohm lab links to the free interactive circuit studio', async ({ browser }) => {
+  const page = await newPage(browser);
+  await page.goto('/ru/labs/circuit');
+  const link = page.getByTestId('circuit-studio-link').getByRole('link');
+  await expect(link).toHaveAttribute('href', '/ru/labs/board');
+  await expect(link).toContainText('Открыть свободную лабораторию');
+});
+
 test('the theme is one setting: chosen once, kept after a reload', async ({ browser }) => {
   const page = await newPage(browser);
   await page.goto('/ru/labs/board');
