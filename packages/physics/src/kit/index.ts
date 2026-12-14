@@ -7,6 +7,7 @@ import { stove } from './stove.ts';
 import { swing } from './pendulum.ts';
 import { pulleys } from './pulleys.ts';
 import { throwLab } from './throw.ts';
+import { newton } from './newton.ts';
 
 export * from './accel.ts';
 export * from './average-speed.ts';
@@ -16,6 +17,7 @@ export * from './stove.ts';
 export * from './pendulum.ts';
 export * from './pulleys.ts';
 export * from './throw.ts';
+export * from './newton.ts';
 
 /** Physics labs of the specification (ADR-0017), by `labs.code`. */
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -28,4 +30,5 @@ export const PHYSICS_KIT_LABS: Record<string, KitLab<any>> = {
   [stove.code]: stove,
   [accel.code]: accel,
   [throwLab.code]: throwLab,
+  [newton.code]: newton,
 };

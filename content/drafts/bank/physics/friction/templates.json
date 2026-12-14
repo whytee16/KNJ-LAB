@@ -36,6 +36,14 @@
             "label": "F тр = ?"
           }
         ]
+      },
+      "lab": {
+        "code": "newton",
+        "values": {
+          "m": "n / 10",
+          "mu": "mu"
+        },
+        "ask": "frictionKin"
       }
     },
     "texts": {
@@ -88,6 +96,14 @@
             "label": "F тр = ?"
           }
         ]
+      },
+      "lab": {
+        "code": "newton",
+        "values": {
+          "m": "m",
+          "mu": "mu"
+        },
+        "ask": "frictionKin"
       }
     },
     "texts": {
@@ -124,7 +140,16 @@
       ],
       "answer": "ff / n",
       "tolerance": {},
-      "decimals": 2
+      "decimals": 2,
+      "lab": {
+        "code": "newton",
+        "values": {
+          "ff": "ff",
+          "N": "n",
+          "m": "n / 10"
+        },
+        "ask": "mu"
+      }
     },
     "texts": {
       "ru": {
@@ -181,7 +206,18 @@
       },
       "answer": "ft",
       "tolerance": {},
-      "unit": "Н"
+      "unit": "Н",
+      "lab": {
+        "code": "newton",
+        "values": {
+          "F": "ft",
+          "m": "w / 10"
+        },
+        "ask": "friction",
+        "options": {
+          "uniform": true
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -490,6 +526,18 @@
             "label": "mg"
           }
         ]
+      },
+      "lab": {
+        "code": "newton",
+        "values": {
+          "m": "m",
+          "mu": "mu",
+          "g": "9.8"
+        },
+        "ask": "F",
+        "options": {
+          "uniform": true
+        }
       }
     },
     "texts": {
@@ -557,7 +605,19 @@
       },
       "answer": "ft / (9.8 * m)",
       "tolerance": {},
-      "decimals": 2
+      "decimals": 2,
+      "lab": {
+        "code": "newton",
+        "values": {
+          "m": "m",
+          "F": "ft",
+          "g": "9.8"
+        },
+        "ask": "mu",
+        "options": {
+          "uniform": true
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -614,6 +674,14 @@
             "label": "mg"
           }
         ]
+      },
+      "lab": {
+        "code": "newton",
+        "values": {
+          "m": "m",
+          "mu": "mu"
+        },
+        "ask": "Fmin"
       }
     },
     "texts": {
@@ -681,6 +749,15 @@
             "label": "mg"
           }
         ]
+      },
+      "lab": {
+        "code": "newton",
+        "values": {
+          "m": "m",
+          "mu": "mu",
+          "F": "f"
+        },
+        "ask": "friction"
       }
     },
     "texts": {
@@ -758,7 +835,20 @@
       "answer": "mu * (m + m2) * 9.8",
       "tolerance": {},
       "decimals": 1,
-      "unit": "Н"
+      "unit": "Н",
+      "lab": {
+        "code": "newton",
+        "values": {
+          "m": "m",
+          "m2": "m2",
+          "mu": "mu",
+          "g": "9.8"
+        },
+        "ask": "F",
+        "options": {
+          "uniform": true
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -845,6 +935,17 @@
             "label": "mg"
           }
         ]
+      },
+      "lab": {
+        "code": "newton",
+        "values": {
+          "m": "m",
+          "F": "f"
+        },
+        "ask": "mu",
+        "options": {
+          "uniform": true
+        }
       }
     },
     "texts": {
@@ -951,7 +1052,18 @@
       ],
       "answer": "f / (m / 1000 * 10)",
       "tolerance": {},
-      "decimals": 2
+      "decimals": 2,
+      "lab": {
+        "code": "newton",
+        "values": {
+          "m": "m / 1000",
+          "F": "f"
+        },
+        "ask": "mu",
+        "options": {
+          "uniform": true
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -1061,6 +1173,15 @@
             "label": "mg"
           }
         ]
+      },
+      "lab": {
+        "code": "newton",
+        "values": {
+          "m": "m",
+          "mu": "mu",
+          "F": "f"
+        },
+        "ask": "friction"
       }
     },
     "texts": {
@@ -1128,7 +1249,18 @@
       },
       "answer": "ft / (10 * m)",
       "tolerance": {},
-      "decimals": 2
+      "decimals": 2,
+      "lab": {
+        "code": "newton",
+        "values": {
+          "m": "m",
+          "F": "ft"
+        },
+        "ask": "mu",
+        "options": {
+          "uniform": true
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -1341,7 +1473,15 @@
       "answer": "mu * m * 10",
       "tolerance": {},
       "decimals": 1,
-      "unit": "Н"
+      "unit": "Н",
+      "lab": {
+        "code": "newton",
+        "values": {
+          "m": "m",
+          "mu": "mu"
+        },
+        "ask": "frictionKin"
+      }
     },
     "texts": {
       "ru": {
@@ -1394,7 +1534,19 @@
       "answer": "mu * m * 9.8",
       "tolerance": {},
       "decimals": 1,
-      "unit": "Н"
+      "unit": "Н",
+      "lab": {
+        "code": "newton",
+        "values": {
+          "m": "m",
+          "mu": "mu",
+          "g": "9.8"
+        },
+        "ask": "F",
+        "options": {
+          "uniform": true
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -1462,7 +1614,18 @@
       ],
       "answer": "(f1 + f2) / (10 * m)",
       "tolerance": {},
-      "decimals": 2
+      "decimals": 2,
+      "lab": {
+        "code": "newton",
+        "values": {
+          "m": "m",
+          "F": "f1 + f2"
+        },
+        "ask": "mu",
+        "options": {
+          "uniform": true
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -1553,7 +1716,17 @@
       ],
       "answer": "min(abs(f1 - f2), mu * m * 10)",
       "tolerance": {},
-      "unit": "Н"
+      "unit": "Н",
+      "lab": {
+        "code": "newton",
+        "values": {
+          "m": "m",
+          "mu": "mu",
+          "F": "f1",
+          "F2": "f2"
+        },
+        "ask": "friction"
+      }
     },
     "texts": {
       "ru": {
@@ -1765,7 +1938,18 @@
       "answer": "f / (mu * 10)",
       "tolerance": {},
       "decimals": 1,
-      "unit": "кг"
+      "unit": "кг",
+      "lab": {
+        "code": "newton",
+        "values": {
+          "F": "f",
+          "mu": "mu"
+        },
+        "ask": "m",
+        "options": {
+          "uniform": true
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -1825,7 +2009,16 @@
       "answer": "max(0, f - mu * m * 10)",
       "tolerance": {},
       "decimals": 1,
-      "unit": "Н"
+      "unit": "Н",
+      "lab": {
+        "code": "newton",
+        "values": {
+          "m": "m",
+          "mu": "mu",
+          "F": "f"
+        },
+        "ask": "resultant"
+      }
     },
     "texts": {
       "ru": {

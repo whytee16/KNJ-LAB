@@ -106,4 +106,17 @@ labs(T, {
  46: lab('pulleys', 'a', options={'scheme': 'table'}, m1='m1', m2='m2', mu='mu'),
 })
 
+# «Проверить в лаборатории» (Ф-06): второй закон на столе и вес в лифте, g = 10.
+E = {'scene': 'elevator'}
+labs(T, {
+ 0: lab('newton', 'a', m='m', F='f', mu=0),
+ 1: lab('newton', 'F', m='m', a='a', mu=0),
+ 16: lab('newton', 'a', m='m', F='f', mu='ft / (m * 10)'),
+ 17: lab('newton', 'tension', options=E, m='m', a='a'),
+ 18: lab('newton', 'tension', options=E, m='m', a='-a'),
+ 20: lab('newton', 'P', options=E, m='m', a='a'),
+ 21: lab('newton', 'P', options=E, m='m', a='-a'),
+ 30: lab('newton', 'a', m='m', F='f', mu='mu'),
+ 37: lab('newton', 'a', options=E, m='m', P='p'),
+})
 write('physics', 'newton-laws', T, topic=topic)

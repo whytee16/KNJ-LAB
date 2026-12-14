@@ -16,6 +16,7 @@ const VIEWS: Record<string, ComponentType<KitViewProps<any>>> = {
   accel: dynamic(() => import('./accel-lab')),
   stove: dynamic(() => import('./stove-lab')),
   throw: dynamic(() => import('./throw-lab')),
+  newton: dynamic(() => import('./newton-lab')),
 };
 
 export const hasKitView = (code: string) => Object.hasOwn(VIEWS, code);

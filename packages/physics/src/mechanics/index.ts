@@ -10,7 +10,10 @@ export {
 export { solveEquilibrium, type EquilibriumResult, type EquilibriumSpec } from './equilibrium.ts';
 export {
   solveSupportedBody,
+  solvePulledBody,
   elevatorAt,
+  type PulledBodyResult,
+  type PulledBodySpec,
   type SupportedBodyResult,
   type SupportedBodySpec,
 } from './body.ts';

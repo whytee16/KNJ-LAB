@@ -38,6 +38,15 @@
             "label": "F = {{f}} Н"
           }
         ]
+      },
+      "lab": {
+        "code": "newton",
+        "values": {
+          "m": "m",
+          "F": "f",
+          "mu": "0"
+        },
+        "ask": "a"
       }
     },
     "texts": {
@@ -68,7 +77,16 @@
       "constraints": [],
       "answer": "m * a",
       "tolerance": {},
-      "unit": "Н"
+      "unit": "Н",
+      "lab": {
+        "code": "newton",
+        "values": {
+          "m": "m",
+          "a": "a",
+          "mu": "0"
+        },
+        "ask": "F"
+      }
     },
     "texts": {
       "ru": {
@@ -471,7 +489,16 @@
       "answer": "(f - ft) / m",
       "tolerance": {},
       "decimals": 1,
-      "unit": "м/с²"
+      "unit": "м/с²",
+      "lab": {
+        "code": "newton",
+        "values": {
+          "m": "m",
+          "F": "f",
+          "mu": "ft / (m * 10)"
+        },
+        "ask": "a"
+      }
     },
     "texts": {
       "ru": {
@@ -518,6 +545,17 @@
             "label": "mg"
           }
         ]
+      },
+      "lab": {
+        "code": "newton",
+        "values": {
+          "m": "m",
+          "a": "a"
+        },
+        "ask": "tension",
+        "options": {
+          "scene": "elevator"
+        }
       }
     },
     "texts": {
@@ -565,6 +603,17 @@
             "label": "mg"
           }
         ]
+      },
+      "lab": {
+        "code": "newton",
+        "values": {
+          "m": "m",
+          "a": "-a"
+        },
+        "ask": "tension",
+        "options": {
+          "scene": "elevator"
+        }
       }
     },
     "texts": {
@@ -630,6 +679,17 @@
             "label": "mg"
           }
         ]
+      },
+      "lab": {
+        "code": "newton",
+        "values": {
+          "m": "m",
+          "a": "a"
+        },
+        "ask": "P",
+        "options": {
+          "scene": "elevator"
+        }
       }
     },
     "texts": {
@@ -677,6 +737,17 @@
             "label": "mg"
           }
         ]
+      },
+      "lab": {
+        "code": "newton",
+        "values": {
+          "m": "m",
+          "a": "-a"
+        },
+        "ask": "P",
+        "options": {
+          "scene": "elevator"
+        }
       }
     },
     "texts": {
@@ -939,6 +1010,15 @@
             "label": "mg"
           }
         ]
+      },
+      "lab": {
+        "code": "newton",
+        "values": {
+          "m": "m",
+          "F": "f",
+          "mu": "mu"
+        },
+        "ask": "a"
       }
     },
     "texts": {
@@ -1179,7 +1259,18 @@
       ],
       "answer": "p / m - 10",
       "tolerance": {},
-      "unit": "м/с²"
+      "unit": "м/с²",
+      "lab": {
+        "code": "newton",
+        "values": {
+          "m": "m",
+          "P": "p"
+        },
+        "ask": "a",
+        "options": {
+          "scene": "elevator"
+        }
+      }
     },
     "texts": {
       "ru": {
