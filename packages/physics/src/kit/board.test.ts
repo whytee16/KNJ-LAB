@@ -167,6 +167,39 @@ describe('board (Ф-30)', () => {
     near(sol.values.I, 0);
   });
 
+  it('a jumper joins any two terminals and closes the circuit', () => {
+    // Battery at the left column (0,0)–(0,1), a 6 Ω resistor far away at (4,2)–(5,2).
+    const els: BoardElement[] = [
+      { id: 'b', kind: 'battery', x: 0, y: 0, dir: 'v', rev: false, emf: 12, r: 0 },
+      { id: 'R', kind: 'resistor', x: 4, y: 2, dir: 'h', rev: false, R: 6 },
+      { id: 'j1', kind: 'wire', x: 0, y: 0, dir: 'h', rev: false, x2: 4, y2: 2 },
+    ];
+    const open: BoardState = { elements: els, on: true, burnt: [] };
+    expect(keys(open)).toContain('openCircuit');
+    const jumper2: BoardElement = {
+      id: 'j2',
+      kind: 'wire',
+      x: 5,
+      y: 2,
+      dir: 'h',
+      rev: false,
+      x2: 0,
+      y2: 1,
+    };
+    const closed: BoardState = { ...open, elements: [...els, jumper2] };
+    expect(keys(closed)).toEqual([]);
+    const v = board.solve(closed).values;
+    near(v.I, 2);
+    near(v.U1, 12);
+    // A jumper may lie over an edge that already holds an element: no «two in one place».
+    const over: BoardElement = { ...jumper2, id: 'j3', x: 4, y: 2, x2: 5, y2: 2 };
+    const shorted = board.solve({ ...closed, elements: [...closed.elements, over] });
+    expect(shorted.issues.map((i) => i.key)).toContain('infiniteCurrent');
+    // Both ends in one terminal: the jumper joins nothing.
+    const loopback: BoardElement = { ...jumper2, id: 'j4', x: 3, y: 3, x2: 3, y2: 3 };
+    near(board.solve({ ...closed, elements: [...closed.elements, loopback] }).values.I, 2);
+  });
+
   it('off: nothing flows and nothing is checked; too many elements', () => {
     const s = { ...loop({ emf: 12, r: 0 }, [{ kind: 'wire' }]), on: false };
     expect(board.solve(s).issues).toHaveLength(0);
