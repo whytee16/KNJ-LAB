@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { concealer, concealIssue } from './index.ts';
 import { z } from 'zod';
 import {
   bestRange,
@@ -155,5 +156,39 @@ describe('kit lab contract', () => {
 describe('csv', () => {
   it('uses semicolons and decimal commas', () => {
     expect(toCsv(['t, с', 'x; м'], [[0.5, 1.25]])).toBe('t, с;"x; м"\n0,5;1,25\n');
+  });
+});
+
+describe('task mode: what the lab must not show', () => {
+  const lab = {
+    asks: {
+      rise: { unit: 'm', symbol: 'h', digits: 2 },
+      H: { unit: 'm', symbol: 'H', digits: 2 },
+      L: { unit: 'cm', symbol: 'L', digits: 2 },
+      t: { unit: 's', symbol: 't', digits: 2 },
+      v: { unit: 'm/s', symbol: 'v', digits: 2 },
+      k: { unit: '1', symbol: 'k', digits: 2 },
+      n: { unit: '1', symbol: 'n', digits: 2 },
+    },
+  } as const;
+  const values = { rise: 20, H: 20, L: 35, t: 2, v: -20, k: 3, n: 4 };
+
+  it('hides the ask, its dimension and any value equal to the answer', () => {
+    const hid = concealer(lab, values, 'rise');
+    expect(['rise', 'H', 'L'].every(hid)).toBe(true);
+    // Another dimension but the same magnitude (−20 m/s): still hidden.
+    expect(hid('v')).toBe(true);
+    expect(hid('t')).toBe(false);
+    // Dimensionless asks do not hide every other number.
+    const byK = concealer(lab, values, 'k');
+    expect(byK('k')).toBe(true);
+    expect(byK('n')).toBe(false);
+    expect(concealer(lab, values, null)('rise')).toBe(false);
+  });
+
+  it('masks numbers equal to the answer in issue texts', () => {
+    const i = issue('accident', 'crash', { v: 20.0004, t: 3 });
+    expect(concealIssue(i, 20).vars).toEqual({ v: '?', t: 3 });
+    expect(concealIssue(i, undefined)).toBe(i);
   });
 });

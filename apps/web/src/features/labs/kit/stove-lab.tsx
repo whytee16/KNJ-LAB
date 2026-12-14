@@ -34,13 +34,14 @@ export default function StoveLab(props: KitViewProps<StoveState>) {
     <KitFrame
       lab={stove}
       {...props}
-      render={({ state, setState, solution, hidden }) => (
+      render={({ state, setState, solution, hidden, conceal }) => (
         <Scene
           state={state}
           setState={setState}
           values={solution.values}
           solved={solution.values.tEnd !== undefined}
           hidden={hidden}
+          conceal={conceal}
           t={t}
           k={k}
         />
@@ -55,6 +56,7 @@ function Scene({
   values,
   solved,
   hidden,
+  conceal,
   t,
   k,
 }: {
@@ -63,6 +65,7 @@ function Scene({
   values: Record<string, number>;
   solved: boolean;
   hidden: string | null;
+  conceal: (name: string) => boolean;
   t: T;
   k: K;
 }) {
@@ -83,12 +86,12 @@ function Scene({
   const now = stoveAt(st, Math.min(Pin * tau, total), list);
 
   // In task mode the instruments that would read the asked value off directly are masked.
-  const hideTemp = hidden === 'tEnd';
-  const hideTime = hidden === 'tau';
+  const hideTemp = conceal('tEnd');
+  const hideTime = conceal('tau');
   const hideHeat = hidden === 'Q' || hidden === 'Qneed' || hidden === 'mFuel' || hidden === 'eta';
   const hideMass = hidden === 'melted' || hidden === 'boiled' || hidden === 'waterLeft';
   const show = (name: string, unit: string, digits = 3) =>
-    hidden === name
+    conceal(name)
       ? '?'
       : values[name] === undefined
         ? '—'
@@ -378,12 +381,12 @@ function Scene({
           ) : null}
           {values.tau !== undefined || hidden === 'tau' ? (
             <Readout label={t('value.tau')} testId="readout-tau">
-              {hidden === 'tau' ? '?' : `${fmtNum(values.tau! / 60, 3)} ${u('min')}`}
+              {conceal('tau') ? '?' : `${fmtNum(values.tau! / 60, 3)} ${u('min')}`}
             </Readout>
           ) : null}
           {values.mFuel !== undefined || hidden === 'mFuel' ? (
             <Readout label={t('value.mFuel')} testId="readout-mFuel">
-              {hidden === 'mFuel' ? '?' : `${fmtNum(values.mFuel! * 1000, 3)} ${u('g')}`}
+              {conceal('mFuel') ? '?' : `${fmtNum(values.mFuel! * 1000, 3)} ${u('g')}`}
             </Readout>
           ) : null}
           {values.eta !== undefined || hidden === 'eta' ? (

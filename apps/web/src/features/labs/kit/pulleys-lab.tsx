@@ -52,12 +52,13 @@ export default function PulleysLab(props: KitViewProps<PulleysState>) {
     <KitFrame
       lab={pulleys}
       {...props}
-      render={({ state, setState, solution, hidden, mode }) => (
+      render={({ state, setState, solution, hidden, conceal, mode }) => (
         <Scene
           state={state}
           setState={setState}
           values={solution.values}
           hidden={hidden}
+          conceal={conceal}
           free={mode === 'free'}
           t={t}
           k={k}
@@ -71,7 +72,7 @@ function Scene({
   state,
   setState,
   values,
-  hidden,
+  conceal,
   free,
   t,
   k,
@@ -80,6 +81,7 @@ function Scene({
   setState: (s: PulleysState) => void;
   values: Record<string, number>;
   hidden: string | null;
+  conceal: (name: string) => boolean;
   free: boolean;
   t: T;
   k: K;
@@ -95,7 +97,7 @@ function Scene({
   const autoRange = bestRange(DYNAMOMETER, run.start?.T.r1 ?? 0);
   const rng = range ?? autoRange;
   // In task mode the asked tension is not read off the dynamometer either.
-  const tensionHidden = hidden === 'T';
+  const tensionHidden = conceal('T');
   const dyn = readInstrument(DYNAMOMETER, tensionHidden ? 0 : T1, rng);
   const set = (p: Partial<PulleysState>) => {
     setRange(null);
@@ -103,7 +105,7 @@ function Scene({
   };
   const hand = HAND_SCHEMES.includes(state.scheme);
   const readout = (key: string, unit: string) =>
-    hidden === key ? '?' : values[key] === undefined ? '—' : `${fmtNum(values[key]!, 2)} ${unit}`;
+    conceal(key) ? '?' : values[key] === undefined ? '—' : `${fmtNum(values[key]!, 2)} ${unit}`;
   const u = (x: string) => k(`units.${x}` as 'units.m');
   const loads = run.sys.bodies.filter((b) => b.kind === 'load' || b.kind === 'block');
   const pts = (id: string) =>
@@ -150,7 +152,7 @@ function Scene({
             {fmtNum(tau, 2)} {u('s')}
           </Readout>
           <Readout label={t('accelerometer')} testId="pulley-accel">
-            {hidden === 'a'
+            {conceal('a')
               ? '?'
               : `${fmtNum(Math.abs(pulleyStateAt(run, loads[0]?.id ?? '', tau).a), 2)} ${u('mps2')}`}
           </Readout>
@@ -328,7 +330,7 @@ function Scene({
                 {readout('Feq', u('N'))}
               </Readout>
               <Readout label={t('value.gain')} testId="readout-gain">
-                {hidden === 'gain' ? '?' : `${fmtNum(values.gain!, 2)}`}
+                {conceal('gain') ? '?' : `${fmtNum(values.gain!, 2)}`}
               </Readout>
             </>
           ) : null}

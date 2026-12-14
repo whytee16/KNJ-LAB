@@ -80,6 +80,8 @@ test('a braking task opens with its car, the distance is hidden until it is righ
   await expect(page.getByTestId('accel-a-0')).toHaveValue('-5');
   await expect(page.getByTestId('readout-brakeDist')).toContainText('?');
   await expect(page.getByTestId('accel-tape')).toContainText('?');
+  // The path equals the braking distance here (the car stops): it is hidden too (`concealer`).
+  await expect(page.getByTestId('readout-path')).toContainText('?');
   // The note «остановилось через 4 с, пройдя 40 м» would give the answer away.
   await expect(page.getByTestId('kit-lab')).not.toContainText('пройдя');
 

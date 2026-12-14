@@ -43,13 +43,14 @@ export default function ThrowLab(props: KitViewProps<ThrowState>) {
     <KitFrame
       lab={throwLab}
       {...props}
-      render={({ state, setState, solution, hidden }) => (
+      render={({ state, setState, solution, hidden, conceal }) => (
         <Scene
           state={state}
           setState={setState}
           values={solution.values}
           blocked={solution.issues.some((i) => i.kind === 'impossible')}
           hidden={hidden}
+          conceal={conceal}
           t={t}
           k={k}
         />
@@ -313,6 +314,7 @@ function Scene({
   values,
   blocked,
   hidden,
+  conceal,
   t,
   k,
 }: {
@@ -321,6 +323,7 @@ function Scene({
   values: Record<string, number>;
   blocked: boolean;
   hidden: string | null;
+  conceal: (name: string) => boolean;
   t: T;
   k: K;
 }) {
@@ -345,17 +348,9 @@ function Scene({
   const hideY = is(Y_ASKS);
   const hideV = is(SPEED_ASKS);
   const hideAngle = is(ANGLE_ASKS);
-  // In task mode a result is hidden if it is the asked value, belongs to the same family (all
-  // times, all heights, …) or simply equals it: at h = 0 the rise is the greatest height.
-  const GROUPS = [TIME_ASKS, X_ASKS, Y_ASKS, SPEED_ASKS, ['aimLow', 'aimHigh', ...ANGLE_ASKS]];
-  const hid = (name: string) => {
-    if (hidden === null) return false;
-    if (name === hidden) return true;
-    if (GROUPS.some((g) => g.includes(name) && g.includes(hidden))) return true;
-    const a = values[name];
-    const b = values[hidden];
-    return a !== undefined && b !== undefined && Math.abs(a - b) <= 1e-6 * Math.max(1, Math.abs(b));
-  };
+  // In task mode a result is hidden if it is the asked value, has its dimension (all times, all
+  // lengths, …) or simply equals it: at h = 0 the rise is the greatest height (`concealer`).
+  const hid = conceal;
   const any = (names: string[]) => names.some(hid);
   const show = (name: string, unit: string, digits = 3) =>
     hid(name) ? '?' : values[name] === undefined ? '—' : `${fmtNum(values[name]!, digits)} ${unit}`;

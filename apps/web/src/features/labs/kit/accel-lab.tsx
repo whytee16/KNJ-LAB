@@ -50,13 +50,14 @@ export default function AccelLab(props: KitViewProps<AccelState>) {
     <KitFrame
       lab={accel}
       {...props}
-      render={({ state, setState, solution, hidden }) => (
+      render={({ state, setState, solution, hidden, conceal }) => (
         <Scene
           state={state}
           setState={setState}
           values={solution.values}
           blocked={solution.issues.some((i) => i.kind === 'impossible')}
           hidden={hidden}
+          conceal={conceal}
           t={t}
           k={k}
         />
@@ -233,6 +234,7 @@ function Scene({
   values,
   blocked,
   hidden,
+  conceal,
   t,
   k,
 }: {
@@ -241,6 +243,7 @@ function Scene({
   values: Record<string, number>;
   blocked: boolean;
   hidden: string | null;
+  conceal: (name: string) => boolean;
   t: T;
   k: K;
 }) {
@@ -266,7 +269,7 @@ function Scene({
   const hideLength = hidden !== null && LENGTH_ASKS.includes(hidden);
   const hideA = hidden === 'a' || hidden === 'aMod';
   const show = (name: string, unit: string, conv = 1, digits = 3) =>
-    hidden === name
+    conceal(name)
       ? '?'
       : values[name] === undefined
         ? '—'
@@ -585,7 +588,7 @@ function Scene({
                 label={t('value.gate', { k: i + 1 })}
                 testId={`readout-gate${i + 1}`}
               >
-                {hidden === `tGate${i + 1}` || hidden === `vGate${i + 1}`
+                {conceal(`tGate${i + 1}`) || conceal(`vGate${i + 1}`)
                   ? '?'
                   : `${show(`tGate${i + 1}`, u('s'))} · ${show(`vGate${i + 1}`, uv, V)}`}
               </Readout>
@@ -593,7 +596,7 @@ function Scene({
           )}
           {values.meetTime !== undefined || hidden === 'meetTime' || hidden === 'meetX' ? (
             <Readout label={t('value.meet')} testId="readout-meet">
-              {hidden === 'meetTime' || hidden === 'meetX' || hidden === 'vMeet2'
+              {conceal('meetTime') || conceal('meetX') || conceal('vMeet2')
                 ? '?'
                 : `${show('meetTime', u('s'))} · ${show('meetX', u('m'))}`}
             </Readout>

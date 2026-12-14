@@ -1,4 +1,5 @@
 export { isBlocked, issue, type Issue, type IssueKind } from './issues.ts';
+export { concealer, concealIssue } from './conceal.ts';
 export {
   parseState,
   overLimits,
@@ -8,7 +9,14 @@ export {
   type KitSolution,
   type Preset,
 } from './kit-lab.ts';
-export { looksLikeUnitSlip, convertUnit, isKitUnit, SI_FACTOR, type KitUnit } from './units.ts';
+export {
+  looksLikeUnitSlip,
+  convertUnit,
+  dimensionOf,
+  isKitUnit,
+  SI_FACTOR,
+  type KitUnit,
+} from './units.ts';
 export {
   checkAnswer,
   parseAnswer,

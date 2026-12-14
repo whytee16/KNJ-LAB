@@ -117,13 +117,14 @@ export default function BoardLab(props: KitViewProps<BoardState>) {
     <KitFrame
       lab={board}
       {...props}
-      render={({ state, setState, solution, hidden }) => (
+      render={({ state, setState, solution, hidden, conceal }) => (
         <Studio
           state={state}
           setState={setState}
           values={solution.values}
           issues={solution.issues}
           hidden={hidden}
+          conceal={conceal}
           t={t}
           k={k}
         />
@@ -209,6 +210,7 @@ function Studio({
   values,
   issues,
   hidden,
+  conceal,
   t,
   k,
 }: {
@@ -217,6 +219,7 @@ function Studio({
   values: Record<string, number>;
   issues: Issue[];
   hidden: string | null;
+  conceal: (name: string) => boolean;
   t: BoardT;
   k: K;
 }) {
@@ -262,13 +265,14 @@ function Studio({
   }, [spin, three]);
 
   // In task mode the readings that give the asked value directly are masked.
-  const hideI = hidden !== null && (hidden === 'I' || hidden === 'A' || /^I\d$/.test(hidden));
+  const hideI =
+    hidden !== null && (hidden === 'I' || hidden === 'A' || /^I\d$/.test(hidden) || conceal('I'));
   const hideU =
     hidden !== null &&
-    (hidden === 'U' || hidden === 'V' || hidden === 'eta' || /^U\d$/.test(hidden));
-  const hideP = hidden !== null && (hidden === 'P' || /^P\d$/.test(hidden));
+    (hidden === 'U' || hidden === 'V' || hidden === 'eta' || /^U\d$/.test(hidden) || conceal('U'));
+  const hideP = hidden !== null && (hidden === 'P' || /^P\d$/.test(hidden) || conceal('P'));
   const show = (name: string, unit: string, digits = 3) =>
-    hidden === name
+    conceal(name)
       ? '?'
       : values[name] === undefined
         ? '—'
@@ -939,7 +943,7 @@ function Studio({
               </Readout>
               <Readout label={t('value.R')} testId="readout-R">
                 {/* An open circuit: the model's U / I is astronomically large. */}
-                {(values.R ?? 0) > 1e9 && hidden !== 'R' ? '∞' : show('R', u('Ohm'))}
+                {(values.R ?? 0) > 1e9 && !conceal('R') ? '∞' : show('R', u('Ohm'))}
               </Readout>
               <Readout label={t('value.Pext')} testId="readout-P">
                 {hideP ? '?' : show('P', u('W'))}

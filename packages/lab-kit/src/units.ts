@@ -109,6 +109,9 @@ const DIMENSION: Partial<Record<KitUnit, string>> = {
   mL: 'Vol',
 };
 
+/** Physical dimension of a unit (m, cm, km → one group); units without a group are their own. */
+export const dimensionOf = (u: KitUnit): string => DIMENSION[u] ?? u;
+
 export const isKitUnit = (u: string): u is KitUnit => Object.hasOwn(SI_FACTOR, u);
 
 /** Converts a model value from `from` to `to`; null when the dimensions differ. */

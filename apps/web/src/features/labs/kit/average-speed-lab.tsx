@@ -306,12 +306,13 @@ export default function AverageSpeedLab(props: KitViewProps<AverageSpeedState>) 
     <KitFrame
       lab={averageSpeed}
       {...props}
-      render={({ state, setState, solution, hidden }) => (
+      render={({ state, setState, solution, hidden, conceal }) => (
         <Scene
           state={state}
           setState={setState}
           values={solution.values}
           hidden={hidden}
+          conceal={conceal}
           blocked={solution.issues.some((i) => i.kind === 'impossible')}
           t={t}
           k={k}
@@ -326,6 +327,7 @@ function Scene({
   setState,
   values,
   hidden,
+  conceal,
   blocked,
   t,
   k,
@@ -334,6 +336,7 @@ function Scene({
   setState: (s: AverageSpeedState) => void;
   values: Record<string, number>;
   hidden: string | null;
+  conceal: (name: string) => boolean;
   blocked: boolean;
   t: ReturnType<typeof useTranslations<'labs.kit.averageSpeed'>>;
   k: ReturnType<typeof useTranslations<'labs.kit'>>;
@@ -390,7 +393,7 @@ function Scene({
     : [];
   const vAvg = values.vAvg;
   const readout = (key: string, conv: number, unit: string, digits = 2) =>
-    hidden === key
+    conceal(key)
       ? '?'
       : values[key] === undefined
         ? '—'
@@ -729,7 +732,7 @@ function Scene({
             yLabel={`v, ${u.v}`}
             series={vSteps}
             more={
-              vAvg !== undefined && hidden !== 'vAvg'
+              vAvg !== undefined && !conceal('vAvg')
                 ? [
                     {
                       points: [

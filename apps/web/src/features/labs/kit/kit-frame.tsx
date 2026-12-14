@@ -1,6 +1,6 @@
 'use client';
 
-import type { Issue, KitLab, KitSolution } from '@knj/lab-kit';
+import { concealer, concealIssue, type Issue, type KitLab, type KitSolution } from '@knj/lab-kit';
 import type { PromptLab } from '@knj/task-engine';
 import {
   LabIssues,
@@ -40,6 +40,11 @@ export interface KitScene<S> {
   mode: LabMode;
   /** Quantity the lab must not show yet (the task's ask before the student has answered). */
   hidden: string | null;
+  /**
+   * Whether a readout must show «?» now: the asked quantity, its dimension (all times, all
+   * lengths…) and any value equal to the answer (`concealer`, ADR-0017). Always false in free mode.
+   */
+  conceal: (name: string) => boolean;
   /** Issue text, translated. */
   issueText: (i: Issue) => string;
 }
@@ -90,6 +95,11 @@ export function KitFrame<S extends object>({
   };
   const hidden = task && mode === 'task' && !revealed ? task.link.ask : null;
   const ask = task ? lab.asks[task.link.ask] : undefined;
+  const conceal = useMemo(
+    () => concealer(lab, solution.values, hidden),
+    [lab, solution.values, hidden],
+  );
+  const answer = hidden === null ? undefined : solution.values[hidden];
   const unitCode = (task?.link.unit ?? ask?.unit) as keyof typeof KIT_UNIT_KEY | undefined;
 
   async function onCheck(text: string): Promise<LabCheckView> {
@@ -164,6 +174,8 @@ export function KitFrame<S extends object>({
           // Notes describe the outcome («лёд растаял не весь») and could give the answer away:
           // in task mode they appear only after the answer is revealed.
           .filter((i) => !(hidden && i.kind === 'note'))
+          // Accidents stay visible, but a number equal to the answer in them becomes «?».
+          .map((i) => (hidden ? concealIssue(i, answer) : i))
           .map((i) => ({ kind: i.kind, text: issueText(i) }))}
         labels={{
           impossible: t('issueKind.impossible'),
@@ -171,7 +183,7 @@ export function KitFrame<S extends object>({
           note: t('issueKind.note'),
         }}
       />
-      {render({ state, setState, solution, mode, hidden, issueText })}
+      {render({ state, setState, solution, mode, hidden, conceal, issueText })}
       {mode === 'free' && solution.explain.length ? (
         <details className="rounded-md border border-border p-3">
           <summary className="min-h-11 cursor-pointer text-sm font-medium">

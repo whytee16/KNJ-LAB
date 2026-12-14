@@ -43,12 +43,13 @@ export default function PendulumLab(props: KitViewProps<SwingState>) {
     <KitFrame
       lab={swing}
       {...props}
-      render={({ state, setState, solution, hidden, mode }) => (
+      render={({ state, setState, solution, hidden, conceal, mode }) => (
         <Scene
           state={state}
           setState={setState}
           values={solution.values}
           hidden={hidden}
+          conceal={conceal}
           free={mode === 'free'}
           t={t}
           k={k}
@@ -63,6 +64,7 @@ function Scene({
   setState,
   values,
   hidden,
+  conceal,
   free,
   t,
   k,
@@ -71,6 +73,7 @@ function Scene({
   setState: (s: SwingState) => void;
   values: Record<string, number>;
   hidden: string | null;
+  conceal: (name: string) => boolean;
   free: boolean;
   t: T;
   k: K;
@@ -91,7 +94,7 @@ function Scene({
   const hideSpeed = hidden === 'vmax' || hidden === 'energy';
   const hideTension = hidden === 'tension';
   const readout = (key: string, unit: string, digits = 3) =>
-    hidden === key || (key === 'Tformula' && hideTime) || (key === 'Tformula' && hideLength)
+    conceal(key) || (key === 'Tformula' && hideTime) || (key === 'Tformula' && hideLength)
       ? '?'
       : values[key] === undefined
         ? '—'

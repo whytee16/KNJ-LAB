@@ -34,13 +34,14 @@ export default function CalorimeterLab(props: KitViewProps<CalorimeterState>) {
     <KitFrame
       lab={calorimeter}
       {...props}
-      render={({ state, setState, solution, hidden }) => (
+      render={({ state, setState, solution, hidden, conceal }) => (
         <Scene
           state={state}
           setState={setState}
           values={solution.values}
           solved={solution.values.tFinal !== undefined}
           hidden={hidden}
+          conceal={conceal}
           t={t}
           k={k}
         />
@@ -58,6 +59,7 @@ function Scene({
   values,
   solved,
   hidden,
+  conceal,
   t,
   k,
 }: {
@@ -66,6 +68,7 @@ function Scene({
   values: Record<string, number>;
   solved: boolean;
   hidden: string | null;
+  conceal: (name: string) => boolean;
   t: T;
   k: K;
 }) {
@@ -80,7 +83,7 @@ function Scene({
   const [grams, setGrams] = useState(false);
 
   // In task mode the instruments that would read the asked value off directly are masked.
-  const hideTemp = hidden === 'tFinal';
+  const hideTemp = conceal('tFinal');
   const hidePhase = hidden === 'melted' || hidden === 'iceLeft' || hidden === 'condensed';
   const hideHeat = hidden === 'Q' || hidden === 'c' || hidden === 'C';
   const tF = values.tFinal ?? 0;
@@ -88,7 +91,7 @@ function Scene({
     state.bodies.find((b) => b.kind === 'water' || b.kind === 'oil') ?? state.bodies[0];
   const thermo = liquid && solved ? tempAt(liquid.t, tF, tau) : liquid?.t;
   const readout = (name: string, unit: string, digits = 3) =>
-    hidden === name
+    conceal(name)
       ? '?'
       : values[name] === undefined
         ? '—'
