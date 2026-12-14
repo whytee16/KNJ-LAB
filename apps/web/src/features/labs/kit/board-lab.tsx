@@ -117,6 +117,7 @@ export default function BoardLab(props: KitViewProps<BoardState>) {
     <KitFrame
       lab={board}
       {...props}
+      framed={false}
       render={({ state, setState, solution, hidden, conceal }) => (
         <Studio
           state={state}

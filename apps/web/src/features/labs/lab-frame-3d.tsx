@@ -5,6 +5,7 @@ import { GameControls, GameLayout, GameWorkspace } from '@knj/ui/game';
 import { useViewMode, ViewToggle } from '@knj/ui/game3d';
 import { useTranslations } from 'next-intl';
 import type { ReactNode } from 'react';
+import { LabThemeToggle } from './lab-theme';
 import type { SaveStatus } from './use-lab-session';
 
 export interface Scene3DHandlers {
@@ -85,13 +86,14 @@ export function LabFrame3D({
           fullscreenLabel={t('fullscreen')}
           exitFullscreenLabel={t('exitFullscreen')}
         >
-          <div className="pr-28 sm:pr-36">
+          <div className="flex items-center gap-2 pr-28 sm:pr-36">
             <ViewToggle
               view={view.view}
               canUse3d={view.webgl}
               onChange={view.choose}
               label={t('view.label')}
             />
+            <LabThemeToggle />
           </div>
           {view.degraded ? <Alert tone="info">{t('view.degraded')}</Alert> : null}
           {view.ready && view.view === '3d' && view.quality !== '2d'

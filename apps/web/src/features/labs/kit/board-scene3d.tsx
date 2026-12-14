@@ -79,6 +79,8 @@ export interface BoardSceneProps {
   frame: { camera: V3; target: V3; width: number };
   /** Receives the board picker (for dragging parts in from the palette). */
   onPicker: (p: BoardPicker | null) => void;
+  /** A ready circuit of another lab: parts cannot be moved, only looked at. */
+  fixed?: boolean;
 }
 
 const BOARD_W = (BOARD_GX - 1) * EDGE + 1.6;
@@ -321,7 +323,16 @@ function Element3D({
       ? Math.min(1, Math.abs(run && !burnt ? (run.I[e.id] ?? 0) : 0) / 0.5)
       : glowOf(e, run, burnt);
   const tall =
-    e.kind === 'lamp' ? 1.95 : e.kind === 'battery' ? 1.6 : e.kind === 'capacitor' ? 1.1 : 1;
+    e.kind === 'lamp'
+      ? 1.95
+      : e.kind === 'battery'
+        ? 1.6
+        : e.kind === 'capacitor'
+          ? 1.1
+          : // Low parts keep their captions low, clear of the row behind them.
+            e.kind === 'resistor'
+            ? 0.75
+            : 1;
   return (
     <group>
       <group
@@ -432,6 +443,7 @@ function World({
   cameraRef,
   pickRef,
   quality,
+  fixed,
 }: BoardSceneProps & { pickRef: RefObject<BoardPicker | null> }) {
   const tk = useTokens();
   const [hover, setHover] = useState<Slot | null>(null);
@@ -553,6 +565,7 @@ function World({
             burntText={burntText}
             needle={needle(e)}
             onDown={(ev) => {
+              if (fixed) return;
               ev.stopPropagation();
               onSelect(e.id);
               drag.current = { id: e.id, x: ev.clientX, y: ev.clientY, moved: false };

@@ -6,12 +6,14 @@ import {
   LabIssues,
   LabModeSwitch,
   LabTaskCard,
+  StudioFrameContext,
   type LabCheckView,
   type LabMode,
 } from '@knj/ui/game';
 import katex from 'katex';
 import { useTranslations } from 'next-intl';
 import { useMemo, useState, type ReactNode } from 'react';
+import { LabThemeToggle } from '../lab-theme';
 import { useLabSession } from '../use-lab-session';
 import { checkLabAnswer } from './actions';
 import { KIT_UNIT_KEY } from './registry';
@@ -77,7 +79,13 @@ export function KitFrame<S extends object>({
   task,
   children,
   render,
-}: KitViewProps<S> & { lab: KitLab<S>; render: (scene: KitScene<S>) => ReactNode }) {
+  framed = true,
+}: KitViewProps<S> & {
+  lab: KitLab<S>;
+  render: (scene: KitScene<S>) => ReactNode;
+  /** The lab block sits in a studio frame that follows the lab theme; off for own studios. */
+  framed?: boolean;
+}) {
   const t = useTranslations('labs.kit');
   const taskState = useMemo(
     () => (task ? lab.fromPreset({ values: task.link.values, options: task.link.options }) : null),
@@ -183,7 +191,22 @@ export function KitFrame<S extends object>({
           note: t('issueKind.note'),
         }}
       />
-      {render({ state, setState, solution, mode, hidden, conceal, issueText })}
+      {framed ? (
+        <section
+          // One lab theme for every lab (owner decision 13–14.12.2026): dark or light studio.
+          className="lab-studio flex flex-col gap-4 rounded-xl bg-bg p-3 text-text shadow-raised sm:p-4"
+          data-lab-frame=""
+        >
+          <div className="flex justify-end">
+            <LabThemeToggle />
+          </div>
+          <StudioFrameContext.Provider value={true}>
+            {render({ state, setState, solution, mode, hidden, conceal, issueText })}
+          </StudioFrameContext.Provider>
+        </section>
+      ) : (
+        render({ state, setState, solution, mode, hidden, conceal, issueText })
+      )}
       {mode === 'free' && solution.explain.length ? (
         <details className="rounded-md border border-border p-3">
           <summary className="min-h-11 cursor-pointer text-sm font-medium">

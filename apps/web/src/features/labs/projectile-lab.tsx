@@ -24,6 +24,7 @@ import { useViewMode, ViewToggle } from '@knj/ui/game3d';
 import { useTranslations } from 'next-intl';
 import dynamic from 'next/dynamic';
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { LabThemeToggle } from './lab-theme';
 import { ProjectileSide2D } from './projectile-side2d';
 import { throwState } from './projectile-geometry';
 import { UNIT_KEY } from './units';
@@ -231,13 +232,14 @@ export default function ProjectileLab({
           fullscreenLabel={t('fullscreen')}
           exitFullscreenLabel={t('exitFullscreen')}
         >
-          <div className="pr-28 sm:pr-36">
+          <div className="flex items-center gap-2 pr-28 sm:pr-36">
             <ViewToggle
               view={view.view}
               canUse3d={view.webgl}
               onChange={view.choose}
               label={t('view.label')}
             />
+            <LabThemeToggle />
           </div>
           {view.degraded ? <Alert tone="info">{t('view.degraded')}</Alert> : null}
           {scene}

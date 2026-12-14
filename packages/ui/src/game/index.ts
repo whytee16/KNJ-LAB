@@ -45,3 +45,4 @@ export {
   type LabIssueView,
   type InstrumentReadingView,
 } from './kit.tsx';
+export { StudioFrameContext } from './studio-frame.ts';
