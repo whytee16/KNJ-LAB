@@ -5,6 +5,9 @@ import { expect, test, type Browser, type BrowserContext, type Page } from '@pla
 // ключ», the object inspector with the model's numbers, exploded view and X-ray, the switch, and
 // the one lab theme setting that every lab follows.
 test.describe.configure({ mode: 'serial' });
+// The studio renders WebGL continuously; CI runs it on a software renderer next to other workers,
+// where each step waits for animation frames. Give these tests the slow-test budget (×3).
+test.beforeEach(() => test.slow());
 
 const contexts: BrowserContext[] = [];
 let use: object;
