@@ -17,6 +17,7 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
 import { cn } from '../../cn.ts';
 import type { RenderQuality } from './quality.ts';
 import { Outline3D } from './parts.tsx';
+import { StudioFrameContext } from '../studio-frame.ts';
 
 export interface SceneTokens {
   bg: string;
@@ -1132,8 +1133,11 @@ export function GameScene3D({
   const [overlay, setOverlay] = useState<HTMLDivElement | null>(null);
   const [resetKey, setResetKey] = useState(0);
   const high = quality === 'high';
-  const lab = look === 'lab';
-  const studio = look === 'studio';
+  // Inside a lab studio frame every scene takes the studio look, so it follows the lab theme.
+  const framed = useContext(StudioFrameContext);
+  const shown: SceneLook = framed ? 'studio' : look;
+  const lab = shown === 'lab';
+  const studio = shown === 'studio';
   const alive = useRef(true);
   useEffect(() => {
     alive.current = true;
@@ -1157,7 +1161,7 @@ export function GameScene3D({
         style={height ? { height } : undefined}
         data-testid="scene-3d"
         data-quality={quality}
-        data-look={look}
+        data-look={shown}
       >
         <Canvas
           dpr={high ? [1, 2] : 1}
@@ -1174,7 +1178,7 @@ export function GameScene3D({
             });
           }}
         >
-          <LookContext.Provider value={look}>
+          <LookContext.Provider value={shown}>
             <TokensContext.Provider value={tokens}>
               <OverlayContext.Provider value={overlay}>
                 <color attach="background" args={[lab || studio ? tokens.page : tokens.bg]} />
@@ -1223,7 +1227,7 @@ export function GameScene3D({
           </LookContext.Provider>
         </Canvas>
         <div ref={setOverlay} className="pointer-events-none absolute inset-0" aria-hidden="true" />
-        {lab ? (
+        {lab || (framed && hud) ? (
           // Frame of an instrument screen: corner marks and the live readings.
           <div className="pointer-events-none absolute inset-2" aria-hidden="true">
             <span className="absolute top-0 left-0 size-3 border-t border-l border-text-muted/60" />

@@ -1,6 +1,7 @@
 'use client';
 
 import { useId, useState, type ReactNode } from 'react';
+import { StudioFrameContext } from './studio-frame.ts';
 import { cn } from '../cn.ts';
 
 /**
@@ -30,35 +31,41 @@ export function GameLayout({
   return (
     <div className="pb-20 lg:pb-0">
       {header}
-      <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start">
-        <div className="min-w-0">{workspace}</div>
-        <aside
-          aria-label={panelTitle}
-          className={cn(
-            'fixed inset-x-0 bottom-0 z-30 flex max-h-[55svh] flex-col rounded-t-lg border-t border-border bg-surface shadow-card',
-            'lg:sticky lg:top-4 lg:inset-auto lg:z-auto lg:max-h-none lg:rounded-lg lg:border',
-          )}
+      <StudioFrameContext.Provider value={true}>
+        <div
+          // The lab block is a studio: its palette follows the lab theme (dark or light).
+          className="lab-studio mt-6 grid gap-6 rounded-xl bg-bg p-3 text-text shadow-raised sm:p-4 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start"
+          data-lab-frame=""
         >
-          <div className="flex min-h-12 items-center justify-between gap-3 px-4 lg:pt-2">
-            <h2 className="font-semibold">{panelTitle}</h2>
-            <button
-              type="button"
-              aria-expanded={open}
-              aria-controls={panelId}
-              onClick={() => setOpen((o) => !o)}
-              className="min-h-11 rounded-md px-3 text-sm text-text-muted hover:bg-surface-muted lg:hidden"
-            >
-              {open ? hidePanelLabel : showPanelLabel}
-            </button>
-          </div>
-          <div
-            id={panelId}
-            className={cn('overflow-y-auto px-4 pb-4', open ? 'block' : 'hidden lg:block')}
+          <div className="min-w-0">{workspace}</div>
+          <aside
+            aria-label={panelTitle}
+            className={cn(
+              'fixed inset-x-0 bottom-0 z-30 flex max-h-[55svh] flex-col rounded-t-lg border-t border-border bg-surface shadow-card',
+              'lg:sticky lg:top-4 lg:inset-auto lg:z-auto lg:max-h-none lg:rounded-lg lg:border',
+            )}
           >
-            {panel}
-          </div>
-        </aside>
-      </div>
+            <div className="flex min-h-12 items-center justify-between gap-3 px-4 lg:pt-2">
+              <h2 className="font-semibold">{panelTitle}</h2>
+              <button
+                type="button"
+                aria-expanded={open}
+                aria-controls={panelId}
+                onClick={() => setOpen((o) => !o)}
+                className="min-h-11 rounded-md px-3 text-sm text-text-muted hover:bg-surface-muted lg:hidden"
+              >
+                {open ? hidePanelLabel : showPanelLabel}
+              </button>
+            </div>
+            <div
+              id={panelId}
+              className={cn('overflow-y-auto px-4 pb-4', open ? 'block' : 'hidden lg:block')}
+            >
+              {panel}
+            </div>
+          </aside>
+        </div>
+      </StudioFrameContext.Provider>
       {children ? <div className="mt-10 flex flex-col gap-10">{children}</div> : null}
     </div>
   );
