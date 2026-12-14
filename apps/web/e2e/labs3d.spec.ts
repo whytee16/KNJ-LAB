@@ -309,11 +309,14 @@ test('circuit: Ohm law, series and parallel rules, the switch and the meters', a
   await page.goto('/ru/labs/circuit');
   await page.getByRole('button', { name: '3D' }).click();
   await expect(page.getByTestId('scene-3d').locator('canvas')).toBeVisible();
-  // The lab studio with the apparatus of the circuit studio, dark by default (owner 14.12.2026).
+  // The lab studio with the apparatus of the circuit studio; light until the student picks the
+  // dark theme, which darkens the studio as well (owner 14.12.2026).
   await expect(page.getByTestId('scene-3d')).toHaveAttribute('data-look', 'studio');
-  expect(
-    await page.getByTestId('lab-studio').evaluate((e) => getComputedStyle(e).backgroundColor),
-  ).toBe('rgb(15, 14, 12)');
+  const studioBg = () =>
+    page.getByTestId('lab-studio').evaluate((e) => getComputedStyle(e).backgroundColor);
+  expect(await studioBg()).toBe('rgb(239, 232, 220)');
+  await page.getByTestId('lab-theme').click();
+  await expect.poll(studioBg).toBe('rgb(15, 14, 12)');
 
   // Open switch: no current, the meters show zero; the calculation is still there.
   await expect(page.getByTestId('switch-state')).toContainText('Ключ разомкнут');
