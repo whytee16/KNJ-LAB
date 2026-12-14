@@ -269,6 +269,8 @@ test('mathematical pendulum: period by length, not by mass; large angles differ 
 test('spring pendulum: period does not depend on the amplitude, energy grows as A²', async ({
   browser,
 }) => {
+  // Continuous WebGL on CI's software renderer: the slow-test budget (×3).
+  test.slow();
   await reviewAndPublish(reviewerPage, 'Пружинный маятник');
   const page = await newPage(browser);
   await page.goto('/ru/labs/spring-pendulum');

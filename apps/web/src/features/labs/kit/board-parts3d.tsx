@@ -380,30 +380,49 @@ function Lamp({ xray, explode: x, glow, burnt, high, label }: PartProps) {
         ))}
       {/* Pear-shaped glass bulb. */}
       <mesh geometry={bulbGeo} position={[0, glass, 0]}>
-        <meshPhysicalMaterial
-          color="#ffffff"
-          roughness={0.02}
-          metalness={0}
-          clearcoat={1}
-          clearcoatRoughness={0.05}
-          envMapIntensity={1.4}
-          transparent
-          opacity={xray ? 0.06 : 0.14 + 0.08 * hot}
-          emissive="#ffb060"
-          emissiveIntensity={hot * 0.25}
-          depthWrite={false}
-          side={THREE.DoubleSide}
-        />
+        {high ? (
+          <meshPhysicalMaterial
+            color="#ffffff"
+            roughness={0.02}
+            metalness={0}
+            clearcoat={1}
+            clearcoatRoughness={0.05}
+            envMapIntensity={1.4}
+            transparent
+            opacity={xray ? 0.06 : 0.14 + 0.08 * hot}
+            emissive="#ffb060"
+            emissiveIntensity={hot * 0.25}
+            depthWrite={false}
+            side={THREE.DoubleSide}
+          />
+        ) : (
+          <meshStandardMaterial
+            color="#ffffff"
+            roughness={0.05}
+            metalness={0}
+            transparent
+            opacity={xray ? 0.06 : 0.14 + 0.08 * hot}
+            emissive="#ffb060"
+            emissiveIntensity={hot * 0.25}
+            depthWrite={false}
+            side={THREE.DoubleSide}
+          />
+        )}
       </mesh>
+      {/* The light stays mounted (intensity 0 when off): adding or removing a light recompiles every
+          material in the scene, which froze weak devices each time the switch moved. Only in high
+          quality: on weak devices the glowing coil and halo carry the effect alone. */}
+      {high ? (
+        <pointLight
+          position={[0, fil, 0.05]}
+          color="#ffb469"
+          intensity={hot * 7}
+          distance={5}
+          decay={1.8}
+        />
+      ) : null}
       {hot > 0.01 ? (
         <>
-          <pointLight
-            position={[0, fil, 0.05]}
-            color="#ffb469"
-            intensity={hot * (high ? 7 : 5)}
-            distance={5}
-            decay={1.8}
-          />
           <mesh position={[0, fil, 0]}>
             <sphereGeometry args={[0.16 + 0.06 * hot, 24, 16]} />
             <meshBasicMaterial
