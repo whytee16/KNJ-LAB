@@ -25,6 +25,7 @@ import {
 import { CircuitSide2D } from './circuit-side2d';
 import { fitFrame } from './kit/board-geometry';
 import type { PartKey } from './kit/board-parts3d';
+import { Link } from '@/i18n/navigation';
 import { LabThemeToggle } from './lab-theme';
 import { dialNeedle, ohmBoard, ohmSolverState } from './ohm-board';
 import { unitText } from './units';
@@ -204,6 +205,21 @@ export default function CircuitLab({
   return (
     <div className="flex flex-col gap-6">
       {header}
+      <div
+        className="flex flex-col gap-3 rounded-xl border border-border bg-surface p-4 sm:flex-row sm:items-center sm:justify-between"
+        data-testid="circuit-studio-link"
+      >
+        <div className="min-w-0">
+          <p className="font-semibold">{m('studioLink.title')}</p>
+          <p className="mt-1 text-sm text-text-muted">{m('studioLink.description')}</p>
+        </div>
+        <Link
+          href="/labs/board"
+          className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-full bg-accent px-5 text-sm font-semibold text-accent-contrast transition-colors duration-150 hover:bg-accent-hover"
+        >
+          {m('studioLink.action')}
+        </Link>
+      </div>
       <section
         aria-label={t('workspace')}
         className="lab-studio overflow-clip rounded-xl bg-bg text-text shadow-raised"
