@@ -54,8 +54,8 @@ export const BOARD_VOLTMETER: InstrumentSpec = {
   ranges: [...INSTRUMENTS.voltmeter.ranges, { max: 50, division: 1 }, { max: 250, division: 5 }],
 };
 /** Resistance of a real (not ideal) ammeter and voltmeter, Ω. */
-const R_AMMETER = 0.1;
-const R_VOLTMETER = 1e4;
+export const R_AMMETER = 0.1;
+export const R_VOLTMETER = 1e4;
 /** A lamp burns out above 1,5 of its rated current. */
 const LAMP_BURN = 1.5;
 

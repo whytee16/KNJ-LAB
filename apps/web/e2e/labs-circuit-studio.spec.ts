@@ -61,6 +61,28 @@ test('the ready circuit: inspector, exploded lamp, switch and the explanation', 
   await expect(page.getByTestId('board-explain')).toContainText('нет источника тока');
 });
 
+test('the oscilloscope shows the source and a chosen part over time', async ({ browser }) => {
+  const page = await newPage(browser);
+  await page.goto('/ru/labs/board');
+  await page.getByTestId('board-ready').click();
+  const channels = page.getByTestId('scope-channels').locator('[data-channel]');
+  await expect(channels).toHaveCount(1);
+  await expect(channels.first()).toContainText('0,25 А');
+
+  // The lamp on the second channel: in series, the same 0,25 A as the source.
+  await page.locator('[data-part-kind="lamp"]').click();
+  await page.getByTestId('board-probe').click();
+  await expect(page.getByTestId('board-probe')).toHaveAttribute('aria-pressed', 'true');
+  await expect(channels).toHaveCount(2);
+  await expect(channels.nth(1)).toContainText('0,25 А');
+  await page.getByTestId('scope-U').click();
+  await expect(page.getByTestId('scope-U')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByTestId('board-scope')).toContainText('U(t)');
+
+  await channels.nth(1).getByRole('button').click();
+  await expect(channels).toHaveCount(1);
+});
+
 test('the theme is one setting: chosen once, kept after a reload', async ({ browser }) => {
   const page = await newPage(browser);
   await page.goto('/ru/labs/board');

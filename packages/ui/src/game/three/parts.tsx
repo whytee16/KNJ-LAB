@@ -24,6 +24,7 @@ export function RoundedBox3D({
   rotation,
   shadows,
   map,
+  opacity = 1,
   children,
 }: {
   size: [number, number, number];
@@ -36,6 +37,8 @@ export function RoundedBox3D({
   shadows?: boolean;
   /** Surface texture (wood); the colour then tints it. */
   map?: THREE.Texture | null;
+  /** Below 1: a see-through shell (X-ray views); it then writes no depth. */
+  opacity?: number;
   children?: ReactNode;
 }) {
   const [w, h, d] = size;
@@ -55,6 +58,9 @@ export function RoundedBox3D({
         map={map ?? null}
         roughness={roughness}
         metalness={metalness}
+        transparent={opacity < 1}
+        opacity={opacity}
+        depthWrite={opacity >= 1}
       />
       {children}
     </mesh>

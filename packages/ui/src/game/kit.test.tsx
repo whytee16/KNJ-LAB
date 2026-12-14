@@ -98,7 +98,9 @@ describe('lab kit', () => {
     );
     const items = Array.from(screen.getByTestId('lab-issues').children) as HTMLElement[];
     expect(items[0]!.dataset.kind).toBe('impossible');
-    expect(items[0]!.getAttribute('role')).toBe('alert');
+    // The live role sits inside the list item, so the list holds only list items (axe `list`).
+    expect(items[0]!.tagName).toBe('LI');
+    expect(items[0]!.querySelector('[role=alert]')?.textContent).toContain('путь не равен v·t');
   });
 
   it('instrument shows OL on overflow and a dash when burnt', () => {
