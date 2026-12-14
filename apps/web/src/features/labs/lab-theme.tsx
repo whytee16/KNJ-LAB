@@ -3,18 +3,19 @@
 import { cn } from '@knj/ui';
 import { Moon, Sun } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import { useCallback, useSyncExternalStore } from 'react';
+import { useCallback, useId, useSyncExternalStore } from 'react';
 import { LAB_THEME_COOKIE, type LabTheme } from './lab-theme-cookie';
 
 const read = (): LabTheme =>
-  typeof document !== 'undefined' && document.documentElement.dataset.labTheme === 'light'
-    ? 'light'
-    : 'dark';
+  typeof document !== 'undefined' && document.documentElement.dataset.labTheme === 'dark'
+    ? 'dark'
+    : 'light';
 
 /**
- * The student's lab theme (owner decision 13.12.2026): one platform setting for every lab
- * studio. Kept in a cookie for a year, so the server renders the right palette at once; the
- * switch updates <html data-lab-theme> in place, and every open studio follows it.
+ * The student's theme (owner decisions 13.12 and 14.12.2026): one platform setting for the whole
+ * site and every lab studio; light is light everywhere, dark is dark everywhere. Kept in a cookie
+ * for a year, so the server renders the right palette at once; the switch updates
+ * <html data-lab-theme> in place, and every open page follows it. Light until the student chooses.
  */
 function subscribe(onChange: () => void) {
   const mo = new MutationObserver(onChange);
@@ -23,7 +24,7 @@ function subscribe(onChange: () => void) {
 }
 
 export function useLabTheme(): [LabTheme, (t: LabTheme) => void] {
-  const theme = useSyncExternalStore(subscribe, read, () => 'dark' as const);
+  const theme = useSyncExternalStore(subscribe, read, () => 'light' as const);
   const choose = useCallback((t: LabTheme) => {
     document.documentElement.dataset.labTheme = t;
     document.cookie = `${LAB_THEME_COOKIE}=${t}; path=/; max-age=31536000; samesite=lax`;
@@ -31,13 +32,16 @@ export function useLabTheme(): [LabTheme, (t: LabTheme) => void] {
   return [theme, choose];
 }
 
-/** Light / dark switch of the lab studio (the same setting in every lab and in the menu). */
+/** Light / dark switch: the same setting in every lab, in the site header and in the menu. */
 export function LabThemeToggle({
   className,
   withText,
+  testId = 'lab-theme',
 }: {
   className?: string;
   withText?: boolean;
+  /** Test id of this copy; the lab's own switch is `lab-theme`. */
+  testId?: string;
 }) {
   const t = useTranslations('labs.theme');
   const [theme, choose] = useLabTheme();
@@ -54,7 +58,7 @@ export function LabThemeToggle({
         withText ? 'px-4 text-sm' : 'size-11 justify-center',
         className,
       )}
-      data-testid="lab-theme"
+      data-testid={testId}
       data-theme={theme}
     >
       {light ? <Moon aria-hidden="true" size={18} /> : <Sun aria-hidden="true" size={18} />}
@@ -67,9 +71,10 @@ export function LabThemeToggle({
 export function LabThemeSetting({ className }: { className?: string }) {
   const t = useTranslations('labs.theme');
   const [theme, choose] = useLabTheme();
+  const titleId = useId();
   return (
-    <div role="group" aria-labelledby="lab-theme-title" className={cn('px-1', className)}>
-      <p id="lab-theme-title" className="text-xs font-medium text-text-muted">
+    <div role="group" aria-labelledby={titleId} className={cn('px-1', className)}>
+      <p id={titleId} className="text-xs font-medium text-text-muted">
         {t('title')}
       </p>
       <div className="mt-2 grid grid-cols-2 gap-1 rounded-full border border-border/70 bg-surface p-1">

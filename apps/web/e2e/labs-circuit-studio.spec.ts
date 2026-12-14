@@ -61,15 +61,32 @@ test('the ready circuit: inspector, exploded lamp, switch and the explanation', 
   await expect(page.getByTestId('board-explain')).toContainText('нет источника тока');
 });
 
-test('the lab theme is one setting: chosen once, kept after a reload', async ({ browser }) => {
+test('the theme is one setting: chosen once, kept after a reload', async ({ browser }) => {
   const page = await newPage(browser);
   await page.goto('/ru/labs/board');
-  await expect(page.locator('html')).toHaveAttribute('data-lab-theme', 'dark');
-  await page.getByTestId('lab-theme').click();
-  await expect(page.locator('html')).toHaveAttribute('data-lab-theme', 'light');
-  await page.goto('/ru/labs/board');
+  // No choice yet: everything is light, the lab studio too.
   await expect(page.locator('html')).toHaveAttribute('data-lab-theme', 'light');
   await expect(page.getByTestId('lab-theme')).toHaveAttribute('data-theme', 'light');
+  await page.getByTestId('lab-theme').click();
+  await expect(page.locator('html')).toHaveAttribute('data-lab-theme', 'dark');
+  await page.goto('/ru/labs/board');
+  await expect(page.locator('html')).toHaveAttribute('data-lab-theme', 'dark');
+  await expect(page.getByTestId('lab-theme')).toHaveAttribute('data-theme', 'dark');
+  await expect(page.getByTestId('site-theme')).toHaveAttribute('data-theme', 'dark');
+});
+
+test('the dark theme switches the whole platform, not only the labs', async ({ browser }) => {
+  // The header switch shows from 640px; on phones the same switch is in the menu.
+  const page = await newPage(browser, { viewport: { width: 1280, height: 900 } });
+  await page.goto('/ru/learn');
+  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(250, 246, 239)');
+  await page.getByTestId('site-theme').click();
+  await expect(page.locator('html')).toHaveAttribute('data-lab-theme', 'dark');
+  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(20, 18, 15)');
+  await page.goto('/ru');
+  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(20, 18, 15)');
+  const { violations } = await new AxeBuilder({ page }).analyze();
+  expect(violations.filter((v) => v.impact === 'serious' || v.impact === 'critical')).toEqual([]);
 });
 
 for (const width of [390, 1440])

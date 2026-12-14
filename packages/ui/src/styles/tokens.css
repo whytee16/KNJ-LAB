@@ -32,9 +32,37 @@
 }
 
 /*
- * The site is always light (owner decision 09.12.2026): the dark palette is not applied, even when the
- * device prefers a dark theme. Its values stay documented in DESIGN_SYSTEM.md for a possible later switch.
+ * Dark platform theme (owner decision 14.12.2026): the student's theme setting switches the whole
+ * platform, not only the labs: light is light everywhere, dark is dark everywhere. It is set on
+ * <html data-lab-theme> by the server from the `knj-lab-theme` cookie; light until the student
+ * chooses. The device's own dark mode is not followed (owner decision 09.12.2026).
  */
+[data-lab-theme='dark'] {
+  --bg: #14120f;
+  --surface: #1d1a16;
+  --surface-muted: #26221d;
+  --border: #3a342c;
+  --text: #f3eee6;
+  --text-muted: #b3aa9c;
+  --accent: #ff8a3d;
+  --accent-hover: #ffa366;
+  --accent-contrast: #14120f;
+  --success: #4cc47f;
+  --danger: #ff6b5c;
+  --warning: #f0b44c;
+  --info: #6aa8f0;
+  --subject-algebra: #8f8ff0;
+  --subject-geometry: #3cc2b1;
+  --subject-physics: #ff8a4c;
+  /* On the dark site the "ink" block is a raised panel, a step above the cards. */
+  --ink: #2c2721;
+  --ink-raised: #38322b;
+  --ink-text: #f3eee6;
+  --ink-muted: #c2b8a9;
+  --ink-line: #4a433a;
+  --sidebar: #191713;
+  color-scheme: dark;
+}
 
 /*
  * Lab workbench (docs/lab-design-system.md): the labs use the main warm palette (cream, terracotta
@@ -49,10 +77,16 @@
   --font-num: 'JetBrains Mono Variable', ui-monospace, 'SFMono-Regular', monospace;
 }
 
+[data-lab-theme='dark'] .lab-theme {
+  --lab-grid: #3a332b;
+  --lab-metal: #c9c4bc;
+  --lab-wood: #8a5f33;
+}
+
 /*
  * Lab studio (owner decision 12.12.2026, reference "horizontal spring"): the lab block is a dark
- * studio inside the light site. The scope switches the tokens to the documented dark palette, so
- * panels, charts, readouts and the 3D scene inside it are dark; the page around stays light.
+ * studio in the dark theme. The scope switches the tokens to the studio's dark palette, so panels,
+ * charts, readouts and the 3D scene inside it are dark.
  */
 .lab-studio {
   --bg: #0f0e0c;
@@ -80,9 +114,10 @@
 }
 
 /*
- * Light studio (owner decision 13.12.2026): one platform setting, chosen once by the student, puts
- * every lab studio into the light palette. The setting lives in the `knj-lab-theme` cookie and is
- * set on <html data-lab-theme> by the server, so the page never flashes the other palette.
+ * Light theme (owner decisions 13.12 and 14.12.2026): one platform setting, chosen once by the
+ * student, puts the whole platform, every lab studio included, into the light palette. The setting
+ * lives in the `knj-lab-theme` cookie and is set on <html data-lab-theme> by the server, so the page
+ * never flashes the other palette.
  */
 [data-lab-theme='light'] .lab-studio {
   --bg: #efe8dc;

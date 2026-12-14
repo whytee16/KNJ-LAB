@@ -1,6 +1,7 @@
 import { Card, Container } from '@knj/ui';
 import type { ReactNode } from 'react';
 import { LanguageSwitcher } from '@/features/marketing/language-switcher';
+import { LabThemeToggle } from '@/features/labs/lab-theme';
 import { BrandLink } from './brand-link';
 
 /** Centered single-card layout for sign-in, registration and similar pages. */
@@ -20,7 +21,10 @@ export function AuthShell({
       <header className="border-b border-border">
         <Container className="flex h-16 items-center justify-between">
           <BrandLink />
-          <LanguageSwitcher />
+          <div className="flex items-center gap-2">
+            <LabThemeToggle testId="site-theme" />
+            <LanguageSwitcher />
+          </div>
         </Container>
       </header>
       <main id="main">
