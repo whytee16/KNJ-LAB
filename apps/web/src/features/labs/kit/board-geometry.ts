@@ -3,6 +3,8 @@ import {
   BOARD_GY,
   isJumper,
   isSource,
+  LED_IN,
+  ledCurrent,
   powerOf,
   runBoard,
   sourceCurrent,
@@ -155,18 +157,30 @@ export function fresh(kind: BoardKind): Partial<BoardElement> {
       return { range: 1, ideal: true };
     case 'capacitor':
       return { C: 1e-4 };
+    case 'led':
+      return { color: 'red' };
+    case 'button':
+      return { closed: false };
     default:
       return {};
   }
 }
 
+/** LED colours: the lens and its light (picture only; the threshold is in the model). */
+export const LED_COLOR = { red: '#ff3b2f', green: '#2fe06a', blue: '#3a7bff' } as const;
+
 /** Rated power of a lamp or a heater, W. */
 export const ratedPower = (e: BoardElement) =>
   e.kind === 'lamp' ? (e.un ?? 3.5) * (e.in ?? 0.28) : (e.pn ?? 24);
 
-/** Lamp or heater brightness 0…1: power over the rated one (from the model run). */
+/**
+ * Lamp or heater brightness 0…1: power over the rated one; LED: forward current over the rated
+ * 20 mA (from the model run).
+ */
 export function glowOf(e: BoardElement, run: BoardRun | null, burnt: boolean): number {
-  if (!run || burnt || (e.kind !== 'lamp' && e.kind !== 'heater')) return 0;
+  if (!run || burnt) return 0;
+  if (e.kind === 'led') return Math.min(1, Math.max(0, ledCurrent(run, e)) / LED_IN);
+  if (e.kind !== 'lamp' && e.kind !== 'heater') return 0;
   return Math.min(1, Math.abs(powerOf(run, e)) / ratedPower(e));
 }
 

@@ -176,3 +176,49 @@ test('free mode: a jumper joins two terminals that are not neighbours', async ({
   await expect(page.locator('[data-jumper]')).toHaveCount(0);
   await expect(page.getByTestId('readout-I')).toContainText('0,3 А');
 });
+
+test('free mode: a push button works while held; an LED burns without a resistor', async ({
+  browser,
+}) => {
+  const page = await newPage(browser);
+  await page.goto('/ru/labs/board');
+  await page.getByRole('button', { name: '2D', exact: true }).click();
+  await expect(page.getByTestId('readout-I')).toContainText('0,3 А');
+  // The tap target of a part (its caption makes the middle of the whole group miss it); the
+  // symbol drawn over it belongs to the same part, so the hit check is skipped.
+  const part = (sel: string) => page.locator(sel).locator('rect').first();
+
+  // A button instead of the bottom wire: released, the circuit waits (no «open circuit» note).
+  await part('[data-testid="el-e10"]').click({ force: true });
+  await page.getByTestId('board-delete').click();
+  await page.getByTestId('board-tool').selectOption('button');
+  await page.getByTestId('slot-2-2-h').click();
+  await expect(page.getByTestId('readout-I')).not.toContainText('0,3 А');
+  await expect(page.getByTestId('kit-lab')).not.toContainText('цепь не замкнута');
+  await part('[data-kind="button"]').hover({ force: true });
+  await page.mouse.down();
+  await expect(page.getByTestId('readout-I')).toContainText('0,3 А');
+  await page.mouse.up();
+  await expect(page.getByTestId('readout-I')).not.toContainText('0,3 А');
+  // The same from the inspector: pressed while held.
+  await page.getByTestId('board-press').hover();
+  await page.mouse.down();
+  await expect(page.getByTestId('board-press')).toHaveAttribute('aria-pressed', 'true');
+  await page.mouse.up();
+  await expect(page.getByTestId('board-press')).toHaveAttribute('aria-pressed', 'false');
+
+  // Back to a wire there, then an LED instead of R2.
+  await part('[data-kind="button"]').click({ force: true });
+  await page.getByTestId('board-delete').click();
+  await page.getByTestId('board-tool').selectOption('wire');
+  await page.getByTestId('slot-2-2-h').click();
+  await part('[data-testid="el-e6"]').click({ force: true });
+  await page.getByTestId('board-delete').click();
+  await page.getByTestId('board-tool').selectOption('led');
+  await page.getByTestId('slot-2-0-h').click();
+  // 4,5 V − 1,8 V over 10 Ω + 10 Ω = 0,135 A ≫ 20 mA.
+  await expect(page.locator('[data-kind="led"]')).toHaveAttribute('data-burnt', 'true');
+  await page.getByTestId('board-flip').click();
+  await page.getByTestId('board-replace').click();
+  await expect(page.getByTestId('kit-lab')).toContainText('светодиод включён наоборот');
+});

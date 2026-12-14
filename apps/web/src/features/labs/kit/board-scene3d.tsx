@@ -67,6 +67,8 @@ export interface BoardSceneProps {
   /** Jumper tool: the terminal where the new jumper starts, and a tap on a terminal. */
   jumperFrom?: { x: number; y: number } | null;
   onNode?: (x: number, y: number) => void;
+  /** A push button held down on the board (down) and let go. */
+  onPress?: (id: string, down: boolean) => void;
   xray: boolean;
   charges: boolean;
   /** Animation speed: 1, slow motion (0,25; 0,1) or 0 (paused). */
@@ -546,6 +548,7 @@ function World({
   tool,
   jumperFrom = null,
   onNode,
+  onPress,
   xray,
   charges,
   speed,
@@ -773,6 +776,17 @@ function World({
               onDown={(ev) => {
                 if (fixed || wiring) return;
                 ev.stopPropagation();
+                if (e.kind === 'button' && onPress) {
+                  // Held on the board: pressed until the pointer is let go.
+                  onPress(e.id, true);
+                  const up = () => {
+                    onPress(e.id, false);
+                    window.removeEventListener('pointerup', up);
+                    window.removeEventListener('pointercancel', up);
+                  };
+                  window.addEventListener('pointerup', up);
+                  window.addEventListener('pointercancel', up);
+                }
                 onSelect(e.id);
                 drag.current = { id: e.id, x: ev.clientX, y: ev.clientY, moved: false };
                 cameraRef.current?.lock?.(true);

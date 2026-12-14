@@ -10,6 +10,7 @@ import {
   isJumper,
   isLoad,
   isSource,
+  ledVf,
   meterValue,
   powerOf,
   R_AMMETER,
@@ -74,7 +75,7 @@ import { KitFrame, type KitViewProps } from './kit-frame';
 
 type K = ReturnType<typeof useTranslations<'labs.kit'>>;
 
-const BURN_KEYS = new Set(['lampBurnt', 'fuseBlown', 'ammeterBurnt', 'voltmeterBurnt']);
+const BURN_KEYS = new Set(['lampBurnt', 'ledBurnt', 'fuseBlown', 'ammeterBurnt', 'voltmeterBurnt']);
 const SCENE_HEIGHT = 'clamp(400px, min(64svh, 78vw), 620px)';
 /** The parts of the experiment first, the rest of the kit after them. */
 const PALETTE: BoardKind[] = [
@@ -86,6 +87,8 @@ const PALETTE: BoardKind[] = [
   'ammeter',
   'voltmeter',
   'rheostat',
+  'button',
+  'led',
 ];
 const SPEEDS = [
   { v: 1, key: 'speed1' },
@@ -185,6 +188,22 @@ function KindIcon({ kind }: { kind: BoardKind }) {
             <path d="M2 14h5M17 14h5M7 14l9-6" {...s} />
             <circle cx="7" cy="14" r="1.3" fill="currentColor" />
             <circle cx="17" cy="14" r="1.3" fill="currentColor" />
+          </>
+        );
+      case 'led':
+        return (
+          <>
+            <path d="M2 14h6M16 14h6M8 9v10l8-5z" {...s} />
+            <path d="M16 9v10" {...s} />
+            <path d="M11 6l3-3M15 7l3-3" {...s} strokeWidth={1.4} />
+          </>
+        );
+      case 'button':
+        return (
+          <>
+            <path d="M2 16h5M17 16h5M5 12h14M12 12V5M9 5h6" {...s} />
+            <circle cx="7" cy="16" r="1.3" fill="currentColor" />
+            <circle cx="17" cy="16" r="1.3" fill="currentColor" />
           </>
         );
       default:
@@ -333,6 +352,18 @@ function Studio({
   };
   const toolHint =
     tool === 'jumper' ? (jumperFrom ? t('hintJumperTo') : t('hintJumperFrom')) : null;
+  /** A push button closes the circuit only while it is held. */
+  const press = (id: string, down: boolean) => {
+    const s = stateRef.current;
+    const b = s.elements.find((e) => e.id === id);
+    if (!b || b.kind !== 'button' || (b.closed === true) === down) return;
+    const next = {
+      ...s,
+      elements: s.elements.map((e) => (e.id === id ? { ...e, closed: down } : e)),
+    };
+    stateRef.current = next;
+    setState(next);
+  };
   const move = (id: string, slot: Slot) => {
     const s = stateRef.current;
     setState({ ...s, elements: s.elements.map((e) => (e.id === id ? { ...e, ...slot } : e)) });
@@ -438,7 +469,10 @@ function Studio({
       aria-orientation={vertical ? 'vertical' : 'horizontal'}
       className={cn(
         'flex gap-1.5 rounded-full border border-border/80 bg-bg/80 p-1.5 backdrop-blur-md',
-        vertical ? 'flex-col' : 'w-fit max-w-full flex-row overflow-x-auto',
+        // A short scene scrolls the rail rather than letting it run off the bottom.
+        vertical
+          ? 'pointer-events-auto max-h-full min-h-0 flex-col overflow-y-auto'
+          : 'w-fit max-w-full flex-row overflow-x-auto',
       )}
     >
       <button
@@ -448,7 +482,7 @@ function Studio({
         title={t('studio.pointer')}
         onClick={() => setTool('select')}
         className={cn(
-          'grid size-11 place-items-center rounded-full transition-colors duration-150',
+          'grid size-11 shrink-0 place-items-center rounded-full transition-colors duration-150',
           tool === 'select' ? 'bg-text text-bg' : 'text-text hover:bg-surface-muted',
         )}
       >
@@ -464,7 +498,7 @@ function Studio({
           onPointerDown={startDrag(kd)}
           onClick={() => setTool(kd)}
           className={cn(
-            'grid size-11 touch-none place-items-center rounded-full transition-colors duration-150',
+            'grid size-11 shrink-0 touch-none place-items-center rounded-full transition-colors duration-150',
             tool === kd ? 'bg-accent text-accent-contrast' : 'text-text hover:bg-surface-muted',
           )}
           data-testid={`palette-${kd}`}
@@ -479,7 +513,7 @@ function Studio({
         title={t('jumperTool')}
         onClick={() => setTool('jumper')}
         className={cn(
-          'grid size-11 place-items-center rounded-full transition-colors duration-150',
+          'grid size-11 shrink-0 place-items-center rounded-full transition-colors duration-150',
           tool === 'jumper' ? 'bg-accent text-accent-contrast' : 'text-text hover:bg-surface-muted',
         )}
         data-testid="palette-jumper"
@@ -524,6 +558,7 @@ function Studio({
                   tool={tool}
                   jumperFrom={jumperFrom}
                   onNode={onNode}
+                  onPress={press}
                   xray={xray}
                   charges={charges}
                   speed={animSpeed}
@@ -554,6 +589,7 @@ function Studio({
                     }
                     jumperFrom={jumperFrom}
                     onNode={onNode}
+                    onPress={press}
                     label={label}
                     hideI={hideI}
                     hideU={hideU}
@@ -564,7 +600,9 @@ function Studio({
                 </div>
               )}
               {three ? (
-                <div className="absolute top-4 left-4 max-md:hidden">{palette(true)}</div>
+                <div className="pointer-events-none absolute top-4 bottom-4 left-4 flex flex-col max-md:hidden">
+                  {palette(true)}
+                </div>
               ) : null}
               <div className="absolute top-4 right-4 flex items-center gap-2">
                 <LabThemeToggle />
@@ -670,6 +708,33 @@ function Studio({
                     {sel.closed === false ? t('studio.close') : t('studio.open')}
                   </button>
                 ) : null}
+                {sel.kind === 'button' ? (
+                  <button
+                    type="button"
+                    aria-pressed={sel.closed === true}
+                    onPointerDown={(ev) => {
+                      ev.currentTarget.setPointerCapture?.(ev.pointerId);
+                      press(sel.id, true);
+                    }}
+                    onPointerUp={() => press(sel.id, false)}
+                    onPointerCancel={() => press(sel.id, false)}
+                    onKeyDown={(ev) => {
+                      if ((ev.key === ' ' || ev.key === 'Enter') && !ev.repeat) {
+                        ev.preventDefault();
+                        press(sel.id, true);
+                      }
+                    }}
+                    onKeyUp={(ev) => {
+                      if (ev.key === ' ' || ev.key === 'Enter') press(sel.id, false);
+                    }}
+                    onBlur={() => press(sel.id, false)}
+                    onContextMenu={(ev) => ev.preventDefault()}
+                    className="inline-flex min-h-11 touch-none items-center justify-center rounded-full bg-accent px-5 font-semibold text-accent-contrast transition-colors duration-150 select-none hover:bg-accent-hover aria-pressed:bg-accent-hover"
+                    data-testid="board-press"
+                  >
+                    {sel.closed ? t('studio.pressed') : t('studio.press')}
+                  </button>
+                ) : null}
                 <ElementFields e={sel} patch={patch} t={t} u={u} />
                 {run && !selBurnt ? (
                   <dl className="grid grid-cols-3 gap-2" data-testid="board-sel-values">
@@ -728,6 +793,11 @@ function Studio({
                 {isJumper(sel) ? (
                   <p className="text-sm text-text-muted">{t('jumperInfo')}</p>
                 ) : null}
+                {sel.kind === 'led' ? (
+                  <p className="text-sm text-text-muted">
+                    {t('studio.ledInfo', { u: fmtNum(ledVf(sel), 2) })}
+                  </p>
+                ) : null}
                 {sel.kind === 'ammeter' || sel.kind === 'voltmeter' ? (
                   <MeterInside e={sel} t={t} u={u} />
                 ) : null}
@@ -772,7 +842,10 @@ function Studio({
                       {t('studio.focus')}
                     </button>
                   ) : null}
-                  {isSource(sel) || sel.kind === 'ammeter' || sel.kind === 'voltmeter' ? (
+                  {isSource(sel) ||
+                  sel.kind === 'ammeter' ||
+                  sel.kind === 'voltmeter' ||
+                  sel.kind === 'led' ? (
                     <button
                       type="button"
                       className={chip(false)}

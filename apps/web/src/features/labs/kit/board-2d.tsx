@@ -7,6 +7,7 @@ import {
   BOARD_GY,
   BOARD_VOLTMETER,
   isJumper,
+  LED_VF,
   meterValue,
   nodeA,
   nodeB,
@@ -17,7 +18,7 @@ import {
 } from '@knj/physics';
 import { fmtNum, useMeasuredWidth } from '@knj/ui/game';
 import type { useTranslations } from 'next-intl';
-import { glowOf } from './board-geometry';
+import { glowOf, LED_COLOR } from './board-geometry';
 import { Select } from './geometry/shared';
 import { NumField } from './num-field';
 
@@ -130,6 +131,18 @@ export function ElementFields({
           testId="board-f-closed"
         />
       ) : null}
+      {e.kind === 'led' ? (
+        <Select
+          label={t('field.color')}
+          value={e.color ?? 'red'}
+          options={(['red', 'green', 'blue'] as const).map((c) => ({
+            value: c,
+            label: t(`colors.${c}`, { u: fmtNum(LED_VF[c], 2) }),
+          }))}
+          onChange={(color) => patch({ color })}
+          testId="board-f-color"
+        />
+      ) : null}
       {e.kind === 'ammeter' ? (
         <>
           {range(BOARD_AMMETER.ranges, u('A'))}
@@ -186,6 +199,7 @@ export function Board({
   look,
   jumperFrom = null,
   onNode,
+  onPress,
 }: {
   state: BoardState;
   run: BoardRun | null;
@@ -196,6 +210,8 @@ export function Board({
   /** Jumper tool: the terminal where the new jumper starts, and a tap on a terminal. */
   jumperFrom?: { x: number; y: number } | null;
   onNode?: (x: number, y: number) => void;
+  /** A push button held down on the board and let go. */
+  onPress?: (id: string, down: boolean) => void;
   label: (e: BoardElement) => string;
   hideI: boolean;
   hideU: boolean;
@@ -292,13 +308,35 @@ export function Board({
           return (
             <g
               key={e.id}
-              onClick={() => onSelect(e.id === selected ? null : e.id)}
+              // A button is held to press it, so a tap on it never deselects it.
+              onClick={() => onSelect(e.kind !== 'button' && e.id === selected ? null : e.id)}
+              onPointerDown={
+                e.kind === 'button' && onPress
+                  ? () => {
+                      onPress(e.id, true);
+                      const up = () => {
+                        onPress(e.id, false);
+                        window.removeEventListener('pointerup', up);
+                        window.removeEventListener('pointercancel', up);
+                      };
+                      window.addEventListener('pointerup', up);
+                      window.addEventListener('pointercancel', up);
+                    }
+                  : undefined
+              }
               className="cursor-pointer"
               data-testid={`el-${e.id}`}
               data-kind={e.kind}
               data-burnt={burnt || undefined}
             >
-              <Hit x1={x1} y1={y1} x2={x2} y2={y2} w={24} />
+              <Hit
+                x1={x1}
+                y1={y1}
+                x2={x2}
+                y2={y2}
+                // Tall parts (a button's cap moves when pressed, an LED's arrows) get a wider target.
+                w={e.kind === 'button' || e.kind === 'led' ? Math.max(24, cell * 0.6) : 24}
+              />
               {look === 'real' ? (
                 <Real
                   e={e}
@@ -468,6 +506,9 @@ export function caption(
       return e.closed === false ? 'K ⌐' : 'K';
     case 'capacitor':
       return 'C';
+    case 'led':
+    case 'button':
+      return name;
     case 'wire':
       return `${f(((e.material === 'copper' ? 0.017 : e.material === 'aluminium' ? 0.028 : e.material === 'nickelin' ? 0.42 : 1.1) * (e.l ?? 1)) / (e.S ?? 1))} Ом`;
     case 'ammeter':
@@ -697,6 +738,67 @@ function Symbol({
         </>
       );
       break;
+    case 'led': {
+      // Triangle points along the forward current (anode → cathode), bar at the cathode.
+      const d = e.rev ? -1 : 1;
+      const k = L * 0.11;
+      const c = LED_COLOR[e.color ?? 'red'];
+      body = (
+        <>
+          {lead(k)}
+          <path
+            d={`M ${-d * k} ${-k} L ${-d * k} ${k} L ${d * k} 0 Z`}
+            className={tone}
+            strokeWidth={sw}
+            fill={glow > 0.02 ? c : 'none'}
+            fillOpacity={0.3 + 0.7 * glow}
+          />
+          <line x1={d * k} y1={-k} x2={d * k} y2={k} className={tone} strokeWidth={sw} />
+          {[-0.2, 0.25].map((x, i) => (
+            <g
+              key={i}
+              className={glow > 0.02 ? undefined : tone}
+              stroke={glow > 0.02 ? c : undefined}
+            >
+              <line
+                x1={x * L * 0.5}
+                y1={-k * 1.1}
+                x2={x * L * 0.5 + k * 0.6}
+                y2={-k * 1.9}
+                strokeWidth={1.2}
+              />
+              <path
+                d={`M ${x * L * 0.5 + k * 0.6} ${-k * 1.9} l ${-k * 0.35} ${k * 0.05} M ${x * L * 0.5 + k * 0.6} ${-k * 1.9} l ${-k * 0.05} ${k * 0.35}`}
+                strokeWidth={1.2}
+                fill="none"
+              />
+            </g>
+          ))}
+        </>
+      );
+      break;
+    }
+    case 'button': {
+      const y = e.closed ? 0 : -L * 0.1;
+      body = (
+        <>
+          {lead(L * 0.16)}
+          <circle cx={-L * 0.16} r={2.5} className="fill-text" />
+          <circle cx={L * 0.16} r={2.5} className="fill-text" />
+          <line x1={-L * 0.19} y1={y} x2={L * 0.19} y2={y} className={tone} strokeWidth={sw} />
+          <line x1={0} y1={y} x2={0} y2={y - L * 0.14} className={tone} strokeWidth={sw} />
+          <line
+            x1={-L * 0.06}
+            y1={y - L * 0.14}
+            x2={L * 0.06}
+            y2={y - L * 0.14}
+            className={tone}
+            strokeWidth={sw}
+          />
+        </>
+      );
+      break;
+    }
     case 'fuse':
       body = (
         <>
@@ -1040,6 +1142,51 @@ function Real({
             strokeWidth={4}
             strokeLinecap="round"
           />
+        </>
+      );
+      break;
+    case 'led': {
+      const c = LED_COLOR[e.color ?? 'red'];
+      const d = e.rev ? -1 : 1;
+      body = (
+        <>
+          {lead(L * 0.14)}
+          <rect
+            x={-L * 0.15}
+            y={-L * 0.11}
+            width={L * 0.3}
+            height={L * 0.22}
+            rx={4}
+            className={`fill-text/80 ${ring}`}
+            strokeWidth={1.2}
+          />
+          <circle cx={-d * L * 0.1} cy={L * 0.07} r={2.2} fill="#d63a2c" />
+          {glow > 0.02 ? <circle r={L * 0.2} fill={c} opacity={0.25 * glow} /> : null}
+          <circle
+            r={L * 0.075}
+            fill={burnt ? '#3a3633' : c}
+            fillOpacity={0.45 + 0.55 * glow}
+            className={ring}
+            strokeWidth={1}
+          />
+        </>
+      );
+      break;
+    }
+    case 'button':
+      body = (
+        <>
+          {lead(L * 0.16)}
+          <rect
+            x={-L * 0.16}
+            y={-L * 0.13}
+            width={L * 0.32}
+            height={L * 0.26}
+            rx={4}
+            className={`fill-text/80 ${ring}`}
+            strokeWidth={1.2}
+          />
+          <circle r={L * (e.closed ? 0.075 : 0.09)} fill="#c8302a" />
         </>
       );
       break;
