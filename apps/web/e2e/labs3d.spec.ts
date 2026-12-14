@@ -172,6 +172,8 @@ for (const width of [390, 1440])
 test('inclined plane: reviewed and published, forces and the rest condition', async ({
   browser,
 }) => {
+  // Continuous WebGL on CI's software renderer: the slow-test budget (×3).
+  test.slow();
   const page = reviewerPage;
   await page.goto('/ru/studio/labs');
   await page.getByRole('link', { name: 'Брусок на наклонной плоскости' }).click();
@@ -304,6 +306,8 @@ test('spring pendulum: period does not depend on the amplitude, energy grows as 
 test('circuit: Ohm law, series and parallel rules, the switch and the meters', async ({
   browser,
 }) => {
+  // Continuous WebGL on CI's software renderer: the slow-test budget (×3).
+  test.slow();
   await reviewAndPublish(reviewerPage, 'Закон Ома и соединения проводников');
   const page = await newPage(browser);
   await page.goto('/ru/labs/circuit');
