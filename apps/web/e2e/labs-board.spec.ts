@@ -150,3 +150,29 @@ test('the real board look shows the same circuit with dial meters', async ({ bro
   await expect(page.locator('[data-needle]').first()).toBeVisible();
   await expect(page.getByTestId('readout-I')).not.toContainText('—');
 });
+
+test('free mode: a jumper joins two terminals that are not neighbours', async ({ browser }) => {
+  const page = await newPage(browser);
+  await page.goto('/ru/labs/board');
+  await page.getByRole('button', { name: '2D', exact: true }).click();
+  await expect(page.getByTestId('readout-I')).toContainText('0,3 А');
+
+  await page.getByTestId('palette-jumper').click();
+  await expect(page.getByTestId('kit-lab')).toContainText('Коснись клеммы, от которой');
+  await page.getByTestId('node-2-0').click();
+  await expect(page.getByTestId('node-2-0')).toHaveAttribute('data-from', 'true');
+  // The same terminal again cancels; then the jumper goes from the top rail to the bottom one.
+  await page.getByTestId('node-2-0').click();
+  await expect(page.locator('[data-jumper]')).toHaveCount(0);
+  await page.getByTestId('node-2-0').click();
+  await page.getByTestId('node-2-2').click();
+  await expect(page.locator('[data-jumper]')).toHaveCount(1);
+  // R2 is shorted by the jumper: 4,5 / 10 = 0,45 A, and the charges run along it.
+  await expect(page.getByTestId('readout-I')).toContainText('0,45 А');
+  await expect(page.locator('[data-jumper] [data-flow]')).toBeAttached();
+  await expect(page.getByTestId('board-selected')).toContainText('провод-перемычка');
+
+  await page.getByTestId('board-delete').click();
+  await expect(page.locator('[data-jumper]')).toHaveCount(0);
+  await expect(page.getByTestId('readout-I')).toContainText('0,3 А');
+});

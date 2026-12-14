@@ -73,6 +73,22 @@ const elementSchema = z.object({
     .min(0)
     .max(BOARD_GY - 1),
   dir: z.enum(['h', 'v']),
+  /**
+   * Jumper wire (kind `wire` only): its second end is node (x2, y2) anywhere on the board, not the
+   * neighbouring node. `dir` is then ignored.
+   */
+  x2: z
+    .number()
+    .int()
+    .min(0)
+    .max(BOARD_GX - 1)
+    .optional(),
+  y2: z
+    .number()
+    .int()
+    .min(0)
+    .max(BOARD_GY - 1)
+    .optional(),
   /** «+» at node b instead of a (sources and meters). */
   rev: z.boolean().default(false),
   /** Battery: EMF, V and internal resistance, Ω. */
@@ -108,9 +124,14 @@ const stateSchema = z.object({
 });
 export type BoardState = z.infer<typeof stateSchema>;
 
+/** A jumper: a flexible wire between any two terminals (not along one edge of the grid). */
+export const isJumper = (
+  e: Pick<BoardElement, 'kind' | 'x2' | 'y2'>,
+): e is BoardElement & { x2: number; y2: number } =>
+  e.kind === 'wire' && e.x2 !== undefined && e.y2 !== undefined;
 export const nodeA = (e: BoardElement) => `${e.x},${e.y}`;
 export const nodeB = (e: BoardElement) =>
-  e.dir === 'h' ? `${e.x + 1},${e.y}` : `${e.x},${e.y + 1}`;
+  isJumper(e) ? `${e.x2},${e.y2}` : e.dir === 'h' ? `${e.x + 1},${e.y}` : `${e.x},${e.y + 1}`;
 export const isSource = (e: BoardElement) => e.kind === 'battery';
 export const isLoad = (e: BoardElement) =>
   e.kind === 'resistor' || e.kind === 'lamp' || e.kind === 'heater' || e.kind === 'rheostat';
@@ -233,7 +254,8 @@ function overload(e: BoardElement, I: number, U: number): number {
 
 /** Solves the board, burning overloaded elements one by one (the worst first). */
 export function runBoard(s: BoardState): BoardRun {
-  const els = s.elements;
+  // A jumper with both ends in one terminal joins nothing.
+  const els = s.elements.filter((e) => nodeA(e) !== nodeB(e));
   const burnt = new Set(s.burnt);
   const newly: string[] = [];
   for (let iter = 0; iter <= els.length; iter++) {
@@ -320,6 +342,8 @@ function check(s: BoardState): Issue[] {
   const out: Issue[] = [...overLimits({ elements: s.elements.length, sources }, BOARD_LIMITS)];
   const seen = new Set<string>();
   for (const e of s.elements) {
+    // Jumpers join any two terminals; several may run between the same ones.
+    if (isJumper(e)) continue;
     if (e.dir === 'h' ? e.x >= BOARD_GX - 1 : e.y >= BOARD_GY - 1)
       out.push(issue('impossible', 'offBoard', {}, e.id));
     const key = `${e.x},${e.y},${e.dir}`;

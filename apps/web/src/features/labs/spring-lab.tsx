@@ -10,6 +10,7 @@ import { useTranslations } from 'next-intl';
 import dynamic from 'next/dynamic';
 import { useCallback, useMemo, useRef, useState, type ReactNode } from 'react';
 import { LabThemeToggle } from './lab-theme';
+import { LabFullscreenToggle } from './lab-fullscreen';
 import { SpringSide2D } from './spring-views';
 import { unitText } from './units';
 import { useLabSession } from './use-lab-session';
@@ -243,6 +244,7 @@ export default function SpringLab({
 
             <div className="absolute top-4 right-4 flex items-center gap-2">
               <LabThemeToggle />
+              <LabFullscreenToggle />
               <ViewToggle
                 view={view.view}
                 canUse3d={view.webgl}

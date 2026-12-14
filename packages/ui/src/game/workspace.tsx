@@ -3,7 +3,10 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { cn } from '../cn.ts';
 
-/** Simulation area with an optional full-screen mode (when the browser allows it). */
+/**
+ * Simulation area with an optional full-screen mode (when the browser allows it and labels are
+ * given). Labs in a studio frame open the whole studio full-screen instead (LabFullscreenToggle).
+ */
 export function GameWorkspace({
   label,
   fullscreenLabel,
@@ -12,8 +15,8 @@ export function GameWorkspace({
   className,
 }: {
   label: string;
-  fullscreenLabel: string;
-  exitFullscreenLabel: string;
+  fullscreenLabel?: string;
+  exitFullscreenLabel?: string;
   children: ReactNode;
   className?: string;
 }) {
@@ -43,7 +46,7 @@ export function GameWorkspace({
         className,
       )}
     >
-      {canFullscreen ? (
+      {canFullscreen && fullscreenLabel ? (
         <button
           type="button"
           onClick={toggle}

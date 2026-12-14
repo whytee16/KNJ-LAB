@@ -83,6 +83,22 @@ test('the oscilloscope shows the source and a chosen part over time', async ({ b
   await expect(channels).toHaveCount(1);
 });
 
+test('the studio opens full-screen and returns', async ({ browser }) => {
+  const page = await newPage(browser);
+  await page.goto('/ru/labs/board');
+  const full = () =>
+    page.evaluate(
+      () =>
+        Boolean(document.fullscreenElement?.classList.contains('lab-studio')) ||
+        Boolean(document.querySelector('.lab-studio[data-lab-full]')),
+    );
+  await page.getByTestId('lab-fullscreen').click();
+  await expect.poll(full).toBe(true);
+  await expect(page.getByTestId('lab-fullscreen')).toHaveAttribute('aria-pressed', 'true');
+  await page.getByTestId('lab-fullscreen').click();
+  await expect.poll(full).toBe(false);
+});
+
 test('the theme is one setting: chosen once, kept after a reload', async ({ browser }) => {
   const page = await newPage(browser);
   await page.goto('/ru/labs/board');
@@ -101,7 +117,7 @@ test('the dark theme switches the whole platform, not only the labs', async ({ b
   // The header switch shows from 640px; on phones the same switch is in the menu.
   const page = await newPage(browser, { viewport: { width: 1280, height: 900 } });
   await page.goto('/ru/learn');
-  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(250, 246, 239)');
+  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(245, 239, 229)');
   await page.getByTestId('site-theme').click();
   await expect(page.locator('html')).toHaveAttribute('data-lab-theme', 'dark');
   await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(20, 18, 15)');

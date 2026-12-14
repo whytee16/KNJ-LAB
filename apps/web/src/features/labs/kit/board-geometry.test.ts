@@ -2,12 +2,16 @@ import { board, runBoard } from '@knj/physics';
 import { describe, expect, it } from 'vitest';
 import {
   chargeSpeed,
+  edgeEnds,
   edgeFrame,
   experimentSteps,
   freeSlots,
   lampCircuit,
+  jumperPath,
   lampPowerCurve,
+  nearestNode,
   nearestSlot,
+  nodeAt,
   resistorBands,
 } from './board-geometry';
 
@@ -70,5 +74,31 @@ describe('circuit studio geometry', () => {
     expect(chargeSpeed(0)).toBe(0);
     expect(chargeSpeed(0.5)).toBeGreaterThan(chargeSpeed(0.1));
     expect(chargeSpeed(-0.3)).toBeLessThan(0);
+  });
+
+  it('a jumper takes no edge, ends at its second terminal and arches over the board', () => {
+    const s = lampCircuit();
+    const before = freeSlots(s).length;
+    const j = {
+      id: 'j',
+      kind: 'wire' as const,
+      x: 0,
+      y: 0,
+      dir: 'h' as const,
+      rev: false,
+      x2: 6,
+      y2: 3,
+    };
+    expect(freeSlots({ ...s, elements: [...s.elements, j] }).length).toBe(before);
+    const [a, b] = edgeEnds(j);
+    expect(a).toEqual(nodeAt(0, 0));
+    expect(b).toEqual(nodeAt(6, 3));
+    const path = jumperPath(a, b);
+    expect(path[0]).toEqual(a);
+    expect(path.at(-1)![0]).toBeCloseTo(b[0]);
+    expect(Math.max(...path.map((p) => p[1]))).toBeGreaterThan(a[1] + 0.4);
+    const n = nodeAt(2, 1);
+    expect(nearestNode(n[0] + 0.3, n[2] - 0.2)).toEqual({ x: 2, y: 1 });
+    expect(nearestNode(100, 0)).toBeNull();
   });
 });

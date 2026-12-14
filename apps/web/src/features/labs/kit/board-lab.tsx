@@ -7,6 +7,7 @@ import {
   BOARD_LIMITS,
   BOARD_VOLTMETER,
   board,
+  isJumper,
   isLoad,
   isSource,
   meterValue,
@@ -25,6 +26,7 @@ import { fmtNum, GameChart } from '@knj/ui/game';
 import { type SceneCamera, useViewMode, ViewToggle } from '@knj/ui/game3d';
 import {
   Activity,
+  Cable,
   Check,
   Circle,
   Focus,
@@ -48,6 +50,7 @@ import {
   type PointerEvent as RPointerEvent,
 } from 'react';
 import { LabThemeToggle } from '../lab-theme';
+import { LabFullscreenToggle } from '../lab-fullscreen';
 import { Board, caption, ElementFields, type BoardT } from './board-2d';
 import {
   edgeFrame,
@@ -238,7 +241,13 @@ function Studio({
   const onPicker = useCallback((p: BoardPicker | null) => {
     picker.current = p;
   }, []);
-  const [tool, setTool] = useState<'select' | BoardKind>('select');
+  const [tool, setToolRaw] = useState<'select' | 'jumper' | BoardKind>('select');
+  // Jumper tool: the terminal tapped first (the wire is laid after the second tap).
+  const [jumperFrom, setJumperFrom] = useState<{ x: number; y: number } | null>(null);
+  const setTool = (v: 'select' | 'jumper' | BoardKind) => {
+    setToolRaw(v);
+    setJumperFrom(null);
+  };
   // The flat look is a view preference: the school diagram by default, as in textbooks and the ЕНТ.
   const [look, setLook] = useState<'scheme' | 'real'>('scheme');
   const [selected, setSelected] = useState<string | null>(null);
@@ -289,6 +298,7 @@ function Studio({
 
   const loads = state.elements.filter(isLoad);
   const label = (e: BoardElement) => {
+    if (isJumper(e)) return t('jumper');
     const n = loads.indexOf(e);
     const letter =
       e.kind === 'lamp' ? t('short.lamp') : e.kind === 'heater' ? t('short.heater') : 'R';
@@ -301,6 +311,28 @@ function Studio({
     setState({ ...s, elements: [...s.elements, el] });
     setSelected(el.id);
   };
+  /** Jumper tool: the first tap picks a terminal, the second lays the wire (same one: cancel). */
+  const onNode = (x: number, y: number) => {
+    const from = jumperFrom;
+    if (!from) return setJumperFrom({ x, y });
+    setJumperFrom(null);
+    if (from.x === x && from.y === y) return;
+    const s = stateRef.current;
+    const el: BoardElement = {
+      id: nextId(s),
+      kind: 'wire',
+      x: from.x,
+      y: from.y,
+      dir: 'h',
+      rev: false,
+      x2: x,
+      y2: y,
+    };
+    setState({ ...s, elements: [...s.elements, el] });
+    setSelected(el.id);
+  };
+  const toolHint =
+    tool === 'jumper' ? (jumperFrom ? t('hintJumperTo') : t('hintJumperFrom')) : null;
   const move = (id: string, slot: Slot) => {
     const s = stateRef.current;
     setState({ ...s, elements: s.elements.map((e) => (e.id === id ? { ...e, ...slot } : e)) });
@@ -440,6 +472,20 @@ function Studio({
           <KindIcon kind={kd} />
         </button>
       ))}
+      <button
+        type="button"
+        aria-pressed={tool === 'jumper'}
+        aria-label={t('jumperTool')}
+        title={t('jumperTool')}
+        onClick={() => setTool('jumper')}
+        className={cn(
+          'grid size-11 place-items-center rounded-full transition-colors duration-150',
+          tool === 'jumper' ? 'bg-accent text-accent-contrast' : 'text-text hover:bg-surface-muted',
+        )}
+        data-testid="palette-jumper"
+      >
+        <Cable aria-hidden="true" size={18} />
+      </button>
     </div>
   );
 
@@ -476,6 +522,8 @@ function Studio({
                   run={run}
                   selected={selected}
                   tool={tool}
+                  jumperFrom={jumperFrom}
+                  onNode={onNode}
                   xray={xray}
                   charges={charges}
                   speed={animSpeed}
@@ -486,7 +534,7 @@ function Studio({
                   burntText={t('burnt')}
                   needle={needle}
                   onSelect={select}
-                  onPlace={(s) => tool !== 'select' && place(s, tool)}
+                  onPlace={(s) => tool !== 'select' && tool !== 'jumper' && place(s, tool)}
                   onMove={move}
                   cameraRef={camera}
                   frame={frame}
@@ -501,7 +549,11 @@ function Studio({
                     tool={tool}
                     selected={selected}
                     onSelect={select}
-                    onPlace={(x, y, dir) => tool !== 'select' && place({ x, y, dir }, tool)}
+                    onPlace={(x, y, dir) =>
+                      tool !== 'select' && tool !== 'jumper' && place({ x, y, dir }, tool)
+                    }
+                    jumperFrom={jumperFrom}
+                    onNode={onNode}
                     label={label}
                     hideI={hideI}
                     hideU={hideU}
@@ -516,6 +568,7 @@ function Studio({
               ) : null}
               <div className="absolute top-4 right-4 flex items-center gap-2">
                 <LabThemeToggle />
+                <LabFullscreenToggle />
                 <ViewToggle
                   view={view.view}
                   canUse3d={view.webgl}
@@ -526,7 +579,7 @@ function Studio({
               {three ? (
                 <>
                   <p className="pointer-events-none absolute bottom-4 left-20 max-w-xs text-xs text-text-muted max-sm:hidden">
-                    {tool === 'select' ? t('studio.hint3d') : t('hintPlace')}
+                    {toolHint ?? (tool === 'select' ? t('studio.hint3d') : t('hintPlace'))}
                   </p>
                   <div
                     role="group"
@@ -601,7 +654,7 @@ function Studio({
               <div className="flex flex-col gap-4" data-testid="board-selected">
                 <div>
                   <p className="text-lg font-semibold" id="board-sel">
-                    {label(sel) === t(`kinds.${sel.kind}`)
+                    {label(sel) === t(`kinds.${sel.kind}`) || isJumper(sel)
                       ? label(sel)
                       : `${label(sel)} · ${t(`kinds.${sel.kind}`)}`}
                   </p>
@@ -671,6 +724,9 @@ function Studio({
                 ) : null}
                 {sel.kind === 'battery' ? (
                   <p className="text-sm text-text-muted">{t('studio.polarity')}</p>
+                ) : null}
+                {isJumper(sel) ? (
+                  <p className="text-sm text-text-muted">{t('jumperInfo')}</p>
                 ) : null}
                 {sel.kind === 'ammeter' || sel.kind === 'voltmeter' ? (
                   <MeterInside e={sel} t={t} u={u} />
@@ -894,6 +950,7 @@ function Studio({
                 options={[
                   { value: 'select', label: t('select') },
                   ...BOARD_KINDS.map((kd) => ({ value: kd, label: t(`kinds.${kd}`) })),
+                  { value: 'jumper', label: t('jumperTool') },
                 ]}
                 onChange={setTool}
                 testId="board-tool"
@@ -920,7 +977,7 @@ function Studio({
               </span>
             </div>
             <p className="text-xs text-text-muted">
-              {tool === 'select' ? t('hintSelect') : t('hintPlace')}
+              {toolHint ?? (tool === 'select' ? t('hintSelect') : t('hintPlace'))}
             </p>
             {hidden === null ? (
               <div className="flex flex-col gap-2 border-t border-border/70 pt-4">
