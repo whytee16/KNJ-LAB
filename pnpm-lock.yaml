@@ -35,6 +35,9 @@ importers:
       '@fontsource-variable/jetbrains-mono':
         specifier: 5.3.1
         version: 5.3.1
+      '@knj/algebra':
+        specifier: workspace:*
+        version: link:../../packages/algebra
       '@knj/content-schema':
         specifier: workspace:*
         version: link:../../packages/content-schema
@@ -153,6 +156,25 @@ importers:
       tailwindcss:
         specifier: 4.3.5
         version: 4.3.5
+      typescript:
+        specifier: 5.9.3
+        version: 5.9.3
+      vitest:
+        specifier: 5.1.1
+        version: 5.1.1(@types/node@22.20.5)(jsdom@31.0.1(@noble/hashes@2.4.0))(vite@8.3.8(@types/node@22.20.5)(jiti@2.7.0))
+
+  packages/algebra:
+    dependencies:
+      '@knj/geometry':
+        specifier: workspace:*
+        version: link:../geometry
+      '@knj/lab-kit':
+        specifier: workspace:*
+        version: link:../lab-kit
+      zod:
+        specifier: 4.6.7
+        version: 4.6.7
+    devDependencies:
       typescript:
         specifier: 5.9.3
         version: 5.9.3

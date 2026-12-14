@@ -10,11 +10,13 @@ import { taskSpecSchema, taskTextsSchema } from '../packages/task-engine/src/spe
 import { labExpected } from '../packages/lab-kit/src/task-check.ts';
 import { PHYSICS_KIT_LABS } from '../packages/physics/src/kit/index.ts';
 import { geometryLab } from '../packages/geometry/src/lab.ts';
+import { trig } from '../packages/algebra/src/trig.ts';
 
 // Kit labs a task may link to (ADR-0017); the lab's answer must agree with the task's answer.
 const KIT_LABS: Record<string, Parameters<typeof labExpected>[0]> = {
   ...PHYSICS_KIT_LABS,
   [geometryLab.code]: geometryLab as Parameters<typeof labExpected>[0],
+  [trig.code]: trig as Parameters<typeof labExpected>[0],
 };
 
 const RUNS = Number(process.env.CHECK_RUNS ?? 200);

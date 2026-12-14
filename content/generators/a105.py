@@ -76,4 +76,21 @@ topic = {"slug": "trig-equations", "subject": "algebra", "locale": "ru",
  "objectives": ["решать простейшие тригонометрические уравнения", "решать уравнения заменой и разложением на множители", "отбирать корни на заданном отрезке"],
  "theory": "## Простейшие уравнения\n\n$$\n\\sin x = a:\\ x = (-1)^n\\arcsin a + \\pi n, \\quad |a| \\le 1;\n$$\n\n$$\n\\cos x = a:\\ x = \\pm\\arccos a + 2\\pi n; \\qquad \\operatorname{tg} x = a:\\ x = \\operatorname{arctg} a + \\pi n.\n$$\n\n## Методы\n\n- замена переменной: $2\\sin^2 x - \\sin x - 1 = 0 \\Rightarrow t = \\sin x$;\n- разложение на множители: $\\sin x\\cos x = 0$;\n- однородные уравнения — деление на $\\cos^2 x$.\n\n## Отбор корней\n\nКорни на отрезке удобно отмечать на единичной окружности.\n\n**Пример.** $\\sin x = \\dfrac{1}{2}$ на $[0°;\\ 360°)$: $30°$ и $150°$.",
  "mistakes": ["забывают вторую серию корней для синуса", "делят на выражение, которое может быть нулём, и теряют корни", "не проверяют ограничение $|a| \\le 1$"]}
+SIN, COS, TG = {'fn': 'sin'}, {'fn': 'cos'}, {'fn': 'tg'}
+labs(T, {
+    0: lab('trig', 'x1', options=SIN, a='1 / 2', **{'from': 0, 'to': 90}),
+    1: lab('trig', 'x1', options=COS, a='1 / 2', **{'from': 0, 'to': 90}),
+    2: lab('trig', 'x1', options={**TG, 'ends': 'open'}, a=1, **{'from': 0, 'to': 90}),
+    3: lab('trig', 'x1', options=SIN, a=1, **{'from': 0, 'to': 360}),
+    4: lab('trig', 'x1', options=COS, a=-1, **{'from': 0, 'to': 360}),
+    11: lab('trig', 'nRoots', options=SIN, a=0, **{'from': 0, 'to': 'n'}),
+    14: lab('trig', 'x1', options={**COS, 'ends': 'leftOpen'}, a=0, **{'from': 0, 'to': 360}),
+    17: lab('trig', 'nRoots', options=SIN, a='1 / 2', **{'from': 0, 'to': 360}),
+    18: lab('trig', 'sumRoots', options=SIN, a='sqrt(3) / 2', **{'from': 0, 'to': 360}),
+    19: lab('trig', 'x1', options={**TG, 'ends': 'open'}, a='sqrt(3)', **{'from': 90, 'to': 270}),
+    43: lab('trig', 'sumRoots', options={**COS, 'ends': 'rightOpen'}, a='1 / 2', **{'from': 0, 'to': 360}),
+    55: lab('trig', 'nRoots', options={**SIN, 'ends': 'rightOpen'}, a='1 / 2', k='k', **{'from': 0, 'to': 360}),
+    56: lab('trig', 'xN', options={**COS, 'ends': 'rightOpen'}, a='sqrt(2) / 2', **{'from': -360, 'to': 0}),
+    58: lab('trig', 'xN', options=SIN, a='sin(a * pi / 180)', **{'from': 0, 'to': 180}),
+})
 write('algebra', 'trig-equations', T, topic=topic)

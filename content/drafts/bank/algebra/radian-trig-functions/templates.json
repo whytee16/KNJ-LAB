@@ -70,7 +70,14 @@
       "constraints": [],
       "answer": "sin(pi / k)",
       "tolerance": {},
-      "decimals": 2
+      "decimals": 2,
+      "lab": {
+        "code": "trig",
+        "values": {
+          "anglePi": "1 / k"
+        },
+        "ask": "sin"
+      }
     },
     "texts": {
       "ru": {
@@ -95,7 +102,14 @@
       "constraints": [],
       "answer": "cos(pi / k)",
       "tolerance": {},
-      "decimals": 2
+      "decimals": 2,
+      "lab": {
+        "code": "trig",
+        "values": {
+          "anglePi": "1 / k"
+        },
+        "ask": "cos"
+      }
     },
     "texts": {
       "ru": {
@@ -152,7 +166,14 @@
       },
       "answer": "sin(a * pi / 180)",
       "tolerance": {},
-      "decimals": 2
+      "decimals": 2,
+      "lab": {
+        "code": "trig",
+        "values": {
+          "angle": "a"
+        },
+        "ask": "sin"
+      }
     },
     "texts": {
       "ru": {
@@ -375,7 +396,14 @@
       },
       "answer": "cos(a * pi / 180)",
       "tolerance": {},
-      "decimals": 2
+      "decimals": 2,
+      "lab": {
+        "code": "trig",
+        "values": {
+          "angle": "a"
+        },
+        "ask": "cos"
+      }
     },
     "texts": {
       "ru": {
@@ -393,7 +421,14 @@
       "params": [],
       "constraints": [],
       "answer": "-0.5",
-      "tolerance": {}
+      "tolerance": {},
+      "lab": {
+        "code": "trig",
+        "values": {
+          "anglePi": "7 / 6"
+        },
+        "ask": "sin"
+      }
     },
     "texts": {
       "ru": {
@@ -411,7 +446,14 @@
       "params": [],
       "constraints": [],
       "answer": "0.5",
-      "tolerance": {}
+      "tolerance": {},
+      "lab": {
+        "code": "trig",
+        "values": {
+          "anglePi": "5 / 3"
+        },
+        "ask": "cos"
+      }
     },
     "texts": {
       "ru": {
@@ -429,7 +471,14 @@
       "params": [],
       "constraints": [],
       "answer": "-1",
-      "tolerance": {}
+      "tolerance": {},
+      "lab": {
+        "code": "trig",
+        "values": {
+          "anglePi": "3 / 4"
+        },
+        "ask": "tg"
+      }
     },
     "texts": {
       "ru": {
@@ -454,7 +503,14 @@
       "constraints": [],
       "answer": "-sin(pi / k)",
       "tolerance": {},
-      "decimals": 2
+      "decimals": 2,
+      "lab": {
+        "code": "trig",
+        "values": {
+          "anglePi": "-1 / k"
+        },
+        "ask": "sin"
+      }
     },
     "texts": {
       "ru": {
@@ -800,7 +856,14 @@
       "params": [],
       "constraints": [],
       "answer": "0.5",
-      "tolerance": {}
+      "tolerance": {},
+      "lab": {
+        "code": "trig",
+        "values": {
+          "anglePi": "25 / 6"
+        },
+        "ask": "sin"
+      }
     },
     "texts": {
       "ru": {
@@ -818,7 +881,14 @@
       "params": [],
       "constraints": [],
       "answer": "0.5",
-      "tolerance": {}
+      "tolerance": {},
+      "lab": {
+        "code": "trig",
+        "values": {
+          "anglePi": "-17 / 3"
+        },
+        "ask": "cos"
+      }
     },
     "texts": {
       "ru": {
@@ -836,7 +906,14 @@
       "params": [],
       "constraints": [],
       "answer": "1",
-      "tolerance": {}
+      "tolerance": {},
+      "lab": {
+        "code": "trig",
+        "values": {
+          "anglePi": "13 / 4"
+        },
+        "ask": "tg"
+      }
     },
     "texts": {
       "ru": {
@@ -1116,14 +1193,27 @@
         }
       ],
       "constraints": [],
-      "answer": "n * 2",
-      "tolerance": {}
+      "answer": "n",
+      "tolerance": {},
+      "lab": {
+        "code": "trig",
+        "values": {
+          "a": "s",
+          "fromPi": "0",
+          "toPi": "n"
+        },
+        "ask": "nRoots",
+        "options": {
+          "fn": "sin",
+          "unit": "rad"
+        }
+      }
     },
     "texts": {
       "ru": {
         "statement": "Сколько корней у уравнения $\\sin x = {{s}}$ на отрезке $[0;\\ {{n}}\\pi]$?",
         "hints": [],
-        "solution": "На каждом периоде по два корня."
+        "solution": "На каждом обороте $2\\pi$ по два корня, а отрезок $[0;\\ n\\pi]$ — это $\\dfrac{n}{2}$ оборотов."
       }
     }
   },
@@ -1400,7 +1490,21 @@
       ],
       "constraints": [],
       "answer": "n",
-      "tolerance": {}
+      "tolerance": {},
+      "lab": {
+        "code": "trig",
+        "values": {
+          "a": "c",
+          "fromPi": "0",
+          "toPi": "n"
+        },
+        "ask": "nRoots",
+        "options": {
+          "fn": "cos",
+          "ends": "open",
+          "unit": "rad"
+        }
+      }
     },
     "texts": {
       "ru": {

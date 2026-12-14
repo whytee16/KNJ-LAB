@@ -65,7 +65,7 @@ T += [
  formula(S, 'Запишите период функции $\\sin(kx)$ (переменная k, через pi).', '2 * pi / k', ['k'], '$T = 2\\pi/k$.', rng=(1, 9)),
 ]
 T += [
- num(H, 'Сколько корней у уравнения $\\sin x = {{s}}$ на отрезке $[0;\\ {{n}}\\pi]$?', 'n * 2', '', 'На каждом периоде по два корня.', [C('s', [0.3, 0.5, 0.7]), C('n', [2, 4, 6])]),
+ num(H, 'Сколько корней у уравнения $\\sin x = {{s}}$ на отрезке $[0;\\ {{n}}\\pi]$?', 'n', '', 'На каждом обороте $2\\pi$ по два корня, а отрезок $[0;\\ n\\pi]$ — это $\\dfrac{n}{2}$ оборотов.', [C('s', [0.3, 0.5, 0.7]), C('n', [2, 4, 6])]),
  num(H, 'Найдите область значений $y = {{a}}\\sin x + {{b}}\\cos x$: укажите наибольшее значение.', 'sqrt(a^2 + b^2)', '', 'Вспомогательный угол.', [C('t', [0, 1])], derived=[('a', 't == 0 ? 3 : 5'), ('b', 't == 0 ? 4 : 12')]),
  num(H, 'Найдите период функции $y = \\sin 2x + \\cos 3x$ (коэффициент при $\\pi$).', '2', '', 'НОК периодов $\\pi$ и $\\dfrac{2\\pi}{3}$ равно $2\\pi$.'),
  num(H, 'Вычислите $\\sin\\dfrac{\\pi}{5}\\sin\\dfrac{2\\pi}{5}\\sin\\dfrac{3\\pi}{5}\\sin\\dfrac{4\\pi}{5}$ (до тысячных).', '5 / 16', '', 'Известное произведение: $\\dfrac{5}{16}$.', decimals=3),
@@ -95,4 +95,19 @@ topic = {"slug": "radian-trig-functions", "subject": "algebra", "locale": "ru",
  "objectives": ["переводить градусы в радианы и обратно", "вычислять значения тригонометрических функций по единичной окружности", "применять чётность и периодичность"],
  "theory": "## Радианная мера\n\n$\\pi$ рад $= 180°$, 1 рад $\\approx 57°$. Длина дуги $l = r\\alpha$, площадь сектора $S = \\dfrac{r^2\\alpha}{2}$.\n\n## Единичная окружность\n\nТочка поворота на угол $x$: $(\\cos x;\\ \\sin x)$.\n\n## Свойства\n\n- $\\sin$ и $\\operatorname{tg}$ нечётные, $\\cos$ чётная;\n- период $\\sin$ и $\\cos$ — $2\\pi$, $\\operatorname{tg}$ — $\\pi$;\n- $-1 \\le \\sin x \\le 1$, $-1 \\le \\cos x \\le 1$.\n\n**Пример.** $\\sin\\dfrac{25\\pi}{6} = \\sin\\left(4\\pi + \\dfrac{\\pi}{6}\\right) = \\dfrac{1}{2}$.",
  "mistakes": ["путают градусы и радианы в калькуляторе", "теряют знак по четверти", "считают период тангенса равным $2\\pi$"]}
+labs(T, {
+    2: lab('trig', 'sin', anglePi='1 / k'),
+    3: lab('trig', 'cos', anglePi='1 / k'),
+    4: lab('trig', 'sin', angle='a'),
+    14: lab('trig', 'cos', angle='a'),
+    15: lab('trig', 'sin', anglePi='7 / 6'),
+    16: lab('trig', 'cos', anglePi='5 / 3'),
+    17: lab('trig', 'tg', anglePi='3 / 4'),
+    18: lab('trig', 'sin', anglePi='-1 / k'),
+    30: lab('trig', 'sin', anglePi='25 / 6'),
+    31: lab('trig', 'cos', anglePi='-17 / 3'),
+    32: lab('trig', 'tg', anglePi='13 / 4'),
+    45: lab('trig', 'nRoots', options={'fn': 'sin', 'unit': 'rad'}, a='s', fromPi=0, toPi='n'),
+    58: lab('trig', 'nRoots', options={'fn': 'cos', 'ends': 'open', 'unit': 'rad'}, a='c', fromPi=0, toPi='n'),
+})
 write('algebra', 'radian-trig-functions', T, topic=topic)

@@ -129,7 +129,22 @@
         }
       ],
       "answer": "sum_sin",
-      "tolerance": {}
+      "tolerance": {},
+      "lab": {
+        "code": "trig",
+        "values": {
+          "a": "0",
+          "from": "0",
+          "to": "n * 180 / pi"
+        },
+        "ask": "ints",
+        "options": {
+          "fn": "sin",
+          "op": "gt",
+          "ends": "closed",
+          "unit": "rad"
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -147,7 +162,22 @@
       "params": [],
       "constraints": [],
       "answer": "0",
-      "tolerance": {}
+      "tolerance": {},
+      "lab": {
+        "code": "trig",
+        "values": {
+          "a": "1",
+          "fromPi": "0",
+          "toPi": "2"
+        },
+        "ask": "points",
+        "options": {
+          "fn": "cos",
+          "op": "gt",
+          "ends": "closed",
+          "unit": "rad"
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -311,7 +341,22 @@
       "params": [],
       "constraints": [],
       "answer": "1",
-      "tolerance": {}
+      "tolerance": {},
+      "lab": {
+        "code": "trig",
+        "values": {
+          "a": "0",
+          "fromPi": "0",
+          "toPi": "2"
+        },
+        "ask": "lengthPi",
+        "options": {
+          "fn": "sin",
+          "op": "ge",
+          "ends": "closed",
+          "unit": "rad"
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -422,7 +467,22 @@
       "constraints": [],
       "answer": "2 / 3",
       "tolerance": {},
-      "decimals": 2
+      "decimals": 2,
+      "lab": {
+        "code": "trig",
+        "values": {
+          "a": "1 / 2",
+          "fromPi": "0",
+          "toPi": "2"
+        },
+        "ask": "lengthPi",
+        "options": {
+          "fn": "sin",
+          "op": "ge",
+          "ends": "closed",
+          "unit": "rad"
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -441,7 +501,22 @@
       "constraints": [],
       "answer": "0.5",
       "tolerance": {},
-      "decimals": 1
+      "decimals": 1,
+      "lab": {
+        "code": "trig",
+        "values": {
+          "a": "sqrt(2) / 2",
+          "fromPi": "-1",
+          "toPi": "1"
+        },
+        "ask": "lengthPi",
+        "options": {
+          "fn": "cos",
+          "op": "ge",
+          "ends": "closed",
+          "unit": "rad"
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -459,7 +534,22 @@
       "params": [],
       "constraints": [],
       "answer": "3",
-      "tolerance": {}
+      "tolerance": {},
+      "lab": {
+        "code": "trig",
+        "values": {
+          "a": "0",
+          "from": "0",
+          "to": "6 * 180 / pi"
+        },
+        "ask": "ints",
+        "options": {
+          "fn": "cos",
+          "op": "lt",
+          "ends": "closed",
+          "unit": "rad"
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -610,7 +700,22 @@
       ],
       "constraints": [],
       "answer": "n / 2",
-      "tolerance": {}
+      "tolerance": {},
+      "lab": {
+        "code": "trig",
+        "values": {
+          "a": "1",
+          "fromPi": "0",
+          "toPi": "n"
+        },
+        "ask": "points",
+        "options": {
+          "fn": "sin",
+          "op": "ge",
+          "ends": "closed",
+          "unit": "rad"
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -722,7 +827,22 @@
       ],
       "constraints": [],
       "answer": "m == 3 ? 3 : (m == 5 ? 5 : 9)",
-      "tolerance": {}
+      "tolerance": {},
+      "lab": {
+        "code": "trig",
+        "values": {
+          "a": "0",
+          "from": "-m * 180 / pi",
+          "to": "m * 180 / pi"
+        },
+        "ask": "ints",
+        "options": {
+          "fn": "cos",
+          "op": "gt",
+          "ends": "closed",
+          "unit": "rad"
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -741,7 +861,22 @@
       "constraints": [],
       "answer": "2 / 3",
       "tolerance": {},
-      "decimals": 2
+      "decimals": 2,
+      "lab": {
+        "code": "trig",
+        "values": {
+          "a": "-1 / 2",
+          "fromPi": "0",
+          "toPi": "2"
+        },
+        "ask": "lengthPi",
+        "options": {
+          "fn": "sin",
+          "op": "le",
+          "ends": "closed",
+          "unit": "rad"
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -760,7 +895,23 @@
       "constraints": [],
       "answer": "0.5",
       "tolerance": {},
-      "decimals": 1
+      "decimals": 1,
+      "lab": {
+        "code": "trig",
+        "values": {
+          "a": "0",
+          "k": "2",
+          "fromPi": "0",
+          "toPi": "1"
+        },
+        "ask": "lengthPi",
+        "options": {
+          "fn": "cos",
+          "op": "ge",
+          "ends": "closed",
+          "unit": "rad"
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -894,7 +1045,22 @@
       ],
       "constraints": [],
       "answer": "n / 2 + 1",
-      "tolerance": {}
+      "tolerance": {},
+      "lab": {
+        "code": "trig",
+        "values": {
+          "a": "1",
+          "fromPi": "0",
+          "toPi": "n"
+        },
+        "ask": "points",
+        "options": {
+          "fn": "cos",
+          "op": "ge",
+          "ends": "closed",
+          "unit": "rad"
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -935,7 +1101,22 @@
       "params": [],
       "constraints": [],
       "answer": "2",
-      "tolerance": {}
+      "tolerance": {},
+      "lab": {
+        "code": "trig",
+        "values": {
+          "a": "0",
+          "from": "0",
+          "to": "6 * 180 / pi"
+        },
+        "ask": "ints",
+        "options": {
+          "fn": "tg",
+          "op": "gt",
+          "ends": "closed",
+          "unit": "rad"
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -1066,7 +1247,23 @@
       ],
       "constraints": [],
       "answer": "1",
-      "tolerance": {}
+      "tolerance": {},
+      "lab": {
+        "code": "trig",
+        "values": {
+          "a": "0",
+          "k": "k",
+          "fromPi": "0",
+          "toPi": "2"
+        },
+        "ask": "lengthPi",
+        "options": {
+          "fn": "sin",
+          "op": "gt",
+          "ends": "closed",
+          "unit": "rad"
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -1084,7 +1281,22 @@
       "params": [],
       "constraints": [],
       "answer": "11",
-      "tolerance": {}
+      "tolerance": {},
+      "lab": {
+        "code": "trig",
+        "values": {
+          "a": "0",
+          "from": "-10 * 180 / pi",
+          "to": "10 * 180 / pi"
+        },
+        "ask": "ints",
+        "options": {
+          "fn": "sin",
+          "op": "ge",
+          "ends": "closed",
+          "unit": "rad"
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -1103,7 +1315,22 @@
       "constraints": [],
       "answer": "0.25",
       "tolerance": {},
-      "decimals": 2
+      "decimals": 2,
+      "lab": {
+        "code": "trig",
+        "values": {
+          "a": "1",
+          "fromPi": "-1 / 2",
+          "toPi": "1 / 2"
+        },
+        "ask": "lengthPi",
+        "options": {
+          "fn": "tg",
+          "op": "ge",
+          "ends": "open",
+          "unit": "rad"
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -1230,7 +1457,22 @@
       "params": [],
       "constraints": [],
       "answer": "4",
-      "tolerance": {}
+      "tolerance": {},
+      "lab": {
+        "code": "trig",
+        "values": {
+          "a": "-1 / 2",
+          "from": "0",
+          "to": "10 * 180 / pi"
+        },
+        "ask": "ints",
+        "options": {
+          "fn": "cos",
+          "op": "le",
+          "ends": "closed",
+          "unit": "rad"
+        }
+      }
     },
     "texts": {
       "ru": {

@@ -90,4 +90,11 @@ topic = {"slug": "trig-graphs", "subject": "algebra", "locale": "ru",
  "objectives": ["читать свойства тригонометрических функций по графику", "находить период, наибольшее и наименьшее значения", "строить графики с помощью сдвигов и растяжений"],
  "theory": "## Свойства\n\n| Функция | Период | Значения | Чётность |\n|---|---|---|---|\n| $\\sin x$ | $2\\pi$ | $[-1; 1]$ | нечётная |\n| $\\cos x$ | $2\\pi$ | $[-1; 1]$ | чётная |\n| $\\operatorname{tg} x$ | $\\pi$ | все числа | нечётная |\n\n## Преобразования\n\n$y = A\\sin(kx + b) + c$: $A$ растягивает вдоль $Oy$, $k$ меняет период на $\\dfrac{2\\pi}{k}$, $c$ сдвигает вверх.\n\n**Пример.** У $y = 3\\sin 2x + 1$ период $\\pi$, значения от $-2$ до $4$.",
  "mistakes": ["считают период $\\sin kx$ равным $2\\pi k$", "путают направление сдвига $f(x - a)$", "забывают, что тангенс не определён в точках $\\dfrac{\\pi}{2} + \\pi n$"]}
+labs(T, {
+    3: lab('trig', 'sin', anglePi='1 / 2'),
+    14: lab('trig', 'nRoots', options={'fn': 'sin', 'unit': 'rad'}, a=0, fromPi=0, toPi=2),
+    19: lab('trig', 'nRoots', options={'fn': 'cos', 'unit': 'rad'}, a=0, fromPi=0, toPi='n'),
+    33: lab('trig', 'nRoots', options={'fn': 'sin', 'unit': 'rad'}, a='v', fromPi=0, toPi='n'),
+    49: lab('trig', 'nRoots', options={'fn': 'tg', 'unit': 'rad'}, a='v', fromPi=0, toPi='n'),
+})
 write('algebra', 'trig-graphs', T, topic=topic)

@@ -76,4 +76,27 @@ topic = {"slug": "trig-inequalities", "subject": "algebra", "locale": "ru",
  "objectives": ["решать неравенства $\\sin x > a$, $\\cos x > a$, $\\operatorname{tg} x > a$", "записывать ответ с учётом периода", "сводить неравенства к простейшим"],
  "theory": "## Метод единичной окружности\n\nДля $\\sin x > a$ проведите прямую $y = a$ и выделите дугу выше неё. Для $\\cos x > a$ — прямую $x = a$ и дугу правее. Концы дуги запишите против часовой стрелки и добавьте $2\\pi n$.\n\n**Пример.** $\\sin x \\ge \\dfrac{1}{2}$: $\\dfrac{\\pi}{6} + 2\\pi n \\le x \\le \\dfrac{5\\pi}{6} + 2\\pi n$.\n\n## Тангенс\n\n$\\operatorname{tg} x > a$: $\\operatorname{arctg} a + \\pi n < x < \\dfrac{\\pi}{2} + \\pi n$ (период $\\pi$).",
  "mistakes": ["записывают концы дуги не по направлению обхода", "добавляют $2\\pi n$ для тангенса вместо $\\pi n$", "забывают выколоть точки, где тангенс не определён"]}
+def ineq(ask, fn, op, ends='closed', **v):
+    return lab('trig', ask, options={'fn': fn, 'op': op, 'ends': ends, 'unit': 'rad'}, **v)
+
+
+RAD_ = '180 / pi'
+labs(T, {
+    5: ineq('ints', 'sin', 'gt', a=0, **{'from': 0, 'to': f'n * {RAD_}'}),
+    6: ineq('points', 'cos', 'gt', a=1, fromPi=0, toPi=2),
+    14: ineq('lengthPi', 'sin', 'ge', a=0, fromPi=0, toPi=2),
+    19: ineq('lengthPi', 'sin', 'ge', a='1 / 2', fromPi=0, toPi=2),
+    20: ineq('lengthPi', 'cos', 'ge', a='sqrt(2) / 2', fromPi=-1, toPi=1),
+    21: ineq('ints', 'cos', 'lt', a=0, **{'from': 0, 'to': f'6 * {RAD_}'}),
+    28: ineq('points', 'sin', 'ge', a=1, fromPi=0, toPi='n'),
+    33: ineq('ints', 'cos', 'gt', a=0, **{'from': f'-m * {RAD_}', 'to': f'm * {RAD_}'}),
+    34: ineq('lengthPi', 'sin', 'le', a='-1 / 2', fromPi=0, toPi=2),
+    35: ineq('lengthPi', 'cos', 'ge', a=0, k=2, fromPi=0, toPi=1),
+    41: ineq('points', 'cos', 'ge', a=1, fromPi=0, toPi='n'),
+    43: ineq('ints', 'tg', 'gt', a=0, **{'from': 0, 'to': f'6 * {RAD_}'}),
+    49: ineq('lengthPi', 'sin', 'gt', a=0, k='k', fromPi=0, toPi=2),
+    50: ineq('ints', 'sin', 'ge', a=0, **{'from': f'-10 * {RAD_}', 'to': f'10 * {RAD_}'}),
+    51: ineq('lengthPi', 'tg', 'ge', 'open', a=1, fromPi='-1 / 2', toPi='1 / 2'),
+    57: ineq('ints', 'cos', 'le', a='-1 / 2', **{'from': 0, 'to': f'10 * {RAD_}'}),
+})
 write('algebra', 'trig-inequalities', T, topic=topic)
