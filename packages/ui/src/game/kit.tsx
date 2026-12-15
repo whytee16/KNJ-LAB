@@ -229,7 +229,6 @@ export function LabIssues({
         .map((it, i) => (
           <li
             key={`${it.kind}-${i}`}
-            role={it.kind === 'impossible' ? 'alert' : 'status'}
             data-kind={it.kind}
             className={cn(
               'rounded-md border px-3 py-2 text-sm',
@@ -238,7 +237,10 @@ export function LabIssues({
               it.kind === 'note' && 'border-warning/40 bg-warning/10',
             )}
           >
-            <span className="font-semibold">{labels[it.kind]}</span> {it.text}
+            {/* The live role sits inside the item: a list may hold only list items. */}
+            <div role={it.kind === 'impossible' ? 'alert' : 'status'}>
+              <span className="font-semibold">{labels[it.kind]}</span> {it.text}
+            </div>
           </li>
         ))}
     </ul>

@@ -3,7 +3,14 @@
 import { chargeOffset, circuit, type CircuitParams } from '@knj/physics';
 import { useMeasuredWidth } from '@knj/ui/game';
 import { chargePositions, circuitLayout, type P2 } from './circuit-geometry';
-import type { CircuitLabels } from './circuit-scene3d';
+
+export interface CircuitLabels {
+  ammeter: string;
+  voltmeter: string;
+  R1: string;
+  R2: string;
+  source: string;
+}
 
 /** Circuit diagram with standard symbols; charges move along the wires. Drawing only. */
 export function CircuitSide2D({

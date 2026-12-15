@@ -3,6 +3,9 @@
 import {
   BOARD_GX,
   BOARD_GY,
+  isJumper,
+  nodeA,
+  nodeB,
   type BoardElement,
   type BoardKind,
   type BoardRun,
@@ -26,6 +29,8 @@ import {
   edgeFrame,
   freeSlots,
   glowOf,
+  jumperPath,
+  nearestNode,
   nearestSlot,
   nodeAt,
   slotKey,
@@ -58,7 +63,12 @@ export interface BoardSceneProps {
   state: BoardState;
   run: BoardRun | null;
   selected: string | null;
-  tool: 'select' | BoardKind;
+  tool: 'select' | 'jumper' | BoardKind;
+  /** Jumper tool: the terminal where the new jumper starts, and a tap on a terminal. */
+  jumperFrom?: { x: number; y: number } | null;
+  onNode?: (x: number, y: number) => void;
+  /** A push button held down on the board (down) and let go. */
+  onPress?: (id: string, down: boolean) => void;
   xray: boolean;
   charges: boolean;
   /** Animation speed: 1, slow motion (0,25; 0,1) or 0 (paused). */
@@ -79,6 +89,8 @@ export interface BoardSceneProps {
   frame: { camera: V3; target: V3; width: number };
   /** Receives the board picker (for dragging parts in from the palette). */
   onPicker: (p: BoardPicker | null) => void;
+  /** A ready circuit of another lab: parts cannot be moved, only looked at. */
+  fixed?: boolean;
 }
 
 const BOARD_W = (BOARD_GX - 1) * EDGE + 1.6;
@@ -116,6 +128,22 @@ const STRAIGHT = new THREE.LineCurve3(
 );
 
 const PER_EDGE = 5;
+
+/** A jumper's wire in scene coordinates, from terminal a to terminal b (its current runs a → b). */
+const jumperCurves = new Map<string, THREE.CatmullRomCurve3>();
+function jumperCurve(x: number, y: number, x2: number, y2: number): THREE.CatmullRomCurve3 {
+  const key = `${x},${y},${x2},${y2}`;
+  let c = jumperCurves.get(key);
+  if (!c) {
+    c = new THREE.CatmullRomCurve3(
+      jumperPath(nodeAt(x, y, TOP + LEAD_H), nodeAt(x2, y2, TOP + LEAD_H)).map(
+        (p) => new THREE.Vector3(...p),
+      ),
+    );
+    jumperCurves.set(key, c);
+  }
+  return c;
+}
 
 /** Marble texture, drawn once per theme: soft clouds and thin veins. */
 function useMarble(dark: boolean) {
@@ -202,11 +230,13 @@ function Charges({
       // The model's current runs a → b (inside a cell: from «−» to «+»).
       const ph = (phase.current.get(e.id) ?? Math.random()) + v * speed * Math.min(dt, 0.1);
       phase.current.set(e.id, ph);
-      const curve = pathOf(e);
-      const { at, turn } = edgeFrame(e);
+      const jumper = isJumper(e) ? jumperCurve(e.x, e.y, e.x2, e.y2) : null;
+      if (jumper && nodeA(e) === nodeB(e)) continue;
+      const curve = jumper ?? pathOf(e);
+      const { at, turn } = jumper ? { at: [0, 0, 0] as V3, turn: 0 } : edgeFrame(e);
       for (let k = 0; k < PER_EDGE; k++) {
         const s = (((ph + k / PER_EDGE) % 1) + 1) % 1;
-        if (curve instanceof THREE.CurvePath) curve.getPointAt(s, p);
+        if (curve instanceof THREE.CurvePath || jumper) curve.getPointAt(s, p);
         else curve.getPoint(s, p);
         p.applyAxisAngle(THREE.Object3D.DEFAULT_UP, turn);
         tmp.position.set(at[0] + p.x, at[1] + p.y, at[2] + p.z);
@@ -297,6 +327,7 @@ function Element3D({
   burntText,
   needle,
   onDown,
+  passive,
 }: {
   e: BoardElement;
   run: BoardRun | null;
@@ -311,6 +342,8 @@ function Element3D({
   burntText: string;
   needle: number | null;
   onDown: (ev: ThreeEvent<PointerEvent>) => void;
+  /** Taps go through the part (to the terminals while a jumper is drawn). */
+  passive?: boolean;
 }) {
   const tk = useTokens();
   const { at, turn } = edgeFrame(e);
@@ -321,16 +354,25 @@ function Element3D({
       ? Math.min(1, Math.abs(run && !burnt ? (run.I[e.id] ?? 0) : 0) / 0.5)
       : glowOf(e, run, burnt);
   const tall =
-    e.kind === 'lamp' ? 1.95 : e.kind === 'battery' ? 1.6 : e.kind === 'capacitor' ? 1.1 : 1;
+    e.kind === 'lamp'
+      ? 1.95
+      : e.kind === 'battery'
+        ? 1.6
+        : e.kind === 'capacitor'
+          ? 1.1
+          : // Low parts keep their captions low, clear of the row behind them.
+            e.kind === 'resistor'
+            ? 0.75
+            : 1;
   return (
     <group>
       <group
         position={at}
         rotation={[0, turn, 0]}
-        onPointerDown={onDown}
-        onClick={(ev) => ev.stopPropagation()}
-        onPointerOver={() => (document.body.style.cursor = 'pointer')}
-        onPointerOut={() => (document.body.style.cursor = '')}
+        onPointerDown={passive ? undefined : onDown}
+        onClick={passive ? undefined : (ev) => ev.stopPropagation()}
+        onPointerOver={passive ? undefined : () => (document.body.style.cursor = 'pointer')}
+        onPointerOut={passive ? undefined : () => (document.body.style.cursor = '')}
       >
         {/* Hit box: the whole edge (thin wires are hard to tap). */}
         <mesh position={[0, 0.4, 0]}>
@@ -378,6 +420,93 @@ function Element3D({
   );
 }
 
+/**
+ * A jumper: a flexible insulated lead with copper lugs, clamped under two terminal posts anywhere
+ * on the board (like the connecting leads of a school kit).
+ */
+function Jumper3D({
+  e,
+  run,
+  selected,
+  xray,
+  caption,
+  onDown,
+}: {
+  e: BoardElement & { x2: number; y2: number };
+  run: BoardRun | null;
+  selected: boolean;
+  xray: boolean;
+  caption: string;
+  onDown?: (ev: ThreeEvent<PointerEvent>) => void;
+}) {
+  const tk = useTokens();
+  const curve = jumperCurve(e.x, e.y, e.x2, e.y2);
+  const [geo, hit] = useMemo(
+    () => [
+      new THREE.TubeGeometry(curve, 72, 0.045, 12, false),
+      new THREE.TubeGeometry(curve, 24, 0.17, 6, false),
+    ],
+    [curve],
+  );
+  useEffect(
+    () => () => {
+      geo.dispose();
+      hit.dispose();
+    },
+    [geo, hit],
+  );
+  if (nodeA(e) === nodeB(e)) return null;
+  const ends = [curve.getPointAt(0), curve.getPointAt(1)];
+  const top = curve.getPointAt(0.5);
+  const glow = Math.min(1, Math.abs(run?.I[e.id] ?? 0) / 0.5);
+  return (
+    <group>
+      <group
+        onPointerDown={onDown}
+        onClick={onDown ? (ev) => ev.stopPropagation() : undefined}
+        onPointerOver={onDown ? () => (document.body.style.cursor = 'pointer') : undefined}
+        onPointerOut={onDown ? () => (document.body.style.cursor = '') : undefined}
+      >
+        <mesh geometry={hit}>
+          <meshBasicMaterial transparent opacity={0} depthWrite={false} />
+        </mesh>
+        <mesh geometry={geo} castShadow>
+          {/* Red PVC insulation; in X-ray the copper core shows through. */}
+          <meshStandardMaterial
+            color={selected ? tk.accent : '#b3322a'}
+            roughness={0.42}
+            metalness={0.05}
+            emissive="#ff9a3c"
+            emissiveIntensity={glow * 0.2}
+            transparent={xray}
+            opacity={xray ? 0.35 : 1}
+          />
+        </mesh>
+        {xray ? (
+          <mesh>
+            <tubeGeometry args={[curve, 72, 0.018, 8, false]} />
+            <meshStandardMaterial color="#d4904f" metalness={0.95} roughness={0.2} />
+          </mesh>
+        ) : null}
+        {ends.map((p, i) => (
+          // Spade lug under the post's cap.
+          <mesh key={i} position={[p.x, p.y, p.z]} castShadow>
+            <cylinderGeometry args={[0.075, 0.06, 0.12, 16]} />
+            <meshStandardMaterial color="#d4904f" metalness={0.95} roughness={0.25} />
+          </mesh>
+        ))}
+      </group>
+      {caption ? (
+        <Label3D
+          position={[top.x, top.y + 0.35, top.z]}
+          text={caption}
+          className={selected ? 'text-accent' : undefined}
+        />
+      ) : null}
+    </group>
+  );
+}
+
 /** 3D world of the circuit studio: the board with terminal posts and the apparatus on it. */
 export default function BoardScene3D(props: BoardSceneProps) {
   const { cameraRef, onPicker } = props;
@@ -417,6 +546,9 @@ function World({
   run,
   selected,
   tool,
+  jumperFrom = null,
+  onNode,
+  onPress,
   xray,
   charges,
   speed,
@@ -432,16 +564,18 @@ function World({
   cameraRef,
   pickRef,
   quality,
+  fixed,
 }: BoardSceneProps & { pickRef: RefObject<BoardPicker | null> }) {
   const tk = useTokens();
   const [hover, setHover] = useState<Slot | null>(null);
   const [moveTo, setMoveTo] = useState<Slot | null>(null);
+  const [hoverNode, setHoverNode] = useState<{ x: number; y: number } | null>(null);
   const drag = useRef<{ id: string; x: number; y: number; moved: boolean } | null>(null);
   const free = useMemo(() => freeSlots(state), [state]);
   const used = new Set<string>();
   for (const e of state.elements) {
-    used.add(`${e.x},${e.y}`);
-    used.add(e.dir === 'h' ? `${e.x + 1},${e.y}` : `${e.x},${e.y + 1}`);
+    used.add(nodeA(e));
+    used.add(nodeB(e));
   }
 
   // Moving a part: drag it to another free edge; the orbit waits meanwhile.
@@ -478,7 +612,8 @@ function World({
     };
   }, [cameraRef, pickRef, onMove]);
 
-  const placing = tool !== 'select';
+  const wiring = tool === 'jumper' && !!onNode && !fixed;
+  const placing = tool !== 'select' && tool !== 'jumper';
   const marble = useMarble(tk.dark);
 
   return (
@@ -515,13 +650,20 @@ function World({
         position={[0, TOP + 0.01, 0]}
         rotation={[-Math.PI / 2, 0, 0]}
         onPointerMove={(ev) => {
+          if (wiring) setHoverNode(nearestNode(ev.point.x, ev.point.z));
           if (!placing) return;
           setHover(nearestSlot(ev.point.x, ev.point.z, free));
         }}
-        onPointerOut={() => setHover(null)}
+        onPointerOut={() => {
+          setHover(null);
+          setHoverNode(null);
+        }}
         onClick={(ev) => {
           if (ev.delta > 6) return; // that was turning the view
-          if (placing) {
+          if (wiring) {
+            const n = nearestNode(ev.point.x, ev.point.z);
+            if (n) onNode!(n.x, n.y);
+          } else if (placing) {
             const s = nearestSlot(ev.point.x, ev.point.z, free);
             if (s) onPlace(s);
           } else onSelect(null);
@@ -535,32 +677,123 @@ function World({
         const y = Math.floor(i / BOARD_GX);
         return <Post key={i} at={nodeAt(x, y)} used={used.has(`${x},${y}`)} />;
       })}
-      {state.elements.map((e) => {
-        const burnt = state.burnt.includes(e.id);
-        return (
-          <Element3D
-            key={e.id}
-            e={e}
-            run={run}
-            burnt={burnt}
-            selected={e.id === selected}
-            xray={xray}
-            exploded={e.id === explodeId}
-            speed={speed}
-            high={quality === 'high'}
-            caption={caption(e)}
-            partName={partName}
-            burntText={burntText}
-            needle={needle(e)}
-            onDown={(ev) => {
-              ev.stopPropagation();
-              onSelect(e.id);
-              drag.current = { id: e.id, x: ev.clientX, y: ev.clientY, moved: false };
-              cameraRef.current?.lock?.(true);
-            }}
+      {wiring
+        ? // Every terminal is a target: a tall invisible column, easy to hit from any side.
+          Array.from({ length: BOARD_GX * BOARD_GY }, (_, i) => {
+            const x = i % BOARD_GX;
+            const y = Math.floor(i / BOARD_GX);
+            const at = nodeAt(x, y);
+            const from = jumperFrom?.x === x && jumperFrom.y === y;
+            const over = hoverNode?.x === x && hoverNode.y === y;
+            return (
+              <group key={`n${i}`} position={at}>
+                <mesh
+                  position={[0, 0.45, 0]}
+                  onPointerOver={(ev) => {
+                    ev.stopPropagation();
+                    setHoverNode({ x, y });
+                    document.body.style.cursor = 'pointer';
+                  }}
+                  onPointerOut={() => (document.body.style.cursor = '')}
+                  onClick={(ev) => {
+                    ev.stopPropagation();
+                    if (ev.delta > 6) return;
+                    onNode!(x, y);
+                  }}
+                >
+                  <cylinderGeometry args={[0.32, 0.32, 0.9, 12]} />
+                  <meshBasicMaterial transparent opacity={0} depthWrite={false} />
+                </mesh>
+                <mesh position={[0, 0.008, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+                  <ringGeometry args={[0.2, from || over ? 0.3 : 0.25, 32]} />
+                  <meshBasicMaterial
+                    color={tk.accent}
+                    transparent
+                    opacity={from ? 0.95 : over ? 0.8 : 0.45}
+                    depthWrite={false}
+                    toneMapped={false}
+                  />
+                </mesh>
+              </group>
+            );
+          })
+        : null}
+      {wiring &&
+      jumperFrom &&
+      hoverNode &&
+      !(hoverNode.x === jumperFrom.x && hoverNode.y === jumperFrom.y) ? (
+        <mesh>
+          <tubeGeometry
+            args={[
+              jumperCurve(jumperFrom.x, jumperFrom.y, hoverNode.x, hoverNode.y),
+              48,
+              0.045,
+              8,
+              false,
+            ]}
           />
-        );
-      })}
+          <meshBasicMaterial color={tk.accent} transparent opacity={0.45} depthWrite={false} />
+        </mesh>
+      ) : null}
+      {state.elements.filter(isJumper).map((e) => (
+        <Jumper3D
+          key={e.id}
+          e={e}
+          run={run}
+          selected={e.id === selected}
+          xray={xray}
+          caption={caption(e)}
+          onDown={
+            fixed || wiring
+              ? undefined
+              : (ev) => {
+                  ev.stopPropagation();
+                  onSelect(e.id);
+                }
+          }
+        />
+      ))}
+      {state.elements
+        .filter((e) => !isJumper(e))
+        .map((e) => {
+          const burnt = state.burnt.includes(e.id);
+          return (
+            <Element3D
+              key={e.id}
+              e={e}
+              run={run}
+              burnt={burnt}
+              selected={e.id === selected}
+              xray={xray}
+              exploded={e.id === explodeId}
+              speed={speed}
+              high={quality === 'high'}
+              caption={caption(e)}
+              partName={partName}
+              burntText={burntText}
+              needle={needle(e)}
+              passive={wiring}
+              onDown={(ev) => {
+                if (fixed || wiring) return;
+                ev.stopPropagation();
+                if (e.kind === 'button' && onPress) {
+                  // Held on the board: pressed until the pointer is let go.
+                  onPress(e.id, true);
+                  const up = () => {
+                    onPress(e.id, false);
+                    window.removeEventListener('pointerup', up);
+                    window.removeEventListener('pointercancel', up);
+                  };
+                  window.addEventListener('pointerup', up);
+                  window.addEventListener('pointercancel', up);
+                }
+                onSelect(e.id);
+                drag.current = { id: e.id, x: ev.clientX, y: ev.clientY, moved: false };
+                cameraRef.current?.lock?.(true);
+              }}
+            />
+          );
+        })}
       {charges ? (
         <Charges state={state} run={run} speed={speed} bright={xray} skip={explodeId} />
       ) : null}

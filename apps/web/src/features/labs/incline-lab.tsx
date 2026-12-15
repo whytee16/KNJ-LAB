@@ -25,6 +25,7 @@ import { useCallback, useId, useMemo, useRef, useState, type ReactNode } from 'r
 import type { InclineShow } from './incline-scene3d';
 import { inclineFrame } from './incline-geometry';
 import { InclineSide2D } from './incline-side2d';
+import { LabThemeToggle } from './lab-theme';
 import { unitText } from './units';
 import { useLabSession } from './use-lab-session';
 import { useModelTime } from './use-model-time';
@@ -270,13 +271,16 @@ export default function InclineLab({
             <>
               <div className="relative">
                 {scene}
-                <div className="absolute top-2 right-2 z-10 rounded-md bg-surface/90">
-                  <ViewToggle
-                    view={view.view}
-                    canUse3d={view.webgl}
-                    onChange={view.choose}
-                    label={t('view.label')}
-                  />
+                <div className="absolute top-2 right-2 z-10 flex items-center gap-2">
+                  <LabThemeToggle />
+                  <div className="rounded-md bg-surface/90">
+                    <ViewToggle
+                      view={view.view}
+                      canUse3d={view.webgl}
+                      onChange={view.choose}
+                      label={t('view.label')}
+                    />
+                  </div>
                 </div>
               </div>
               {view.degraded ? <Alert tone="info">{t('view.degraded')}</Alert> : null}

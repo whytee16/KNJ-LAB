@@ -9,6 +9,7 @@ import {
   useState,
   type ReactNode,
 } from 'react';
+import { StudioFrameContext } from './studio-frame.ts';
 import { cn } from '../cn.ts';
 import { LabIcons, type LabIconName } from './icons.tsx';
 
@@ -61,35 +62,38 @@ export function LabWorkbench({
     else void ref.current?.requestFullscreen();
   };
   return (
-    <FullscreenContext.Provider value={{ available, active, toggle }}>
-      <section
-        ref={ref}
-        aria-label={label}
-        data-testid="lab-workbench"
-        className={cn(
-          'lab-theme flex flex-col gap-4 rounded-md border border-border bg-bg p-2 sm:p-3',
-          active && 'overflow-y-auto p-4',
-        )}
-      >
-        {/* Phones: scene, tools, panels, then the results. Desktop: three columns. */}
-        <div className="grid gap-3 lg:grid-cols-[auto_minmax(0,1fr)_20rem] lg:items-start">
-          <div className="order-2 min-w-0 lg:col-start-1 lg:row-start-1">{tools}</div>
-          <div className="order-1 flex min-w-0 flex-col gap-2 lg:col-start-2 lg:row-start-1">
-            {stage}
-            {transport}
-          </div>
-          <div className="order-3 flex min-w-0 flex-col gap-3 lg:col-start-3 lg:row-span-2 lg:row-start-1">
-            {side}
-          </div>
-          {beneath ? (
-            <div className="order-4 flex min-w-0 flex-col gap-4 px-1 lg:col-start-2 lg:row-start-2 lg:mt-2">
-              {beneath}
+    <StudioFrameContext.Provider value={true}>
+      <FullscreenContext.Provider value={{ available, active, toggle }}>
+        <section
+          ref={ref}
+          aria-label={label}
+          data-testid="lab-workbench"
+          className={cn(
+            // The lab theme (dark or light) applies here too, as in every lab studio.
+            'lab-theme lab-studio flex flex-col gap-4 rounded-md border border-border bg-bg p-2 text-text sm:p-3',
+            active && 'overflow-y-auto p-4',
+          )}
+        >
+          {/* Phones: scene, tools, panels, then the results. Desktop: three columns. */}
+          <div className="grid gap-3 lg:grid-cols-[auto_minmax(0,1fr)_20rem] lg:items-start">
+            <div className="order-2 min-w-0 lg:col-start-1 lg:row-start-1">{tools}</div>
+            <div className="order-1 flex min-w-0 flex-col gap-2 lg:col-start-2 lg:row-start-1">
+              {stage}
+              {transport}
             </div>
-          ) : null}
-        </div>
-        {children ? <div className="flex flex-col gap-4 px-1 pb-1">{children}</div> : null}
-      </section>
-    </FullscreenContext.Provider>
+            <div className="order-3 flex min-w-0 flex-col gap-3 lg:col-start-3 lg:row-span-2 lg:row-start-1">
+              {side}
+            </div>
+            {beneath ? (
+              <div className="order-4 flex min-w-0 flex-col gap-4 px-1 lg:col-start-2 lg:row-start-2 lg:mt-2">
+                {beneath}
+              </div>
+            ) : null}
+          </div>
+          {children ? <div className="flex flex-col gap-4 px-1 pb-1">{children}</div> : null}
+        </section>
+      </FullscreenContext.Provider>
+    </StudioFrameContext.Provider>
   );
 }
 

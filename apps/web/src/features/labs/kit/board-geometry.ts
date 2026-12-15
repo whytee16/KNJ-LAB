@@ -1,7 +1,10 @@
 import {
   BOARD_GX,
   BOARD_GY,
+  isJumper,
   isSource,
+  LED_IN,
+  ledCurrent,
   powerOf,
   runBoard,
   sourceCurrent,
@@ -34,14 +37,58 @@ export const nodeAt = (x: number, y: number, h = TOP): V3 => [
   ((BOARD_GY - 1) / 2 - y) * EDGE,
 ];
 
-/** Ends of an edge: node a and node b. */
-export const edgeEnds = (s: Slot, h = TOP): [V3, V3] => [
+/** A slot, or an element that may be a jumper (second end at any node x2, y2). */
+type Placed = Slot & { x2?: number; y2?: number };
+
+/** Ends of an edge (or of a jumper): node a and node b. */
+export const edgeEnds = (s: Placed, h = TOP): [V3, V3] => [
   nodeAt(s.x, s.y, h),
-  s.dir === 'h' ? nodeAt(s.x + 1, s.y, h) : nodeAt(s.x, s.y + 1, h),
+  s.x2 !== undefined && s.y2 !== undefined
+    ? nodeAt(s.x2, s.y2, h)
+    : s.dir === 'h'
+      ? nodeAt(s.x + 1, s.y, h)
+      : nodeAt(s.x, s.y + 1, h),
 ];
 
+/**
+ * A jumper's flexible wire from terminal a to terminal b: a smooth arch over the board, higher
+ * for a longer wire, so it clears the parts standing on the edges below it.
+ */
+export function jumperPath(a: V3, b: V3, n = 24): V3[] {
+  const d = Math.hypot(b[0] - a[0], b[2] - a[2]);
+  const lift = 0.45 + 0.16 * d;
+  const out: V3[] = [];
+  for (let i = 0; i <= n; i++) {
+    const t = i / n;
+    // Rises steeply from the terminal, flattens on top (a sine arch rather than a parabola).
+    const up = Math.sin(Math.PI * t) ** 0.6;
+    out.push([
+      a[0] + (b[0] - a[0]) * t,
+      a[1] + (b[1] - a[1]) * t + lift * up,
+      a[2] + (b[2] - a[2]) * t,
+    ]);
+  }
+  return out;
+}
+
+/** The terminal nearest to a point on the board, within half an edge. */
+export function nearestNode(px: number, pz: number): { x: number; y: number } | null {
+  let best: { x: number; y: number } | null = null;
+  let dist = EDGE * 0.5;
+  for (let x = 0; x < BOARD_GX; x++)
+    for (let y = 0; y < BOARD_GY; y++) {
+      const p = nodeAt(x, y);
+      const d = Math.hypot(p[0] - px, p[2] - pz);
+      if (d < dist) {
+        best = { x, y };
+        dist = d;
+      }
+    }
+  return best;
+}
+
 /** Middle of an edge and its turn about the vertical axis (local x runs from a to b). */
-export function edgeFrame(s: Slot): { at: V3; turn: number } {
+export function edgeFrame(s: Placed): { at: V3; turn: number } {
   const [a, b] = edgeEnds(s);
   return {
     at: [(a[0] + b[0]) / 2, TOP, (a[2] + b[2]) / 2],
@@ -63,9 +110,9 @@ export function allSlots(): Slot[] {
   return out;
 }
 
-/** Edges without an element (the one being moved counts as free). */
+/** Edges without an element (the one being moved counts as free; jumpers take no edge). */
 export function freeSlots(state: BoardState, except?: string): Slot[] {
-  const taken = new Set(state.elements.filter((e) => e.id !== except).map(slotKey));
+  const taken = new Set(state.elements.filter((e) => e.id !== except && !isJumper(e)).map(slotKey));
   return allSlots().filter((s) => !taken.has(slotKey(s)));
 }
 
@@ -110,18 +157,30 @@ export function fresh(kind: BoardKind): Partial<BoardElement> {
       return { range: 1, ideal: true };
     case 'capacitor':
       return { C: 1e-4 };
+    case 'led':
+      return { color: 'red' };
+    case 'button':
+      return { closed: false };
     default:
       return {};
   }
 }
 
+/** LED colours: the lens and its light (picture only; the threshold is in the model). */
+export const LED_COLOR = { red: '#ff3b2f', green: '#2fe06a', blue: '#3a7bff' } as const;
+
 /** Rated power of a lamp or a heater, W. */
 export const ratedPower = (e: BoardElement) =>
   e.kind === 'lamp' ? (e.un ?? 3.5) * (e.in ?? 0.28) : (e.pn ?? 24);
 
-/** Lamp or heater brightness 0…1: power over the rated one (from the model run). */
+/**
+ * Lamp or heater brightness 0…1: power over the rated one; LED: forward current over the rated
+ * 20 mA (from the model run).
+ */
 export function glowOf(e: BoardElement, run: BoardRun | null, burnt: boolean): number {
-  if (!run || burnt || (e.kind !== 'lamp' && e.kind !== 'heater')) return 0;
+  if (!run || burnt) return 0;
+  if (e.kind === 'led') return Math.min(1, Math.max(0, ledCurrent(run, e)) / LED_IN);
+  if (e.kind !== 'lamp' && e.kind !== 'heater') return 0;
   return Math.min(1, Math.abs(powerOf(run, e)) / ratedPower(e));
 }
 

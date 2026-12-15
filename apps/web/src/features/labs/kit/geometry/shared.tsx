@@ -85,10 +85,11 @@ export function Select<T extends string>({
   testId?: string;
 }) {
   return (
-    <label className="flex flex-col gap-1 text-xs text-text-muted">
+    <label className="flex max-w-full min-w-0 flex-col gap-1 text-xs text-text-muted">
       <span>{label}</span>
       <select
-        className="min-h-11 rounded-md border border-border bg-bg px-2 text-base text-text"
+        // Long option texts must not push the select past a phone screen.
+        className="min-h-11 max-w-full rounded-md border border-border bg-bg px-2 text-base text-text"
         value={value}
         onChange={(e) => onChange(e.target.value as T)}
         data-testid={testId}

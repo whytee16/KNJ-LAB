@@ -167,6 +167,87 @@ describe('board (Ф-30)', () => {
     near(sol.values.I, 0);
   });
 
+  it('a jumper joins any two terminals and closes the circuit', () => {
+    // Battery at the left column (0,0)–(0,1), a 6 Ω resistor far away at (4,2)–(5,2).
+    const els: BoardElement[] = [
+      { id: 'b', kind: 'battery', x: 0, y: 0, dir: 'v', rev: false, emf: 12, r: 0 },
+      { id: 'R', kind: 'resistor', x: 4, y: 2, dir: 'h', rev: false, R: 6 },
+      { id: 'j1', kind: 'wire', x: 0, y: 0, dir: 'h', rev: false, x2: 4, y2: 2 },
+    ];
+    const open: BoardState = { elements: els, on: true, burnt: [] };
+    expect(keys(open)).toContain('openCircuit');
+    const jumper2: BoardElement = {
+      id: 'j2',
+      kind: 'wire',
+      x: 5,
+      y: 2,
+      dir: 'h',
+      rev: false,
+      x2: 0,
+      y2: 1,
+    };
+    const closed: BoardState = { ...open, elements: [...els, jumper2] };
+    expect(keys(closed)).toEqual([]);
+    const v = board.solve(closed).values;
+    near(v.I, 2);
+    near(v.U1, 12);
+    // A jumper may lie over an edge that already holds an element: no «two in one place».
+    const over: BoardElement = { ...jumper2, id: 'j3', x: 4, y: 2, x2: 5, y2: 2 };
+    const shorted = board.solve({ ...closed, elements: [...closed.elements, over] });
+    expect(shorted.issues.map((i) => i.key)).toContain('infiniteCurrent');
+    // Both ends in one terminal: the jumper joins nothing.
+    const loopback: BoardElement = { ...jumper2, id: 'j4', x: 3, y: 3, x2: 3, y2: 3 };
+    near(board.solve({ ...closed, elements: [...closed.elements, loopback] }).values.I, 2);
+  });
+
+  it('an LED passes current one way only, from its threshold voltage', () => {
+    // 4,5 V, red LED (1,8 V) and 150 Ω: I = (4,5 − 1,8)/(150 + 10).
+    // The source's «+» is at the bottom-left node, so the anode faces it with rev.
+    const led = (p: Partial<BoardElement> = {}) => ({ kind: 'led' as const, rev: true, ...p });
+    const ok = loop({ emf: 4.5 }, [led(), { kind: 'resistor', R: 150 }]);
+    const run = runBoard(ok);
+    near(Math.abs(run.I.e2 ?? 0), 2.7 / 160);
+    expect(keys(ok)).toEqual([]);
+    // Turned round: no current, and the note says why (the circuit itself is closed).
+    const back = loop({ emf: 4.5 }, [led({ rev: false }), { kind: 'resistor', R: 150 }]);
+    expect(Math.abs(runBoard(back).I.e2 ?? 0)).toBeLessThan(1e-9);
+    expect(keys(back)).toEqual(['ledReversed']);
+    // Below the threshold of a blue LED (3 V) nothing flows; a red one lights.
+    const low = (color: 'red' | 'blue') =>
+      runBoard(loop({ emf: 2.5 }, [led({ color }), { kind: 'resistor', R: 30 }])).I.e2 ?? 0;
+    expect(Math.abs(low('blue'))).toBeLessThan(1e-9);
+    near(Math.abs(low('red')), 0.7 / 40);
+    // Without a resistor it burns: (4,5 − 1,8)/10 = 0,27 A ≫ 20 mA.
+    const bare = loop({ emf: 4.5 }, [led()]);
+    expect(keys(bare)).toContain('ledBurnt');
+    // Two LEDs back to back in parallel: only the forward one conducts.
+    const pair: BoardState = {
+      ...ok,
+      elements: [
+        ...ok.elements,
+        { id: 'p', kind: 'led', x: 0, y: 1, dir: 'v', rev: false },
+        { id: 'w', kind: 'wire', x: 0, y: 2, dir: 'h', rev: false },
+        { id: 'w2', kind: 'wire', x: 1, y: 1, dir: 'v', rev: false },
+      ],
+    };
+    const pr = runBoard(pair);
+    expect(pr.infinite).toBe(false);
+    expect(Math.abs(pr.I.p ?? 0) + Math.abs(pr.I.e2 ?? 0)).toBeGreaterThan(0.01);
+    expect(Math.min(Math.abs(pr.I.p ?? 0), Math.abs(pr.I.e2 ?? 0))).toBeLessThan(1e-9);
+  });
+
+  it('a button closes the circuit only while it is pressed', () => {
+    const up = loop({ emf: 12 }, [{ kind: 'button' }, { kind: 'resistor', R: 6 }]);
+    // Released, the circuit is assembled and waits for a press: no current, but no «open» note.
+    expect(keys(up)).toEqual([]);
+    expect(Math.abs(board.solve(up).values.I ?? 0)).toBeLessThan(1e-9);
+    const down = loop({ emf: 12 }, [
+      { kind: 'button', closed: true },
+      { kind: 'resistor', R: 6 },
+    ]);
+    near(board.solve(down).values.I, 2);
+  });
+
   it('off: nothing flows and nothing is checked; too many elements', () => {
     const s = { ...loop({ emf: 12, r: 0 }, [{ kind: 'wire' }]), on: false };
     expect(board.solve(s).issues).toHaveLength(0);

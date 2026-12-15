@@ -1,9 +1,9 @@
 'use client';
 
-import type { BoardElement } from '@knj/physics';
+import { BOARD_AMMETER, BOARD_VOLTMETER, type BoardElement } from '@knj/physics';
 import { RoundedBox3D, THREE, useFrame, useTokens } from '@knj/ui/game3d';
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { bandColor, EDGE, resistorBands, type V3 } from './board-geometry';
+import { bandColor, EDGE, LED_COLOR, resistorBands, type V3 } from './board-geometry';
 
 /**
  * 3D apparatus of the circuit studio, modelled on the owner's reference (13.12.2026): chrome
@@ -44,9 +44,24 @@ export type PartKey =
   | 'leads'
   | 'blade'
   | 'jaws'
-  | 'plinth';
+  | 'plinth'
+  | 'case'
+  | 'scale'
+  | 'needle'
+  | 'magnet'
+  | 'coil'
+  | 'spring'
+  | 'shunt'
+  | 'addR';
 
-export const EXPLODABLE = new Set(['lamp', 'battery', 'resistor', 'switch']);
+export const EXPLODABLE = new Set([
+  'lamp',
+  'battery',
+  'resistor',
+  'switch',
+  'ammeter',
+  'voltmeter',
+]);
 
 export interface PartProps {
   e: BoardElement;
@@ -758,8 +773,8 @@ function Wire({ e, xray, glow }: PartProps) {
   );
 }
 
-/** Dial face of a school meter, drawn once per letter. */
-function useDial(letter: string) {
+/** Dial face of a school meter: the scale of its range, numbered, and the letter. */
+function useDial(letter: string, max: number) {
   const tex = useMemo(() => {
     if (typeof document === 'undefined') return null;
     const c = document.createElement('canvas');
@@ -769,10 +784,14 @@ function useDial(letter: string) {
     g.fillStyle = '#f4efe6';
     g.fillRect(0, 0, 256, 256);
     g.strokeStyle = '#1c1a17';
+    g.fillStyle = '#1c1a17';
     g.lineWidth = 3;
     g.beginPath();
     g.arc(128, 190, 120, -Math.PI * 0.8, -Math.PI * 0.2);
     g.stroke();
+    g.font = 'bold 22px sans-serif';
+    g.textAlign = 'center';
+    g.textBaseline = 'middle';
     for (let i = 0; i <= 10; i++) {
       const a = -Math.PI * 0.8 + (i / 10) * Math.PI * 0.6;
       const r1 = i % 5 === 0 ? 96 : 106;
@@ -780,45 +799,183 @@ function useDial(letter: string) {
       g.moveTo(128 + Math.cos(a) * r1, 190 + Math.sin(a) * r1);
       g.lineTo(128 + Math.cos(a) * 120, 190 + Math.sin(a) * 120);
       g.stroke();
+      if (i % 5 === 0) {
+        const v = (max * i) / 10;
+        const text = String(Number.isInteger(v) ? v : Number(v.toFixed(2))).replace('.', ',');
+        g.fillText(text, 128 + Math.cos(a) * 80, 190 + Math.sin(a) * 80);
+      }
     }
-    g.fillStyle = '#1c1a17';
-    g.font = 'bold 64px sans-serif';
-    g.textAlign = 'center';
-    g.fillText(letter, 128, 172);
+    g.font = 'bold 56px sans-serif';
+    g.fillText(letter, 128, 160);
     const t = new THREE.CanvasTexture(c);
     t.colorSpace = THREE.SRGBColorSpace;
+    t.anisotropy = 4;
     return t;
-  }, [letter]);
+  }, [letter, max]);
   useEffect(() => () => tex?.dispose(), [tex]);
   return tex;
 }
 
-function Meter({ e, needle, turn }: PartProps & { turn: number }) {
-  const dial = useDial(e.kind === 'ammeter' ? 'A' : 'V');
+/** Local point of the meter's turned body in the edge frame (labels are placed in that frame). */
+const turned = (p: V3, turn: number): V3 => {
+  const c = Math.cos(-turn);
+  const sn = Math.sin(-turn);
+  return [p[0] * c + p[2] * sn, p[1], -p[0] * sn + p[2] * c];
+};
+
+const MAGNET = '#b8382c';
+const MANGANIN = '#b9915a';
+/** Pivot of the needle and the moving coil, in the meter's own frame. */
+const PIVOT: V3 = [0, 0.25, 0];
+
+/**
+ * School moving-coil meter. Assembled: a black case with the dial of its range behind glass.
+ * Taken apart (owner's request 14.12.2026, «рассматривать приборы»): the case lifts, the dial
+ * comes forward, and the mechanism shows: the permanent magnet, the moving coil on its axle
+ * that turns with the needle, the spiral spring, and the shunt (ammeter) or the additional
+ * resistor (voltmeter) between the terminals. The needle angle comes from the model reading.
+ */
+function Meter({ e, needle, turn, xray, explode: x, label }: PartProps & { turn: number }) {
+  const amm = e.kind === 'ammeter';
+  const spec = amm ? BOARD_AMMETER : BOARD_VOLTMETER;
+  const max = spec.ranges[e.range ?? 1]?.max ?? spec.ranges[0]!.max;
+  const dial = useDial(amm ? 'A' : 'V', max);
   const a = useEased(needle === null ? -0.6 : -0.6 + 1.2 * Math.min(1, Math.max(0, needle)), 6);
+  // Taken apart: the case goes up and back, the dial with the needle rises above the mechanism.
+  const lift = 1.5 * x;
+  const rise = 0.78 * x;
+  const show = x > 0.02 || xray;
   return (
     <group>
       <Lead pts={straight(-HALF, -0.3)} />
       <Lead pts={straight(0.3, HALF)} />
       {/* The body always faces the viewer, whichever way its edge runs. */}
       <group rotation={[0, -turn, 0]}>
+        {/* Base plate with the terminals: stays on the table. */}
         <RoundedBox3D
-          size={[0.8, 0.66, 0.42]}
-          radius={0.06}
-          position={[0, 0.36, 0]}
+          size={[0.8, 0.05, 0.42]}
+          radius={0.02}
+          position={[0, 0.03, 0]}
           color={PLASTIC}
+          roughness={0.45}
         />
-        <mesh position={[0, 0.42, 0.215]}>
-          <planeGeometry args={[0.6, 0.44]} />
-          <meshStandardMaterial map={dial} roughness={0.6} />
-        </mesh>
-        <group position={[0, 0.25, 0.225]} rotation={[0, 0, -a]}>
-          <mesh position={[0, 0.17, 0]}>
-            <boxGeometry args={[0.012, 0.34, 0.006]} />
-            <meshStandardMaterial color="#c4552a" />
+        {/* Case: lifts off when the meter is taken apart, see-through in the X-ray mode. */}
+        <RoundedBox3D
+          size={[0.8, 0.62, 0.42]}
+          radius={0.06}
+          position={[0, 0.37 + lift, -0.35 * x]}
+          color={PLASTIC}
+          opacity={xray ? 0.14 : 1}
+        />
+        {/* Dial with the scale and the glass in front of it. */}
+        <group position={[0, rise, 0.12 * x]}>
+          <mesh position={[0, 0.42, 0.212]}>
+            <planeGeometry args={[0.6, 0.44]} />
+            <meshStandardMaterial map={dial} roughness={0.6} />
           </mesh>
+          <mesh position={[0, 0.42, 0.222 + 0.12 * x]}>
+            <planeGeometry args={[0.62, 0.46]} />
+            <meshPhysicalMaterial
+              color="#ffffff"
+              transparent
+              opacity={0.12}
+              roughness={0.05}
+              metalness={0}
+              depthWrite={false}
+            />
+          </mesh>
+          <group position={[PIVOT[0], PIVOT[1], 0.226]} rotation={[0, 0, -a]}>
+            <mesh position={[0, 0.17, 0]}>
+              <boxGeometry args={[0.012, 0.34, 0.006]} />
+              <meshStandardMaterial color="#c4552a" />
+            </mesh>
+            <mesh rotation={[Math.PI / 2, 0, 0]}>
+              <cylinderGeometry args={[0.018, 0.018, 0.012, 16]} />
+              <meshStandardMaterial color="#1c1a17" />
+            </mesh>
+          </group>
         </group>
+        {show ? (
+          <group>
+            {/* Permanent magnet: a horseshoe with two pole pieces around the coil. */}
+            <mesh position={[0, 0.09, -0.02]} castShadow>
+              <boxGeometry args={[0.5, 0.06, 0.18]} />
+              <meshStandardMaterial color={MAGNET} roughness={0.45} />
+            </mesh>
+            {[-1, 1].map((sx) => (
+              <group key={sx}>
+                <mesh position={[sx * 0.22, 0.17, -0.02]} castShadow>
+                  <boxGeometry args={[0.06, 0.2, 0.18]} />
+                  <meshStandardMaterial color={MAGNET} roughness={0.45} />
+                </mesh>
+                <mesh position={[sx * 0.165, PIVOT[1], -0.02]} castShadow>
+                  <boxGeometry args={[0.05, 0.14, 0.18]} />
+                  <meshStandardMaterial color={STEEL} metalness={0.8} roughness={0.35} />
+                </mesh>
+              </group>
+            ))}
+            {/* Fixed iron core inside the coil. */}
+            <mesh position={[PIVOT[0], PIVOT[1], -0.02]} rotation={[Math.PI / 2, 0, 0]}>
+              <cylinderGeometry args={[0.055, 0.055, 0.16, 24]} />
+              <meshStandardMaterial color={STEEL} metalness={0.7} roughness={0.4} />
+            </mesh>
+            {/* Axle through the coil to the needle. */}
+            <mesh position={[PIVOT[0], PIVOT[1], 0.1]} rotation={[Math.PI / 2, 0, 0]}>
+              <cylinderGeometry args={[0.006, 0.006, 0.26, 8]} />
+              {chrome()}
+            </mesh>
+            {/* Moving coil: a copper frame on the axle; it turns with the needle. */}
+            <group position={[PIVOT[0], PIVOT[1], -0.02]} rotation={[0, 0, -a]}>
+              {[-1, 1].map((sx) => (
+                <mesh key={`v${sx}`} position={[sx * 0.075, 0, 0]}>
+                  <boxGeometry args={[0.022, 0.03, 0.2]} />
+                  <meshStandardMaterial color={COPPER} metalness={0.9} roughness={0.3} />
+                </mesh>
+              ))}
+              {[-1, 1].map((sz) => (
+                <mesh key={`h${sz}`} position={[0, 0, sz * 0.1]}>
+                  <boxGeometry args={[0.172, 0.03, 0.022]} />
+                  <meshStandardMaterial color={COPPER} metalness={0.9} roughness={0.3} />
+                </mesh>
+              ))}
+            </group>
+            {/* Spiral spring that returns the coil to zero. */}
+            <group position={[PIVOT[0], PIVOT[1], 0.13]} rotation={[0, Math.PI / 2, 0]}>
+              <Coil len={0.04} radius={0.028} turns={5} tube={0.004} position={[0, 0, 0]}>
+                <meshStandardMaterial color={BRASS} metalness={0.9} roughness={0.3} />
+              </Coil>
+            </group>
+            {amm ? (
+              /* Shunt: a thick manganin strip in parallel with the coil, it carries most current. */
+              <mesh position={[0, 0.09, 0.15]} castShadow>
+                <boxGeometry args={[0.56, 0.035, 0.05]} />
+                <meshStandardMaterial color={MANGANIN} metalness={0.85} roughness={0.3} />
+              </mesh>
+            ) : (
+              /* Additional resistor: thin wire wound on a ceramic rod, in series with the coil. */
+              <group>
+                <Rod from={-0.26} to={0.26} r={0.035} y={0.09} z={0.15}>
+                  <meshStandardMaterial color={PORCELAIN} roughness={0.7} />
+                </Rod>
+                <Coil len={0.44} radius={0.039} turns={22} tube={0.005} position={[0, 0.09, 0.15]}>
+                  <meshStandardMaterial color="#8a8f94" metalness={0.8} roughness={0.35} />
+                </Coil>
+              </group>
+            )}
+          </group>
+        ) : null}
       </group>
+      {x > 0.6 ? (
+        <>
+          {label('scale', turned([0.5, 0.62 + rise, 0.2], turn))}
+          {label('needle', turned([-0.45, 0.5 + rise, 0.2], turn))}
+          {label('magnet', turned([-0.55, 0.2, 0], turn))}
+          {label('coil', turned([0.5, 0.36, 0], turn))}
+          {label('spring', turned([0.2, 0.42, 0.3], turn))}
+          {label(amm ? 'shunt' : 'addR', turned([0, -0.04, 0.34], turn))}
+          {label('case', turned([0.55, 0.5 + lift, -0.35 * x], turn))}
+        </>
+      ) : null}
     </group>
   );
 }
@@ -930,6 +1087,121 @@ function Capacitor() {
   );
 }
 
+/**
+ * LED on a small holder: a 5 mm lens on two legs. The anode («+», red dot) faces node a unless
+ * rev. Its light is the model's current over the rated 20 mA.
+ */
+function Led({ e, xray, glow, burnt, high }: PartProps) {
+  const c = LED_COLOR[e.color ?? 'red'];
+  const anode = e.rev ? 1 : -1;
+  const lit = burnt ? 0 : glow;
+  return (
+    <group>
+      <Lead pts={straight(-HALF, -0.26)} />
+      <Lead pts={straight(0.26, HALF)} />
+      <RoundedBox3D
+        size={[0.62, 0.24, 0.42]}
+        radius={0.04}
+        position={[0, 0.12, 0]}
+        color={PLASTIC}
+        roughness={0.55}
+        shadows
+      />
+      {/* Polarity dots on the holder: red «+» (anode), black «−». */}
+      {[anode, -anode].map((sx, i) => (
+        <mesh key={i} position={[sx * 0.2, 0.245, 0.12]}>
+          <cylinderGeometry args={[0.04, 0.04, 0.01, 16]} />
+          <meshStandardMaterial color={i === 0 ? '#d63a2c' : '#0e0e0e'} roughness={0.4} />
+        </mesh>
+      ))}
+      {/* Legs: the anode's is longer, as on a real LED. */}
+      {[anode, -anode].map((sx, i) => (
+        <mesh key={`l${i}`} position={[sx * 0.04, 0.3 + (i === 0 ? 0.03 : 0), 0]}>
+          <cylinderGeometry args={[0.008, 0.008, i === 0 ? 0.18 : 0.12, 6]} />
+          <meshStandardMaterial color={STEEL} metalness={0.9} roughness={0.3} />
+        </mesh>
+      ))}
+      <group position={[0, 0.44, 0]}>
+        <mesh castShadow>
+          <cylinderGeometry args={[0.1, 0.11, 0.18, 24]} />
+          <meshPhysicalMaterial
+            color={burnt ? '#3a3633' : c}
+            emissive={c}
+            emissiveIntensity={lit * 2.4}
+            roughness={0.15}
+            transmission={xray ? 0 : 0.2}
+            transparent
+            opacity={xray ? 0.3 : 0.85}
+            toneMapped={lit < 0.05}
+          />
+        </mesh>
+        <mesh position={[0, 0.09, 0]}>
+          <sphereGeometry args={[0.1, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2]} />
+          <meshPhysicalMaterial
+            color={burnt ? '#3a3633' : c}
+            emissive={c}
+            emissiveIntensity={lit * 2.4}
+            roughness={0.15}
+            transparent
+            opacity={xray ? 0.3 : 0.85}
+            toneMapped={lit < 0.05}
+          />
+        </mesh>
+        {lit > 0.02 ? (
+          <>
+            {/* Soft halo and real light on the table. */}
+            <mesh position={[0, 0.06, 0]}>
+              <sphereGeometry args={[0.18 + 0.12 * lit, 20, 12]} />
+              <meshBasicMaterial
+                color={c}
+                transparent
+                opacity={0.18 * lit}
+                depthWrite={false}
+                blending={THREE.AdditiveBlending}
+                toneMapped={false}
+              />
+            </mesh>
+            {high ? <pointLight color={c} intensity={1.6 * lit} distance={2.2} decay={2} /> : null}
+          </>
+        ) : null}
+      </group>
+    </group>
+  );
+}
+
+/** Push button: a red cap in a black housing; it goes down while pressed. */
+function Button({ e, xray }: PartProps) {
+  const down = useEased(e.closed ? 1 : 0, 18);
+  return (
+    <group>
+      <Lead pts={straight(-HALF, -0.3)} />
+      <Lead pts={straight(0.3, HALF)} />
+      <RoundedBox3D
+        size={[0.66, 0.2, 0.5]}
+        radius={0.05}
+        position={[0, 0.1, 0]}
+        color={PLASTIC}
+        roughness={0.55}
+        shadows
+      />
+      <mesh position={[0, 0.25, 0]} castShadow>
+        <cylinderGeometry args={[0.17, 0.19, 0.1, 28]} />
+        <Shell color="#2a2826" xray={xray} rough={0.45} />
+      </mesh>
+      <mesh position={[0, 0.36 - 0.07 * down, 0]} castShadow>
+        <cylinderGeometry args={[0.13, 0.13, 0.12, 28]} />
+        <meshStandardMaterial color="#c8302a" roughness={0.35} />
+      </mesh>
+      {/* Contact bridge under the cap: touches both contacts when pressed. */}
+      {xray ? (
+        <Rod from={-0.16} to={0.16} r={0.015} y={0.2 - 0.05 * down}>
+          <meshStandardMaterial color={COPPER} metalness={0.9} roughness={0.25} />
+        </Rod>
+      ) : null}
+    </group>
+  );
+}
+
 /** The apparatus of one board element, in its edge frame. */
 export function Part(props: PartProps & { turn: number }) {
   switch (props.e.kind) {
@@ -954,6 +1226,10 @@ export function Part(props: PartProps & { turn: number }) {
       return <Fuse {...props} />;
     case 'capacitor':
       return <Capacitor />;
+    case 'led':
+      return <Led {...props} />;
+    case 'button':
+      return <Button {...props} />;
   }
 }
 

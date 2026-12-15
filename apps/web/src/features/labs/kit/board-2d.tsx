@@ -6,7 +6,11 @@ import {
   BOARD_GX,
   BOARD_GY,
   BOARD_VOLTMETER,
+  isJumper,
+  LED_VF,
   meterValue,
+  nodeA,
+  nodeB,
   type BoardElement,
   type BoardKind,
   type BoardRun,
@@ -14,7 +18,7 @@ import {
 } from '@knj/physics';
 import { fmtNum, useMeasuredWidth } from '@knj/ui/game';
 import type { useTranslations } from 'next-intl';
-import { glowOf } from './board-geometry';
+import { glowOf, LED_COLOR } from './board-geometry';
 import { Select } from './geometry/shared';
 import { NumField } from './num-field';
 
@@ -127,6 +131,18 @@ export function ElementFields({
           testId="board-f-closed"
         />
       ) : null}
+      {e.kind === 'led' ? (
+        <Select
+          label={t('field.color')}
+          value={e.color ?? 'red'}
+          options={(['red', 'green', 'blue'] as const).map((c) => ({
+            value: c,
+            label: t(`colors.${c}`, { u: fmtNum(LED_VF[c], 2) }),
+          }))}
+          onChange={(color) => patch({ color })}
+          testId="board-f-color"
+        />
+      ) : null}
       {e.kind === 'ammeter' ? (
         <>
           {range(BOARD_AMMETER.ranges, u('A'))}
@@ -181,13 +197,21 @@ export function Board({
   sceneLabel,
   burntText,
   look,
+  jumperFrom = null,
+  onNode,
+  onPress,
 }: {
   state: BoardState;
   run: BoardRun | null;
-  tool: 'select' | BoardKind;
+  tool: 'select' | 'jumper' | BoardKind;
   selected: string | null;
   onSelect: (id: string | null) => void;
   onPlace: (x: number, y: number, dir: 'h' | 'v') => void;
+  /** Jumper tool: the terminal where the new jumper starts, and a tap on a terminal. */
+  jumperFrom?: { x: number; y: number } | null;
+  onNode?: (x: number, y: number) => void;
+  /** A push button held down on the board and let go. */
+  onPress?: (id: string, down: boolean) => void;
   label: (e: BoardElement) => string;
   hideI: boolean;
   hideU: boolean;
@@ -201,7 +225,9 @@ export function Board({
   const oy = 42;
   const H = oy * 2 + cell * (BOARD_GY - 1);
   const P = (x: number, y: number) => [ox + x * cell, oy + (BOARD_GY - 1 - y) * cell] as const;
-  const taken = new Set(state.elements.map((e) => `${e.x},${e.y},${e.dir}`));
+  const taken = new Set(
+    state.elements.filter((e) => !isJumper(e)).map((e) => `${e.x},${e.y},${e.dir}`),
+  );
   const slots: { x: number; y: number; dir: 'h' | 'v' }[] = [];
   for (let x = 0; x < BOARD_GX; x++)
     for (let y = 0; y < BOARD_GY; y++) {
@@ -210,9 +236,11 @@ export function Board({
     }
   const used = new Set<string>();
   for (const e of state.elements) {
-    used.add(`${e.x},${e.y}`);
-    used.add(e.dir === 'h' ? `${e.x + 1},${e.y}` : `${e.x},${e.y + 1}`);
+    used.add(nodeA(e));
+    used.add(nodeB(e));
   }
+  const edges = state.elements.filter((e) => !isJumper(e));
+  const jumpers = state.elements.filter(isJumper);
 
   return (
     <div ref={ref} className="overflow-hidden rounded-md border border-border bg-surface">
@@ -248,7 +276,7 @@ export function Board({
             />
           );
         })}
-        {tool !== 'select'
+        {tool !== 'select' && tool !== 'jumper'
           ? slots.map((s) => {
               const [x1, y1] = P(s.x, s.y);
               const [x2, y2] = s.dir === 'h' ? P(s.x + 1, s.y) : P(s.x, s.y + 1);
@@ -272,7 +300,7 @@ export function Board({
               );
             })
           : null}
-        {state.elements.map((e) => {
+        {edges.map((e) => {
           const [x1, y1] = P(e.x, e.y);
           const [x2, y2] = e.dir === 'h' ? P(e.x + 1, e.y) : P(e.x, e.y + 1);
           const burnt = state.burnt.includes(e.id);
@@ -280,13 +308,35 @@ export function Board({
           return (
             <g
               key={e.id}
-              onClick={() => onSelect(e.id === selected ? null : e.id)}
+              // A button is held to press it, so a tap on it never deselects it.
+              onClick={() => onSelect(e.kind !== 'button' && e.id === selected ? null : e.id)}
+              onPointerDown={
+                e.kind === 'button' && onPress
+                  ? () => {
+                      onPress(e.id, true);
+                      const up = () => {
+                        onPress(e.id, false);
+                        window.removeEventListener('pointerup', up);
+                        window.removeEventListener('pointercancel', up);
+                      };
+                      window.addEventListener('pointerup', up);
+                      window.addEventListener('pointercancel', up);
+                    }
+                  : undefined
+              }
               className="cursor-pointer"
               data-testid={`el-${e.id}`}
               data-kind={e.kind}
               data-burnt={burnt || undefined}
             >
-              <Hit x1={x1} y1={y1} x2={x2} y2={y2} w={24} />
+              <Hit
+                x1={x1}
+                y1={y1}
+                x2={x2}
+                y2={y2}
+                // Tall parts (a button's cap moves when pressed, an LED's arrows) get a wider target.
+                w={e.kind === 'button' || e.kind === 'led' ? Math.max(24, cell * 0.6) : 24}
+              />
               {look === 'real' ? (
                 <Real
                   e={e}
@@ -330,9 +380,92 @@ export function Board({
             </g>
           );
         })}
+        {jumpers.map((e) => {
+          const [x1, y1] = P(e.x, e.y);
+          const [x2, y2] = P(e.x2, e.y2);
+          const d = jumperD(x1, y1, x2, y2, cell);
+          const burnt = state.burnt.includes(e.id);
+          const I = run && !burnt ? (run.I[e.id] ?? 0) : 0;
+          const sel = e.id === selected;
+          const tone = burnt
+            ? 'stroke-danger'
+            : sel
+              ? 'stroke-accent'
+              : look === 'real'
+                ? 'stroke-danger'
+                : 'stroke-text';
+          return (
+            <g
+              key={e.id}
+              onClick={() => onSelect(sel ? null : e.id)}
+              className="cursor-pointer"
+              data-testid={`el-${e.id}`}
+              data-kind={e.kind}
+              data-jumper=""
+              data-burnt={burnt || undefined}
+            >
+              <path d={d} fill="none" stroke="transparent" strokeWidth={20} />
+              <path
+                d={d}
+                fill="none"
+                className={tone}
+                strokeWidth={look === 'real' ? (sel ? 4.5 : 3.5) : sel ? 2.4 : 1.8}
+                strokeLinecap="round"
+              />
+              {[
+                [x1, y1],
+                [x2, y2],
+              ].map(([cx, cy], k) => (
+                <circle key={k} cx={cx} cy={cy} r={look === 'real' ? 4 : 3} className="fill-text" />
+              ))}
+              {Math.abs(I) > 1e-6 ? <Flow d={d} I={I} /> : null}
+            </g>
+          );
+        })}
+        {tool === 'jumper' && onNode
+          ? Array.from({ length: BOARD_GX * BOARD_GY }, (_, i) => {
+              const x = i % BOARD_GX;
+              const y = Math.floor(i / BOARD_GX);
+              const [px, py] = P(x, y);
+              const from = jumperFrom?.x === x && jumperFrom.y === y;
+              return (
+                <g
+                  key={`n${i}`}
+                  onClick={() => onNode(x, y)}
+                  className="cursor-pointer"
+                  data-testid={`node-${x}-${y}`}
+                  data-from={from || undefined}
+                >
+                  <circle cx={px} cy={py} r={14} fill="transparent" />
+                  <circle
+                    cx={px}
+                    cy={py}
+                    r={from ? 8 : 6}
+                    className={from ? 'fill-accent/25 stroke-accent' : 'fill-none stroke-accent/60'}
+                    strokeWidth={from ? 2.4 : 1.4}
+                    strokeDasharray={from ? undefined : '2 3'}
+                  />
+                </g>
+              );
+            })
+          : null}
       </svg>
     </div>
   );
+}
+
+/**
+ * A jumper on the flat board: a quadratic arch from terminal 1 to terminal 2, bent sideways so
+ * it does not hide the parts on the edges it runs along.
+ */
+function jumperD(x1: number, y1: number, x2: number, y2: number, cell: number): string {
+  const dx = x2 - x1;
+  const dy = y2 - y1;
+  const len = Math.hypot(dx, dy) || 1;
+  const k = Math.max(cell * 0.28, len * 0.18);
+  const cx = (x1 + x2) / 2 - (dy / len) * k;
+  const cy = (y1 + y2) / 2 + (dx / len) * k;
+  return `M ${x1} ${y1} Q ${cx} ${cy} ${x2} ${y2}`;
 }
 
 /** A transparent tap target around an edge (a bare line has an empty box). */
@@ -373,6 +506,9 @@ export function caption(
       return e.closed === false ? 'K ⌐' : 'K';
     case 'capacitor':
       return 'C';
+    case 'led':
+    case 'button':
+      return name;
     case 'wire':
       return `${f(((e.material === 'copper' ? 0.017 : e.material === 'aluminium' ? 0.028 : e.material === 'nickelin' ? 0.42 : 1.1) * (e.l ?? 1)) / (e.S ?? 1))} Ом`;
     case 'ammeter':
@@ -389,40 +525,35 @@ export function caption(
 }
 
 /** Charges moving along an element: speed ∝ current, from «+» to «−». */
-function Flow({
-  x1,
-  y1,
-  x2,
-  y2,
-  I,
-}: {
-  x1: number;
-  y1: number;
-  x2: number;
-  y2: number;
-  I: number;
-}) {
+function Flow(
+  props: ({ x1: number; y1: number; x2: number; y2: number } | { d: string }) & { I: number },
+) {
+  const { I } = props;
   const dur = Math.max(0.15, Math.min(4, 1.2 / Math.abs(I)));
-  return (
-    <line
-      x1={x1}
-      y1={y1}
-      x2={x2}
-      y2={y2}
-      className="stroke-warning"
-      strokeWidth={3}
-      strokeLinecap="round"
-      strokeDasharray="0.1 14"
-      pointerEvents="none"
-      data-flow
-    >
-      <animate
-        attributeName="stroke-dashoffset"
-        from="0"
-        to={I > 0 ? '-14.1' : '14.1'}
-        dur={`${dur}s`}
-        repeatCount="indefinite"
-      />
+  const anim = (
+    <animate
+      attributeName="stroke-dashoffset"
+      from="0"
+      to={I > 0 ? '-14.1' : '14.1'}
+      dur={`${dur}s`}
+      repeatCount="indefinite"
+    />
+  );
+  const look = {
+    className: 'stroke-warning',
+    strokeWidth: 3,
+    strokeLinecap: 'round' as const,
+    strokeDasharray: '0.1 14',
+    pointerEvents: 'none' as const,
+    'data-flow': true,
+  };
+  return 'd' in props ? (
+    <path d={props.d} fill="none" {...look}>
+      {anim}
+    </path>
+  ) : (
+    <line x1={props.x1} y1={props.y1} x2={props.x2} y2={props.y2} {...look}>
+      {anim}
     </line>
   );
 }
@@ -607,6 +738,67 @@ function Symbol({
         </>
       );
       break;
+    case 'led': {
+      // Triangle points along the forward current (anode → cathode), bar at the cathode.
+      const d = e.rev ? -1 : 1;
+      const k = L * 0.11;
+      const c = LED_COLOR[e.color ?? 'red'];
+      body = (
+        <>
+          {lead(k)}
+          <path
+            d={`M ${-d * k} ${-k} L ${-d * k} ${k} L ${d * k} 0 Z`}
+            className={tone}
+            strokeWidth={sw}
+            fill={glow > 0.02 ? c : 'none'}
+            fillOpacity={0.3 + 0.7 * glow}
+          />
+          <line x1={d * k} y1={-k} x2={d * k} y2={k} className={tone} strokeWidth={sw} />
+          {[-0.2, 0.25].map((x, i) => (
+            <g
+              key={i}
+              className={glow > 0.02 ? undefined : tone}
+              stroke={glow > 0.02 ? c : undefined}
+            >
+              <line
+                x1={x * L * 0.5}
+                y1={-k * 1.1}
+                x2={x * L * 0.5 + k * 0.6}
+                y2={-k * 1.9}
+                strokeWidth={1.2}
+              />
+              <path
+                d={`M ${x * L * 0.5 + k * 0.6} ${-k * 1.9} l ${-k * 0.35} ${k * 0.05} M ${x * L * 0.5 + k * 0.6} ${-k * 1.9} l ${-k * 0.05} ${k * 0.35}`}
+                strokeWidth={1.2}
+                fill="none"
+              />
+            </g>
+          ))}
+        </>
+      );
+      break;
+    }
+    case 'button': {
+      const y = e.closed ? 0 : -L * 0.1;
+      body = (
+        <>
+          {lead(L * 0.16)}
+          <circle cx={-L * 0.16} r={2.5} className="fill-text" />
+          <circle cx={L * 0.16} r={2.5} className="fill-text" />
+          <line x1={-L * 0.19} y1={y} x2={L * 0.19} y2={y} className={tone} strokeWidth={sw} />
+          <line x1={0} y1={y} x2={0} y2={y - L * 0.14} className={tone} strokeWidth={sw} />
+          <line
+            x1={-L * 0.06}
+            y1={y - L * 0.14}
+            x2={L * 0.06}
+            y2={y - L * 0.14}
+            className={tone}
+            strokeWidth={sw}
+          />
+        </>
+      );
+      break;
+    }
     case 'fuse':
       body = (
         <>
@@ -950,6 +1142,51 @@ function Real({
             strokeWidth={4}
             strokeLinecap="round"
           />
+        </>
+      );
+      break;
+    case 'led': {
+      const c = LED_COLOR[e.color ?? 'red'];
+      const d = e.rev ? -1 : 1;
+      body = (
+        <>
+          {lead(L * 0.14)}
+          <rect
+            x={-L * 0.15}
+            y={-L * 0.11}
+            width={L * 0.3}
+            height={L * 0.22}
+            rx={4}
+            className={`fill-text/80 ${ring}`}
+            strokeWidth={1.2}
+          />
+          <circle cx={-d * L * 0.1} cy={L * 0.07} r={2.2} fill="#d63a2c" />
+          {glow > 0.02 ? <circle r={L * 0.2} fill={c} opacity={0.25 * glow} /> : null}
+          <circle
+            r={L * 0.075}
+            fill={burnt ? '#3a3633' : c}
+            fillOpacity={0.45 + 0.55 * glow}
+            className={ring}
+            strokeWidth={1}
+          />
+        </>
+      );
+      break;
+    }
+    case 'button':
+      body = (
+        <>
+          {lead(L * 0.16)}
+          <rect
+            x={-L * 0.16}
+            y={-L * 0.13}
+            width={L * 0.32}
+            height={L * 0.26}
+            rx={4}
+            className={`fill-text/80 ${ring}`}
+            strokeWidth={1.2}
+          />
+          <circle r={L * (e.closed ? 0.075 : 0.09)} fill="#c8302a" />
         </>
       );
       break;

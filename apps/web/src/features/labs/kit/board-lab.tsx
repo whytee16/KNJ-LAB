@@ -7,10 +7,14 @@ import {
   BOARD_LIMITS,
   BOARD_VOLTMETER,
   board,
+  isJumper,
   isLoad,
   isSource,
+  ledVf,
   meterValue,
   powerOf,
+  R_AMMETER,
+  R_VOLTMETER,
   runBoard,
   sourceCurrent,
   voltage,
@@ -22,6 +26,8 @@ import { cn } from '@knj/ui';
 import { fmtNum, GameChart } from '@knj/ui/game';
 import { type SceneCamera, useViewMode, ViewToggle } from '@knj/ui/game3d';
 import {
+  Activity,
+  Cable,
   Check,
   Circle,
   Focus,
@@ -31,6 +37,7 @@ import {
   Rotate3d,
   Scan,
   ZoomIn,
+  X,
   ZoomOut,
 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
@@ -44,6 +51,7 @@ import {
   type PointerEvent as RPointerEvent,
 } from 'react';
 import { LabThemeToggle } from '../lab-theme';
+import { LabFullscreenToggle } from '../lab-fullscreen';
 import { Board, caption, ElementFields, type BoardT } from './board-2d';
 import {
   edgeFrame,
@@ -67,7 +75,7 @@ import { KitFrame, type KitViewProps } from './kit-frame';
 
 type K = ReturnType<typeof useTranslations<'labs.kit'>>;
 
-const BURN_KEYS = new Set(['lampBurnt', 'fuseBlown', 'ammeterBurnt', 'voltmeterBurnt']);
+const BURN_KEYS = new Set(['lampBurnt', 'ledBurnt', 'fuseBlown', 'ammeterBurnt', 'voltmeterBurnt']);
 const SCENE_HEIGHT = 'clamp(400px, min(64svh, 78vw), 620px)';
 /** The parts of the experiment first, the rest of the kit after them. */
 const PALETTE: BoardKind[] = [
@@ -79,14 +87,18 @@ const PALETTE: BoardKind[] = [
   'ammeter',
   'voltmeter',
   'rheostat',
+  'button',
+  'led',
 ];
 const SPEEDS = [
   { v: 1, key: 'speed1' },
   { v: 0.25, key: 'speed025' },
   { v: 0.1, key: 'speed01' },
 ] as const;
-/** Seconds of the experiment kept in the I(t) record. */
+/** Seconds of the experiment kept in the oscilloscope record. */
 const LOG_SPAN = 20;
+/** Parts that can be on the oscilloscope at once, besides the source. */
+const MAX_PROBES = 2;
 
 function StudioLoading() {
   const t = useTranslations('labs.view');
@@ -117,6 +129,7 @@ export default function BoardLab(props: KitViewProps<BoardState>) {
     <KitFrame
       lab={board}
       {...props}
+      framed={false}
       render={({ state, setState, solution, hidden, conceal }) => (
         <Studio
           state={state}
@@ -177,6 +190,22 @@ function KindIcon({ kind }: { kind: BoardKind }) {
             <circle cx="17" cy="14" r="1.3" fill="currentColor" />
           </>
         );
+      case 'led':
+        return (
+          <>
+            <path d="M2 14h6M16 14h6M8 9v10l8-5z" {...s} />
+            <path d="M16 9v10" {...s} />
+            <path d="M11 6l3-3M15 7l3-3" {...s} strokeWidth={1.4} />
+          </>
+        );
+      case 'button':
+        return (
+          <>
+            <path d="M2 16h5M17 16h5M5 12h14M12 12V5M9 5h6" {...s} />
+            <circle cx="7" cy="16" r="1.3" fill="currentColor" />
+            <circle cx="17" cy="16" r="1.3" fill="currentColor" />
+          </>
+        );
       default:
         return (
           <>
@@ -231,7 +260,13 @@ function Studio({
   const onPicker = useCallback((p: BoardPicker | null) => {
     picker.current = p;
   }, []);
-  const [tool, setTool] = useState<'select' | BoardKind>('select');
+  const [tool, setToolRaw] = useState<'select' | 'jumper' | BoardKind>('select');
+  // Jumper tool: the terminal tapped first (the wire is laid after the second tap).
+  const [jumperFrom, setJumperFrom] = useState<{ x: number; y: number } | null>(null);
+  const setTool = (v: 'select' | 'jumper' | BoardKind) => {
+    setToolRaw(v);
+    setJumperFrom(null);
+  };
   // The flat look is a view preference: the school diagram by default, as in textbooks and the ЕНТ.
   const [look, setLook] = useState<'scheme' | 'real'>('scheme');
   const [selected, setSelected] = useState<string | null>(null);
@@ -240,6 +275,8 @@ function Studio({
   const [speed, setSpeed] = useState(1);
   const [paused, setPaused] = useState(false);
   const [explodeId, setExplodeId] = useState<string | null>(null);
+  // Parts on the oscilloscope besides the source (at most two, like two probes).
+  const [probes, setProbes] = useState<string[]>([]);
   const [spin, setSpin] = useState(false);
   const [ghost, setGhost] = useState<{ kind: BoardKind; slot: Slot } | null>(null);
   const [frame, setFrame] = useState(() => fitFrame(state));
@@ -280,6 +317,7 @@ function Studio({
 
   const loads = state.elements.filter(isLoad);
   const label = (e: BoardElement) => {
+    if (isJumper(e)) return t('jumper');
     const n = loads.indexOf(e);
     const letter =
       e.kind === 'lamp' ? t('short.lamp') : e.kind === 'heater' ? t('short.heater') : 'R';
@@ -291,6 +329,40 @@ function Studio({
     const el = { id: nextId(s), kind, ...slot, rev: false, ...fresh(kind) } as BoardElement;
     setState({ ...s, elements: [...s.elements, el] });
     setSelected(el.id);
+  };
+  /** Jumper tool: the first tap picks a terminal, the second lays the wire (same one: cancel). */
+  const onNode = (x: number, y: number) => {
+    const from = jumperFrom;
+    if (!from) return setJumperFrom({ x, y });
+    setJumperFrom(null);
+    if (from.x === x && from.y === y) return;
+    const s = stateRef.current;
+    const el: BoardElement = {
+      id: nextId(s),
+      kind: 'wire',
+      x: from.x,
+      y: from.y,
+      dir: 'h',
+      rev: false,
+      x2: x,
+      y2: y,
+    };
+    setState({ ...s, elements: [...s.elements, el] });
+    setSelected(el.id);
+  };
+  const toolHint =
+    tool === 'jumper' ? (jumperFrom ? t('hintJumperTo') : t('hintJumperFrom')) : null;
+  /** A push button closes the circuit only while it is held. */
+  const press = (id: string, down: boolean) => {
+    const s = stateRef.current;
+    const b = s.elements.find((e) => e.id === id);
+    if (!b || b.kind !== 'button' || (b.closed === true) === down) return;
+    const next = {
+      ...s,
+      elements: s.elements.map((e) => (e.id === id ? { ...e, closed: down } : e)),
+    };
+    stateRef.current = next;
+    setState(next);
   };
   const move = (id: string, slot: Slot) => {
     const s = stateRef.current;
@@ -397,7 +469,10 @@ function Studio({
       aria-orientation={vertical ? 'vertical' : 'horizontal'}
       className={cn(
         'flex gap-1.5 rounded-full border border-border/80 bg-bg/80 p-1.5 backdrop-blur-md',
-        vertical ? 'flex-col' : 'w-fit max-w-full flex-row overflow-x-auto',
+        // A short scene scrolls the rail rather than letting it run off the bottom.
+        vertical
+          ? 'pointer-events-auto max-h-full min-h-0 flex-col overflow-y-auto'
+          : 'w-fit max-w-full flex-row overflow-x-auto',
       )}
     >
       <button
@@ -407,7 +482,7 @@ function Studio({
         title={t('studio.pointer')}
         onClick={() => setTool('select')}
         className={cn(
-          'grid size-11 place-items-center rounded-full transition-colors duration-150',
+          'grid size-11 shrink-0 place-items-center rounded-full transition-colors duration-150',
           tool === 'select' ? 'bg-text text-bg' : 'text-text hover:bg-surface-muted',
         )}
       >
@@ -423,7 +498,7 @@ function Studio({
           onPointerDown={startDrag(kd)}
           onClick={() => setTool(kd)}
           className={cn(
-            'grid size-11 touch-none place-items-center rounded-full transition-colors duration-150',
+            'grid size-11 shrink-0 touch-none place-items-center rounded-full transition-colors duration-150',
             tool === kd ? 'bg-accent text-accent-contrast' : 'text-text hover:bg-surface-muted',
           )}
           data-testid={`palette-${kd}`}
@@ -431,6 +506,20 @@ function Studio({
           <KindIcon kind={kd} />
         </button>
       ))}
+      <button
+        type="button"
+        aria-pressed={tool === 'jumper'}
+        aria-label={t('jumperTool')}
+        title={t('jumperTool')}
+        onClick={() => setTool('jumper')}
+        className={cn(
+          'grid size-11 shrink-0 place-items-center rounded-full transition-colors duration-150',
+          tool === 'jumper' ? 'bg-accent text-accent-contrast' : 'text-text hover:bg-surface-muted',
+        )}
+        data-testid="palette-jumper"
+      >
+        <Cable aria-hidden="true" size={18} />
+      </button>
     </div>
   );
 
@@ -467,6 +556,9 @@ function Studio({
                   run={run}
                   selected={selected}
                   tool={tool}
+                  jumperFrom={jumperFrom}
+                  onNode={onNode}
+                  onPress={press}
                   xray={xray}
                   charges={charges}
                   speed={animSpeed}
@@ -477,7 +569,7 @@ function Studio({
                   burntText={t('burnt')}
                   needle={needle}
                   onSelect={select}
-                  onPlace={(s) => tool !== 'select' && place(s, tool)}
+                  onPlace={(s) => tool !== 'select' && tool !== 'jumper' && place(s, tool)}
                   onMove={move}
                   cameraRef={camera}
                   frame={frame}
@@ -492,7 +584,12 @@ function Studio({
                     tool={tool}
                     selected={selected}
                     onSelect={select}
-                    onPlace={(x, y, dir) => tool !== 'select' && place({ x, y, dir }, tool)}
+                    onPlace={(x, y, dir) =>
+                      tool !== 'select' && tool !== 'jumper' && place({ x, y, dir }, tool)
+                    }
+                    jumperFrom={jumperFrom}
+                    onNode={onNode}
+                    onPress={press}
                     label={label}
                     hideI={hideI}
                     hideU={hideU}
@@ -503,10 +600,13 @@ function Studio({
                 </div>
               )}
               {three ? (
-                <div className="absolute top-4 left-4 max-md:hidden">{palette(true)}</div>
+                <div className="pointer-events-none absolute top-4 bottom-4 left-4 flex flex-col max-md:hidden">
+                  {palette(true)}
+                </div>
               ) : null}
               <div className="absolute top-4 right-4 flex items-center gap-2">
                 <LabThemeToggle />
+                <LabFullscreenToggle />
                 <ViewToggle
                   view={view.view}
                   canUse3d={view.webgl}
@@ -517,7 +617,7 @@ function Studio({
               {three ? (
                 <>
                   <p className="pointer-events-none absolute bottom-4 left-20 max-w-xs text-xs text-text-muted max-sm:hidden">
-                    {tool === 'select' ? t('studio.hint3d') : t('hintPlace')}
+                    {toolHint ?? (tool === 'select' ? t('studio.hint3d') : t('hintPlace'))}
                   </p>
                   <div
                     role="group"
@@ -592,7 +692,7 @@ function Studio({
               <div className="flex flex-col gap-4" data-testid="board-selected">
                 <div>
                   <p className="text-lg font-semibold" id="board-sel">
-                    {label(sel) === t(`kinds.${sel.kind}`)
+                    {label(sel) === t(`kinds.${sel.kind}`) || isJumper(sel)
                       ? label(sel)
                       : `${label(sel)} · ${t(`kinds.${sel.kind}`)}`}
                   </p>
@@ -606,6 +706,33 @@ function Studio({
                     data-testid="board-toggle"
                   >
                     {sel.closed === false ? t('studio.close') : t('studio.open')}
+                  </button>
+                ) : null}
+                {sel.kind === 'button' ? (
+                  <button
+                    type="button"
+                    aria-pressed={sel.closed === true}
+                    onPointerDown={(ev) => {
+                      ev.currentTarget.setPointerCapture?.(ev.pointerId);
+                      press(sel.id, true);
+                    }}
+                    onPointerUp={() => press(sel.id, false)}
+                    onPointerCancel={() => press(sel.id, false)}
+                    onKeyDown={(ev) => {
+                      if ((ev.key === ' ' || ev.key === 'Enter') && !ev.repeat) {
+                        ev.preventDefault();
+                        press(sel.id, true);
+                      }
+                    }}
+                    onKeyUp={(ev) => {
+                      if (ev.key === ' ' || ev.key === 'Enter') press(sel.id, false);
+                    }}
+                    onBlur={() => press(sel.id, false)}
+                    onContextMenu={(ev) => ev.preventDefault()}
+                    className="inline-flex min-h-11 touch-none items-center justify-center rounded-full bg-accent px-5 font-semibold text-accent-contrast transition-colors duration-150 select-none hover:bg-accent-hover aria-pressed:bg-accent-hover"
+                    data-testid="board-press"
+                  >
+                    {sel.closed ? t('studio.pressed') : t('studio.press')}
                   </button>
                 ) : null}
                 <ElementFields e={sel} patch={patch} t={t} u={u} />
@@ -663,6 +790,17 @@ function Studio({
                 {sel.kind === 'battery' ? (
                   <p className="text-sm text-text-muted">{t('studio.polarity')}</p>
                 ) : null}
+                {isJumper(sel) ? (
+                  <p className="text-sm text-text-muted">{t('jumperInfo')}</p>
+                ) : null}
+                {sel.kind === 'led' ? (
+                  <p className="text-sm text-text-muted">
+                    {t('studio.ledInfo', { u: fmtNum(ledVf(sel), 2) })}
+                  </p>
+                ) : null}
+                {sel.kind === 'ammeter' || sel.kind === 'voltmeter' ? (
+                  <MeterInside e={sel} t={t} u={u} />
+                ) : null}
                 <div className="flex flex-wrap gap-2">
                   {three && EXPLODABLE.has(sel.kind) ? (
                     <button
@@ -676,7 +814,12 @@ function Studio({
                           const { at } = edgeFrame(sel);
                           setXray(false);
                           setSpin(false);
-                          camera.current?.focus?.([at[0], 1.4, at[2]], 5.2);
+                          // A meter is small: come closer to see its mechanism.
+                          const meter = sel.kind === 'ammeter' || sel.kind === 'voltmeter';
+                          camera.current?.focus?.(
+                            [at[0], meter ? 0.65 : 1.4, at[2]],
+                            meter ? 3 : 5.2,
+                          );
                         }
                       }}
                       className={chip(explodeId === sel.id)}
@@ -699,7 +842,10 @@ function Studio({
                       {t('studio.focus')}
                     </button>
                   ) : null}
-                  {isSource(sel) || sel.kind === 'ammeter' || sel.kind === 'voltmeter' ? (
+                  {isSource(sel) ||
+                  sel.kind === 'ammeter' ||
+                  sel.kind === 'voltmeter' ||
+                  sel.kind === 'led' ? (
                     <button
                       type="button"
                       className={chip(false)}
@@ -707,6 +853,24 @@ function Studio({
                       data-testid="board-flip"
                     >
                       {t('flip')}
+                    </button>
+                  ) : null}
+                  {sel.kind !== 'wire' && !isSource(sel) && hidden === null ? (
+                    <button
+                      type="button"
+                      aria-pressed={probes.includes(sel.id)}
+                      className={chip(probes.includes(sel.id))}
+                      onClick={() =>
+                        setProbes((p) =>
+                          p.includes(sel.id)
+                            ? p.filter((id) => id !== sel.id)
+                            : [...p, sel.id].slice(-MAX_PROBES),
+                        )
+                      }
+                      data-testid="board-probe"
+                    >
+                      <Activity aria-hidden="true" size={16} />
+                      {probes.includes(sel.id) ? t('studio.probeRemove') : t('studio.probeAdd')}
                     </button>
                   ) : null}
                   {selBurnt ? (
@@ -859,6 +1023,7 @@ function Studio({
                 options={[
                   { value: 'select', label: t('select') },
                   ...BOARD_KINDS.map((kd) => ({ value: kd, label: t(`kinds.${kd}`) })),
+                  { value: 'jumper', label: t('jumperTool') },
                 ]}
                 onChange={setTool}
                 testId="board-tool"
@@ -885,7 +1050,7 @@ function Studio({
               </span>
             </div>
             <p className="text-xs text-text-muted">
-              {tool === 'select' ? t('hintSelect') : t('hintPlace')}
+              {toolHint ?? (tool === 'select' ? t('hintSelect') : t('hintPlace'))}
             </p>
             {hidden === null ? (
               <div className="flex flex-col gap-2 border-t border-border/70 pt-4">
@@ -955,8 +1120,29 @@ function Studio({
             {hidden === null ? (
               <>
                 <div className="grid gap-4 xl:grid-cols-2">
-                  <CurrentLog
-                    I={state.on && values.I !== undefined ? Math.abs(values.I) : 0}
+                  <Scope
+                    channels={[
+                      {
+                        id: 'source',
+                        name: t('studio.scopeSource'),
+                        I: run && values.I !== undefined ? Math.abs(values.I) : 0,
+                        U: run && values.U !== undefined ? Math.abs(values.U) : 0,
+                      },
+                      ...probes.flatMap((id) => {
+                        const e = state.elements.find((x) => x.id === id);
+                        if (!e) return [];
+                        const off = !run || state.burnt.includes(id);
+                        return [
+                          {
+                            id,
+                            name: label(e),
+                            I: off ? 0 : Math.abs(run.I[id] ?? 0),
+                            U: off ? 0 : Math.abs(voltage(run, e)),
+                          },
+                        ];
+                      }),
+                    ]}
+                    onRemove={(id) => setProbes((p) => p.filter((x) => x !== id))}
                     speed={animSpeed}
                     t={t}
                     u={u}
@@ -1027,6 +1213,34 @@ function Studio({
           />
         </section>
       ) : null}
+    </div>
+  );
+}
+
+/** How a school meter works inside and its range (the parts are shown when it is taken apart). */
+function MeterInside({ e, t, u }: { e: BoardElement; t: BoardT; u: (x: string) => string }) {
+  const amm = e.kind === 'ammeter';
+  const spec = amm ? BOARD_AMMETER : BOARD_VOLTMETER;
+  const range = spec.ranges[e.range ?? 1] ?? spec.ranges[0]!;
+  const unit = u(amm ? 'A' : 'V');
+  const ideal = e.ideal !== false;
+  const R = amm
+    ? ideal
+      ? t('studio.meterIdealA')
+      : `${fmtNum(R_AMMETER, 1)} ${u('Ohm')}`
+    : ideal
+      ? t('studio.meterIdealV')
+      : `${fmtNum(R_VOLTMETER, 0)} ${u('Ohm')}`;
+  return (
+    <div className="flex flex-col gap-1.5 text-sm text-text-muted" data-testid="board-meter-inside">
+      <p>{t(amm ? 'studio.ammeterInside' : 'studio.voltmeterInside')}</p>
+      <p className="font-num text-text">
+        {t('studio.meterRange', {
+          max: `${fmtNum(range.max, 2)} ${unit}`,
+          div: `${fmtNum(range.division, 2)} ${unit}`,
+          R,
+        })}
+      </p>
     </div>
   );
 }
@@ -1173,62 +1387,158 @@ function Explanation({
   );
 }
 
-/** Record of the source current over the time of the experiment (slow motion stretches it). */
-function CurrentLog({
-  I,
+interface ScopeChannel {
+  id: string;
+  name: string;
+  /** Current and voltage of the channel now, from the board model (0 when off or burnt). */
+  I: number;
+  U: number;
+}
+type ScopeSample = { x: number; I: number; U: number };
+const SCOPE_TONES = ['info', 'success'] as const;
+
+/**
+ * Oscilloscope of the experiment (owner's request 14.12.2026): the current or the voltage of the
+ * source and of up to two chosen parts over the time of the experiment; slow motion stretches
+ * time. The board is a DC model, so the lines are steady and jump when the student closes the
+ * switch, moves the rheostat or a part burns out. Values are the model's, sampled every 0,1 s.
+ */
+function Scope({
+  channels,
+  onRemove,
   speed,
   t,
   u,
 }: {
-  I: number;
+  channels: ScopeChannel[];
+  onRemove: (id: string) => void;
   speed: number;
   t: BoardT;
   u: (x: string) => string;
 }) {
-  const [log, setLog] = useState<{ x: number; y: number }[]>([]);
-  const cur = useRef(I);
+  const [q, setQ] = useState<'I' | 'U'>('I');
+  const [log, setLog] = useState<Record<string, ScopeSample[]>>({});
+  const now = useRef(channels);
   useEffect(() => {
-    cur.current = I;
-  }, [I]);
+    now.current = channels;
+  }, [channels]);
   const clock = useRef(0);
   useEffect(() => {
     let raf = 0;
     let last = performance.now();
     let acc = 0;
-    const tick = (now: number) => {
-      const dt = Math.min(0.1, (now - last) / 1000) * speed;
-      last = now;
+    const tick = (ms: number) => {
+      const dt = Math.min(0.1, (ms - last) / 1000) * speed;
+      last = ms;
       clock.current += dt;
       acc += dt;
       if (acc >= 0.1) {
         acc = 0;
-        const tNow = clock.current;
-        setLog((l) => [...l.filter((p) => p.x > tNow - LOG_SPAN), { x: tNow, y: cur.current }]);
+        const x = clock.current;
+        setLog((old) => {
+          const next: Record<string, ScopeSample[]> = {};
+          for (const c of now.current) {
+            const kept = (old[c.id] ?? []).filter((p) => p.x > x - LOG_SPAN);
+            next[c.id] = [...kept, { x, I: c.I, U: c.U }];
+          }
+          return next;
+        });
       }
       raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
   }, [speed]);
-  const t0 = Math.max(0, (log[log.length - 1]?.x ?? 0) - LOG_SPAN);
-  const pts = log.map((p) => ({ x: p.x - t0, y: p.y }));
-  const top = Math.max(0.1, ...pts.map((p) => p.y)) * 1.2;
+  const latest = Math.max(0, ...Object.values(log).map((l) => l[l.length - 1]?.x ?? 0));
+  const t0 = Math.max(0, latest - LOG_SPAN);
+  const line = (c: ScopeChannel) => {
+    const pts = (log[c.id] ?? []).map((p) => ({ x: p.x - t0, y: p[q] }));
+    return pts.length > 1
+      ? pts
+      : [
+          { x: 0, y: c[q] },
+          { x: 0.01, y: c[q] },
+        ];
+  };
+  const unit = u(q === 'I' ? 'A' : 'V');
+  const lines = channels.map(line);
+  const top = Math.max(q === 'I' ? 0.1 : 1, ...lines.flat().map((p) => p.y)) * 1.2;
+  const [main, ...rest] = channels;
   return (
-    <GameChart
-      title={t('studio.chartI')}
-      xLabel={`t, ${u('s')}`}
-      yLabel={`I, ${u('A')}`}
-      series={
-        pts.length > 1
-          ? pts
-          : [
-              { x: 0, y: I },
-              { x: 0.01, y: I },
-            ]
-      }
-      xMax={LOG_SPAN}
-      yMax={top}
-      description={t('studio.chartIText')}
-    />
+    <div className="flex flex-col gap-3 xl:col-span-2" data-testid="board-scope">
+      <div className="flex flex-wrap items-center gap-2">
+        <span className="text-sm font-semibold">{t('studio.scope')}</span>
+        <div className="ml-auto inline-flex rounded-full border border-border bg-surface p-0.5">
+          {(['I', 'U'] as const).map((v) => (
+            <button
+              key={v}
+              type="button"
+              aria-pressed={q === v}
+              onClick={() => setQ(v)}
+              className={cn(
+                'min-h-9 min-w-11 rounded-full px-3 text-sm font-semibold transition-colors duration-150',
+                q === v ? 'bg-ink text-ink-text' : 'text-text-muted hover:text-text',
+              )}
+              data-testid={`scope-${v}`}
+            >
+              {v === 'I' ? t('studio.scopeI') : t('studio.scopeU')}
+            </button>
+          ))}
+        </div>
+      </div>
+      <ul
+        className="grid grid-cols-[repeat(auto-fill,minmax(8.5rem,1fr))] gap-2"
+        data-testid="scope-channels"
+      >
+        {channels.map((c, i) => (
+          <li
+            key={c.id}
+            className="flex items-start justify-between gap-2 rounded-md border border-border/70 bg-surface px-2.5 py-2"
+            data-channel={c.id}
+          >
+            <span className="min-w-0">
+              <span
+                className={cn(
+                  'block truncate text-xs font-medium',
+                  i === 0 ? 'text-accent' : i === 1 ? 'text-info' : 'text-success',
+                )}
+              >
+                {c.name}
+              </span>
+              <span className="font-num block text-sm">{`I ${fmtNum(c.I, 3)} ${u('A')}`}</span>
+              <span className="font-num block text-sm">{`U ${fmtNum(c.U, 2)} ${u('V')}`}</span>
+            </span>
+            {i > 0 ? (
+              <button
+                type="button"
+                onClick={() => onRemove(c.id)}
+                aria-label={t('studio.probeRemoveNamed', { name: c.name })}
+                className="-m-1 grid size-9 shrink-0 place-items-center rounded-full text-text-muted hover:bg-surface-muted hover:text-text"
+              >
+                <X aria-hidden="true" size={16} />
+              </button>
+            ) : null}
+          </li>
+        ))}
+      </ul>
+      <GameChart
+        title={t(q === 'I' ? 'studio.scopeTitleI' : 'studio.scopeTitleU')}
+        xLabel={`t, ${u('s')}`}
+        yLabel={`${q}, ${unit}`}
+        series={lines[0]!}
+        label={main!.name}
+        more={rest.map((c, i) => ({
+          points: lines[i + 1]!,
+          tone: SCOPE_TONES[i]!,
+          label: c.name,
+        }))}
+        xMax={LOG_SPAN}
+        yMax={top}
+        description={t('studio.scopeText')}
+      />
+      {channels.length === 1 ? (
+        <p className="text-sm text-text-muted">{t('studio.scopeHint')}</p>
+      ) : null}
+    </div>
   );
 }

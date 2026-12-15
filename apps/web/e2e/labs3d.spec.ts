@@ -172,6 +172,8 @@ for (const width of [390, 1440])
 test('inclined plane: reviewed and published, forces and the rest condition', async ({
   browser,
 }) => {
+  // Continuous WebGL on CI's software renderer: the slow-test budget (×3).
+  test.slow();
   const page = reviewerPage;
   await page.goto('/ru/studio/labs');
   await page.getByRole('link', { name: 'Брусок на наклонной плоскости' }).click();
@@ -304,11 +306,21 @@ test('spring pendulum: period does not depend on the amplitude, energy grows as 
 test('circuit: Ohm law, series and parallel rules, the switch and the meters', async ({
   browser,
 }) => {
+  // Continuous WebGL on CI's software renderer: the slow-test budget (×3).
+  test.slow();
   await reviewAndPublish(reviewerPage, 'Закон Ома и соединения проводников');
   const page = await newPage(browser);
   await page.goto('/ru/labs/circuit');
   await page.getByRole('button', { name: '3D' }).click();
   await expect(page.getByTestId('scene-3d').locator('canvas')).toBeVisible();
+  // The lab studio with the apparatus of the circuit studio; light until the student picks the
+  // dark theme, which darkens the studio as well (owner 14.12.2026).
+  await expect(page.getByTestId('scene-3d')).toHaveAttribute('data-look', 'studio');
+  const studioBg = () =>
+    page.getByTestId('lab-studio').evaluate((e) => getComputedStyle(e).backgroundColor);
+  expect(await studioBg()).toBe('rgb(237, 231, 220)');
+  await page.getByTestId('lab-theme').click();
+  await expect.poll(studioBg).toBe('rgb(15, 14, 12)');
 
   // Open switch: no current, the meters show zero; the calculation is still there.
   await expect(page.getByTestId('switch-state')).toContainText('Ключ разомкнут');

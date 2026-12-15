@@ -32,6 +32,8 @@ export const BOARD_KINDS = [
   'ammeter',
   'voltmeter',
   'capacitor',
+  'button',
+  'led',
 ] as const;
 export type BoardKind = (typeof BOARD_KINDS)[number];
 
@@ -54,10 +56,20 @@ export const BOARD_VOLTMETER: InstrumentSpec = {
   ranges: [...INSTRUMENTS.voltmeter.ranges, { max: 50, division: 1 }, { max: 250, division: 5 }],
 };
 /** Resistance of a real (not ideal) ammeter and voltmeter, Ω. */
-const R_AMMETER = 0.1;
-const R_VOLTMETER = 1e4;
+export const R_AMMETER = 0.1;
+export const R_VOLTMETER = 1e4;
 /** A lamp burns out above 1,5 of its rated current. */
 const LAMP_BURN = 1.5;
+/**
+ * LED, school piecewise-linear model: no current until the forward voltage (anode − cathode)
+ * reaches the threshold of its colour; above it U = U_пор + R_д·I. Reverse breakdown is not
+ * modelled. Rated current 20 mA; like a lamp it burns above 1,5 of it.
+ */
+export const LED_VF = { red: 1.8, green: 2.1, blue: 3 } as const;
+export type LedColor = keyof typeof LED_VF;
+export const R_LED = 10;
+export const LED_IN = 0.02;
+export const ledVf = (e: BoardElement) => LED_VF[e.color ?? 'red'];
 
 const elementSchema = z.object({
   id: z.string().min(1).max(8),
@@ -73,6 +85,22 @@ const elementSchema = z.object({
     .min(0)
     .max(BOARD_GY - 1),
   dir: z.enum(['h', 'v']),
+  /**
+   * Jumper wire (kind `wire` only): its second end is node (x2, y2) anywhere on the board, not the
+   * neighbouring node. `dir` is then ignored.
+   */
+  x2: z
+    .number()
+    .int()
+    .min(0)
+    .max(BOARD_GX - 1)
+    .optional(),
+  y2: z
+    .number()
+    .int()
+    .min(0)
+    .max(BOARD_GY - 1)
+    .optional(),
   /** «+» at node b instead of a (sources and meters). */
   rev: z.boolean().default(false),
   /** Battery: EMF, V and internal resistance, Ω. */
@@ -87,7 +115,10 @@ const elementSchema = z.object({
   un: z.number().positive().max(1000).optional(),
   in: z.number().positive().max(100).optional(),
   pn: z.number().positive().max(1e5).optional(),
+  /** Switch: closed (default) or open. Button: pressed (default: released, open). */
   closed: z.boolean().optional(),
+  /** LED colour (its threshold voltage, see LED_VF). */
+  color: z.enum(['red', 'green', 'blue']).optional(),
   imax: z.number().positive().max(100).optional(),
   range: z.number().int().min(0).max(3).optional(),
   ideal: z.boolean().optional(),
@@ -108,9 +139,14 @@ const stateSchema = z.object({
 });
 export type BoardState = z.infer<typeof stateSchema>;
 
+/** A jumper: a flexible wire between any two terminals (not along one edge of the grid). */
+export const isJumper = (
+  e: Pick<BoardElement, 'kind' | 'x2' | 'y2'>,
+): e is BoardElement & { x2: number; y2: number } =>
+  e.kind === 'wire' && e.x2 !== undefined && e.y2 !== undefined;
 export const nodeA = (e: BoardElement) => `${e.x},${e.y}`;
 export const nodeB = (e: BoardElement) =>
-  e.dir === 'h' ? `${e.x + 1},${e.y}` : `${e.x},${e.y + 1}`;
+  isJumper(e) ? `${e.x2},${e.y2}` : e.dir === 'h' ? `${e.x + 1},${e.y}` : `${e.x},${e.y + 1}`;
 export const isSource = (e: BoardElement) => e.kind === 'battery';
 export const isLoad = (e: BoardElement) =>
   e.kind === 'resistor' || e.kind === 'lamp' || e.kind === 'heater' || e.kind === 'rheostat';
@@ -133,6 +169,11 @@ export function resistanceOf(e: BoardElement, burnt: ReadonlySet<string>): numbe
       return (e.un ?? 220) ** 2 / (e.pn ?? 1000);
     case 'switch':
       return e.closed === false ? null : 0;
+    case 'button':
+      return e.closed === true ? 0 : null;
+    case 'led':
+      // Conducts only when on (see solveLeds): then it is a threshold plus R_LED, not a resistance.
+      return null;
     case 'fuse':
       return 0;
     case 'ammeter':
@@ -157,8 +198,16 @@ export interface BoardRun {
   infinite: boolean;
 }
 
-/** One linear solve for a fixed set of open elements (null: singular — ideal loop). */
-function mna(els: BoardElement[], burnt: ReadonlySet<string>, reg = 0): BoardRun | null {
+/**
+ * One linear solve for a fixed set of open elements and LEDs that conduct (null: singular —
+ * ideal loop).
+ */
+function mna(
+  els: BoardElement[],
+  burnt: ReadonlySet<string>,
+  reg = 0,
+  ledOn: ReadonlySet<string> = new Set(),
+): BoardRun | null {
   const nodes = new Map<string, number>();
   const node = (k: string) => {
     if (!nodes.has(k)) nodes.set(k, nodes.size);
@@ -170,6 +219,11 @@ function mna(els: BoardElement[], burnt: ReadonlySet<string>, reg = 0): BoardRun
   const branch: BoardElement[] = [];
   const cond: { e: BoardElement; g: number }[] = [];
   for (const e of els) {
+    if (e.kind === 'led') {
+      // A conducting LED: like a source of U_пор against the current, with R_LED inside.
+      if (ledOn.has(e.id) && !burnt.has(e.id)) branch.push(e);
+      continue;
+    }
     const R = resistanceOf(e, burnt);
     if (R === null) continue;
     if (isSource(e) || R === 0) branch.push(e);
@@ -197,8 +251,11 @@ function mna(els: BoardElement[], burnt: ReadonlySet<string>, reg = 0): BoardRun
     A[j]![row]! -= 1;
     A[row]![i]! += 1;
     A[row]![j]! -= 1;
-    A[row]![row]! -= (isSource(e) ? (e.r ?? 0) : 0) + reg;
+    const led = e.kind === 'led';
+    A[row]![row]! -= (isSource(e) ? (e.r ?? 0) : led ? R_LED : 0) + reg;
     if (isSource(e)) b[row] = (e.rev ? -1 : 1) * (e.emf ?? 4.5);
+    // Anode at a unless rev: Va − Vb = U_пор + R_LED·I.
+    if (led) b[row] = (e.rev ? -1 : 1) * ledVf(e);
   });
   const x = solveLinear(A, b, 1e-15);
   if (!x) return null;
@@ -211,11 +268,41 @@ function mna(els: BoardElement[], burnt: ReadonlySet<string>, reg = 0): BoardRun
   return { V, I, burnt: [], infinite: false };
 }
 
+/** Forward voltage of an LED (anode − cathode), V. */
+export const ledForward = (run: BoardRun, e: BoardElement) => (e.rev ? -1 : 1) * voltage(run, e);
+/** Forward current of an LED (anode → cathode), A. */
+export const ledCurrent = (run: BoardRun, e: BoardElement) => (e.rev ? -1 : 1) * (run.I[e.id] ?? 0);
+
+/**
+ * Solve with LEDs: start with every LED off, switch on those whose forward voltage passes the
+ * threshold and off those whose current would run backwards, until nothing changes.
+ */
+function solveLeds(els: BoardElement[], burnt: ReadonlySet<string>, reg = 0): BoardRun | null {
+  const leds = els.filter((e) => e.kind === 'led' && !burnt.has(e.id));
+  let on = new Set<string>();
+  let run = mna(els, burnt, reg, on);
+  for (let k = 0; run && leds.length && k < 2 * leds.length + 2; k++) {
+    const next = new Set<string>();
+    for (const e of leds) {
+      const conducts = on.has(e.id)
+        ? ledCurrent(run, e) > 1e-12
+        : ledForward(run, e) > ledVf(e) + 1e-9;
+      if (conducts) next.add(e.id);
+    }
+    if (next.size === on.size && [...next].every((id) => on.has(id))) return run;
+    on = next;
+    run = mna(els, burnt, reg, on);
+  }
+  return run;
+}
+
 /** Ratio of the load to the limit for elements that burn (>1 — it burns). */
 function overload(e: BoardElement, I: number, U: number): number {
   switch (e.kind) {
     case 'lamp':
       return Math.abs(I) / (LAMP_BURN * (e.in ?? 0.28));
+    case 'led':
+      return Math.abs(I) / (LAMP_BURN * LED_IN);
     case 'fuse':
       return Math.abs(I) / (e.imax ?? 2);
     case 'ammeter': {
@@ -233,14 +320,15 @@ function overload(e: BoardElement, I: number, U: number): number {
 
 /** Solves the board, burning overloaded elements one by one (the worst first). */
 export function runBoard(s: BoardState): BoardRun {
-  const els = s.elements;
+  // A jumper with both ends in one terminal joins nothing.
+  const els = s.elements.filter((e) => nodeA(e) !== nodeB(e));
   const burnt = new Set(s.burnt);
   const newly: string[] = [];
   for (let iter = 0; iter <= els.length; iter++) {
-    let run = mna(els, burnt);
+    let run = solveLeds(els, burnt);
     if (!run) {
       // A loop of ideal sources and conductors: regularise to see whether the current is finite.
-      run = mna(els, burnt, 1e-9);
+      run = solveLeds(els, burnt, 1e-9);
       if (!run || Object.values(run.I).some((i) => Math.abs(i) > 1e5))
         return { V: run?.V ?? {}, I: run?.I ?? {}, burnt: newly, infinite: true };
     }
@@ -299,7 +387,10 @@ function connected(
   };
   for (const e of els) {
     if (e.id === skip) continue;
-    if (e.id !== asWire && resistanceOf(e, burnt) === null) continue;
+    // An LED that is not burnt can conduct: it closes a loop (whether it lights is the solver's).
+    // A released button is not a broken circuit either: it is assembled, only waiting for a press.
+    const maybe = (e.kind === 'led' || e.kind === 'button') && !burnt.has(e.id);
+    if (e.id !== asWire && !maybe && resistanceOf(e, burnt) === null) continue;
     parent.set(find(nodeA(e)), find(nodeB(e)));
   }
   return find(a) === find(b);
@@ -320,6 +411,8 @@ function check(s: BoardState): Issue[] {
   const out: Issue[] = [...overLimits({ elements: s.elements.length, sources }, BOARD_LIMITS)];
   const seen = new Set<string>();
   for (const e of s.elements) {
+    // Jumpers join any two terminals; several may run between the same ones.
+    if (isJumper(e)) continue;
     if (e.dir === 'h' ? e.x >= BOARD_GX - 1 : e.y >= BOARD_GY - 1)
       out.push(issue('impossible', 'offBoard', {}, e.id));
     const key = `${e.x},${e.y},${e.dir}`;
@@ -369,6 +462,7 @@ export const board: KitLab<BoardState> = {
     for (const id of run.burnt) {
       const e = byId.get(id)!;
       if (e.kind === 'lamp') issues.push(issue('accident', 'lampBurnt', {}, id));
+      else if (e.kind === 'led') issues.push(issue('accident', 'ledBurnt', {}, id));
       else if (e.kind === 'fuse')
         issues.push(issue('accident', 'fuseBlown', { max: e.imax ?? 2 }, id));
       else if (e.kind === 'ammeter') issues.push(issue('accident', 'ammeterBurnt', {}, id));
@@ -395,6 +489,8 @@ export const board: KitLab<BoardState> = {
         if (rd.overflow) issues.push(issue('note', 'meterOverflow', {}, e.id));
         if (rd.reversed) issues.push(issue('note', 'meterReversed', {}, e.id));
       }
+      if (e.kind === 'led' && ledForward(run, e) < -0.1)
+        issues.push(issue('note', 'ledReversed', {}, e.id));
       if (
         e.kind === 'lamp' &&
         Math.abs(I) > (e.in ?? 0.28) * 1.05 &&
@@ -500,7 +596,11 @@ export const board: KitLab<BoardState> = {
     return null;
   },
 
-  assumptions: ['labs.kit.assumptions.boardIdeal', 'labs.kit.assumptions.boardDc'],
+  assumptions: [
+    'labs.kit.assumptions.boardIdeal',
+    'labs.kit.assumptions.boardDc',
+    'labs.kit.assumptions.boardLed',
+  ],
 };
 
 /**
