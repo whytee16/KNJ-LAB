@@ -97,4 +97,19 @@ topic = {"slug": "linear-function", "subject": "algebra", "locale": "ru",
  "objectives": ["вычислять значения и находить нули линейной функции", "находить $k$ и $b$ по графику и по двум точкам", "определять возрастание, убывание и параллельность прямых"],
  "theory": "## Линейная функция\n\n$$\ny = kx + b.\n$$\n\nГрафик — прямая. $b$ — ордината точки пересечения с осью $Oy$, $k$ — угловой коэффициент:\n\n$$\nk = \\frac{y_2 - y_1}{x_2 - x_1}.\n$$\n\nПри $k > 0$ функция возрастает, при $k < 0$ убывает, при $k = 0$ постоянна. При $b = 0$ — прямая пропорциональность $y = kx$.\n\n## Взаимное расположение\n\nРавные $k$ и разные $b$ — прямые параллельны; разные $k$ — пересекаются.\n\n**Пример.** Прямая через $(0;\\ -1)$ и $(2;\\ 3)$: $k = 4/2 = 2$, $y = 2x - 1$.",
  "mistakes": ["путают $k$ и $b$", "считают $k$ как $\\Delta x / \\Delta y$", "считают, что прямые с равными $b$ параллельны"]}
+L, H = {'fam': 'lin'}, {'fam': 'lin', 'formula': 'hide'}
+labs(T, {
+    0: lab('graphs', 'y', options=L, k='k', b='b', x0='x'),
+    1: lab('graphs', 'xl1', options=L, k='k', b='b', c='k * x + b'),
+    3: lab('graphs', 'y0', options=L, k='k', b='b'),
+    4: lab('graphs', 'y0', options=H, k='k', b='b'),
+    11: lab('graphs', 'z1', options=L, k='k', b='-(k * x)'),
+    16: lab('graphs', 'y', options=H, k='k', b='b', x0=1),
+    18: lab('graphs', 'z1', options=L, k='k', b='-(k * x)'),
+    25: lab('graphs', 'xi1', options={'fam': 'lin', 'fam2': 'lin'}, k='a', b='b', k2='c', b2='d'),
+    28: lab('graphs', 'y', options=L, k='k', b='b', x0='x'),
+    32: lab('graphs', 'z1', options=H, k='k', b='b'),
+    34: lab('graphs', 'yMax', options=L, k='k', b='b', **{'from': 'p', 'to': 'q'}),
+    47: lab('graphs', 'xl1', options=H, k='k', b='b', c='y'),
+})
 write('algebra', 'linear-function', T, topic=topic)

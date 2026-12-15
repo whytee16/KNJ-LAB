@@ -14,7 +14,7 @@ import {
 // Mechanics constructor (ADR-0010): four scenarios on shared solvers and one generic view.
 test.describe.configure({ mode: 'serial' });
 
-const run = Date.now().toString(36);
+const run = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 const password = 'Scenario2026pass';
 const reviewer = `scr-${run}@example.test`;
 const contexts: BrowserContext[] = [];

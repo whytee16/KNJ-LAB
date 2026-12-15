@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 import { createFamily, createPublishedNumberTemplate, createPublishedTopic, signIn } from './staff';
 
 // Task figures (ADR-0012): a student gets a task with a drawing built from its numbers.
-const run = Date.now().toString(36);
+const run = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 const password = 'Figures2026pass';
 
 test('a student sees the figure of a task on a phone; it carries no answer', async ({

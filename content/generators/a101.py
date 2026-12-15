@@ -98,4 +98,25 @@ topic = {"slug": "functions-inverse", "subject": "algebra", "locale": "ru",
  "objectives": ["находить область определения и множество значений", "исследовать функцию на чётность, монотонность и периодичность", "находить обратную функцию и строить её график"],
  "theory": "## Свойства функций\n\n- Чётная: $f(-x) = f(x)$, график симметричен относительно $Oy$.\n- Нечётная: $f(-x) = -f(x)$, график симметричен относительно начала координат.\n- Периодическая с периодом $T$: $f(x + T) = f(x)$.\n\n## Обратная функция\n\nЕсли функция каждое своё значение принимает ровно один раз, у неё есть обратная. Чтобы её найти, выразите $x$ через $y$ и поменяйте буквы местами. Графики $f$ и $f^{-1}$ симметричны относительно прямой $y = x$.\n\n**Пример.** $y = 2x + 6 \\Rightarrow x = \\dfrac{y - 6}{2}$, обратная $y = \\dfrac{x - 6}{2}$.",
  "mistakes": ["забывают про ограничения корня и знаменателя", "путают область определения и множество значений", "ищут обратную у необратимой функции, не сузив промежуток"]}
+INV = {'fam': 'lin', 'inverse': 'on', 'formula': 'hide'}
+W = {'from': -50, 'to': 50}
+labs(T, {
+    0: lab('graphs', 'y', options={'fam': 'lin'}, k='a', b='-b', x0='x'),
+    1: lab('graphs', 'y', options={'fam': 'quad'}, b='-c', x0='x'),
+    2: lab('graphs', 'z1', options={'fam': 'lin'}, k='k', b='-b'),
+    7: lab('graphs', 'inv', options={'fam': 'lin'}, b='b', yq='x'),
+    12: lab('graphs', 'xv', options={'fam': 'quad', 'formula': 'hide'}, a='p', b='q'),
+    13: lab('graphs', 'yMin', options={'fam': 'quad', 'formula': 'hide'}, a='p', b='q'),
+    14: lab('graphs', 'inv', options={'fam': 'lin'}, k=2, yq='y'),
+    15: lab('graphs', 'inv', options={'fam': 'lin'}, k='k', b='b', yq='y'),
+    16: lab('graphs', 'yMin', options={'fam': 'poly'}, c0='c', c1='-p2', c2=1),
+    27: lab('graphs', 'xi1', options=INV, k='k', b='b', **W),
+    30: lab('graphs', 'inv', options={'fam': 'cubic'}, b='b', yq='y'),
+    31: lab('graphs', 'inv', options={'fam': 'hyper'}, k='a + 1', a=1, b=1, yq='y', **W),
+    32: lab('graphs', 'yMax', options={'fam': 'quad'}, k=-1, a='p', b='c'),
+    33: lab('graphs', 'yMax', options={'fam': 'quad'}, b='c', **{'from': -1, 'to': 'b'}),
+    42: lab('graphs', 'xi1', options=INV, k='k', b='b', **W),
+    45: lab('graphs', 'inv', options={'fam': 'hyper'}, k='1 - a^2', a='-a', b='a', yq='y', **W),
+    57: lab('graphs', 'inv', options=INV, k='k', b='b', yq=0, **W),
+})
 write('algebra', 'functions-inverse', T, topic=topic)

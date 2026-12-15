@@ -15,7 +15,7 @@ import {
 // a student answers its questions and the parameters are saved → paid access → parent stats.
 test.describe.configure({ mode: 'serial' });
 
-const run = Date.now().toString(36);
+const run = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 const password = 'Labs2026pass';
 const reviewer = `lr-${run}@example.test`;
 const topic = { slug: `motion-${run}`, title: `Движение ${run}` };

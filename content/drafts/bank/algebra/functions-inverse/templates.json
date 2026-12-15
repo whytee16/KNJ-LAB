@@ -23,7 +23,19 @@
       ],
       "constraints": [],
       "answer": "a * x - b",
-      "tolerance": {}
+      "tolerance": {},
+      "lab": {
+        "code": "graphs",
+        "values": {
+          "k": "a",
+          "b": "-b",
+          "x0": "x"
+        },
+        "ask": "y",
+        "options": {
+          "fam": "lin"
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -52,7 +64,18 @@
       ],
       "constraints": [],
       "answer": "x^2 - c",
-      "tolerance": {}
+      "tolerance": {},
+      "lab": {
+        "code": "graphs",
+        "values": {
+          "b": "-c",
+          "x0": "x"
+        },
+        "ask": "y",
+        "options": {
+          "fam": "quad"
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -82,7 +105,18 @@
       "constraints": [],
       "answer": "b / k",
       "tolerance": {},
-      "decimals": 1
+      "decimals": 1,
+      "lab": {
+        "code": "graphs",
+        "values": {
+          "k": "k",
+          "b": "-b"
+        },
+        "ask": "z1",
+        "options": {
+          "fam": "lin"
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -188,7 +222,18 @@
       ],
       "constraints": [],
       "answer": "x - b",
-      "tolerance": {}
+      "tolerance": {},
+      "lab": {
+        "code": "graphs",
+        "values": {
+          "b": "b",
+          "yq": "x"
+        },
+        "ask": "inv",
+        "options": {
+          "fam": "lin"
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -307,7 +352,19 @@
         }
       },
       "answer": "p",
-      "tolerance": {}
+      "tolerance": {},
+      "lab": {
+        "code": "graphs",
+        "values": {
+          "a": "p",
+          "b": "q"
+        },
+        "ask": "xv",
+        "options": {
+          "fam": "quad",
+          "formula": "hide"
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -356,7 +413,19 @@
         }
       },
       "answer": "q",
-      "tolerance": {}
+      "tolerance": {},
+      "lab": {
+        "code": "graphs",
+        "values": {
+          "a": "p",
+          "b": "q"
+        },
+        "ask": "yMin",
+        "options": {
+          "fam": "quad",
+          "formula": "hide"
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -380,7 +449,18 @@
       ],
       "constraints": [],
       "answer": "y / 2",
-      "tolerance": {}
+      "tolerance": {},
+      "lab": {
+        "code": "graphs",
+        "values": {
+          "k": "2",
+          "yq": "y"
+        },
+        "ask": "inv",
+        "options": {
+          "fam": "lin"
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -415,7 +495,19 @@
       "constraints": [],
       "answer": "(y - b) / k",
       "tolerance": {},
-      "decimals": 2
+      "decimals": 2,
+      "lab": {
+        "code": "graphs",
+        "values": {
+          "k": "k",
+          "b": "b",
+          "yq": "y"
+        },
+        "ask": "inv",
+        "options": {
+          "fam": "lin"
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -444,7 +536,19 @@
       ],
       "constraints": [],
       "answer": "c - p2^2 / 4",
-      "tolerance": {}
+      "tolerance": {},
+      "lab": {
+        "code": "graphs",
+        "values": {
+          "c0": "c",
+          "c1": "-p2",
+          "c2": "1"
+        },
+        "ask": "yMin",
+        "options": {
+          "fam": "poly"
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -746,7 +850,22 @@
       },
       "answer": "b / (1 - k)",
       "tolerance": {},
-      "decimals": 1
+      "decimals": 1,
+      "lab": {
+        "code": "graphs",
+        "values": {
+          "k": "k",
+          "b": "b",
+          "from": "-50",
+          "to": "50"
+        },
+        "ask": "xi1",
+        "options": {
+          "fam": "lin",
+          "inverse": "on",
+          "formula": "hide"
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -829,7 +948,18 @@
         }
       ],
       "answer": "r",
-      "tolerance": {}
+      "tolerance": {},
+      "lab": {
+        "code": "graphs",
+        "values": {
+          "b": "b",
+          "yq": "y"
+        },
+        "ask": "inv",
+        "options": {
+          "fam": "cubic"
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -859,7 +989,22 @@
       "constraints": [],
       "answer": "(y + a) / (y - 1)",
       "tolerance": {},
-      "decimals": 2
+      "decimals": 2,
+      "lab": {
+        "code": "graphs",
+        "values": {
+          "k": "a + 1",
+          "a": "1",
+          "b": "1",
+          "yq": "y",
+          "from": "-50",
+          "to": "50"
+        },
+        "ask": "inv",
+        "options": {
+          "fam": "hyper"
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -888,7 +1033,19 @@
       ],
       "constraints": [],
       "answer": "c",
-      "tolerance": {}
+      "tolerance": {},
+      "lab": {
+        "code": "graphs",
+        "values": {
+          "k": "-1",
+          "a": "p",
+          "b": "c"
+        },
+        "ask": "yMax",
+        "options": {
+          "fam": "quad"
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -917,7 +1074,19 @@
       ],
       "constraints": [],
       "answer": "b^2 + c",
-      "tolerance": {}
+      "tolerance": {},
+      "lab": {
+        "code": "graphs",
+        "values": {
+          "b": "c",
+          "from": "-1",
+          "to": "b"
+        },
+        "ask": "yMax",
+        "options": {
+          "fam": "quad"
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -1163,7 +1332,22 @@
       },
       "answer": "b / (1 - k)",
       "tolerance": {},
-      "decimals": 1
+      "decimals": 1,
+      "lab": {
+        "code": "graphs",
+        "values": {
+          "k": "k",
+          "b": "b",
+          "from": "-50",
+          "to": "50"
+        },
+        "ask": "xi1",
+        "options": {
+          "fam": "lin",
+          "inverse": "on",
+          "formula": "hide"
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -1241,7 +1425,22 @@
       "constraints": ["y != a"],
       "answer": "(1 - a * y) / (y - a)",
       "tolerance": {},
-      "decimals": 2
+      "decimals": 2,
+      "lab": {
+        "code": "graphs",
+        "values": {
+          "k": "1 - a^2",
+          "a": "-a",
+          "b": "a",
+          "yq": "y",
+          "from": "-50",
+          "to": "50"
+        },
+        "ask": "inv",
+        "options": {
+          "fam": "hyper"
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -1562,7 +1761,23 @@
       },
       "answer": "-b / k",
       "tolerance": {},
-      "decimals": 2
+      "decimals": 2,
+      "lab": {
+        "code": "graphs",
+        "values": {
+          "k": "k",
+          "b": "b",
+          "yq": "0",
+          "from": "-50",
+          "to": "50"
+        },
+        "ask": "inv",
+        "options": {
+          "fam": "lin",
+          "inverse": "on",
+          "formula": "hide"
+        }
+      }
     },
     "texts": {
       "ru": {

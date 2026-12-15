@@ -6,7 +6,7 @@ import { waitForLink } from './mailpit';
 // Runs serially: each step builds on the previous one.
 test.describe.configure({ mode: 'serial' });
 
-const run = Date.now().toString(36);
+const run = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 const parent = { name: 'Айгерим', email: `parent-${run}@example.test`, password: 'Parol2026x' };
 const child = { name: 'Арман', username: `arman.${run}`, grade: '8', password: 'Uchenik2026' };
 

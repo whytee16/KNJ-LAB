@@ -92,4 +92,21 @@ topic = {"slug": "inverse-proportion", "subject": "algebra", "locale": "ru",
  "objectives": ["находить $k$ по точке графика", "описывать свойства функции в зависимости от знака $k$", "решать задачи на обратную пропорциональность"],
  "theory": "## Обратная пропорциональность\n\n$$\ny = \\frac{k}{x}, \\quad k \\ne 0, \\; x \\ne 0.\n$$\n\nГрафик — **гипербола**. При $k > 0$ ветви в I и III четвертях, при $k < 0$ — во II и IV.\n\n## Свойства\n\n- $xy = k$ для любой точки графика;\n- оси координат — асимптоты;\n- при $k > 0$ функция убывает на каждом из промежутков $(-\\infty;\\ 0)$ и $(0;\\ +\\infty)$.\n\n**Пример.** Бригада из 6 рабочих выполняет работу за 4 дня; 3 рабочих — за $6 \\cdot 4 / 3 = 8$ дней.",
  "mistakes": ["считают, что гипербола пересекает оси", "говорят «убывает на всей области определения»", "путают прямую и обратную пропорциональность"]}
+Y, YH = {'fam': 'hyper'}, {'fam': 'hyper', 'formula': 'hide'}
+YL, YQ = {'fam': 'hyper', 'fam2': 'lin'}, {'fam': 'hyper', 'fam2': 'quad'}
+labs(T, {
+    0: lab('graphs', 'y', options=Y, k='k', x0='x'),
+    1: lab('graphs', 'xl1', options=Y, k='k', c='y'),
+    14: lab('graphs', 'y', options=YH, k='k', x0='p'),
+    15: lab('graphs', 'xiN', options=YL, k='k', k2=1, b2=0),
+    16: lab('graphs', 'xl1', options=Y, k='k', c='c'),
+    17: lab('graphs', 'yMax', options=Y, k='k', **{'from': 'a', 'to': 'b'}),
+    25: lab('graphs', 'xiN', options=YL, k='k', k2='m', b2=0),
+    28: lab('graphs', 'y', options=YH, k='k', x0='x'),
+    30: lab('graphs', 'nInter', options=YL, k='k', k2=-1, b2='b'),
+    32: lab('graphs', 'yMin', options=Y, k='k', **{'from': '-b', 'to': '-a'}),
+    47: lab('graphs', 'xiN', options=YL, k='k', k2=1, b2='-b'),
+    55: lab('graphs', 'nInter', options=YQ, k='k'),
+    56: lab('graphs', 'xi1', options=YQ, k='k'),
+})
 write('algebra', 'inverse-proportion', T, topic=topic)

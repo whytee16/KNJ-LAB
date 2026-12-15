@@ -5,7 +5,7 @@ import { createStaff, enrollTotp, signIn, totpCode } from './staff';
 // plus reference formulas, favorites and role management. Runs against the local Supabase stack.
 test.describe.configure({ mode: 'serial' });
 
-const run = Date.now().toString(36);
+const run = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 const password = 'Studio2026pass';
 const manager = { email: `manager-${run}@example.test`, name: 'Дана' };
 const reviewer = { email: `reviewer-${run}@example.test`, name: 'Методист' };

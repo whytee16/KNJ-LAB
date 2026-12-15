@@ -9,7 +9,7 @@ test.describe.configure({ mode: 'serial' });
 
 const DB =
   process.env.E2E_DATABASE_URL ?? 'postgresql://postgres:postgres@127.0.0.1:54322/postgres';
-const run = Date.now().toString(36);
+const run = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 const password = 'CalorimeterLab2026pass';
 const topic = { slug: `calorimeter-${run}`, title: `Калориметр ${run}` };
 let family: Awaited<ReturnType<typeof createFamily>>;

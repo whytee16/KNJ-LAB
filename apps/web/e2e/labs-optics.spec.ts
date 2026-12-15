@@ -11,7 +11,7 @@ import {
 // Ray optics (stage 5q.1): reflection, refraction with total internal reflection, thin lens.
 test.describe.configure({ mode: 'serial' });
 
-const run = Date.now().toString(36);
+const run = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 const password = 'Optics2026pass';
 const reviewer = `opt-${run}@example.test`;
 const contexts: BrowserContext[] = [];

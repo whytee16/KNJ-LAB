@@ -11,7 +11,7 @@ import {
 // Practice lifecycle: templates in the studio → trainer for a student → paid level behind a pass.
 test.describe.configure({ mode: 'serial' });
 
-const run = Date.now().toString(36);
+const run = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 const password = 'Practice2026x';
 const manager = `pm-${run}@example.test`;
 const reviewer = `pr-${run}@example.test`;

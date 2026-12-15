@@ -95,4 +95,25 @@ topic = {"slug": "functions-transformations", "subject": "algebra", "locale": "r
  "objectives": ["находить область определения и значений, нули и промежутки монотонности", "определять чётность функции", "строить графики сдвигами, отражениями и с модулем"],
  "theory": "## Свойства функции\n\n- **Область определения** — где формула имеет смысл; **область значений** — какие значения принимает функция.\n- **Нули** — решения $f(x) = 0$.\n- **Чётная** функция: $f(-x) = f(x)$, график симметричен относительно $Oy$; **нечётная**: $f(-x) = -f(x)$, симметрия относительно начала координат.\n\n## Преобразования\n\n| Формула | Действие |\n|---|---|\n| $f(x) + b$ | сдвиг вверх на $b$ |\n| $f(x - a)$ | сдвиг вправо на $a$ |\n| $-f(x)$ | отражение относительно $Ox$ |\n| $|f(x)|$ | отрицательная часть отражается вверх |\n\n**Пример.** $y = |x - 1| - 2$: «уголок» с вершиной $(1;\\ -2)$.",
  "mistakes": ["путают направление сдвига в $f(x - a)$", "считают, что любая функция чётная или нечётная", "забывают ограничения в области определения"]}
+labs(T, {
+    0: lab('graphs', 'y', options={'fam': 'quad'}, k='a', b='-b', x0='x'),
+    1: lab('graphs', 'z1', options={'fam': 'lin'}, k='k', b='-c'),
+    2: lab('graphs', 'xv', options={'fam': 'quad', 'formula': 'hide'}, a='m', b='n'),
+    3: lab('graphs', 'yv', options={'fam': 'quad', 'formula': 'hide'}, a='m', b='n'),
+    4: lab('graphs', 'yMin', options={'fam': 'abs'}, a='m', b='n'),
+    11: lab('graphs', 'y', options={'fam': 'quad'}, b='c', x0='-x'),
+    14: lab('graphs', 'y0', options={'fam': 'poly'}, c0='c', c1='b', c2='a'),
+    15: lab('graphs', 'domMax', options={'fam': 'sqrt'}, m=-1, a='k'),
+    16: lab('graphs', 'yMin', options={'fam': 'quad'}, b='c'),
+    19: lab('graphs', 'xv', options={'fam': 'abs', 'formula': 'hide'}, a='m', b='n'),
+    26: lab('graphs', 'xv', options={'fam': 'quad'}, a='m'),
+    31: lab('graphs', 'yMax', options={'fam': 'abs'}, k=-1, a='m', b='n'),
+    32: lab('graphs', 'nLevel', options={'fam': 'abs'}, a='m', b='n', c='k'),
+    34: lab('graphs', 'yMax', options={'fam': 'quad'}, k=-1, b='c'),
+    41: lab('graphs', 'inv', options={'fam': 'sqrt'}, b='c', yq='y', **{'from': -10, 'to': 50}),
+    43: lab('graphs', 'nInter', options={'fam': 'quad', 'fam2': 'abs'}, b2='c'),
+    45: lab('graphs', 'nLevel', options={'fam': 'quad', 'mod': 'absOut'}, b='-n', c='k'),
+    49: lab('graphs', 'nInter', options={'fam': 'abs', 'fam2': 'quad'}, k2=-1, b2='c'),
+    58: lab('graphs', 'inv', options={'fam': 'lin'}, k='k', b='b', yq='y'),
+})
 write('algebra', 'functions-transformations', T, topic=topic)

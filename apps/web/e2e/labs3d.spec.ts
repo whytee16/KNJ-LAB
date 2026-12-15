@@ -12,7 +12,7 @@ import {
 // then the 3D scene, the 2D fallback and the readouts work for visitors.
 test.describe.configure({ mode: 'serial' });
 
-const run = Date.now().toString(36);
+const run = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 const password = 'Labs3d2026pass';
 const reviewer = `l3r-${run}@example.test`;
 const contexts: BrowserContext[] = [];
