@@ -94,4 +94,28 @@ topic = {"slug": "quadratic-function", "subject": "algebra", "locale": "ru",
  "objectives": ["находить вершину, нули и ось симметрии параболы", "строить параболу сдвигами графика $y = x^2$", "решать задачи на наибольшее и наименьшее значение"],
  "theory": "## Квадратичная функция\n\n$$\ny = ax^2 + bx + c, \\quad a \\ne 0.\n$$\n\nГрафик — **парабола**. При $a > 0$ ветви вверх, при $a < 0$ — вниз.\n\n## Вершина\n\n$$\nx_0 = -\\frac{b}{2a}, \\qquad y_0 = y(x_0).\n$$\n\nПрямая $x = x_0$ — ось симметрии.\n\n## Вид $y = a(x - m)^2 + n$\n\nВершина $(m;\\ n)$: график $y = ax^2$ сдвинут на $m$ по горизонтали и на $n$ по вертикали.\n\n**Пример.** $y = x^2 - 4x + 1 = (x - 2)^2 - 3$: вершина $(2;\\ -3)$, наименьшее значение $-3$.",
  "mistakes": ["путают направление сдвига: $(x + 2)^2$ — влево", "ищут наименьшее значение на отрезке только в вершине", "теряют знак в формуле $x_0 = -b/(2a)$"]}
+Q, QH = 'quadratic', {'formula': 'hide'}
+labs(T, {
+    0: lab(Q, 'y', b='-b', c='c', x0='x'),
+    1: lab(Q, 'xv', b='-p', c='c'),
+    2: lab(Q, 'y0', a='a', b='b', c='c'),
+    3: lab(Q, 'xv', options=QH, a='a', m='m', n='n'),
+    4: lab(Q, 'yv', options=QH, a='a', m='m', n='n'),
+    11: lab(Q, 'x2', c='-n'),
+    14: lab(Q, 'y', a=-1, c='c', x0='x'),
+    15: lab(Q, 'yv', b='-p', c='c'),
+    16: lab(Q, 'yMin', m='m', n='n'),
+    17: lab(Q, 'x2', b='-p', c='q'),
+    18: lab(Q, 'yv', options=QH, a='a', m='m', n='n'),
+    25: lab(Q, 'xv', a='a', b='b', c='c'),
+    26: lab(Q, 'xv', a=-1, b='p', c=0),
+    30: lab(Q, 'yMin', b='-p', c='c'),
+    31: lab(Q, 'yMax', a=-1, b='p', c='c'),
+    32: lab(Q, 'segMax', a=1, b=0, c=0, **{'from': 'a', 'to': 'b'}),
+    34: lab(Q, 'yMax', a=-5, b='v', c=0),
+    40: lab(Q, 'x2', options=QH, a='a', m='m', n='n'),
+    47: lab(Q, 'segMin', b='-p', c=0, **{'from': 'a', 'to': 'b'}),
+    49: lab(Q, 'nLevel', b='-p', c='q', k='k'),
+    58: lab(Q, 'yMin', r1='a', r2='b'),
+})
 write('algebra', 'quadratic-function', T, topic=topic)

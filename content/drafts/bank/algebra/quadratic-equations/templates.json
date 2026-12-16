@@ -19,7 +19,14 @@
         }
       ],
       "answer": "a",
-      "tolerance": {}
+      "tolerance": {},
+      "lab": {
+        "code": "quadratic",
+        "values": {
+          "c": "-n"
+        },
+        "ask": "x2"
+      }
     },
     "texts": {
       "ru": {
@@ -72,7 +79,15 @@
       ],
       "constraints": [],
       "answer": "b^2 - 4 * c",
-      "tolerance": {}
+      "tolerance": {},
+      "lab": {
+        "code": "quadratic",
+        "values": {
+          "b": "b",
+          "c": "c"
+        },
+        "ask": "D"
+      }
     },
     "texts": {
       "ru": {
@@ -106,7 +121,16 @@
       ],
       "constraints": [],
       "answer": "b^2 - 4 * a * c",
-      "tolerance": {}
+      "tolerance": {},
+      "lab": {
+        "code": "quadratic",
+        "values": {
+          "a": "a",
+          "b": "b",
+          "c": "c"
+        },
+        "ask": "D"
+      }
     },
     "texts": {
       "ru": {
@@ -292,7 +316,15 @@
         }
       ],
       "answer": "r",
-      "tolerance": {}
+      "tolerance": {},
+      "lab": {
+        "code": "quadratic",
+        "values": {
+          "a": "a",
+          "c": "-n"
+        },
+        "ask": "x2"
+      }
     },
     "texts": {
       "ru": {
@@ -316,7 +348,16 @@
       ],
       "constraints": [],
       "answer": "a",
-      "tolerance": {}
+      "tolerance": {},
+      "lab": {
+        "code": "quadratic",
+        "values": {
+          "a": "1",
+          "b": "-2 * a",
+          "c": "a^2"
+        },
+        "ask": "x1"
+      }
     },
     "texts": {
       "ru": {
@@ -367,7 +408,15 @@
         }
       ],
       "answer": "-p / 2",
-      "tolerance": {}
+      "tolerance": {},
+      "lab": {
+        "code": "quadratic",
+        "values": {
+          "b": "p",
+          "c": "q"
+        },
+        "ask": "x1"
+      }
     },
     "texts": {
       "ru": {
@@ -406,7 +455,15 @@
         }
       ],
       "answer": "s",
-      "tolerance": {}
+      "tolerance": {},
+      "lab": {
+        "code": "quadratic",
+        "values": {
+          "b": "-p",
+          "c": "q"
+        },
+        "ask": "x2"
+      }
     },
     "texts": {
       "ru": {
@@ -445,7 +502,15 @@
         }
       ],
       "answer": "r",
-      "tolerance": {}
+      "tolerance": {},
+      "lab": {
+        "code": "quadratic",
+        "values": {
+          "b": "-p",
+          "c": "q"
+        },
+        "ask": "x1"
+      }
     },
     "texts": {
       "ru": {
@@ -489,7 +554,16 @@
         }
       ],
       "answer": "s",
-      "tolerance": {}
+      "tolerance": {},
+      "lab": {
+        "code": "quadratic",
+        "values": {
+          "a": "a",
+          "b": "-b",
+          "c": "c"
+        },
+        "ask": "x2"
+      }
     },
     "texts": {
       "ru": {
@@ -528,7 +602,15 @@
         }
       ],
       "answer": "p",
-      "tolerance": {}
+      "tolerance": {},
+      "lab": {
+        "code": "quadratic",
+        "values": {
+          "b": "-p",
+          "c": "q"
+        },
+        "ask": "sum"
+      }
     },
     "texts": {
       "ru": {
@@ -567,7 +649,15 @@
         }
       ],
       "answer": "q",
-      "tolerance": {}
+      "tolerance": {},
+      "lab": {
+        "code": "quadratic",
+        "values": {
+          "b": "-p",
+          "c": "q"
+        },
+        "ask": "prod"
+      }
     },
     "texts": {
       "ru": {
@@ -606,7 +696,15 @@
         }
       ],
       "answer": "s",
-      "tolerance": {}
+      "tolerance": {},
+      "lab": {
+        "code": "quadratic",
+        "values": {
+          "b": "-p",
+          "c": "q"
+        },
+        "ask": "x2"
+      }
     },
     "texts": {
       "ru": {
@@ -734,7 +832,15 @@
       ],
       "constraints": [],
       "answer": "b^2 / 4",
-      "tolerance": {}
+      "tolerance": {},
+      "lab": {
+        "code": "quadratic",
+        "values": {
+          "b": "-b",
+          "c": "0"
+        },
+        "ask": "cOne"
+      }
     },
     "texts": {
       "ru": {
@@ -891,7 +997,15 @@
         }
       ],
       "answer": "p^2 - 2 * q",
-      "tolerance": {}
+      "tolerance": {},
+      "lab": {
+        "code": "quadratic",
+        "values": {
+          "b": "-p",
+          "c": "q"
+        },
+        "ask": "sumSq"
+      }
     },
     "texts": {
       "ru": {
@@ -931,7 +1045,18 @@
       ],
       "answer": "p / q",
       "tolerance": {},
-      "decimals": 2
+      "decimals": 2,
+      "lab": {
+        "code": "quadratic",
+        "values": {
+          "b": "-p",
+          "c": "q"
+        },
+        "ask": "invSum",
+        "tolerance": {
+          "abs": 0.01
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -1198,7 +1323,16 @@
       "constraints": [],
       "answer": "v / 5",
       "tolerance": {},
-      "unit": "с"
+      "unit": "с",
+      "lab": {
+        "code": "quadratic",
+        "values": {
+          "a": "-5",
+          "b": "v",
+          "c": "0"
+        },
+        "ask": "x2"
+      }
     },
     "texts": {
       "ru": {
@@ -1240,7 +1374,15 @@
       ],
       "constraints": [],
       "answer": "floor(b^2 / 4) + 1",
-      "tolerance": {}
+      "tolerance": {},
+      "lab": {
+        "code": "quadratic",
+        "values": {
+          "b": "-b",
+          "c": "0"
+        },
+        "ask": "cNone"
+      }
     },
     "texts": {
       "ru": {
@@ -1333,7 +1475,15 @@
         }
       ],
       "answer": "p^3 - 3 * p * q",
-      "tolerance": {}
+      "tolerance": {},
+      "lab": {
+        "code": "quadratic",
+        "values": {
+          "b": "-p",
+          "c": "q"
+        },
+        "ask": "cubes"
+      }
     },
     "texts": {
       "ru": {
@@ -1372,7 +1522,15 @@
         }
       ],
       "answer": "s - r",
-      "tolerance": {}
+      "tolerance": {},
+      "lab": {
+        "code": "quadratic",
+        "values": {
+          "b": "-p",
+          "c": "q"
+        },
+        "ask": "diff"
+      }
     },
     "texts": {
       "ru": {
@@ -1624,7 +1782,15 @@
       ],
       "constraints": [],
       "answer": "q - p^2 / 4",
-      "tolerance": {}
+      "tolerance": {},
+      "lab": {
+        "code": "quadratic",
+        "values": {
+          "b": "-p",
+          "c": "q"
+        },
+        "ask": "yMin"
+      }
     },
     "texts": {
       "ru": {
