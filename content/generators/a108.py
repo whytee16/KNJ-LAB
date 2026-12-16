@@ -84,4 +84,31 @@ topic = {"slug": "derivative", "subject": "algebra", "locale": "ru",
  "objectives": ["находить производные по таблице и правилам", "вычислять производную сложной функции", "применять геометрический и физический смысл производной"],
  "theory": "## Определение\n\n$$\nf'(x_0) = \\lim_{\\Delta x \\to 0} \\frac{f(x_0 + \\Delta x) - f(x_0)}{\\Delta x}.\n$$\n\nГеометрически — угловой коэффициент касательной, физически — скорость изменения величины.\n\n## Таблица\n\n$(x^n)' = nx^{n-1}$, $(\\sin x)' = \\cos x$, $(\\cos x)' = -\\sin x$, $(e^x)' = e^x$, $(\\ln x)' = \\dfrac{1}{x}$.\n\n## Правила\n\n$(u + v)' = u' + v'$, $(uv)' = u'v + uv'$, $\\left(\\dfrac{u}{v}\\right)' = \\dfrac{u'v - uv'}{v^2}$, $(f(g(x)))' = f'(g(x))\\,g'(x)$.\n\n**Пример.** $\\left((2x + 1)^3\\right)' = 3(2x + 1)^2 \\cdot 2$.",
  "mistakes": ["забывают умножить на производную внутренней функции", "считают $(uv)' = u'v'$", "путают знак у производной косинуса"]}
+# «Проверить в лаборатории» М-06 (ADR-0017): формула — шаблон options.f, параметры подставляются.
+DV = 'derivative'
+def dv(ask, f, motion=False, **kw):
+    o = {'f': f}
+    if motion: o['motion'] = 'on'
+    return lab(DV, ask, options=o, **kw)
+labs(T, {
+    0: dv('d', 'pa*x^2', pa='a', x0='x'),
+    2: dv('d', 'pk*x + pb', pk='k', pb='b'),
+    4: dv('d', 'x^3', x0='x'),
+    11: dv('d', 'x^2 + pk*x', pk='k', x0='x'),
+    15: dv('d', 'pa*x^3 - pb*x^2 + pc*x', pa='a', pb='b', pc='c', x0='x'),
+    16: dv('d', 'sqrt(x)', x0=1),
+    17: dv('d', '1/x', x0='x'),
+    18: dv('d', '(x + pa)*(x - pb)', pa='a', pb='b', x0='x'),
+    19: dv('d', '(2x + 1)^pn', pn='n', x0=0),
+    25: dv('v', 'pa*x^2 + pb*x', True, pa='a', pb='b', x0='t'),
+    26: dv('a', 'x^3 - pa*x', True, pa='a', x0='t'),
+    31: dv('d', '(x + pa)/(x + pb)', pa='a', pb='b', x0=0),
+    32: dv('d', 'e^(pk*x)', pk='k', x0=0),
+    33: dv('d', 'ln(x^2 + pc)', pc='c', x0=1),
+    34: dv('d', 'sin(pk*x)', pk='k', x0=0),
+    40: dv('st1', 'x^2 - pp*x', pp='p', **{'from': -10, 'to': 10}),
+    47: dv('d2', 'e^(pk*x)', pk='k', x0=0),
+    55: dv('d', 'pa^x', pa='a', x0=0),
+})
+
 write('algebra', 'derivative', T, topic=topic)

@@ -85,7 +85,19 @@
       ],
       "constraints": [],
       "answer": "a / 2",
-      "tolerance": {}
+      "tolerance": {},
+      "lab": {
+        "code": "derivative",
+        "values": {
+          "pa": "a",
+          "from": "-10",
+          "to": "10"
+        },
+        "ask": "st1",
+        "options": {
+          "f": "x^2 - pa*x"
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -109,7 +121,19 @@
       ],
       "constraints": [],
       "answer": "p",
-      "tolerance": {}
+      "tolerance": {},
+      "lab": {
+        "code": "derivative",
+        "values": {
+          "pp": "p",
+          "from": "-10",
+          "to": "10"
+        },
+        "ask": "xMin",
+        "options": {
+          "f": "(x - pp)^2 + 1"
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -133,7 +157,19 @@
       ],
       "constraints": [],
       "answer": "c",
-      "tolerance": {}
+      "tolerance": {},
+      "lab": {
+        "code": "derivative",
+        "values": {
+          "pc": "c",
+          "from": "-1",
+          "to": "2"
+        },
+        "ask": "segMin",
+        "options": {
+          "f": "x^2 + pc"
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -162,7 +198,19 @@
       ],
       "constraints": [],
       "answer": "k * b",
-      "tolerance": {}
+      "tolerance": {},
+      "lab": {
+        "code": "derivative",
+        "values": {
+          "pk": "k",
+          "from": "1",
+          "to": "b"
+        },
+        "ask": "segMax",
+        "options": {
+          "f": "pk*x"
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -395,7 +443,19 @@
       ],
       "constraints": [],
       "answer": "-sqrt(k / 3)",
-      "tolerance": {}
+      "tolerance": {},
+      "lab": {
+        "code": "derivative",
+        "values": {
+          "pk": "k",
+          "from": "-10",
+          "to": "10"
+        },
+        "ask": "xMax",
+        "options": {
+          "f": "x^3 - pk*x"
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -419,7 +479,19 @@
       ],
       "constraints": [],
       "answer": "sqrt(k / 3)",
-      "tolerance": {}
+      "tolerance": {},
+      "lab": {
+        "code": "derivative",
+        "values": {
+          "pk": "k",
+          "from": "-10",
+          "to": "10"
+        },
+        "ask": "xMin",
+        "options": {
+          "f": "x^3 - pk*x"
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -448,7 +520,20 @@
       ],
       "constraints": [],
       "answer": "a^2 / 4 + c",
-      "tolerance": {}
+      "tolerance": {},
+      "lab": {
+        "code": "derivative",
+        "values": {
+          "pa": "a",
+          "pc": "c",
+          "from": "-10",
+          "to": "10"
+        },
+        "ask": "fMax",
+        "options": {
+          "f": "-x^2 + pa*x + pc"
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -472,7 +557,18 @@
       ],
       "constraints": [],
       "answer": "b^3 - 3 * b",
-      "tolerance": {}
+      "tolerance": {},
+      "lab": {
+        "code": "derivative",
+        "values": {
+          "from": "0",
+          "to": "b"
+        },
+        "ask": "segMax",
+        "options": {
+          "f": "x^3 - 3x"
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -496,7 +592,18 @@
       ],
       "constraints": [],
       "answer": "-2",
-      "tolerance": {}
+      "tolerance": {},
+      "lab": {
+        "code": "derivative",
+        "values": {
+          "from": "0",
+          "to": "b"
+        },
+        "ask": "segMin",
+        "options": {
+          "f": "x^3 - 3x"
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -520,7 +627,19 @@
       ],
       "constraints": [],
       "answer": "2",
-      "tolerance": {}
+      "tolerance": {},
+      "lab": {
+        "code": "derivative",
+        "values": {
+          "pk": "k",
+          "from": "-10",
+          "to": "10"
+        },
+        "ask": "nExt",
+        "options": {
+          "f": "x^3 - pk*x^2"
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -767,7 +886,19 @@
       ],
       "constraints": [],
       "answer": "c",
-      "tolerance": {}
+      "tolerance": {},
+      "lab": {
+        "code": "derivative",
+        "values": {
+          "pc": "c",
+          "from": "-1",
+          "to": "1"
+        },
+        "ask": "segMax",
+        "options": {
+          "f": "x^3 - 3x^2 + pc"
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -791,7 +922,19 @@
       ],
       "constraints": [],
       "answer": "c - 4",
-      "tolerance": {}
+      "tolerance": {},
+      "lab": {
+        "code": "derivative",
+        "values": {
+          "pc": "c",
+          "from": "1",
+          "to": "3"
+        },
+        "ask": "segMin",
+        "options": {
+          "f": "x^3 - 3x^2 + pc"
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -815,7 +958,19 @@
       ],
       "constraints": [],
       "answer": "2 * sqrt(a)",
-      "tolerance": {}
+      "tolerance": {},
+      "lab": {
+        "code": "derivative",
+        "values": {
+          "pa": "a",
+          "from": "0.1",
+          "to": "20"
+        },
+        "ask": "fMin",
+        "options": {
+          "f": "x + pa/x"
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -854,7 +1009,20 @@
         }
       ],
       "answer": "max(a, b)",
-      "tolerance": {}
+      "tolerance": {},
+      "lab": {
+        "code": "derivative",
+        "values": {
+          "ps": "s",
+          "pm": "m",
+          "from": "-10",
+          "to": "10"
+        },
+        "ask": "xMin",
+        "options": {
+          "f": "x^3 - ps*x^2 + pm*x"
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -1205,7 +1373,19 @@
       ],
       "constraints": [],
       "answer": "-k^2 / 4",
-      "tolerance": {}
+      "tolerance": {},
+      "lab": {
+        "code": "derivative",
+        "values": {
+          "pk": "k",
+          "from": "-10",
+          "to": "10"
+        },
+        "ask": "fMin",
+        "options": {
+          "f": "x^4 - pk*x^2"
+        }
+      }
     },
     "texts": {
       "ru": {

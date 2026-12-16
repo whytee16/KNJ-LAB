@@ -3,11 +3,20 @@
  *
  * School notation: 2x^2 − 3x + 1, 2(x − 1)^2, |x − 2|, sqrt(x), √x, sin x, tg x, ctg x,
  * lg x, ln x, log(2; x), 2^x, e^x, π. Decimal comma: 0,5x. Implicit multiplication: 2x, 3(x+1),
- * x(x−1), 2|x|. Only x is a variable. The result is a closure, not eval: nothing but these
- * operations can run. Undefined points (√ of a negative, log of a non-positive, division by 0)
- * give NaN — the graph is broken there.
+ * x(x−1), 2|x|. Only x is a variable. The parser builds a tree (М-06 differentiates it) and
+ * compiles it to a closure, not eval: nothing but these operations can run. Undefined points
+ * (√ of a negative, log of a non-positive, division by 0) give NaN — the graph is broken there.
  */
 export type RealFn = (x: number) => number;
+
+/** The expression tree. `fn` names come from FUNCS; `log` is log(base; arg). */
+export type Node =
+  | { k: 'num'; v: number; name?: 'pi' | 'e' }
+  | { k: 'x' }
+  | { k: 'neg'; a: Node }
+  | { k: 'add' | 'sub' | 'mul' | 'div' | 'pow'; a: Node; b: Node }
+  | { k: 'fn'; f: string; a: Node }
+  | { k: 'log'; base: Node; a: Node };
 
 export class FormulaError extends Error {
   readonly at: number;
@@ -105,8 +114,8 @@ function tokenize(src: string): Tok[] {
   return out;
 }
 
-/** Parses a formula in x. Throws FormulaError with the position of the problem. */
-export function parseFormula(src: string): RealFn {
+/** Parses a formula in x into a tree. Throws FormulaError with the position of the problem. */
+export function parseAst(src: string): Node {
   if (!src.trim()) throw new FormulaError('empty', 0);
   if (src.length > 120) throw new FormulaError('long', 120);
   const toks = tokenize(src);
@@ -122,13 +131,11 @@ export function parseFormula(src: string): RealFn {
     p++;
   };
 
-  function expr(): RealFn {
+  function expr(): Node {
     let left = term();
     while (isOp('+') || isOp('-')) {
       const op = toks[p++]!.v;
-      const l = left;
-      const r = term();
-      left = op === '+' ? (x) => l(x) + r(x) : (x) => l(x) - r(x);
+      left = { k: op === '+' ? 'add' : 'sub', a: left, b: term() };
     }
     return left;
   }
@@ -142,33 +149,22 @@ export function parseFormula(src: string): RealFn {
     return t.t === 'op' && t.v === '|' && absDepth === 0;
   };
 
-  function term(): RealFn {
+  function term(): Node {
     let left = unary();
     for (;;) {
       if (isOp('*') || isOp('/')) {
         const op = toks[p++]!.v;
-        const l = left;
-        const r = unary();
-        left =
-          op === '*'
-            ? (x) => l(x) * r(x)
-            : (x) => {
-                const d = r(x);
-                return d === 0 ? NaN : l(x) / d;
-              };
+        left = { k: op === '*' ? 'mul' : 'div', a: left, b: unary() };
       } else if (startsFactor()) {
-        const l = left;
-        const r = power();
-        left = (x) => l(x) * r(x);
+        left = { k: 'mul', a: left, b: power() };
       } else return left;
     }
   }
 
-  function unary(): RealFn {
+  function unary(): Node {
     if (isOp('-')) {
       p++;
-      const u = unary();
-      return (x) => -u(x);
+      return { k: 'neg', a: unary() };
     }
     if (isOp('+')) {
       p++;
@@ -177,29 +173,14 @@ export function parseFormula(src: string): RealFn {
     return power();
   }
 
-  function power(): RealFn {
+  function power(): Node {
     const base = primary();
     if (!isOp('^')) return base;
     p++;
-    const e = unary();
-    return (x) => {
-      const b = base(x);
-      const k = e(x);
-      // Odd roots of negatives: x^(1/3) is defined for x < 0 at school.
-      if (b < 0 && !Number.isInteger(k)) {
-        const inv = 1 / k;
-        if (Number.isInteger(Math.round(inv)) && Math.abs(inv - Math.round(inv)) < 1e-9) {
-          const n = Math.round(inv);
-          return n % 2 !== 0 ? -Math.pow(-b, k) : NaN;
-        }
-        return NaN;
-      }
-      if (b === 0 && k < 0) return NaN;
-      return Math.pow(b, k);
-    };
+    return { k: 'pow', a: base, b: unary() };
   }
 
-  function argList(): RealFn[] {
+  function argList(): Node[] {
     expect('(');
     const args = [expr()];
     while (isOp(';')) {
@@ -210,13 +191,12 @@ export function parseFormula(src: string): RealFn {
     return args;
   }
 
-  function primary(): RealFn {
+  function primary(): Node {
     const t = peek();
     if (!t) throw new FormulaError('end', src.length);
     if (t.t === 'num') {
       p++;
-      const v = t.v;
-      return () => v;
+      return { k: 'num', v: t.v };
     }
     if (t.t === 'op' && t.v === '(') {
       p++;
@@ -230,53 +210,115 @@ export function parseFormula(src: string): RealFn {
       const e = expr();
       absDepth--;
       expect('|');
-      return (x) => Math.abs(e(x));
+      return { k: 'fn', f: 'abs', a: e };
     }
     if (t.t === 'id') {
       p++;
-      if (t.v === 'x') return (x) => x;
-      if (t.v === 'pi') return () => Math.PI;
-      if (t.v === 'e') return () => Math.E;
+      if (t.v === 'x') return { k: 'x' };
+      if (t.v === 'pi') return { k: 'num', v: Math.PI, name: 'pi' };
+      if (t.v === 'e') return { k: 'num', v: Math.E, name: 'e' };
       if (t.v === 'log') {
         const args = argList();
         if (args.length !== 2) throw new FormulaError('args', t.at);
-        const [a, b] = args as [RealFn, RealFn];
-        return (x) => logBase(a(x), b(x));
+        return { k: 'log', base: args[0]!, a: args[1]! };
       }
-      const f = FUNCS[t.v];
-      if (!f) throw new FormulaError('unknown', t.at);
+      if (!FUNCS[t.v]) throw new FormulaError('unknown', t.at);
+      const f = t.v === 'tan' ? 'tg' : t.v === 'cot' ? 'ctg' : t.v === 'arctan' ? 'arctg' : t.v;
       // «sin(x)» or «sin x», «√x», «sin 2x»: the argument is one power-level factor chain.
       if (isOp('(')) {
         const args = argList();
         if (args.length !== 1) throw new FormulaError('args', t.at);
-        const a = args[0]!;
-        return (x) => f(a(x));
+        return { k: 'fn', f, a: args[0]! };
       }
-      const a = implicitArg();
-      return (x) => f(a(x));
+      return { k: 'fn', f, a: implicitArg() };
     }
     throw new FormulaError('expected', t.at);
   }
 
   /** Argument without brackets: «sin 2x», «√x», «lg x». */
-  function implicitArg(): RealFn {
+  function implicitArg(): Node {
     let a = power();
     while (startsFactor() && !isOp('|')) {
       const t = peek();
       if (t?.t === 'id' && t.v !== 'x' && t.v !== 'pi') break;
-      const l = a;
-      const r = power();
-      a = (x) => l(x) * r(x);
+      a = { k: 'mul', a, b: power() };
     }
     return a;
   }
 
-  const fn = expr();
+  const tree = expr();
   if (p < toks.length) throw new FormulaError('extra', toks[p]!.at);
-  return (x) => {
+  return tree;
+}
+
+function powReal(b: number, k: number): number {
+  // Odd roots of negatives: x^(1/3) is defined for x < 0 at school.
+  if (b < 0 && !Number.isInteger(k)) {
+    const inv = 1 / k;
+    if (Number.isInteger(Math.round(inv)) && Math.abs(inv - Math.round(inv)) < 1e-9) {
+      const n = Math.round(inv);
+      return n % 2 !== 0 ? -Math.pow(-b, k) : NaN;
+    }
+    return NaN;
+  }
+  if (b === 0 && k < 0) return NaN;
+  return Math.pow(b, k);
+}
+
+/** The tree as a closure (no eval). */
+export function compileNode(n: Node): RealFn {
+  switch (n.k) {
+    case 'num': {
+      const v = n.v;
+      return () => v;
+    }
+    case 'x':
+      return (x) => x;
+    case 'neg': {
+      const a = compileNode(n.a);
+      return (x) => -a(x);
+    }
+    case 'add':
+    case 'sub':
+    case 'mul':
+    case 'div':
+    case 'pow': {
+      const a = compileNode(n.a);
+      const b = compileNode(n.b);
+      if (n.k === 'add') return (x) => a(x) + b(x);
+      if (n.k === 'sub') return (x) => a(x) - b(x);
+      if (n.k === 'mul') return (x) => a(x) * b(x);
+      if (n.k === 'div')
+        return (x) => {
+          const d = b(x);
+          return d === 0 ? NaN : a(x) / d;
+        };
+      return (x) => powReal(a(x), b(x));
+    }
+    case 'fn': {
+      const f = FUNCS[n.f]!;
+      const a = compileNode(n.a);
+      return (x) => f(a(x));
+    }
+    case 'log': {
+      const base = compileNode(n.base);
+      const a = compileNode(n.a);
+      return (x) => logBase(base(x), a(x));
+    }
+  }
+}
+
+/** Huge or non-finite values are «undefined» (NaN): the graph breaks there. */
+export const finiteFn =
+  (fn: RealFn): RealFn =>
+  (x) => {
     const v = fn(x);
     return Number.isFinite(v) && Math.abs(v) < 1e12 ? v : NaN;
   };
+
+/** Parses a formula in x. Throws FormulaError with the position of the problem. */
+export function parseFormula(src: string): RealFn {
+  return finiteFn(compileNode(parseAst(src)));
 }
 
 /** Parse result for the UI: the function or the position of the error. */

@@ -1,5 +1,5 @@
 import type { KitLab, KitUnit } from '@knj/lab-kit';
-import { graphs, quadratic, trig } from '@knj/algebra';
+import { derivativeLab, graphs, quadratic, trig } from '@knj/algebra';
 import { geometryLab } from '@knj/geometry';
 import { PHYSICS_KIT_LABS } from '@knj/physics';
 
@@ -11,6 +11,7 @@ export const KIT_LABS: Record<string, KitLab<any>> = {
   [trig.code]: trig,
   [graphs.code]: graphs,
   [quadratic.code]: quadratic,
+  [derivativeLab.code]: derivativeLab,
 };
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any

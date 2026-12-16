@@ -90,4 +90,28 @@ topic = {"slug": "tangent-line", "subject": "algebra", "locale": "ru",
  "objectives": ["составлять уравнение касательной", "находить точку касания по наклону", "находить скорость и ускорение по закону движения"],
  "theory": "## Уравнение касательной\n\n$$\ny = f(x_0) + f'(x_0)(x - x_0).\n$$\n\n**Пример.** $f(x) = x^2$, $x_0 = 3$: $f(3) = 9$, $f'(3) = 6$, $y = 9 + 6(x - 3) = 6x - 9$.\n\n## Физический смысл\n\nСкорость $v(t) = x'(t)$, ускорение $a(t) = v'(t) = x''(t)$. Сила тока $I = q'(t)$, мощность $N = A'(t)$.",
  "mistakes": ["подставляют $x_0$ в $f$ вместо $f'$ при вычислении наклона", "забывают слагаемое $f(x_0)$", "путают скорость и ускорение"]}
+# «Проверить в лаборатории» М-06 (ADR-0017): формула — шаблон options.f, параметры подставляются.
+DV = 'derivative'
+def dv(ask, f, motion=False, **kw):
+    o = {'f': f}
+    if motion: o['motion'] = 'on'
+    return lab(DV, ask, options=o, **kw)
+labs(T, {
+    1: dv('d', 'x^2', x0='x'),
+    2: dv('d', 'x^3', x0='x'),
+    4: dv('v', 'x^2', True, x0='t'),
+    14: dv('y', 'x^2 + pc', pc='c', x0='x'),
+    15: dv('tb', 'x^2', x0='p'),
+    16: dv('tb', 'x^2 + pc', pc='c', x0='p'),
+    17: dv('tb', 'x^3', x0='p'),
+    18: dv('a', 'pa*x^2 + pb*x', True, pa='a', pb='b'),
+    19: dv('v', 'x^3 - pa*x^2', True, pa='a', x0='t'),
+    20: dv('st1', 'pa*x^2 - pb*x', True, pa='a', pb='b', **{'from': 0, 'to': 20}),
+    30: dv('xk1', 'x^2 - pa*x', pa='a', slope='k', **{'from': -20, 'to': 20}),
+    31: dv('tb', 'x^2 + pb*x + pc', pb='b', pc='c', x0=1),
+    32: dv('angle', 'x^2/2', x0=1),
+    33: dv('tx0', 'x^2', x0='p'),
+    35: dv('v', 'pa*sin x', True, pa='a', x0=0),
+})
+
 write('algebra', 'tangent-line', T, topic=topic)

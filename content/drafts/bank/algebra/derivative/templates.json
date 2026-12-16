@@ -18,7 +18,18 @@
       ],
       "constraints": [],
       "answer": "2 * a * x",
-      "tolerance": {}
+      "tolerance": {},
+      "lab": {
+        "code": "derivative",
+        "values": {
+          "pa": "a",
+          "x0": "x"
+        },
+        "ask": "d",
+        "options": {
+          "f": "pa*x^2"
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -71,7 +82,18 @@
       ],
       "constraints": [],
       "answer": "k",
-      "tolerance": {}
+      "tolerance": {},
+      "lab": {
+        "code": "derivative",
+        "values": {
+          "pk": "k",
+          "pb": "b"
+        },
+        "ask": "d",
+        "options": {
+          "f": "pk*x + pb"
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -119,7 +141,17 @@
       ],
       "constraints": [],
       "answer": "3 * x^2",
-      "tolerance": {}
+      "tolerance": {},
+      "lab": {
+        "code": "derivative",
+        "values": {
+          "x0": "x"
+        },
+        "ask": "d",
+        "options": {
+          "f": "x^3"
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -265,7 +297,18 @@
       ],
       "constraints": [],
       "answer": "2 * x + k",
-      "tolerance": {}
+      "tolerance": {},
+      "lab": {
+        "code": "derivative",
+        "values": {
+          "pk": "k",
+          "x0": "x"
+        },
+        "ask": "d",
+        "options": {
+          "f": "x^2 + pk*x"
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -391,7 +434,20 @@
       ],
       "constraints": [],
       "answer": "3 * a * x^2 - 2 * b * x + c",
-      "tolerance": {}
+      "tolerance": {},
+      "lab": {
+        "code": "derivative",
+        "values": {
+          "pa": "a",
+          "pb": "b",
+          "pc": "c",
+          "x0": "x"
+        },
+        "ask": "d",
+        "options": {
+          "f": "pa*x^3 - pb*x^2 + pc*x"
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -409,7 +465,17 @@
       "params": [],
       "constraints": [],
       "answer": "0.5",
-      "tolerance": {}
+      "tolerance": {},
+      "lab": {
+        "code": "derivative",
+        "values": {
+          "x0": "1"
+        },
+        "ask": "d",
+        "options": {
+          "f": "sqrt(x)"
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -434,7 +500,17 @@
       "constraints": [],
       "answer": "-1 / x^2",
       "tolerance": {},
-      "decimals": 3
+      "decimals": 3,
+      "lab": {
+        "code": "derivative",
+        "values": {
+          "x0": "x"
+        },
+        "ask": "d",
+        "options": {
+          "f": "1/x"
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -468,7 +544,19 @@
       ],
       "constraints": [],
       "answer": "2 * x + a - b",
-      "tolerance": {}
+      "tolerance": {},
+      "lab": {
+        "code": "derivative",
+        "values": {
+          "pa": "a",
+          "pb": "b",
+          "x0": "x"
+        },
+        "ask": "d",
+        "options": {
+          "f": "(x + pa)*(x - pb)"
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -492,7 +580,18 @@
       ],
       "constraints": [],
       "answer": "2 * n",
-      "tolerance": {}
+      "tolerance": {},
+      "lab": {
+        "code": "derivative",
+        "values": {
+          "pn": "n",
+          "x0": "0"
+        },
+        "ask": "d",
+        "options": {
+          "f": "(2x + 1)^pn"
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -626,7 +725,20 @@
       "constraints": [],
       "answer": "2 * a * t + b",
       "tolerance": {},
-      "unit": "м/с"
+      "unit": "м/с",
+      "lab": {
+        "code": "derivative",
+        "values": {
+          "pa": "a",
+          "pb": "b",
+          "x0": "t"
+        },
+        "ask": "v",
+        "options": {
+          "f": "pa*x^2 + pb*x",
+          "motion": "on"
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -656,7 +768,19 @@
       "constraints": [],
       "answer": "6 * t",
       "tolerance": {},
-      "unit": "м/с²"
+      "unit": "м/с²",
+      "lab": {
+        "code": "derivative",
+        "values": {
+          "pa": "a",
+          "x0": "t"
+        },
+        "ask": "a",
+        "options": {
+          "f": "x^3 - pa*x",
+          "motion": "on"
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -793,7 +917,19 @@
       "constraints": [],
       "answer": "(b - a) / b^2",
       "tolerance": {},
-      "decimals": 3
+      "decimals": 3,
+      "lab": {
+        "code": "derivative",
+        "values": {
+          "pa": "a",
+          "pb": "b",
+          "x0": "0"
+        },
+        "ask": "d",
+        "options": {
+          "f": "(x + pa)/(x + pb)"
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -817,7 +953,18 @@
       ],
       "constraints": [],
       "answer": "k",
-      "tolerance": {}
+      "tolerance": {},
+      "lab": {
+        "code": "derivative",
+        "values": {
+          "pk": "k",
+          "x0": "0"
+        },
+        "ask": "d",
+        "options": {
+          "f": "e^(pk*x)"
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -842,7 +989,18 @@
       "constraints": [],
       "answer": "2 / (1 + c)",
       "tolerance": {},
-      "decimals": 2
+      "decimals": 2,
+      "lab": {
+        "code": "derivative",
+        "values": {
+          "pc": "c",
+          "x0": "1"
+        },
+        "ask": "d",
+        "options": {
+          "f": "ln(x^2 + pc)"
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -866,7 +1024,18 @@
       ],
       "constraints": [],
       "answer": "k",
-      "tolerance": {}
+      "tolerance": {},
+      "lab": {
+        "code": "derivative",
+        "values": {
+          "pk": "k",
+          "x0": "0"
+        },
+        "ask": "d",
+        "options": {
+          "f": "sin(pk*x)"
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -985,7 +1154,19 @@
       "constraints": [],
       "answer": "p / 2",
       "tolerance": {},
-      "decimals": 1
+      "decimals": 1,
+      "lab": {
+        "code": "derivative",
+        "values": {
+          "pp": "p",
+          "from": "-10",
+          "to": "10"
+        },
+        "ask": "st1",
+        "options": {
+          "f": "x^2 - pp*x"
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -1126,7 +1307,18 @@
       ],
       "constraints": [],
       "answer": "k^2",
-      "tolerance": {}
+      "tolerance": {},
+      "lab": {
+        "code": "derivative",
+        "values": {
+          "pk": "k",
+          "x0": "0"
+        },
+        "ask": "d2",
+        "options": {
+          "f": "e^(pk*x)"
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -1299,7 +1491,18 @@
       "constraints": [],
       "answer": "log(a)",
       "tolerance": {},
-      "decimals": 2
+      "decimals": 2,
+      "lab": {
+        "code": "derivative",
+        "values": {
+          "pa": "a",
+          "x0": "0"
+        },
+        "ask": "d",
+        "options": {
+          "f": "pa^x"
+        }
+      }
     },
     "texts": {
       "ru": {
