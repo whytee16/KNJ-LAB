@@ -222,3 +222,32 @@ test('free mode: a push button works while held; an LED burns without a resistor
   await page.getByTestId('board-replace').click();
   await expect(page.getByTestId('kit-lab')).toContainText('светодиод включён наоборот');
 });
+
+test('free mode: a capacitor charges through a resistor and discharges through the button', async ({
+  browser,
+}) => {
+  const page = await newPage(browser);
+  await page.goto('/ru/labs/board');
+  await page.getByRole('button', { name: '2D', exact: true }).click();
+  await page.getByTestId('board-rc').click();
+  const vm = page.locator('[data-kind="voltmeter"]');
+  await expect(vm).toContainText('0 В');
+  const part = (sel: string) => page.locator(sel).locator('rect').first();
+  // Close the key: τ = RC = 1 s, in a few seconds the capacitor holds the source's 4,5 V.
+  await part('[data-kind="switch"]').click({ force: true });
+  await page.getByTestId('board-toggle').click();
+  await expect(vm).toContainText('4,5 В', { timeout: 15_000 });
+  await part('[data-kind="capacitor"]').click({ force: true });
+  await expect(page.getByTestId('board-cap')).toContainText('τ = RC = 1 с');
+  await expect(page.getByTestId('board-explain')).toContainText('Конденсатор заряжен до', {
+    timeout: 15_000,
+  });
+  // Open the key and hold the button: it discharges through the second 1 kΩ.
+  await part('[data-kind="switch"]').click({ force: true });
+  await page.getByTestId('board-toggle').click();
+  await part('[data-kind="button"]').hover({ force: true });
+  await page.mouse.down();
+  await expect(page.getByTestId('board-explain')).toContainText('Конденсатор разряжается');
+  await expect(vm).toContainText(/[^,\d]0 В/, { timeout: 15_000 });
+  await page.mouse.up();
+});

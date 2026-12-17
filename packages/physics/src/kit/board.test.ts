@@ -3,9 +3,12 @@ import { describe, expect, it } from 'vitest';
 import {
   board,
   boardPreset,
+  capacitorTau,
+  capacitorTransient,
   isSource,
   powerOf,
   runBoard,
+  stepBoard,
   type BoardElement,
   type BoardState,
 } from './board.ts';
@@ -246,6 +249,78 @@ describe('board (Ф-30)', () => {
       { kind: 'resistor', R: 6 },
     ]);
     near(board.solve(down).values.I, 2);
+  });
+
+  it('a capacitor charges through a resistor: U = ε(1 − e^(−t/RC)), then no current', () => {
+    // ε = 12 V, R = 1 kΩ, C = 1000 µF: τ = 1 s, the first current ε/R = 12 mA.
+    const rc = (uc = 0) =>
+      loop({ emf: 12 }, [
+        { kind: 'resistor', R: 1000 },
+        { kind: 'capacitor', C: 1e-3, uc },
+      ]);
+    let s = rc();
+    expect(keys(s)).toEqual([]);
+    near(board.solve(s).values.I, 0.012);
+    near(capacitorTau(s, 'e3') ?? NaN, 1);
+    near(Math.abs(capacitorTransient(s, 'e3')?.final ?? NaN), 12);
+    for (let k = 0; k < 100; k++) s = stepBoard(s, 0.01);
+    const u1 = Math.abs(s.elements.find((e) => e.id === 'e3')!.uc ?? 0);
+    near(u1, 12 * (1 - Math.exp(-1)), 3e-3);
+    near(board.solve(s).values.I, 0.012 * Math.exp(-1), 3e-3);
+    for (let k = 0; k < 9; k++) s = stepBoard(s, 1);
+    const sol = board.solve(s);
+    near(sol.values.UC, 12, 1e-3);
+    near(sol.values.q, 0.012, 1e-3);
+    expect(Math.abs(sol.values.I ?? 1)).toBeLessThan(1e-5);
+    // A charged capacitor in a closed loop is not an open circuit.
+    expect(sol.issues.map((i) => i.key)).toEqual([]);
+    // Settled: stepping changes nothing (the same object), and nothing moves when off.
+    // A fast circuit (τ = 1 ms) in one screen frame: charged, without ringing.
+    const fast = stepBoard(
+      loop({ emf: 12 }, [
+        { kind: 'resistor', R: 10 },
+        { kind: 'capacitor', C: 1e-4 },
+      ]),
+      0.05,
+    );
+    near(Math.abs(fast.elements.find((e) => e.kind === 'capacitor')!.uc ?? 0), 12, 1e-4);
+    // One long call or many short ones give the same curve.
+    const once = stepBoard(rc(), 0.5).elements[2]!.uc ?? 0;
+    let many = rc();
+    for (let k = 0; k < 10; k++) many = stepBoard(many, 0.05);
+    near(many.elements[2]!.uc ?? 0, once, 1e-4);
+    const settled = stepBoard(s, 40);
+    expect(stepBoard(settled, 1)).toBe(settled);
+    const off = { ...rc(), on: false };
+    expect(stepBoard(off, 1)).toBe(off);
+  });
+
+  it('a charged capacitor discharges: U = U₀e^(−t/RC); the source energy is Cε²', () => {
+    // No source: 10 V on 1000 µF through 100 Ω, τ = 0,1 s.
+    const els: BoardElement[] = [
+      { id: 'c', kind: 'capacitor', x: 0, y: 0, dir: 'v', rev: false, C: 1e-3, uc: 10 },
+      { id: 'r', kind: 'resistor', x: 1, y: 0, dir: 'v', rev: false, R: 100 },
+      { id: 'w1', kind: 'wire', x: 0, y: 0, dir: 'h', rev: false },
+      { id: 'w2', kind: 'wire', x: 0, y: 1, dir: 'h', rev: false },
+    ];
+    let s: BoardState = { elements: els, on: true, burnt: [] };
+    near(Math.abs(runBoard(s).I.c ?? 0), 0.1);
+    near(capacitorTau(s, 'c') ?? NaN, 0.1);
+    s = stepBoard(s, 0.1);
+    near(s.elements[0]!.uc ?? NaN, 10 * Math.exp(-1), 3e-3);
+    // Energy: ∫εI dt over a full charge through 1 kΩ equals Cε² (the capacitor keeps Cε²/2).
+    let c = loop({ emf: 12 }, [
+      { kind: 'resistor', R: 1000 },
+      { kind: 'capacitor', C: 1e-3 },
+    ]);
+    let E = 0;
+    const h = 0.002;
+    for (let k = 0; k < 5000; k++) {
+      const I0 = board.solve(c).values.I ?? 0;
+      c = stepBoard(c, h);
+      E += 12 * ((I0 + (board.solve(c).values.I ?? 0)) / 2) * h;
+    }
+    near(E, 1e-3 * 144, 5e-3);
   });
 
   it('off: nothing flows and nothing is checked; too many elements', () => {

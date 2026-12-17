@@ -363,7 +363,10 @@ export function Board({
                   glow={glowOf(e, run, burnt)}
                 />
               )}
-              {Math.abs(I) > 1e-6 ? <Flow x1={x1} y1={y1} x2={x2} y2={y2} I={I} /> : null}
+              {/* No charge crosses a capacitor: it only gathers on the plates. */}
+              {Math.abs(I) > 1e-6 && e.kind !== 'capacitor' ? (
+                <Flow x1={x1} y1={y1} x2={x2} y2={y2} I={I} />
+              ) : null}
               <text
                 // Captions go outwards on the edges of the board, so neighbours do not overlap.
                 x={(x1 + x2) / 2 + (e.dir === 'h' ? 0 : e.x === 0 ? -cell * 0.18 : cell * 0.18)}
@@ -375,7 +378,23 @@ export function Board({
                   ? ''
                   : burnt
                     ? burntText
-                    : caption(e, run, label(e), hideI, hideU)}
+                    : e.kind === 'capacitor'
+                      ? // Its voltage on a second line, clear of the neighbouring column.
+                        caption(e, run, label(e), hideI, hideU)
+                          .split(' · ')
+                          .map((line, k) => (
+                            <tspan
+                              key={k}
+                              x={
+                                (x1 + x2) / 2 +
+                                (e.dir === 'h' ? 0 : e.x === 0 ? -cell * 0.18 : cell * 0.18)
+                              }
+                              dy={k === 0 ? (e.dir === 'v' ? '-0.4em' : 0) : '1.2em'}
+                            >
+                              {line}
+                            </tspan>
+                          ))
+                      : caption(e, run, label(e), hideI, hideU)}
               </text>
             </g>
           );
@@ -504,8 +523,10 @@ export function caption(
       return `${f(e.imax ?? 2)} А`;
     case 'switch':
       return e.closed === false ? 'K ⌐' : 'K';
-    case 'capacitor':
-      return 'C';
+    case 'capacitor': {
+      const U = Math.abs(e.uc ?? 0);
+      return `${name} ${f((e.C ?? 1e-4) * 1e6)} мкФ${U > 1e-3 ? ` · ${f(U)} В` : ''}`;
+    }
     case 'led':
     case 'button':
       return name;
@@ -698,7 +719,10 @@ function Symbol({
         </>
       );
       break;
-    case 'capacitor':
+    case 'capacitor': {
+      // Signs on the plates while it holds a charge: «+» at the higher potential.
+      const uc = e.uc ?? 0;
+      const p = uc >= 0 ? -1 : 1;
       body = (
         <>
           {lead(L * 0.04)}
@@ -718,9 +742,25 @@ function Symbol({
             className={tone}
             strokeWidth={2}
           />
+          {Math.abs(uc) > 1e-3
+            ? ([p, -p] as const).map((sx, i) => (
+                <text
+                  key={i}
+                  x={sx * L * 0.1}
+                  y={-L * 0.15}
+                  textAnchor="middle"
+                  className={`${i === 0 ? 'fill-danger' : 'fill-info'} text-[11px] font-semibold`}
+                  transform={`rotate(${-ang} ${sx * L * 0.1} ${-L * 0.15})`}
+                  data-charge={i === 0 ? '+' : '-'}
+                >
+                  {i === 0 ? '+' : '−'}
+                </text>
+              ))
+            : null}
         </>
       );
       break;
+    }
     case 'switch':
       body = (
         <>

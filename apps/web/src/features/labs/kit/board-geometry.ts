@@ -156,7 +156,8 @@ export function fresh(kind: BoardKind): Partial<BoardElement> {
     case 'voltmeter':
       return { range: 1, ideal: true };
     case 'capacitor':
-      return { C: 1e-4 };
+      // 1000 µF: with a 1 kΩ resistor τ = RC = 1 s, a charge the eye can follow.
+      return { C: 1e-3, uc: 0 };
     case 'led':
       return { color: 'red' };
     case 'button':
@@ -291,6 +292,36 @@ export function lampCircuit(): BoardState {
   add({ kind: 'wire', x: 2, y: 0, dir: 'h' });
   add({ kind: 'wire', x: 1, y: 0, dir: 'h' });
   add({ kind: 'wire', x: 1, y: 0, dir: 'v' });
+  return { elements: els, on: true, burnt: [] };
+}
+
+/**
+ * The ready circuit «зарядка конденсатора»: battery, key (open), 1 kΩ and 1000 µF (τ ≈ 1 s), a
+ * voltmeter on the capacitor and a discharge branch, a 1 kΩ resistor with a push button.
+ */
+export function rcCircuit(): BoardState {
+  const els: BoardElement[] = [];
+  let k = 0;
+  const add = (e: Omit<BoardElement, 'id' | 'rev'> & { rev?: boolean }) =>
+    els.push({ rev: false, ...e, id: `e${++k}` });
+  add({ kind: 'battery', x: 1, y: 1, dir: 'v', emf: 4.5, r: 0.5 });
+  add({ kind: 'wire', x: 1, y: 2, dir: 'h' });
+  add({ kind: 'switch', x: 2, y: 2, dir: 'h', closed: false });
+  add({ kind: 'resistor', x: 3, y: 2, dir: 'h', R: 1000 });
+  add({ kind: 'capacitor', x: 4, y: 1, dir: 'v', C: 1e-3, uc: 0 });
+  add({ kind: 'wire', x: 4, y: 0, dir: 'v' });
+  add({ kind: 'wire', x: 3, y: 0, dir: 'h' });
+  add({ kind: 'wire', x: 2, y: 0, dir: 'h' });
+  add({ kind: 'wire', x: 1, y: 0, dir: 'h' });
+  add({ kind: 'wire', x: 1, y: 0, dir: 'v' });
+  // Voltmeter on the capacitor.
+  add({ kind: 'wire', x: 4, y: 2, dir: 'h' });
+  add({ kind: 'wire', x: 4, y: 1, dir: 'h' });
+  add({ kind: 'voltmeter', x: 5, y: 1, dir: 'v', range: 1, ideal: true });
+  // Discharge: hold the button and the capacitor empties through 1 kΩ.
+  add({ kind: 'wire', x: 5, y: 2, dir: 'h' });
+  add({ kind: 'button', x: 6, y: 1, dir: 'v', closed: false });
+  add({ kind: 'resistor', x: 5, y: 1, dir: 'h', R: 1000 });
   return { elements: els, on: true, burnt: [] };
 }
 
