@@ -127,6 +127,11 @@ const elementSchema = z.object({
   l: z.number().positive().max(1000).optional(),
   S: z.number().positive().max(100).optional(),
   C: z.number().positive().max(1).optional(),
+  /**
+   * Capacitor: voltage on its plates (node a − node b), V. It changes in time while the board is
+   * on (see stepBoard) and stays when the board is switched off, like a real charged capacitor.
+   */
+  uc: z.number().min(-1000).max(1000).optional(),
 });
 export type BoardElement = z.infer<typeof elementSchema>;
 
@@ -200,13 +205,16 @@ export interface BoardRun {
 
 /**
  * One linear solve for a fixed set of open elements and LEDs that conduct (null: singular —
- * ideal loop).
+ * ideal loop). A capacitor is a branch Va − Vb − r·I = u: with no time step (`cap` undefined)
+ * r = 0 and u = U_C, it holds its present voltage like a source; in a time step `cap` gives the
+ * companion of i = C·dU/dt (see stepBoard), and its new voltage is Va − Vb.
  */
 function mna(
   els: BoardElement[],
   burnt: ReadonlySet<string>,
   reg = 0,
   ledOn: ReadonlySet<string> = new Set(),
+  cap?: ReadonlyMap<string, { r: number; u: number }>,
 ): BoardRun | null {
   const nodes = new Map<string, number>();
   const node = (k: string) => {
@@ -222,6 +230,10 @@ function mna(
     if (e.kind === 'led') {
       // A conducting LED: like a source of U_пор against the current, with R_LED inside.
       if (ledOn.has(e.id) && !burnt.has(e.id)) branch.push(e);
+      continue;
+    }
+    if (e.kind === 'capacitor') {
+      branch.push(e);
       continue;
     }
     const R = resistanceOf(e, burnt);
@@ -252,8 +264,10 @@ function mna(
     A[row]![i]! += 1;
     A[row]![j]! -= 1;
     const led = e.kind === 'led';
-    A[row]![row]! -= (isSource(e) ? (e.r ?? 0) : led ? R_LED : 0) + reg;
+    const c = e.kind === 'capacitor' ? (cap?.get(e.id) ?? { r: 0, u: e.uc ?? 0 }) : null;
+    A[row]![row]! -= (isSource(e) ? (e.r ?? 0) : led ? R_LED : (c?.r ?? 0)) + reg;
     if (isSource(e)) b[row] = (e.rev ? -1 : 1) * (e.emf ?? 4.5);
+    if (c) b[row] = c.u;
     // Anode at a unless rev: Va − Vb = U_пор + R_LED·I.
     if (led) b[row] = (e.rev ? -1 : 1) * ledVf(e);
   });
@@ -277,10 +291,15 @@ export const ledCurrent = (run: BoardRun, e: BoardElement) => (e.rev ? -1 : 1) *
  * Solve with LEDs: start with every LED off, switch on those whose forward voltage passes the
  * threshold and off those whose current would run backwards, until nothing changes.
  */
-function solveLeds(els: BoardElement[], burnt: ReadonlySet<string>, reg = 0): BoardRun | null {
+function solveLeds(
+  els: BoardElement[],
+  burnt: ReadonlySet<string>,
+  reg = 0,
+  cap?: ReadonlyMap<string, { r: number; u: number }>,
+): BoardRun | null {
   const leds = els.filter((e) => e.kind === 'led' && !burnt.has(e.id));
   let on = new Set<string>();
-  let run = mna(els, burnt, reg, on);
+  let run = mna(els, burnt, reg, on, cap);
   for (let k = 0; run && leds.length && k < 2 * leds.length + 2; k++) {
     const next = new Set<string>();
     for (const e of leds) {
@@ -291,7 +310,7 @@ function solveLeds(els: BoardElement[], burnt: ReadonlySet<string>, reg = 0): Bo
     }
     if (next.size === on.size && [...next].every((id) => on.has(id))) return run;
     on = next;
-    run = mna(els, burnt, reg, on);
+    run = mna(els, burnt, reg, on, cap);
   }
   return run;
 }
@@ -349,6 +368,87 @@ export function runBoard(s: BoardState): BoardRun {
 export const voltage = (run: BoardRun, e: BoardElement) =>
   (run.V[nodeA(e)] ?? 0) - (run.V[nodeB(e)] ?? 0);
 
+/** Capacitance, F (100 µF unless set). */
+export const capacitance = (e: BoardElement) => e.C ?? 1e-4;
+
+/** Longest time step of stepBoard, s. */
+const MAX_STEP = 0.002;
+
+/**
+ * The board after `dt` seconds: capacitors charge or discharge (i = C·dU/dt). Steps of at most
+ * 2 ms by the second-order backward formula (BDF2: i = C(3uₙ − 4uₙ₋₁ + uₙ₋₂)/2h), the first one
+ * by backward Euler; both never ring, even when the step is longer than RC. Nothing burns here:
+ * overloads are found by runBoard on the new state. Returns the same object when nothing has
+ * changed (no capacitors, off, or settled).
+ */
+export function stepBoard(s: BoardState, dt: number): BoardState {
+  if (!s.on || !(dt > 0) || !s.elements.some((e) => e.kind === 'capacitor')) return s;
+  const els = s.elements.filter((e) => nodeA(e) !== nodeB(e));
+  const burnt = new Set(s.burnt);
+  const n = Math.min(1000, Math.ceil(dt / MAX_STEP));
+  const h = dt / n;
+  const caps = els.filter((e) => e.kind === 'capacitor');
+  let u = new Map(caps.map((e) => [e.id, e.uc ?? 0]));
+  let prev: Map<string, number> | null = null;
+  for (let k = 0; k < n; k++) {
+    const comp = new Map(
+      caps.map((e) => {
+        const C = capacitance(e);
+        const u1 = u.get(e.id)!;
+        return [
+          e.id,
+          prev ? { r: (2 * h) / (3 * C), u: (4 * u1 - prev.get(e.id)!) / 3 } : { r: h / C, u: u1 },
+        ];
+      }),
+    );
+    const run = solveLeds(els, burnt, 0, comp) ?? solveLeds(els, burnt, 1e-9, comp);
+    if (!run) break;
+    prev = u;
+    u = new Map(caps.map((e) => [e.id, voltage(run, e)]));
+  }
+  const moved = caps.some((e) => Math.abs(u.get(e.id)! - (e.uc ?? 0)) > 1e-7);
+  if (!moved) return s;
+  return {
+    ...s,
+    elements: s.elements.map((e) =>
+      u.has(e.id) ? { ...e, uc: Math.max(-1000, Math.min(1000, u.get(e.id)!)) } : e,
+    ),
+  };
+}
+
+/**
+ * Where a capacitor is going and how fast, in the board as it is: the voltage it tends to,
+ * U∞ (a − b), and the time constant τ = R·C, where R is the resistance the rest of the circuit
+ * shows to it. Both come from two solves: the current is (U∞ − U_C)/R, so it changes by −ΔU/R
+ * when U_C changes by ΔU. Null when the capacitor has no path to charge or discharge.
+ */
+export function capacitorTransient(
+  s: BoardState,
+  id: string,
+): { tau: number; final: number } | null {
+  const e = s.elements.find((x) => x.id === id);
+  if (!e || e.kind !== 'capacitor') return null;
+  const at = (u: number) => {
+    const run = runBoard({
+      ...s,
+      on: true,
+      elements: s.elements.map((x) => (x.id === id ? { ...x, uc: u } : x)),
+    });
+    return run.infinite ? null : (run.I[id] ?? 0);
+  };
+  const u0 = e.uc ?? 0;
+  const i0 = at(u0);
+  const i1 = at(u0 + 1);
+  if (i0 === null || i1 === null) return null;
+  const dI = i1 - i0;
+  if (Math.abs(dI) < 1e-9) return null;
+  const R = -1 / dI;
+  return { tau: R * capacitance(e), final: u0 + i0 * R };
+}
+
+/** Time constant τ = R·C of a capacitor in the board, s (see capacitorTransient). */
+export const capacitorTau = (s: BoardState, id: string) => capacitorTransient(s, id)?.tau ?? null;
+
 /** Current out of the «+» terminal of a source, A. */
 export const sourceCurrent = (run: BoardRun, e: BoardElement) =>
   (e.rev ? 1 : -1) * (run.I[e.id] ?? 0);
@@ -389,7 +489,9 @@ function connected(
     if (e.id === skip) continue;
     // An LED that is not burnt can conduct: it closes a loop (whether it lights is the solver's).
     // A released button is not a broken circuit either: it is assembled, only waiting for a press.
-    const maybe = (e.kind === 'led' || e.kind === 'button') && !burnt.has(e.id);
+    // A capacitor passes current while it charges, so it closes a loop too.
+    const maybe =
+      (e.kind === 'led' || e.kind === 'button' || e.kind === 'capacitor') && !burnt.has(e.id);
     if (e.id !== asWire && !maybe && resistanceOf(e, burnt) === null) continue;
     parent.set(find(nodeA(e)), find(nodeB(e)));
   }
@@ -499,7 +601,11 @@ export const board: KitLab<BoardState> = {
         issues.push(issue('note', 'lampOverRated', { k: r3(Math.abs(I) / (e.in ?? 0.28)) }, e.id));
     }
     const srcs = s.elements.filter(isSource);
-    if (srcs.length && srcs.every((src) => !hasLoop(s.elements, burnt, src)))
+    // A capacitor discharging through its own loop is a current too, without the source.
+    const capFlows = s.elements.some(
+      (e) => e.kind === 'capacitor' && Math.abs(run.I[e.id] ?? 0) > 1e-9,
+    );
+    if (srcs.length && !capFlows && srcs.every((src) => !hasLoop(s.elements, burnt, src)))
       issues.push(issue('note', 'openCircuit'));
     for (const vm of s.elements.filter((e) => e.kind === 'voltmeter' && !burnt.has(e.id)))
       if (
@@ -544,8 +650,22 @@ export const board: KitLab<BoardState> = {
       (a, e) => a + (burnt.has(e.id) ? 0 : (e.emf ?? 4.5) * sourceCurrent(run, e)),
       0,
     );
+    const caps = s.elements.filter((e) => e.kind === 'capacitor');
+    // While a capacitor charges, part of the energy goes into its electric field.
     if (srcs.length)
-      explain.push(`\\textstyle\\sum \\varepsilon I = ${fmt(Psrc)}\\ \\text{Вт} = \\sum I^2R`);
+      explain.push(
+        `\\textstyle\\sum \\varepsilon I = ${fmt(Psrc)}\\ \\text{Вт} = \\sum I^2R${caps.length ? ' + \\sum U_C I_C' : ''}`,
+      );
+    const cap = caps[0];
+    if (cap) {
+      const U = Math.abs(cap.uc ?? 0);
+      const C = capacitance(cap);
+      values.UC = U;
+      values.q = C * U;
+      explain.push(
+        `q = CU_C = ${fmt(C)}\\ \\text{Ф} \\cdot ${fmt(U)}\\ \\text{В} = ${fmt(C * U)}\\ \\text{Кл},\\quad W = \\dfrac{CU_C^2}{2} = ${fmt((C * U * U) / 2)}\\ \\text{Дж}`,
+      );
+    }
     return { values, issues, explain };
   },
 

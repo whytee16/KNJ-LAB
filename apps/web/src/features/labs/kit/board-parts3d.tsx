@@ -1070,19 +1070,65 @@ function Fuse({ burnt }: PartProps) {
   );
 }
 
-function Capacitor() {
+/**
+ * Electrolytic capacitor: a blue can on two leads, the grey stripe on the «−» lead's side. In the
+ * X-ray its two plates show, with charges on them: their number grows with the voltage (`glow`,
+ * 0…1 of the strongest source), «+» on the plate at the higher potential.
+ */
+function Capacitor({ e, xray, glow }: PartProps) {
+  const uc = e.uc ?? 0;
+  // Plate at node a (local −x) is «+» when U_C = Va − Vb > 0.
+  const plus = uc >= 0 ? -1 : 1;
+  const n = Math.round(9 * Math.min(1, glow));
+  const dots: [number, number][] = [];
+  for (let k = 0; k < n; k++) dots.push([0.42 + 0.1 * Math.floor(k / 3), -0.08 + 0.08 * (k % 3)]);
   return (
     <group>
       <Lead pts={straight(-HALF, -0.08)} />
       <Lead pts={straight(0.08, HALF)} />
       <mesh position={[0, 0.55, 0]} castShadow>
         <cylinderGeometry args={[0.2, 0.2, 0.5, 24]} />
-        <meshStandardMaterial color="#2f5fa8" roughness={0.4} />
+        <Shell color="#2f5fa8" xray={xray} rough={0.4} />
+      </mesh>
+      {/* «−» stripe on the side of node b. */}
+      <mesh position={[0, 0.55, 0]}>
+        <cylinderGeometry args={[0.202, 0.202, 0.48, 24, 1, true, Math.PI / 2 - 0.35, 0.7]} />
+        <meshStandardMaterial
+          color="#cfd4da"
+          roughness={0.5}
+          transparent={xray}
+          opacity={xray ? 0.14 : 1}
+          depthWrite={!xray}
+          side={THREE.DoubleSide}
+        />
       </mesh>
       <mesh position={[0, 0.81, 0]}>
         <cylinderGeometry args={[0.19, 0.19, 0.02, 24]} />
         <meshStandardMaterial color={CHROME} metalness={0.9} roughness={0.25} />
       </mesh>
+      {xray ? (
+        <group>
+          {[-1, 1].map((sx) => (
+            <mesh key={sx} position={[sx * 0.07, 0.6, 0]}>
+              <boxGeometry args={[0.015, 0.36, 0.26]} />
+              <meshStandardMaterial color={STEEL} metalness={0.9} roughness={0.3} />
+            </mesh>
+          ))}
+          {/* The dielectric between the plates. */}
+          <mesh position={[0, 0.6, 0]}>
+            <boxGeometry args={[0.12, 0.34, 0.24]} />
+            <meshBasicMaterial color="#f4e3b0" transparent opacity={0.35} depthWrite={false} />
+          </mesh>
+          {[-1, 1].flatMap((sx) =>
+            dots.map(([y, z], k) => (
+              <mesh key={`${sx},${k}`} position={[sx * 0.1, y + 0.02, z]}>
+                <sphereGeometry args={[0.022, 10, 8]} />
+                <meshBasicMaterial color={sx === plus ? '#ff5a4a' : '#5aa2ff'} toneMapped={false} />
+              </mesh>
+            )),
+          )}
+        </group>
+      ) : null}
     </group>
   );
 }
@@ -1225,7 +1271,7 @@ export function Part(props: PartProps & { turn: number }) {
     case 'fuse':
       return <Fuse {...props} />;
     case 'capacitor':
-      return <Capacitor />;
+      return <Capacitor {...props} />;
     case 'led':
       return <Led {...props} />;
     case 'button':

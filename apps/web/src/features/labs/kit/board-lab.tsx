@@ -7,6 +7,8 @@ import {
   BOARD_LIMITS,
   BOARD_VOLTMETER,
   board,
+  capacitance,
+  capacitorTransient,
   isJumper,
   isLoad,
   isSource,
@@ -17,6 +19,7 @@ import {
   R_VOLTMETER,
   runBoard,
   sourceCurrent,
+  stepBoard,
   voltage,
   type BoardElement,
   type BoardKind,
@@ -60,6 +63,7 @@ import {
   fresh,
   freeSlots,
   lampCircuit,
+  rcCircuit,
   lampPowerCurve,
   nearestSlot,
   nextId,
@@ -313,7 +317,7 @@ function Studio({
       ? '?'
       : values[name] === undefined
         ? '—'
-        : `${fmtNum(values[name]!, digits)} ${unit}`;
+        : `${fine(values[name]!, digits)} ${unit}`;
 
   const loads = state.elements.filter(isLoad);
   const label = (e: BoardElement) => {
@@ -452,6 +456,26 @@ function Studio({
   const r = src?.r ?? 0;
   const Rext = values.R;
   const animSpeed = paused ? 0 : speed;
+
+  // Time runs for capacitors: they charge and discharge while the board is on, at the speed of
+  // the animation (slow motion slows the charge too, pause stops it).
+  const hasCap = state.elements.some((e) => e.kind === 'capacitor');
+  useEffect(() => {
+    if (!hasCap || !state.on || animSpeed === 0) return;
+    let last = performance.now();
+    const id = window.setInterval(() => {
+      const now = performance.now();
+      const dt = Math.min(0.1, (now - last) / 1000) * animSpeed;
+      last = now;
+      const s = stateRef.current;
+      const next = stepBoard(s, dt);
+      if (next !== s) {
+        stateRef.current = next;
+        setState(next);
+      }
+    }, 50);
+    return () => window.clearInterval(id);
+  }, [hasCap, state.on, animSpeed]); // eslint-disable-line react-hooks/exhaustive-deps
   const iconButton =
     'grid size-11 place-items-center rounded-full border border-border bg-surface/85 text-text backdrop-blur transition-colors duration-150 hover:bg-surface-muted aria-pressed:border-accent aria-pressed:text-accent';
   const chip = (on: boolean) =>
@@ -744,7 +768,7 @@ function Studio({
                           'I',
                           hideI
                             ? '?'
-                            : `${fmtNum(Math.abs(isSource(sel) ? sourceCurrent(run, sel) : (run.I[sel.id] ?? 0)), 3)} ${u('A')}`,
+                            : `${fine(Math.abs(isSource(sel) ? sourceCurrent(run, sel) : (run.I[sel.id] ?? 0)))} ${u('A')}`,
                           'text-warning',
                         ],
                         [
@@ -792,6 +816,14 @@ function Studio({
                 ) : null}
                 {isJumper(sel) ? (
                   <p className="text-sm text-text-muted">{t('jumperInfo')}</p>
+                ) : null}
+                {sel.kind === 'capacitor' ? (
+                  <CapacitorInside
+                    e={sel}
+                    state={state}
+                    t={t}
+                    onDischarge={() => patch({ uc: 0 })}
+                  />
                 ) : null}
                 {sel.kind === 'led' ? (
                   <p className="text-sm text-text-muted">
@@ -1084,6 +1116,19 @@ function Studio({
                   >
                     {t('studio.ready')}
                   </button>
+                  <button
+                    type="button"
+                    className={chip(false)}
+                    onClick={() => {
+                      const next = rcCircuit();
+                      setState(next);
+                      setFrame(fitFrame(next));
+                      select(null);
+                    }}
+                    data-testid="board-rc"
+                  >
+                    {t('studio.rcReady')}
+                  </button>
                 </div>
                 <StepList steps={steps} did={did} t={t} />
               </div>
@@ -1320,6 +1365,91 @@ function OhmCard({
   );
 }
 
+/** Small values (a capacitor's milliamperes) keep two more decimals instead of showing 0. */
+const fine = (x: number, digits = 3) =>
+  fmtNum(x, x !== 0 && Math.abs(x) < 0.01 ? digits + 2 : digits);
+
+/** A capacitor in words: charging, discharging or holding its charge (model numbers). */
+function capacitorLines(
+  state: BoardState,
+  run: ReturnType<typeof runBoard> | null,
+  t: BoardT,
+  u: (x: string) => string,
+): string[] {
+  const cap = state.elements.find((e) => e.kind === 'capacitor');
+  if (!cap || !state.on) return [];
+  const U = Math.abs(cap.uc ?? 0);
+  const I = Math.abs(run?.I[cap.id] ?? 0);
+  const tr = capacitorTransient(state, cap.id);
+  // Within 0,5 % of where it is going the capacitor counts as settled (charged or empty).
+  const settled =
+    !tr || Math.abs(tr.final - (cap.uc ?? 0)) < Math.max(0.005 * Math.abs(tr.final), 1e-3);
+  if (I > 1e-6 && tr && !settled) {
+    const charging = Math.abs(tr.final) > U;
+    return [
+      t(charging ? 'explain.capCharging' : 'explain.capDischarging', {
+        U: fmtNum(U, 3),
+        Uf: fmtNum(Math.abs(tr.final), 3),
+        I: fine(I),
+        tau: fmtNum(tr.tau, 3),
+        u: u('A'),
+        v: u('V'),
+      }),
+    ];
+  }
+  if (U > 1e-3)
+    return [
+      t('explain.capFull', {
+        U: fmtNum(U, 3),
+        q: fmtNum(capacitance(cap) * U * 1000, 3),
+        v: u('V'),
+      }),
+    ];
+  return [];
+}
+
+/** Inspector of a capacitor: its charge and energy, the time constant, «Разрядить». */
+function CapacitorInside({
+  e,
+  state,
+  t,
+  onDischarge,
+}: {
+  e: BoardElement;
+  state: BoardState;
+  t: BoardT;
+  onDischarge: () => void;
+}) {
+  const U = e.uc ?? 0;
+  const C = capacitance(e);
+  const tr = state.on ? capacitorTransient(state, e.id) : null;
+  return (
+    <div className="flex flex-col gap-2" data-testid="board-cap">
+      <p className="text-sm text-text-muted">
+        {t('studio.capInfo', {
+          q: fmtNum(C * Math.abs(U) * 1000, 3),
+          W: fmtNum((C * U * U * 1000) / 2, 3),
+        })}
+      </p>
+      <p className="text-sm text-text-muted">
+        {tr && tr.tau > 0
+          ? t('studio.capTau', { tau: fmtNum(tr.tau, 3), U: fmtNum(Math.abs(tr.final), 3) })
+          : t('studio.capNoPath')}
+      </p>
+      {Math.abs(U) > 1e-6 ? (
+        <button
+          type="button"
+          onClick={onDischarge}
+          className="inline-flex min-h-11 w-fit items-center gap-2 rounded-full border border-border px-4 text-sm text-text transition-colors duration-150 hover:bg-surface-muted"
+          data-testid="board-discharge"
+        >
+          {t('studio.discharge')}
+        </button>
+      ) : null}
+    </div>
+  );
+}
+
 /** What happens in the circuit, in words, with the model's numbers. */
 function Explanation({
   state,
@@ -1338,9 +1468,12 @@ function Explanation({
 }) {
   const src = state.elements.find(isSource);
   const lines: string[] = [];
-  if (!src) lines.push(t('explain.noSource'));
+  const caps = capacitorLines(state, run, t, u);
+  if (!src) lines.push(...(caps.length ? caps : [t('explain.noSource')]));
   else if (!state.on) lines.push(t('explain.off'));
   else if (issues.some((i) => i.kind === 'impossible')) lines.push(t('explain.impossible'));
+  else if (caps.length && (!run || values.I === undefined || Math.abs(values.I) < 1e-9))
+    lines.push(...caps);
   else if (!run || values.I === undefined || Math.abs(values.I) < 1e-9) {
     lines.push(t('explain.open'));
     if (state.elements.some((e) => e.kind === 'switch' && e.closed === false))
@@ -1349,12 +1482,13 @@ function Explanation({
     lines.push(
       t('explain.closed', {
         E: fmtNum(src.emf ?? 4.5, 3),
-        I: fmtNum(Math.abs(values.I), 3),
+        I: fine(Math.abs(values.I)),
         u: u('A'),
         v: u('V'),
       }),
     );
     lines.push(t('explain.series'));
+    lines.push(...caps);
     for (const lamp of state.elements.filter((e) => e.kind === 'lamp')) {
       if (state.burnt.includes(lamp.id)) {
         lines.push(t('explain.burnt'));

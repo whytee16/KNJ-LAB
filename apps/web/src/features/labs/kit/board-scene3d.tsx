@@ -223,7 +223,8 @@ function Charges({
     if (!m) return;
     let n = 0;
     for (const e of state.elements) {
-      if (e.id === skip) continue;
+      // No charge crosses a capacitor's dielectric: they gather on its plates (seen in X-ray).
+      if (e.id === skip || e.kind === 'capacitor') continue;
       const I = run && !state.burnt.includes(e.id) ? (run.I[e.id] ?? 0) : 0;
       const v = chargeSpeed(I);
       if (v === 0) continue;
@@ -328,6 +329,7 @@ function Element3D({
   needle,
   onDown,
   passive,
+  capRef,
 }: {
   e: BoardElement;
   run: BoardRun | null;
@@ -344,6 +346,8 @@ function Element3D({
   onDown: (ev: ThreeEvent<PointerEvent>) => void;
   /** Taps go through the part (to the terminals while a jumper is drawn). */
   passive?: boolean;
+  /** Voltage of a full capacitor picture, V (the strongest source). */
+  capRef: number;
 }) {
   const tk = useTokens();
   const { at, turn } = edgeFrame(e);
@@ -352,7 +356,9 @@ function Element3D({
   const glow =
     e.kind === 'wire'
       ? Math.min(1, Math.abs(run && !burnt ? (run.I[e.id] ?? 0) : 0) / 0.5)
-      : glowOf(e, run, burnt);
+      : e.kind === 'capacitor'
+        ? Math.min(1, Math.abs(e.uc ?? 0) / capRef)
+        : glowOf(e, run, burnt);
   const tall =
     e.kind === 'lamp'
       ? 1.95
@@ -613,6 +619,10 @@ function World({
   }, [cameraRef, pickRef, onMove]);
 
   const wiring = tool === 'jumper' && !!onNode && !fixed;
+  const capRef = Math.max(
+    1,
+    ...state.elements.filter((e) => e.kind === 'battery').map((e) => Math.abs(e.emf ?? 4.5)),
+  );
   const placing = tool !== 'select' && tool !== 'jumper';
   const marble = useMarble(tk.dark);
 
@@ -773,6 +783,7 @@ function World({
               burntText={burntText}
               needle={needle(e)}
               passive={wiring}
+              capRef={capRef}
               onDown={(ev) => {
                 if (fixed || wiring) return;
                 ev.stopPropagation();
