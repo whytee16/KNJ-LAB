@@ -613,7 +613,7 @@ function Studio({
                     onPicker={onPicker}
                   />
                 ) : (
-                  <div className="flex flex-col gap-3 p-4 pt-20">
+                  <div className="flex flex-col gap-3 p-1 pt-3 sm:p-4">
                     {palette(false)}
                     <Board
                       state={state}

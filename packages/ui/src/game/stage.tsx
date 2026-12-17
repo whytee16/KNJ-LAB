@@ -59,7 +59,7 @@ export function LabStage({
       data-lab-frame=""
       data-testid={testId}
       className={cn(
-        'lab-studio lab-theme flex flex-col gap-4 rounded-[28px] bg-bg p-3 text-text shadow-raised sm:p-5',
+        'lab-studio lab-theme flex flex-col gap-4 rounded-[28px] bg-bg p-2 text-text shadow-raised sm:p-5',
         className,
       )}
     >
