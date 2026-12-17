@@ -3,7 +3,16 @@
 import { springAt, springPendulum, type SpringParams } from '@knj/physics';
 import type { Locale } from '@knj/i18n';
 import { cn } from '@knj/ui';
-import { GameChart, GameReadouts, ParamControl } from '@knj/ui/game';
+import {
+  GameChart,
+  GameReadouts,
+  LabCard,
+  LabCards,
+  LabChartCard,
+  LabInsight,
+  LabStage,
+  ParamControl,
+} from '@knj/ui/game';
 import { type SceneCamera, useViewMode, ViewToggle } from '@knj/ui/game3d';
 import { Pause, Play, RotateCcw, Scan } from 'lucide-react';
 import { useTranslations } from 'next-intl';
@@ -207,15 +216,25 @@ export default function SpringLab({
   };
 
   return (
-    <div className="flex flex-col gap-6">
-      {header}
-      <section
-        aria-label={t('workspace')}
-        className="lab-studio overflow-clip rounded-xl bg-bg text-text shadow-raised"
-        data-testid="lab-studio"
-      >
-        <div className="relative">
-          <div className="relative">
+    <div className="flex flex-col gap-10">
+      <LabStage
+        label={t('workspace')}
+        testId="lab-studio"
+        intro={header}
+        toolbar={
+          <>
+            <ViewToggle
+              view={view.view}
+              canUse3d={view.webgl}
+              onChange={view.choose}
+              label={t('view.label')}
+            />
+            <LabThemeToggle />
+            <LabFullscreenToggle />
+          </>
+        }
+        scene={
+          <div className="relative overflow-clip rounded-[20px]">
             {view.ready && view.view === '3d' && view.quality !== '2d' ? (
               <SpringScene3D
                 quality={view.quality}
@@ -232,7 +251,7 @@ export default function SpringLab({
                 height={SCENE_HEIGHT}
               />
             ) : (
-              <div className="px-4 pt-20 pb-24 lg:pl-[22rem]">
+              <div className="px-4 pt-6 pb-24">
                 <SpringSide2D
                   params={params}
                   x={now.x}
@@ -241,17 +260,6 @@ export default function SpringLab({
                 />
               </div>
             )}
-
-            <div className="absolute top-4 right-4 flex items-center gap-2">
-              <LabThemeToggle />
-              <LabFullscreenToggle />
-              <ViewToggle
-                view={view.view}
-                canUse3d={view.webgl}
-                onChange={view.choose}
-                label={t('view.label')}
-              />
-            </div>
             {/* Experiment controls. */}
             <div
               role="group"
@@ -315,113 +323,137 @@ export default function SpringLab({
                 </button>
               ) : null}
             </div>
+            {view.degraded ? (
+              <p className="absolute bottom-4 left-4 max-w-sm rounded-md bg-surface/90 px-3 py-2 text-xs text-text-muted">
+                {t('view.degraded')}
+              </p>
+            ) : null}
           </div>
-
-          {/* Parameters over the scene (below it on narrow screens). */}
-          <div className="flex flex-col gap-4 border-b border-border/70 p-4 lg:absolute lg:top-5 lg:left-5 lg:w-80 lg:rounded-lg lg:border lg:bg-bg/75 lg:p-5 lg:backdrop-blur-md">
-            <p className="text-sm text-text-muted">{m('lead')}</p>
-            {controls}
-            <label className="flex min-h-11 cursor-pointer items-center gap-3 text-sm">
-              <input
-                type="checkbox"
-                checked={forces}
-                onChange={(e) => setForces(e.target.checked)}
-                className="size-5 accent-[var(--accent)]"
-              />
-              {m('showVectors')}
-            </label>
-            <p className="text-xs text-text-muted" aria-live="polite" data-testid="save-status">
-              {!canSave
-                ? t('notSaved')
-                : saveStatus === 'pending'
-                  ? t('saving')
-                  : saveStatus === 'saved'
-                    ? t('savedNow')
-                    : saveStatus === 'error'
-                      ? t('saveFailed')
-                      : t('questions.saved')}
-            </p>
-          </div>
-
-          {view.degraded ? (
-            <p className="absolute bottom-4 left-4 max-w-sm rounded-md bg-surface/90 px-3 py-2 text-xs text-text-muted lg:left-[22rem]">
-              {t('view.degraded')}
-            </p>
-          ) : null}
-        </div>
-
-        <div className="grid gap-4 border-t border-border/70 p-4 md:p-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
-          <div className="rounded-lg border border-border/70 bg-surface p-4">
-            <GameChart
-              title={m('xTitle')}
-              xLabel={`t, ${unit('s')}`}
-              yLabel={`x, ${cm}`}
-              series={states.map((s) => ({ x: s.t, y: s.x * 100 }))}
-              xMax={span}
-              yMax={params.A * 100}
-              yMin={-params.A * 100}
-              marker={time.tau <= span ? { x: time.tau, y: now.x * 100 } : undefined}
-              description={m('xDescription', { T: format(result.T), A: format(params.A) })}
-            />
-          </div>
-          <div className="grid gap-4 rounded-lg border border-border/70 bg-surface p-4 sm:grid-cols-2">
-            <dl className="flex flex-col">
-              {valueRow({
-                id: 'tau',
-                label: m('readouts.tau'),
-                symbol: 't',
-                value: `${format(readTau)} ${unit('s')}`,
-                tone: 'text-text',
-              })}
-              {live.map(valueRow)}
-            </dl>
-            <div className="flex flex-col gap-3 sm:border-l sm:border-border/70 sm:pl-4">
-              <dl className="flex flex-col">{energy.map(valueRow)}</dl>
-              <div className="mt-auto rounded-md border border-border/70 bg-bg px-4 py-3 text-center">
-                <p className="text-xs text-text-muted">{m('hooke')}</p>
-                <p className="font-num mt-1 text-lg text-success">
-                  {'F'}
-                  <sub className="text-xs">{m('fSub')}</sub>
-                  {' = −k·x'}
-                </p>
-              </div>
+        }
+        panel={{
+          title: t('panelTitle'),
+          content: (
+            <div className="flex flex-col gap-4">
+              {controls}
+              <label className="flex min-h-11 cursor-pointer items-center gap-3 text-sm">
+                <input
+                  type="checkbox"
+                  checked={forces}
+                  onChange={(e) => setForces(e.target.checked)}
+                  className="size-5 accent-[var(--accent)]"
+                />
+                {m('showVectors')}
+              </label>
+              <p className="text-xs text-text-muted" aria-live="polite" data-testid="save-status">
+                {!canSave
+                  ? t('notSaved')
+                  : saveStatus === 'pending'
+                    ? t('saving')
+                    : saveStatus === 'saved'
+                      ? t('savedNow')
+                      : saveStatus === 'error'
+                        ? t('saveFailed')
+                        : t('questions.saved')}
+              </p>
             </div>
-          </div>
-        </div>
-      </section>
-
-      <GameReadouts
-        title={m('resultsTitle')}
-        items={RESULT_KEYS.map((k) => ({
-          id: k,
-          label: m(`results.${k}`),
-          symbol: springPendulum.results[k].symbol,
-          value: format(result[k]),
-          unit: unit(springPendulum.results[k].unit),
-        }))}
-      />
-      <GameChart
-        title={m('energyTitle')}
-        xLabel={`t, ${unit('s')}`}
-        yLabel={`E, ${unit('J')}`}
-        label={m('energyTotal')}
-        series={states.map((s) => ({ x: s.t, y: result.E }))}
-        more={[
-          {
-            points: states.map((s) => ({ x: s.t, y: s.Ek })),
-            tone: 'success',
-            label: m('energyKinetic'),
-          },
-          {
-            points: states.map((s) => ({ x: s.t, y: s.Ep })),
-            tone: 'info',
-            label: m('energyPotential'),
-          },
-        ]}
-        xMax={span}
-        yMax={Math.max(result.E, 1e-6) * 1.05}
-        description={m('energyDescription', { E: format(result.E) })}
-      />
+          ),
+          showLabel: t('showPanel'),
+          hideLabel: t('hidePanel'),
+        }}
+        cards={
+          <LabCards>
+            <LabCard title={t('readouts')} testId="lab-observations">
+              <dl className="flex flex-col border-t border-border/70 pt-2">
+                {valueRow({
+                  id: 'tau',
+                  label: m('readouts.tau'),
+                  symbol: 't',
+                  value: `${format(readTau)} ${unit('s')}`,
+                  tone: 'text-text',
+                })}
+                {live.map(valueRow)}
+                {energy.map(valueRow)}
+              </dl>
+            </LabCard>
+            <LabChartCard
+              label={t('stage.charts')}
+              tabs={[
+                {
+                  id: 'x',
+                  label: m('xTitle'),
+                  content: (
+                    <GameChart
+                      title={m('xTitle')}
+                      xLabel={`t, ${unit('s')}`}
+                      yLabel={`x, ${cm}`}
+                      series={states.map((s) => ({ x: s.t, y: s.x * 100 }))}
+                      xMax={span}
+                      yMax={params.A * 100}
+                      yMin={-params.A * 100}
+                      marker={time.tau <= span ? { x: time.tau, y: now.x * 100 } : undefined}
+                      description={m('xDescription', { T: format(result.T), A: format(params.A) })}
+                    />
+                  ),
+                },
+                {
+                  id: 'energy',
+                  label: m('energyTitle'),
+                  content: (
+                    <GameChart
+                      title={m('energyTitle')}
+                      xLabel={`t, ${unit('s')}`}
+                      yLabel={`E, ${unit('J')}`}
+                      label={m('energyTotal')}
+                      series={states.map((s) => ({ x: s.t, y: result.E }))}
+                      more={[
+                        {
+                          points: states.map((s) => ({ x: s.t, y: s.Ek })),
+                          tone: 'success',
+                          label: m('energyKinetic'),
+                        },
+                        {
+                          points: states.map((s) => ({ x: s.t, y: s.Ep })),
+                          tone: 'info',
+                          label: m('energyPotential'),
+                        },
+                      ]}
+                      xMax={span}
+                      yMax={Math.max(result.E, 1e-6) * 1.05}
+                      description={m('energyDescription', { E: format(result.E) })}
+                    />
+                  ),
+                },
+              ]}
+            />
+            <LabInsight
+              title={t('stage.insight')}
+              formula={{
+                label: m('hooke'),
+                content: (
+                  <>
+                    {'F'}
+                    <sub className="text-xs">{m('fSub')}</sub>
+                    {' = −k·x'}
+                  </>
+                ),
+              }}
+            >
+              <p>{m('lead')}</p>
+            </LabInsight>
+          </LabCards>
+        }
+      >
+        <GameReadouts
+          title={m('resultsTitle')}
+          items={RESULT_KEYS.map((k) => ({
+            id: k,
+            label: m(`results.${k}`),
+            symbol: springPendulum.results[k].symbol,
+            value: format(result[k]),
+            unit: unit(springPendulum.results[k].unit),
+          }))}
+        />
+      </LabStage>
       {children}
     </div>
   );

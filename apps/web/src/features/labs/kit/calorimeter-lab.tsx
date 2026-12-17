@@ -11,12 +11,12 @@ import {
   type CalBody,
   type CalorimeterState,
 } from '@knj/physics';
-import { fmtNum, GameChart, LabSpeed, useMeasuredWidth } from '@knj/ui/game';
+import { fmtNum, GameChart, LabSpeed, useMeasuredWidth, LabCard, LabCards } from '@knj/ui/game';
 import { useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
 import { useModelTime } from '../use-model-time';
 import { Readout, Select } from './geometry/shared';
-import { KitFrame, type KitViewProps } from './kit-frame';
+import { KitFrame, KitStage, type KitViewProps } from './kit-frame';
 import { NumField } from './num-field';
 
 type T = ReturnType<typeof useTranslations<'labs.kit.calorimeter'>>;
@@ -32,6 +32,7 @@ export default function CalorimeterLab(props: KitViewProps<CalorimeterState>) {
   const k = useTranslations('labs.kit');
   return (
     <KitFrame
+      framed={false}
       lab={calorimeter}
       {...props}
       render={({ state, setState, solution, hidden, conceal }) => (
@@ -123,269 +124,280 @@ function Scene({
   const yMin = low < 0 ? low - 5 : 0;
 
   return (
-    <div className="flex flex-col gap-6">
-      <section className="flex flex-col gap-3">
-        <Drawing
-          state={state}
-          progress={progress}
-          solved={solved}
-          thermo={hideTemp ? undefined : thermo}
-          hidePhase={hidePhase}
-          values={values}
-          label={t('sceneLabel')}
-          t={t}
-          kindLabel={kindLabel}
-        />
-        <LabSpeed
-          speed={speed}
-          onSpeed={setSpeed}
-          running={time.running}
-          onToggle={() => (time.running ? time.stop() : time.run())}
-          labels={{ play: k('time.play'), pause: k('time.pause'), speed: k('time.speed') }}
-        />
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-          <Readout label={t('thermometer')} testId="cal-thermometer">
-            {hideTemp || thermo === undefined ? '?' : `${fmtNum(thermo, 1)} °C`}
-          </Readout>
-          <Readout label={t('stopwatch')} testId="cal-time">
-            {`${fmtNum(tau, 1)} ${u('s')}`}
-          </Readout>
-          <Readout label={t('scales')} testId="cal-scales">
-            {`${fmtNum(state.bodies.reduce((a, b) => a + b.m, 0) * 1000, 1)} ${u('g')}`}
-          </Readout>
-        </div>
-      </section>
-
-      <section className="flex flex-col gap-3" aria-labelledby="cal-bodies">
-        <div className="flex flex-wrap items-end justify-between gap-3">
-          <h2 id="cal-bodies" className="text-sm font-semibold">
-            {t('bodies')}
-          </h2>
-          <Select
-            label={t('massUnit')}
-            value={grams ? 'g' : 'kg'}
-            options={[
-              { value: 'kg', label: u('kg') },
-              { value: 'g', label: u('g') },
-            ]}
-            onChange={(v) => setGrams(v === 'g')}
-            testId="cal-mass-unit"
+    <KitStage
+      scene={
+        <section className="flex flex-col gap-3">
+          <Drawing
+            state={state}
+            progress={progress}
+            solved={solved}
+            thermo={hideTemp ? undefined : thermo}
+            hidePhase={hidePhase}
+            values={values}
+            label={t('sceneLabel')}
+            t={t}
+            kindLabel={kindLabel}
           />
-        </div>
-        <ul className="flex flex-col gap-3" data-testid="cal-body-list">
-          {state.bodies.map((b, i) => (
-            <li
-              key={b.id}
-              className="flex flex-wrap items-end gap-2 rounded-md border border-border p-2"
-              data-testid={`cal-body-${i + 1}`}
-            >
+          <LabSpeed
+            speed={speed}
+            onSpeed={setSpeed}
+            running={time.running}
+            onToggle={() => (time.running ? time.stop() : time.run())}
+            labels={{ play: k('time.play'), pause: k('time.pause'), speed: k('time.speed') }}
+          />
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+            <Readout label={t('thermometer')} testId="cal-thermometer">
+              {hideTemp || thermo === undefined ? '?' : `${fmtNum(thermo, 1)} °C`}
+            </Readout>
+            <Readout label={t('stopwatch')} testId="cal-time">
+              {`${fmtNum(tau, 1)} ${u('s')}`}
+            </Readout>
+            <Readout label={t('scales')} testId="cal-scales">
+              {`${fmtNum(state.bodies.reduce((a, b) => a + b.m, 0) * 1000, 1)} ${u('g')}`}
+            </Readout>
+          </div>
+        </section>
+      }
+      panel={
+        <div className="flex flex-col gap-6">
+          <section className="flex flex-col gap-3" aria-labelledby="cal-bodies">
+            <div className="flex flex-wrap items-end justify-between gap-3">
+              <h2 id="cal-bodies" className="text-sm font-semibold">
+                {t('bodies')}
+              </h2>
               <Select
-                label={`${i + 1}. ${t('kind')}`}
-                value={b.kind}
-                options={BODY_KINDS.map((kd) => ({ value: kd, label: kindLabel(kd) }))}
-                onChange={(kind) =>
-                  setBody(b.id, {
-                    kind,
-                    c: undefined,
-                    t:
-                      kind === 'ice'
-                        ? Math.min(b.t, 0)
-                        : kind === 'steam'
-                          ? Math.max(b.t, 100)
-                          : b.t,
-                  })
-                }
-                testId={`cal-kind-${i + 1}`}
+                label={t('massUnit')}
+                value={grams ? 'g' : 'kg'}
+                options={[
+                  { value: 'kg', label: u('kg') },
+                  { value: 'g', label: u('g') },
+                ]}
+                onChange={(v) => setGrams(v === 'g')}
+                testId="cal-mass-unit"
               />
-              <NumField
-                label={t('m')}
-                unit={grams ? u('g') : u('kg')}
-                value={grams ? Math.round(b.m * 1e6) / 1e3 : b.m}
-                min={grams ? BODY_MASS_MIN * 1000 : BODY_MASS_MIN}
-                max={grams ? BODY_MASS_MAX * 1000 : BODY_MASS_MAX}
-                allowEmpty={false}
-                onChange={(v) => v !== undefined && setBody(b.id, { m: grams ? v / 1000 : v })}
-                testId={`cal-m-${i + 1}`}
-              />
-              <NumField
-                label={t('t0')}
-                unit="°C"
-                value={b.t}
-                min={-100}
-                max={2000}
-                allowEmpty={false}
-                onChange={(v) => v !== undefined && setBody(b.id, { t: v })}
-                testId={`cal-t-${i + 1}`}
-              />
-              {b.kind === 'other' ? (
-                <NumField
-                  label={t('c')}
-                  unit={u('JkgC')}
-                  value={hidden === 'c' ? undefined : b.c}
-                  min={1}
-                  max={1e5}
-                  onChange={(c) => setBody(b.id, { c })}
-                  testId={`cal-c-${i + 1}`}
-                />
-              ) : null}
+            </div>
+            <ul className="flex flex-col gap-3" data-testid="cal-body-list">
+              {state.bodies.map((b, i) => (
+                <li
+                  key={b.id}
+                  className="flex flex-wrap items-end gap-2 rounded-md border border-border p-2"
+                  data-testid={`cal-body-${i + 1}`}
+                >
+                  <Select
+                    label={`${i + 1}. ${t('kind')}`}
+                    value={b.kind}
+                    options={BODY_KINDS.map((kd) => ({ value: kd, label: kindLabel(kd) }))}
+                    onChange={(kind) =>
+                      setBody(b.id, {
+                        kind,
+                        c: undefined,
+                        t:
+                          kind === 'ice'
+                            ? Math.min(b.t, 0)
+                            : kind === 'steam'
+                              ? Math.max(b.t, 100)
+                              : b.t,
+                      })
+                    }
+                    testId={`cal-kind-${i + 1}`}
+                  />
+                  <NumField
+                    label={t('m')}
+                    unit={grams ? u('g') : u('kg')}
+                    value={grams ? Math.round(b.m * 1e6) / 1e3 : b.m}
+                    min={grams ? BODY_MASS_MIN * 1000 : BODY_MASS_MIN}
+                    max={grams ? BODY_MASS_MAX * 1000 : BODY_MASS_MAX}
+                    allowEmpty={false}
+                    onChange={(v) => v !== undefined && setBody(b.id, { m: grams ? v / 1000 : v })}
+                    testId={`cal-m-${i + 1}`}
+                  />
+                  <NumField
+                    label={t('t0')}
+                    unit="°C"
+                    value={b.t}
+                    min={-100}
+                    max={2000}
+                    allowEmpty={false}
+                    onChange={(v) => v !== undefined && setBody(b.id, { t: v })}
+                    testId={`cal-t-${i + 1}`}
+                  />
+                  {b.kind === 'other' ? (
+                    <NumField
+                      label={t('c')}
+                      unit={u('JkgC')}
+                      value={hidden === 'c' ? undefined : b.c}
+                      min={1}
+                      max={1e5}
+                      onChange={(c) => setBody(b.id, { c })}
+                      testId={`cal-c-${i + 1}`}
+                    />
+                  ) : null}
+                  <button
+                    type="button"
+                    className="min-h-11 rounded-md border border-border px-3 text-sm hover:bg-surface"
+                    onClick={() => set({ bodies: state.bodies.filter((x) => x.id !== b.id) })}
+                    disabled={state.bodies.length <= 1}
+                    data-testid={`cal-remove-${i + 1}`}
+                  >
+                    {t('remove')}
+                  </button>
+                </li>
+              ))}
+            </ul>
+            <div>
               <button
                 type="button"
-                className="min-h-11 rounded-md border border-border px-3 text-sm hover:bg-surface"
-                onClick={() => set({ bodies: state.bodies.filter((x) => x.id !== b.id) })}
-                disabled={state.bodies.length <= 1}
-                data-testid={`cal-remove-${i + 1}`}
+                className="min-h-11 rounded-md border border-border px-3 text-sm hover:bg-surface disabled:opacity-50"
+                onClick={addBody}
+                disabled={state.bodies.length >= CAL_LIMITS.bodies}
+                data-testid="cal-add"
               >
-                {t('remove')}
+                {t('add', { max: CAL_LIMITS.bodies })}
               </button>
-            </li>
-          ))}
-        </ul>
-        <div>
-          <button
-            type="button"
-            className="min-h-11 rounded-md border border-border px-3 text-sm hover:bg-surface disabled:opacity-50"
-            onClick={addBody}
-            disabled={state.bodies.length >= CAL_LIMITS.bodies}
-            data-testid="cal-add"
-          >
-            {t('add', { max: CAL_LIMITS.bodies })}
-          </button>
-        </div>
-        <p className="text-xs text-text-muted">{t('otherHint')}</p>
-      </section>
+            </div>
+            <p className="text-xs text-text-muted">{t('otherHint')}</p>
+          </section>
 
-      <section className="flex flex-col gap-3" aria-labelledby="cal-vessel">
-        <h2 id="cal-vessel" className="text-sm font-semibold">
-          {t('vessel')}
-        </h2>
-        <div className="flex flex-wrap items-end gap-2">
-          <Select
-            label={t('calMode')}
-            value={state.calUnknown ? 'unknown' : 'known'}
-            options={[
-              { value: 'known', label: t('calKnown') },
-              { value: 'unknown', label: t('calUnknownLabel') },
-            ]}
-            onChange={(v) => set({ calUnknown: v === 'unknown' })}
-            testId="cal-mode"
-          />
-          {state.calUnknown ? null : (
-            <NumField
-              label={t('calC')}
-              unit={u('JC')}
-              value={state.calC}
-              max={1e5}
-              allowEmpty={false}
-              onChange={(v) => v !== undefined && set({ calC: v })}
-              testId="cal-calC"
-            />
-          )}
-          <NumField
-            label={t('tMeasured')}
-            unit="°C"
-            value={state.tMeasured}
-            min={-100}
-            max={2000}
-            onChange={(tMeasured) => set({ tMeasured })}
-            testId="cal-tmeasured"
-          />
-        </div>
-        <p className="text-xs text-text-muted">{t('measuredHint')}</p>
-        <details className="rounded-md border border-border p-2">
-          <summary className="min-h-11 cursor-pointer text-sm">{t('constants')}</summary>
-          <div className="mt-2 flex flex-wrap gap-2">
-            {(
-              [
-                ['cw', 'JkgC'],
-                ['ci', 'JkgC'],
-                ['cs', 'JkgC'],
-                ['lambda', 'Jkg'],
-                ['L', 'Jkg'],
-              ] as const
-            ).map(([c, unit]) => (
-              <NumField
-                key={c}
-                label={t(`const.${c}`)}
-                unit={u(unit)}
-                value={state[c]}
-                min={1}
-                max={1e8}
-                allowEmpty={false}
-                onChange={(v) => v !== undefined && set({ [c]: v })}
-                testId={`cal-${c}`}
+          <section className="flex flex-col gap-3" aria-labelledby="cal-vessel">
+            <h2 id="cal-vessel" className="text-sm font-semibold">
+              {t('vessel')}
+            </h2>
+            <div className="flex flex-wrap items-end gap-2">
+              <Select
+                label={t('calMode')}
+                value={state.calUnknown ? 'unknown' : 'known'}
+                options={[
+                  { value: 'known', label: t('calKnown') },
+                  { value: 'unknown', label: t('calUnknownLabel') },
+                ]}
+                onChange={(v) => set({ calUnknown: v === 'unknown' })}
+                testId="cal-mode"
               />
-            ))}
-          </div>
-        </details>
-      </section>
-
-      <section className="flex flex-col gap-2">
-        <h2 className="text-sm font-semibold">{t('results')}</h2>
-        <div className="grid grid-cols-2 gap-2 sm:grid-cols-4" data-testid="cal-values">
-          <Readout label={t('value.tFinal')} testId="readout-tFinal">
-            {readout('tFinal', '°C', 2)}
-          </Readout>
-          {values.melted !== undefined || hidden === 'melted' ? (
-            <Readout label={t('value.melted')} testId="readout-melted">
-              {readout('melted', u('kg'))}
-            </Readout>
-          ) : null}
-          {values.melted !== undefined || hidden === 'iceLeft' ? (
-            <Readout label={t('value.iceLeft')} testId="readout-iceLeft">
-              {hidePhase ? '?' : readout('iceLeft', u('kg'))}
-            </Readout>
-          ) : null}
-          {values.condensed !== undefined || hidden === 'condensed' ? (
-            <Readout label={t('value.condensed')} testId="readout-condensed">
-              {readout('condensed', u('kg'))}
-            </Readout>
-          ) : null}
-          <Readout label={t('value.Q')} testId="readout-Q">
-            {hideHeat ? '?' : readout('Q', u('J'), 0)}
-          </Readout>
-          {values.c !== undefined || hidden === 'c' ? (
-            <Readout label={t('value.c')} testId="readout-c">
-              {readout('c', u('JkgC'), 0)}
-            </Readout>
-          ) : null}
-          {values.C !== undefined || hidden === 'C' ? (
-            <Readout label={t('value.C')} testId="readout-C">
-              {readout('C', u('JC'), 0)}
-            </Readout>
-          ) : null}
+              {state.calUnknown ? null : (
+                <NumField
+                  label={t('calC')}
+                  unit={u('JC')}
+                  value={state.calC}
+                  max={1e5}
+                  allowEmpty={false}
+                  onChange={(v) => v !== undefined && set({ calC: v })}
+                  testId="cal-calC"
+                />
+              )}
+              <NumField
+                label={t('tMeasured')}
+                unit="°C"
+                value={state.tMeasured}
+                min={-100}
+                max={2000}
+                onChange={(tMeasured) => set({ tMeasured })}
+                testId="cal-tmeasured"
+              />
+            </div>
+            <p className="text-xs text-text-muted">{t('measuredHint')}</p>
+            <details className="rounded-md border border-border p-2">
+              <summary className="min-h-11 cursor-pointer text-sm">{t('constants')}</summary>
+              <div className="mt-2 flex flex-wrap gap-2">
+                {(
+                  [
+                    ['cw', 'JkgC'],
+                    ['ci', 'JkgC'],
+                    ['cs', 'JkgC'],
+                    ['lambda', 'Jkg'],
+                    ['L', 'Jkg'],
+                  ] as const
+                ).map(([c, unit]) => (
+                  <NumField
+                    key={c}
+                    label={t(`const.${c}`)}
+                    unit={u(unit)}
+                    value={state[c]}
+                    min={1}
+                    max={1e8}
+                    allowEmpty={false}
+                    onChange={(v) => v !== undefined && set({ [c]: v })}
+                    testId={`cal-${c}`}
+                  />
+                ))}
+              </div>
+            </details>
+          </section>
         </div>
-      </section>
-
-      <section className="grid gap-6 lg:grid-cols-2">
-        {hideTemp || !solved ? null : (
-          <GameChart
-            title={t('chartT')}
-            xLabel={`τ, ${u('s')}`}
-            yLabel="t, °C"
-            series={curves[0] ?? []}
-            label={name(state.bodies[0]?.id ?? '')}
-            more={curves.slice(1).map((points, i) => ({
-              points,
-              tone: (['info', 'success', 'muted'] as const)[i % 3]!,
-              label: name(state.bodies[i + 1]!.id),
-            }))}
-            xMax={DURATION}
-            yMax={yMax}
-            yMin={yMin}
-            marker={thermo === undefined ? undefined : { x: tau, y: thermo }}
-            description={t('chartTText')}
-          />
-        )}
-        {hideHeat || !solved ? null : (
-          <HeatBars
-            heat={mixCalorimeter(state, values.c ?? values.C)?.heat ?? []}
-            name={name}
-            t={t}
-            u={u}
-          />
-        )}
-      </section>
-    </div>
+      }
+      cards={
+        <LabCards>
+          <LabCard>
+            <section className="flex flex-col gap-2">
+              <h2 className="text-sm font-semibold">{t('results')}</h2>
+              <div className="grid grid-cols-2 gap-2 sm:grid-cols-4" data-testid="cal-values">
+                <Readout label={t('value.tFinal')} testId="readout-tFinal">
+                  {readout('tFinal', '°C', 2)}
+                </Readout>
+                {values.melted !== undefined || hidden === 'melted' ? (
+                  <Readout label={t('value.melted')} testId="readout-melted">
+                    {readout('melted', u('kg'))}
+                  </Readout>
+                ) : null}
+                {values.melted !== undefined || hidden === 'iceLeft' ? (
+                  <Readout label={t('value.iceLeft')} testId="readout-iceLeft">
+                    {hidePhase ? '?' : readout('iceLeft', u('kg'))}
+                  </Readout>
+                ) : null}
+                {values.condensed !== undefined || hidden === 'condensed' ? (
+                  <Readout label={t('value.condensed')} testId="readout-condensed">
+                    {readout('condensed', u('kg'))}
+                  </Readout>
+                ) : null}
+                <Readout label={t('value.Q')} testId="readout-Q">
+                  {hideHeat ? '?' : readout('Q', u('J'), 0)}
+                </Readout>
+                {values.c !== undefined || hidden === 'c' ? (
+                  <Readout label={t('value.c')} testId="readout-c">
+                    {readout('c', u('JkgC'), 0)}
+                  </Readout>
+                ) : null}
+                {values.C !== undefined || hidden === 'C' ? (
+                  <Readout label={t('value.C')} testId="readout-C">
+                    {readout('C', u('JC'), 0)}
+                  </Readout>
+                ) : null}
+              </div>
+            </section>
+          </LabCard>
+          <LabCard>
+            <section className="grid gap-6 lg:grid-cols-2">
+              {hideTemp || !solved ? null : (
+                <GameChart
+                  title={t('chartT')}
+                  xLabel={`τ, ${u('s')}`}
+                  yLabel="t, °C"
+                  series={curves[0] ?? []}
+                  label={name(state.bodies[0]?.id ?? '')}
+                  more={curves.slice(1).map((points, i) => ({
+                    points,
+                    tone: (['info', 'success', 'muted'] as const)[i % 3]!,
+                    label: name(state.bodies[i + 1]!.id),
+                  }))}
+                  xMax={DURATION}
+                  yMax={yMax}
+                  yMin={yMin}
+                  marker={thermo === undefined ? undefined : { x: tau, y: thermo }}
+                  description={t('chartTText')}
+                />
+              )}
+              {hideHeat || !solved ? null : (
+                <HeatBars
+                  heat={mixCalorimeter(state, values.c ?? values.C)?.heat ?? []}
+                  name={name}
+                  t={t}
+                  u={u}
+                />
+              )}
+            </section>
+          </LabCard>
+        </LabCards>
+      }
+    ></KitStage>
   );
 }
 

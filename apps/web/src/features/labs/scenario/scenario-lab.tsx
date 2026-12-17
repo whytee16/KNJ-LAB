@@ -3,7 +3,16 @@
 import { isShown, scenarioFor, type ForceVec, type Scenario, type Values } from '@knj/physics';
 import type { Locale } from '@knj/i18n';
 import { CheckboxField } from '@knj/ui';
-import { ChoiceControl, GameChart, GameReadouts, ParamControl } from '@knj/ui/game';
+import {
+  ChoiceControl,
+  GameChart,
+  GameReadouts,
+  LabCards,
+  LabChartCard,
+  LabInsight,
+  LabObservations,
+  ParamControl,
+} from '@knj/ui/game';
 import { useTranslations } from 'next-intl';
 import dynamic from 'next/dynamic';
 import { useCallback, useMemo, useState, type ReactNode } from 'react';
@@ -160,18 +169,19 @@ export default function ScenarioLab({
     Object.entries(status.values).map(([k, v]) => [k, v === undefined ? '' : format(v)]),
   );
   const liveEntries = Object.entries(scenario.liveSpecs);
-  const below = (
-    <>
-      <p role="status" data-testid="scenario-status" className="text-sm font-medium">
-        {m(`status.${status.key}`, statusValues)}
-      </p>
-      {labels.motion ? (
-        <p className="text-sm font-semibold" data-testid="lift-state">
-          {`${labels.motion} · ${labels.floor}`}
-        </p>
-      ) : null}
+  const resultItems = Object.entries(scenario.results)
+    .filter(([, spec]) => isShown(spec, params))
+    .map(([k, spec]) => ({
+      id: k,
+      label: m(`results.${k}`),
+      symbol: spec.symbol,
+      value: format(results[k] ?? 0),
+      unit: unit(spec.unit),
+    }));
+  const cards = (
+    <LabCards>
       {liveEntries.length ? (
-        <GameReadouts
+        <LabObservations
           title={t('readouts')}
           items={liveEntries.map(([k, spec]) => ({
             id: `live-${k}`,
@@ -181,36 +191,45 @@ export default function ScenarioLab({
             unit: unit(spec.unit),
           }))}
         />
-      ) : null}
-      <GameReadouts
-        title={m('resultsTitle')}
-        items={Object.entries(scenario.results)
-          .filter(([, spec]) => isShown(spec, params))
-          .map(([k, spec]) => ({
-            id: k,
-            label: m(`results.${k}`),
-            symbol: spec.symbol,
-            value: format(results[k] ?? 0),
-            unit: unit(spec.unit),
+      ) : (
+        <LabObservations title={m('resultsTitle')} items={resultItems} />
+      )}
+      {charts.length ? (
+        <LabChartCard
+          label={t('stage.charts')}
+          tabs={charts.map((c) => ({
+            id: c.id,
+            label: m(`charts.${c.id}.title`),
+            content: (
+              <GameChart
+                title={m(`charts.${c.id}.title`)}
+                xLabel={`${c.x.symbol}${unit(c.x.unit) ? `, ${unit(c.x.unit)}` : ''}`}
+                yLabel={`${c.y.symbol}${unit(c.y.unit) ? `, ${unit(c.y.unit)}` : ''}`}
+                series={c.series}
+                xMax={c.xMax}
+                yMax={c.yMax}
+                marker={c.marker}
+                description={m(`charts.${c.id}.description`)}
+              />
+            ),
           }))}
-      />
-      <div className="grid gap-4 md:grid-cols-2">
-        {charts.map((c) => (
-          <GameChart
-            key={c.id}
-            title={m(`charts.${c.id}.title`)}
-            xLabel={`${c.x.symbol}${unit(c.x.unit) ? `, ${unit(c.x.unit)}` : ''}`}
-            yLabel={`${c.y.symbol}${unit(c.y.unit) ? `, ${unit(c.y.unit)}` : ''}`}
-            series={c.series}
-            xMax={c.xMax}
-            yMax={c.yMax}
-            marker={c.marker}
-            description={m(`charts.${c.id}.description`)}
-          />
-        ))}
-      </div>
-    </>
+        />
+      ) : null}
+      <LabInsight title={t('stage.insight')}>
+        <p role="status" data-testid="scenario-status" className="font-medium text-text">
+          {m(`status.${status.key}`, statusValues)}
+        </p>
+        {labels.motion ? (
+          <p className="font-semibold text-text" data-testid="lift-state">
+            {`${labels.motion} · ${labels.floor}`}
+          </p>
+        ) : null}
+      </LabInsight>
+    </LabCards>
   );
+  const below = liveEntries.length ? (
+    <GameReadouts title={m('resultsTitle')} items={resultItems} />
+  ) : null;
 
   return (
     <LabFrame3D
@@ -253,6 +272,7 @@ export default function ScenarioLab({
           label={m('scene')}
         />
       }
+      cards={cards}
       below={below}
     >
       {children}

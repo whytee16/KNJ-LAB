@@ -2,7 +2,7 @@
 
 import type { Locale } from '@knj/i18n';
 import { reflection, type ReflectionParams } from '@knj/physics';
-import { GameChart, GameReadouts } from '@knj/ui/game';
+import { GameChart, LabCards, LabChartCard, LabInsight, LabObservations } from '@knj/ui/game';
 import { useTranslations } from 'next-intl';
 import dynamic from 'next/dynamic';
 import { useState, type ReactNode } from 'react';
@@ -72,12 +72,9 @@ export default function ReflectionLab({
         />
       )}
       scene2d={<ReflectionSide2D params={params} label={m('scene2d')} labels={labels} />}
-      below={
-        <>
-          <p role="status" data-testid="optics-status" className="text-sm font-medium">
-            {m('status', { i: format(r.i), r: format(r.r) })}
-          </p>
-          <GameReadouts
+      cards={
+        <LabCards>
+          <LabObservations
             title={m('resultsTitle')}
             items={(['i', 'r', 'turn', 'dObj', 'dImg'] as const).map((k) => ({
               id: k,
@@ -87,6 +84,39 @@ export default function ReflectionLab({
               unit: unit(reflection.results[k].unit),
             }))}
           />
+          <LabChartCard
+            label={t('stage.charts')}
+            tabs={[
+              {
+                id: 'main',
+                label: m('chartTitle'),
+                content: (
+                  <GameChart
+                    title={m('chartTitle')}
+                    xLabel={`α, ${deg}`}
+                    yLabel={`β, ${deg}`}
+                    series={[
+                      { x: 0, y: 0 },
+                      { x: 90, y: 90 },
+                    ]}
+                    xMax={90}
+                    yMax={90}
+                    marker={{ x: r.i, y: r.r }}
+                    description={m('chartDescription')}
+                  />
+                ),
+              },
+            ]}
+          />
+          <LabInsight title={t('stage.insight')}>
+            <p role="status" data-testid="optics-status" className="text-sm font-medium">
+              {m('status', { i: format(r.i), r: format(r.r) })}
+            </p>
+          </LabInsight>
+        </LabCards>
+      }
+      below={
+        <>
           <CalcSteps
             title={m('stepsTitle')}
             testId="optics-steps"
@@ -95,19 +125,6 @@ export default function ReflectionLab({
               m('step.turn', { phi: format(params.phi), turn: format(r.turn), deg }),
               m('step.image', { a: format(r.dObj), b: format(r.dImg), cm }),
             ]}
-          />
-          <GameChart
-            title={m('chartTitle')}
-            xLabel={`α, ${deg}`}
-            yLabel={`β, ${deg}`}
-            series={[
-              { x: 0, y: 0 },
-              { x: 90, y: 90 },
-            ]}
-            xMax={90}
-            yMax={90}
-            marker={{ x: r.i, y: r.r }}
-            description={m('chartDescription')}
           />
         </>
       }

@@ -157,7 +157,9 @@ export function GameChart({
 
   return (
     <figure ref={ref} className="flex flex-col gap-1">
-      <figcaption className="text-sm font-medium text-text-muted">{title}</figcaption>
+      <figcaption data-chart-title="" className="text-sm font-medium text-text-muted">
+        {title}
+      </figcaption>
       <svg
         viewBox={`0 0 ${W} ${H}`}
         role="img"

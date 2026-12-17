@@ -2,7 +2,7 @@
 
 import type { Locale } from '@knj/i18n';
 import { CONVERGING, imageSeries, thinLens, type ThinLensParams } from '@knj/physics';
-import { GameChart, GameReadouts } from '@knj/ui/game';
+import { GameChart, LabCards, LabChartCard, LabInsight, LabObservations } from '@knj/ui/game';
 import { useTranslations } from 'next-intl';
 import dynamic from 'next/dynamic';
 import { useState, type ReactNode } from 'react';
@@ -102,15 +102,9 @@ export default function LensLab({
         />
       )}
       scene2d={<LensSide2D params={params} label={m('scene2d')} labels={labels} />}
-      below={
-        <>
-          <p role="status" data-testid="optics-status" className="text-sm font-medium">
-            {kind}
-          </p>
-          <p className="text-sm" data-testid="screen-state">
-            {screen}
-          </p>
-          <GameReadouts
+      cards={
+        <LabCards>
+          <LabObservations
             title={m('resultsTitle')}
             items={[
               {
@@ -143,24 +137,47 @@ export default function LensLab({
               },
             ]}
           />
-          <CalcSteps title={m('stepsTitle')} testId="optics-steps" steps={steps} />
-          <GameChart
-            title={m('chartTitle')}
-            xLabel={`d, ${cm}`}
-            yLabel={`f, ${cm}`}
-            series={far}
-            label={converging ? m('chartReal') : m('chartVirtual')}
-            more={
-              converging && near.length
-                ? [{ points: near, tone: 'muted', label: m('chartVirtual') }]
-                : undefined
-            }
-            xMax={60}
-            yMax={yMax}
-            yMin={-yMax}
-            marker={r.none || Math.abs(r.f) > yMax ? undefined : { x: params.d, y: r.f }}
-            description={m('chartDescription', { F: format(params.F) })}
+          <LabChartCard
+            label={t('stage.charts')}
+            tabs={[
+              {
+                id: 'main',
+                label: m('chartTitle'),
+                content: (
+                  <GameChart
+                    title={m('chartTitle')}
+                    xLabel={`d, ${cm}`}
+                    yLabel={`f, ${cm}`}
+                    series={far}
+                    label={converging ? m('chartReal') : m('chartVirtual')}
+                    more={
+                      converging && near.length
+                        ? [{ points: near, tone: 'muted', label: m('chartVirtual') }]
+                        : undefined
+                    }
+                    xMax={60}
+                    yMax={yMax}
+                    yMin={-yMax}
+                    marker={r.none || Math.abs(r.f) > yMax ? undefined : { x: params.d, y: r.f }}
+                    description={m('chartDescription', { F: format(params.F) })}
+                  />
+                ),
+              },
+            ]}
           />
+          <LabInsight title={t('stage.insight')}>
+            <p role="status" data-testid="optics-status" className="text-sm font-medium">
+              {kind}
+            </p>
+            <p className="text-sm" data-testid="screen-state">
+              {screen}
+            </p>
+          </LabInsight>
+        </LabCards>
+      }
+      below={
+        <>
+          <CalcSteps title={m('stepsTitle')} testId="optics-steps" steps={steps} />
         </>
       }
     >

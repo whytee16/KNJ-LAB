@@ -16,8 +16,9 @@ import {
   GameChart,
   GameControls,
   GameLayout,
-  GameReadouts,
-  GameWorkspace,
+  LabCards,
+  LabChartCard,
+  LabObservations,
   ParamControl,
 } from '@knj/ui/game';
 import { useViewMode, ViewToggle } from '@knj/ui/game3d';
@@ -223,25 +224,32 @@ export default function ProjectileLab({
   return (
     <GameLayout
       header={header}
+      label={t('workspace')}
       panelTitle={t('panelTitle')}
       showPanelLabel={t('showPanel')}
       hidePanelLabel={t('hidePanel')}
       panel={panel}
+      toolbar={
+        <>
+          <ViewToggle
+            view={view.view}
+            canUse3d={view.webgl}
+            onChange={view.choose}
+            label={t('view.label')}
+          />
+          <LabThemeToggle />
+          <LabFullscreenToggle />
+        </>
+      }
       workspace={
-        <GameWorkspace label={t('workspace')}>
-          <div className="flex items-center gap-2">
-            <ViewToggle
-              view={view.view}
-              canUse3d={view.webgl}
-              onChange={view.choose}
-              label={t('view.label')}
-            />
-            <LabThemeToggle />
-            <LabFullscreenToggle />
-          </div>
+        <div className="flex flex-col gap-3">
           {view.degraded ? <Alert tone="info">{t('view.degraded')}</Alert> : null}
           {scene}
-          <GameReadouts
+        </div>
+      }
+      cards={
+        <LabCards>
+          <LabObservations
             title={t('readouts')}
             items={[
               {
@@ -274,59 +282,81 @@ export default function ProjectileLab({
               },
             ]}
           />
-          <GameReadouts
-            title={m('resultsTitle')}
-            items={(withDrag
-              ? (['T', 'L', 'L0', 'H', 'vEnd'] as const)
-              : (['T', 'L', 'H', 'vEnd'] as const)
-            ).map((k) => ({
-              id: k,
-              label: m(`results.${k}`),
-              symbol: projectile.results[k].symbol,
-              value: format(result[k]),
-              unit: unit(projectile.results[k].unit),
-            }))}
+          <LabChartCard
+            label={t('stage.charts')}
+            tabs={[
+              {
+                id: 'trajectory',
+                label: m('trajectoryTitle'),
+                content: (
+                  <GameChart
+                    title={m('trajectoryTitle')}
+                    xLabel={`x, ${unit('m')}`}
+                    yLabel={`y, ${unit('m')}`}
+                    series={trajectory(params)}
+                    xMax={Math.max(result.L, withDrag ? result.L0 : 0, 1)}
+                    yMax={Math.max(result.H, withDrag ? projectile.compute(ideal).H : 0, 1)}
+                    marker={pos}
+                    label={withDrag ? m('withAir') : undefined}
+                    more={
+                      withDrag
+                        ? [{ points: trajectory(ideal), tone: 'muted', label: m('withoutAir') }]
+                        : undefined
+                    }
+                    description={m(
+                      withDrag ? 'trajectoryDragDescription' : 'trajectoryDescription',
+                      {
+                        L: format(result.L),
+                        H: format(result.H),
+                      },
+                    )}
+                  />
+                ),
+              },
+              {
+                id: 'speed',
+                label: m('speedTitle'),
+                content: (
+                  <GameChart
+                    title={m('speedTitle')}
+                    xLabel={`t, ${unit('s')}`}
+                    yLabel={`|v|, ${unit('m/s')}`}
+                    series={speedSeries(params)}
+                    xMax={Math.max(T, 0.5)}
+                    yMax={Math.max(result.vEnd, params.v0, 1)}
+                    marker={{ x: now, y: speed }}
+                    description={m('speedDescription', { v: format(result.vEnd) })}
+                  />
+                ),
+              },
+            ]}
           />
-          {withDrag ? (
-            <p className="text-sm font-medium" role="status" data-testid="drag-note">
-              {m('dragNote', {
-                d: format(result.L0 - result.L),
-                pct: format(Math.round((100 * (result.L0 - result.L)) / Math.max(result.L0, 1e-9))),
-              })}
-            </p>
-          ) : null}
-          <div className="grid gap-4 md:grid-cols-2">
-            <GameChart
-              title={m('trajectoryTitle')}
-              xLabel={`x, ${unit('m')}`}
-              yLabel={`y, ${unit('m')}`}
-              series={trajectory(params)}
-              xMax={Math.max(result.L, withDrag ? result.L0 : 0, 1)}
-              yMax={Math.max(result.H, withDrag ? projectile.compute(ideal).H : 0, 1)}
-              marker={pos}
-              label={withDrag ? m('withAir') : undefined}
-              more={
-                withDrag
-                  ? [{ points: trajectory(ideal), tone: 'muted', label: m('withoutAir') }]
-                  : undefined
-              }
-              description={m(withDrag ? 'trajectoryDragDescription' : 'trajectoryDescription', {
-                L: format(result.L),
-                H: format(result.H),
-              })}
+          <div className="flex min-w-0 flex-col gap-4">
+            <LabObservations
+              title={m('resultsTitle')}
+              items={(withDrag
+                ? (['T', 'L', 'L0', 'H', 'vEnd'] as const)
+                : (['T', 'L', 'H', 'vEnd'] as const)
+              ).map((k) => ({
+                id: k,
+                label: m(`results.${k}`),
+                symbol: projectile.results[k].symbol,
+                value: format(result[k]),
+                unit: unit(projectile.results[k].unit),
+              }))}
             />
-            <GameChart
-              title={m('speedTitle')}
-              xLabel={`t, ${unit('s')}`}
-              yLabel={`|v|, ${unit('m/s')}`}
-              series={speedSeries(params)}
-              xMax={Math.max(T, 0.5)}
-              yMax={Math.max(result.vEnd, params.v0, 1)}
-              marker={{ x: now, y: speed }}
-              description={m('speedDescription', { v: format(result.vEnd) })}
-            />
+            {withDrag ? (
+              <p className="text-sm font-medium" role="status" data-testid="drag-note">
+                {m('dragNote', {
+                  d: format(result.L0 - result.L),
+                  pct: format(
+                    Math.round((100 * (result.L0 - result.L)) / Math.max(result.L0, 1e-9)),
+                  ),
+                })}
+              </p>
+            ) : null}
           </div>
-        </GameWorkspace>
+        </LabCards>
       }
     >
       {children}

@@ -18,6 +18,7 @@ import { cn } from '../../cn.ts';
 import type { RenderQuality } from './quality.ts';
 import { Outline3D } from './parts.tsx';
 import { StudioFrameContext } from '../studio-frame.ts';
+import { LabStageContext } from '../stage.tsx';
 
 export interface SceneTokens {
   bg: string;
@@ -1135,6 +1136,8 @@ export function GameScene3D({
   const high = quality === 'high';
   // Inside a lab studio frame every scene takes the studio look, so it follows the lab theme.
   const framed = useContext(StudioFrameContext);
+  // On the lab stage the experiment is the centre of the page: a taller scene.
+  const staged = useContext(LabStageContext);
   const shown: SceneLook = framed ? 'studio' : look;
   const lab = shown === 'lab';
   const studio = shown === 'studio';
@@ -1156,7 +1159,11 @@ export function GameScene3D({
           lab && 'lab-theme',
           studio && 'lab-studio',
           'relative w-full overflow-hidden rounded-md bg-surface',
-          height ? undefined : 'h-[clamp(260px,50svh,460px)]',
+          height
+            ? undefined
+            : staged
+              ? 'h-[clamp(300px,60svh,600px)]'
+              : 'h-[clamp(260px,50svh,460px)]',
         )}
         style={height ? { height } : undefined}
         data-testid="scene-3d"

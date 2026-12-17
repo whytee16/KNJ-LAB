@@ -25,11 +25,13 @@ import {
   LabTable,
   niceStep,
   useMeasuredWidth,
+  LabCard,
+  LabCards,
 } from '@knj/ui/game';
 import { useTranslations } from 'next-intl';
 import { useEffect, useMemo, useState } from 'react';
 import { useModelTime } from '../use-model-time';
-import { KitFrame, type KitViewProps } from './kit-frame';
+import { KitFrame, KitStage, type KitViewProps } from './kit-frame';
 import { NumField } from './num-field';
 
 type Display = AverageSpeedState['display'];
@@ -304,6 +306,7 @@ export default function AverageSpeedLab(props: KitViewProps<AverageSpeedState>) 
   const k = useTranslations('labs.kit');
   return (
     <KitFrame
+      framed={false}
       lab={averageSpeed}
       {...props}
       render={({ state, setState, solution, hidden, conceal }) => (
@@ -406,354 +409,370 @@ function Scene({
   };
 
   return (
-    <div className="flex flex-col gap-6">
-      <section className="flex flex-col gap-3">
-        <Road
-          bodies={solved}
-          vehicles={state.bodies.map((b) => b.vehicle)}
-          tau={tau}
-          F={F}
-          unitL={u.l}
-          unitT={u.t}
-          label={t('roadLabel')}
-        />
-        <LabSpeed
-          speed={speed}
-          onSpeed={setSpeed}
-          running={time.running}
-          onToggle={() => (time.running ? time.stop() : time.run())}
-          labels={{ play: k('time.play'), pause: k('time.pause'), speed: k('time.speed') }}
-        />
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-          <div
-            className="rounded-md border border-border bg-surface-muted p-3 text-center"
-            data-testid="stopwatch"
-          >
-            <div className="text-xs text-text-muted">{t('stopwatch')}</div>
-            <div className="font-num text-2xl font-semibold tabular-nums">
-              {fmtNum(stopwatch.shown, 2)} {u.t}
-            </div>
-          </div>
-          <div
-            className="rounded-md border border-border bg-surface-muted p-3 text-center"
-            data-testid="tape"
-          >
-            <div className="text-xs text-text-muted">{t('tape')}</div>
-            <div className="font-num text-2xl font-semibold tabular-nums">
-              {fmtNum(tape.shown, 3)} {u.l}
-            </div>
-          </div>
-          <InstrumentDial
-            name={t('speedometer')}
-            symbol="v"
-            unit={u.v}
-            max={dialMax}
-            reading={speedo}
-            digits={1}
-            labels={{
-              overflow: k('instrument.overflow'),
-              burnt: k('instrument.burnt'),
-              reversed: k('instrument.reversed'),
-              range: k('instrument.range'),
-            }}
+    <KitStage
+      scene={
+        <section className="flex flex-col gap-3">
+          <Road
+            bodies={solved}
+            vehicles={state.bodies.map((b) => b.vehicle)}
+            tau={tau}
+            F={F}
+            unitL={u.l}
+            unitT={u.t}
+            label={t('roadLabel')}
           />
-        </div>
-      </section>
-
-      <section className="flex flex-col gap-3" aria-labelledby="as-params">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 id="as-params" className="text-sm font-semibold">
-            {t('segments')}
-          </h2>
-          <div
-            role="radiogroup"
-            aria-label={t('units')}
-            className="inline-flex rounded-md border border-border p-0.5"
-          >
-            {(['si', 'kmh'] as const).map((d) => (
-              <button
-                key={d}
-                type="button"
-                role="radio"
-                aria-checked={state.display === d}
-                onClick={() => setState({ ...state, display: d })}
-                className={`min-h-11 rounded px-3 text-sm ${state.display === d ? 'bg-accent text-accent-contrast' : 'text-text-muted'}`}
-              >
-                {t(`display.${d}`)}
-              </button>
-            ))}
-          </div>
-        </div>
-        <label className="flex items-center gap-2 text-sm">
-          {t('vehicle')}
-          <select
-            className="min-h-11 rounded-md border border-border bg-bg px-2"
-            value={body.vehicle}
-            onChange={(e) => setBody(0, { ...body, vehicle: e.target.value as Body['vehicle'] })}
-          >
-            {VEHICLES.map((v) => (
-              <option key={v} value={v}>
-                {t(`vehicles.${v}`)}
-              </option>
-            ))}
-          </select>
-        </label>
-        <p className="text-xs text-text-muted">{t('anyTwo')}</p>
-        <ol className="flex flex-col gap-2">
-          {body.segments.map((seg, i) => (
-            <SegmentRow
-              key={i}
-              seg={seg}
-              k={i}
-              F={F}
-              units={u}
-              t={t}
-              goal={body.goal !== undefined && i === body.segments.length - 1}
-              onChange={(s) =>
-                setBody(0, { ...body, segments: body.segments.map((x, j) => (j === i ? s : x)) })
-              }
-              onRemove={() =>
-                setBody(0, { ...body, segments: body.segments.filter((_, j) => j !== i) })
-              }
-              canRemove={body.segments.length > 1}
-            />
-          ))}
-        </ol>
-        <div className="flex flex-wrap gap-2">
-          <Button
-            type="button"
-            variant="secondary"
-            size="sm"
-            className="min-h-11"
-            onClick={() => addSegment({ dir: 1, s: 100 * F.L, v: 10 * F.V })}
-            disabled={body.segments.length >= 12}
-            data-testid="add-segment"
-          >
-            {t('addSegment')}
-          </Button>
-          <Button
-            type="button"
-            variant="secondary"
-            size="sm"
-            className="min-h-11"
-            onClick={() => addSegment({ dir: 1, v: 0, t: 60 })}
-            disabled={body.segments.length >= 12}
-          >
-            {t('addStop')}
-          </Button>
-          <Button
-            type="button"
-            variant="secondary"
-            size="sm"
-            className="min-h-11"
-            onClick={() => addSegment({ dir: -1, s: 50 * F.L, v: 10 * F.V })}
-            disabled={body.segments.length >= 12}
-          >
-            {t('addTurn')}
-          </Button>
-          <Button
-            type="button"
-            variant="secondary"
-            size="sm"
-            className="min-h-11"
-            disabled={state.bodies.length >= 6}
-            onClick={() =>
-              setState({
-                ...state,
-                bodies: [
-                  ...state.bodies,
-                  {
-                    vehicle: 'car',
-                    x0: 0,
-                    start: 0,
-                    segments: [{ dir: 1, v: 15 * F.V, t: 60 * F.T }],
-                  },
-                ],
-              })
-            }
-            data-testid="add-body"
-          >
-            {t('addBody')}
-          </Button>
-        </div>
-        {state.bodies.slice(1).map((b, j) => {
-          const i = j + 1;
-          const seg = b.segments[0]!;
-          return (
-            <fieldset
-              key={i}
-              className="flex flex-wrap items-end gap-2 rounded-md border border-border p-2"
+          <LabSpeed
+            speed={speed}
+            onSpeed={setSpeed}
+            running={time.running}
+            onToggle={() => (time.running ? time.stop() : time.run())}
+            labels={{ play: k('time.play'), pause: k('time.pause'), speed: k('time.speed') }}
+          />
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+            <div
+              className="rounded-md border border-border bg-surface-muted p-3 text-center"
+              data-testid="stopwatch"
             >
-              <legend className="px-1 text-sm font-semibold">{t('body', { n: i + 1 })}</legend>
-              <NumField
-                label={t('x0')}
-                unit={u.l}
-                value={b.x0 / F.L}
-                min={-LENGTH_MAX / F.L}
-                max={LENGTH_MAX / F.L}
-                allowEmpty={false}
-                onChange={(v) => setBody(i, { ...b, x0: (v ?? 0) * F.L })}
-              />
-              <NumField
-                label={t('start')}
-                unit={u.t}
-                value={b.start / F.T}
-                max={TIME_MAX / F.T}
-                allowEmpty={false}
-                onChange={(v) => setBody(i, { ...b, start: (v ?? 0) * F.T })}
-              />
-              <NumField
-                label={t('v')}
-                unit={u.v}
-                value={seg.v === undefined ? undefined : seg.v / F.V}
-                max={SPEED_MAX / F.V}
-                onChange={(v) =>
-                  setBody(i, {
-                    ...b,
-                    segments: [
-                      { ...seg, ...(v === undefined ? { v: undefined } : { v: v * F.V }) },
-                    ],
-                  })
+              <div className="text-xs text-text-muted">{t('stopwatch')}</div>
+              <div className="font-num text-2xl font-semibold tabular-nums">
+                {fmtNum(stopwatch.shown, 2)} {u.t}
+              </div>
+            </div>
+            <div
+              className="rounded-md border border-border bg-surface-muted p-3 text-center"
+              data-testid="tape"
+            >
+              <div className="text-xs text-text-muted">{t('tape')}</div>
+              <div className="font-num text-2xl font-semibold tabular-nums">
+                {fmtNum(tape.shown, 3)} {u.l}
+              </div>
+            </div>
+            <InstrumentDial
+              name={t('speedometer')}
+              symbol="v"
+              unit={u.v}
+              max={dialMax}
+              reading={speedo}
+              digits={1}
+              labels={{
+                overflow: k('instrument.overflow'),
+                burnt: k('instrument.burnt'),
+                reversed: k('instrument.reversed'),
+                range: k('instrument.range'),
+              }}
+            />
+          </div>
+        </section>
+      }
+      panel={
+        <div className="flex flex-col gap-6">
+          <section className="flex flex-col gap-3" aria-labelledby="as-params">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h2 id="as-params" className="text-sm font-semibold">
+                {t('segments')}
+              </h2>
+              <div
+                role="radiogroup"
+                aria-label={t('units')}
+                className="inline-flex rounded-md border border-border p-0.5"
+              >
+                {(['si', 'kmh'] as const).map((d) => (
+                  <button
+                    key={d}
+                    type="button"
+                    role="radio"
+                    aria-checked={state.display === d}
+                    onClick={() => setState({ ...state, display: d })}
+                    className={`min-h-11 rounded px-3 text-sm ${state.display === d ? 'bg-accent text-accent-contrast' : 'text-text-muted'}`}
+                  >
+                    {t(`display.${d}`)}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <label className="flex items-center gap-2 text-sm">
+              {t('vehicle')}
+              <select
+                className="min-h-11 rounded-md border border-border bg-bg px-2"
+                value={body.vehicle}
+                onChange={(e) =>
+                  setBody(0, { ...body, vehicle: e.target.value as Body['vehicle'] })
                 }
-              />
-              <NumField
-                label={t('t')}
-                unit={u.t}
-                value={seg.t === undefined ? undefined : seg.t / F.T}
-                max={TIME_MAX / F.T}
-                onChange={(v) =>
-                  setBody(i, {
-                    ...b,
-                    segments: [
-                      { dir: seg.dir, v: seg.v, ...(v === undefined ? {} : { t: v * F.T }) },
-                    ],
-                  })
-                }
-              />
+              >
+                {VEHICLES.map((v) => (
+                  <option key={v} value={v}>
+                    {t(`vehicles.${v}`)}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <p className="text-xs text-text-muted">{t('anyTwo')}</p>
+            <ol className="flex flex-col gap-2">
+              {body.segments.map((seg, i) => (
+                <SegmentRow
+                  key={i}
+                  seg={seg}
+                  k={i}
+                  F={F}
+                  units={u}
+                  t={t}
+                  goal={body.goal !== undefined && i === body.segments.length - 1}
+                  onChange={(s) =>
+                    setBody(0, {
+                      ...body,
+                      segments: body.segments.map((x, j) => (j === i ? s : x)),
+                    })
+                  }
+                  onRemove={() =>
+                    setBody(0, { ...body, segments: body.segments.filter((_, j) => j !== i) })
+                  }
+                  canRemove={body.segments.length > 1}
+                />
+              ))}
+            </ol>
+            <div className="flex flex-wrap gap-2">
               <Button
                 type="button"
                 variant="secondary"
                 size="sm"
                 className="min-h-11"
-                aria-pressed={seg.dir === -1}
-                onClick={() =>
-                  setBody(i, { ...b, segments: [{ ...seg, dir: seg.dir === 1 ? -1 : 1 }] })
-                }
+                onClick={() => addSegment({ dir: 1, s: 100 * F.L, v: 10 * F.V })}
+                disabled={body.segments.length >= 12}
+                data-testid="add-segment"
               >
-                {seg.dir === 1 ? t('forward') : t('back')}
+                {t('addSegment')}
               </Button>
               <Button
                 type="button"
-                variant="ghost"
+                variant="secondary"
                 size="sm"
                 className="min-h-11"
-                onClick={() =>
-                  setState({ ...state, bodies: state.bodies.filter((_, q) => q !== i) })
-                }
-                aria-label={t('removeBody', { n: i + 1 })}
+                onClick={() => addSegment({ dir: 1, v: 0, t: 60 })}
+                disabled={body.segments.length >= 12}
               >
-                {'✕'}
+                {t('addStop')}
               </Button>
-            </fieldset>
-          );
-        })}
-      </section>
-
-      <section aria-labelledby="as-results">
-        <h2 id="as-results" className="text-sm font-semibold">
-          {t('results')}
-        </h2>
-        <dl className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-3" aria-live="polite">
-          {(
-            [
-              ['path', t('path'), F.L, u.l],
-              ['displacement', t('displacement'), F.L, u.l],
-              ['time', t('time'), F.T, u.t],
-              ['vAvg', t('vAvg'), F.V, u.v],
-              ...(values.vGoal !== undefined || hidden === 'vGoal'
-                ? [['vGoal', t('vGoal'), F.V, u.v] as const]
-                : []),
-              ...(state.bodies.length > 1
-                ? ([
-                    ['meetTime', t('meetTime'), F.T, u.t],
-                    ['meetX', t('meetX'), F.L, u.l],
-                  ] as const)
-                : []),
-            ] as const
-          ).map(([key, label, conv, unit]) => (
-            <div
-              key={key}
-              className="rounded-md border border-border bg-surface-muted px-3 py-2"
-              data-testid={`readout-${key}`}
-            >
-              <dt className="text-xs text-text-muted">{label}</dt>
-              <dd className="font-num text-lg font-semibold tabular-nums">
-                {readout(key, conv, unit)}
-              </dd>
+              <Button
+                type="button"
+                variant="secondary"
+                size="sm"
+                className="min-h-11"
+                onClick={() => addSegment({ dir: -1, s: 50 * F.L, v: 10 * F.V })}
+                disabled={body.segments.length >= 12}
+              >
+                {t('addTurn')}
+              </Button>
+              <Button
+                type="button"
+                variant="secondary"
+                size="sm"
+                className="min-h-11"
+                disabled={state.bodies.length >= 6}
+                onClick={() =>
+                  setState({
+                    ...state,
+                    bodies: [
+                      ...state.bodies,
+                      {
+                        vehicle: 'car',
+                        x0: 0,
+                        start: 0,
+                        segments: [{ dir: 1, v: 15 * F.V, t: 60 * F.T }],
+                      },
+                    ],
+                  })
+                }
+                data-testid="add-body"
+              >
+                {t('addBody')}
+              </Button>
             </div>
-          ))}
-        </dl>
-      </section>
-
-      {b0 && !blocked ? (
-        <section className="grid gap-6 lg:grid-cols-3">
-          <GameChart
-            title={t('chartX')}
-            xLabel={`t, ${u.t}`}
-            yLabel={`x, ${u.l}`}
-            series={xLines[0] ?? []}
-            more={xLines.slice(1).map((pts, i) => ({
-              points: pts,
-              tone: i === 0 ? 'info' : 'success',
-              label: t('body', { n: i + 2 }),
-            }))}
-            label={state.bodies.length > 1 ? t('body', { n: 1 }) : undefined}
-            xMax={xMax}
-            yMax={Math.max(1e-9, ...allX)}
-            yMin={Math.min(0, ...allX)}
-            marker={{ x: tau / F.T, y: bodyPositionAt(b0, tau) / F.L }}
-            description={t('chartXText')}
-            probe={probe}
-          />
-          <GameChart
-            title={t('chartS')}
-            xLabel={`t, ${u.t}`}
-            yLabel={`s, ${u.l}`}
-            series={series(bodyPathAt, b0, F.L)}
-            xMax={xMax}
-            yMax={Math.max(1e-9, b0.path / F.L)}
-            marker={{ x: tau / F.T, y: bodyPathAt(b0, tau) / F.L }}
-            description={t('chartSText')}
-            probe={probe}
-          />
-          <GameChart
-            title={t('chartV')}
-            xLabel={`t, ${u.t}`}
-            yLabel={`v, ${u.v}`}
-            series={vSteps}
-            more={
-              vAvg !== undefined && !conceal('vAvg')
-                ? [
-                    {
-                      points: [
-                        { x: b0.start / F.T, y: vAvg / F.V },
-                        { x: b0.end / F.T, y: vAvg / F.V },
-                      ],
-                      tone: 'muted',
-                      label: t('vAvgLine'),
-                    },
-                  ]
-                : undefined
-            }
-            label={t('vLine')}
-            xMax={xMax}
-            yMax={Math.max(1e-9, vMax)}
-            description={t('chartVText')}
-            probe={probe}
-          />
-        </section>
-      ) : null}
-
+            {state.bodies.slice(1).map((b, j) => {
+              const i = j + 1;
+              const seg = b.segments[0]!;
+              return (
+                <fieldset
+                  key={i}
+                  className="flex flex-wrap items-end gap-2 rounded-md border border-border p-2"
+                >
+                  <legend className="px-1 text-sm font-semibold">{t('body', { n: i + 1 })}</legend>
+                  <NumField
+                    label={t('x0')}
+                    unit={u.l}
+                    value={b.x0 / F.L}
+                    min={-LENGTH_MAX / F.L}
+                    max={LENGTH_MAX / F.L}
+                    allowEmpty={false}
+                    onChange={(v) => setBody(i, { ...b, x0: (v ?? 0) * F.L })}
+                  />
+                  <NumField
+                    label={t('start')}
+                    unit={u.t}
+                    value={b.start / F.T}
+                    max={TIME_MAX / F.T}
+                    allowEmpty={false}
+                    onChange={(v) => setBody(i, { ...b, start: (v ?? 0) * F.T })}
+                  />
+                  <NumField
+                    label={t('v')}
+                    unit={u.v}
+                    value={seg.v === undefined ? undefined : seg.v / F.V}
+                    max={SPEED_MAX / F.V}
+                    onChange={(v) =>
+                      setBody(i, {
+                        ...b,
+                        segments: [
+                          { ...seg, ...(v === undefined ? { v: undefined } : { v: v * F.V }) },
+                        ],
+                      })
+                    }
+                  />
+                  <NumField
+                    label={t('t')}
+                    unit={u.t}
+                    value={seg.t === undefined ? undefined : seg.t / F.T}
+                    max={TIME_MAX / F.T}
+                    onChange={(v) =>
+                      setBody(i, {
+                        ...b,
+                        segments: [
+                          { dir: seg.dir, v: seg.v, ...(v === undefined ? {} : { t: v * F.T }) },
+                        ],
+                      })
+                    }
+                  />
+                  <Button
+                    type="button"
+                    variant="secondary"
+                    size="sm"
+                    className="min-h-11"
+                    aria-pressed={seg.dir === -1}
+                    onClick={() =>
+                      setBody(i, { ...b, segments: [{ ...seg, dir: seg.dir === 1 ? -1 : 1 }] })
+                    }
+                  >
+                    {seg.dir === 1 ? t('forward') : t('back')}
+                  </Button>
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="sm"
+                    className="min-h-11"
+                    onClick={() =>
+                      setState({ ...state, bodies: state.bodies.filter((_, q) => q !== i) })
+                    }
+                    aria-label={t('removeBody', { n: i + 1 })}
+                  >
+                    {'✕'}
+                  </Button>
+                </fieldset>
+              );
+            })}
+          </section>
+        </div>
+      }
+      cards={
+        <LabCards>
+          <LabCard>
+            <section aria-labelledby="as-results">
+              <h2 id="as-results" className="text-sm font-semibold">
+                {t('results')}
+              </h2>
+              <dl className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-3" aria-live="polite">
+                {(
+                  [
+                    ['path', t('path'), F.L, u.l],
+                    ['displacement', t('displacement'), F.L, u.l],
+                    ['time', t('time'), F.T, u.t],
+                    ['vAvg', t('vAvg'), F.V, u.v],
+                    ...(values.vGoal !== undefined || hidden === 'vGoal'
+                      ? [['vGoal', t('vGoal'), F.V, u.v] as const]
+                      : []),
+                    ...(state.bodies.length > 1
+                      ? ([
+                          ['meetTime', t('meetTime'), F.T, u.t],
+                          ['meetX', t('meetX'), F.L, u.l],
+                        ] as const)
+                      : []),
+                  ] as const
+                ).map(([key, label, conv, unit]) => (
+                  <div
+                    key={key}
+                    className="rounded-md border border-border bg-surface-muted px-3 py-2"
+                    data-testid={`readout-${key}`}
+                  >
+                    <dt className="text-xs text-text-muted">{label}</dt>
+                    <dd className="font-num text-lg font-semibold tabular-nums">
+                      {readout(key, conv, unit)}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </section>
+          </LabCard>
+          {b0 && !blocked ? (
+            <LabCard>
+              <section className="grid gap-6 lg:grid-cols-3">
+                <GameChart
+                  title={t('chartX')}
+                  xLabel={`t, ${u.t}`}
+                  yLabel={`x, ${u.l}`}
+                  series={xLines[0] ?? []}
+                  more={xLines.slice(1).map((pts, i) => ({
+                    points: pts,
+                    tone: i === 0 ? 'info' : 'success',
+                    label: t('body', { n: i + 2 }),
+                  }))}
+                  label={state.bodies.length > 1 ? t('body', { n: 1 }) : undefined}
+                  xMax={xMax}
+                  yMax={Math.max(1e-9, ...allX)}
+                  yMin={Math.min(0, ...allX)}
+                  marker={{ x: tau / F.T, y: bodyPositionAt(b0, tau) / F.L }}
+                  description={t('chartXText')}
+                  probe={probe}
+                />
+                <GameChart
+                  title={t('chartS')}
+                  xLabel={`t, ${u.t}`}
+                  yLabel={`s, ${u.l}`}
+                  series={series(bodyPathAt, b0, F.L)}
+                  xMax={xMax}
+                  yMax={Math.max(1e-9, b0.path / F.L)}
+                  marker={{ x: tau / F.T, y: bodyPathAt(b0, tau) / F.L }}
+                  description={t('chartSText')}
+                  probe={probe}
+                />
+                <GameChart
+                  title={t('chartV')}
+                  xLabel={`t, ${u.t}`}
+                  yLabel={`v, ${u.v}`}
+                  series={vSteps}
+                  more={
+                    vAvg !== undefined && !conceal('vAvg')
+                      ? [
+                          {
+                            points: [
+                              { x: b0.start / F.T, y: vAvg / F.V },
+                              { x: b0.end / F.T, y: vAvg / F.V },
+                            ],
+                            tone: 'muted',
+                            label: t('vAvgLine'),
+                          },
+                        ]
+                      : undefined
+                  }
+                  label={t('vLine')}
+                  xMax={xMax}
+                  yMax={Math.max(1e-9, vMax)}
+                  description={t('chartVText')}
+                  probe={probe}
+                />
+              </section>
+            </LabCard>
+          ) : null}
+        </LabCards>
+      }
+    >
       {b0 ? (
         <LabTable
           caption={t('table')}
@@ -769,6 +788,6 @@ function Scene({
           labels={{ download: k('table.download'), empty: k('table.empty') }}
         />
       ) : null}
-    </div>
+    </KitStage>
   );
 }

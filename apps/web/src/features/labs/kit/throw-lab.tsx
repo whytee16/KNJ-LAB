@@ -14,12 +14,20 @@ import {
   type ThrowState,
 } from '@knj/physics';
 import { Button } from '@knj/ui';
-import { fmtNum, GameChart, LabSpeed, niceStep, useMeasuredWidth } from '@knj/ui/game';
+import {
+  fmtNum,
+  GameChart,
+  LabSpeed,
+  niceStep,
+  useMeasuredWidth,
+  LabCard,
+  LabCards,
+} from '@knj/ui/game';
 import { useTranslations } from 'next-intl';
 import { useEffect, useMemo, useState } from 'react';
 import { useModelTime } from '../use-model-time';
 import { Readout, Select } from './geometry/shared';
-import { KitFrame, type KitViewProps } from './kit-frame';
+import { KitFrame, KitStage, type KitViewProps } from './kit-frame';
 import { NumField } from './num-field';
 
 type T = ReturnType<typeof useTranslations<'labs.kit.throw'>>;
@@ -41,6 +49,7 @@ export default function ThrowLab(props: KitViewProps<ThrowState>) {
   const k = useTranslations('labs.kit');
   return (
     <KitFrame
+      framed={false}
       lab={throwLab}
       {...props}
       render={({ state, setState, solution, hidden, conceal }) => (
@@ -485,290 +494,312 @@ function Scene({
   };
 
   return (
-    <div className="flex flex-col gap-6">
-      <section className="flex flex-col gap-3">
-        <Field
-          state={state}
-          flights={blocked ? [] : flights}
-          tau={tau}
-          hideTicks={hideX || hideY}
-          hideStrobe={hideTime}
-          showVector={!hideV && !hideAngle}
-          unitM={u('m')}
-          label={t('fieldLabel')}
-        />
-        <LabSpeed
-          speed={speed}
-          onSpeed={setSpeed}
-          running={time.running}
-          onToggle={() => (time.running ? time.stop() : time.run())}
-          labels={{ play: k('time.play'), pause: k('time.pause'), speed: k('time.speed') }}
-        />
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
-          <Readout label={t('stopwatch')} testId="throw-stopwatch">
-            {hideTime ? '?' : `${fmtNum(tau, 2)} ${u('s')}`}
-          </Readout>
-          <Readout label={t('tapeX')} testId="throw-tape-x">
-            {hideX || blocked ? '?' : `${fmtNum(f0.x(tau), 2)} ${u('m')}`}
-          </Readout>
-          <Readout label={t('tapeY')} testId="throw-tape-y">
-            {hideY || blocked ? '?' : `${fmtNum(f0.y(tau), 2)} ${u('m')}`}
-          </Readout>
-          <Readout label={t('vxy')} testId="throw-vxy">
-            {hideV || blocked
-              ? '?'
-              : `${fmtNum(f0.vxAt(tau), 2)} · ${fmtNum(f0.vyAt(tau), 2)} ${u('mps')}`}
-          </Readout>
-          <Readout label={t('protractor')} testId="throw-protractor">
-            {hideAngle || hideV || blocked
-              ? '?'
-              : f0.vxAt(tau) === 0 && f0.vyAt(tau) === 0
-                ? '—'
-                : `${fmtNum((Math.atan2(f0.vyAt(tau), f0.vxAt(tau)) * 180) / Math.PI, 1)} ${u('deg')}`}
-          </Readout>
-        </div>
-      </section>
-
-      <section className="flex flex-col gap-3" aria-labelledby="throw-setup">
-        <h2 id="throw-setup" className="text-sm font-semibold">
-          {t('setup')}
-        </h2>
-        <div className="flex flex-wrap items-end gap-2">
-          <Select
-            label={t('g')}
-            value={String(state.g)}
-            options={gOptions.map((g) => ({ value: String(g), label: gLabel(g) }))}
-            onChange={(v) => set({ g: Number(v) })}
-            testId="throw-g"
+    <KitStage
+      scene={
+        <section className="flex flex-col gap-3">
+          <Field
+            state={state}
+            flights={blocked ? [] : flights}
+            tau={tau}
+            hideTicks={hideX || hideY}
+            hideStrobe={hideTime}
+            showVector={!hideV && !hideAngle}
+            unitM={u('m')}
+            label={t('fieldLabel')}
           />
-          <NumField
-            label={t('strobe')}
-            unit={u('s')}
-            value={state.strobe}
-            min={0.05}
-            max={10}
-            allowEmpty={false}
-            onChange={(v) => v !== undefined && set({ strobe: v })}
-            testId="throw-strobe"
+          <LabSpeed
+            speed={speed}
+            onSpeed={setSpeed}
+            running={time.running}
+            onToggle={() => (time.running ? time.stop() : time.run())}
+            labels={{ play: k('time.play'), pause: k('time.pause'), speed: k('time.speed') }}
           />
-        </div>
-        {body(0)}
-        {state.bodies[1] ? body(1) : null}
-        <div className="flex flex-wrap items-end gap-2">
-          {state.bodies.length < THROW_LIMITS.body ? (
-            <Button
-              type="button"
-              variant="secondary"
-              size="sm"
-              className="min-h-11"
-              onClick={() => set({ bodies: [...state.bodies, { ...state.bodies[0]!, delay: 1 }] })}
-              data-testid="throw-add-body"
-            >
-              {t('addBody')}
-            </Button>
-          ) : null}
-          {state.target ? (
-            <>
-              <NumField
-                label={t('targetX')}
-                unit={u('m')}
-                value={state.target.x}
-                min={0.1}
-                max={THROW_X_MAX}
-                allowEmpty={false}
-                onChange={(v) => v !== undefined && set({ target: { ...state.target!, x: v } })}
-                testId="throw-target-x"
-              />
-              <NumField
-                label={t('targetY')}
-                unit={u('m')}
-                value={state.target.y}
-                min={0}
-                max={THROW_X_MAX}
-                allowEmpty={false}
-                onChange={(v) => v !== undefined && set({ target: { ...state.target!, y: v } })}
-                testId="throw-target-y"
-              />
-              <Button
-                type="button"
-                variant="ghost"
-                size="sm"
-                className="min-h-11"
-                aria-label={t('removeTarget')}
-                onClick={() => set({ target: undefined })}
-              >
-                {'✕'}
-              </Button>
-            </>
-          ) : (
-            <Button
-              type="button"
-              variant="secondary"
-              size="sm"
-              className="min-h-11"
-              onClick={() => set({ target: { x: 30, y: 0, r: 1 } })}
-              data-testid="throw-add-target"
-            >
-              {t('addTarget')}
-            </Button>
-          )}
-          {state.wall ? (
-            <>
-              <NumField
-                label={t('wallX')}
-                unit={u('m')}
-                value={state.wall.x}
-                min={0.1}
-                max={THROW_X_MAX}
-                allowEmpty={false}
-                onChange={(v) => v !== undefined && set({ wall: { ...state.wall!, x: v } })}
-                testId="throw-wall-x"
-              />
-              <NumField
-                label={t('wallH')}
-                unit={u('m')}
-                value={state.wall.height}
-                min={0}
-                max={THROW_X_MAX}
-                allowEmpty={false}
-                onChange={(v) => v !== undefined && set({ wall: { ...state.wall!, height: v } })}
-                testId="throw-wall-h"
-              />
-              <Button
-                type="button"
-                variant="ghost"
-                size="sm"
-                className="min-h-11"
-                aria-label={t('removeWall')}
-                onClick={() => set({ wall: undefined })}
-              >
-                {'✕'}
-              </Button>
-            </>
-          ) : (
-            <Button
-              type="button"
-              variant="secondary"
-              size="sm"
-              className="min-h-11"
-              onClick={() => set({ wall: { x: 10, height: 5 } })}
-              data-testid="throw-add-wall"
-            >
-              {t('addWall')}
-            </Button>
-          )}
-        </div>
-        <div className="flex flex-wrap items-end gap-2">
-          <NumField
-            label={t('probeT')}
-            unit={u('s')}
-            value={state.t}
-            min={0}
-            max={THROW_T_MAX}
-            onChange={(v) => set({ t: v })}
-            placeholder="—"
-            testId="throw-t"
-          />
-          <NumField
-            label={t('mark')}
-            unit={u('m')}
-            value={state.mark}
-            min={0}
-            max={THROW_X_MAX}
-            onChange={(v) => set({ mark: v })}
-            placeholder="—"
-            testId="throw-mark"
-          />
-          <NumField
-            label={t('n')}
-            unit=""
-            value={state.n}
-            min={1}
-            max={THROW_T_MAX}
-            onChange={(v) => set({ n: v === undefined ? undefined : Math.max(1, Math.round(v)) })}
-            placeholder="—"
-            testId="throw-n"
-          />
-        </div>
-        <p className="text-xs text-text-muted">{t('emptyHint')}</p>
-      </section>
-
-      <section className="flex flex-col gap-2">
-        <h2 className="text-sm font-semibold">{t('results')}</h2>
-        <div className="grid grid-cols-2 gap-2 sm:grid-cols-4" data-testid="throw-values">
-          <Readout label={t('value.tFlight')} testId="readout-tFlight">
-            {show('tFlight', u('s'))}
-          </Readout>
-          <Readout label={t('value.L')} testId="readout-L">
-            {show('L', u('m'))}
-          </Readout>
-          <Readout label={t('value.H')} testId="readout-H">
-            {show('H', u('m'))}
-          </Readout>
-          <Readout label={t('value.vEnd')} testId="readout-vEnd">
-            {show('vEnd', u('mps'))}
-          </Readout>
-          {values.tUp !== undefined || any(['tUp', 'rise']) ? (
-            <Readout label={t('value.rise')} testId="readout-rise">
-              {any(['tUp', 'rise']) ? '?' : `${show('tUp', u('s'))} · ${show('rise', u('m'))}`}
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
+            <Readout label={t('stopwatch')} testId="throw-stopwatch">
+              {hideTime ? '?' : `${fmtNum(tau, 2)} ${u('s')}`}
             </Readout>
-          ) : null}
-          {state.t !== undefined ? (
-            <Readout label={t('value.at', { t: fmtNum(state.t, 3) })} testId="readout-at">
-              {any(['xAt', 'yAt', 'vAt', 'vyAt'])
+            <Readout label={t('tapeX')} testId="throw-tape-x">
+              {hideX || blocked ? '?' : `${fmtNum(f0.x(tau), 2)} ${u('m')}`}
+            </Readout>
+            <Readout label={t('tapeY')} testId="throw-tape-y">
+              {hideY || blocked ? '?' : `${fmtNum(f0.y(tau), 2)} ${u('m')}`}
+            </Readout>
+            <Readout label={t('vxy')} testId="throw-vxy">
+              {hideV || blocked
                 ? '?'
-                : `${show('xAt', u('m'))} · ${show('yAt', u('m'))} · ${show('vAt', u('mps'))}`}
+                : `${fmtNum(f0.vxAt(tau), 2)} · ${fmtNum(f0.vyAt(tau), 2)} ${u('mps')}`}
             </Readout>
-          ) : null}
-          {state.mark !== undefined ? (
-            <Readout label={t('value.mark', { y: fmtNum(state.mark, 3) })} testId="readout-mark">
-              {any(['tMarkUp', 'tMarkDown', 'vMark'])
+            <Readout label={t('protractor')} testId="throw-protractor">
+              {hideAngle || hideV || blocked
                 ? '?'
-                : `${show('tMarkUp', u('s'))} · ${show('tMarkDown', u('s'))}`}
+                : f0.vxAt(tau) === 0 && f0.vyAt(tau) === 0
+                  ? '—'
+                  : `${fmtNum((Math.atan2(f0.vyAt(tau), f0.vxAt(tau)) * 180) / Math.PI, 1)} ${u('deg')}`}
             </Readout>
-          ) : null}
-          {state.n !== undefined ? (
-            <Readout label={t('value.sN', { n: state.n })} testId="readout-sN">
-              {show('sN', u('m'))}
-            </Readout>
-          ) : null}
-          {state.target ? (
-            <Readout label={t('value.aim')} testId="readout-aim">
-              {any(['aimLow', 'aimHigh'])
-                ? '?'
-                : `${show('aimLow', u('deg'), 2)} · ${show('aimHigh', u('deg'), 2)}`}
-            </Readout>
-          ) : null}
-          {state.bodies[1] ? (
-            <Readout label={t('value.meet')} testId="readout-meet">
-              {any(['meetTime', 'meetY', 'gap', 'dtLand'])
-                ? '?'
-                : `${show('meetTime', u('s'))} · ${show('meetY', u('m'))}`}
-            </Readout>
-          ) : null}
-        </div>
-      </section>
-
-      {hidden !== null || blocked ? null : (
-        <section className="grid gap-6 lg:grid-cols-2">
-          {chart(t('chartX'), `x, ${u('m')}`, xLines, t('chartXText'), f0.x(tau))}
-          {chart(t('chartY'), `y, ${u('m')}`, yLines, t('chartYText'), f0.y(tau))}
-          {chart(
-            t('chartVx'),
-            `v_x, ${u('mps')}`,
-            vxLines,
-            t('chartVxText'),
-            f0.vxAt(Math.min(tau, f0.tEnd - 1e-9)),
-          )}
-          {chart(
-            t('chartVy'),
-            `v_y, ${u('mps')}`,
-            vyLines,
-            t('chartVyText'),
-            f0.vyAt(Math.min(tau, f0.tEnd - 1e-9)),
-          )}
+          </div>
         </section>
-      )}
-    </div>
+      }
+      panel={
+        <div className="flex flex-col gap-6">
+          <section className="flex flex-col gap-3" aria-labelledby="throw-setup">
+            <h2 id="throw-setup" className="text-sm font-semibold">
+              {t('setup')}
+            </h2>
+            <div className="flex flex-wrap items-end gap-2">
+              <Select
+                label={t('g')}
+                value={String(state.g)}
+                options={gOptions.map((g) => ({ value: String(g), label: gLabel(g) }))}
+                onChange={(v) => set({ g: Number(v) })}
+                testId="throw-g"
+              />
+              <NumField
+                label={t('strobe')}
+                unit={u('s')}
+                value={state.strobe}
+                min={0.05}
+                max={10}
+                allowEmpty={false}
+                onChange={(v) => v !== undefined && set({ strobe: v })}
+                testId="throw-strobe"
+              />
+            </div>
+            {body(0)}
+            {state.bodies[1] ? body(1) : null}
+            <div className="flex flex-wrap items-end gap-2">
+              {state.bodies.length < THROW_LIMITS.body ? (
+                <Button
+                  type="button"
+                  variant="secondary"
+                  size="sm"
+                  className="min-h-11"
+                  onClick={() =>
+                    set({ bodies: [...state.bodies, { ...state.bodies[0]!, delay: 1 }] })
+                  }
+                  data-testid="throw-add-body"
+                >
+                  {t('addBody')}
+                </Button>
+              ) : null}
+              {state.target ? (
+                <>
+                  <NumField
+                    label={t('targetX')}
+                    unit={u('m')}
+                    value={state.target.x}
+                    min={0.1}
+                    max={THROW_X_MAX}
+                    allowEmpty={false}
+                    onChange={(v) => v !== undefined && set({ target: { ...state.target!, x: v } })}
+                    testId="throw-target-x"
+                  />
+                  <NumField
+                    label={t('targetY')}
+                    unit={u('m')}
+                    value={state.target.y}
+                    min={0}
+                    max={THROW_X_MAX}
+                    allowEmpty={false}
+                    onChange={(v) => v !== undefined && set({ target: { ...state.target!, y: v } })}
+                    testId="throw-target-y"
+                  />
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="sm"
+                    className="min-h-11"
+                    aria-label={t('removeTarget')}
+                    onClick={() => set({ target: undefined })}
+                  >
+                    {'✕'}
+                  </Button>
+                </>
+              ) : (
+                <Button
+                  type="button"
+                  variant="secondary"
+                  size="sm"
+                  className="min-h-11"
+                  onClick={() => set({ target: { x: 30, y: 0, r: 1 } })}
+                  data-testid="throw-add-target"
+                >
+                  {t('addTarget')}
+                </Button>
+              )}
+              {state.wall ? (
+                <>
+                  <NumField
+                    label={t('wallX')}
+                    unit={u('m')}
+                    value={state.wall.x}
+                    min={0.1}
+                    max={THROW_X_MAX}
+                    allowEmpty={false}
+                    onChange={(v) => v !== undefined && set({ wall: { ...state.wall!, x: v } })}
+                    testId="throw-wall-x"
+                  />
+                  <NumField
+                    label={t('wallH')}
+                    unit={u('m')}
+                    value={state.wall.height}
+                    min={0}
+                    max={THROW_X_MAX}
+                    allowEmpty={false}
+                    onChange={(v) =>
+                      v !== undefined && set({ wall: { ...state.wall!, height: v } })
+                    }
+                    testId="throw-wall-h"
+                  />
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="sm"
+                    className="min-h-11"
+                    aria-label={t('removeWall')}
+                    onClick={() => set({ wall: undefined })}
+                  >
+                    {'✕'}
+                  </Button>
+                </>
+              ) : (
+                <Button
+                  type="button"
+                  variant="secondary"
+                  size="sm"
+                  className="min-h-11"
+                  onClick={() => set({ wall: { x: 10, height: 5 } })}
+                  data-testid="throw-add-wall"
+                >
+                  {t('addWall')}
+                </Button>
+              )}
+            </div>
+            <div className="flex flex-wrap items-end gap-2">
+              <NumField
+                label={t('probeT')}
+                unit={u('s')}
+                value={state.t}
+                min={0}
+                max={THROW_T_MAX}
+                onChange={(v) => set({ t: v })}
+                placeholder="—"
+                testId="throw-t"
+              />
+              <NumField
+                label={t('mark')}
+                unit={u('m')}
+                value={state.mark}
+                min={0}
+                max={THROW_X_MAX}
+                onChange={(v) => set({ mark: v })}
+                placeholder="—"
+                testId="throw-mark"
+              />
+              <NumField
+                label={t('n')}
+                unit=""
+                value={state.n}
+                min={1}
+                max={THROW_T_MAX}
+                onChange={(v) =>
+                  set({ n: v === undefined ? undefined : Math.max(1, Math.round(v)) })
+                }
+                placeholder="—"
+                testId="throw-n"
+              />
+            </div>
+            <p className="text-xs text-text-muted">{t('emptyHint')}</p>
+          </section>
+        </div>
+      }
+      cards={
+        <LabCards>
+          <LabCard>
+            <section className="flex flex-col gap-2">
+              <h2 className="text-sm font-semibold">{t('results')}</h2>
+              <div className="grid grid-cols-2 gap-2 sm:grid-cols-4" data-testid="throw-values">
+                <Readout label={t('value.tFlight')} testId="readout-tFlight">
+                  {show('tFlight', u('s'))}
+                </Readout>
+                <Readout label={t('value.L')} testId="readout-L">
+                  {show('L', u('m'))}
+                </Readout>
+                <Readout label={t('value.H')} testId="readout-H">
+                  {show('H', u('m'))}
+                </Readout>
+                <Readout label={t('value.vEnd')} testId="readout-vEnd">
+                  {show('vEnd', u('mps'))}
+                </Readout>
+                {values.tUp !== undefined || any(['tUp', 'rise']) ? (
+                  <Readout label={t('value.rise')} testId="readout-rise">
+                    {any(['tUp', 'rise'])
+                      ? '?'
+                      : `${show('tUp', u('s'))} · ${show('rise', u('m'))}`}
+                  </Readout>
+                ) : null}
+                {state.t !== undefined ? (
+                  <Readout label={t('value.at', { t: fmtNum(state.t, 3) })} testId="readout-at">
+                    {any(['xAt', 'yAt', 'vAt', 'vyAt'])
+                      ? '?'
+                      : `${show('xAt', u('m'))} · ${show('yAt', u('m'))} · ${show('vAt', u('mps'))}`}
+                  </Readout>
+                ) : null}
+                {state.mark !== undefined ? (
+                  <Readout
+                    label={t('value.mark', { y: fmtNum(state.mark, 3) })}
+                    testId="readout-mark"
+                  >
+                    {any(['tMarkUp', 'tMarkDown', 'vMark'])
+                      ? '?'
+                      : `${show('tMarkUp', u('s'))} · ${show('tMarkDown', u('s'))}`}
+                  </Readout>
+                ) : null}
+                {state.n !== undefined ? (
+                  <Readout label={t('value.sN', { n: state.n })} testId="readout-sN">
+                    {show('sN', u('m'))}
+                  </Readout>
+                ) : null}
+                {state.target ? (
+                  <Readout label={t('value.aim')} testId="readout-aim">
+                    {any(['aimLow', 'aimHigh'])
+                      ? '?'
+                      : `${show('aimLow', u('deg'), 2)} · ${show('aimHigh', u('deg'), 2)}`}
+                  </Readout>
+                ) : null}
+                {state.bodies[1] ? (
+                  <Readout label={t('value.meet')} testId="readout-meet">
+                    {any(['meetTime', 'meetY', 'gap', 'dtLand'])
+                      ? '?'
+                      : `${show('meetTime', u('s'))} · ${show('meetY', u('m'))}`}
+                  </Readout>
+                ) : null}
+              </div>
+            </section>
+          </LabCard>
+          {hidden !== null || blocked ? null : (
+            <LabCard>
+              <section className="grid gap-6 lg:grid-cols-2">
+                {chart(t('chartX'), `x, ${u('m')}`, xLines, t('chartXText'), f0.x(tau))}
+                {chart(t('chartY'), `y, ${u('m')}`, yLines, t('chartYText'), f0.y(tau))}
+                {chart(
+                  t('chartVx'),
+                  `v_x, ${u('mps')}`,
+                  vxLines,
+                  t('chartVxText'),
+                  f0.vxAt(Math.min(tau, f0.tEnd - 1e-9)),
+                )}
+                {chart(
+                  t('chartVy'),
+                  `v_y, ${u('mps')}`,
+                  vyLines,
+                  t('chartVyText'),
+                  f0.vyAt(Math.min(tau, f0.tEnd - 1e-9)),
+                )}
+              </section>
+            </LabCard>
+          )}
+        </LabCards>
+      }
+    ></KitStage>
   );
 }

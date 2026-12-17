@@ -5,14 +5,14 @@ import type { PromptLab } from '@knj/task-engine';
 import {
   LabIssues,
   LabModeSwitch,
+  LabStage,
   LabTaskCard,
-  StudioFrameContext,
   type LabCheckView,
   type LabMode,
 } from '@knj/ui/game';
 import katex from 'katex';
 import { useTranslations } from 'next-intl';
-import { useMemo, useState, type ReactNode } from 'react';
+import { createContext, useContext, useMemo, useState, type ReactNode } from 'react';
 import { LabThemeToggle } from '../lab-theme';
 import { LabFullscreenToggle } from '../lab-fullscreen';
 import { useLabSession } from '../use-lab-session';
@@ -52,6 +52,25 @@ export interface KitScene<S> {
   issueText: (i: Issue) => string;
 }
 
+/**
+ * What a kit lab puts on the lab stage (stage.tsx): the experiment, its parameter panel and the
+ * card row. A lab may still return one block: it then fills the stage next to the title.
+ */
+export interface KitStageSlots {
+  scene: ReactNode;
+  panel?: ReactNode;
+  /** Panel title; «Параметры» by default. */
+  panelTitle?: string;
+  cards?: ReactNode;
+  /** More of the lab inside the frame, under the cards. */
+  more?: ReactNode;
+  /** Extra view tools next to theme and full screen (e.g. 3D/2D). */
+  toolbar?: ReactNode;
+}
+
+const isSlots = (x: unknown): x is KitStageSlots =>
+  typeof x === 'object' && x !== null && !Array.isArray(x) && 'scene' in x && !('$$typeof' in x);
+
 /** «Как считала модель»: TeX steps rendered with KaTeX (trusted: built by the model). */
 export function ExplainSteps({ steps }: { steps: string[] }) {
   return (
@@ -83,8 +102,8 @@ export function KitFrame<S extends object>({
   framed = true,
 }: KitViewProps<S> & {
   lab: KitLab<S>;
-  render: (scene: KitScene<S>) => ReactNode;
-  /** The lab block sits in a studio frame that follows the lab theme; off for own studios. */
+  render: (scene: KitScene<S>) => ReactNode | KitStageSlots;
+  /** The lab block sits on the lab stage that follows the lab theme; off for own studios. */
   framed?: boolean;
 }) {
   const t = useTranslations('labs.kit');
@@ -125,9 +144,9 @@ export function KitFrame<S extends object>({
     };
   }
 
-  return (
-    <div className="flex flex-col gap-6" data-testid="kit-lab" data-code={code}>
-      {header}
+  const lt = useTranslations('labs');
+  const notice = (
+    <>
       {task ? (
         <LabModeSwitch
           mode={mode}
@@ -192,25 +211,12 @@ export function KitFrame<S extends object>({
           note: t('issueKind.note'),
         }}
       />
-      {framed ? (
-        <section
-          // One lab theme for every lab (owner decision 13–14.12.2026): dark or light studio.
-          className="lab-studio flex flex-col gap-4 rounded-xl bg-bg p-3 text-text shadow-raised sm:p-4"
-          data-lab-frame=""
-        >
-          <div className="flex justify-end">
-            <LabThemeToggle />
-            <LabFullscreenToggle />
-          </div>
-          <StudioFrameContext.Provider value={true}>
-            {render({ state, setState, solution, mode, hidden, conceal, issueText })}
-          </StudioFrameContext.Provider>
-        </section>
-      ) : (
-        render({ state, setState, solution, mode, hidden, conceal, issueText })
-      )}
+    </>
+  );
+  const after = (
+    <>
       {mode === 'free' && solution.explain.length ? (
-        <details className="rounded-md border border-border p-3">
+        <details className="rounded-[20px] border border-border/80 bg-surface p-4">
           <summary className="min-h-11 cursor-pointer text-sm font-medium">
             {t('task.explain')}
           </summary>
@@ -224,10 +230,109 @@ export function KitFrame<S extends object>({
           {t(`save.${saveStatus}`)}
         </p>
       ) : null}
+    </>
+  );
+  const scene: KitScene<S> = { state, setState, solution, mode, hidden, conceal, issueText };
+
+  if (!framed) {
+    // Own studio (the free board): it builds its stage itself and gets the notices to show.
+    return (
+      <div className="flex flex-col gap-10" data-testid="kit-lab" data-code={code}>
+        <KitNoticeContext.Provider value={{ header, notice, after }}>
+          {render(scene) as ReactNode}
+        </KitNoticeContext.Provider>
+        {children}
+      </div>
+    );
+  }
+
+  const out = render(scene);
+  const slots: KitStageSlots = isSlots(out) ? out : { scene: out };
+  return (
+    <div className="flex flex-col gap-10" data-testid="kit-lab" data-code={code}>
+      <LabStage
+        label={lt('workspace')}
+        intro={header}
+        toolbar={
+          <>
+            {slots.toolbar}
+            <LabThemeToggle />
+            <LabFullscreenToggle />
+          </>
+        }
+        scene={slots.scene}
+        panel={
+          slots.panel
+            ? {
+                title: slots.panelTitle ?? lt('panelTitle'),
+                content: slots.panel,
+                showLabel: lt('showPanel'),
+                hideLabel: lt('hidePanel'),
+              }
+            : undefined
+        }
+        notice={notice}
+        cards={slots.cards}
+      >
+        {slots.more}
+        {after}
+      </LabStage>
       {children}
     </div>
   );
 }
+
+/**
+ * The lab stage of a kit lab that lays out its own parts (framed=false): the frame's title block,
+ * notices and explanation go around the lab's scene, panel and cards.
+ */
+export function KitStage({
+  scene,
+  panel,
+  panelTitle,
+  cards,
+  toolbar,
+  children,
+}: KitStageSlots & { children?: ReactNode }) {
+  const frame = useContext(KitNoticeContext);
+  const lt = useTranslations('labs');
+  return (
+    <LabStage
+      label={lt('workspace')}
+      intro={frame.header}
+      toolbar={
+        <>
+          {toolbar}
+          <LabThemeToggle />
+          <LabFullscreenToggle />
+        </>
+      }
+      scene={scene}
+      panel={
+        panel
+          ? {
+              title: panelTitle ?? lt('panelTitle'),
+              content: panel,
+              showLabel: lt('showPanel'),
+              hideLabel: lt('hidePanel'),
+            }
+          : undefined
+      }
+      notice={frame.notice}
+      cards={cards}
+    >
+      {children}
+      {frame.after}
+    </LabStage>
+  );
+}
+
+/** For an own studio (framed=false): the title block and the frame's notices to place. */
+export const KitNoticeContext = createContext<{
+  header: ReactNode;
+  notice: ReactNode;
+  after: ReactNode;
+}>({ header: null, notice: null, after: null });
 
 const fmtVars = (vars?: Issue['vars']) =>
   Object.fromEntries(

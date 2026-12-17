@@ -46,3 +46,14 @@ export {
   type InstrumentReadingView,
 } from './kit.tsx';
 export { StudioFrameContext } from './studio-frame.ts';
+export {
+  LabStage,
+  LabStageContext,
+  LabIntro,
+  LabCards,
+  LabCard,
+  LabObservations,
+  LabChartCard,
+  LabInsight,
+  type Observation,
+} from './stage.tsx';

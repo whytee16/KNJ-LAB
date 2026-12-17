@@ -8,7 +8,16 @@ import {
   type PendulumParams,
 } from '@knj/physics';
 import type { Locale } from '@knj/i18n';
-import { ChoiceControl, GameChart, GameReadouts, ParamControl } from '@knj/ui/game';
+import {
+  ChoiceControl,
+  GameChart,
+  GameReadouts,
+  LabCards,
+  LabChartCard,
+  LabInsight,
+  LabObservations,
+  ParamControl,
+} from '@knj/ui/game';
 import { useTranslations } from 'next-intl';
 import dynamic from 'next/dynamic';
 import { useCallback, useMemo, useState, type ReactNode } from 'react';
@@ -114,9 +123,9 @@ export default function PendulumLab({
     </>
   );
 
-  const below = (
-    <>
-      <GameReadouts
+  const cards = (
+    <LabCards>
+      <LabObservations
         title={t('readouts')}
         items={[
           {
@@ -156,59 +165,78 @@ export default function PendulumLab({
           },
         ]}
       />
-      <GameReadouts
-        title={m('resultsTitle')}
-        items={RESULT_KEYS.map((k) => ({
-          id: k,
-          label: m(`results.${k}`),
-          symbol: pendulum.results[k].symbol,
-          value: format(result[k]),
-          unit: unit(pendulum.results[k].unit),
-        }))}
+      <LabChartCard
+        label={t('stage.charts')}
+        tabs={[
+          {
+            id: 'angle',
+            label: m('angleTitle'),
+            content: (
+              <GameChart
+                title={m('angleTitle')}
+                xLabel={`t, ${unit('s')}`}
+                yLabel={`θ, ${unit('deg')}`}
+                series={thin.map((s) => ({ x: s.t, y: (s.theta * 180) / Math.PI }))}
+                xMax={3 * result.T}
+                yMax={params.theta0}
+                yMin={-params.theta0}
+                marker={time.tau <= 3 * result.T ? { x: time.tau, y: deg } : undefined}
+                description={m('angleDescription', { T: format(result.T) })}
+              />
+            ),
+          },
+          {
+            id: 'energy',
+            label: m('energyTitle'),
+            content: (
+              <GameChart
+                title={m('energyTitle')}
+                xLabel={`t, ${unit('s')}`}
+                yLabel={`E, ${unit('J')}`}
+                label={m('energyTotal')}
+                series={thin.map((s) => ({ x: s.t, y: result.E }))}
+                more={[
+                  {
+                    points: thin.map((s) => ({ x: s.t, y: pendulumEnergy(params, s).Ek })),
+                    tone: 'success',
+                    label: m('energyKinetic'),
+                  },
+                  {
+                    points: thin.map((s) => ({ x: s.t, y: pendulumEnergy(params, s).Ep })),
+                    tone: 'info',
+                    label: m('energyPotential'),
+                  },
+                ]}
+                xMax={3 * result.T}
+                yMax={Math.max(result.E, 1e-6) * 1.05}
+                description={m('energyDescription', { E: format(result.E) })}
+              />
+            ),
+          },
+        ]}
       />
-      <p className="text-sm text-text-muted" data-testid="period-note">
-        {m('periodNote', {
-          T0: format(result.T0),
-          T: format(result.T),
-          d: format(result.deviation),
-        })}
-      </p>
-      <div className="grid gap-4 md:grid-cols-2">
-        <GameChart
-          title={m('angleTitle')}
-          xLabel={`t, ${unit('s')}`}
-          yLabel={`θ, ${unit('deg')}`}
-          series={thin.map((s) => ({ x: s.t, y: (s.theta * 180) / Math.PI }))}
-          xMax={3 * result.T}
-          yMax={params.theta0}
-          yMin={-params.theta0}
-          marker={time.tau <= 3 * result.T ? { x: time.tau, y: deg } : undefined}
-          description={m('angleDescription', { T: format(result.T) })}
-        />
-        <GameChart
-          title={m('energyTitle')}
-          xLabel={`t, ${unit('s')}`}
-          yLabel={`E, ${unit('J')}`}
-          label={m('energyTotal')}
-          series={thin.map((s) => ({ x: s.t, y: result.E }))}
-          more={[
-            {
-              points: thin.map((s) => ({ x: s.t, y: pendulumEnergy(params, s).Ek })),
-              tone: 'success',
-              label: m('energyKinetic'),
-            },
-            {
-              points: thin.map((s) => ({ x: s.t, y: pendulumEnergy(params, s).Ep })),
-              tone: 'info',
-              label: m('energyPotential'),
-            },
-          ]}
-          xMax={3 * result.T}
-          yMax={Math.max(result.E, 1e-6) * 1.05}
-          description={m('energyDescription', { E: format(result.E) })}
-        />
-      </div>
-    </>
+      <LabInsight title={t('stage.insight')}>
+        <p className="text-sm text-text-muted" data-testid="period-note">
+          {m('periodNote', {
+            T0: format(result.T0),
+            T: format(result.T),
+            d: format(result.deviation),
+          })}
+        </p>
+      </LabInsight>
+    </LabCards>
+  );
+  const below = (
+    <GameReadouts
+      title={m('resultsTitle')}
+      items={RESULT_KEYS.map((k) => ({
+        id: k,
+        label: m(`results.${k}`),
+        symbol: pendulum.results[k].symbol,
+        value: format(result[k]),
+        unit: unit(pendulum.results[k].unit),
+      }))}
+    />
   );
 
   return (
@@ -239,6 +267,7 @@ export default function PendulumLab({
           angleLabel={`θ = ${format(deg)}°`}
         />
       }
+      cards={cards}
       below={below}
     >
       {children}

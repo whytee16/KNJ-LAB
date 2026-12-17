@@ -14,12 +14,20 @@ import {
   type SwingRun,
   type SwingState,
 } from '@knj/physics';
-import { fmtNum, GameChart, InstrumentDial, LabSpeed, useMeasuredWidth } from '@knj/ui/game';
+import {
+  fmtNum,
+  GameChart,
+  InstrumentDial,
+  LabSpeed,
+  useMeasuredWidth,
+  LabCard,
+  LabCards,
+} from '@knj/ui/game';
 import { useTranslations } from 'next-intl';
 import { useEffect, useMemo, useState } from 'react';
 import { useModelTime } from '../use-model-time';
 import { Readout, Select } from './geometry/shared';
-import { KitFrame, type KitViewProps } from './kit-frame';
+import { KitFrame, KitStage, type KitViewProps } from './kit-frame';
 import { NumField } from './num-field';
 
 type T = ReturnType<typeof useTranslations<'labs.kit.pendulum'>>;
@@ -41,6 +49,7 @@ export default function PendulumLab(props: KitViewProps<SwingState>) {
   const k = useTranslations('labs.kit');
   return (
     <KitFrame
+      framed={false}
       lab={swing}
       {...props}
       render={({ state, setState, solution, hidden, conceal, mode }) => (
@@ -122,238 +131,256 @@ function Scene({
   const eMax = Math.max(1e-6, ...energy.map((e) => Math.max(e.ek, e.ep)));
 
   return (
-    <div className="flex flex-col gap-6">
-      <section className="flex flex-col gap-3">
-        <Drawing
-          state={state}
-          run={run}
-          tau={tau}
-          label={t('sceneLabel')}
-          t={t}
-          hideLength={hideLength}
-        />
-        <LabSpeed
-          speed={speed}
-          onSpeed={setSpeed}
-          running={time.running}
-          onToggle={() => (time.running ? time.stop() : time.run())}
-          labels={{ play: k('time.play'), pause: k('time.pause'), speed: k('time.speed') }}
-        />
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-          <Readout label={t('stopwatch')} testId="pendulum-time">
-            {hideTime ? '?' : `${fmtNum(tau, 2)} ${u('s')}`}
-          </Readout>
-          <Readout label={t('counter')} testId="pendulum-count">
-            {hideTime ? '?' : oscillationsBy(run, tau)}
-          </Readout>
-          <Readout label={t('ruler')} testId="pendulum-ruler">
-            {hideLength ? '?' : `${fmtNum(state.l, 3)} ${u('m')}`}
-          </Readout>
-          <Readout label={t('protractor')} testId="pendulum-angle">
-            {`${fmtNum(now.theta * DEG, 1)}°`}
-          </Readout>
-        </div>
-        <InstrumentDial
-          name={t('sensor')}
-          symbol="T"
-          unit={u('N')}
-          max={SENSOR.ranges[rng]!.max}
-          reading={dial}
-          ranges={SENSOR.ranges.map((r) => r.max)}
-          range={rng}
-          onRange={setRange}
-          digits={2}
-          labels={{
-            overflow: k('instrument.overflow'),
-            burnt: k('instrument.burnt'),
-            reversed: k('instrument.reversed'),
-            range: k('instrument.range'),
-          }}
-        />
-      </section>
-
-      <section className="flex flex-col gap-3" aria-labelledby="pd-params">
-        <h2 id="pd-params" className="text-sm font-semibold">
-          {t('params')}
-        </h2>
-        <div className="flex flex-wrap items-end gap-3">
-          <Select
-            label={t('planet')}
-            value={planet}
-            options={[
-              ...PLANETS.map((p) => ({
-                value: p.key,
-                label: `${t(`planets.${p.key}`)} · ${fmtNum(p.g, 2)}`,
-              })),
-              ...(planet === 'custom'
-                ? [{ value: 'custom', label: `g = ${fmtNum(state.g, 2)}` }]
-                : []),
-            ]}
-            onChange={(v) => {
-              const p = PLANETS.find((x) => x.key === v);
-              if (p) set({ g: p.g });
+    <KitStage
+      scene={
+        <section className="flex flex-col gap-3">
+          <Drawing
+            state={state}
+            run={run}
+            tau={tau}
+            label={t('sceneLabel')}
+            t={t}
+            hideLength={hideLength}
+          />
+          <LabSpeed
+            speed={speed}
+            onSpeed={setSpeed}
+            running={time.running}
+            onToggle={() => (time.running ? time.stop() : time.run())}
+            labels={{ play: k('time.play'), pause: k('time.pause'), speed: k('time.speed') }}
+          />
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+            <Readout label={t('stopwatch')} testId="pendulum-time">
+              {hideTime ? '?' : `${fmtNum(tau, 2)} ${u('s')}`}
+            </Readout>
+            <Readout label={t('counter')} testId="pendulum-count">
+              {hideTime ? '?' : oscillationsBy(run, tau)}
+            </Readout>
+            <Readout label={t('ruler')} testId="pendulum-ruler">
+              {hideLength ? '?' : `${fmtNum(state.l, 3)} ${u('m')}`}
+            </Readout>
+            <Readout label={t('protractor')} testId="pendulum-angle">
+              {`${fmtNum(now.theta * DEG, 1)}°`}
+            </Readout>
+          </div>
+          <InstrumentDial
+            name={t('sensor')}
+            symbol="T"
+            unit={u('N')}
+            max={SENSOR.ranges[rng]!.max}
+            reading={dial}
+            ranges={SENSOR.ranges.map((r) => r.max)}
+            range={rng}
+            onRange={setRange}
+            digits={2}
+            labels={{
+              overflow: k('instrument.overflow'),
+              burnt: k('instrument.burnt'),
+              reversed: k('instrument.reversed'),
+              range: k('instrument.range'),
             }}
-            testId="pendulum-planet"
           />
-          <Select
-            label={t('frame')}
-            value={state.frame}
-            options={PENDULUM_FRAMES.map((f) => ({ value: f, label: t(`frames.${f}`) }))}
-            onChange={(frame) => set({ frame })}
-            testId="pendulum-frame"
-          />
-          {free ? (
-            <Select
-              label={t('strength')}
-              value={state.strength === undefined ? 'inf' : String(state.strength)}
-              options={[
-                { value: 'inf', label: t('unbreakable') },
-                ...THREAD_STRENGTHS.map((s) => ({ value: String(s), label: `${s} ${u('N')}` })),
-              ]}
-              onChange={(v) => set({ strength: v === 'inf' ? undefined : Number(v) })}
-              testId="pendulum-strength"
-            />
-          ) : null}
+        </section>
+      }
+      panel={
+        <div className="flex flex-col gap-6">
+          <section className="flex flex-col gap-3" aria-labelledby="pd-params">
+            <h2 id="pd-params" className="text-sm font-semibold">
+              {t('params')}
+            </h2>
+            <div className="flex flex-wrap items-end gap-3">
+              <Select
+                label={t('planet')}
+                value={planet}
+                options={[
+                  ...PLANETS.map((p) => ({
+                    value: p.key,
+                    label: `${t(`planets.${p.key}`)} · ${fmtNum(p.g, 2)}`,
+                  })),
+                  ...(planet === 'custom'
+                    ? [{ value: 'custom', label: `g = ${fmtNum(state.g, 2)}` }]
+                    : []),
+                ]}
+                onChange={(v) => {
+                  const p = PLANETS.find((x) => x.key === v);
+                  if (p) set({ g: p.g });
+                }}
+                testId="pendulum-planet"
+              />
+              <Select
+                label={t('frame')}
+                value={state.frame}
+                options={PENDULUM_FRAMES.map((f) => ({ value: f, label: t(`frames.${f}`) }))}
+                onChange={(frame) => set({ frame })}
+                testId="pendulum-frame"
+              />
+              {free ? (
+                <Select
+                  label={t('strength')}
+                  value={state.strength === undefined ? 'inf' : String(state.strength)}
+                  options={[
+                    { value: 'inf', label: t('unbreakable') },
+                    ...THREAD_STRENGTHS.map((s) => ({ value: String(s), label: `${s} ${u('N')}` })),
+                  ]}
+                  onChange={(v) => set({ strength: v === 'inf' ? undefined : Number(v) })}
+                  testId="pendulum-strength"
+                />
+              ) : null}
+            </div>
+            <div className="flex flex-wrap gap-2">
+              <NumField
+                label={t('l')}
+                unit={u('m')}
+                value={hideLength ? undefined : state.l}
+                min={PENDULUM_L_MIN}
+                max={PENDULUM_L_MAX}
+                allowEmpty={false}
+                onChange={(v) => v !== undefined && set({ l: v })}
+                testId="pendulum-l"
+              />
+              <NumField
+                label={t('m')}
+                unit={u('kg')}
+                value={state.m}
+                min={0.01}
+                max={10}
+                allowEmpty={false}
+                onChange={(v) => v !== undefined && set({ m: v })}
+                testId="pendulum-m"
+              />
+              <NumField
+                label={t('angle')}
+                unit="°"
+                value={state.angle}
+                max={179}
+                allowEmpty={false}
+                onChange={(v) => v !== undefined && set({ angle: v })}
+                testId="pendulum-angle0"
+              />
+              <NumField
+                label={t('v0')}
+                unit={u('mps')}
+                value={state.v0}
+                max={50}
+                allowEmpty={false}
+                onChange={(v) => v !== undefined && set({ v0: v })}
+                testId="pendulum-v0"
+              />
+              <NumField
+                label="g"
+                unit={u('mps2')}
+                value={state.g}
+                min={0.1}
+                max={30}
+                allowEmpty={false}
+                onChange={(v) => v !== undefined && set({ g: v })}
+                testId="pendulum-g"
+              />
+              {state.frame !== 'lab' ? (
+                <NumField
+                  label={t(state.frame === 'elevator' ? 'aLift' : 'aWagon')}
+                  unit={u('mps2')}
+                  value={state.a}
+                  min={-30}
+                  max={30}
+                  allowEmpty={false}
+                  onChange={(v) => v !== undefined && set({ a: v })}
+                  testId="pendulum-a"
+                />
+              ) : null}
+              <NumField
+                label={t('damping')}
+                unit={t('perSecond')}
+                value={state.damping}
+                max={5}
+                allowEmpty={false}
+                onChange={(v) => v !== undefined && set({ damping: v })}
+                testId="pendulum-damping"
+              />
+            </div>
+            <p className="text-xs text-text-muted">{t(`frameHint.${state.frame}`)}</p>
+          </section>
         </div>
-        <div className="flex flex-wrap gap-2">
-          <NumField
-            label={t('l')}
-            unit={u('m')}
-            value={hideLength ? undefined : state.l}
-            min={PENDULUM_L_MIN}
-            max={PENDULUM_L_MAX}
-            allowEmpty={false}
-            onChange={(v) => v !== undefined && set({ l: v })}
-            testId="pendulum-l"
-          />
-          <NumField
-            label={t('m')}
-            unit={u('kg')}
-            value={state.m}
-            min={0.01}
-            max={10}
-            allowEmpty={false}
-            onChange={(v) => v !== undefined && set({ m: v })}
-            testId="pendulum-m"
-          />
-          <NumField
-            label={t('angle')}
-            unit="°"
-            value={state.angle}
-            max={179}
-            allowEmpty={false}
-            onChange={(v) => v !== undefined && set({ angle: v })}
-            testId="pendulum-angle0"
-          />
-          <NumField
-            label={t('v0')}
-            unit={u('mps')}
-            value={state.v0}
-            max={50}
-            allowEmpty={false}
-            onChange={(v) => v !== undefined && set({ v0: v })}
-            testId="pendulum-v0"
-          />
-          <NumField
-            label="g"
-            unit={u('mps2')}
-            value={state.g}
-            min={0.1}
-            max={30}
-            allowEmpty={false}
-            onChange={(v) => v !== undefined && set({ g: v })}
-            testId="pendulum-g"
-          />
-          {state.frame !== 'lab' ? (
-            <NumField
-              label={t(state.frame === 'elevator' ? 'aLift' : 'aWagon')}
-              unit={u('mps2')}
-              value={state.a}
-              min={-30}
-              max={30}
-              allowEmpty={false}
-              onChange={(v) => v !== undefined && set({ a: v })}
-              testId="pendulum-a"
-            />
-          ) : null}
-          <NumField
-            label={t('damping')}
-            unit={t('perSecond')}
-            value={state.damping}
-            max={5}
-            allowEmpty={false}
-            onChange={(v) => v !== undefined && set({ damping: v })}
-            testId="pendulum-damping"
-          />
-        </div>
-        <p className="text-xs text-text-muted">{t(`frameHint.${state.frame}`)}</p>
-      </section>
-
-      <section className="flex flex-col gap-2">
-        <h2 className="text-sm font-semibold">{t('results')}</h2>
-        <div className="grid grid-cols-2 gap-2 sm:grid-cols-4" data-testid="pendulum-values">
-          <Readout label={t('value.T')} testId="readout-T">
-            {readout('T', u('s'))}
-          </Readout>
-          <Readout label={t('value.Tformula')} testId="readout-Tformula">
-            {readout('Tformula', u('s'))}
-          </Readout>
-          <Readout label={t('value.nu')} testId="readout-nu">
-            {readout('nu', u('Hz'))}
-          </Readout>
-          {state.frame !== 'lab' ? (
-            <Readout label={t('value.geff')} testId="readout-geff">
-              {readout('geff', u('mps2'))}
-            </Readout>
-          ) : null}
-          <Readout label={t('value.vmax')} testId="readout-vmax">
-            {readout('vmax', u('mps'))}
-          </Readout>
-          <Readout label={t('value.tension')} testId="readout-tension">
-            {readout('tension', u('N'))}
-          </Readout>
-          <Readout label={t('value.energy')} testId="readout-energy">
-            {readout('energy', u('J'))}
-          </Readout>
-          {values.N !== undefined ? (
-            <Readout label={t('value.N', { t: fmtNum(state.duration!, 2) })} testId="readout-N">
-              {readout('N', '', 2)}
-            </Readout>
-          ) : null}
-        </div>
-      </section>
-
-      <section className="grid gap-6 lg:grid-cols-2">
-        {hideTime ? null : (
-          <GameChart
-            title={t('chartTheta')}
-            xLabel={`t, ${u('s')}`}
-            yLabel="θ, °"
-            series={thetaPts}
-            xMax={duration}
-            yMax={thMax}
-            yMin={-thMax}
-            marker={{ x: tau, y: now.theta * DEG }}
-            description={t('chartThetaText')}
-          />
-        )}
-        {hideSpeed ? null : (
-          <GameChart
-            title={t('chartEnergy')}
-            xLabel={`t, ${u('s')}`}
-            yLabel={`E, ${u('J')}`}
-            series={energy.map((e) => ({ x: e.x, y: e.ek }))}
-            label={t('ek')}
-            more={[
-              { points: energy.map((e) => ({ x: e.x, y: e.ep })), tone: 'info', label: t('ep') },
-            ]}
-            xMax={duration}
-            yMax={eMax}
-            description={t('chartEnergyText')}
-          />
-        )}
-      </section>
-    </div>
+      }
+      cards={
+        <LabCards>
+          <LabCard>
+            <section className="flex flex-col gap-2">
+              <h2 className="text-sm font-semibold">{t('results')}</h2>
+              <div className="grid grid-cols-2 gap-2 sm:grid-cols-4" data-testid="pendulum-values">
+                <Readout label={t('value.T')} testId="readout-T">
+                  {readout('T', u('s'))}
+                </Readout>
+                <Readout label={t('value.Tformula')} testId="readout-Tformula">
+                  {readout('Tformula', u('s'))}
+                </Readout>
+                <Readout label={t('value.nu')} testId="readout-nu">
+                  {readout('nu', u('Hz'))}
+                </Readout>
+                {state.frame !== 'lab' ? (
+                  <Readout label={t('value.geff')} testId="readout-geff">
+                    {readout('geff', u('mps2'))}
+                  </Readout>
+                ) : null}
+                <Readout label={t('value.vmax')} testId="readout-vmax">
+                  {readout('vmax', u('mps'))}
+                </Readout>
+                <Readout label={t('value.tension')} testId="readout-tension">
+                  {readout('tension', u('N'))}
+                </Readout>
+                <Readout label={t('value.energy')} testId="readout-energy">
+                  {readout('energy', u('J'))}
+                </Readout>
+                {values.N !== undefined ? (
+                  <Readout
+                    label={t('value.N', { t: fmtNum(state.duration!, 2) })}
+                    testId="readout-N"
+                  >
+                    {readout('N', '', 2)}
+                  </Readout>
+                ) : null}
+              </div>
+            </section>
+          </LabCard>
+          <LabCard>
+            <section className="grid gap-6 lg:grid-cols-2">
+              {hideTime ? null : (
+                <GameChart
+                  title={t('chartTheta')}
+                  xLabel={`t, ${u('s')}`}
+                  yLabel="θ, °"
+                  series={thetaPts}
+                  xMax={duration}
+                  yMax={thMax}
+                  yMin={-thMax}
+                  marker={{ x: tau, y: now.theta * DEG }}
+                  description={t('chartThetaText')}
+                />
+              )}
+              {hideSpeed ? null : (
+                <GameChart
+                  title={t('chartEnergy')}
+                  xLabel={`t, ${u('s')}`}
+                  yLabel={`E, ${u('J')}`}
+                  series={energy.map((e) => ({ x: e.x, y: e.ek }))}
+                  label={t('ek')}
+                  more={[
+                    {
+                      points: energy.map((e) => ({ x: e.x, y: e.ep })),
+                      tone: 'info',
+                      label: t('ep'),
+                    },
+                  ]}
+                  xMax={duration}
+                  yMax={eMax}
+                  description={t('chartEnergyText')}
+                />
+              )}
+            </section>
+          </LabCard>
+        </LabCards>
+      }
+    ></KitStage>
   );
 }
 
