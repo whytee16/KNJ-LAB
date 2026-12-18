@@ -98,4 +98,10 @@ topic = {"slug": "work-energy", "subject": "physics", "locale": "ru",
 labs(T, {
  45: lab('slope', 'vEnd', h='h', L='l', mu='mu', m='m'),
 })
+# Ф-09: энергия пружины и работа при растяжении.
+labs(T, {
+ 2: lab('springs', 'E', tol={'abs': 0.005}, k='k', dl='x / 100'),
+ 14: lab('springs', 'k1', options={'kUnknown': True}, E='e', dl='x'),
+ 36: lab('springs', 'W', k='k', dl='x2 / 100', dl0='x1 / 100'),
+})
 write('physics', 'work-energy', T, topic=topic)

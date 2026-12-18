@@ -80,7 +80,18 @@
       "answer": "k * (x / 100)^2 / 2",
       "tolerance": {},
       "decimals": 2,
-      "unit": "Дж"
+      "unit": "Дж",
+      "lab": {
+        "code": "springs",
+        "values": {
+          "k": "k",
+          "dl": "x / 100"
+        },
+        "ask": "E",
+        "tolerance": {
+          "abs": 0.005
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -375,7 +386,18 @@
       ],
       "answer": "2 * e / x^2",
       "tolerance": {},
-      "unit": "Н/м"
+      "unit": "Н/м",
+      "lab": {
+        "code": "springs",
+        "values": {
+          "E": "e",
+          "dl": "x"
+        },
+        "ask": "k1",
+        "options": {
+          "kUnknown": true
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -1107,7 +1129,16 @@
       "answer": "k * ((x2 / 100)^2 - (x1 / 100)^2) / 2",
       "tolerance": {},
       "decimals": 2,
-      "unit": "Дж"
+      "unit": "Дж",
+      "lab": {
+        "code": "springs",
+        "values": {
+          "k": "k",
+          "dl": "x2 / 100",
+          "dl0": "x1 / 100"
+        },
+        "ask": "W"
+      }
     },
     "texts": {
       "ru": {

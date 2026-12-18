@@ -122,7 +122,15 @@
       "answer": "k * (x / 100)^2 / 2",
       "tolerance": {},
       "decimals": 3,
-      "unit": "Дж"
+      "unit": "Дж",
+      "lab": {
+        "code": "springs",
+        "values": {
+          "k": "k",
+          "dl": "x / 100"
+        },
+        "ask": "E"
+      }
     },
     "texts": {
       "ru": {
@@ -519,7 +527,19 @@
       "answer": "f * x / 100 / 2",
       "tolerance": {},
       "decimals": 3,
-      "unit": "Дж"
+      "unit": "Дж",
+      "lab": {
+        "code": "springs",
+        "values": {
+          "F": "f",
+          "dl": "x / 100"
+        },
+        "ask": "E",
+        "options": {
+          "kUnknown": true,
+          "load": "force"
+        }
+      }
     },
     "texts": {
       "ru": {

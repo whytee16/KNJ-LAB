@@ -103,4 +103,9 @@ topic = {"slug": "energy-10", "subject": "physics", "locale": "ru",
 labs(T, {
  42: lab('slope', 'vEnd', h='h', L='l', mu='mu', m='m'),
 })
+# Ф-09: энергия пружины.
+labs(T, {
+ 3: lab('springs', 'E', k='k', dl='x / 100'),
+ 18: lab('springs', 'E', options={'kUnknown': True, 'load': 'force'}, F='f', dl='x / 100'),
+})
 write('physics', 'energy-10', T, topic=topic)

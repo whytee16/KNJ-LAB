@@ -108,7 +108,15 @@
       "answer": "k * dl / 100",
       "tolerance": {},
       "decimals": 1,
-      "unit": "Н"
+      "unit": "Н",
+      "lab": {
+        "code": "springs",
+        "values": {
+          "k": "k",
+          "dl": "dl / 100"
+        },
+        "ask": "F"
+      }
     },
     "texts": {
       "ru": {
@@ -144,7 +152,19 @@
       ],
       "answer": "f / dl",
       "tolerance": {},
-      "unit": "Н/м"
+      "unit": "Н/м",
+      "lab": {
+        "code": "springs",
+        "values": {
+          "F": "f",
+          "dl": "dl"
+        },
+        "ask": "k1",
+        "options": {
+          "kUnknown": true,
+          "load": "force"
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -180,7 +200,16 @@
       ],
       "answer": "100 * f / k",
       "tolerance": {},
-      "unit": "см"
+      "unit": "см",
+      "lab": {
+        "code": "springs",
+        "values": {
+          "k": "k",
+          "F": "f"
+        },
+        "ask": "dl",
+        "unit": "cm"
+      }
     },
     "texts": {
       "ru": {
@@ -508,7 +537,17 @@
       "answer": "100 * 9.8 * m / k",
       "tolerance": {},
       "decimals": 1,
-      "unit": "см"
+      "unit": "см",
+      "lab": {
+        "code": "springs",
+        "values": {
+          "k": "k",
+          "m": "m",
+          "g": "9.8"
+        },
+        "ask": "dl",
+        "unit": "cm"
+      }
     },
     "texts": {
       "ru": {
@@ -602,7 +641,16 @@
       "answer": "100 * f / k",
       "tolerance": {},
       "decimals": 1,
-      "unit": "см"
+      "unit": "см",
+      "lab": {
+        "code": "springs",
+        "values": {
+          "k": "k",
+          "F": "f"
+        },
+        "ask": "dl",
+        "unit": "cm"
+      }
     },
     "texts": {
       "ru": {
@@ -745,7 +793,17 @@
       "answer": "l0 + 100 * f / k",
       "tolerance": {},
       "decimals": 1,
-      "unit": "см"
+      "unit": "см",
+      "lab": {
+        "code": "springs",
+        "values": {
+          "k": "k",
+          "L0": "l0 / 100",
+          "F": "f"
+        },
+        "ask": "L",
+        "unit": "cm"
+      }
     },
     "texts": {
       "ru": {
@@ -909,7 +967,17 @@
       "answer": "9.8 * m / k",
       "tolerance": {},
       "decimals": 1,
-      "unit": "мм"
+      "unit": "мм",
+      "lab": {
+        "code": "springs",
+        "values": {
+          "k": "k",
+          "m": "m / 1000",
+          "g": "9.8"
+        },
+        "ask": "dl",
+        "unit": "mm"
+      }
     },
     "texts": {
       "ru": {
@@ -1398,7 +1466,20 @@
       "answer": "9.8 * m * 100 / dl",
       "tolerance": {},
       "decimals": 1,
-      "unit": "Н/м"
+      "unit": "Н/м",
+      "lab": {
+        "code": "springs",
+        "values": {
+          "m": "m",
+          "dl": "dl / 100",
+          "g": "9.8"
+        },
+        "ask": "k1",
+        "options": {
+          "kUnknown": true,
+          "load": "mass"
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -1434,7 +1515,20 @@
       "answer": "100 * (f / k1 + f / k2)",
       "tolerance": {},
       "decimals": 1,
-      "unit": "см"
+      "unit": "см",
+      "lab": {
+        "code": "springs",
+        "values": {
+          "k": "k1",
+          "k2": "k2",
+          "F": "f"
+        },
+        "ask": "dl",
+        "options": {
+          "connect": "series"
+        },
+        "unit": "cm"
+      }
     },
     "texts": {
       "ru": {
@@ -1465,7 +1559,20 @@
       "answer": "100 * f / (2 * k)",
       "tolerance": {},
       "decimals": 1,
-      "unit": "см"
+      "unit": "см",
+      "lab": {
+        "code": "springs",
+        "values": {
+          "k": "k",
+          "n": "2",
+          "F": "f"
+        },
+        "ask": "dl",
+        "options": {
+          "connect": "parallel"
+        },
+        "unit": "cm"
+      }
     },
     "texts": {
       "ru": {
@@ -1925,7 +2032,16 @@
       "answer": "k * dl / 1000 / 9.8",
       "tolerance": {},
       "decimals": 2,
-      "unit": "кг"
+      "unit": "кг",
+      "lab": {
+        "code": "springs",
+        "values": {
+          "k": "k",
+          "dl": "dl / 1000",
+          "g": "9.8"
+        },
+        "ask": "m"
+      }
     },
     "texts": {
       "ru": {

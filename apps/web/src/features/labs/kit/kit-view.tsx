@@ -10,6 +10,7 @@ const VIEWS: Record<string, ComponentType<KitViewProps<any>>> = {
   'average-speed': dynamic(() => import('./average-speed-lab')),
   geometry: dynamic(() => import('./geometry/geometry-lab')),
   pulleys: dynamic(() => import('./pulleys-lab')),
+  springs: dynamic(() => import('./springs-lab')),
   pendulum: dynamic(() => import('./pendulum-lab')),
   calorimeter: dynamic(() => import('./calorimeter-lab')),
   board: dynamic(() => import('./board-lab')),
