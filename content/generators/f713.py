@@ -106,4 +106,19 @@ labs(T, {
  21: lab('slope', 'Fup', L='l', h='h', p='p', mu=0),
  40: lab('slope', 'h', options={'uniform': True}, L='l', p='p', F='f', mu=0),
 })
+# «Проверить в лаборатории» (Ф-13, ADR-0017): рычаг, моменты сил.
+labs(T, {
+ 0: lab('lever', 'F', p1='f1', d1='l1 / 100', dF='l2 / 100'),
+ 1: lab('lever', 'Mw1', p1='f', d1='l'),
+ 8: lab('lever', 'arm', unit='cm', options={'find': 'arm'}, p1='f1', d1='l1 / 100', p2='f2'),
+ 15: lab('lever', 'pivot', unit='cm', options={'find': 'pivot'}, L='l / 100', p1='p1', p2='p2', x1=0, x2='l / 100'),
+ 16: lab('lever', 'F', p1='p', d1='l2 / 100', dF='l1'),
+ 19: lab('lever', 'arm', unit='cm', tol={'abs': 0.05}, options={'find': 'arm'}, p1='f1', d1='l1 / 100', p2='f2'),
+ 23: lab('lever', 'F', tol={'abs': 0.05}, m1='m', d1='l1 / 100', dF='l2 / 100', g=10),
+ 30: lab('lever', 'F', options={'dyn': 'on', 'pull': 'down'}, M='m', L='l / 100', pivot='a / 100', xF=0, g=10),
+ 32: lab('lever', 'P', options={'find': 'm', 'sides': 'LLR'}, p1='p1', d1='a / 100', p2='p2', d2='b / 100', d3='c / 100'),
+ 36: lab('lever', 'pivot', unit='cm', options={'find': 'pivot'}, L='l / 100', p1='f1', p2='f2', x1=0, x2='l / 100'),
+ 46: lab('lever', 'arm', unit='cm', options={'find': 'arm'}, p1='p', d1='a / 100', p2='q'),
+ 53: lab('lever', 'P', options={'find': 'm', 'sides': 'LRR'}, p1='f1', d1='l1 / 100', p2='f2', d2='l2 / 100', d3='l3 / 100'),
+})
 write('physics', 'simple-machines', T, topic=topic)

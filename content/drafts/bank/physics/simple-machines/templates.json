@@ -36,7 +36,16 @@
       "answer": "f1 * l1 / l2",
       "tolerance": {},
       "decimals": 1,
-      "unit": "Н"
+      "unit": "Н",
+      "lab": {
+        "code": "lever",
+        "values": {
+          "p1": "f1",
+          "d1": "l1 / 100",
+          "dF": "l2 / 100"
+        },
+        "ask": "F"
+      }
     },
     "texts": {
       "ru": {
@@ -66,7 +75,15 @@
       "constraints": [],
       "answer": "f * l",
       "tolerance": {},
-      "unit": "Н·м"
+      "unit": "Н·м",
+      "lab": {
+        "code": "lever",
+        "values": {
+          "p1": "f",
+          "d1": "l"
+        },
+        "ask": "Mw1"
+      }
     },
     "texts": {
       "ru": {
@@ -256,6 +273,19 @@
           "f1": "{{f_small}} Н",
           "f2": "{{f_big}} Н"
         }
+      },
+      "lab": {
+        "code": "lever",
+        "values": {
+          "p1": "f1",
+          "d1": "l1 / 100",
+          "p2": "f2"
+        },
+        "ask": "arm",
+        "options": {
+          "find": "arm"
+        },
+        "unit": "cm"
       }
     },
     "texts": {
@@ -432,7 +462,22 @@
       "answer": "l * p2 / (p1 + p2)",
       "tolerance": {},
       "decimals": 1,
-      "unit": "см"
+      "unit": "см",
+      "lab": {
+        "code": "lever",
+        "values": {
+          "L": "l / 100",
+          "p1": "p1",
+          "p2": "p2",
+          "x1": "0",
+          "x2": "l / 100"
+        },
+        "ask": "pivot",
+        "options": {
+          "find": "pivot"
+        },
+        "unit": "cm"
+      }
     },
     "texts": {
       "ru": {
@@ -479,6 +524,15 @@
           "f1": "F = ?",
           "f2": "{{p}} Н"
         }
+      },
+      "lab": {
+        "code": "lever",
+        "values": {
+          "p1": "p",
+          "d1": "l2 / 100",
+          "dF": "l1"
+        },
+        "ask": "F"
       }
     },
     "texts": {
@@ -596,7 +650,23 @@
       "answer": "f1 * l1 / f2",
       "tolerance": {},
       "decimals": 1,
-      "unit": "см"
+      "unit": "см",
+      "lab": {
+        "code": "lever",
+        "values": {
+          "p1": "f1",
+          "d1": "l1 / 100",
+          "p2": "f2"
+        },
+        "ask": "arm",
+        "options": {
+          "find": "arm"
+        },
+        "tolerance": {
+          "abs": 0.05
+        },
+        "unit": "cm"
+      }
     },
     "texts": {
       "ru": {
@@ -753,6 +823,19 @@
           "right": "{{l2}} см",
           "f1": "{{m}} кг",
           "f2": "F = ?"
+        }
+      },
+      "lab": {
+        "code": "lever",
+        "values": {
+          "m1": "m",
+          "d1": "l1 / 100",
+          "dF": "l2 / 100",
+          "g": "10"
+        },
+        "ask": "F",
+        "tolerance": {
+          "abs": 0.05
         }
       }
     },
@@ -925,7 +1008,22 @@
       "answer": "m * 10 * (l / 2 - a) / a",
       "tolerance": {},
       "decimals": 1,
-      "unit": "Н"
+      "unit": "Н",
+      "lab": {
+        "code": "lever",
+        "values": {
+          "M": "m",
+          "L": "l / 100",
+          "pivot": "a / 100",
+          "xF": "0",
+          "g": "10"
+        },
+        "ask": "F",
+        "options": {
+          "dyn": "on",
+          "pull": "down"
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -1002,7 +1100,22 @@
       "answer": "(p1 * a + p2 * b) / c",
       "tolerance": {},
       "decimals": 1,
-      "unit": "Н"
+      "unit": "Н",
+      "lab": {
+        "code": "lever",
+        "values": {
+          "p1": "p1",
+          "d1": "a / 100",
+          "p2": "p2",
+          "d2": "b / 100",
+          "d3": "c / 100"
+        },
+        "ask": "P",
+        "options": {
+          "find": "m",
+          "sides": "LLR"
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -1133,7 +1246,22 @@
       "answer": "l * f2 / (f1 + f2)",
       "tolerance": {},
       "decimals": 1,
-      "unit": "см"
+      "unit": "см",
+      "lab": {
+        "code": "lever",
+        "values": {
+          "L": "l / 100",
+          "p1": "f1",
+          "p2": "f2",
+          "x1": "0",
+          "x2": "l / 100"
+        },
+        "ask": "pivot",
+        "options": {
+          "find": "pivot"
+        },
+        "unit": "cm"
+      }
     },
     "texts": {
       "ru": {
@@ -1442,7 +1570,20 @@
       "answer": "p * a / q",
       "tolerance": {},
       "decimals": 1,
-      "unit": "см"
+      "unit": "см",
+      "lab": {
+        "code": "lever",
+        "values": {
+          "p1": "p",
+          "d1": "a / 100",
+          "p2": "q"
+        },
+        "ask": "arm",
+        "options": {
+          "find": "arm"
+        },
+        "unit": "cm"
+      }
     },
     "texts": {
       "ru": {
@@ -1686,7 +1827,22 @@
       "answer": "(f1 * l1 - f2 * l2) / l3",
       "tolerance": {},
       "decimals": 1,
-      "unit": "Н"
+      "unit": "Н",
+      "lab": {
+        "code": "lever",
+        "values": {
+          "p1": "f1",
+          "d1": "l1 / 100",
+          "p2": "f2",
+          "d2": "l2 / 100",
+          "d3": "l3 / 100"
+        },
+        "ask": "P",
+        "options": {
+          "find": "m",
+          "sides": "LRR"
+        }
+      }
     },
     "texts": {
       "ru": {

@@ -10,6 +10,7 @@ import { throwLab } from './throw.ts';
 import { newton } from './newton.ts';
 import { slope } from './slope.ts';
 import { springs } from './springs.ts';
+import { lever } from './lever.ts';
 
 export * from './accel.ts';
 export * from './average-speed.ts';
@@ -22,6 +23,7 @@ export * from './throw.ts';
 export * from './newton.ts';
 export * from './slope.ts';
 export * from './springs.ts';
+export * from './lever.ts';
 
 /** Physics labs of the specification (ADR-0017), by `labs.code`. */
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -37,4 +39,5 @@ export const PHYSICS_KIT_LABS: Record<string, KitLab<any>> = {
   [newton.code]: newton,
   [slope.code]: slope,
   [springs.code]: springs,
+  [lever.code]: lever,
 };

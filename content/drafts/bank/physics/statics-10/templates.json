@@ -20,7 +20,15 @@
       "answer": "f * l",
       "tolerance": {},
       "decimals": 1,
-      "unit": "Н·м"
+      "unit": "Н·м",
+      "lab": {
+        "code": "lever",
+        "values": {
+          "p1": "f",
+          "d1": "l"
+        },
+        "ask": "Mw1"
+      }
     },
     "texts": {
       "ru": {
@@ -67,7 +75,16 @@
       "answer": "f1 * l1 / l2",
       "tolerance": {},
       "decimals": 1,
-      "unit": "Н"
+      "unit": "Н",
+      "lab": {
+        "code": "lever",
+        "values": {
+          "p1": "f1",
+          "d1": "l1",
+          "dF": "l2"
+        },
+        "ask": "F"
+      }
     },
     "texts": {
       "ru": {
@@ -103,7 +120,20 @@
       "answer": "f2 * l / f1",
       "tolerance": {},
       "decimals": 1,
-      "unit": "см"
+      "unit": "см",
+      "lab": {
+        "code": "lever",
+        "values": {
+          "p1": "f2",
+          "d1": "l / 100",
+          "p2": "f1"
+        },
+        "ask": "arm",
+        "options": {
+          "find": "arm"
+        },
+        "unit": "cm"
+      }
     },
     "texts": {
       "ru": {
@@ -333,7 +363,15 @@
       "answer": "f * l / 100",
       "tolerance": {},
       "decimals": 1,
-      "unit": "Н·м"
+      "unit": "Н·м",
+      "lab": {
+        "code": "lever",
+        "values": {
+          "p1": "f",
+          "d1": "l / 100"
+        },
+        "ask": "Mw1"
+      }
     },
     "texts": {
       "ru": {
@@ -433,7 +471,21 @@
       "answer": "l * m2 / (m1 + m2)",
       "tolerance": {},
       "decimals": 2,
-      "unit": "м"
+      "unit": "м",
+      "lab": {
+        "code": "lever",
+        "values": {
+          "L": "l",
+          "m1": "m1",
+          "m2": "m2",
+          "x1": "0",
+          "x2": "l"
+        },
+        "ask": "pivot",
+        "options": {
+          "find": "pivot"
+        }
+      }
     },
     "texts": {
       "ru": {
