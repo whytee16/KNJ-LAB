@@ -1,5 +1,6 @@
 'use client';
 
+import { Pause, Play, RotateCcw } from 'lucide-react';
 import { useEffect, useId, useState, type ReactNode } from 'react';
 import { Button } from '../components/button.tsx';
 import { cn } from '../cn.ts';
@@ -149,13 +150,25 @@ export function GameControls({
   return (
     <div className="flex flex-col gap-5">
       <div className="flex flex-col gap-4">{children}</div>
-      <div className="flex flex-wrap gap-2">
-        {!runnable ? null : running ? (
-          <Button onClick={onPause}>{labels.pause}</Button>
-        ) : (
-          <Button onClick={onRun}>{labels.run}</Button>
+      <div
+        className={cn(
+          'grid gap-2 border-t border-border/70 pt-4',
+          runnable ? 'grid-cols-2' : 'grid-cols-1',
         )}
-        <Button variant="secondary" onClick={onReset}>
+      >
+        {!runnable ? null : running ? (
+          <Button onClick={onPause} className="gap-2">
+            <Pause aria-hidden="true" size={16} fill="currentColor" />
+            {labels.pause}
+          </Button>
+        ) : (
+          <Button onClick={onRun} className="gap-2">
+            <Play aria-hidden="true" size={16} fill="currentColor" />
+            {labels.run}
+          </Button>
+        )}
+        <Button variant="secondary" onClick={onReset} className="gap-2">
+          <RotateCcw aria-hidden="true" size={16} />
           {labels.reset}
         </Button>
       </div>

@@ -12,12 +12,12 @@ import {
   tableRun,
   type NewtonState,
 } from '@knj/physics';
-import { fmtNum, GameChart, LabSpeed, useMeasuredWidth } from '@knj/ui/game';
+import { fmtNum, GameChart, LabSpeed, useMeasuredWidth, LabCard, LabCards } from '@knj/ui/game';
 import { useTranslations } from 'next-intl';
 import { useEffect, useMemo, useState } from 'react';
 import { useModelTime } from '../use-model-time';
 import { Readout, Select } from './geometry/shared';
-import { KitFrame, type KitViewProps } from './kit-frame';
+import { KitFrame, KitStage, type KitViewProps } from './kit-frame';
 import { Arrow, Dynamometer, Markers } from './force-svg';
 import { NumField } from './num-field';
 
@@ -33,6 +33,7 @@ export default function NewtonLab(props: KitViewProps<NewtonState>) {
   const k = useTranslations('labs.kit');
   return (
     <KitFrame
+      framed={false}
       lab={newton}
       {...props}
       render={({ state, setState, solution, hidden, conceal }) => (
@@ -334,307 +335,318 @@ function Studio({
   );
 
   return (
-    <div className="flex flex-col gap-6">
-      <section className="flex flex-col gap-3">
-        <div ref={ref}>
-          <svg
-            viewBox={`0 0 ${W} ${H}`}
-            role="img"
-            aria-label={t('fieldLabel')}
-            className="w-full"
-            data-testid="newton-field"
-          >
-            <Markers />
-            {blocked
-              ? null
-              : state.scene === 'table'
-                ? table()
-                : state.scene === 'elevator'
-                  ? elevator()
-                  : pair()}
-          </svg>
-        </div>
-        {state.scene === 'table' ? (
-          <>
-            <LabSpeed
-              speed={speed}
-              onSpeed={setSpeed}
-              running={time.running}
-              onToggle={() => (time.running ? time.stop() : time.run())}
-              labels={{ play: k('time.play'), pause: k('time.pause'), speed: k('time.speed') }}
-            />
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-              <Readout label={t('stopwatch')} testId="newton-stopwatch">
-                {task ? '?' : `${fmtNum(tau, 2)} ${u('s')}`}
-              </Readout>
-              <Readout label={t('dynamometer')} testId="newton-dyn-readout">
-                {dynShown(state.F, hidden === 'F')}
-              </Readout>
-              <Readout label={t('speedometer')} testId="newton-speedometer">
-                {task || blocked ? '?' : `${fmtNum(Math.abs(now.v), 2)} ${u('mps')}`}
-              </Readout>
-              <Readout label={t('tape')} testId="newton-tape">
-                {task || blocked ? '?' : `${fmtNum(Math.abs(now.x), 2)} ${u('m')}`}
-              </Readout>
-            </div>
-          </>
-        ) : null}
-      </section>
-
-      <section className="flex flex-col gap-3" aria-labelledby="newton-setup">
-        <h2 id="newton-setup" className="text-sm font-semibold">
-          {t('setup')}
-        </h2>
-        <div className="flex flex-wrap items-end gap-2">
-          <Select<Scene>
-            label={t('scene')}
-            value={state.scene}
-            options={(['table', 'elevator', 'pair'] as const).map((s) => ({
-              value: s,
-              label: t(`scenes.${s}`),
-            }))}
-            onChange={(v) => set({ scene: v })}
-            testId="newton-scene"
-          />
-          {state.scene !== 'pair' ? (
-            <Select
-              label={t('g')}
-              value={String(state.g)}
-              options={gOptions.map((g) => ({
-                value: String(g),
-                label: `${fmtNum(g, 3)} ${u('mps2')}`,
-              }))}
-              onChange={(v) => set({ g: Number(v) })}
-              testId="newton-g"
-            />
-          ) : null}
-          <Select
-            label={t('dyn')}
-            value={String(state.dyn)}
-            options={dynOptions.map((d) => ({
-              value: String(d),
-              label: `${fmtNum(d, 5)} ${N('N')}`,
-            }))}
-            onChange={(v) => set({ dyn: Number(v) })}
-            testId="newton-dyn-range"
-          />
-        </div>
-        <div className="flex flex-wrap items-end gap-2">
-          {state.scene === 'pair' ? null : hidden === 'm' ? (
-            hiddenField(t('m'), 'newton-m-hidden')
-          ) : (
-            <NumField
-              label={t('m')}
-              unit={u('kg')}
-              value={state.m}
-              min={0.1}
-              max={NEWTON_M_MAX}
-              allowEmpty={false}
-              onChange={(v) => v !== undefined && set({ m: v })}
-              testId="newton-m"
-            />
-          )}
-          {state.scene === 'elevator' ? (
-            hidden === 'a' ? (
-              hiddenField(t('aLift'), 'newton-a-hidden')
-            ) : (
-              <NumField
-                label={t('aLift')}
-                unit={u('mps2')}
-                value={state.aLift}
-                min={-NEWTON_A_MAX}
-                max={NEWTON_A_MAX}
-                allowEmpty={false}
-                onChange={(v) => v !== undefined && set({ aLift: v })}
-                testId="newton-a-lift"
-              />
-            )
-          ) : hidden === 'F' ? (
-            hiddenField(t('F'), 'newton-F-hidden')
-          ) : (
-            <NumField
-              label={state.scene === 'pair' ? t('Fpair') : t('F')}
-              unit={N('N')}
-              value={state.F}
-              min={0}
-              max={NEWTON_F_MAX}
-              allowEmpty={false}
-              onChange={(v) => v !== undefined && set({ F: v })}
-              testId="newton-F"
-            />
-          )}
-          {state.scene === 'table' ? (
-            <>
-              <NumField
-                label={t('beta')}
-                unit={u('deg')}
-                value={state.beta}
-                min={-90}
-                max={90}
-                allowEmpty={false}
-                onChange={(v) => v !== undefined && set({ beta: v })}
-                testId="newton-beta"
-              />
-              <NumField
-                label={t('F2')}
-                unit={N('N')}
-                value={state.F2}
-                min={0}
-                max={NEWTON_F_MAX}
-                allowEmpty={false}
-                onChange={(v) => v !== undefined && set({ F2: v })}
-                testId="newton-F2"
-              />
-            </>
-          ) : null}
-        </div>
-        {state.scene === 'table' ? (
-          <div className="flex flex-wrap items-end gap-2">
-            {hidden === 'mu' ? (
-              hiddenField(t('muS'), 'newton-mu-hidden')
-            ) : (
-              <>
-                <Select
-                  label={t('surface')}
-                  value={surface}
-                  options={[
-                    { value: 'custom', label: t('surfaces.custom') },
-                    ...NEWTON_SURFACES.map((s) => ({
-                      value: s.key,
-                      label: `${t(`surfaces.${s.key}`)}: ${fmtNum(s.mu, 3)}`,
-                    })),
-                  ]}
-                  onChange={(v) => {
-                    const s = NEWTON_SURFACES.find((x) => x.key === v);
-                    if (s) set({ muS: s.mu, muK: s.mu });
-                  }}
-                  testId="newton-surface"
-                />
-                <NumField
-                  label={t('muS')}
-                  unit=""
-                  value={state.muS}
-                  min={-1}
-                  max={1}
-                  allowEmpty={false}
-                  onChange={(v) => v !== undefined && set({ muS: v })}
-                  testId="newton-muS"
-                />
-                <NumField
-                  label={t('muK')}
-                  unit=""
-                  value={state.muK}
-                  min={-1}
-                  max={1}
-                  allowEmpty={false}
-                  onChange={(v) => v !== undefined && set({ muK: v })}
-                  testId="newton-muK"
-                />
-              </>
-            )}
-            <NumField
-              label={t('v0')}
-              unit={u('mps')}
-              value={state.v0}
-              min={0}
-              max={100}
-              allowEmpty={false}
-              onChange={(v) => v !== undefined && set({ v0: v })}
-              testId="newton-v0"
-            />
-            <NumField
-              label={t('T')}
-              unit={u('s')}
-              value={state.T}
-              min={0.1}
-              max={NEWTON_T_MAX}
-              allowEmpty={false}
-              onChange={(v) => v !== undefined && set({ T: v })}
-              testId="newton-T"
-            />
+    <KitStage
+      scene={
+        <section className="flex flex-col gap-3">
+          <div ref={ref}>
+            <svg
+              viewBox={`0 0 ${W} ${H}`}
+              role="img"
+              aria-label={t('fieldLabel')}
+              className="w-full"
+              data-testid="newton-field"
+            >
+              <Markers />
+              {blocked
+                ? null
+                : state.scene === 'table'
+                  ? table()
+                  : state.scene === 'elevator'
+                    ? elevator()
+                    : pair()}
+            </svg>
           </div>
-        ) : null}
-        <p className="text-xs text-text-muted">{t(`hint.${state.scene}`)}</p>
-      </section>
-
-      <section className="flex flex-col gap-2">
-        <h2 className="text-sm font-semibold">{t('results')}</h2>
-        <div className="grid grid-cols-2 gap-2 sm:grid-cols-4" data-testid="newton-values">
           {state.scene === 'table' ? (
             <>
-              <Readout label={t('value.N')} testId="readout-N">
-                {show('N', N('N'))}
-              </Readout>
-              <Readout label={t('value.frictionMax')} testId="readout-frictionMax">
-                {show('frictionMax', N('N'))}
-              </Readout>
-              <Readout label={t('value.friction')} testId="readout-friction">
-                {show('friction', N('N'))}
-              </Readout>
-              <Readout label={t('value.a')} testId="readout-a">
-                {show('a', u('mps2'))}
-              </Readout>
-              <Readout label={t('value.Fmin')} testId="readout-Fmin">
-                {show('Fmin', N('N'))}
-              </Readout>
-              <Readout label={t('value.v', { t: fmtNum(T, 3) })} testId="readout-v">
-                {show('v', u('mps'))}
-              </Readout>
-              <Readout label={t('value.s', { t: fmtNum(T, 3) })} testId="readout-s">
-                {show('s', u('m'))}
-              </Readout>
-              {values.tStop !== undefined ? (
-                <Readout label={t('value.stop')} testId="readout-stop">
-                  {conceal('tStop') || conceal('sStop')
-                    ? '?'
-                    : `${show('tStop', u('s'))} · ${show('sStop', u('m'))}`}
+              <LabSpeed
+                speed={speed}
+                onSpeed={setSpeed}
+                running={time.running}
+                onToggle={() => (time.running ? time.stop() : time.run())}
+                labels={{ play: k('time.play'), pause: k('time.pause'), speed: k('time.speed') }}
+              />
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+                <Readout label={t('stopwatch')} testId="newton-stopwatch">
+                  {task ? '?' : `${fmtNum(tau, 2)} ${u('s')}`}
                 </Readout>
-              ) : null}
+                <Readout label={t('dynamometer')} testId="newton-dyn-readout">
+                  {dynShown(state.F, hidden === 'F')}
+                </Readout>
+                <Readout label={t('speedometer')} testId="newton-speedometer">
+                  {task || blocked ? '?' : `${fmtNum(Math.abs(now.v), 2)} ${u('mps')}`}
+                </Readout>
+                <Readout label={t('tape')} testId="newton-tape">
+                  {task || blocked ? '?' : `${fmtNum(Math.abs(now.x), 2)} ${u('m')}`}
+                </Readout>
+              </div>
             </>
-          ) : state.scene === 'elevator' ? (
-            <>
-              <Readout label={t('value.P')} testId="readout-P">
-                {show('P', N('N'))}
-              </Readout>
-              <Readout label={t('value.Fg')} testId="readout-Fg">
-                {show('Fg', N('N'))}
-              </Readout>
-              <Readout label={t('value.overload')} testId="readout-overload">
-                {show('overload', '')}
-              </Readout>
-            </>
-          ) : (
-            <Readout label={t('value.F12')} testId="readout-F12">
-              {conceal('F1') ? '?' : `${show('F1', N('N'))} · ${show('F2', N('N'))}`}
-            </Readout>
-          )}
-        </div>
-      </section>
-
-      {task || blocked || state.scene !== 'table' ? null : (
-        <section className="grid gap-6 lg:grid-cols-2">
-          <GameChart
-            title={t('chartV')}
-            xLabel={`t, ${u('s')}`}
-            yLabel={`v, ${u('mps')}`}
-            series={vLine}
-            xMax={T}
-            yMax={Math.max(1e-9, ...vLine.map((p) => p.y))}
-            marker={{ x: tau, y: Math.abs(now.v) }}
-            description={t('chartVText')}
-          />
-          <GameChart
-            title={t('chartFr')}
-            xLabel={`F, ${N('N')}`}
-            yLabel={`${t('sym.fr')}, ${N('N')}`}
-            series={frLine}
-            xMax={pullMax}
-            yMax={Math.max(1e-9, ...frLine.map((p) => p.y)) * 1.15}
-            marker={{ x: state.F, y: values.friction ?? 0 }}
-            description={t('chartFrText')}
-          />
+          ) : null}
         </section>
-      )}
-    </div>
+      }
+      panel={
+        <div className="flex flex-col gap-6">
+          <section className="flex flex-col gap-3" aria-labelledby="newton-setup">
+            <h2 id="newton-setup" className="text-sm font-semibold">
+              {t('setup')}
+            </h2>
+            <div className="flex flex-wrap items-end gap-2">
+              <Select<Scene>
+                label={t('scene')}
+                value={state.scene}
+                options={(['table', 'elevator', 'pair'] as const).map((s) => ({
+                  value: s,
+                  label: t(`scenes.${s}`),
+                }))}
+                onChange={(v) => set({ scene: v })}
+                testId="newton-scene"
+              />
+              {state.scene !== 'pair' ? (
+                <Select
+                  label={t('g')}
+                  value={String(state.g)}
+                  options={gOptions.map((g) => ({
+                    value: String(g),
+                    label: `${fmtNum(g, 3)} ${u('mps2')}`,
+                  }))}
+                  onChange={(v) => set({ g: Number(v) })}
+                  testId="newton-g"
+                />
+              ) : null}
+              <Select
+                label={t('dyn')}
+                value={String(state.dyn)}
+                options={dynOptions.map((d) => ({
+                  value: String(d),
+                  label: `${fmtNum(d, 5)} ${N('N')}`,
+                }))}
+                onChange={(v) => set({ dyn: Number(v) })}
+                testId="newton-dyn-range"
+              />
+            </div>
+            <div className="flex flex-wrap items-end gap-2">
+              {state.scene === 'pair' ? null : hidden === 'm' ? (
+                hiddenField(t('m'), 'newton-m-hidden')
+              ) : (
+                <NumField
+                  label={t('m')}
+                  unit={u('kg')}
+                  value={state.m}
+                  min={0.1}
+                  max={NEWTON_M_MAX}
+                  allowEmpty={false}
+                  onChange={(v) => v !== undefined && set({ m: v })}
+                  testId="newton-m"
+                />
+              )}
+              {state.scene === 'elevator' ? (
+                hidden === 'a' ? (
+                  hiddenField(t('aLift'), 'newton-a-hidden')
+                ) : (
+                  <NumField
+                    label={t('aLift')}
+                    unit={u('mps2')}
+                    value={state.aLift}
+                    min={-NEWTON_A_MAX}
+                    max={NEWTON_A_MAX}
+                    allowEmpty={false}
+                    onChange={(v) => v !== undefined && set({ aLift: v })}
+                    testId="newton-a-lift"
+                  />
+                )
+              ) : hidden === 'F' ? (
+                hiddenField(t('F'), 'newton-F-hidden')
+              ) : (
+                <NumField
+                  label={state.scene === 'pair' ? t('Fpair') : t('F')}
+                  unit={N('N')}
+                  value={state.F}
+                  min={0}
+                  max={NEWTON_F_MAX}
+                  allowEmpty={false}
+                  onChange={(v) => v !== undefined && set({ F: v })}
+                  testId="newton-F"
+                />
+              )}
+              {state.scene === 'table' ? (
+                <>
+                  <NumField
+                    label={t('beta')}
+                    unit={u('deg')}
+                    value={state.beta}
+                    min={-90}
+                    max={90}
+                    allowEmpty={false}
+                    onChange={(v) => v !== undefined && set({ beta: v })}
+                    testId="newton-beta"
+                  />
+                  <NumField
+                    label={t('F2')}
+                    unit={N('N')}
+                    value={state.F2}
+                    min={0}
+                    max={NEWTON_F_MAX}
+                    allowEmpty={false}
+                    onChange={(v) => v !== undefined && set({ F2: v })}
+                    testId="newton-F2"
+                  />
+                </>
+              ) : null}
+            </div>
+            {state.scene === 'table' ? (
+              <div className="flex flex-wrap items-end gap-2">
+                {hidden === 'mu' ? (
+                  hiddenField(t('muS'), 'newton-mu-hidden')
+                ) : (
+                  <>
+                    <Select
+                      label={t('surface')}
+                      value={surface}
+                      options={[
+                        { value: 'custom', label: t('surfaces.custom') },
+                        ...NEWTON_SURFACES.map((s) => ({
+                          value: s.key,
+                          label: `${t(`surfaces.${s.key}`)}: ${fmtNum(s.mu, 3)}`,
+                        })),
+                      ]}
+                      onChange={(v) => {
+                        const s = NEWTON_SURFACES.find((x) => x.key === v);
+                        if (s) set({ muS: s.mu, muK: s.mu });
+                      }}
+                      testId="newton-surface"
+                    />
+                    <NumField
+                      label={t('muS')}
+                      unit=""
+                      value={state.muS}
+                      min={-1}
+                      max={1}
+                      allowEmpty={false}
+                      onChange={(v) => v !== undefined && set({ muS: v })}
+                      testId="newton-muS"
+                    />
+                    <NumField
+                      label={t('muK')}
+                      unit=""
+                      value={state.muK}
+                      min={-1}
+                      max={1}
+                      allowEmpty={false}
+                      onChange={(v) => v !== undefined && set({ muK: v })}
+                      testId="newton-muK"
+                    />
+                  </>
+                )}
+                <NumField
+                  label={t('v0')}
+                  unit={u('mps')}
+                  value={state.v0}
+                  min={0}
+                  max={100}
+                  allowEmpty={false}
+                  onChange={(v) => v !== undefined && set({ v0: v })}
+                  testId="newton-v0"
+                />
+                <NumField
+                  label={t('T')}
+                  unit={u('s')}
+                  value={state.T}
+                  min={0.1}
+                  max={NEWTON_T_MAX}
+                  allowEmpty={false}
+                  onChange={(v) => v !== undefined && set({ T: v })}
+                  testId="newton-T"
+                />
+              </div>
+            ) : null}
+            <p className="text-xs text-text-muted">{t(`hint.${state.scene}`)}</p>
+          </section>
+        </div>
+      }
+      cards={
+        <LabCards>
+          <LabCard>
+            <section className="flex flex-col gap-2">
+              <h2 className="text-sm font-semibold">{t('results')}</h2>
+              <div className="grid grid-cols-2 gap-2 sm:grid-cols-4" data-testid="newton-values">
+                {state.scene === 'table' ? (
+                  <>
+                    <Readout label={t('value.N')} testId="readout-N">
+                      {show('N', N('N'))}
+                    </Readout>
+                    <Readout label={t('value.frictionMax')} testId="readout-frictionMax">
+                      {show('frictionMax', N('N'))}
+                    </Readout>
+                    <Readout label={t('value.friction')} testId="readout-friction">
+                      {show('friction', N('N'))}
+                    </Readout>
+                    <Readout label={t('value.a')} testId="readout-a">
+                      {show('a', u('mps2'))}
+                    </Readout>
+                    <Readout label={t('value.Fmin')} testId="readout-Fmin">
+                      {show('Fmin', N('N'))}
+                    </Readout>
+                    <Readout label={t('value.v', { t: fmtNum(T, 3) })} testId="readout-v">
+                      {show('v', u('mps'))}
+                    </Readout>
+                    <Readout label={t('value.s', { t: fmtNum(T, 3) })} testId="readout-s">
+                      {show('s', u('m'))}
+                    </Readout>
+                    {values.tStop !== undefined ? (
+                      <Readout label={t('value.stop')} testId="readout-stop">
+                        {conceal('tStop') || conceal('sStop')
+                          ? '?'
+                          : `${show('tStop', u('s'))} · ${show('sStop', u('m'))}`}
+                      </Readout>
+                    ) : null}
+                  </>
+                ) : state.scene === 'elevator' ? (
+                  <>
+                    <Readout label={t('value.P')} testId="readout-P">
+                      {show('P', N('N'))}
+                    </Readout>
+                    <Readout label={t('value.Fg')} testId="readout-Fg">
+                      {show('Fg', N('N'))}
+                    </Readout>
+                    <Readout label={t('value.overload')} testId="readout-overload">
+                      {show('overload', '')}
+                    </Readout>
+                  </>
+                ) : (
+                  <Readout label={t('value.F12')} testId="readout-F12">
+                    {conceal('F1') ? '?' : `${show('F1', N('N'))} · ${show('F2', N('N'))}`}
+                  </Readout>
+                )}
+              </div>
+            </section>
+          </LabCard>
+          {task || blocked || state.scene !== 'table' ? null : (
+            <LabCard>
+              <section className="grid gap-6 lg:grid-cols-2">
+                <GameChart
+                  title={t('chartV')}
+                  xLabel={`t, ${u('s')}`}
+                  yLabel={`v, ${u('mps')}`}
+                  series={vLine}
+                  xMax={T}
+                  yMax={Math.max(1e-9, ...vLine.map((p) => p.y))}
+                  marker={{ x: tau, y: Math.abs(now.v) }}
+                  description={t('chartVText')}
+                />
+                <GameChart
+                  title={t('chartFr')}
+                  xLabel={`F, ${N('N')}`}
+                  yLabel={`${t('sym.fr')}, ${N('N')}`}
+                  series={frLine}
+                  xMax={pullMax}
+                  yMax={Math.max(1e-9, ...frLine.map((p) => p.y)) * 1.15}
+                  marker={{ x: state.F, y: values.friction ?? 0 }}
+                  description={t('chartFrText')}
+                />
+              </section>
+            </LabCard>
+          )}
+        </LabCards>
+      }
+    ></KitStage>
   );
 }

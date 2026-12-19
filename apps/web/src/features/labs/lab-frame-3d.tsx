@@ -1,7 +1,7 @@
 'use client';
 
 import { Alert } from '@knj/ui';
-import { GameControls, GameLayout, GameWorkspace } from '@knj/ui/game';
+import { GameControls, GameLayout } from '@knj/ui/game';
 import { useViewMode, ViewToggle } from '@knj/ui/game3d';
 import { useTranslations } from 'next-intl';
 import type { ReactNode } from 'react';
@@ -31,6 +31,7 @@ export function LabFrame3D({
   scene3d,
   scene2d,
   below,
+  cards,
   runnable = true,
   children,
 }: {
@@ -44,7 +45,10 @@ export function LabFrame3D({
   saveStatus: SaveStatus;
   scene3d: (h: Scene3DHandlers) => ReactNode;
   scene2d: ReactNode;
-  below: ReactNode;
+  /** More of the lab inside the frame, under the cards. */
+  below?: ReactNode;
+  /** Card row under the scene: observations, chart, what the model says (LabCards). */
+  cards?: ReactNode;
   /** Static scenes (equilibrium) have no Run/Pause. */
   runnable?: boolean;
   children?: ReactNode;
@@ -77,29 +81,33 @@ export function LabFrame3D({
   return (
     <GameLayout
       header={header}
+      label={t('workspace')}
       panelTitle={t('panelTitle')}
       showPanelLabel={t('showPanel')}
       hidePanelLabel={t('hidePanel')}
       panel={panel}
+      toolbar={
+        <>
+          <ViewToggle
+            view={view.view}
+            canUse3d={view.webgl}
+            onChange={view.choose}
+            label={t('view.label')}
+          />
+          <LabThemeToggle />
+          <LabFullscreenToggle />
+        </>
+      }
       workspace={
-        <GameWorkspace label={t('workspace')}>
-          <div className="flex items-center gap-2">
-            <ViewToggle
-              view={view.view}
-              canUse3d={view.webgl}
-              onChange={view.choose}
-              label={t('view.label')}
-            />
-            <LabThemeToggle />
-            <LabFullscreenToggle />
-          </div>
+        <div className="flex flex-col gap-3">
           {view.degraded ? <Alert tone="info">{t('view.degraded')}</Alert> : null}
           {view.ready && view.view === '3d' && view.quality !== '2d'
             ? scene3d({ quality: view.quality, onFps: view.reportFps, onContextLost: view.lost })
             : scene2d}
-          {below}
-        </GameWorkspace>
+        </div>
       }
+      cards={cards}
+      more={below}
     >
       {children}
     </GameLayout>

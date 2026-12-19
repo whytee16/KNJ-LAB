@@ -9,7 +9,17 @@ import {
   type CircuitParams,
 } from '@knj/physics';
 import type { Locale } from '@knj/i18n';
-import { ChoiceControl, GameChart, GameReadouts, ParamControl } from '@knj/ui/game';
+import {
+  ChoiceControl,
+  GameChart,
+  GameReadouts,
+  LabCards,
+  LabChartCard,
+  LabInsight,
+  LabObservations,
+  LabStage,
+  ParamControl,
+} from '@knj/ui/game';
 import { type SceneCamera, useViewMode, ViewToggle } from '@knj/ui/game3d';
 import { Pause, Play, RotateCcw, Scan } from 'lucide-react';
 import { useTranslations } from 'next-intl';
@@ -203,15 +213,25 @@ export default function CircuitLab({
     'grid size-11 place-items-center rounded-full border border-border bg-surface/80 text-text backdrop-blur transition-colors duration-150 hover:bg-surface-muted';
 
   return (
-    <div className="flex flex-col gap-6">
-      {header}
-      <section
-        aria-label={t('workspace')}
-        className="lab-studio overflow-clip rounded-xl bg-bg text-text shadow-raised"
-        data-testid="lab-studio"
-      >
-        <div className="relative">
-          <div className="relative">
+    <div className="flex flex-col gap-10">
+      <LabStage
+        label={t('workspace')}
+        testId="lab-studio"
+        intro={header}
+        toolbar={
+          <>
+            <ViewToggle
+              view={view.view}
+              canUse3d={view.webgl}
+              onChange={view.choose}
+              label={t('view.label')}
+            />
+            <LabThemeToggle />
+            <LabFullscreenToggle />
+          </>
+        }
+        scene={
+          <div className="relative overflow-clip rounded-[20px]">
             {view.ready && view.view === '3d' && view.quality !== '2d' ? (
               <BoardScene3D
                 quality={view.quality === 'high' ? 'high' : 'low'}
@@ -242,7 +262,7 @@ export default function CircuitLab({
                 fixed
               />
             ) : (
-              <div className="px-4 pt-20 pb-24 lg:pl-[22rem]">
+              <div className="px-4 pt-6 pb-24">
                 <CircuitSide2D
                   params={params}
                   tau={time.tau}
@@ -252,17 +272,6 @@ export default function CircuitLab({
                 />
               </div>
             )}
-
-            <div className="absolute top-4 right-4 flex items-center gap-2">
-              <LabThemeToggle />
-              <LabFullscreenToggle />
-              <ViewToggle
-                view={view.view}
-                canUse3d={view.webgl}
-                onChange={view.choose}
-                label={t('view.label')}
-              />
-            </div>
             {/* The switch of the circuit: «Запуск» closes it, «Пауза» opens it. */}
             <div
               role="group"
@@ -302,54 +311,37 @@ export default function CircuitLab({
                 </button>
               ) : null}
             </div>
+            {view.degraded ? (
+              <p className="absolute bottom-4 left-4 max-w-sm rounded-md bg-surface/90 px-3 py-2 text-xs text-text-muted">
+                {t('view.degraded')}
+              </p>
+            ) : null}
           </div>
-
-          {/* Parameters over the scene (below it on narrow screens). */}
-          <div className="flex flex-col gap-4 border-b border-border/70 p-4 lg:absolute lg:top-5 lg:left-5 lg:max-h-[calc(100%-2.5rem)] lg:w-80 lg:overflow-y-auto lg:rounded-lg lg:border lg:bg-bg/75 lg:p-5 lg:backdrop-blur-md">
-            {controls}
-            <p className="text-xs text-text-muted" aria-live="polite" data-testid="save-status">
-              {!canSave
-                ? t('notSaved')
-                : saveStatus === 'pending'
-                  ? t('saving')
-                  : saveStatus === 'saved'
-                    ? t('savedNow')
-                    : saveStatus === 'error'
-                      ? t('saveFailed')
-                      : t('questions.saved')}
-            </p>
-          </div>
-
-          {view.degraded ? (
-            <p className="absolute bottom-4 left-4 max-w-sm rounded-md bg-surface/90 px-3 py-2 text-xs text-text-muted lg:left-[22rem]">
-              {t('view.degraded')}
-            </p>
-          ) : null}
-        </div>
-
-        <div className="grid gap-4 border-t border-border/70 p-4 md:p-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
-          <div className="rounded-lg border border-border/70 bg-surface p-4">
-            <GameChart
-              title={m('ivTitle')}
-              xLabel={`U, ${unit('V')}`}
-              yLabel={`I, ${unit('A')}`}
-              label={m('ivTotal')}
-              series={iv(result.R, Umax)}
-              more={[
-                { points: iv(params.R1, Umax), tone: 'success', label: m('ivR1') },
-                { points: iv(params.R2, Umax), tone: 'info', label: m('ivR2') },
-              ]}
-              xMax={Umax}
-              yMax={Math.max(Umax / Math.min(result.R, params.R1, params.R2), 0.01)}
-              marker={{ x: result.U, y: result.U / result.R }}
-              description={m('ivDescription')}
-            />
-          </div>
-          <div className="flex flex-col gap-4 rounded-lg border border-border/70 bg-surface p-4">
-            <p role="status" data-testid="switch-state" className="text-sm font-medium">
-              {closed ? m('closed') : m('open')}
-            </p>
-            <GameReadouts
+        }
+        panel={{
+          title: t('panelTitle'),
+          content: (
+            <div className="flex flex-col gap-4">
+              {controls}
+              <p className="text-xs text-text-muted" aria-live="polite" data-testid="save-status">
+                {!canSave
+                  ? t('notSaved')
+                  : saveStatus === 'pending'
+                    ? t('saving')
+                    : saveStatus === 'saved'
+                      ? t('savedNow')
+                      : saveStatus === 'error'
+                        ? t('saveFailed')
+                        : t('questions.saved')}
+              </p>
+            </div>
+          ),
+          showLabel: t('showPanel'),
+          hideLabel: t('hidePanel'),
+        }}
+        cards={
+          <LabCards>
+            <LabObservations
               title={t('readouts')}
               items={[
                 {
@@ -396,62 +388,99 @@ export default function CircuitLab({
                 },
               ]}
             />
-            <div
-              className="rounded-md border border-border/70 bg-bg px-4 py-3 text-center"
-              data-testid="ohm-card"
-            >
-              <p className="text-xs text-text-muted">{m('ohmCard')}</p>
-              <p className="font-num mt-1 text-lg text-success">{'I = ε / (R + r)'}</p>
-              <p className="font-num mt-1 text-sm text-text-muted">
-                {`${format(result.I)} ${unit('A')} = ${format(params.emf)} ${unit('V')} / (${format(result.R)} + ${format(params.r)}) ${unit('Ohm')}`}
+            <LabChartCard
+              label={t('stage.charts')}
+              tabs={[
+                {
+                  id: 'iv',
+                  label: m('ivTitle'),
+                  content: (
+                    <GameChart
+                      title={m('ivTitle')}
+                      xLabel={`U, ${unit('V')}`}
+                      yLabel={`I, ${unit('A')}`}
+                      label={m('ivTotal')}
+                      series={iv(result.R, Umax)}
+                      more={[
+                        { points: iv(params.R1, Umax), tone: 'success', label: m('ivR1') },
+                        { points: iv(params.R2, Umax), tone: 'info', label: m('ivR2') },
+                      ]}
+                      xMax={Umax}
+                      yMax={Math.max(Umax / Math.min(result.R, params.R1, params.R2), 0.01)}
+                      marker={{ x: result.U, y: result.U / result.R }}
+                      description={m('ivDescription')}
+                    />
+                  ),
+                },
+                {
+                  id: 'power',
+                  label: m('powerTitle'),
+                  content: (
+                    <GameChart
+                      title={m('powerTitle')}
+                      xLabel={`R₁, ${unit('Ohm')}`}
+                      yLabel={`P₁, ${unit('W')}`}
+                      series={Array.from({ length: 41 }, (_, i) => {
+                        const R1 = 1 + (99 * i) / 40;
+                        return { x: R1, y: circuit.compute({ ...params, R1 }).P1 };
+                      })}
+                      xMax={100}
+                      yMax={Math.max(
+                        ...Array.from(
+                          { length: 41 },
+                          (_, i) => circuit.compute({ ...params, R1: 1 + (99 * i) / 40 }).P1,
+                        ),
+                        0.01,
+                      )}
+                      marker={{ x: params.R1, y: result.P1 }}
+                      description={m('powerDescription')}
+                    />
+                  ),
+                },
+              ]}
+            />
+            <LabInsight title={t('stage.insight')}>
+              <p role="status" data-testid="switch-state" className="font-medium text-text">
+                {closed ? m('closed') : m('open')}
               </p>
-            </div>
-            <p className="text-sm text-text-muted" data-testid="rule">
-              {parallel
-                ? m('ruleParallel', {
-                    I1: format(result.I1),
-                    I2: format(result.I2),
-                    I: format(result.I),
-                  })
-                : m('ruleSeries', {
-                    U1: format(result.U1),
-                    U2: format(result.U2),
-                    U: format(result.U),
-                  })}
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <GameReadouts
-        title={m('resultsTitle')}
-        items={RESULT_KEYS.map((k) => ({
-          id: `calc-${k}`,
-          label: m(`results.${k}`),
-          symbol: circuit.results[k].symbol,
-          value: format(result[k]),
-          unit: unit(circuit.results[k].unit),
-        }))}
-      />
-      <GameChart
-        title={m('powerTitle')}
-        xLabel={`R₁, ${unit('Ohm')}`}
-        yLabel={`P₁, ${unit('W')}`}
-        series={Array.from({ length: 41 }, (_, i) => {
-          const R1 = 1 + (99 * i) / 40;
-          return { x: R1, y: circuit.compute({ ...params, R1 }).P1 };
-        })}
-        xMax={100}
-        yMax={Math.max(
-          ...Array.from(
-            { length: 41 },
-            (_, i) => circuit.compute({ ...params, R1: 1 + (99 * i) / 40 }).P1,
-          ),
-          0.01,
-        )}
-        marker={{ x: params.R1, y: result.P1 }}
-        description={m('powerDescription')}
-      />
+              <p className="text-sm text-text-muted" data-testid="rule">
+                {parallel
+                  ? m('ruleParallel', {
+                      I1: format(result.I1),
+                      I2: format(result.I2),
+                      I: format(result.I),
+                    })
+                  : m('ruleSeries', {
+                      U1: format(result.U1),
+                      U2: format(result.U2),
+                      U: format(result.U),
+                    })}
+              </p>
+              <div
+                className="rounded-md border border-border/70 bg-bg px-4 py-3 text-center"
+                data-testid="ohm-card"
+              >
+                <p className="text-xs text-text-muted">{m('ohmCard')}</p>
+                <p className="font-num mt-1 text-lg text-success">{'I = ε / (R + r)'}</p>
+                <p className="font-num mt-1 text-sm text-text-muted">
+                  {`${format(result.I)} ${unit('A')} = ${format(params.emf)} ${unit('V')} / (${format(result.R)} + ${format(params.r)}) ${unit('Ohm')}`}
+                </p>
+              </div>
+            </LabInsight>
+          </LabCards>
+        }
+      >
+        <GameReadouts
+          title={m('resultsTitle')}
+          items={RESULT_KEYS.map((k) => ({
+            id: `calc-${k}`,
+            label: m(`results.${k}`),
+            symbol: circuit.results[k].symbol,
+            value: format(result[k]),
+            unit: unit(circuit.results[k].unit),
+          }))}
+        />
+      </LabStage>
       {children}
     </div>
   );

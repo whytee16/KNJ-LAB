@@ -8,7 +8,16 @@ import {
   type UniformMotionParams,
 } from '@knj/physics';
 import type { Locale } from '@knj/i18n';
-import { GameChart, GameReadouts, ParamControl, ticks, useMeasuredWidth } from '@knj/ui/game';
+import {
+  GameChart,
+  LabCards,
+  LabChartCard,
+  LabInsight,
+  LabObservations,
+  ParamControl,
+  ticks,
+  useMeasuredWidth,
+} from '@knj/ui/game';
 import { useTranslations } from 'next-intl';
 import dynamic from 'next/dynamic';
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
@@ -258,9 +267,9 @@ export default function UniformMotionLab({
           />
         </div>
       }
-      below={
-        <>
-          <GameReadouts
+      cards={
+        <LabCards>
+          <LabObservations
             title={t('readouts')}
             items={[
               {
@@ -274,23 +283,39 @@ export default function UniformMotionLab({
               { id: 'x', label: m('readouts.x'), symbol: 'x', value: format(x), unit: unit('m') },
             ]}
           />
-          <p className="text-sm" data-testid="formula">
-            <span className="text-text-muted">{m('formula')}: </span>
-            <span className="tabular-nums">
-              {`S = v · t = ${format(params.v)} · ${format(params.t)} = ${format(result.S)} ${unit('m')}`}
-            </span>
-          </p>
-          <GameChart
-            title={m('chartTitle')}
-            xLabel={`t, ${unit('s')}`}
-            yLabel={`S, ${unit('m')}`}
-            series={pathSeries(params)}
-            xMax={Math.max(params.t, 1)}
-            yMax={Math.max(result.S, 1)}
-            marker={{ x: Math.min(tau, params.t), y: S }}
-            description={m('chartDescription', { v: format(params.v), S: format(result.S) })}
+          <LabChartCard
+            label={t('stage.charts')}
+            tabs={[
+              {
+                id: 'path',
+                label: m('chartTitle'),
+                content: (
+                  <GameChart
+                    title={m('chartTitle')}
+                    xLabel={`t, ${unit('s')}`}
+                    yLabel={`S, ${unit('m')}`}
+                    series={pathSeries(params)}
+                    xMax={Math.max(params.t, 1)}
+                    yMax={Math.max(result.S, 1)}
+                    marker={{ x: Math.min(tau, params.t), y: S }}
+                    description={m('chartDescription', {
+                      v: format(params.v),
+                      S: format(result.S),
+                    })}
+                  />
+                ),
+              },
+            ]}
           />
-        </>
+          <LabInsight title={t('stage.insight')}>
+            <p className="text-sm" data-testid="formula">
+              <span className="text-text-muted">{m('formula')}: </span>
+              <span className="tabular-nums">
+                {`S = v · t = ${format(params.v)} · ${format(params.t)} = ${format(result.S)} ${unit('m')}`}
+              </span>
+            </p>
+          </LabInsight>
+        </LabCards>
       }
     >
       {children}

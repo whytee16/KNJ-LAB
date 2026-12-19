@@ -26,7 +26,7 @@ import {
   type BoardState,
 } from '@knj/physics';
 import { cn } from '@knj/ui';
-import { fmtNum, GameChart } from '@knj/ui/game';
+import { fmtNum, GameChart, LabStage } from '@knj/ui/game';
 import { type SceneCamera, useViewMode, ViewToggle } from '@knj/ui/game3d';
 import {
   Activity,
@@ -47,6 +47,7 @@ import { useTranslations } from 'next-intl';
 import dynamic from 'next/dynamic';
 import {
   useCallback,
+  useContext,
   useEffect,
   useMemo,
   useRef,
@@ -75,7 +76,7 @@ import {
 import { EXPLODABLE, type PartKey } from './board-parts3d';
 import type { BoardPicker } from './board-scene3d';
 import { Readout, Select } from './geometry/shared';
-import { KitFrame, type KitViewProps } from './kit-frame';
+import { KitFrame, KitNoticeContext, type KitViewProps } from './kit-frame';
 
 type K = ReturnType<typeof useTranslations<'labs.kit'>>;
 
@@ -258,6 +259,7 @@ function Studio({
 }) {
   const u = (x: string) => k(`units.${x}` as 'units.m');
   const lt = useTranslations('labs');
+  const kitFrame = useContext(KitNoticeContext);
   const view = useViewMode();
   const camera = useRef<SceneCamera | null>(null);
   const picker = useRef<BoardPicker | null>(null);
@@ -558,416 +560,415 @@ function Studio({
       : null;
 
   return (
-    <div className="flex flex-col gap-6">
-      <section
-        aria-label={t('studio.label')}
-        className="lab-studio overflow-clip rounded-xl bg-bg text-text shadow-raised"
-        data-testid="lab-studio"
-      >
-        <div className="grid lg:grid-cols-[minmax(0,1fr)_21rem]">
-          {/* 3D world. */}
-          <div className="min-w-0">
-            <div className="relative">
-              {three ? (
-                <BoardScene3D
-                  quality={view.quality === 'high' ? 'high' : 'low'}
-                  onFps={view.reportFps}
-                  onContextLost={view.lost}
-                  height={SCENE_HEIGHT}
-                  label={t('studio.scene3d')}
-                  resetLabel={lt('view.resetCamera')}
-                  state={state}
-                  run={run}
-                  selected={selected}
-                  tool={tool}
-                  jumperFrom={jumperFrom}
-                  onNode={onNode}
-                  onPress={press}
-                  xray={xray}
-                  charges={charges}
-                  speed={animSpeed}
-                  explodeId={explodeId}
-                  ghost={ghost}
-                  caption={caption3d}
-                  partName={(p: PartKey) => t(`parts.${p}`)}
-                  burntText={t('burnt')}
-                  needle={needle}
-                  onSelect={select}
-                  onPlace={(s) => tool !== 'select' && tool !== 'jumper' && place(s, tool)}
-                  onMove={move}
-                  cameraRef={camera}
-                  frame={frame}
-                  onPicker={onPicker}
-                />
-              ) : (
-                <div className="flex flex-col gap-3 p-4 pt-20">
-                  {palette(false)}
-                  <Board
+    <>
+      <LabStage
+        label={t('studio.label')}
+        testId="lab-studio"
+        intro={kitFrame.header}
+        toolbar={
+          <>
+            <ViewToggle
+              view={view.view}
+              canUse3d={view.webgl}
+              onChange={view.choose}
+              label={lt('view.label')}
+            />
+            <LabThemeToggle />
+            <LabFullscreenToggle />
+          </>
+        }
+        scene={
+          <div className="min-w-0 overflow-clip rounded-[20px]">
+            <div className="min-w-0">
+              <div className="relative">
+                {three ? (
+                  <BoardScene3D
+                    quality={view.quality === 'high' ? 'high' : 'low'}
+                    onFps={view.reportFps}
+                    onContextLost={view.lost}
+                    height={SCENE_HEIGHT}
+                    label={t('studio.scene3d')}
+                    resetLabel={lt('view.resetCamera')}
                     state={state}
                     run={run}
-                    tool={tool}
                     selected={selected}
-                    onSelect={select}
-                    onPlace={(x, y, dir) =>
-                      tool !== 'select' && tool !== 'jumper' && place({ x, y, dir }, tool)
-                    }
+                    tool={tool}
                     jumperFrom={jumperFrom}
                     onNode={onNode}
                     onPress={press}
-                    label={label}
-                    hideI={hideI}
-                    hideU={hideU}
-                    sceneLabel={t('sceneLabel')}
+                    xray={xray}
+                    charges={charges}
+                    speed={animSpeed}
+                    explodeId={explodeId}
+                    ghost={ghost}
+                    caption={caption3d}
+                    partName={(p: PartKey) => t(`parts.${p}`)}
                     burntText={t('burnt')}
-                    look={look}
+                    needle={needle}
+                    onSelect={select}
+                    onPlace={(s) => tool !== 'select' && tool !== 'jumper' && place(s, tool)}
+                    onMove={move}
+                    cameraRef={camera}
+                    frame={frame}
+                    onPicker={onPicker}
                   />
-                </div>
-              )}
-              {three ? (
-                <div className="pointer-events-none absolute top-4 bottom-4 left-4 flex flex-col max-md:hidden">
-                  {palette(true)}
-                </div>
-              ) : null}
-              <div className="absolute top-4 right-4 flex items-center gap-2">
-                <LabThemeToggle />
-                <LabFullscreenToggle />
-                <ViewToggle
-                  view={view.view}
-                  canUse3d={view.webgl}
-                  onChange={view.choose}
-                  label={lt('view.label')}
-                />
-              </div>
-              {three ? (
-                <>
-                  <p className="pointer-events-none absolute bottom-4 left-20 max-w-xs text-xs text-text-muted max-sm:hidden">
-                    {toolHint ?? (tool === 'select' ? t('studio.hint3d') : t('hintPlace'))}
-                  </p>
-                  <div
-                    role="group"
-                    aria-label={lt('workbench.navigation')}
-                    className="absolute right-4 bottom-4 flex items-center gap-2"
-                  >
-                    <button
-                      type="button"
-                      onClick={() => camera.current?.zoom(0.8)}
-                      aria-label={lt('workbench.zoomIn')}
-                      title={lt('workbench.zoomIn')}
-                      className={iconButton}
-                    >
-                      <ZoomIn aria-hidden="true" size={18} />
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => camera.current?.zoom(1.25)}
-                      aria-label={lt('workbench.zoomOut')}
-                      title={lt('workbench.zoomOut')}
-                      className={iconButton}
-                    >
-                      <ZoomOut aria-hidden="true" size={18} />
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setSpin(!spin)}
-                      aria-pressed={spin}
-                      aria-label={t('studio.spin')}
-                      title={t('studio.spin')}
-                      className={iconButton}
-                      data-testid="board-spin"
-                    >
-                      <Rotate3d aria-hidden="true" size={18} />
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setSpin(false);
-                        camera.current?.reset();
-                      }}
-                      aria-label={lt('view.resetCamera')}
-                      title={lt('view.resetCamera')}
-                      className={iconButton}
-                    >
-                      <Scan aria-hidden="true" size={18} />
-                    </button>
-                  </div>
-                </>
-              ) : null}
-              {view.degraded ? (
-                <p className="absolute bottom-20 left-4 max-w-sm rounded-md bg-surface/90 px-3 py-2 text-xs text-text-muted">
-                  {lt('view.degraded')}
-                </p>
-              ) : null}
-            </div>
-            {three ? <div className="p-3 md:hidden">{palette(false)}</div> : null}
-          </div>
-
-          {/* Object inspector. */}
-          <aside
-            aria-labelledby="board-inspector"
-            className="flex flex-col gap-4 border-t border-border/70 p-4 md:p-5 lg:border-t-0 lg:border-l"
-          >
-            <h2
-              id="board-inspector"
-              className="text-xs font-semibold tracking-wide text-text-muted uppercase"
-            >
-              {t('studio.inspector')}
-            </h2>
-            {sel ? (
-              <div className="flex flex-col gap-4" data-testid="board-selected">
-                <div>
-                  <p className="text-lg font-semibold" id="board-sel">
-                    {label(sel) === t(`kinds.${sel.kind}`) || isJumper(sel)
-                      ? label(sel)
-                      : `${label(sel)} · ${t(`kinds.${sel.kind}`)}`}
-                  </p>
-                  {selBurnt ? <p className="text-sm text-danger">{t('burnt')}</p> : null}
-                </div>
-                {sel.kind === 'switch' ? (
-                  <button
-                    type="button"
-                    onClick={() => patch({ closed: sel.closed === false })}
-                    className="inline-flex min-h-11 items-center justify-center rounded-full bg-accent px-5 font-semibold text-accent-contrast transition-colors duration-150 hover:bg-accent-hover"
-                    data-testid="board-toggle"
-                  >
-                    {sel.closed === false ? t('studio.close') : t('studio.open')}
-                  </button>
-                ) : null}
-                {sel.kind === 'button' ? (
-                  <button
-                    type="button"
-                    aria-pressed={sel.closed === true}
-                    onPointerDown={(ev) => {
-                      ev.currentTarget.setPointerCapture?.(ev.pointerId);
-                      press(sel.id, true);
-                    }}
-                    onPointerUp={() => press(sel.id, false)}
-                    onPointerCancel={() => press(sel.id, false)}
-                    onKeyDown={(ev) => {
-                      if ((ev.key === ' ' || ev.key === 'Enter') && !ev.repeat) {
-                        ev.preventDefault();
-                        press(sel.id, true);
+                ) : (
+                  <div className="flex flex-col gap-3 p-1 pt-3 sm:p-4">
+                    {palette(false)}
+                    <Board
+                      state={state}
+                      run={run}
+                      tool={tool}
+                      selected={selected}
+                      onSelect={select}
+                      onPlace={(x, y, dir) =>
+                        tool !== 'select' && tool !== 'jumper' && place({ x, y, dir }, tool)
                       }
-                    }}
-                    onKeyUp={(ev) => {
-                      if (ev.key === ' ' || ev.key === 'Enter') press(sel.id, false);
-                    }}
-                    onBlur={() => press(sel.id, false)}
-                    onContextMenu={(ev) => ev.preventDefault()}
-                    className="inline-flex min-h-11 touch-none items-center justify-center rounded-full bg-accent px-5 font-semibold text-accent-contrast transition-colors duration-150 select-none hover:bg-accent-hover aria-pressed:bg-accent-hover"
-                    data-testid="board-press"
-                  >
-                    {sel.closed ? t('studio.pressed') : t('studio.press')}
-                  </button>
+                      jumperFrom={jumperFrom}
+                      onNode={onNode}
+                      onPress={press}
+                      label={label}
+                      hideI={hideI}
+                      hideU={hideU}
+                      sceneLabel={t('sceneLabel')}
+                      burntText={t('burnt')}
+                      look={look}
+                    />
+                  </div>
+                )}
+                {three ? (
+                  <div className="pointer-events-none absolute top-4 bottom-4 left-4 flex flex-col max-md:hidden">
+                    {palette(true)}
+                  </div>
                 ) : null}
-                <ElementFields e={sel} patch={patch} t={t} u={u} />
-                {run && !selBurnt ? (
-                  <dl className="grid grid-cols-3 gap-2" data-testid="board-sel-values">
-                    {(
-                      [
-                        [
-                          'I',
-                          hideI
-                            ? '?'
-                            : `${fine(Math.abs(isSource(sel) ? sourceCurrent(run, sel) : (run.I[sel.id] ?? 0)))} ${u('A')}`,
-                          'text-warning',
-                        ],
-                        [
-                          'U',
-                          hideU ? '?' : `${fmtNum(Math.abs(voltage(run, sel)), 3)} ${u('V')}`,
-                          'text-info',
-                        ],
-                        [
-                          'P',
-                          hideP || hideI || hideU
-                            ? '?'
-                            : `${fmtNum(Math.abs(powerOf(run, sel)), 3)} ${u('W')}`,
-                          'text-success',
-                        ],
-                      ] as const
-                    ).map(([q, v, tone]) => (
-                      <div
-                        key={q}
-                        className="rounded-md border border-border/70 bg-surface px-2.5 py-2"
+                {three ? (
+                  <>
+                    <p className="pointer-events-none absolute bottom-4 left-20 max-w-xs text-xs text-text-muted max-sm:hidden">
+                      {toolHint ?? (tool === 'select' ? t('studio.hint3d') : t('hintPlace'))}
+                    </p>
+                    <div
+                      role="group"
+                      aria-label={lt('workbench.navigation')}
+                      className="absolute right-4 bottom-4 flex items-center gap-2"
+                    >
+                      <button
+                        type="button"
+                        onClick={() => camera.current?.zoom(0.8)}
+                        aria-label={lt('workbench.zoomIn')}
+                        title={lt('workbench.zoomIn')}
+                        className={iconButton}
                       >
-                        <dt className="text-xs text-text-muted">{t(`value.${q}`)}</dt>
-                        <dd className={cn('font-num text-sm font-semibold', tone)}>{v}</dd>
-                      </div>
-                    ))}
-                  </dl>
+                        <ZoomIn aria-hidden="true" size={18} />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => camera.current?.zoom(1.25)}
+                        aria-label={lt('workbench.zoomOut')}
+                        title={lt('workbench.zoomOut')}
+                        className={iconButton}
+                      >
+                        <ZoomOut aria-hidden="true" size={18} />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setSpin(!spin)}
+                        aria-pressed={spin}
+                        aria-label={t('studio.spin')}
+                        title={t('studio.spin')}
+                        className={iconButton}
+                        data-testid="board-spin"
+                      >
+                        <Rotate3d aria-hidden="true" size={18} />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setSpin(false);
+                          camera.current?.reset();
+                        }}
+                        aria-label={lt('view.resetCamera')}
+                        title={lt('view.resetCamera')}
+                        className={iconButton}
+                      >
+                        <Scan aria-hidden="true" size={18} />
+                      </button>
+                    </div>
+                  </>
                 ) : null}
-                {sel.kind === 'lamp' && run && !selBurnt && !(hideP || hideI || hideU) ? (
-                  <p className="text-sm text-text-muted" data-testid="board-brightness">
-                    {t('studio.brightness', {
-                      p: fmtNum((100 * Math.abs(powerOf(run, sel))) / ratedPower(sel), 0),
-                    })}
+                {view.degraded ? (
+                  <p className="absolute bottom-20 left-4 max-w-sm rounded-md bg-surface/90 px-3 py-2 text-xs text-text-muted">
+                    {lt('view.degraded')}
                   </p>
                 ) : null}
-                {sel.kind === 'resistor' ? (
-                  <p className="text-sm text-text-muted">
-                    {t('studio.bands', {
-                      bands: resistorBands(sel.R ?? 10)
-                        .map((b) => t(`bands.${b}`))
-                        .join(', '),
-                    })}
-                  </p>
-                ) : null}
-                {sel.kind === 'battery' ? (
-                  <p className="text-sm text-text-muted">{t('studio.polarity')}</p>
-                ) : null}
-                {isJumper(sel) ? (
-                  <p className="text-sm text-text-muted">{t('jumperInfo')}</p>
-                ) : null}
-                {sel.kind === 'capacitor' ? (
-                  <CapacitorInside
-                    e={sel}
-                    state={state}
-                    t={t}
-                    onDischarge={() => patch({ uc: 0 })}
-                  />
-                ) : null}
-                {sel.kind === 'led' ? (
-                  <p className="text-sm text-text-muted">
-                    {t('studio.ledInfo', { u: fmtNum(ledVf(sel), 2) })}
-                  </p>
-                ) : null}
-                {sel.kind === 'ammeter' || sel.kind === 'voltmeter' ? (
-                  <MeterInside e={sel} t={t} u={u} />
-                ) : null}
-                <div className="flex flex-wrap gap-2">
-                  {three && EXPLODABLE.has(sel.kind) ? (
+              </div>
+              {three ? <div className="p-3 md:hidden">{palette(false)}</div> : null}
+            </div>
+          </div>
+        }
+        panel={{
+          title: t('studio.inspector'),
+          content: (
+            <div className="flex flex-col gap-4" data-testid="board-inspector">
+              {sel ? (
+                <div className="flex flex-col gap-4" data-testid="board-selected">
+                  <div>
+                    <p className="text-lg font-semibold" id="board-sel">
+                      {label(sel) === t(`kinds.${sel.kind}`) || isJumper(sel)
+                        ? label(sel)
+                        : `${label(sel)} · ${t(`kinds.${sel.kind}`)}`}
+                    </p>
+                    {selBurnt ? <p className="text-sm text-danger">{t('burnt')}</p> : null}
+                  </div>
+                  {sel.kind === 'switch' ? (
                     <button
                       type="button"
-                      aria-pressed={explodeId === sel.id}
-                      onClick={() => {
-                        const on = explodeId !== sel.id;
-                        setExplodeId(on ? sel.id : null);
-                        if (on) {
-                          // Come closer to see the parts.
-                          const { at } = edgeFrame(sel);
-                          setXray(false);
-                          setSpin(false);
-                          // A meter is small: come closer to see its mechanism.
-                          const meter = sel.kind === 'ammeter' || sel.kind === 'voltmeter';
-                          camera.current?.focus?.(
-                            [at[0], meter ? 0.65 : 1.4, at[2]],
-                            meter ? 3 : 5.2,
-                          );
+                      onClick={() => patch({ closed: sel.closed === false })}
+                      className="inline-flex min-h-11 items-center justify-center rounded-full bg-accent px-5 font-semibold text-accent-contrast transition-colors duration-150 hover:bg-accent-hover"
+                      data-testid="board-toggle"
+                    >
+                      {sel.closed === false ? t('studio.close') : t('studio.open')}
+                    </button>
+                  ) : null}
+                  {sel.kind === 'button' ? (
+                    <button
+                      type="button"
+                      aria-pressed={sel.closed === true}
+                      onPointerDown={(ev) => {
+                        ev.currentTarget.setPointerCapture?.(ev.pointerId);
+                        press(sel.id, true);
+                      }}
+                      onPointerUp={() => press(sel.id, false)}
+                      onPointerCancel={() => press(sel.id, false)}
+                      onKeyDown={(ev) => {
+                        if ((ev.key === ' ' || ev.key === 'Enter') && !ev.repeat) {
+                          ev.preventDefault();
+                          press(sel.id, true);
                         }
                       }}
-                      className={chip(explodeId === sel.id)}
-                      data-testid="board-explode"
-                    >
-                      {explodeId === sel.id ? t('studio.assemble') : t('studio.explode')}
-                    </button>
-                  ) : null}
-                  {three ? (
-                    <button
-                      type="button"
-                      onClick={() => {
-                        const { at } = edgeFrame(sel);
-                        setSpin(false);
-                        camera.current?.focus?.([at[0], 0.7, at[2]], 4);
+                      onKeyUp={(ev) => {
+                        if (ev.key === ' ' || ev.key === 'Enter') press(sel.id, false);
                       }}
-                      className={chip(false)}
+                      onBlur={() => press(sel.id, false)}
+                      onContextMenu={(ev) => ev.preventDefault()}
+                      className="inline-flex min-h-11 touch-none items-center justify-center rounded-full bg-accent px-5 font-semibold text-accent-contrast transition-colors duration-150 select-none hover:bg-accent-hover aria-pressed:bg-accent-hover"
+                      data-testid="board-press"
                     >
-                      <Focus aria-hidden="true" size={16} />
-                      {t('studio.focus')}
+                      {sel.closed ? t('studio.pressed') : t('studio.press')}
                     </button>
                   ) : null}
-                  {isSource(sel) ||
-                  sel.kind === 'ammeter' ||
-                  sel.kind === 'voltmeter' ||
-                  sel.kind === 'led' ? (
-                    <button
-                      type="button"
-                      className={chip(false)}
-                      onClick={() => patch({ rev: !sel.rev })}
-                      data-testid="board-flip"
-                    >
-                      {t('flip')}
-                    </button>
-                  ) : null}
-                  {sel.kind !== 'wire' && !isSource(sel) && hidden === null ? (
-                    <button
-                      type="button"
-                      aria-pressed={probes.includes(sel.id)}
-                      className={chip(probes.includes(sel.id))}
-                      onClick={() =>
-                        setProbes((p) =>
-                          p.includes(sel.id)
-                            ? p.filter((id) => id !== sel.id)
-                            : [...p, sel.id].slice(-MAX_PROBES),
-                        )
-                      }
-                      data-testid="board-probe"
-                    >
-                      <Activity aria-hidden="true" size={16} />
-                      {probes.includes(sel.id) ? t('studio.probeRemove') : t('studio.probeAdd')}
-                    </button>
-                  ) : null}
-                  {selBurnt ? (
-                    <button
-                      type="button"
-                      className={chip(false)}
-                      onClick={() => set({ burnt: state.burnt.filter((id) => id !== sel.id) })}
-                      data-testid="board-replace"
-                    >
-                      {t('replace')}
-                    </button>
-                  ) : null}
-                  <button
-                    type="button"
-                    className={chip(false)}
-                    onClick={() => {
-                      set({
-                        elements: state.elements.filter((e) => e.id !== sel.id),
-                        burnt: state.burnt.filter((id) => id !== sel.id),
-                      });
-                      select(null);
-                    }}
-                    data-testid="board-delete"
-                  >
-                    {t('delete')}
-                  </button>
-                </div>
-              </div>
-            ) : (
-              <p className="text-sm text-text-muted">{t('studio.nothing')}</p>
-            )}
-            <div className="mt-auto flex flex-col gap-2 border-t border-border/70 pt-4">
-              <h3 className="text-sm font-semibold">{t('studio.parts')}</h3>
-              {state.elements.length ? (
-                <ul className="flex max-h-56 flex-wrap gap-1.5 overflow-y-auto">
-                  {state.elements
-                    .filter((e) => e.kind !== 'wire')
-                    .map((e) => (
-                      <li key={e.id}>
-                        <button
-                          type="button"
-                          aria-pressed={e.id === selected}
-                          onClick={() => select(e.id === selected ? null : e.id)}
-                          className={cn(
-                            'min-h-9 rounded-full border px-3 text-sm',
-                            e.id === selected
-                              ? 'border-accent text-text'
-                              : 'border-border text-text-muted hover:bg-surface-muted',
-                            state.burnt.includes(e.id) && 'text-danger',
-                          )}
-                          data-part-kind={e.kind}
+                  <ElementFields e={sel} patch={patch} t={t} u={u} />
+                  {run && !selBurnt ? (
+                    <dl className="grid grid-cols-3 gap-2" data-testid="board-sel-values">
+                      {(
+                        [
+                          [
+                            'I',
+                            hideI
+                              ? '?'
+                              : `${fine(Math.abs(isSource(sel) ? sourceCurrent(run, sel) : (run.I[sel.id] ?? 0)))} ${u('A')}`,
+                            'text-warning',
+                          ],
+                          [
+                            'U',
+                            hideU ? '?' : `${fmtNum(Math.abs(voltage(run, sel)), 3)} ${u('V')}`,
+                            'text-info',
+                          ],
+                          [
+                            'P',
+                            hideP || hideI || hideU
+                              ? '?'
+                              : `${fmtNum(Math.abs(powerOf(run, sel)), 3)} ${u('W')}`,
+                            'text-success',
+                          ],
+                        ] as const
+                      ).map(([q, v, tone]) => (
+                        <div
+                          key={q}
+                          className="rounded-md border border-border/70 bg-surface px-2.5 py-2"
                         >
-                          {label(e)}
-                        </button>
-                      </li>
-                    ))}
-                </ul>
+                          <dt className="text-xs text-text-muted">{t(`value.${q}`)}</dt>
+                          <dd className={cn('font-num text-sm font-semibold', tone)}>{v}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                  ) : null}
+                  {sel.kind === 'lamp' && run && !selBurnt && !(hideP || hideI || hideU) ? (
+                    <p className="text-sm text-text-muted" data-testid="board-brightness">
+                      {t('studio.brightness', {
+                        p: fmtNum((100 * Math.abs(powerOf(run, sel))) / ratedPower(sel), 0),
+                      })}
+                    </p>
+                  ) : null}
+                  {sel.kind === 'resistor' ? (
+                    <p className="text-sm text-text-muted">
+                      {t('studio.bands', {
+                        bands: resistorBands(sel.R ?? 10)
+                          .map((b) => t(`bands.${b}`))
+                          .join(', '),
+                      })}
+                    </p>
+                  ) : null}
+                  {sel.kind === 'battery' ? (
+                    <p className="text-sm text-text-muted">{t('studio.polarity')}</p>
+                  ) : null}
+                  {isJumper(sel) ? (
+                    <p className="text-sm text-text-muted">{t('jumperInfo')}</p>
+                  ) : null}
+                  {sel.kind === 'capacitor' ? (
+                    <CapacitorInside
+                      e={sel}
+                      state={state}
+                      t={t}
+                      onDischarge={() => patch({ uc: 0 })}
+                    />
+                  ) : null}
+                  {sel.kind === 'led' ? (
+                    <p className="text-sm text-text-muted">
+                      {t('studio.ledInfo', { u: fmtNum(ledVf(sel), 2) })}
+                    </p>
+                  ) : null}
+                  {sel.kind === 'ammeter' || sel.kind === 'voltmeter' ? (
+                    <MeterInside e={sel} t={t} u={u} />
+                  ) : null}
+                  <div className="flex flex-wrap gap-2">
+                    {three && EXPLODABLE.has(sel.kind) ? (
+                      <button
+                        type="button"
+                        aria-pressed={explodeId === sel.id}
+                        onClick={() => {
+                          const on = explodeId !== sel.id;
+                          setExplodeId(on ? sel.id : null);
+                          if (on) {
+                            // Come closer to see the parts.
+                            const { at } = edgeFrame(sel);
+                            setXray(false);
+                            setSpin(false);
+                            // A meter is small: come closer to see its mechanism.
+                            const meter = sel.kind === 'ammeter' || sel.kind === 'voltmeter';
+                            camera.current?.focus?.(
+                              [at[0], meter ? 0.65 : 1.4, at[2]],
+                              meter ? 3 : 5.2,
+                            );
+                          }
+                        }}
+                        className={chip(explodeId === sel.id)}
+                        data-testid="board-explode"
+                      >
+                        {explodeId === sel.id ? t('studio.assemble') : t('studio.explode')}
+                      </button>
+                    ) : null}
+                    {three ? (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const { at } = edgeFrame(sel);
+                          setSpin(false);
+                          camera.current?.focus?.([at[0], 0.7, at[2]], 4);
+                        }}
+                        className={chip(false)}
+                      >
+                        <Focus aria-hidden="true" size={16} />
+                        {t('studio.focus')}
+                      </button>
+                    ) : null}
+                    {isSource(sel) ||
+                    sel.kind === 'ammeter' ||
+                    sel.kind === 'voltmeter' ||
+                    sel.kind === 'led' ? (
+                      <button
+                        type="button"
+                        className={chip(false)}
+                        onClick={() => patch({ rev: !sel.rev })}
+                        data-testid="board-flip"
+                      >
+                        {t('flip')}
+                      </button>
+                    ) : null}
+                    {sel.kind !== 'wire' && !isSource(sel) && hidden === null ? (
+                      <button
+                        type="button"
+                        aria-pressed={probes.includes(sel.id)}
+                        className={chip(probes.includes(sel.id))}
+                        onClick={() =>
+                          setProbes((p) =>
+                            p.includes(sel.id)
+                              ? p.filter((id) => id !== sel.id)
+                              : [...p, sel.id].slice(-MAX_PROBES),
+                          )
+                        }
+                        data-testid="board-probe"
+                      >
+                        <Activity aria-hidden="true" size={16} />
+                        {probes.includes(sel.id) ? t('studio.probeRemove') : t('studio.probeAdd')}
+                      </button>
+                    ) : null}
+                    {selBurnt ? (
+                      <button
+                        type="button"
+                        className={chip(false)}
+                        onClick={() => set({ burnt: state.burnt.filter((id) => id !== sel.id) })}
+                        data-testid="board-replace"
+                      >
+                        {t('replace')}
+                      </button>
+                    ) : null}
+                    <button
+                      type="button"
+                      className={chip(false)}
+                      onClick={() => {
+                        set({
+                          elements: state.elements.filter((e) => e.id !== sel.id),
+                          burnt: state.burnt.filter((id) => id !== sel.id),
+                        });
+                        select(null);
+                      }}
+                      data-testid="board-delete"
+                    >
+                      {t('delete')}
+                    </button>
+                  </div>
+                </div>
               ) : (
-                <p className="text-sm text-text-muted">{t('studio.empty')}</p>
+                <p className="text-sm text-text-muted">{t('studio.nothing')}</p>
               )}
+              <div className="mt-auto flex flex-col gap-2 border-t border-border/70 pt-4">
+                <h3 className="text-sm font-semibold">{t('studio.parts')}</h3>
+                {state.elements.length ? (
+                  <ul className="flex max-h-56 flex-wrap gap-1.5 overflow-y-auto">
+                    {state.elements
+                      .filter((e) => e.kind !== 'wire')
+                      .map((e) => (
+                        <li key={e.id}>
+                          <button
+                            type="button"
+                            aria-pressed={e.id === selected}
+                            onClick={() => select(e.id === selected ? null : e.id)}
+                            className={cn(
+                              'min-h-9 rounded-full border px-3 text-sm',
+                              e.id === selected
+                                ? 'border-accent text-text'
+                                : 'border-border text-text-muted hover:bg-surface-muted',
+                              state.burnt.includes(e.id) && 'text-danger',
+                            )}
+                            data-part-kind={e.kind}
+                          >
+                            {label(e)}
+                          </button>
+                        </li>
+                      ))}
+                  </ul>
+                ) : (
+                  <p className="text-sm text-text-muted">{t('studio.empty')}</p>
+                )}
+              </div>
             </div>
-          </aside>
-        </div>
-
-        <div className="grid gap-4 border-t border-border/70 p-4 md:p-5 lg:grid-cols-[21rem_minmax(0,1fr)]">
+          ),
+          showLabel: lt('showPanel'),
+          hideLabel: lt('hidePanel'),
+        }}
+        notice={kitFrame.notice}
+      >
+        <div className="grid gap-4 lg:grid-cols-[21rem_minmax(0,1fr)]">
           {/* Experiment controls. */}
           <div
             role="group"
@@ -1226,39 +1227,39 @@ function Studio({
             ) : null}
           </div>
         </div>
-      </section>
-
-      {hidden === null && src && r > 0 && Rext !== undefined && values.I !== undefined ? (
-        <section className="grid gap-6 lg:grid-cols-2">
-          <GameChart
-            title={t('chartP')}
-            xLabel={`R, ${u('Ohm')}`}
-            yLabel={`P, ${u('W')}`}
-            series={Array.from({ length: 121 }, (_, i) => {
-              const R = (Math.max(4 * r, 1.5 * Rext) * i) / 120;
-              return { x: R, y: (E * E * R) / (R + r) ** 2 };
-            })}
-            xMax={Math.max(4 * r, 1.5 * Rext)}
-            yMax={((E * E) / (4 * r)) * 1.15}
-            marker={{ x: Rext, y: (E * E * Rext) / (Rext + r) ** 2 }}
-            description={t('chartPText')}
-          />
-          <GameChart
-            title={t('chartU')}
-            xLabel={`I, ${u('A')}`}
-            yLabel={`U, ${u('V')}`}
-            series={[
-              { x: 0, y: E },
-              { x: E / r, y: 0 },
-            ]}
-            xMax={(E / r) * 1.05}
-            yMax={E * 1.15}
-            marker={{ x: values.I, y: values.U ?? 0 }}
-            description={t('chartUText')}
-          />
-        </section>
-      ) : null}
-    </div>
+        {hidden === null && src && r > 0 && Rext !== undefined && values.I !== undefined ? (
+          <section className="grid gap-6 lg:grid-cols-2">
+            <GameChart
+              title={t('chartP')}
+              xLabel={`R, ${u('Ohm')}`}
+              yLabel={`P, ${u('W')}`}
+              series={Array.from({ length: 121 }, (_, i) => {
+                const R = (Math.max(4 * r, 1.5 * Rext) * i) / 120;
+                return { x: R, y: (E * E * R) / (R + r) ** 2 };
+              })}
+              xMax={Math.max(4 * r, 1.5 * Rext)}
+              yMax={((E * E) / (4 * r)) * 1.15}
+              marker={{ x: Rext, y: (E * E * Rext) / (Rext + r) ** 2 }}
+              description={t('chartPText')}
+            />
+            <GameChart
+              title={t('chartU')}
+              xLabel={`I, ${u('A')}`}
+              yLabel={`U, ${u('V')}`}
+              series={[
+                { x: 0, y: E },
+                { x: E / r, y: 0 },
+              ]}
+              xMax={(E / r) * 1.05}
+              yMax={E * 1.15}
+              marker={{ x: values.I, y: values.U ?? 0 }}
+              description={t('chartUText')}
+            />
+          </section>
+        ) : null}
+        {kitFrame.after}
+      </LabStage>
+    </>
   );
 }
 

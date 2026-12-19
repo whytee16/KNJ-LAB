@@ -1,12 +1,12 @@
 'use client';
 
-import { useId, useState, type ReactNode } from 'react';
-import { StudioFrameContext } from './studio-frame.ts';
-import { cn } from '../cn.ts';
+import type { ReactNode } from 'react';
+import { LabStage } from './stage.tsx';
 
 /**
- * Lab frame: header, workspace and a parameter panel. Desktop — panel on the right;
- * mobile — workspace on top and the panel as a collapsible bottom sheet.
+ * Lab frame on the lab stage (stage.tsx): the title block, the workspace and the floating
+ * parameter panel, then the cards. What goes below the lab (instructions, questions,
+ * navigation) stays outside the frame.
  */
 export function GameLayout({
   header,
@@ -15,6 +15,10 @@ export function GameLayout({
   panelTitle,
   showPanelLabel,
   hidePanelLabel,
+  toolbar,
+  cards,
+  more,
+  label,
   children,
 }: {
   header: ReactNode;
@@ -23,49 +27,34 @@ export function GameLayout({
   panelTitle: string;
   showPanelLabel: string;
   hidePanelLabel: string;
+  /** View tools (3D/2D, theme, full screen) under the title block. */
+  toolbar?: ReactNode;
+  /** Card row under the scene (LabCards). */
+  cards?: ReactNode;
+  /** More of the lab inside the frame, under the cards. */
+  more?: ReactNode;
+  /** Accessible name of the lab block. */
+  label?: string;
   /** Content below the lab (instructions, questions, navigation). */
   children?: ReactNode;
 }) {
-  const [open, setOpen] = useState(true);
-  const panelId = useId();
   return (
-    <div className="pb-20 lg:pb-0">
-      {header}
-      <StudioFrameContext.Provider value={true}>
-        <div
-          // The lab block is a studio: its palette follows the lab theme (dark or light).
-          className="lab-studio mt-6 grid gap-6 rounded-xl bg-bg p-3 text-text shadow-raised sm:p-4 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start"
-          data-lab-frame=""
-        >
-          <div className="min-w-0">{workspace}</div>
-          <aside
-            aria-label={panelTitle}
-            className={cn(
-              'fixed inset-x-0 bottom-0 z-30 flex max-h-[55svh] flex-col rounded-t-lg border-t border-border bg-surface shadow-card',
-              'lg:sticky lg:top-4 lg:inset-auto lg:z-auto lg:max-h-none lg:rounded-lg lg:border',
-            )}
-          >
-            <div className="flex min-h-12 items-center justify-between gap-3 px-4 lg:pt-2">
-              <h2 className="font-semibold">{panelTitle}</h2>
-              <button
-                type="button"
-                aria-expanded={open}
-                aria-controls={panelId}
-                onClick={() => setOpen((o) => !o)}
-                className="min-h-11 rounded-md px-3 text-sm text-text-muted hover:bg-surface-muted lg:hidden"
-              >
-                {open ? hidePanelLabel : showPanelLabel}
-              </button>
-            </div>
-            <div
-              id={panelId}
-              className={cn('overflow-y-auto px-4 pb-4', open ? 'block' : 'hidden lg:block')}
-            >
-              {panel}
-            </div>
-          </aside>
-        </div>
-      </StudioFrameContext.Provider>
+    <div>
+      <LabStage
+        label={label ?? panelTitle}
+        intro={header}
+        toolbar={toolbar}
+        scene={workspace}
+        panel={{
+          title: panelTitle,
+          content: panel,
+          showLabel: showPanelLabel,
+          hideLabel: hidePanelLabel,
+        }}
+        cards={cards}
+      >
+        {more}
+      </LabStage>
       {children ? <div className="mt-10 flex flex-col gap-10">{children}</div> : null}
     </div>
   );

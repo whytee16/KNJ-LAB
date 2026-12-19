@@ -22,12 +22,20 @@ import {
   type PulleyScheme,
   type PulleysState,
 } from '@knj/physics';
-import { fmtNum, GameChart, InstrumentDial, LabSpeed, useMeasuredWidth } from '@knj/ui/game';
+import {
+  fmtNum,
+  GameChart,
+  InstrumentDial,
+  LabSpeed,
+  useMeasuredWidth,
+  LabCard,
+  LabCards,
+} from '@knj/ui/game';
 import { useTranslations } from 'next-intl';
 import { useEffect, useMemo, useState } from 'react';
 import { useModelTime } from '../use-model-time';
 import { Readout, Select } from './geometry/shared';
-import { KitFrame, type KitViewProps } from './kit-frame';
+import { KitFrame, KitStage, type KitViewProps } from './kit-frame';
 import { NumField } from './num-field';
 
 type T = ReturnType<typeof useTranslations<'labs.kit.pulleys'>>;
@@ -50,6 +58,7 @@ export default function PulleysLab(props: KitViewProps<PulleysState>) {
   const k = useTranslations('labs.kit');
   return (
     <KitFrame
+      framed={false}
       lab={pulleys}
       {...props}
       render={({ state, setState, solution, hidden, conceal, mode }) => (
@@ -120,270 +129,286 @@ function Scene({
   const allQ = loads.flatMap((b) => pts(b.id).map((p) => p.y));
 
   return (
-    <div className="flex flex-col gap-6">
-      <section className="flex flex-col gap-3">
-        <Drawing state={state} run={run} tau={tau} label={t('sceneLabel')} t={t} />
-        <LabSpeed
-          speed={speed}
-          onSpeed={setSpeed}
-          running={time.running}
-          onToggle={() => (time.running ? time.stop() : time.run())}
-          labels={{ play: k('time.play'), pause: k('time.pause'), speed: k('time.speed') }}
-        />
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-          <InstrumentDial
-            name={t('dynamometer')}
-            symbol="T"
-            unit={u('N')}
-            max={DYNAMOMETER.ranges[rng]!.max}
-            reading={dyn}
-            ranges={DYNAMOMETER.ranges.map((r) => r.max)}
-            range={rng}
-            onRange={setRange}
-            digits={2}
-            labels={{
-              overflow: k('instrument.overflow'),
-              burnt: k('instrument.burnt'),
-              reversed: k('instrument.reversed'),
-              range: k('instrument.range'),
-            }}
+    <KitStage
+      scene={
+        <section className="flex flex-col gap-3">
+          <Drawing state={state} run={run} tau={tau} label={t('sceneLabel')} t={t} />
+          <LabSpeed
+            speed={speed}
+            onSpeed={setSpeed}
+            running={time.running}
+            onToggle={() => (time.running ? time.stop() : time.run())}
+            labels={{ play: k('time.play'), pause: k('time.pause'), speed: k('time.speed') }}
           />
-          <Readout label={t('stopwatch')} testId="pulley-time">
-            {fmtNum(tau, 2)} {u('s')}
-          </Readout>
-          <Readout label={t('accelerometer')} testId="pulley-accel">
-            {conceal('a')
-              ? '?'
-              : `${fmtNum(Math.abs(pulleyStateAt(run, loads[0]?.id ?? '', tau).a), 2)} ${u('mps2')}`}
-          </Readout>
-        </div>
-      </section>
-
-      <section className="flex flex-col gap-3" aria-labelledby="pl-params">
-        <h2 id="pl-params" className="text-sm font-semibold">
-          {t('params')}
-        </h2>
-        <div className="flex flex-wrap items-end gap-3">
-          <Select
-            label={t('scheme')}
-            value={state.scheme}
-            options={PULLEY_SCHEMES.map((s) => ({ value: s, label: t(`schemes.${s}`) }))}
-            onChange={(scheme) => set({ scheme })}
-            testId="pulley-scheme"
-          />
-          <Select
-            label="g"
-            value={String(state.g)}
-            options={G_CHOICES.map((g) => ({
-              value: String(g),
-              label: `${fmtNum(g, 1)} ${u('mps2')}`,
-            }))}
-            onChange={(g) => set({ g: Number(g) })}
-            testId="pulley-g"
-          />
-          {free ? (
-            <Select
-              label={t('strength')}
-              value={state.strength === undefined ? 'inf' : String(state.strength)}
-              options={[
-                { value: 'inf', label: t('unbreakable') },
-                ...STRENGTHS.map((s) => ({ value: String(s), label: `${s} ${u('N')}` })),
-              ]}
-              onChange={(v) => set({ strength: v === 'inf' ? undefined : Number(v) })}
-              testId="pulley-strength"
-            />
-          ) : null}
-        </div>
-        <p className="text-xs text-text-muted">{t(`schemeHint.${state.scheme}`)}</p>
-        <div className="flex flex-wrap gap-2">
-          <NumField
-            label={
-              TWO_LOADS.includes(state.scheme) &&
-              state.scheme !== 'atwood' &&
-              state.scheme !== 'movableAtwood'
-                ? t('m1Block')
-                : t('m1')
-            }
-            unit={u('kg')}
-            value={state.m1}
-            min={MASS_MIN}
-            max={MASS_MAX}
-            allowEmpty={false}
-            onChange={(v) => v !== undefined && set({ m1: v })}
-            testId="pulley-m1"
-          />
-          {TWO_LOADS.includes(state.scheme) ? (
-            <NumField
-              label={t('m2')}
-              unit={u('kg')}
-              value={state.m2}
-              min={MASS_MIN}
-              max={MASS_MAX}
-              allowEmpty={false}
-              onChange={(v) => v !== undefined && set({ m2: v })}
-              testId="pulley-m2"
-            />
-          ) : null}
-          {hand ? (
-            <NumField
-              label={t('F')}
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+            <InstrumentDial
+              name={t('dynamometer')}
+              symbol="T"
               unit={u('N')}
-              value={state.F}
-              max={5000}
-              onChange={(F) => set({ F })}
-              testId="pulley-F"
+              max={DYNAMOMETER.ranges[rng]!.max}
+              reading={dyn}
+              ranges={DYNAMOMETER.ranges.map((r) => r.max)}
+              range={rng}
+              onRange={setRange}
+              digits={2}
+              labels={{
+                overflow: k('instrument.overflow'),
+                burnt: k('instrument.burnt'),
+                reversed: k('instrument.reversed'),
+                range: k('instrument.range'),
+              }}
             />
-          ) : null}
-          {state.scheme === 'polyspast' ? (
-            <NumField
-              label={t('n')}
-              value={state.n}
-              min={2}
-              max={6}
-              allowEmpty={false}
-              onChange={(v) => v !== undefined && set({ n: Math.round(v) })}
-              testId="pulley-n"
-            />
-          ) : null}
-          {state.scheme === 'table' || state.scheme === 'incline' ? (
-            <NumField
-              label="μ"
-              value={state.mu}
-              max={1}
-              allowEmpty={false}
-              onChange={(v) => v !== undefined && set({ mu: v })}
-              testId="pulley-mu"
-            />
-          ) : null}
-          {state.scheme === 'incline' ? (
-            <NumField
-              label={t('angle')}
-              unit="°"
-              value={state.angle}
-              max={89}
-              allowEmpty={false}
-              onChange={(v) => v !== undefined && set({ angle: v })}
-              testId="pulley-angle"
-            />
-          ) : null}
-          <NumField
-            label={t('drop')}
-            unit={u('m')}
-            value={state.drop}
-            max={10}
-            allowEmpty={false}
-            onChange={(v) => v !== undefined && set({ drop: v })}
-            testId="pulley-drop"
-          />
-          {hand ? (
-            <NumField
-              label={t('lift')}
-              unit={u('m')}
-              value={state.lift}
-              max={100}
-              onChange={(lift) => set({ lift })}
-              testId="pulley-lift"
-            />
-          ) : null}
-          {MASSIVE_PULLEY_SCHEMES.includes(state.scheme) ? (
-            <NumField
-              label={t('pulleyMass')}
-              unit={u('kg')}
-              value={state.pulleyMass}
-              max={100}
-              allowEmpty={false}
-              onChange={(v) => v !== undefined && set({ pulleyMass: v })}
-              testId="pulley-mass"
-            />
-          ) : null}
-        </div>
-        {hand ? <p className="text-xs text-text-muted">{t('handHint')}</p> : null}
-      </section>
-
-      <section className="flex flex-col gap-2">
-        <h2 className="text-sm font-semibold">{t('results')}</h2>
-        <div className="grid grid-cols-2 gap-2 sm:grid-cols-4" data-testid="pulley-values">
-          <Readout label={t('value.a')} testId="readout-a">
-            {readout('a', u('mps2'))}
-          </Readout>
-          {values.a2 !== undefined ? (
-            <Readout label={t('value.a2')} testId="readout-a2">
-              {readout('a2', u('mps2'))}
+            <Readout label={t('stopwatch')} testId="pulley-time">
+              {fmtNum(tau, 2)} {u('s')}
             </Readout>
-          ) : null}
-          <Readout label={t('value.T')} testId="readout-T">
-            {readout('T', u('N'))}
-          </Readout>
-          {values.T2 !== undefined ? (
-            <Readout label={t('value.T2')} testId="readout-T2">
-              {readout('T2', u('N'))}
+            <Readout label={t('accelerometer')} testId="pulley-accel">
+              {conceal('a')
+                ? '?'
+                : `${fmtNum(Math.abs(pulleyStateAt(run, loads[0]?.id ?? '', tau).a), 2)} ${u('mps2')}`}
             </Readout>
-          ) : null}
-          {values.friction !== undefined ? (
-            <Readout label={t('value.friction')} testId="readout-friction">
-              {readout('friction', u('N'))}
-            </Readout>
-          ) : null}
-          {values.Feq !== undefined ? (
-            <>
-              <Readout label={t('value.Feq')} testId="readout-Feq">
-                {readout('Feq', u('N'))}
-              </Readout>
-              <Readout label={t('value.gain')} testId="readout-gain">
-                {conceal('gain') ? '?' : `${fmtNum(values.gain!, 2)}`}
-              </Readout>
-            </>
-          ) : null}
-          {values.handPath !== undefined ? (
-            <>
-              <Readout label={t('value.handPath')} testId="readout-handPath">
-                {readout('handPath', u('m'))}
-              </Readout>
-              <Readout label={t('value.work')} testId="readout-work">
-                {readout('work', u('J'))}
-              </Readout>
-            </>
-          ) : null}
-          {values.path !== undefined ? (
-            <Readout label={t('value.path', { t: fmtNum(state.time!, 2) })} testId="readout-path">
-              {readout('path', u('m'))}
-            </Readout>
-          ) : null}
-        </div>
-      </section>
-
-      {duration > 0 ? (
-        <section className="grid gap-6 lg:grid-cols-2">
-          <GameChart
-            title={t('chartX')}
-            xLabel={`t, ${u('s')}`}
-            yLabel={`x, ${u('m')}`}
-            series={loads[0] ? pts(loads[0].id) : []}
-            label={t('load', { n: 1 })}
-            more={loads.slice(1).map((b) => ({
-              points: pts(b.id),
-              tone: 'info' as const,
-              label: t('load', { n: b.n }),
-            }))}
-            xMax={duration}
-            yMax={Math.max(1e-6, ...allQ)}
-            yMin={Math.min(0, ...allQ)}
-            marker={loads[0] ? { x: tau, y: pulleyStateAt(run, loads[0].id, tau).q } : undefined}
-            description={t('chartXText')}
-          />
-          <GameChart
-            title={t('chartT')}
-            xLabel={`t, ${u('s')}`}
-            yLabel={`T, ${u('N')}`}
-            series={tPts}
-            xMax={duration}
-            yMax={Math.max(1e-6, ...tPts.map((p) => p.y))}
-            marker={{ x: tau, y: tensionHidden ? 0 : T1 }}
-            description={t('chartTText')}
-          />
+          </div>
         </section>
-      ) : null}
-    </div>
+      }
+      panel={
+        <div className="flex flex-col gap-6">
+          <section className="flex flex-col gap-3" aria-labelledby="pl-params">
+            <h2 id="pl-params" className="text-sm font-semibold">
+              {t('params')}
+            </h2>
+            <div className="flex flex-wrap items-end gap-3">
+              <Select
+                label={t('scheme')}
+                value={state.scheme}
+                options={PULLEY_SCHEMES.map((s) => ({ value: s, label: t(`schemes.${s}`) }))}
+                onChange={(scheme) => set({ scheme })}
+                testId="pulley-scheme"
+              />
+              <Select
+                label="g"
+                value={String(state.g)}
+                options={G_CHOICES.map((g) => ({
+                  value: String(g),
+                  label: `${fmtNum(g, 1)} ${u('mps2')}`,
+                }))}
+                onChange={(g) => set({ g: Number(g) })}
+                testId="pulley-g"
+              />
+              {free ? (
+                <Select
+                  label={t('strength')}
+                  value={state.strength === undefined ? 'inf' : String(state.strength)}
+                  options={[
+                    { value: 'inf', label: t('unbreakable') },
+                    ...STRENGTHS.map((s) => ({ value: String(s), label: `${s} ${u('N')}` })),
+                  ]}
+                  onChange={(v) => set({ strength: v === 'inf' ? undefined : Number(v) })}
+                  testId="pulley-strength"
+                />
+              ) : null}
+            </div>
+            <p className="text-xs text-text-muted">{t(`schemeHint.${state.scheme}`)}</p>
+            <div className="flex flex-wrap gap-2">
+              <NumField
+                label={
+                  TWO_LOADS.includes(state.scheme) &&
+                  state.scheme !== 'atwood' &&
+                  state.scheme !== 'movableAtwood'
+                    ? t('m1Block')
+                    : t('m1')
+                }
+                unit={u('kg')}
+                value={state.m1}
+                min={MASS_MIN}
+                max={MASS_MAX}
+                allowEmpty={false}
+                onChange={(v) => v !== undefined && set({ m1: v })}
+                testId="pulley-m1"
+              />
+              {TWO_LOADS.includes(state.scheme) ? (
+                <NumField
+                  label={t('m2')}
+                  unit={u('kg')}
+                  value={state.m2}
+                  min={MASS_MIN}
+                  max={MASS_MAX}
+                  allowEmpty={false}
+                  onChange={(v) => v !== undefined && set({ m2: v })}
+                  testId="pulley-m2"
+                />
+              ) : null}
+              {hand ? (
+                <NumField
+                  label={t('F')}
+                  unit={u('N')}
+                  value={state.F}
+                  max={5000}
+                  onChange={(F) => set({ F })}
+                  testId="pulley-F"
+                />
+              ) : null}
+              {state.scheme === 'polyspast' ? (
+                <NumField
+                  label={t('n')}
+                  value={state.n}
+                  min={2}
+                  max={6}
+                  allowEmpty={false}
+                  onChange={(v) => v !== undefined && set({ n: Math.round(v) })}
+                  testId="pulley-n"
+                />
+              ) : null}
+              {state.scheme === 'table' || state.scheme === 'incline' ? (
+                <NumField
+                  label="μ"
+                  value={state.mu}
+                  max={1}
+                  allowEmpty={false}
+                  onChange={(v) => v !== undefined && set({ mu: v })}
+                  testId="pulley-mu"
+                />
+              ) : null}
+              {state.scheme === 'incline' ? (
+                <NumField
+                  label={t('angle')}
+                  unit="°"
+                  value={state.angle}
+                  max={89}
+                  allowEmpty={false}
+                  onChange={(v) => v !== undefined && set({ angle: v })}
+                  testId="pulley-angle"
+                />
+              ) : null}
+              <NumField
+                label={t('drop')}
+                unit={u('m')}
+                value={state.drop}
+                max={10}
+                allowEmpty={false}
+                onChange={(v) => v !== undefined && set({ drop: v })}
+                testId="pulley-drop"
+              />
+              {hand ? (
+                <NumField
+                  label={t('lift')}
+                  unit={u('m')}
+                  value={state.lift}
+                  max={100}
+                  onChange={(lift) => set({ lift })}
+                  testId="pulley-lift"
+                />
+              ) : null}
+              {MASSIVE_PULLEY_SCHEMES.includes(state.scheme) ? (
+                <NumField
+                  label={t('pulleyMass')}
+                  unit={u('kg')}
+                  value={state.pulleyMass}
+                  max={100}
+                  allowEmpty={false}
+                  onChange={(v) => v !== undefined && set({ pulleyMass: v })}
+                  testId="pulley-mass"
+                />
+              ) : null}
+            </div>
+            {hand ? <p className="text-xs text-text-muted">{t('handHint')}</p> : null}
+          </section>
+        </div>
+      }
+      cards={
+        <LabCards>
+          <LabCard>
+            <section className="flex flex-col gap-2">
+              <h2 className="text-sm font-semibold">{t('results')}</h2>
+              <div className="grid grid-cols-2 gap-2 sm:grid-cols-4" data-testid="pulley-values">
+                <Readout label={t('value.a')} testId="readout-a">
+                  {readout('a', u('mps2'))}
+                </Readout>
+                {values.a2 !== undefined ? (
+                  <Readout label={t('value.a2')} testId="readout-a2">
+                    {readout('a2', u('mps2'))}
+                  </Readout>
+                ) : null}
+                <Readout label={t('value.T')} testId="readout-T">
+                  {readout('T', u('N'))}
+                </Readout>
+                {values.T2 !== undefined ? (
+                  <Readout label={t('value.T2')} testId="readout-T2">
+                    {readout('T2', u('N'))}
+                  </Readout>
+                ) : null}
+                {values.friction !== undefined ? (
+                  <Readout label={t('value.friction')} testId="readout-friction">
+                    {readout('friction', u('N'))}
+                  </Readout>
+                ) : null}
+                {values.Feq !== undefined ? (
+                  <>
+                    <Readout label={t('value.Feq')} testId="readout-Feq">
+                      {readout('Feq', u('N'))}
+                    </Readout>
+                    <Readout label={t('value.gain')} testId="readout-gain">
+                      {conceal('gain') ? '?' : `${fmtNum(values.gain!, 2)}`}
+                    </Readout>
+                  </>
+                ) : null}
+                {values.handPath !== undefined ? (
+                  <>
+                    <Readout label={t('value.handPath')} testId="readout-handPath">
+                      {readout('handPath', u('m'))}
+                    </Readout>
+                    <Readout label={t('value.work')} testId="readout-work">
+                      {readout('work', u('J'))}
+                    </Readout>
+                  </>
+                ) : null}
+                {values.path !== undefined ? (
+                  <Readout
+                    label={t('value.path', { t: fmtNum(state.time!, 2) })}
+                    testId="readout-path"
+                  >
+                    {readout('path', u('m'))}
+                  </Readout>
+                ) : null}
+              </div>
+            </section>
+          </LabCard>
+          {duration > 0 ? (
+            <LabCard>
+              <section className="grid gap-6 lg:grid-cols-2">
+                <GameChart
+                  title={t('chartX')}
+                  xLabel={`t, ${u('s')}`}
+                  yLabel={`x, ${u('m')}`}
+                  series={loads[0] ? pts(loads[0].id) : []}
+                  label={t('load', { n: 1 })}
+                  more={loads.slice(1).map((b) => ({
+                    points: pts(b.id),
+                    tone: 'info' as const,
+                    label: t('load', { n: b.n }),
+                  }))}
+                  xMax={duration}
+                  yMax={Math.max(1e-6, ...allQ)}
+                  yMin={Math.min(0, ...allQ)}
+                  marker={
+                    loads[0] ? { x: tau, y: pulleyStateAt(run, loads[0].id, tau).q } : undefined
+                  }
+                  description={t('chartXText')}
+                />
+                <GameChart
+                  title={t('chartT')}
+                  xLabel={`t, ${u('s')}`}
+                  yLabel={`T, ${u('N')}`}
+                  series={tPts}
+                  xMax={duration}
+                  yMax={Math.max(1e-6, ...tPts.map((p) => p.y))}
+                  marker={{ x: tau, y: tensionHidden ? 0 : T1 }}
+                  description={t('chartTText')}
+                />
+              </section>
+            </LabCard>
+          ) : null}
+        </LabCards>
+      }
+    ></KitStage>
   );
 }
 

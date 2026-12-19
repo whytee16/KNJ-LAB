@@ -6,7 +6,9 @@ import { Alert } from '@knj/ui';
 import {
   ChoiceControl,
   GameChart,
-  GameReadouts,
+  LabCards,
+  LabChartCard,
+  LabInsight,
   LabLegend,
   LabModeTool,
   LabPanel,
@@ -14,8 +16,9 @@ import {
   LabToolDivider,
   LabToolRail,
   LabTransport,
+  LabObservations,
+  LabStage,
   LabValues,
-  LabWorkbench,
   ParamControl,
 } from '@knj/ui/game';
 import { useViewMode, ViewToggle, type SceneCamera } from '@knj/ui/game3d';
@@ -26,6 +29,7 @@ import type { InclineShow } from './incline-scene3d';
 import { inclineFrame } from './incline-geometry';
 import { InclineSide2D } from './incline-side2d';
 import { LabThemeToggle } from './lab-theme';
+import { LabFullscreenToggle } from './lab-fullscreen';
 import { unitText } from './units';
 import { useLabSession } from './use-lab-session';
 import { useModelTime } from './use-model-time';
@@ -262,67 +266,129 @@ export default function InclineLab({
   const duration = result.moves ? result.t : 0;
   return (
     <div>
-      {header}
-      <div className="mt-6">
-        <LabWorkbench
-          label={w('label')}
-          tools={tools}
-          stage={
-            <>
-              <div className="relative">
-                {scene}
-                <div className="absolute top-2 right-2 z-10 flex items-center gap-2">
-                  <LabThemeToggle />
-                  <div className="rounded-md bg-surface/90">
-                    <ViewToggle
-                      view={view.view}
-                      canUse3d={view.webgl}
-                      onChange={view.choose}
-                      label={t('view.label')}
-                    />
-                  </div>
-                </div>
-              </div>
-              {view.degraded ? <Alert tone="info">{t('view.degraded')}</Alert> : null}
-            </>
-          }
-          transport={
-            <LabTransport
-              running={time.running}
-              onRun={time.run}
-              onPause={time.stop}
-              onToStart={() => time.seek(0)}
-              onReset={reset}
-              tau={time.tau}
-              duration={duration}
-              onSeek={time.seek}
-              formatTime={(tau, d) => w('time', { tau: oneDecimal(tau), duration: oneDecimal(d) })}
-              camera={
-                showing3d
-                  ? {
-                      onDefault: () => cameraRef.current?.reset(),
-                      onZoomIn: () => cameraRef.current?.zoom(0.8),
-                      onZoomOut: () => cameraRef.current?.zoom(1.25),
-                    }
-                  : undefined
-              }
-              labels={{
-                run: t('run'),
-                pause: t('pause'),
-                toStart: w('toStart'),
-                reset: w('resetParams'),
-                timeline: w('timeline'),
-                defaultView: w('defaultView'),
-                zoomIn: w('zoomIn'),
-                zoomOut: w('zoomOut'),
-                fullscreen: t('fullscreen'),
-                exitFullscreen: t('exitFullscreen'),
-                transport: w('transport'),
-              }}
+      <LabStage
+        label={w('label')}
+        intro={header}
+        toolbar={
+          <>
+            <ViewToggle
+              view={view.view}
+              canUse3d={view.webgl}
+              onChange={view.choose}
+              label={t('view.label')}
             />
-          }
-          beneath={
-            <>
+            <LabThemeToggle />
+            <LabFullscreenToggle />
+          </>
+        }
+        scene={
+          <div className="flex flex-col gap-3 lg:flex-row lg:items-start">
+            <div className="order-2 min-w-0 lg:order-1">{tools}</div>
+            <div className="order-1 flex min-w-0 flex-1 flex-col gap-2 lg:order-2">
+              {scene}
+              {view.degraded ? <Alert tone="info">{t('view.degraded')}</Alert> : null}
+              <LabTransport
+                running={time.running}
+                onRun={time.run}
+                onPause={time.stop}
+                onToStart={() => time.seek(0)}
+                onReset={reset}
+                tau={time.tau}
+                duration={duration}
+                onSeek={time.seek}
+                formatTime={(tau, d) =>
+                  w('time', { tau: oneDecimal(tau), duration: oneDecimal(d) })
+                }
+                camera={
+                  showing3d
+                    ? {
+                        onDefault: () => cameraRef.current?.reset(),
+                        onZoomIn: () => cameraRef.current?.zoom(0.8),
+                        onZoomOut: () => cameraRef.current?.zoom(1.25),
+                      }
+                    : undefined
+                }
+                labels={{
+                  run: t('run'),
+                  pause: t('pause'),
+                  toStart: w('toStart'),
+                  reset: w('resetParams'),
+                  timeline: w('timeline'),
+                  defaultView: w('defaultView'),
+                  zoomIn: w('zoomIn'),
+                  zoomOut: w('zoomOut'),
+                  fullscreen: t('fullscreen'),
+                  exitFullscreen: t('exitFullscreen'),
+                  transport: w('transport'),
+                }}
+              />
+            </div>
+          </div>
+        }
+        panel={{
+          title: w('parameters'),
+          content: parameters,
+          showLabel: t('showPanel'),
+          hideLabel: t('hidePanel'),
+        }}
+        cards={
+          <LabCards>
+            <LabObservations
+              title={m('resultsTitle')}
+              items={RESULT_KEYS.map((k) => ({
+                id: k,
+                label: m(`results.${k}`),
+                symbol: inclinedPlane.results[k].symbol,
+                value: format(result[k]),
+                unit: unit(inclinedPlane.results[k].unit),
+              }))}
+            />
+            <LabChartCard
+              label={t('stage.charts')}
+              tabs={[
+                {
+                  id: 'acceleration',
+                  label: m('accelerationTitle'),
+                  content: (
+                    <GameChart
+                      title={m('accelerationTitle')}
+                      xLabel={`α, ${unit('deg')}`}
+                      yLabel={`a, ${unit('m/s2')}`}
+                      series={accelerationByAngle(params)}
+                      xMax={inclinedPlane.params.angle.max}
+                      yMax={Math.max(params.g * 0.9, 0.5)}
+                      marker={{ x: params.angle, y: result.a }}
+                      description={m('accelerationDescription', {
+                        critical: format(result.critical),
+                      })}
+                    />
+                  ),
+                },
+                {
+                  id: 'speed',
+                  label: m('speedTitle'),
+                  content: (
+                    <GameChart
+                      title={m('speedTitle')}
+                      xLabel={`t, ${unit('s')}`}
+                      yLabel={`v, ${unit('m/s')}`}
+                      series={[
+                        { x: 0, y: 0 },
+                        { x: Math.max(result.t, 0.5), y: result.v },
+                      ]}
+                      xMax={Math.max(result.t, 0.5)}
+                      yMax={vMax}
+                      marker={{ x: time.tau, y: frame.v }}
+                      description={m('speedDescription', {
+                        v: format(result.v),
+                        t: format(result.t),
+                      })}
+                    />
+                  ),
+                },
+              ]}
+            />
+            <LabInsight title={t('stage.insight')}>
               <p
                 role="status"
                 data-testid="motion-state"
@@ -336,193 +402,153 @@ export default function InclineLab({
                   ? m('slides', { a: format(result.a) })
                   : m('rests', { critical: format(result.critical) })}
               </p>
-              <GameReadouts
-                title={m('resultsTitle')}
-                items={RESULT_KEYS.map((k) => ({
-                  id: k,
-                  label: m(`results.${k}`),
-                  symbol: inclinedPlane.results[k].symbol,
-                  value: format(result[k]),
-                  unit: unit(inclinedPlane.results[k].unit),
-                }))}
-              />
-            </>
-          }
-          side={
-            <>
-              <LabPanel title={w('parameters')} icon="sliders" testId="panel-parameters">
-                {parameters}
-              </LabPanel>
-              <LabPanel title={w('forcesPanel')} icon="forces" testId="panel-forces">
-                <LabLegend
-                  items={[
-                    {
-                      id: 'N',
-                      label: m('results.N'),
-                      symbol: 'N',
-                      value: format(result.N),
-                      unit: unit('N'),
-                      color: 'var(--info)',
-                    },
-                    {
-                      id: 'Ffr',
-                      label: m('results.Ffr'),
-                      symbol: m('forces.Ffr'),
-                      value: format(result.Ffr),
-                      unit: unit('N'),
-                      color: 'var(--danger)',
-                    },
-                    {
-                      id: 'Fg',
-                      label: m('results.Fg'),
-                      symbol: 'mg',
-                      value: format(result.Fg),
-                      unit: unit('N'),
-                      color: 'var(--text)',
-                    },
-                    {
-                      id: 'ma',
-                      label: m('dims.ma'),
-                      symbol: 'ma',
-                      value: format(params.m * result.a),
-                      unit: unit('N'),
-                      color: 'var(--success)',
-                    },
-                  ]}
-                />
-              </LabPanel>
-              <LabPanel title={w('measurements')} icon="ruler" testId="panel-measurements">
-                <LabValues
-                  items={[
-                    {
-                      id: 'L',
-                      label: m('params.L'),
-                      symbol: 'L',
-                      value: format(params.L),
-                      unit: metres,
-                    },
-                    {
-                      id: 'h',
-                      label: m('dims.h'),
-                      symbol: 'h',
-                      value: format(frame.h),
-                      unit: metres,
-                    },
-                    {
-                      id: 'b',
-                      label: m('dims.b'),
-                      symbol: 'b',
-                      value: format(frame.b),
-                      unit: metres,
-                    },
-                    {
-                      id: 'tau',
-                      label: m('readouts.tau'),
-                      symbol: 't',
-                      value: format(time.tau),
-                      unit: unit('s'),
-                    },
-                    {
-                      id: 's',
-                      label: m('readouts.s'),
-                      symbol: 's',
-                      value: format(frame.s),
-                      unit: metres,
-                    },
-                    {
-                      id: 'speed',
-                      label: m('readouts.v'),
-                      symbol: 'v',
-                      value: format(frame.v),
-                      unit: unit('m/s'),
-                    },
-                  ]}
-                />
-              </LabPanel>
-            </>
-          }
-        >
-          <section
-            aria-labelledby="incline-steps"
-            className="flex flex-col gap-2"
-            data-testid="incline-steps"
-          >
-            <h3 id="incline-steps" className="text-sm font-semibold">
-              {m('stepsTitle')}
-            </h3>
-            <ol className="flex list-decimal flex-col gap-1 pl-5 text-sm">
-              <li>
-                {m('step.gravity', {
-                  m: format(params.m),
-                  g: format(params.g),
-                  Fg: format(result.Fg),
-                })}
-              </li>
-              <li>
-                {m('step.along', {
-                  Fg: format(result.Fg),
-                  angle: format(params.angle),
-                  Fpar: format(result.Fpar),
-                })}
-              </li>
-              <li>
-                {m('step.across', {
-                  Fg: format(result.Fg),
-                  angle: format(params.angle),
-                  N: format(result.N),
-                })}
-              </li>
-              <li>
-                {result.moves
-                  ? m('step.frictionSlides', {
-                      mu: format(params.mu),
-                      N: format(result.N),
-                      Ffr: format(result.Ffr),
-                    })
-                  : m('step.frictionRests', {
-                      Ffr: format(result.Ffr),
-                      fmax: format(params.mu * result.N),
-                    })}
-              </li>
-              <li>
-                {result.moves
-                  ? m('step.accelerationSlides', {
-                      Fpar: format(result.Fpar),
-                      Ffr: format(result.Ffr),
-                      m: format(params.m),
-                      a: format(result.a),
-                    })
-                  : m('step.accelerationRests')}
-              </li>
-            </ol>
-          </section>
-          <div className="grid gap-4 md:grid-cols-2">
-            <GameChart
-              title={m('accelerationTitle')}
-              xLabel={`α, ${unit('deg')}`}
-              yLabel={`a, ${unit('m/s2')}`}
-              series={accelerationByAngle(params)}
-              xMax={inclinedPlane.params.angle.max}
-              yMax={Math.max(params.g * 0.9, 0.5)}
-              marker={{ x: params.angle, y: result.a }}
-              description={m('accelerationDescription', { critical: format(result.critical) })}
-            />
-            <GameChart
-              title={m('speedTitle')}
-              xLabel={`t, ${unit('s')}`}
-              yLabel={`v, ${unit('m/s')}`}
-              series={[
-                { x: 0, y: 0 },
-                { x: Math.max(result.t, 0.5), y: result.v },
+            </LabInsight>
+          </LabCards>
+        }
+      >
+        <div className="grid gap-4 md:grid-cols-2">
+          <LabPanel title={w('forcesPanel')} icon="forces" testId="panel-forces">
+            <LabLegend
+              items={[
+                {
+                  id: 'N',
+                  label: m('results.N'),
+                  symbol: 'N',
+                  value: format(result.N),
+                  unit: unit('N'),
+                  color: 'var(--info)',
+                },
+                {
+                  id: 'Ffr',
+                  label: m('results.Ffr'),
+                  symbol: m('forces.Ffr'),
+                  value: format(result.Ffr),
+                  unit: unit('N'),
+                  color: 'var(--danger)',
+                },
+                {
+                  id: 'Fg',
+                  label: m('results.Fg'),
+                  symbol: 'mg',
+                  value: format(result.Fg),
+                  unit: unit('N'),
+                  color: 'var(--text)',
+                },
+                {
+                  id: 'ma',
+                  label: m('dims.ma'),
+                  symbol: 'ma',
+                  value: format(params.m * result.a),
+                  unit: unit('N'),
+                  color: 'var(--success)',
+                },
               ]}
-              xMax={Math.max(result.t, 0.5)}
-              yMax={vMax}
-              marker={{ x: time.tau, y: frame.v }}
-              description={m('speedDescription', { v: format(result.v), t: format(result.t) })}
             />
-          </div>
-        </LabWorkbench>
-      </div>
+          </LabPanel>
+          <LabPanel title={w('measurements')} icon="ruler" testId="panel-measurements">
+            <LabValues
+              items={[
+                {
+                  id: 'L',
+                  label: m('params.L'),
+                  symbol: 'L',
+                  value: format(params.L),
+                  unit: metres,
+                },
+                {
+                  id: 'h',
+                  label: m('dims.h'),
+                  symbol: 'h',
+                  value: format(frame.h),
+                  unit: metres,
+                },
+                {
+                  id: 'b',
+                  label: m('dims.b'),
+                  symbol: 'b',
+                  value: format(frame.b),
+                  unit: metres,
+                },
+                {
+                  id: 'tau',
+                  label: m('readouts.tau'),
+                  symbol: 't',
+                  value: format(time.tau),
+                  unit: unit('s'),
+                },
+                {
+                  id: 's',
+                  label: m('readouts.s'),
+                  symbol: 's',
+                  value: format(frame.s),
+                  unit: metres,
+                },
+                {
+                  id: 'speed',
+                  label: m('readouts.v'),
+                  symbol: 'v',
+                  value: format(frame.v),
+                  unit: unit('m/s'),
+                },
+              ]}
+            />
+          </LabPanel>
+        </div>
+        <section
+          aria-labelledby="incline-steps"
+          className="flex flex-col gap-2"
+          data-testid="incline-steps"
+        >
+          <h3 id="incline-steps" className="text-sm font-semibold">
+            {m('stepsTitle')}
+          </h3>
+          <ol className="flex list-decimal flex-col gap-1 pl-5 text-sm">
+            <li>
+              {m('step.gravity', {
+                m: format(params.m),
+                g: format(params.g),
+                Fg: format(result.Fg),
+              })}
+            </li>
+            <li>
+              {m('step.along', {
+                Fg: format(result.Fg),
+                angle: format(params.angle),
+                Fpar: format(result.Fpar),
+              })}
+            </li>
+            <li>
+              {m('step.across', {
+                Fg: format(result.Fg),
+                angle: format(params.angle),
+                N: format(result.N),
+              })}
+            </li>
+            <li>
+              {result.moves
+                ? m('step.frictionSlides', {
+                    mu: format(params.mu),
+                    N: format(result.N),
+                    Ffr: format(result.Ffr),
+                  })
+                : m('step.frictionRests', {
+                    Ffr: format(result.Ffr),
+                    fmax: format(params.mu * result.N),
+                  })}
+            </li>
+            <li>
+              {result.moves
+                ? m('step.accelerationSlides', {
+                    Fpar: format(result.Fpar),
+                    Ffr: format(result.Ffr),
+                    m: format(params.m),
+                    a: format(result.a),
+                  })
+                : m('step.accelerationRests')}
+            </li>
+          </ol>
+        </section>
+      </LabStage>
       {children ? <div className="mt-10 flex flex-col gap-10">{children}</div> : null}
     </div>
   );

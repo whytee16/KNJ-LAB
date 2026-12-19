@@ -12,12 +12,12 @@ import {
   stoveAt,
   type StoveState,
 } from '@knj/physics';
-import { fmtNum, GameChart, LabSpeed, useMeasuredWidth } from '@knj/ui/game';
+import { fmtNum, GameChart, LabSpeed, useMeasuredWidth, LabCard, LabCards } from '@knj/ui/game';
 import { useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
 import { useModelTime } from '../use-model-time';
 import { Readout, Select } from './geometry/shared';
-import { KitFrame, type KitViewProps } from './kit-frame';
+import { KitFrame, KitStage, type KitViewProps } from './kit-frame';
 import { NumField } from './num-field';
 
 type T = ReturnType<typeof useTranslations<'labs.kit.stove'>>;
@@ -32,6 +32,7 @@ export default function StoveLab(props: KitViewProps<StoveState>) {
   const k = useTranslations('labs.kit');
   return (
     <KitFrame
+      framed={false}
       lab={stove}
       {...props}
       render={({ state, setState, solution, hidden, conceal }) => (
@@ -114,330 +115,348 @@ function Scene({
   const isWater = state.content === 'water' || state.content === 'ice';
 
   return (
-    <div className="flex flex-col gap-6">
-      <section className="flex flex-col gap-3">
-        <Drawing
-          state={state}
-          T={hideTemp ? undefined : now.T}
-          melted={hideMass ? 0 : now.melted}
-          boiled={hideMass ? 0 : now.boiled}
-          burning={time.running && solved && tau < duration && Pin * tau < total}
-          label={t('sceneLabel')}
-          t={t}
-        />
-        <LabSpeed
-          speed={speed}
-          onSpeed={setSpeed}
-          running={time.running}
-          onToggle={() => (time.running ? time.stop() : time.run())}
-          labels={{ play: k('time.play'), pause: k('time.pause'), speed: k('time.speed') }}
-        />
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-          <Readout label={t('thermometer')} testId="stove-thermometer">
-            {hideTemp ? '?' : `${fmtNum(now.T, 1)} °C`}
-          </Readout>
-          <Readout label={t('stopwatch')} testId="stove-time">
-            {hideTime ? '?' : `${fmtNum(tau / 60, 2)} ${u('min')}`}
-          </Readout>
-          <Readout label={t('stage')} testId="stove-stage">
-            {hideTemp || hideTime ? '?' : t(`stages.${now.stage}`)}
-          </Readout>
-          <Readout label={t('power')} testId="stove-power">
-            {hideHeat ? '?' : `${fmtNum(Pin, 1)} ${u('W')}`}
-          </Readout>
-        </div>
-      </section>
-
-      <section className="flex flex-col gap-3" aria-labelledby="stove-heater">
-        <h2 id="stove-heater" className="text-sm font-semibold">
-          {t('heater')}
-        </h2>
-        <div className="flex flex-wrap items-end gap-2">
-          <Select
-            label={t('heat')}
-            value={state.heat}
-            options={[
-              { value: 'electric', label: t('electric') },
-              { value: 'fuel', label: t('fuelBurner') },
-            ]}
-            onChange={(heat) => set({ heat })}
-            testId="stove-heat"
+    <KitStage
+      scene={
+        <section className="flex flex-col gap-3">
+          <Drawing
+            state={state}
+            T={hideTemp ? undefined : now.T}
+            melted={hideMass ? 0 : now.melted}
+            boiled={hideMass ? 0 : now.boiled}
+            burning={time.running && solved && tau < duration && Pin * tau < total}
+            label={t('sceneLabel')}
+            t={t}
           />
-          {state.heat === 'electric' ? (
-            <>
-              <NumField
-                label={t('P')}
-                unit={u('W')}
-                value={state.P}
-                min={0}
-                max={1e7}
-                allowEmpty={false}
-                onChange={(v) => v !== undefined && set({ P: v })}
-                testId="stove-P"
-              />
-              <NumField
-                label={t('time')}
-                unit={u('min')}
-                value={Math.round((state.time / 60) * 1000) / 1000}
-                min={0}
-                max={1e4}
-                allowEmpty={false}
-                onChange={(v) => v !== undefined && set({ time: v * 60 })}
-                testId="stove-time-in"
-              />
-            </>
-          ) : (
-            <>
+          <LabSpeed
+            speed={speed}
+            onSpeed={setSpeed}
+            running={time.running}
+            onToggle={() => (time.running ? time.stop() : time.run())}
+            labels={{ play: k('time.play'), pause: k('time.pause'), speed: k('time.speed') }}
+          />
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+            <Readout label={t('thermometer')} testId="stove-thermometer">
+              {hideTemp ? '?' : `${fmtNum(now.T, 1)} °C`}
+            </Readout>
+            <Readout label={t('stopwatch')} testId="stove-time">
+              {hideTime ? '?' : `${fmtNum(tau / 60, 2)} ${u('min')}`}
+            </Readout>
+            <Readout label={t('stage')} testId="stove-stage">
+              {hideTemp || hideTime ? '?' : t(`stages.${now.stage}`)}
+            </Readout>
+            <Readout label={t('power')} testId="stove-power">
+              {hideHeat ? '?' : `${fmtNum(Pin, 1)} ${u('W')}`}
+            </Readout>
+          </div>
+        </section>
+      }
+      panel={
+        <div className="flex flex-col gap-6">
+          <section className="flex flex-col gap-3" aria-labelledby="stove-heater">
+            <h2 id="stove-heater" className="text-sm font-semibold">
+              {t('heater')}
+            </h2>
+            <div className="flex flex-wrap items-end gap-2">
               <Select
-                label={t('fuel')}
-                value={state.fuel}
-                options={[...(Object.keys(FUELS) as (keyof typeof FUELS)[]), 'other' as const].map(
-                  (f) => ({
-                    value: f,
-                    label:
-                      f === 'other'
-                        ? t('fuels.other')
-                        : `${t(`fuels.${f}`)} · ${fmtNum(FUELS[f] / 1e6, 1)} МДж/кг`,
-                  }),
-                )}
-                onChange={(fuel) => set({ fuel, q: undefined })}
-                testId="stove-fuel"
+                label={t('heat')}
+                value={state.heat}
+                options={[
+                  { value: 'electric', label: t('electric') },
+                  { value: 'fuel', label: t('fuelBurner') },
+                ]}
+                onChange={(heat) => set({ heat })}
+                testId="stove-heat"
               />
-              {state.fuel === 'other' ? (
+              {state.heat === 'electric' ? (
+                <>
+                  <NumField
+                    label={t('P')}
+                    unit={u('W')}
+                    value={state.P}
+                    min={0}
+                    max={1e7}
+                    allowEmpty={false}
+                    onChange={(v) => v !== undefined && set({ P: v })}
+                    testId="stove-P"
+                  />
+                  <NumField
+                    label={t('time')}
+                    unit={u('min')}
+                    value={Math.round((state.time / 60) * 1000) / 1000}
+                    min={0}
+                    max={1e4}
+                    allowEmpty={false}
+                    onChange={(v) => v !== undefined && set({ time: v * 60 })}
+                    testId="stove-time-in"
+                  />
+                </>
+              ) : (
+                <>
+                  <Select
+                    label={t('fuel')}
+                    value={state.fuel}
+                    options={[
+                      ...(Object.keys(FUELS) as (keyof typeof FUELS)[]),
+                      'other' as const,
+                    ].map((f) => ({
+                      value: f,
+                      label:
+                        f === 'other'
+                          ? t('fuels.other')
+                          : `${t(`fuels.${f}`)} · ${fmtNum(FUELS[f] / 1e6, 1)} МДж/кг`,
+                    }))}
+                    onChange={(fuel) => set({ fuel, q: undefined })}
+                    testId="stove-fuel"
+                  />
+                  {state.fuel === 'other' ? (
+                    <NumField
+                      label={t('q')}
+                      unit="МДж/кг"
+                      value={state.q === undefined ? undefined : state.q / 1e6}
+                      min={0.1}
+                      max={1000}
+                      onChange={(v) => set({ q: v === undefined ? undefined : v * 1e6 })}
+                      testId="stove-q"
+                    />
+                  ) : null}
+                  <NumField
+                    label={t('mf')}
+                    unit={u('g')}
+                    value={hidden === 'mFuel' ? undefined : Math.round(state.mf * 1e6) / 1e3}
+                    min={0}
+                    max={1e7}
+                    allowEmpty={false}
+                    onChange={(v) => v !== undefined && set({ mf: v / 1000 })}
+                    testId="stove-mf"
+                  />
+                  <NumField
+                    label={t('tBurn')}
+                    unit={u('min')}
+                    value={Math.round((state.tBurn / 60) * 1000) / 1000}
+                    min={0.01}
+                    max={1e4}
+                    allowEmpty={false}
+                    onChange={(v) => v !== undefined && set({ tBurn: v * 60 })}
+                    testId="stove-tburn"
+                  />
+                </>
+              )}
+              {state.etaUnknown ? null : (
                 <NumField
-                  label={t('q')}
-                  unit="МДж/кг"
-                  value={state.q === undefined ? undefined : state.q / 1e6}
-                  min={0.1}
-                  max={1000}
-                  onChange={(v) => set({ q: v === undefined ? undefined : v * 1e6 })}
-                  testId="stove-q"
+                  label={t('eta')}
+                  unit="%"
+                  value={Math.round(state.eta * 1000) / 10}
+                  min={1}
+                  max={100}
+                  allowEmpty={false}
+                  onChange={(v) => v !== undefined && set({ eta: v / 100 })}
+                  testId="stove-eta"
+                />
+              )}
+            </div>
+          </section>
+
+          <section className="flex flex-col gap-3" aria-labelledby="stove-pot">
+            <h2 id="stove-pot" className="text-sm font-semibold">
+              {t('pot')}
+            </h2>
+            <div className="flex flex-wrap items-end gap-2">
+              <Select
+                label={t('content')}
+                value={state.content}
+                options={STOVE_CONTENTS.map((c) => ({ value: c, label: t(`contents.${c}`) }))}
+                onChange={(content) =>
+                  set({
+                    content,
+                    c: undefined,
+                    lm: undefined,
+                    t0:
+                      content === 'ice'
+                        ? Math.min(state.t0, 0)
+                        : content === 'water'
+                          ? Math.min(Math.max(state.t0, 0), 100)
+                          : Math.min(state.t0, 20),
+                    target: content === 'water' && state.target === 'melt' ? 'none' : state.target,
+                  })
+                }
+                testId="stove-content"
+              />
+              <NumField
+                label={t('m')}
+                unit={u('kg')}
+                value={state.m}
+                min={0.001}
+                max={1e5}
+                allowEmpty={false}
+                onChange={(v) => v !== undefined && set({ m: v })}
+                testId="stove-m"
+              />
+              <NumField
+                label={t('t0')}
+                unit="°C"
+                value={state.t0}
+                min={-100}
+                max={2000}
+                allowEmpty={false}
+                onChange={(v) => v !== undefined && set({ t0: v })}
+                testId="stove-t0"
+              />
+              <Select
+                label={t('vessel')}
+                value={state.vessel}
+                options={STOVE_VESSELS.map((v) => ({ value: v, label: t(`vessels.${v}`) }))}
+                onChange={(vessel) => set({ vessel })}
+                testId="stove-vessel"
+              />
+              {state.vessel !== 'none' ? (
+                <NumField
+                  label={t('mv')}
+                  unit={u('kg')}
+                  value={state.mv}
+                  max={100}
+                  allowEmpty={false}
+                  onChange={(v) => v !== undefined && set({ mv: v })}
+                  testId="stove-mv"
                 />
               ) : null}
-              <NumField
-                label={t('mf')}
-                unit={u('g')}
-                value={hidden === 'mFuel' ? undefined : Math.round(state.mf * 1e6) / 1e3}
-                min={0}
-                max={1e7}
-                allowEmpty={false}
-                onChange={(v) => v !== undefined && set({ mf: v / 1000 })}
-                testId="stove-mf"
+              <Select
+                label={t('target')}
+                value={state.target}
+                options={STOVE_TARGETS.map((g) => ({ value: g, label: t(`targets.${g}`) }))}
+                onChange={(target) =>
+                  set({
+                    target,
+                    tTarget: target === 'temp' ? (state.tTarget ?? 100) : state.tTarget,
+                  })
+                }
+                testId="stove-target"
               />
-              <NumField
-                label={t('tBurn')}
-                unit={u('min')}
-                value={Math.round((state.tBurn / 60) * 1000) / 1000}
-                min={0.01}
-                max={1e4}
-                allowEmpty={false}
-                onChange={(v) => v !== undefined && set({ tBurn: v * 60 })}
-                testId="stove-tburn"
-              />
-            </>
-          )}
-          {state.etaUnknown ? null : (
-            <NumField
-              label={t('eta')}
-              unit="%"
-              value={Math.round(state.eta * 1000) / 10}
-              min={1}
-              max={100}
-              allowEmpty={false}
-              onChange={(v) => v !== undefined && set({ eta: v / 100 })}
-              testId="stove-eta"
-            />
-          )}
-        </div>
-      </section>
-
-      <section className="flex flex-col gap-3" aria-labelledby="stove-pot">
-        <h2 id="stove-pot" className="text-sm font-semibold">
-          {t('pot')}
-        </h2>
-        <div className="flex flex-wrap items-end gap-2">
-          <Select
-            label={t('content')}
-            value={state.content}
-            options={STOVE_CONTENTS.map((c) => ({ value: c, label: t(`contents.${c}`) }))}
-            onChange={(content) =>
-              set({
-                content,
-                c: undefined,
-                lm: undefined,
-                t0:
-                  content === 'ice'
-                    ? Math.min(state.t0, 0)
-                    : content === 'water'
-                      ? Math.min(Math.max(state.t0, 0), 100)
-                      : Math.min(state.t0, 20),
-                target: content === 'water' && state.target === 'melt' ? 'none' : state.target,
-              })
-            }
-            testId="stove-content"
-          />
-          <NumField
-            label={t('m')}
-            unit={u('kg')}
-            value={state.m}
-            min={0.001}
-            max={1e5}
-            allowEmpty={false}
-            onChange={(v) => v !== undefined && set({ m: v })}
-            testId="stove-m"
-          />
-          <NumField
-            label={t('t0')}
-            unit="°C"
-            value={state.t0}
-            min={-100}
-            max={2000}
-            allowEmpty={false}
-            onChange={(v) => v !== undefined && set({ t0: v })}
-            testId="stove-t0"
-          />
-          <Select
-            label={t('vessel')}
-            value={state.vessel}
-            options={STOVE_VESSELS.map((v) => ({ value: v, label: t(`vessels.${v}`) }))}
-            onChange={(vessel) => set({ vessel })}
-            testId="stove-vessel"
-          />
-          {state.vessel !== 'none' ? (
-            <NumField
-              label={t('mv')}
-              unit={u('kg')}
-              value={state.mv}
-              max={100}
-              allowEmpty={false}
-              onChange={(v) => v !== undefined && set({ mv: v })}
-              testId="stove-mv"
-            />
-          ) : null}
-          <Select
-            label={t('target')}
-            value={state.target}
-            options={STOVE_TARGETS.map((g) => ({ value: g, label: t(`targets.${g}`) }))}
-            onChange={(target) =>
-              set({ target, tTarget: target === 'temp' ? (state.tTarget ?? 100) : state.tTarget })
-            }
-            testId="stove-target"
-          />
-          {state.target === 'temp' ? (
-            <NumField
-              label={t('tTarget')}
-              unit="°C"
-              value={state.tTarget}
-              min={-100}
-              max={3000}
-              allowEmpty={false}
-              onChange={(v) => v !== undefined && set({ tTarget: v })}
-              testId="stove-ttarget"
-            />
-          ) : null}
-        </div>
-        {isWater ? (
-          <details className="rounded-md border border-border p-2">
-            <summary className="min-h-11 cursor-pointer text-sm">{t('constants')}</summary>
-            <div className="mt-2 flex flex-wrap gap-2">
-              {(
-                [
-                  ['cw', 'JkgC'],
-                  ['ci', 'JkgC'],
-                  ['lambda', 'Jkg'],
-                  ['L', 'Jkg'],
-                ] as const
-              ).map(([c, unit]) => (
+              {state.target === 'temp' ? (
                 <NumField
-                  key={c}
-                  label={t(`const.${c}`)}
-                  unit={u(unit)}
-                  value={state[c]}
-                  min={1}
-                  max={1e8}
+                  label={t('tTarget')}
+                  unit="°C"
+                  value={state.tTarget}
+                  min={-100}
+                  max={3000}
                   allowEmpty={false}
-                  onChange={(v) => v !== undefined && set({ [c]: v })}
-                  testId={`stove-${c}`}
+                  onChange={(v) => v !== undefined && set({ tTarget: v })}
+                  testId="stove-ttarget"
                 />
-              ))}
+              ) : null}
             </div>
-          </details>
-        ) : null}
-      </section>
-
-      <section className="flex flex-col gap-2">
-        <h2 className="text-sm font-semibold">{t('results')}</h2>
-        <div className="grid grid-cols-2 gap-2 sm:grid-cols-4" data-testid="stove-values">
-          <Readout label={t('value.tEnd')} testId="readout-tEnd">
-            {show('tEnd', '°C', 2)}
-          </Readout>
-          <Readout label={t('value.Q')} testId="readout-Q">
-            {hideHeat ? '?' : show('Q', u('J'), 0)}
-          </Readout>
-          {values.Qneed !== undefined || hidden === 'Qneed' ? (
-            <Readout label={t('value.Qneed')} testId="readout-Qneed">
-              {show('Qneed', u('J'), 0)}
-            </Readout>
-          ) : null}
-          {values.tau !== undefined || hidden === 'tau' ? (
-            <Readout label={t('value.tau')} testId="readout-tau">
-              {conceal('tau') ? '?' : `${fmtNum(values.tau! / 60, 3)} ${u('min')}`}
-            </Readout>
-          ) : null}
-          {values.mFuel !== undefined || hidden === 'mFuel' ? (
-            <Readout label={t('value.mFuel')} testId="readout-mFuel">
-              {conceal('mFuel') ? '?' : `${fmtNum(values.mFuel! * 1000, 3)} ${u('g')}`}
-            </Readout>
-          ) : null}
-          {values.eta !== undefined || hidden === 'eta' ? (
-            <Readout label={t('value.eta')} testId="readout-eta">
-              {show('eta', '%', 1)}
-            </Readout>
-          ) : null}
-          {state.content !== 'water' ? (
-            <Readout label={t('value.melted')} testId="readout-melted">
-              {hideMass ? '?' : show('melted', u('kg'))}
-            </Readout>
-          ) : null}
-          {isWater ? (
-            <Readout label={t('value.boiled')} testId="readout-boiled">
-              {hideMass ? '?' : show('boiled', u('kg'))}
-            </Readout>
-          ) : null}
+            {isWater ? (
+              <details className="rounded-md border border-border p-2">
+                <summary className="min-h-11 cursor-pointer text-sm">{t('constants')}</summary>
+                <div className="mt-2 flex flex-wrap gap-2">
+                  {(
+                    [
+                      ['cw', 'JkgC'],
+                      ['ci', 'JkgC'],
+                      ['lambda', 'Jkg'],
+                      ['L', 'Jkg'],
+                    ] as const
+                  ).map(([c, unit]) => (
+                    <NumField
+                      key={c}
+                      label={t(`const.${c}`)}
+                      unit={u(unit)}
+                      value={state[c]}
+                      min={1}
+                      max={1e8}
+                      allowEmpty={false}
+                      onChange={(v) => v !== undefined && set({ [c]: v })}
+                      testId={`stove-${c}`}
+                    />
+                  ))}
+                </div>
+              </details>
+            ) : null}
+          </section>
         </div>
-      </section>
-
-      <section className="grid gap-6 lg:grid-cols-2">
-        {hideTemp || hideTime || !solved || Pin <= 0 ? null : (
-          <GameChart
-            title={t('chartT')}
-            xLabel={`τ, ${u('s')}`}
-            yLabel="t, °C"
-            series={pts}
-            xMax={duration}
-            yMax={yMax}
-            yMin={yMin}
-            marker={{ x: tau, y: now.T }}
-            description={t('chartTText')}
-          />
-        )}
-        {hideHeat || !solved ? null : (
-          <figure className="flex flex-col gap-2" data-testid="stove-stages">
-            <figcaption className="text-sm font-semibold">{t('chartQ')}</figcaption>
-            <ul className="flex flex-col gap-1 text-sm">
-              {list
-                .filter((s) => Number.isFinite(s.Q))
-                .map((s, i) => (
-                  <li key={i} className="flex justify-between gap-2 border-b border-border py-1">
-                    <span>{t(`stages.${s.kind}`)}</span>
-                    <span className="tabular-nums">{`${fmtNum(s.Q, 0)} ${u('J')}`}</span>
-                  </li>
-                ))}
-            </ul>
-          </figure>
-        )}
-      </section>
-    </div>
+      }
+      cards={
+        <LabCards>
+          <LabCard>
+            <section className="flex flex-col gap-2">
+              <h2 className="text-sm font-semibold">{t('results')}</h2>
+              <div className="grid grid-cols-2 gap-2 sm:grid-cols-4" data-testid="stove-values">
+                <Readout label={t('value.tEnd')} testId="readout-tEnd">
+                  {show('tEnd', '°C', 2)}
+                </Readout>
+                <Readout label={t('value.Q')} testId="readout-Q">
+                  {hideHeat ? '?' : show('Q', u('J'), 0)}
+                </Readout>
+                {values.Qneed !== undefined || hidden === 'Qneed' ? (
+                  <Readout label={t('value.Qneed')} testId="readout-Qneed">
+                    {show('Qneed', u('J'), 0)}
+                  </Readout>
+                ) : null}
+                {values.tau !== undefined || hidden === 'tau' ? (
+                  <Readout label={t('value.tau')} testId="readout-tau">
+                    {conceal('tau') ? '?' : `${fmtNum(values.tau! / 60, 3)} ${u('min')}`}
+                  </Readout>
+                ) : null}
+                {values.mFuel !== undefined || hidden === 'mFuel' ? (
+                  <Readout label={t('value.mFuel')} testId="readout-mFuel">
+                    {conceal('mFuel') ? '?' : `${fmtNum(values.mFuel! * 1000, 3)} ${u('g')}`}
+                  </Readout>
+                ) : null}
+                {values.eta !== undefined || hidden === 'eta' ? (
+                  <Readout label={t('value.eta')} testId="readout-eta">
+                    {show('eta', '%', 1)}
+                  </Readout>
+                ) : null}
+                {state.content !== 'water' ? (
+                  <Readout label={t('value.melted')} testId="readout-melted">
+                    {hideMass ? '?' : show('melted', u('kg'))}
+                  </Readout>
+                ) : null}
+                {isWater ? (
+                  <Readout label={t('value.boiled')} testId="readout-boiled">
+                    {hideMass ? '?' : show('boiled', u('kg'))}
+                  </Readout>
+                ) : null}
+              </div>
+            </section>
+          </LabCard>
+          <LabCard>
+            <section className="grid gap-6 lg:grid-cols-2">
+              {hideTemp || hideTime || !solved || Pin <= 0 ? null : (
+                <GameChart
+                  title={t('chartT')}
+                  xLabel={`τ, ${u('s')}`}
+                  yLabel="t, °C"
+                  series={pts}
+                  xMax={duration}
+                  yMax={yMax}
+                  yMin={yMin}
+                  marker={{ x: tau, y: now.T }}
+                  description={t('chartTText')}
+                />
+              )}
+              {hideHeat || !solved ? null : (
+                <figure className="flex flex-col gap-2" data-testid="stove-stages">
+                  <figcaption className="text-sm font-semibold">{t('chartQ')}</figcaption>
+                  <ul className="flex flex-col gap-1 text-sm">
+                    {list
+                      .filter((s) => Number.isFinite(s.Q))
+                      .map((s, i) => (
+                        <li
+                          key={i}
+                          className="flex justify-between gap-2 border-b border-border py-1"
+                        >
+                          <span>{t(`stages.${s.kind}`)}</span>
+                          <span className="tabular-nums">{`${fmtNum(s.Q, 0)} ${u('J')}`}</span>
+                        </li>
+                      ))}
+                  </ul>
+                </figure>
+              )}
+            </section>
+          </LabCard>
+        </LabCards>
+      }
+    ></KitStage>
   );
 }
 

@@ -1,9 +1,12 @@
 // Monospaced instrument face for numbers in the lab workbench (self-hosted, OFL).
 import '@fontsource-variable/jetbrains-mono';
+// Serif face of lab titles (owner's lab references, 17.12.2026; self-hosted, OFL).
+import '@fontsource-variable/noto-serif-display';
 import { parseState } from '@knj/lab-kit';
 import { labModel, parseParams } from '@knj/physics';
 import { Alert, Badge, buttonVariants, Container } from '@knj/ui';
-import { GameHeader, GameHints, GameInstructions, GameNavigation } from '@knj/ui/game';
+import { GameHints, GameInstructions, GameNavigation, LabIntro } from '@knj/ui/game';
+import { ArrowLeft } from 'lucide-react';
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 import { notFound } from 'next/navigation';
@@ -67,20 +70,29 @@ export default async function LabPage({
   }
 
   const header = (
-    <GameHeader
-      title={lab.title}
-      subject={<Badge tone="physics">{s(lab.subject as 'physics')}</Badge>}
-      meta={<span>{t('fromGrade', { grade: lab.grade })}</span>}
-      badge={
-        <Badge tone={lab.isFreeDemo ? 'geometry' : 'accent'}>
-          {lab.isFreeDemo ? t('freeDemo') : t('withPass')}
-        </Badge>
-      }
-      exit={
-        <Link href="/labs" className={buttonVariants({ variant: 'secondary', size: 'sm' })}>
+    <LabIntro
+      back={
+        <Link
+          href="/labs"
+          className="-ml-2 inline-flex min-h-11 items-center gap-2 rounded-full px-2 text-sm text-text-muted transition-colors duration-150 hover:text-text"
+          data-testid="lab-back"
+        >
+          <ArrowLeft aria-hidden="true" size={16} />
           {t('toCatalog')}
         </Link>
       }
+      subject={s(lab.subject as 'physics')}
+      meta={
+        <>
+          <span>{t('fromGrade', { grade: lab.grade })}</span>
+          <Badge tone={lab.isFreeDemo ? 'geometry' : 'accent'}>
+            {lab.isFreeDemo ? t('freeDemo') : t('withPass')}
+          </Badge>
+        </>
+      }
+      title={lab.title}
+      description={lab.goal || undefined}
+      theory={{ href: '#lab-instructions', label: t('theory') }}
     />
   );
 
@@ -119,7 +131,7 @@ export default async function LabPage({
 
   return (
     <PublicShell>
-      <Container className="py-8 md:py-12">
+      <Container className="max-w-[1480px] py-6 md:py-8">
         {access.open && kit ? (
           <KitLabView
             code={code}

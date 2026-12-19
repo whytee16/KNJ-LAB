@@ -2,7 +2,7 @@
 
 import type { Locale } from '@knj/i18n';
 import { mediaOf, refraction, refractionSeries, type RefractionParams } from '@knj/physics';
-import { GameChart, GameReadouts } from '@knj/ui/game';
+import { GameChart, LabCards, LabChartCard, LabInsight, LabObservations } from '@knj/ui/game';
 import { useTranslations } from 'next-intl';
 import dynamic from 'next/dynamic';
 import { useState, type ReactNode } from 'react';
@@ -100,14 +100,9 @@ export default function RefractionLab({
         />
       )}
       scene2d={<RefractionSide2D params={params} label={m('scene2d')} labels={labels} />}
-      below={
-        <>
-          <p role="status" data-testid="optics-status" className="text-sm font-medium">
-            {r.tir
-              ? m('statusTir', { a0: format(r.critical) })
-              : m(toDense ? 'statusToDense' : 'statusToRare', { gamma: format(r.gamma) })}
-          </p>
-          <GameReadouts
+      cards={
+        <LabCards>
+          <LabObservations
             title={m('resultsTitle')}
             items={[
               ...(['n1', 'n2', 'n', 'beta'] as const).map((k) => ({
@@ -137,17 +132,41 @@ export default function RefractionLab({
                   ]),
             ]}
           />
-          <CalcSteps title={m('stepsTitle')} testId="optics-steps" steps={steps} />
-          <GameChart
-            title={m('chartTitle')}
-            xLabel={`α, ${deg}`}
-            yLabel={`γ, ${deg}`}
-            series={series}
-            xMax={90}
-            yMax={90}
-            marker={r.tir ? undefined : { x: params.alpha, y: r.gamma }}
-            description={m(toDense ? 'chartToDense' : 'chartToRare', { a0: format(r.critical) })}
+          <LabChartCard
+            label={t('stage.charts')}
+            tabs={[
+              {
+                id: 'main',
+                label: m('chartTitle'),
+                content: (
+                  <GameChart
+                    title={m('chartTitle')}
+                    xLabel={`α, ${deg}`}
+                    yLabel={`γ, ${deg}`}
+                    series={series}
+                    xMax={90}
+                    yMax={90}
+                    marker={r.tir ? undefined : { x: params.alpha, y: r.gamma }}
+                    description={m(toDense ? 'chartToDense' : 'chartToRare', {
+                      a0: format(r.critical),
+                    })}
+                  />
+                ),
+              },
+            ]}
           />
+          <LabInsight title={t('stage.insight')}>
+            <p role="status" data-testid="optics-status" className="text-sm font-medium">
+              {r.tir
+                ? m('statusTir', { a0: format(r.critical) })
+                : m(toDense ? 'statusToDense' : 'statusToRare', { gamma: format(r.gamma) })}
+            </p>
+          </LabInsight>
+        </LabCards>
+      }
+      below={
+        <>
+          <CalcSteps title={m('stepsTitle')} testId="optics-steps" steps={steps} />
         </>
       }
     >

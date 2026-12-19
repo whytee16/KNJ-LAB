@@ -13,12 +13,20 @@ import {
   type AccelState,
 } from '@knj/physics';
 import { Button } from '@knj/ui';
-import { fmtNum, GameChart, LabSpeed, niceStep, useMeasuredWidth } from '@knj/ui/game';
+import {
+  fmtNum,
+  GameChart,
+  LabSpeed,
+  niceStep,
+  useMeasuredWidth,
+  LabCard,
+  LabCards,
+} from '@knj/ui/game';
 import { useTranslations } from 'next-intl';
 import { useEffect, useMemo, useState } from 'react';
 import { useModelTime } from '../use-model-time';
 import { Readout, Select } from './geometry/shared';
-import { KitFrame, type KitViewProps } from './kit-frame';
+import { KitFrame, KitStage, type KitViewProps } from './kit-frame';
 import { NumField } from './num-field';
 
 type T = ReturnType<typeof useTranslations<'labs.kit.accel'>>;
@@ -48,6 +56,7 @@ export default function AccelLab(props: KitViewProps<AccelState>) {
   const k = useTranslations('labs.kit');
   return (
     <KitFrame
+      framed={false}
       lab={accel}
       {...props}
       render={({ state, setState, solution, hidden, conceal }) => (
@@ -380,272 +389,286 @@ function Scene({
   };
 
   return (
-    <div className="flex flex-col gap-6">
-      <section className="flex flex-col gap-3">
-        <Road
-          state={state}
-          tau={tau}
-          hideGate={(g) => hidden === `tGate${g}` || hidden === `vGate${g}`}
-          unitS={u('s')}
-          unitM={u('m')}
-          label={t('roadLabel')}
-        />
-        <LabSpeed
-          speed={speed}
-          onSpeed={setSpeed}
-          running={time.running}
-          onToggle={() => (time.running ? time.stop() : time.run())}
-          labels={{ play: k('time.play'), pause: k('time.pause'), speed: k('time.speed') }}
-        />
-        <div className="grid grid-cols-3 gap-3">
-          <Readout label={t('stopwatch')} testId="accel-stopwatch">
-            {hideTime ? '?' : `${fmtNum(tau, 2)} ${u('s')}`}
-          </Readout>
-          <Readout label={t('speedometer')} testId="accel-speedometer">
-            {hideSpeed || hideA ? '?' : `${fmtNum(Math.abs(r0.v(tau)) / V, 2)} ${uv}`}
-          </Readout>
-          <Readout label={t('tape')} testId="accel-tape">
-            {hideLength ? '?' : `${fmtNum(r0.path(tau), 2)} ${u('m')}`}
-          </Readout>
-        </div>
-      </section>
-
-      <section className="flex flex-col gap-3" aria-labelledby="accel-setup">
-        <h2 id="accel-setup" className="text-sm font-semibold">
-          {t('setup')}
-        </h2>
-        <div className="flex flex-wrap items-end gap-2">
-          <Select
-            label={t('mode')}
-            value={state.mode}
-            options={[
-              { value: 'brake', label: t('modes.brake') },
-              { value: 'const', label: t('modes.const') },
-            ]}
-            onChange={(mode) => set({ mode })}
-            testId="accel-mode"
+    <KitStage
+      scene={
+        <section className="flex flex-col gap-3">
+          <Road
+            state={state}
+            tau={tau}
+            hideGate={(g) => hidden === `tGate${g}` || hidden === `vGate${g}`}
+            unitS={u('s')}
+            unitM={u('m')}
+            label={t('roadLabel')}
           />
-          <Select
-            label={t('display')}
-            value={state.display}
-            options={[
-              { value: 'si', label: u('mps') },
-              { value: 'kmh', label: u('kmph') },
-            ]}
-            onChange={(display) => set({ display })}
-            testId="accel-display"
+          <LabSpeed
+            speed={speed}
+            onSpeed={setSpeed}
+            running={time.running}
+            onToggle={() => (time.running ? time.stop() : time.run())}
+            labels={{ play: k('time.play'), pause: k('time.pause'), speed: k('time.speed') }}
           />
-          {hidden === 'T' ? (
-            <Readout label={t('T')} testId="accel-T-hidden">
-              ?
+          <div className="grid grid-cols-3 gap-3">
+            <Readout label={t('stopwatch')} testId="accel-stopwatch">
+              {hideTime ? '?' : `${fmtNum(tau, 2)} ${u('s')}`}
             </Readout>
-          ) : (
-            <NumField
-              label={t('T')}
-              unit={u('s')}
-              value={state.T}
-              min={0.1}
-              max={ACCEL_T_MAX}
-              allowEmpty={false}
-              onChange={(v) => v !== undefined && set({ T: v })}
-              testId="accel-T"
-            />
-          )}
-          <NumField
-            label={t('n')}
-            unit=""
-            value={state.n}
-            min={1}
-            max={ACCEL_T_MAX}
-            onChange={(v) => set({ n: v === undefined ? undefined : Math.max(1, Math.round(v)) })}
-            placeholder="—"
-            testId="accel-n"
-          />
-        </div>
-        {body(0)}
-        {state.bodies[1] ? body(1) : null}
-        <div className="flex flex-wrap items-end gap-2">
-          {state.gates.map((g, i) => (
-            <div key={i} className="flex items-end gap-1">
+            <Readout label={t('speedometer')} testId="accel-speedometer">
+              {hideSpeed || hideA ? '?' : `${fmtNum(Math.abs(r0.v(tau)) / V, 2)} ${uv}`}
+            </Readout>
+            <Readout label={t('tape')} testId="accel-tape">
+              {hideLength ? '?' : `${fmtNum(r0.path(tau), 2)} ${u('m')}`}
+            </Readout>
+          </div>
+        </section>
+      }
+      panel={
+        <div className="flex flex-col gap-6">
+          <section className="flex flex-col gap-3" aria-labelledby="accel-setup">
+            <h2 id="accel-setup" className="text-sm font-semibold">
+              {t('setup')}
+            </h2>
+            <div className="flex flex-wrap items-end gap-2">
+              <Select
+                label={t('mode')}
+                value={state.mode}
+                options={[
+                  { value: 'brake', label: t('modes.brake') },
+                  { value: 'const', label: t('modes.const') },
+                ]}
+                onChange={(mode) => set({ mode })}
+                testId="accel-mode"
+              />
+              <Select
+                label={t('display')}
+                value={state.display}
+                options={[
+                  { value: 'si', label: u('mps') },
+                  { value: 'kmh', label: u('kmph') },
+                ]}
+                onChange={(display) => set({ display })}
+                testId="accel-display"
+              />
+              {hidden === 'T' ? (
+                <Readout label={t('T')} testId="accel-T-hidden">
+                  ?
+                </Readout>
+              ) : (
+                <NumField
+                  label={t('T')}
+                  unit={u('s')}
+                  value={state.T}
+                  min={0.1}
+                  max={ACCEL_T_MAX}
+                  allowEmpty={false}
+                  onChange={(v) => v !== undefined && set({ T: v })}
+                  testId="accel-T"
+                />
+              )}
               <NumField
-                label={t('gate', { k: i + 1 })}
+                label={t('n')}
+                unit=""
+                value={state.n}
+                min={1}
+                max={ACCEL_T_MAX}
+                onChange={(v) =>
+                  set({ n: v === undefined ? undefined : Math.max(1, Math.round(v)) })
+                }
+                placeholder="—"
+                testId="accel-n"
+              />
+            </div>
+            {body(0)}
+            {state.bodies[1] ? body(1) : null}
+            <div className="flex flex-wrap items-end gap-2">
+              {state.gates.map((g, i) => (
+                <div key={i} className="flex items-end gap-1">
+                  <NumField
+                    label={t('gate', { k: i + 1 })}
+                    unit={u('m')}
+                    value={g}
+                    min={-ACCEL_X_MAX}
+                    max={ACCEL_X_MAX}
+                    allowEmpty={false}
+                    onChange={(v) =>
+                      v !== undefined &&
+                      set({ gates: state.gates.map((x, j) => (j === i ? v : x)) })
+                    }
+                    testId={`accel-gate-${i + 1}`}
+                  />
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="sm"
+                    className="min-h-11"
+                    aria-label={t('removeGate', { k: i + 1 })}
+                    onClick={() => set({ gates: state.gates.filter((_, j) => j !== i) })}
+                  >
+                    {'✕'}
+                  </Button>
+                </div>
+              ))}
+              {state.gates.length < ACCEL_LIMITS.gate ? (
+                <Button
+                  type="button"
+                  variant="secondary"
+                  size="sm"
+                  className="min-h-11"
+                  onClick={() => {
+                    const last = state.gates[state.gates.length - 1] ?? state.bodies[0]!.x0;
+                    set({ gates: [...state.gates, last + 10] });
+                  }}
+                  data-testid="accel-add-gate"
+                >
+                  {t('addGate')}
+                </Button>
+              ) : null}
+              {state.bodies.length < ACCEL_LIMITS.body ? (
+                <Button
+                  type="button"
+                  variant="secondary"
+                  size="sm"
+                  className="min-h-11"
+                  onClick={() =>
+                    set({
+                      bodies: [
+                        ...state.bodies,
+                        { vehicle: 'car', x0: state.bodies[0]!.x0, v0: 0, a: 1, start: 0 },
+                      ],
+                    })
+                  }
+                  data-testid="accel-add-body"
+                >
+                  {t('addBody')}
+                </Button>
+              ) : null}
+            </div>
+            <div className="flex flex-wrap items-end gap-2">
+              <NumField
+                label={t('stopLine')}
                 unit={u('m')}
-                value={g}
+                value={state.stopLine}
                 min={-ACCEL_X_MAX}
                 max={ACCEL_X_MAX}
-                allowEmpty={false}
-                onChange={(v) =>
-                  v !== undefined && set({ gates: state.gates.map((x, j) => (j === i ? v : x)) })
-                }
-                testId={`accel-gate-${i + 1}`}
+                onChange={(v) => set({ stopLine: v })}
+                placeholder="—"
+                testId="accel-stop-line-in"
               />
-              <Button
-                type="button"
-                variant="ghost"
-                size="sm"
-                className="min-h-11"
-                aria-label={t('removeGate', { k: i + 1 })}
-                onClick={() => set({ gates: state.gates.filter((_, j) => j !== i) })}
-              >
-                {'✕'}
-              </Button>
+              <NumField
+                label={t('obstacle')}
+                unit={u('m')}
+                value={state.obstacle}
+                min={-ACCEL_X_MAX}
+                max={ACCEL_X_MAX}
+                onChange={(v) => set({ obstacle: v })}
+                placeholder="—"
+                testId="accel-obstacle-in"
+              />
             </div>
-          ))}
-          {state.gates.length < ACCEL_LIMITS.gate ? (
-            <Button
-              type="button"
-              variant="secondary"
-              size="sm"
-              className="min-h-11"
-              onClick={() => {
-                const last = state.gates[state.gates.length - 1] ?? state.bodies[0]!.x0;
-                set({ gates: [...state.gates, last + 10] });
-              }}
-              data-testid="accel-add-gate"
-            >
-              {t('addGate')}
-            </Button>
-          ) : null}
-          {state.bodies.length < ACCEL_LIMITS.body ? (
-            <Button
-              type="button"
-              variant="secondary"
-              size="sm"
-              className="min-h-11"
-              onClick={() =>
-                set({
-                  bodies: [
-                    ...state.bodies,
-                    { vehicle: 'car', x0: state.bodies[0]!.x0, v0: 0, a: 1, start: 0 },
-                  ],
-                })
-              }
-              data-testid="accel-add-body"
-            >
-              {t('addBody')}
-            </Button>
-          ) : null}
+            <p className="text-xs text-text-muted">{t('emptyHint')}</p>
+          </section>
         </div>
-        <div className="flex flex-wrap items-end gap-2">
-          <NumField
-            label={t('stopLine')}
-            unit={u('m')}
-            value={state.stopLine}
-            min={-ACCEL_X_MAX}
-            max={ACCEL_X_MAX}
-            onChange={(v) => set({ stopLine: v })}
-            placeholder="—"
-            testId="accel-stop-line-in"
-          />
-          <NumField
-            label={t('obstacle')}
-            unit={u('m')}
-            value={state.obstacle}
-            min={-ACCEL_X_MAX}
-            max={ACCEL_X_MAX}
-            onChange={(v) => set({ obstacle: v })}
-            placeholder="—"
-            testId="accel-obstacle-in"
-          />
-        </div>
-        <p className="text-xs text-text-muted">{t('emptyHint')}</p>
-      </section>
-
-      <section className="flex flex-col gap-2">
-        <h2 className="text-sm font-semibold">{t('results')}</h2>
-        <div className="grid grid-cols-2 gap-2 sm:grid-cols-4" data-testid="accel-values">
-          <Readout label={t('value.x', { t: fmtNum(state.T, 3) })} testId="readout-x">
-            {show('x', u('m'))}
-          </Readout>
-          <Readout label={t('value.v')} testId="readout-v">
-            {show('v', uv, V)}
-          </Readout>
-          <Readout label={t('value.path')} testId="readout-path">
-            {show('path', u('m'))}
-          </Readout>
-          <Readout label={t('value.vAvg')} testId="readout-vAvg">
-            {show('vAvg', uv, V)}
-          </Readout>
-          {values.tStop !== undefined || hidden === 'tStop' ? (
-            <Readout label={t('value.tStop')} testId="readout-tStop">
-              {show('tStop', u('s'))}
-            </Readout>
-          ) : null}
-          {values.brakeDist !== undefined || hidden === 'brakeDist' ? (
-            <Readout label={t('value.brakeDist')} testId="readout-brakeDist">
-              {show('brakeDist', u('m'))}
-            </Readout>
-          ) : null}
-          {values.sN !== undefined || hidden === 'sN' ? (
-            <Readout label={t('value.sN', { n: state.n ?? 1 })} testId="readout-sN">
-              {show('sN', u('m'))}
-            </Readout>
-          ) : null}
-          {state.gates.slice(0, 2).map((_, i) =>
-            values[`tGate${i + 1}`] !== undefined || hidden?.endsWith(String(i + 1)) ? (
-              <Readout
-                key={i}
-                label={t('value.gate', { k: i + 1 })}
-                testId={`readout-gate${i + 1}`}
-              >
-                {conceal(`tGate${i + 1}`) || conceal(`vGate${i + 1}`)
-                  ? '?'
-                  : `${show(`tGate${i + 1}`, u('s'))} · ${show(`vGate${i + 1}`, uv, V)}`}
-              </Readout>
-            ) : null,
+      }
+      cards={
+        <LabCards>
+          <LabCard>
+            <section className="flex flex-col gap-2">
+              <h2 className="text-sm font-semibold">{t('results')}</h2>
+              <div className="grid grid-cols-2 gap-2 sm:grid-cols-4" data-testid="accel-values">
+                <Readout label={t('value.x', { t: fmtNum(state.T, 3) })} testId="readout-x">
+                  {show('x', u('m'))}
+                </Readout>
+                <Readout label={t('value.v')} testId="readout-v">
+                  {show('v', uv, V)}
+                </Readout>
+                <Readout label={t('value.path')} testId="readout-path">
+                  {show('path', u('m'))}
+                </Readout>
+                <Readout label={t('value.vAvg')} testId="readout-vAvg">
+                  {show('vAvg', uv, V)}
+                </Readout>
+                {values.tStop !== undefined || hidden === 'tStop' ? (
+                  <Readout label={t('value.tStop')} testId="readout-tStop">
+                    {show('tStop', u('s'))}
+                  </Readout>
+                ) : null}
+                {values.brakeDist !== undefined || hidden === 'brakeDist' ? (
+                  <Readout label={t('value.brakeDist')} testId="readout-brakeDist">
+                    {show('brakeDist', u('m'))}
+                  </Readout>
+                ) : null}
+                {values.sN !== undefined || hidden === 'sN' ? (
+                  <Readout label={t('value.sN', { n: state.n ?? 1 })} testId="readout-sN">
+                    {show('sN', u('m'))}
+                  </Readout>
+                ) : null}
+                {state.gates.slice(0, 2).map((_, i) =>
+                  values[`tGate${i + 1}`] !== undefined || hidden?.endsWith(String(i + 1)) ? (
+                    <Readout
+                      key={i}
+                      label={t('value.gate', { k: i + 1 })}
+                      testId={`readout-gate${i + 1}`}
+                    >
+                      {conceal(`tGate${i + 1}`) || conceal(`vGate${i + 1}`)
+                        ? '?'
+                        : `${show(`tGate${i + 1}`, u('s'))} · ${show(`vGate${i + 1}`, uv, V)}`}
+                    </Readout>
+                  ) : null,
+                )}
+                {values.meetTime !== undefined || hidden === 'meetTime' || hidden === 'meetX' ? (
+                  <Readout label={t('value.meet')} testId="readout-meet">
+                    {conceal('meetTime') || conceal('meetX') || conceal('vMeet2')
+                      ? '?'
+                      : `${show('meetTime', u('s'))} · ${show('meetX', u('m'))}`}
+                  </Readout>
+                ) : null}
+              </div>
+            </section>
+          </LabCard>
+          {hidden !== null || blocked ? null : (
+            <LabCard>
+              <section className="grid gap-6 lg:grid-cols-3">
+                <GameChart
+                  title={t('chartX')}
+                  xLabel={`t, ${u('s')}`}
+                  yLabel={`x, ${u('m')}`}
+                  series={xLines[0]!}
+                  more={xLines
+                    .slice(1)
+                    .map((points) => ({ points, tone: 'info' as const, label: t('body2') }))}
+                  label={state.bodies.length > 1 ? t('body1') : undefined}
+                  xMax={state.T}
+                  yMax={Math.max(1e-9, ...allX)}
+                  yMin={Math.min(0, ...allX)}
+                  marker={{ x: tau, y: r0.x(tau) }}
+                  description={t('chartXText')}
+                  probe={probe}
+                />
+                <GameChart
+                  title={t('chartV')}
+                  xLabel={`t, ${u('s')}`}
+                  yLabel={`v, ${uv}`}
+                  series={vLine}
+                  xMax={state.T}
+                  yMax={Math.max(1e-9, ...allV)}
+                  yMin={Math.min(0, ...allV)}
+                  marker={{ x: tau, y: r0.v(tau) / V }}
+                  description={t('chartVText')}
+                  probe={probe}
+                />
+                <GameChart
+                  title={t('chartA')}
+                  xLabel={`t, ${u('s')}`}
+                  yLabel={`a, ${u('mps2')}`}
+                  series={aLine}
+                  xMax={state.T}
+                  yMax={Math.max(1, Math.abs(b0.a))}
+                  yMin={Math.min(0, b0.a)}
+                  description={t('chartAText')}
+                />
+              </section>
+            </LabCard>
           )}
-          {values.meetTime !== undefined || hidden === 'meetTime' || hidden === 'meetX' ? (
-            <Readout label={t('value.meet')} testId="readout-meet">
-              {conceal('meetTime') || conceal('meetX') || conceal('vMeet2')
-                ? '?'
-                : `${show('meetTime', u('s'))} · ${show('meetX', u('m'))}`}
-            </Readout>
-          ) : null}
-        </div>
-      </section>
-
-      {hidden !== null || blocked ? null : (
-        <section className="grid gap-6 lg:grid-cols-3">
-          <GameChart
-            title={t('chartX')}
-            xLabel={`t, ${u('s')}`}
-            yLabel={`x, ${u('m')}`}
-            series={xLines[0]!}
-            more={xLines
-              .slice(1)
-              .map((points) => ({ points, tone: 'info' as const, label: t('body2') }))}
-            label={state.bodies.length > 1 ? t('body1') : undefined}
-            xMax={state.T}
-            yMax={Math.max(1e-9, ...allX)}
-            yMin={Math.min(0, ...allX)}
-            marker={{ x: tau, y: r0.x(tau) }}
-            description={t('chartXText')}
-            probe={probe}
-          />
-          <GameChart
-            title={t('chartV')}
-            xLabel={`t, ${u('s')}`}
-            yLabel={`v, ${uv}`}
-            series={vLine}
-            xMax={state.T}
-            yMax={Math.max(1e-9, ...allV)}
-            yMin={Math.min(0, ...allV)}
-            marker={{ x: tau, y: r0.v(tau) / V }}
-            description={t('chartVText')}
-            probe={probe}
-          />
-          <GameChart
-            title={t('chartA')}
-            xLabel={`t, ${u('s')}`}
-            yLabel={`a, ${u('mps2')}`}
-            series={aLine}
-            xMax={state.T}
-            yMax={Math.max(1, Math.abs(b0.a))}
-            yMin={Math.min(0, b0.a)}
-            description={t('chartAText')}
-          />
-        </section>
-      )}
-    </div>
+        </LabCards>
+      }
+    ></KitStage>
   );
 }
