@@ -1,6 +1,6 @@
 import type { LabModel } from './lab-model.ts';
 import { circuit } from './circuit.ts';
-import { reflection, refraction, thinLens } from './optics/index.ts';
+import { prism, reflection, refraction, thinLens } from './optics/index.ts';
 import { SCENARIOS } from './scenarios/index.ts';
 import { inclinedPlane } from './inclined-plane.ts';
 import { pendulum } from './pendulum.ts';
@@ -19,6 +19,7 @@ export const LAB_MODELS: Record<string, LabModel> = {
   [reflection.code]: reflection as unknown as LabModel,
   [refraction.code]: refraction as unknown as LabModel,
   [thinLens.code]: thinLens as unknown as LabModel,
+  [prism.code]: prism as unknown as LabModel,
   ...Object.fromEntries(SCENARIOS.map((s) => [s.code, s as unknown as LabModel])),
 };
 

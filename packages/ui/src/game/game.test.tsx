@@ -1,7 +1,14 @@
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { useState } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { GameControls, GameReadouts, ParamControl, snapToRange, ticks } from './index.ts';
+import {
+  GameControls,
+  GameReadouts,
+  ParamControl,
+  rangeTicks,
+  snapToRange,
+  ticks,
+} from './index.ts';
 
 afterEach(cleanup);
 
@@ -91,6 +98,10 @@ describe('readouts and chart helpers', () => {
     expect(ticks(600)).toEqual([0, 200, 400, 600]);
     // The top tick covers the maximum even when it is not a multiple of the step.
     expect(ticks(120)).toEqual([0, 25, 50, 75, 100, 125]);
+    // Axes that do not start at zero: wavelength and refractive index.
+    expect(rangeTicks(400, 700)).toEqual([400, 500, 600, 700]);
+    expect(rangeTicks(1.51, 1.532)).toEqual([1.51, 1.515, 1.52, 1.525, 1.53, 1.535]);
+    expect(rangeTicks(0, 20)).toEqual(ticks(20));
   });
 });
 
