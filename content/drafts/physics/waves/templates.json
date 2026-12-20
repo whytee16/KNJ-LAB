@@ -1,0 +1,53 @@
+[
+  {
+    "lab": true,
+    "type": "number",
+    "difficulty": "easy",
+    "spec": {
+      "type": "number",
+      "params": [
+        { "name": "v", "kind": "choice", "values": [1, 1.5, 2, 3] },
+        { "name": "f", "kind": "choice", "values": [0.5, 1, 2] }
+      ],
+      "constraints": [],
+      "answer": "v / f",
+      "decimals": 2,
+      "tolerance": { "abs": 0.01 },
+      "unit": "м"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Волна бежит по шнуру со скоростью {{v}} м/с, вибратор колеблется с частотой {{f}} Гц. Найди длину волны и проверь ответ в лаборатории.",
+        "hints": ["$\\lambda = \\dfrac{v}{\\nu}$."],
+        "solution": "$\\lambda = \\dfrac{v}{\\nu} = \\dfrac{ {{v}} }{ {{f}} }$ м."
+      }
+    }
+  },
+  {
+    "lab": true,
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        { "name": "n", "kind": "choice", "values": [1, 2, 3, 4] },
+        { "name": "v", "kind": "choice", "values": [1, 2, 4] }
+      ],
+      "constraints": [],
+      "answer": "n * v / (2 * 4)",
+      "decimals": 2,
+      "tolerance": { "abs": 0.01 },
+      "unit": "Гц"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Шнур длиной 4 м закреплён с обоих концов, скорость волны в нём {{v}} м/с. При какой частоте на шнуре установится стоячая волна с {{n}} полуволнами? Проверь в лаборатории.",
+        "hints": [
+          "На шнуре укладывается целое число полуволн: $L = n\\dfrac{\\lambda}{2}$.",
+          "$\\nu = \\dfrac{v}{\\lambda}$."
+        ],
+        "solution": "$\\lambda = \\dfrac{2L}{n} = \\dfrac{8}{ {{n}} }$ м, $\\nu = \\dfrac{v}{\\lambda} = \\dfrac{ {{n}} \\cdot {{v}} }{8}$ Гц."
+      }
+    }
+  }
+]

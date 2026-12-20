@@ -4,7 +4,7 @@ import type { Locale } from '@knj/i18n';
 import { isShown, type LabModel, type ParamSpec, type Values } from '@knj/physics';
 import { ChoiceControl, ParamControl } from '@knj/ui/game';
 import { useTranslations } from 'next-intl';
-import { useCallback, useMemo } from 'react';
+import { useCallback, useMemo, type ReactNode } from 'react';
 import { camelCode, unitText } from '../units';
 
 /** Number formatting and unit texts of a lab page. */
@@ -105,7 +105,7 @@ export function CalcSteps({
   testId,
 }: {
   title: string;
-  steps: string[];
+  steps: ReactNode[];
   testId: string;
 }) {
   return (
@@ -118,8 +118,8 @@ export function CalcSteps({
         {title}
       </h3>
       <ol className="flex list-decimal flex-col gap-1 pl-5 text-sm">
-        {steps.map((s) => (
-          <li key={s}>{s}</li>
+        {steps.map((s, i) => (
+          <li key={i}>{s}</li>
         ))}
       </ol>
     </section>
@@ -147,4 +147,23 @@ export function svgFrame(
     kx,
     ky,
   };
+}
+
+/**
+ * Greek ν (frequency) looks like Latin v (speed) in the interface fonts; in formulas it is set in
+ * the serif face, where the two letters differ.
+ */
+export function serifNu(text: string): ReactNode {
+  const parts = text.split('ν');
+  if (parts.length === 1) return text;
+  return parts.flatMap((p, i) =>
+    i === 0
+      ? [p]
+      : [
+          <span key={i} className="font-display">
+            ν
+          </span>,
+          p,
+        ],
+  );
 }

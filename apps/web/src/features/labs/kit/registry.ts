@@ -1,6 +1,6 @@
 import type { KitLab, KitUnit } from '@knj/lab-kit';
-import { derivativeLab, graphs, quadratic, trig } from '@knj/algebra';
-import { geometryLab } from '@knj/geometry';
+import { derivativeLab, graphs, probability, quadratic, trig } from '@knj/algebra';
+import { geometryLab, spaceMotions } from '@knj/geometry';
 import { PHYSICS_KIT_LABS } from '@knj/physics';
 
 /** Labs of the specification (ADR-0017) by `labs.code`; models live in the packages. */
@@ -12,6 +12,8 @@ export const KIT_LABS: Record<string, KitLab<any>> = {
   [graphs.code]: graphs,
   [quadratic.code]: quadratic,
   [derivativeLab.code]: derivativeLab,
+  [probability.code]: probability,
+  [spaceMotions.code]: spaceMotions,
 };
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
