@@ -3,6 +3,7 @@
 import type { Locale } from '@knj/i18n';
 import {
   scenarioFor,
+  type PrismParams,
   type ProjectileParams,
   type ReflectionParams,
   type RefractionParams,
@@ -23,6 +24,7 @@ const ScenarioLab = dynamic(() => import('./scenario/scenario-lab'));
 const ReflectionLab = dynamic(() => import('./optics/reflection-lab'));
 const RefractionLab = dynamic(() => import('./optics/refraction-lab'));
 const LensLab = dynamic(() => import('./optics/lens-lab'));
+const PrismLab = dynamic(() => import('./optics/prism-lab'));
 
 export interface LabViewProps {
   code: string;
@@ -115,6 +117,14 @@ export function LabView(props: LabViewProps) {
           {...props}
           defaults={props.defaults as ThinLensParams}
           initial={props.initial as ThinLensParams}
+        />
+      );
+    case 'prism':
+      return (
+        <PrismLab
+          {...props}
+          defaults={props.defaults as PrismParams}
+          initial={props.initial as PrismParams}
         />
       );
     default:

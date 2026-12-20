@@ -19,6 +19,7 @@ export const UNIT_KEY = {
   Ohm: 'Ohm',
   W: 'W',
   dpt: 'dpt',
+  nm: 'nm',
 } as const satisfies Record<UnitCode, string>;
 
 export const camelCode = (code: string) =>

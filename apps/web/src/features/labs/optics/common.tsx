@@ -1,7 +1,7 @@
 'use client';
 
 import type { Locale } from '@knj/i18n';
-import type { LabModel, ParamSpec, Values } from '@knj/physics';
+import { isShown, type LabModel, type ParamSpec, type Values } from '@knj/physics';
 import { ChoiceControl, ParamControl } from '@knj/ui/game';
 import { useTranslations } from 'next-intl';
 import { useCallback, useMemo } from 'react';
@@ -14,9 +14,19 @@ export function useLabFormat(locale: Locale) {
     () => new Intl.NumberFormat(locale === 'kk' ? 'kk-KZ' : 'ru-RU', { maximumFractionDigits: 2 }),
     [locale],
   );
+  const nf4 = useMemo(
+    () =>
+      new Intl.NumberFormat(locale === 'kk' ? 'kk-KZ' : 'ru-RU', {
+        minimumFractionDigits: 4,
+        maximumFractionDigits: 4,
+      }),
+    [locale],
+  );
   const format = useCallback((n: number) => nf.format(Math.abs(n) < 1e-9 ? 0 : n), [nf]);
+  /** Four decimals: refractive indices differ between colours only in the third digit. */
+  const format4 = useCallback((n: number) => nf4.format(n), [nf4]);
   const unit = useCallback((u: Parameters<typeof unitText>[1]) => unitText(t, u), [t]);
-  return { format, unit };
+  return { format, format4, unit };
 }
 
 /** Messages of a lab model: labs.models.<code in camelCase>.<key>. */
@@ -47,7 +57,10 @@ export function ModelControls<P extends Values>({
   const t = useTranslations('labs');
   const m = useModelMessages(model.code);
   const { format, unit } = useLabFormat(locale);
-  const keys = only ?? (Object.keys(model.params) as (keyof P & string)[]);
+  // Parameters that matter only for another choice (wavelength for light of one colour) are hidden.
+  const keys = (only ?? (Object.keys(model.params) as (keyof P & string)[])).filter((k) =>
+    isShown(model.params[k] as ParamSpec, params),
+  );
   return (
     <>
       {keys.map((k) => {

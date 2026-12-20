@@ -82,7 +82,10 @@ describe('Ф-09 springs', () => {
     expect(springs.mistake!(s, 'dl', 50)).toBe('hookeUpsideDown');
     const m = springs.fromPreset({ values: { k: 98, m: 1 }, options: {} });
     expect(springs.mistake!(m, 'dl', 1 / 98)).toBe('forgotG');
-    const ser = springs.fromPreset({ values: { k: 100, k2: 100, F: 2 }, options: { connect: 'series' } });
+    const ser = springs.fromPreset({
+      values: { k: 100, k2: 100, F: 2 },
+      options: { connect: 'series' },
+    });
     expect(springs.mistake!(ser, 'dl', 0.01)).toBe('springsSwapped');
     const e = springs.fromPreset({ values: { k: 200, dl: 0.1 }, options: {} });
     expect(springs.mistake!(e, 'E', 2)).toBe('energyHalf');

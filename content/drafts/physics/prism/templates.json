@@ -1,0 +1,68 @@
+[
+  {
+    "lab": true,
+    "type": "number",
+    "difficulty": "medium",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [50, 60]
+        },
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [30, 35, 40]
+        }
+      ],
+      "constraints": [],
+      "answer": "sin((a + d) / 2 * pi / 180) / sin(a / 2 * pi / 180)",
+      "decimals": 2,
+      "tolerance": {
+        "abs": 0.01
+      },
+      "unit": ""
+    },
+    "texts": {
+      "ru": {
+        "statement": "Преломляющий угол призмы $A = {{a}}^\\circ$, наименьший угол отклонения луча $\\delta_{min} = {{d}}^\\circ$. Найди показатель преломления стекла. Ответ округли до сотых.",
+        "hints": ["$n = \\dfrac{\\sin\\frac{A + \\delta_{min}}{2}}{\\sin\\frac{A}{2}}$."],
+        "solution": "$n = \\dfrac{\\sin\\frac{ {{a}}^\\circ + {{d}}^\\circ }{2}}{\\sin\\frac{ {{a}}^\\circ }{2}}$."
+      }
+    }
+  },
+  {
+    "lab": true,
+    "type": "number",
+    "difficulty": "hard",
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [40, 50, 60, 70]
+        }
+      ],
+      "constraints": [],
+      "answer": "a + asin(1.52 * sin(60 * pi / 180 - asin(sin(a * pi / 180) / 1.52))) * 180 / pi - 60",
+      "decimals": 0,
+      "tolerance": {
+        "abs": 1
+      },
+      "unit": "°"
+    },
+    "texts": {
+      "ru": {
+        "statement": "Луч жёлтого света падает на стеклянную призму с углом $A = 60^\\circ$ и $n = 1{,}52$ под углом {{a}}°. Найди угол отклонения луча. Ответ округли до целых и проверь в лаборатории (крон, белый свет).",
+        "hints": [
+          "Первая грань: $\\sin i = n \\sin r_1$; вторая: $r_2 = A - r_1$, $\\sin i_2 = n \\sin r_2$.",
+          "$\\delta = i + i_2 - A$."
+        ],
+        "solution": "$r_1 = \\arcsin\\dfrac{\\sin {{a}}^\\circ}{1{,}52}$, $r_2 = 60^\\circ - r_1$, $i_2 = \\arcsin(1{,}52 \\sin r_2)$, $\\delta = {{a}}^\\circ + i_2 - 60^\\circ$."
+      }
+    }
+  }
+]

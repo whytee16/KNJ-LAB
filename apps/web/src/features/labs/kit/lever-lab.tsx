@@ -737,7 +737,11 @@ function Drawing({
           );
         })}
         {/* The support: a prism on a post. */}
-        <g data-testid="lever-support" onPointerDown={onDown('p')} className="cursor-grab touch-none">
+        <g
+          data-testid="lever-support"
+          onPointerDown={onDown('p')}
+          className="cursor-grab touch-none"
+        >
           <path
             d={`M${O.x} ${O.y + 4} L${O.x - 14} ${O.y + 30} L${O.x + 14} ${O.y + 30} Z`}
             className={hide.pivot ? 'fill-warning' : 'fill-text'}

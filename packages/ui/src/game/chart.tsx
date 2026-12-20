@@ -51,6 +51,19 @@ export function ticks(max: number, target = 5): number[] {
   return out;
 }
 
+/** Ticks over [min, max] for an axis that does not start at zero (min > 0). */
+export function rangeTicks(min: number, max: number, target = 5): number[] {
+  if (!(min > 0) || !(max > min)) return ticks(max, target);
+  const step = niceStep(max - min, target);
+  const out: number[] = [];
+  for (let i = Math.floor(min / step + 1e-9); out.length < 100; i++) {
+    const v = Number((i * step).toFixed(6));
+    out.push(v);
+    if (v >= max - step * 1e-9) break;
+  }
+  return out;
+}
+
 /**
  * Value, slope and area (trapezoids from the first point) of a polyline at x — for the chart
  * probe. Exported for tests.
@@ -74,10 +87,13 @@ export function readSeries(series: { x: number; y: number }[], x: number) {
 const H = 240;
 const M = { l: 48, r: 16, t: 12, b: 40 };
 const fmt = (n: number) => String(Number(n.toFixed(2))).replace('.', ',');
+/** Tick labels keep the digits of small steps (refractive index 1,515; 1,52…). */
+const tickFmt = (n: number) => String(Number(n.toFixed(4))).replace('.', ',');
 
 /**
  * Dependency chart in plain SVG (no chart library): axes, grid, the line and the current point.
- * Axes start at zero; limits are fixed by the caller so the scale does not jump while playing.
+ * Axes start at zero (or at `xMin` / a positive `yMin`); limits are fixed by the caller so the scale
+ * does not jump while playing.
  */
 export function GameChart({
   title,
@@ -91,6 +107,7 @@ export function GameChart({
   more,
   label,
   yMin = 0,
+  xMin = 0,
   probe,
 }: {
   title: string;
@@ -111,6 +128,8 @@ export function GameChart({
   label?: string;
   /** Lower bound of the y axis (negative for oscillations); below zero the ticks reach just past it. */
   yMin?: number;
+  /** Lower bound of the x axis when the quantity does not start at zero (wavelength 400…700 nm). */
+  xMin?: number;
   /**
    * Interactive reading (lab kit, ADR-0017): a cursor with the value under it, and toggles for the
    * tangent at the cursor (slope) and the shaded area under the line from its start to the cursor.
@@ -121,8 +140,8 @@ export function GameChart({
   const [showTangent, setShowTangent] = useState(false);
   const [showArea, setShowArea] = useState(false);
   const [ref, W] = useMeasuredWidth<HTMLElement>(560);
-  const xs = ticks(xMax, W < 400 ? 4 : 6);
-  const ysUp = ticks(yMax, yMin < 0 ? 3 : 5);
+  const xs = rangeTicks(xMin, xMax, W < 400 ? 4 : 6);
+  const ysUp = yMin > 0 ? rangeTicks(yMin, yMax, 5) : ticks(yMax, yMin < 0 ? 3 : 5);
   // Below zero the ticks go with the same step only as far as yMin needs (symmetric when yMin = −yMax).
   const step = ysUp[1] ?? 1;
   const down: number[] = [];
@@ -132,9 +151,11 @@ export function GameChart({
   }
   const ys = [...down.reverse(), ...ysUp];
   const xTop = xs[xs.length - 1]! || 1;
+  const xLeft = xs[0]!;
+  const xSpan = xTop - xLeft || 1;
   const yTop = ys[ys.length - 1]! || 1;
   const yBottom = ys[0]!;
-  const px = (x: number) => M.l + (x / xTop) * (W - M.l - M.r);
+  const px = (x: number) => M.l + ((x - xLeft) / xSpan) * (W - M.l - M.r);
   const py = (y: number) => H - M.b - ((y - yBottom) / (yTop - yBottom)) * (H - M.t - M.b);
   const path = (pts: { x: number; y: number }[]) =>
     pts.map((p, i) => `${i ? 'L' : 'M'}${px(p.x).toFixed(1)},${py(p.y).toFixed(1)}`).join('');
@@ -144,7 +165,7 @@ export function GameChart({
   const onPointer = (e: ReactPointerEvent<SVGSVGElement>) => {
     if (!probe || series.length < 2) return;
     const box = e.currentTarget.getBoundingClientRect();
-    const x = ((((e.clientX - box.left) / box.width) * W - M.l) / (W - M.l - M.r)) * xTop;
+    const x = xLeft + ((((e.clientX - box.left) / box.width) * W - M.l) / (W - M.l - M.r)) * xSpan;
     const first = series[0]!.x;
     const last = series[series.length - 1]!.x;
     setCursor(Math.min(last, Math.max(first, x)));
@@ -179,12 +200,12 @@ export function GameChart({
         <g className="font-num fill-text-muted text-xs">
           {xs.map((v) => (
             <text key={`xt${v}`} x={px(v)} y={H - M.b + 14} textAnchor="middle">
-              {fmt(v)}
+              {tickFmt(v)}
             </text>
           ))}
           {ys.map((v) => (
             <text key={`yt${v}`} x={M.l - 6} y={py(v) + 3} textAnchor="end">
-              {fmt(v)}
+              {tickFmt(v)}
             </text>
           ))}
           <text x={(M.l + W - M.r) / 2} y={H - 6} textAnchor="middle">
@@ -235,10 +256,10 @@ export function GameChart({
             />
             {showTangent ? (
               <line
-                x1={px(probeAt.x - xTop * 0.15)}
-                y1={py(probeAt.y - probeAt.slope * xTop * 0.15)}
-                x2={px(probeAt.x + xTop * 0.15)}
-                y2={py(probeAt.y + probeAt.slope * xTop * 0.15)}
+                x1={px(probeAt.x - xSpan * 0.15)}
+                y1={py(probeAt.y - probeAt.slope * xSpan * 0.15)}
+                x2={px(probeAt.x + xSpan * 0.15)}
+                y2={py(probeAt.y + probeAt.slope * xSpan * 0.15)}
                 className="stroke-info"
                 strokeWidth="2"
                 data-testid="chart-tangent"

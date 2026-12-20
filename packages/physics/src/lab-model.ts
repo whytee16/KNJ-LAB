@@ -18,7 +18,8 @@ export type UnitCode =
   | 'A'
   | 'Ohm'
   | 'W'
-  | 'dpt';
+  | 'dpt'
+  | 'nm';
 
 export interface ParamSpec {
   min: number;
