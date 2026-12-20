@@ -4,3 +4,4 @@ export * from './formula.ts';
 export * from './quadratic.ts';
 export * from './derive.ts';
 export * from './derivative.ts';
+export * from './probability.ts';

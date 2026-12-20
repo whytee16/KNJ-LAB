@@ -24,6 +24,7 @@ const VIEWS: Record<string, ComponentType<KitViewProps<any>>> = {
   graphs: dynamic(() => import('./graphs-lab')),
   quadratic: dynamic(() => import('./quadratic-lab')),
   derivative: dynamic(() => import('./derivative-lab')),
+  probability: dynamic(() => import('./probability-lab')),
 };
 
 export const hasKitView = (code: string) => Object.hasOwn(VIEWS, code);
