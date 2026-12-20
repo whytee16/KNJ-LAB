@@ -59,4 +59,7 @@ export const KIT_UNIT_KEY: Record<KitUnit, string> = {
   'J/C': 'JC',
   'N/m': 'Nm',
   'N*m': 'Nxm',
+  dm3: 'dm3',
+  'kg/m3': 'kgm3',
+  'g/cm3': 'gcm3',
 };

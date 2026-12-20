@@ -35,7 +35,10 @@ export type KitUnit =
   | 'J/kgC'
   | 'J/C'
   | 'N/m'
-  | 'N*m';
+  | 'N*m'
+  | 'dm3'
+  | 'kg/m3'
+  | 'g/cm3';
 
 /**
  * Ratios that mean «the number is right, the unit is not»: powers of ten (cm↔m, g↔kg, kJ↔J),
@@ -89,6 +92,9 @@ export const SI_FACTOR: Record<KitUnit, number> = {
   'J/C': 1,
   'N/m': 1,
   'N*m': 1,
+  dm3: 1e-3,
+  'kg/m3': 1,
+  'g/cm3': 1000,
 };
 
 /** Same physical dimension: the task may ask in km/h what the model keeps in m/s. */
@@ -111,6 +117,9 @@ const DIMENSION: Partial<Record<KitUnit, string>> = {
   m3: 'Vol',
   cm3: 'Vol',
   mL: 'Vol',
+  dm3: 'Vol',
+  'kg/m3': 'Rho',
+  'g/cm3': 'Rho',
 };
 
 /** Physical dimension of a unit (m, cm, km → one group); units without a group are their own. */

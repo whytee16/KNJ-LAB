@@ -487,6 +487,18 @@
         "label": 20,
         "value": "v2",
         "unit": "мл"
+      },
+      "lab": {
+        "code": "archimedes",
+        "values": {
+          "m": "m / 1000",
+          "V": "(v2 - v1) / 1000000"
+        },
+        "ask": "rho",
+        "tolerance": {
+          "abs": 0.05
+        },
+        "unit": "g/cm3"
       }
     },
     "texts": {
@@ -1125,7 +1137,19 @@
       "answer": "m / dv",
       "tolerance": {},
       "decimals": 1,
-      "unit": "г/см³"
+      "unit": "г/см³",
+      "lab": {
+        "code": "archimedes",
+        "values": {
+          "m": "m / 1000",
+          "V": "dv / 1000000"
+        },
+        "ask": "rho",
+        "tolerance": {
+          "abs": 0.05
+        },
+        "unit": "g/cm3"
+      }
     },
     "texts": {
       "ru": {
