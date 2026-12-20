@@ -8,6 +8,7 @@ import {
   type ReflectionParams,
   type RefractionParams,
   type ThinLensParams,
+  type WaveParams,
   type Values,
 } from '@knj/physics';
 import dynamic from 'next/dynamic';
@@ -25,6 +26,7 @@ const ReflectionLab = dynamic(() => import('./optics/reflection-lab'));
 const RefractionLab = dynamic(() => import('./optics/refraction-lab'));
 const LensLab = dynamic(() => import('./optics/lens-lab'));
 const PrismLab = dynamic(() => import('./optics/prism-lab'));
+const WavesLab = dynamic(() => import('./waves/waves-lab'));
 
 export interface LabViewProps {
   code: string;
@@ -125,6 +127,14 @@ export function LabView(props: LabViewProps) {
           {...props}
           defaults={props.defaults as PrismParams}
           initial={props.initial as PrismParams}
+        />
+      );
+    case 'waves':
+      return (
+        <WavesLab
+          {...props}
+          defaults={props.defaults as WaveParams}
+          initial={props.initial as WaveParams}
         />
       );
     default:

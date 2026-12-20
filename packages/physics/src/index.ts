@@ -78,3 +78,4 @@ export {
 } from './scenarios/index.ts';
 export * from './optics/index.ts';
 export * from './kit/index.ts';
+export * from './waves.ts';
