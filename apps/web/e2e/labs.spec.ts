@@ -7,6 +7,7 @@ import {
   createStaff,
   enrollTotp,
   grantPass,
+  hydrated,
   resetLab,
   signIn,
 } from './staff';
@@ -66,6 +67,7 @@ test('methodologist fills, links and publishes the reference lab', async ({ brow
     .first()
     .click();
   await expect(page).toHaveURL(/\/ru\/studio\/labs\/[0-9a-f-]{36}$/);
+  await hydrated(page.getByRole('button', { name: 'Опубликовать' }));
 
   const ru = page.getByRole('group', { name: 'Русский' });
   await ru.getByLabel('Название').fill(labTitle);
@@ -163,6 +165,7 @@ for (const width of [390, 768, 1440])
       expect(overflow).toBeLessThanOrEqual(0);
       if (width === 390) {
         // Mobile: the parameter sheet collapses and expands.
+        await hydrated(page.getByRole('button', { name: locale === 'ru' ? 'Скрыть' : 'Жасыру' }));
         await page.getByRole('button', { name: locale === 'ru' ? 'Скрыть' : 'Жасыру' }).click();
         await expect(page.getByRole('slider').first()).toBeHidden();
         await page.getByRole('button', { name: locale === 'ru' ? 'Показать' : 'Көрсету' }).click();
@@ -188,6 +191,9 @@ test('student answers the lab question; parameters are saved and restored', asyn
   await expect(page).toHaveURL(/\/ru\/app$/);
   await page.goto('/ru/labs/uniform-motion');
   await expect(page.getByText('Параметры сохраняются автоматически.')).toBeVisible();
+  // The text above is in the server HTML: a speed typed before hydration is dropped by React, and
+  // the lab counted with the old 5 m/s (S = 25 m instead of 20).
+  await hydrated(numberField(page, 'Скорость'));
 
   await numberField(page, 'Скорость').fill('4');
   await numberField(page, 'Скорость').press('Enter');
@@ -218,6 +224,7 @@ test('without the demo flag the lab needs a pass', async ({ browser }) => {
   const page = reviewerPage;
   await page.goto('/ru/studio/labs');
   await page.getByRole('link', { name: labTitle }).click();
+  await hydrated(page.getByLabel('Бесплатное демо'));
   await page.getByLabel('Бесплатное демо').uncheck();
   await page.getByRole('button', { name: 'Сохранить', exact: true }).click();
   await expect(page.getByText('Сохранено.')).toBeVisible();

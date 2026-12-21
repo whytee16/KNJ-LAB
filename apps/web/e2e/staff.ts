@@ -5,6 +5,16 @@ import postgres from 'postgres';
 const DB =
   process.env.E2E_DATABASE_URL ?? 'postgresql://postgres:postgres@127.0.0.1:54322/postgres';
 
+/**
+ * Waits until React has hydrated the element. The server HTML is visible earlier: a value typed or
+ * a click made before hydration is lost, and the test then fails only when the machine is slow.
+ */
+export async function hydrated(target: Locator) {
+  await expect
+    .poll(() => target.evaluate((el) => Object.keys(el).some((k) => k.startsWith('__reactProps'))))
+    .toBe(true);
+}
+
 /** Creates a confirmed account through the Auth admin API and gives it a role (local stack only). */
 export async function createStaff(email: string, password: string, role: string, name: string) {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
