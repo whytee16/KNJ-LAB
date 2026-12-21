@@ -68,4 +68,5 @@ export const KIT_UNIT_KEY: Record<KitUnit, string> = {
   L: 'L',
   mol: 'mol',
   'g/mol': 'gmol',
+  dpt: 'dpt',
 };

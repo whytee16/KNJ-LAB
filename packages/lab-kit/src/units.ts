@@ -44,7 +44,8 @@ export type KitUnit =
   | 'MPa'
   | 'L'
   | 'mol'
-  | 'g/mol';
+  | 'g/mol'
+  | 'dpt';
 
 /**
  * Ratios that mean «the number is right, the unit is not»: powers of ten (cm↔m, g↔kg, kJ↔J),
@@ -107,6 +108,7 @@ export const SI_FACTOR: Record<KitUnit, number> = {
   L: 1e-3,
   mol: 1,
   'g/mol': 1,
+  dpt: 1,
 };
 
 /** Same physical dimension: the task may ask in km/h what the model keeps in m/s. */

@@ -83,4 +83,21 @@ figs(T, {
  32: optics('lens', lens='diverging', f='f', d='d', h='0.6 * f', labels={"object": 'AB'}),
  47: optics('lens', f='f', d='d1', h='0.6 * f', labels={"object": 'AB'}),
 })
+# «Проверить в лаборатории» Ф-36 (ADR-0017): the lab keeps distances in metres.
+L = 'lenses'
+labs(T, {
+ 0: lab(L, 'D', F='f'),
+ 1: lab(L, 'F', unit='cm', D='d'),
+ 12: lab(L, 'Dsum', tol={'abs': 0.01}, D='d1', D2='d2'),
+ 15: lab(L, 'f', unit='cm', F='f / 100', d='d / 100'),
+ 16: lab(L, 'F', unit='cm', d='d / 100', f='f / 100'),
+ 17: lab(L, 'G', tol={'abs': 0.005}, d='d / 100', f='f / 100'),
+ 21: lab(L, 'f', unit='cm', D='qd', d='d / 100'),
+ 30: lab(L, 'F', unit='cm', d='d / 100', G='g'),
+ 31: lab(L, 'F', unit='cm', L='l / 100', G=1),
+ 32: lab(L, 'fd', unit='cm', options={'kind': 'diverging'}, F='f / 100', d='d / 100'),
+ 34: lab(L, 'F', unit='cm', f='l', G='g'),
+ 40: lab(L, 'Fsys', unit='cm', D='d1', D2='d2'),
+ 57: lab(L, 'd', unit='cm', F='f / 100', f=-0.25),
+})
 write('physics', 'thin-lens-bank', T, bank_topic='thin-lens')

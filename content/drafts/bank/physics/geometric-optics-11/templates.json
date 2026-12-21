@@ -66,7 +66,14 @@
       "answer": "100 / f",
       "tolerance": {},
       "decimals": 1,
-      "unit": "дптр"
+      "unit": "дптр",
+      "lab": {
+        "code": "lenses",
+        "values": {
+          "F": "f / 100"
+        },
+        "ask": "D"
+      }
     },
     "texts": {
       "ru": {
@@ -92,7 +99,15 @@
       "answer": "100 / d",
       "tolerance": {},
       "decimals": 1,
-      "unit": "см"
+      "unit": "см",
+      "lab": {
+        "code": "lenses",
+        "values": {
+          "D": "d"
+        },
+        "ask": "F",
+        "unit": "cm"
+      }
     },
     "texts": {
       "ru": {
@@ -341,7 +356,18 @@
       "answer": "d1 + d2",
       "tolerance": {},
       "decimals": 1,
-      "unit": "дптр"
+      "unit": "дптр",
+      "lab": {
+        "code": "lenses",
+        "values": {
+          "D": "d1",
+          "D2": "d2"
+        },
+        "ask": "Dsum",
+        "tolerance": {
+          "abs": 0.05
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -454,6 +480,15 @@
         "labels": {
           "object": "AB"
         }
+      },
+      "lab": {
+        "code": "lenses",
+        "values": {
+          "d": "d / 100",
+          "F": "f / 100"
+        },
+        "ask": "f",
+        "unit": "cm"
       }
     },
     "texts": {
@@ -495,6 +530,17 @@
         "labels": {
           "object": "AB"
         }
+      },
+      "lab": {
+        "code": "lenses",
+        "values": {
+          "d": "d / 100",
+          "F": "f / 100"
+        },
+        "ask": "G",
+        "tolerance": {
+          "abs": 0.005
+        }
       }
     },
     "texts": {
@@ -526,7 +572,15 @@
       "answer": "100 / d + 100 / ff",
       "tolerance": {},
       "decimals": 1,
-      "unit": "дптр"
+      "unit": "дптр",
+      "lab": {
+        "code": "lenses",
+        "values": {
+          "d": "d / 100",
+          "f": "ff / 100"
+        },
+        "ask": "D"
+      }
     },
     "texts": {
       "ru": {
@@ -819,7 +873,16 @@
       "answer": "f * ff / (f + ff)",
       "tolerance": {},
       "decimals": 1,
-      "unit": "см"
+      "unit": "см",
+      "lab": {
+        "code": "lenses",
+        "values": {
+          "F": "f / 100",
+          "f": "-ff / 100"
+        },
+        "ask": "d",
+        "unit": "cm"
+      }
     },
     "texts": {
       "ru": {
@@ -861,6 +924,18 @@
         "labels": {
           "object": "AB"
         }
+      },
+      "lab": {
+        "code": "lenses",
+        "values": {
+          "F": "f / 100",
+          "d": "d / 100"
+        },
+        "ask": "fd",
+        "options": {
+          "kind": "diverging"
+        },
+        "unit": "cm"
       }
     },
     "texts": {
@@ -892,7 +967,19 @@
       "answer": "k * l / (k + 1)^2",
       "tolerance": {},
       "decimals": 2,
-      "unit": "см"
+      "unit": "см",
+      "lab": {
+        "code": "lenses",
+        "values": {
+          "L": "l / 100",
+          "G": "k"
+        },
+        "ask": "F",
+        "tolerance": {
+          "abs": 0.005
+        },
+        "unit": "cm"
+      }
     },
     "texts": {
       "ru": {
@@ -1298,7 +1385,18 @@
       "answer": "((l - d * f1 / (d - f1)) * f2) / ((l - d * f1 / (d - f1)) - f2)",
       "tolerance": {},
       "decimals": 1,
-      "unit": "см"
+      "unit": "см",
+      "lab": {
+        "code": "lenses",
+        "values": {
+          "F": "f1 / 100",
+          "d": "d / 100",
+          "F2": "f2 / 100",
+          "l": "l / 100"
+        },
+        "ask": "f",
+        "unit": "cm"
+      }
     },
     "texts": {
       "ru": {
@@ -1525,6 +1623,20 @@
         "h": "0.15 * (d + 100 / dd)",
         "labels": {
           "object": "AB"
+        }
+      },
+      "lab": {
+        "code": "lenses",
+        "values": {
+          "d": "d / 100",
+          "D": "dd"
+        },
+        "ask": "G",
+        "options": {
+          "kind": "diverging"
+        },
+        "tolerance": {
+          "abs": 0.0005
         }
       }
     },
