@@ -102,8 +102,14 @@ topic = {"slug": "oscillations-11", "subject": "physics", "locale": "ru",
 
 # «Проверить в лаборатории» Ф-17 «Маятник» (ADR-0017): only the given numbers go to the lab
 labs(T, {
+ 3: lab('spring-oscillator', 'T', tol={'abs': 0.005}, m='m', k='k'),
+ 16: lab('spring-oscillator', 'amax', A='a / 100', omega='w'),
+ 18: lab('spring-oscillator', 'k', tol={'rel': 0.02}, m='m', T='t'),  # the task takes π² ≈ 10
  30: lab('pendulum', 'T', options={'frame': 'elevator'}, l='l', a='a'),
+ 31: lab('spring-oscillator', 'T', options={'orient': 'vertical'}, dl0='x / 100'),
+ 33: lab('spring-oscillator', 'T', options={'connect': 'series'}, k='k', k2='k', m='m'),
  49: lab('pendulum', 'vmax', l='l', angle=60),
+ 57: lab('spring-oscillator', 'k', A='a / 100', E='w / 1000'),
 })
 
 write('physics', 'oscillations-11', T, topic=topic)

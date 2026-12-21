@@ -94,12 +94,21 @@ figs(T, {
 # «Проверить в лаборатории» Ф-17 «Маятник» (ADR-0017): only the given numbers go to the lab
 labs(T, {
  15: lab('pendulum', 'T', l='l'),
+ 16: lab('spring-oscillator', 'T', tol={'abs': 0.005}, m='m', k='k'),  # answers: π ≈ 3,14, 0,01
  19: lab('pendulum', 'l', tol={'abs': 0.005}, T='t'),  # the task rounds to 0,01 m
+ 21: lab('spring-oscillator', 'k', tol={'abs': 0.05}, m='m', T='t'),
+ 25: lab('spring-oscillator', 'E', k='k', A='a / 100'),
  27: lab('pendulum', 'N', l='l', duration='t * 60'),
+ 30: lab('spring-oscillator', 'vmax', tol={'abs': 0.005}, m='m', k='k', A='a / 100'),
+ 34: lab('spring-oscillator', 'T', tol={'abs': 0.005}, options={'orient': 'vertical'}, dl0='x / 100'),
+ 36: lab('spring-oscillator', 'T', tol={'abs': 0.005}, options={'connect': 'parallel'}, k='k1', k2='k2', m='m'),
  40: lab('pendulum', 'T', l='10 * t^2 / (4 * pi^2)', g=3.7),
  42: lab('pendulum', 'T', options={'frame': 'elevator'}, l='l', a='a'),
  45: lab('pendulum', 'vmax', l='l', angle='a / 100 / l * 180 / pi'),
+ 46: lab('spring-oscillator', 'T', tol={'abs': 0.005}, options={'connect': 'series'}, k='k1', k2='k2', m='m'),
+ 47: lab('spring-oscillator', 'E', tol={'abs': 0.0005}, m='m', nu='n / t', A='a / 100'),
  49: lab('pendulum', 'T', options={'frame': 'wagon'}, l='l', a='a'),
+ 57: lab('spring-oscillator', 'T', tol={'abs': 0.005}, vmax='v', A='a / 100'),
 })
 
 write('physics', 'pendulums-bank', T, bank_topic='pendulums')

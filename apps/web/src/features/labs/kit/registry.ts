@@ -62,4 +62,5 @@ export const KIT_UNIT_KEY: Record<KitUnit, string> = {
   dm3: 'dm3',
   'kg/m3': 'kgm3',
   'g/cm3': 'gcm3',
+  'rad/s': 'radps',
 };

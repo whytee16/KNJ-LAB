@@ -132,7 +132,18 @@
       "answer": "2 * 3.14 * sqrt(m / k)",
       "tolerance": {},
       "decimals": 2,
-      "unit": "с"
+      "unit": "с",
+      "lab": {
+        "code": "spring-oscillator",
+        "values": {
+          "m": "m",
+          "k": "k"
+        },
+        "ask": "T",
+        "tolerance": {
+          "abs": 0.005
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -456,7 +467,15 @@
       "answer": "a / 100 * w^2",
       "tolerance": {},
       "decimals": 2,
-      "unit": "м/с²"
+      "unit": "м/с²",
+      "lab": {
+        "code": "spring-oscillator",
+        "values": {
+          "A": "a / 100",
+          "omega": "w"
+        },
+        "ask": "amax"
+      }
     },
     "texts": {
       "ru": {
@@ -542,7 +561,18 @@
       "answer": "4 * 10 * m / t^2",
       "tolerance": {},
       "decimals": 1,
-      "unit": "Н/м"
+      "unit": "Н/м",
+      "lab": {
+        "code": "spring-oscillator",
+        "values": {
+          "m": "m",
+          "T": "t"
+        },
+        "ask": "k",
+        "tolerance": {
+          "rel": 0.02
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -913,7 +943,17 @@
       "answer": "2 * 3.14 * sqrt(x / 100 / 10)",
       "tolerance": {},
       "decimals": 3,
-      "unit": "с"
+      "unit": "с",
+      "lab": {
+        "code": "spring-oscillator",
+        "values": {
+          "dl0": "x / 100"
+        },
+        "ask": "T",
+        "options": {
+          "orient": "vertical"
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -985,7 +1025,19 @@
       "answer": "2 * 3.14 * sqrt(m / (k / 2))",
       "tolerance": {},
       "decimals": 3,
-      "unit": "с"
+      "unit": "с",
+      "lab": {
+        "code": "spring-oscillator",
+        "values": {
+          "k": "k",
+          "k2": "k",
+          "m": "m"
+        },
+        "ask": "T",
+        "options": {
+          "connect": "series"
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -1680,7 +1732,15 @@
       "answer": "2 * w / 1000 / (a / 100)^2",
       "tolerance": {},
       "decimals": 1,
-      "unit": "Н/м"
+      "unit": "Н/м",
+      "lab": {
+        "code": "spring-oscillator",
+        "values": {
+          "A": "a / 100",
+          "E": "w / 1000"
+        },
+        "ask": "k"
+      }
     },
     "texts": {
       "ru": {

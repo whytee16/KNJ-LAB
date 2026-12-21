@@ -451,7 +451,18 @@
       "answer": "2 * 3.14 * sqrt(m / k)",
       "tolerance": {},
       "decimals": 2,
-      "unit": "с"
+      "unit": "с",
+      "lab": {
+        "code": "spring-oscillator",
+        "values": {
+          "m": "m",
+          "k": "k"
+        },
+        "ask": "T",
+        "tolerance": {
+          "abs": 0.005
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -607,7 +618,18 @@
       "answer": "4 * 3.14^2 * m / t^2",
       "tolerance": {},
       "decimals": 1,
-      "unit": "Н/м"
+      "unit": "Н/м",
+      "lab": {
+        "code": "spring-oscillator",
+        "values": {
+          "m": "m",
+          "T": "t"
+        },
+        "ask": "k",
+        "tolerance": {
+          "abs": 0.05
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -695,7 +717,15 @@
       "answer": "k * (a / 100)^2 / 2",
       "tolerance": {},
       "decimals": 3,
-      "unit": "Дж"
+      "unit": "Дж",
+      "lab": {
+        "code": "spring-oscillator",
+        "values": {
+          "k": "k",
+          "A": "a / 100"
+        },
+        "ask": "E"
+      }
     },
     "texts": {
       "ru": {
@@ -866,7 +896,19 @@
       "answer": "a / 100 * sqrt(k / m)",
       "tolerance": {},
       "decimals": 2,
-      "unit": "м/с"
+      "unit": "м/с",
+      "lab": {
+        "code": "spring-oscillator",
+        "values": {
+          "m": "m",
+          "k": "k",
+          "A": "a / 100"
+        },
+        "ask": "vmax",
+        "tolerance": {
+          "abs": 0.005
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -966,7 +1008,20 @@
       "answer": "2 * 3.14 * sqrt(x / 100 / 10)",
       "tolerance": {},
       "decimals": 2,
-      "unit": "с"
+      "unit": "с",
+      "lab": {
+        "code": "spring-oscillator",
+        "values": {
+          "dl0": "x / 100"
+        },
+        "ask": "T",
+        "options": {
+          "orient": "vertical"
+        },
+        "tolerance": {
+          "abs": 0.005
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -1026,7 +1081,22 @@
       "answer": "2 * 3.14 * sqrt(m / (k1 + k2))",
       "tolerance": {},
       "decimals": 2,
-      "unit": "с"
+      "unit": "с",
+      "lab": {
+        "code": "spring-oscillator",
+        "values": {
+          "k": "k1",
+          "k2": "k2",
+          "m": "m"
+        },
+        "ask": "T",
+        "options": {
+          "connect": "parallel"
+        },
+        "tolerance": {
+          "abs": 0.005
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -1324,7 +1394,22 @@
       "answer": "2 * 3.14 * sqrt(m * (k1 + k2) / (k1 * k2))",
       "tolerance": {},
       "decimals": 2,
-      "unit": "с"
+      "unit": "с",
+      "lab": {
+        "code": "spring-oscillator",
+        "values": {
+          "k": "k1",
+          "k2": "k2",
+          "m": "m"
+        },
+        "ask": "T",
+        "options": {
+          "connect": "series"
+        },
+        "tolerance": {
+          "abs": 0.005
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -1365,7 +1450,19 @@
       "answer": "2 * 3.14^2 * m * (a / 100)^2 * (n / t)^2",
       "tolerance": {},
       "decimals": 3,
-      "unit": "Дж"
+      "unit": "Дж",
+      "lab": {
+        "code": "spring-oscillator",
+        "values": {
+          "m": "m",
+          "nu": "n / t",
+          "A": "a / 100"
+        },
+        "ask": "E",
+        "tolerance": {
+          "abs": 0.0005
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -1675,7 +1772,18 @@
       "answer": "2 * 3.14 * a / 100 / v",
       "tolerance": {},
       "decimals": 2,
-      "unit": "с"
+      "unit": "с",
+      "lab": {
+        "code": "spring-oscillator",
+        "values": {
+          "vmax": "v",
+          "A": "a / 100"
+        },
+        "ask": "T",
+        "tolerance": {
+          "abs": 0.005
+        }
+      }
     },
     "texts": {
       "ru": {

@@ -38,7 +38,8 @@ export type KitUnit =
   | 'N*m'
   | 'dm3'
   | 'kg/m3'
-  | 'g/cm3';
+  | 'g/cm3'
+  | 'rad/s';
 
 /**
  * Ratios that mean «the number is right, the unit is not»: powers of ten (cm↔m, g↔kg, kJ↔J),
@@ -95,6 +96,7 @@ export const SI_FACTOR: Record<KitUnit, number> = {
   dm3: 1e-3,
   'kg/m3': 1,
   'g/cm3': 1000,
+  'rad/s': 1,
 };
 
 /** Same physical dimension: the task may ask in km/h what the model keeps in m/s. */

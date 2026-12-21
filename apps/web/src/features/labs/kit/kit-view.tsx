@@ -13,6 +13,7 @@ const VIEWS: Record<string, ComponentType<KitViewProps<any>>> = {
   springs: dynamic(() => import('./springs-lab')),
   lever: dynamic(() => import('./lever-lab')),
   archimedes: dynamic(() => import('./archimedes-lab')),
+  'spring-oscillator': dynamic(() => import('./oscillator-lab')),
   pendulum: dynamic(() => import('./pendulum-lab')),
   calorimeter: dynamic(() => import('./calorimeter-lab')),
   board: dynamic(() => import('./board-lab')),
