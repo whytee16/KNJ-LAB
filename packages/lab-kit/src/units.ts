@@ -39,7 +39,12 @@ export type KitUnit =
   | 'dm3'
   | 'kg/m3'
   | 'g/cm3'
-  | 'rad/s';
+  | 'rad/s'
+  | 'kPa'
+  | 'MPa'
+  | 'L'
+  | 'mol'
+  | 'g/mol';
 
 /**
  * Ratios that mean «the number is right, the unit is not»: powers of ten (cm↔m, g↔kg, kJ↔J),
@@ -97,6 +102,11 @@ export const SI_FACTOR: Record<KitUnit, number> = {
   'kg/m3': 1,
   'g/cm3': 1000,
   'rad/s': 1,
+  kPa: 1000,
+  MPa: 1e6,
+  L: 1e-3,
+  mol: 1,
+  'g/mol': 1,
 };
 
 /** Same physical dimension: the task may ask in km/h what the model keeps in m/s. */
@@ -122,6 +132,10 @@ const DIMENSION: Partial<Record<KitUnit, string>> = {
   dm3: 'Vol',
   'kg/m3': 'Rho',
   'g/cm3': 'Rho',
+  Pa: 'P',
+  kPa: 'P',
+  MPa: 'P',
+  L: 'Vol',
 };
 
 /** Physical dimension of a unit (m, cm, km → one group); units without a group are their own. */

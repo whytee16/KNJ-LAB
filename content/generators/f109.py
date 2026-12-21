@@ -113,6 +113,28 @@ figs(T, {
  42: iso_v(),
  43: iso_p(),
 })
+# «Проверить в лаборатории» Ф-21 (ADR-0017); the bank takes R = 8,31 and T = t + 273, the lab 8,314 and 273,15.
+G = 'gas-laws'
+labs(T, {
+ 0: lab(G, 'p2', options={'process': 'isothermal'}, unit='kPa', p1='p1 * 1000', V1='v1 / 1000', V2='v2 / 1000'),
+ 1: lab(G, 'V2', options={'process': 'isobaric'}, unit='L', T1='t1', T2='t2', V1='v1 / 1000'),
+ 2: lab(G, 'p2', options={'process': 'isochoric'}, unit='kPa', T1='t1', T2='t2', p1='p1 * 1000'),
+ 3: lab(G, 'n', p1='p * 1000', V1='v / 1000', T1=300),
+ 4: lab(G, 'p2', options={'process': 'isothermal'}, unit='kPa', p1='p1 * 1000', V1='v1 / 1000', V2='v2 / 1000'),
+ 11: lab(G, 'V2', options={'process': 'isobaric'}, unit='L', tol={'abs': 0.05}, T1='t1', T2='t2', V1='v1 / 1000'),
+ 15: lab(G, 'V2', unit='L', p1='p1 * 1000', T1='t1', V1='v1 / 1000', p2='p2 * 1000', T2='t2'),
+ 16: lab(G, 'p1', options={'gas': 'N2'}, unit='kPa', m='m / 1000', V1='v / 1000', T1='t'),
+ 17: lab(G, 'm', options={'gas': 'air'}, p1=100000, V1='v', T1='t'),
+ 18: lab(G, 'p2', options={'process': 'isochoric'}, unit='kPa', t1='t1', t2='t2', p1='p1 * 1000'),
+ 21: lab(G, 'T2', options={'process': 'isobaric'}, T1='t', kV='k'),
+ 28: lab(G, 'rho1', options={'gas': 'O2'}, p1='p * 1000', T1='t'),
+ 33: lab(G, 'p1', options={'gas': 'N2'}, unit='kPa', n='nu1', nB='nu2', MB=32, V1='v / 1000', T1='t'),
+ 34: lab(G, 'm', options={'gas': 'O2'}, p1='p * 1000000', V1='v / 1000', T1='t'),
+ 41: lab(G, 'kp', kV='1 / k', kT='q'),
+ 42: lab(G, 'p2', options={'process': 'isochoric'}, unit='kPa', t1='t1', t2='t2', p1='p1 * 1000'),
+ 43: lab(G, 'T2', options={'process': 'isobaric'}, V1='v1 / 1000', T1='t1', V2='v2 / 1000'),
+ 58: lab(G, 'M', p1='p * 1000', T1='t', rho='rho'),
+})
 topic = {"slug": "ideal-gas", "subject": "physics", "locale": "ru",
  "title": "Уравнение состояния идеального газа. Газовые законы",
  "summary": "Уравнение Менделеева — Клапейрона, изотермический, изобарный и изохорный процессы и их графики, закон Дальтона, задачи с баллонами, поршнями и столбиками жидкости.",

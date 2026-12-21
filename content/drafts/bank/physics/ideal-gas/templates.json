@@ -89,6 +89,19 @@
             "label": "p"
           }
         ]
+      },
+      "lab": {
+        "code": "gas-laws",
+        "values": {
+          "p1": "p1 * 1000",
+          "V1": "v1 / 1000",
+          "V2": "v2 / 1000"
+        },
+        "ask": "p2",
+        "options": {
+          "process": "isothermal"
+        },
+        "unit": "kPa"
       }
     },
     "texts": {
@@ -176,6 +189,19 @@
             "label": "V"
           }
         ]
+      },
+      "lab": {
+        "code": "gas-laws",
+        "values": {
+          "T1": "t1",
+          "T2": "t2",
+          "V1": "v1 / 1000"
+        },
+        "ask": "V2",
+        "options": {
+          "process": "isobaric"
+        },
+        "unit": "L"
       }
     },
     "texts": {
@@ -263,6 +289,19 @@
             "label": "p"
           }
         ]
+      },
+      "lab": {
+        "code": "gas-laws",
+        "values": {
+          "T1": "t1",
+          "T2": "t2",
+          "p1": "p1 * 1000"
+        },
+        "ask": "p2",
+        "options": {
+          "process": "isochoric"
+        },
+        "unit": "kPa"
       }
     },
     "texts": {
@@ -294,7 +333,16 @@
       "answer": "p * 1000 * v / 1000 / (8.31 * 300)",
       "tolerance": {},
       "decimals": 2,
-      "unit": "моль"
+      "unit": "моль",
+      "lab": {
+        "code": "gas-laws",
+        "values": {
+          "p1": "p * 1000",
+          "V1": "v / 1000",
+          "T1": "300"
+        },
+        "ask": "n"
+      }
     },
     "texts": {
       "ru": {
@@ -394,7 +442,20 @@
       "answer": "p1 * v1 / v2",
       "tolerance": {},
       "decimals": 1,
-      "unit": "кПа"
+      "unit": "кПа",
+      "lab": {
+        "code": "gas-laws",
+        "values": {
+          "p1": "p1 * 1000",
+          "V1": "v1 / 1000",
+          "V2": "v2 / 1000"
+        },
+        "ask": "p2",
+        "options": {
+          "process": "isothermal"
+        },
+        "unit": "kPa"
+      }
     },
     "texts": {
       "ru": {
@@ -603,7 +664,23 @@
       "answer": "v1 * t2 / t1",
       "tolerance": {},
       "decimals": 1,
-      "unit": "л"
+      "unit": "л",
+      "lab": {
+        "code": "gas-laws",
+        "values": {
+          "T1": "t1",
+          "T2": "t2",
+          "V1": "v1 / 1000"
+        },
+        "ask": "V2",
+        "options": {
+          "process": "isobaric"
+        },
+        "tolerance": {
+          "abs": 0.05
+        },
+        "unit": "L"
+      }
     },
     "texts": {
       "ru": {
@@ -703,7 +780,19 @@
       "answer": "v1 * p1 * t2 / (p2 * t1)",
       "tolerance": {},
       "decimals": 2,
-      "unit": "л"
+      "unit": "л",
+      "lab": {
+        "code": "gas-laws",
+        "values": {
+          "p1": "p1 * 1000",
+          "T1": "t1",
+          "V1": "v1 / 1000",
+          "p2": "p2 * 1000",
+          "T2": "t2"
+        },
+        "ask": "V2",
+        "unit": "L"
+      }
     },
     "texts": {
       "ru": {
@@ -739,7 +828,20 @@
       "answer": "(m / 28) * 8.31 * t / (v / 1000) / 1000",
       "tolerance": {},
       "decimals": 1,
-      "unit": "кПа"
+      "unit": "кПа",
+      "lab": {
+        "code": "gas-laws",
+        "values": {
+          "m": "m / 1000",
+          "V1": "v / 1000",
+          "T1": "t"
+        },
+        "ask": "p1",
+        "options": {
+          "gas": "N2"
+        },
+        "unit": "kPa"
+      }
     },
     "texts": {
       "ru": {
@@ -770,7 +872,19 @@
       "answer": "1e5 * v * 0.029 / (8.31 * t)",
       "tolerance": {},
       "decimals": 1,
-      "unit": "кг"
+      "unit": "кг",
+      "lab": {
+        "code": "gas-laws",
+        "values": {
+          "p1": "100000",
+          "V1": "v",
+          "T1": "t"
+        },
+        "ask": "m",
+        "options": {
+          "gas": "air"
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -857,6 +971,19 @@
             "label": "p"
           }
         ]
+      },
+      "lab": {
+        "code": "gas-laws",
+        "values": {
+          "t1": "t1",
+          "t2": "t2",
+          "p1": "p1 * 1000"
+        },
+        "ask": "p2",
+        "options": {
+          "process": "isochoric"
+        },
+        "unit": "kPa"
       }
     },
     "texts": {
@@ -1049,6 +1176,17 @@
             "label": "V"
           }
         ]
+      },
+      "lab": {
+        "code": "gas-laws",
+        "values": {
+          "T1": "t",
+          "kV": "k"
+        },
+        "ask": "T2",
+        "options": {
+          "process": "isobaric"
+        }
       }
     },
     "texts": {
@@ -1207,7 +1345,18 @@
       "answer": "p * 1000 * 0.032 / (8.31 * t)",
       "tolerance": {},
       "decimals": 2,
-      "unit": "кг/м³"
+      "unit": "кг/м³",
+      "lab": {
+        "code": "gas-laws",
+        "values": {
+          "p1": "p * 1000",
+          "T1": "t"
+        },
+        "ask": "rho1",
+        "options": {
+          "gas": "O2"
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -1360,7 +1509,22 @@
       "answer": "(nu1 + nu2) * 8.31 * t / (v / 1000) / 1000",
       "tolerance": {},
       "decimals": 1,
-      "unit": "кПа"
+      "unit": "кПа",
+      "lab": {
+        "code": "gas-laws",
+        "values": {
+          "n": "nu1",
+          "nB": "nu2",
+          "MB": "32",
+          "V1": "v / 1000",
+          "T1": "t"
+        },
+        "ask": "p1",
+        "options": {
+          "gas": "N2"
+        },
+        "unit": "kPa"
+      }
     },
     "texts": {
       "ru": {
@@ -1396,7 +1560,19 @@
       "answer": "p * 1e6 * v / 1000 * 0.032 / (8.31 * t)",
       "tolerance": {},
       "decimals": 2,
-      "unit": "кг"
+      "unit": "кг",
+      "lab": {
+        "code": "gas-laws",
+        "values": {
+          "p1": "p * 1000000",
+          "V1": "v / 1000",
+          "T1": "t"
+        },
+        "ask": "m",
+        "options": {
+          "gas": "O2"
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -1571,7 +1747,15 @@
       "constraints": [],
       "answer": "k * q",
       "tolerance": {},
-      "decimals": 1
+      "decimals": 1,
+      "lab": {
+        "code": "gas-laws",
+        "values": {
+          "kV": "1 / k",
+          "kT": "q"
+        },
+        "ask": "kp"
+      }
     },
     "texts": {
       "ru": {
@@ -1658,6 +1842,19 @@
             "label": "p"
           }
         ]
+      },
+      "lab": {
+        "code": "gas-laws",
+        "values": {
+          "t1": "t1",
+          "t2": "t2",
+          "p1": "p1 * 1000"
+        },
+        "ask": "p2",
+        "options": {
+          "process": "isochoric"
+        },
+        "unit": "kPa"
       }
     },
     "texts": {
@@ -1745,6 +1942,18 @@
             "label": "V"
           }
         ]
+      },
+      "lab": {
+        "code": "gas-laws",
+        "values": {
+          "V1": "v1 / 1000",
+          "T1": "t1",
+          "V2": "v2 / 1000"
+        },
+        "ask": "T2",
+        "options": {
+          "process": "isobaric"
+        }
       }
     },
     "texts": {
@@ -2191,7 +2400,16 @@
       "answer": "rho * 8.31 * t / (p * 1000) * 1000",
       "tolerance": {},
       "decimals": 1,
-      "unit": "г/моль"
+      "unit": "г/моль",
+      "lab": {
+        "code": "gas-laws",
+        "values": {
+          "p1": "p * 1000",
+          "T1": "t",
+          "rho": "rho"
+        },
+        "ask": "M"
+      }
     },
     "texts": {
       "ru": {
