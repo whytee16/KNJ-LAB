@@ -149,6 +149,7 @@ test('free mode: scenes, the compass midpoint survives dragging a vertex', async
   await page.getByTestId('plani-scene-midpoint').click();
   await expect(page.getByTestId('measure-am')).toContainText('3');
   await expect(page.getByTestId('measure-mb')).toContainText('3');
+  await page.getByTestId('plane-canvas').scrollIntoViewIfNeeded();
   const box = (await page.getByTestId('pt-B').locator('circle').first().boundingBox())!;
   const x = box.x + box.width / 2;
   const y = box.y + box.height / 2;
