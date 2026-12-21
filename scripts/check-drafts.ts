@@ -13,6 +13,7 @@ import { geometryLab } from '../packages/geometry/src/lab.ts';
 import { trig } from '../packages/algebra/src/trig.ts';
 import { graphs } from '../packages/algebra/src/graphs.ts';
 import { quadratic } from '../packages/algebra/src/quadratic.ts';
+import { linear } from '../packages/algebra/src/linear.ts';
 import { derivativeLab } from '../packages/algebra/src/derivative.ts';
 
 // Kit labs a task may link to (ADR-0017); the lab's answer must agree with the task's answer.
@@ -22,6 +23,7 @@ const KIT_LABS: Record<string, Parameters<typeof labExpected>[0]> = {
   [trig.code]: trig as Parameters<typeof labExpected>[0],
   [graphs.code]: graphs as Parameters<typeof labExpected>[0],
   [quadratic.code]: quadratic as Parameters<typeof labExpected>[0],
+  [linear.code]: linear as Parameters<typeof labExpected>[0],
   [derivativeLab.code]: derivativeLab as Parameters<typeof labExpected>[0],
 };
 

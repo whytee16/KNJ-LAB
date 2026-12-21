@@ -87,6 +87,37 @@ REC = lambda w, l: cons([p + (True,) for p in [('A', 0, 0), ('B', 5, 0), ('C', 5
 figs(T, {
  41: REC('y', 'y + {{d}}'),
 })
+# М-02: the system in the lab, solved exactly by Cramer's rule
+SD = dict(A1=1, B1=1, C1='s', A2=1, B2=-1, C2='d')
+FIG = dict(k1='k', b1='w - k * u', k2='m', b2='w - m * u')
+HF = {'formula': 'hide'}
+GEN = dict(A1='a', B1='b', C1='p', A2='c', B2='d', C2='q')
+labs(T, {
+    0: lab('linear', 'x', **SD),
+    1: lab('linear', 'y', **SD),
+    2: lab('linear', 'x', k1='a', b1=0, A2=1, B2=1, C2='s'),
+    3: lab('linear', 'x', options=HF, **FIG),
+    4: lab('linear', 'y', options=HF, **FIG),
+    11: lab('linear', 'y', A1=1, B1=0, C1='x', A2='a', B2=1, C2='c'),
+    14: lab('linear', 'x', k1=1, b1='a', k2='k', b2=0),
+    15: lab('linear', 'sum', A1='a', B1=1, C1='p', A2=1, B2=-1, C2='q'),
+    16: lab('linear', 'x', A1='a', B1='b', C1='p', A2='c', B2='-b', C2='q'),
+    17: lab('linear', 'y', A1='a', B1='b', C1='p', A2='c', B2='-b', C2='q'),
+    18: lab('linear', 'y', k1='a', b1='-b', k2=-1, b2='c'),
+    19: lab('linear', 'sum', options=HF, **FIG),
+    25: lab('linear', 'x', **SD),
+    26: lab('linear', 'y', A1=1, B1=1, C1='n', A2='a', B2='b', C2='t'),
+    28: lab('linear', 'x', A1=0.5, B1=1, C1='p', A2=1, B2=-1, C2='q'),
+    30: lab('linear', 'x', **GEN),
+    31: lab('linear', 'y', **GEN),
+    32: lab('linear', 'aPar', k1='k', b1=1, k2='k + 1', b2=3),
+    33: lab('linear', 'k1', x1='a', y1='p', x2='c', y2='q'),
+    34: lab('linear', 'x', A1='x1', B1='y1', C1='p', A2='x2', B2='y2', C2='q'),
+    41: lab('linear', 'x', A1=2, B1=2, C1='p', A2=1, B2=-1, C2='d'),
+    43: lab('linear', 'prod', options=HF, **FIG),
+    45: lab('linear', 'aPar', A1='k', B1=2, C1=4, A2='2 * k + 1', B2=4, C2=8),
+    46: lab('linear', 'aPar', A1='k', B1=2, C1=4, A2='2 * k + 1', B2=4, C2=5),
+})
 topic = {"slug": "linear-systems", "subject": "algebra", "locale": "ru",
  "title": "Системы линейных уравнений",
  "summary": "Системы двух линейных уравнений: графический способ, подстановка, сложение; число решений; задачи.",

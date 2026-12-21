@@ -112,4 +112,13 @@ labs(T, {
     34: lab('graphs', 'yMax', options=L, k='k', b='b', **{'from': 'p', 'to': 'q'}),
     47: lab('graphs', 'xl1', options=H, k='k', b='b', c='y'),
 })
+# М-02: a line through two points (k, b, value)
+labs(T, {
+    14: lab('linear', 'k1', x1=0, y1=0, x2='x', y2='y'),
+    15: lab('linear', 'k1', options={'formula': 'hide'}, x1=0, y1='b', x2=2, y2='2 * k + b'),
+    17: lab('linear', 'k1', x1=0, y1='b', x2='x', y2='y'),
+    19: lab('linear', 'k1', x1='a', y1='p', x2='c', y2='q'),
+    30: lab('linear', 'b1', x1='a', y1='p', x2='c', y2='q'),
+    55: lab('linear', 'y0', x1='a', y1='p', x2='c', y2='q', x0='z'),
+})
 write('algebra', 'linear-function', T, topic=topic)
