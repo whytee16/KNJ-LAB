@@ -130,6 +130,16 @@ figs(T, {
  58: ring(R, in_angle('2 * u', R)[:2] + [('N', R, 0)], segments=[seg('A', 'B'), seg('A', 'O'), seg('O', 'B', dash=True)],
           angles=[ang('A', 'B', 'O', '{{u}}°'), ang('O', 'N', 'B', '?'), ang('B', 'A', 'O', right=True)]),
 })
+S = {'scene': 'inscribed'}
+labs(T, {
+ 0: lab('planimetry', 'ins', options=S, cen='u'),
+ 1: lab('planimetry', 'cen', options=S, ins='v'),
+ 15: lab('planimetry', 'ins', options=S, cen='u', shift=-180),
+ 16: lab('planimetry', 'cen', options=S, ins='d'),
+ 25: lab('planimetry', 'cen', options=S, ins='v'),
+ 28: lab('planimetry', 'cen', options=S, ins='v'),
+ 34: lab('planimetry', 'ins', options=S, cen='360 / n'),
+})
 topic = {"slug": "inscribed-angles", "subject": "geometry", "locale": "ru",
  "title": "Центральные и вписанные углы. Касательные",
  "summary": "Центральный и вписанный углы, угол между касательной и хордой, углы между хордами и секущими, вписанные и описанные четырёхугольники.",

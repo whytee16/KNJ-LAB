@@ -241,7 +241,8 @@ export function PlanePanel({
   hidden: string | null;
   onChange: (p: PlaneState) => void;
   onGrid: (g: boolean) => void;
-  onLift: (kind: 'prism' | 'pyramid') => void;
+  /** Absent in plane-only labs (М-08): no «lift to 3D» buttons. */
+  onLift?: (kind: 'prism' | 'pyramid') => void;
   issueAt: Set<string>;
   t: T;
 }) {
@@ -342,7 +343,7 @@ export function PlanePanel({
           />
           {t('grid')}
         </label>
-        {lift ? (
+        {lift && onLift ? (
           <>
             <Button
               type="button"

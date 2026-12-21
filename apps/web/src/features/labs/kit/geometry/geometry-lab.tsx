@@ -82,18 +82,21 @@ function liftBase(f: Figure2D | null): BaseSpec | null {
   }
 }
 
-function Workbench({
+/** The constructor's workbench; `planeOnly` hides the 2D/3D switch (М-08 «Планиметрия»). */
+export function Workbench({
   state,
   setState,
   hidden,
   hiddenValue,
   issueAt,
+  planeOnly = false,
 }: {
   state: GeometryState;
   setState: (s: GeometryState) => void;
   hidden: string | null;
   hiddenValue?: number;
   issueAt: Set<string>;
+  planeOnly?: boolean;
 }) {
   const t = useTranslations('labs.kit.geometry');
   const h = useHistory(state, setState);
@@ -103,18 +106,22 @@ function Workbench({
   return (
     <div className="flex flex-col gap-4" data-testid="geometry-lab">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex gap-2" role="radiogroup" aria-label={t('space')}>
-          {(['2d', '3d'] as const).map((s) => (
-            <ToolButton
-              key={s}
-              active={state.space === s}
-              onClick={() => h.set({ ...state, space: s })}
-              testId={`space-${s}`}
-            >
-              {t(`spaceKind.${s}`)}
-            </ToolButton>
-          ))}
-        </div>
+        {planeOnly ? (
+          <span />
+        ) : (
+          <div className="flex gap-2" role="radiogroup" aria-label={t('space')}>
+            {(['2d', '3d'] as const).map((s) => (
+              <ToolButton
+                key={s}
+                active={state.space === s}
+                onClick={() => h.set({ ...state, space: s })}
+                testId={`space-${s}`}
+              >
+                {t(`spaceKind.${s}`)}
+              </ToolButton>
+            ))}
+          </div>
+        )}
         <div className="flex gap-2">
           <ToolButton onClick={() => h.undo?.()} disabled={!h.undo} testId="undo">
             {t('undo')}
@@ -124,7 +131,7 @@ function Workbench({
           </ToolButton>
         </div>
       </div>
-      {state.space === '2d' ? (
+      {state.space === '2d' || planeOnly ? (
         <PlanePanel
           plane={state.plane}
           solution={plane}
@@ -134,19 +141,25 @@ function Workbench({
           issueAt={issueAt}
           onChange={(p) => h.set({ ...state, plane: p })}
           onGrid={(g) => h.set({ ...state, grid: g })}
-          onLift={(kind) => {
-            const base = liftBase(state.plane.figure);
-            if (!base) return;
-            h.set({
-              ...state,
-              space: '3d',
-              solid: {
-                solid:
-                  kind === 'prism' ? { kind, base, h: 5 } : { kind, base, h: 4, apex: 'center' },
-                objects: [],
-              },
-            });
-          }}
+          onLift={
+            planeOnly
+              ? undefined
+              : (kind) => {
+                  const base = liftBase(state.plane.figure);
+                  if (!base) return;
+                  h.set({
+                    ...state,
+                    space: '3d',
+                    solid: {
+                      solid:
+                        kind === 'prism'
+                          ? { kind, base, h: 5 }
+                          : { kind, base, h: 4, apex: 'center' },
+                      objects: [],
+                    },
+                  });
+                }
+          }
           t={t}
         />
       ) : (

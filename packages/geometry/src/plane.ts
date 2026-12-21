@@ -754,6 +754,22 @@ export function solvePlane(state: PlaneState): PlaneSolution {
         else if (A?.c && B?.l) found = intersectLC(B.l, A.c);
         else if (A?.c && B?.c) found = intersectCC(A.c, B.c);
         const x = found[Math.min(o.k, found.length - 1)];
+        if (!x && A?.c && B?.c) {
+          // Two compass arcs that do not meet: the construction cannot be done (a triangle by
+          // three sides breaks the triangle inequality).
+          const d = dist2(A.c.c, B.c.c);
+          const [r1, r2] = A.c.r >= B.c.r ? [A.c.r, B.c.r] : [B.c.r, A.c.r];
+          out.issues.push(
+            issue(
+              'impossible',
+              d < r1 - r2 ? 'geo.arcsInside' : 'geo.arcsMiss',
+              { r1: fmt(r1), r2: fmt(r2), sum: fmt(r1 + r2), diff: fmt(r1 - r2), d: fmt(d) },
+              o.id,
+            ),
+          );
+          out.broken.push(o.id);
+          break;
+        }
         if (!x) {
           out.issues.push(issue('note', 'geo.noIntersection', {}, o.id));
           out.broken.push(o.id);
