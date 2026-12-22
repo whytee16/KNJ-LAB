@@ -32,6 +32,7 @@ const VIEWS: Record<string, ComponentType<KitViewProps<any>>> = {
   linear: dynamic(() => import('./linear-lab')),
   derivative: dynamic(() => import('./derivative-lab')),
   probability: dynamic(() => import('./probability-lab')),
+  word: dynamic(() => import('./word-lab')),
   'space-motions': dynamic(() => import('./space-motions-lab')),
 };
 

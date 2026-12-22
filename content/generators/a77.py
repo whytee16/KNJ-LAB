@@ -86,4 +86,23 @@ topic = {"slug": "word-problems-equations", "subject": "algebra", "locale": "ru"
  "objectives": ["вводить неизвестное и выражать через него другие величины", "составлять уравнение по условию", "проверять ответ по смыслу задачи"],
  "theory": "## Алгоритм\n\n1. Обозначить неизвестное буквой.\n2. Выразить через неё остальные величины.\n3. Составить уравнение и решить его.\n4. Проверить ответ по условию.\n\n## Основные модели\n\n| Тип | Формула |\n|---|---|\n| Движение | $s = vt$; навстречу $v_1 + v_2$, вдогонку $v_1 - v_2$ |\n| Течение | по течению $v + u$, против $v - u$ |\n| Работа | $A = Nt$; всю работу берём за 1 |\n| Проценты | $p\\% = p/100$ |\n| Смеси | масса вещества = масса × концентрация |\n\n**Пример.** Сумма двух чисел 30, одно больше другого на 6: $x + (x + 6) = 30$, $x = 12$.",
  "mistakes": ["складывают скорости при движении вдогонку", "считают среднюю скорость как среднее арифметическое", "берут проценты от другой величины"]}
+# М-14 «Текстовые задачи»: the situation of the task in the lab.
+MOT = lambda mode: {'scene': 'motion', 'mode': mode}
+WK = lambda mode='times': {'scene': 'work', 'mode': mode}
+MIX = {'scene': 'mixture'}
+# The bank rounds these answers to tenths or hundredths (4/3 → 1.3).
+R2 = {'abs': 0.05}
+labs(T, {
+    15: lab('word', 'tMeet', tol=GTOL, options=MOT('towards'), s='s', v1='a', v2='b'),
+    25: lab('word', 'tJoint', tol=GTOL, options=WK('rates'), a='a', b='b', job='n'),
+    28: lab('word', 'base', tol=GTOL, options={'scene': 'percent', 'mode': 'reverse'}, c='c', p1='-p'),
+    30: lab('word', 'tCatch', tol=R2, options=MOT('chase'), s='0', v1='a', v2='b', delay='d'),
+    32: lab('word', 'tJoint', tol=GTOL, options=WK(), a='a', b='b'),
+    33: lab('word', 'addWater', tol=R2, options=MIX, m1='m', p1='p', m2='0', p2='0', target='q'),
+    43: lab('word', 'final', tol=GTOL, options={'scene': 'percent', 'mode': 'deposit'}, c='c', p1='p', years='1'),
+    47: lab('word', 'evapNeed', tol=GTOL, options=MIX, m1='m', p1='p', m2='0', p2='0', target='q'),
+    48: lab('word', 'tRest', tol=R2, options=WK(), a='a', b='b', head='c'),
+    56: lab('word', 'addPure', tol=GTOL, options=MIX, m1='m', p1='p', m2='0', p2='0', target='q'),
+})
+
 write('algebra', 'word-problems-equations', T, topic=topic)

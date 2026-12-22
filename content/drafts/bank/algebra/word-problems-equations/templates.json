@@ -538,6 +538,22 @@
             "row": 1
           }
         ]
+      },
+      "lab": {
+        "code": "word",
+        "values": {
+          "s": "s",
+          "v1": "a",
+          "v2": "b"
+        },
+        "ask": "tMeet",
+        "options": {
+          "scene": "motion",
+          "mode": "towards"
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
       }
     },
     "texts": {
@@ -831,7 +847,23 @@
       ],
       "answer": "n / (a + b)",
       "tolerance": {},
-      "unit": "ч"
+      "unit": "ч",
+      "lab": {
+        "code": "word",
+        "values": {
+          "a": "a",
+          "b": "b",
+          "job": "n"
+        },
+        "ask": "tJoint",
+        "options": {
+          "scene": "work",
+          "mode": "rates"
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -910,7 +942,22 @@
       ],
       "answer": "c / (1 - p / 100)",
       "tolerance": {},
-      "unit": "тг"
+      "unit": "тг",
+      "lab": {
+        "code": "word",
+        "values": {
+          "c": "c",
+          "p1": "-p"
+        },
+        "ask": "base",
+        "options": {
+          "scene": "percent",
+          "mode": "reverse"
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -997,6 +1044,23 @@
             "row": 1
           }
         ]
+      },
+      "lab": {
+        "code": "word",
+        "values": {
+          "s": "0",
+          "v1": "a",
+          "v2": "b",
+          "delay": "d"
+        },
+        "ask": "tCatch",
+        "options": {
+          "scene": "motion",
+          "mode": "chase"
+        },
+        "tolerance": {
+          "abs": 0.05
+        }
       }
     },
     "texts": {
@@ -1064,7 +1128,22 @@
       "answer": "a * b / (a + b)",
       "tolerance": {},
       "decimals": 1,
-      "unit": "ч"
+      "unit": "ч",
+      "lab": {
+        "code": "word",
+        "values": {
+          "a": "a",
+          "b": "b"
+        },
+        "ask": "tJoint",
+        "options": {
+          "scene": "work",
+          "mode": "times"
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -1100,7 +1179,24 @@
       "answer": "m * p / q - m",
       "tolerance": {},
       "decimals": 1,
-      "unit": "кг"
+      "unit": "кг",
+      "lab": {
+        "code": "word",
+        "values": {
+          "m1": "m",
+          "p1": "p",
+          "m2": "0",
+          "p2": "0",
+          "target": "q"
+        },
+        "ask": "addWater",
+        "options": {
+          "scene": "mixture"
+        },
+        "tolerance": {
+          "abs": 0.05
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -1355,7 +1451,23 @@
       "constraints": [],
       "answer": "c * (1 + p / 100)",
       "tolerance": {},
-      "unit": "тг"
+      "unit": "тг",
+      "lab": {
+        "code": "word",
+        "values": {
+          "c": "c",
+          "p1": "p",
+          "years": "1"
+        },
+        "ask": "final",
+        "options": {
+          "scene": "percent",
+          "mode": "deposit"
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -1495,7 +1607,24 @@
       "answer": "m - m * p / q",
       "tolerance": {},
       "decimals": 1,
-      "unit": "г"
+      "unit": "г",
+      "lab": {
+        "code": "word",
+        "values": {
+          "m1": "m",
+          "p1": "p",
+          "m2": "0",
+          "p2": "0",
+          "target": "q"
+        },
+        "ask": "evapNeed",
+        "options": {
+          "scene": "mixture"
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -1531,7 +1660,23 @@
       "answer": "(1 - c / a) * a * b / (a + b)",
       "tolerance": {},
       "decimals": 1,
-      "unit": "дн"
+      "unit": "дн",
+      "lab": {
+        "code": "word",
+        "values": {
+          "a": "a",
+          "b": "b",
+          "head": "c"
+        },
+        "ask": "tRest",
+        "options": {
+          "scene": "work",
+          "mode": "times"
+        },
+        "tolerance": {
+          "abs": 0.05
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -1765,7 +1910,24 @@
       "answer": "m * (q - p) / (100 - q)",
       "tolerance": {},
       "decimals": 1,
-      "unit": "кг"
+      "unit": "кг",
+      "lab": {
+        "code": "word",
+        "values": {
+          "m1": "m",
+          "p1": "p",
+          "m2": "0",
+          "p2": "0",
+          "target": "q"
+        },
+        "ask": "addPure",
+        "options": {
+          "scene": "mixture"
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
+      }
     },
     "texts": {
       "ru": {

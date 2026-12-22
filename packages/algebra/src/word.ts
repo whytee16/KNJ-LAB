@@ -181,7 +181,7 @@ function motion(m: WordState['motion'], out: WordSolved) {
     v.vRel = v1 + v2;
     v.dist = s + v1 * m.t + v2 * on2(m.t);
     out.pos = (x) => [-v1 * x, s + v2 * on2(x)];
-    out.tEnd = Math.max(m.t * 1.5, 1);
+    out.tEnd = 5;
     ex.push(
       `d = s + v_1 t + v_2 t = ${f(s)} + ${f(v1)} \\cdot ${f(m.t)} + ${f(v2)} \\cdot ${f(on2(m.t))} = ${f(v.dist)}`,
     );
@@ -195,7 +195,7 @@ function motion(m: WordState['motion'], out: WordSolved) {
       out.issues.push(
         issue('impossible', 'word.neverCatch', { v1: fmt(v1), v2: fmt(v2), gap: fmt(gap) }),
       );
-      out.tEnd = Math.max(m.t * 1.5, d + 2);
+      out.tEnd = d + 5;
       return;
     }
     const tc = gap / (v2 - v1);

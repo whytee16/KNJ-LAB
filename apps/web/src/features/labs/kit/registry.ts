@@ -1,5 +1,5 @@
 import type { KitLab, KitUnit } from '@knj/lab-kit';
-import { derivativeLab, graphs, linear, probability, quadratic, trig } from '@knj/algebra';
+import { derivativeLab, graphs, linear, probability, quadratic, trig, wordLab } from '@knj/algebra';
 import { geometryLab, planimetry, spaceMotions, triangleLab } from '@knj/geometry';
 import { PHYSICS_KIT_LABS } from '@knj/physics';
 
@@ -16,6 +16,7 @@ export const KIT_LABS: Record<string, KitLab<any>> = {
   [linear.code]: linear,
   [derivativeLab.code]: derivativeLab,
   [probability.code]: probability,
+  [wordLab.code]: wordLab,
   [spaceMotions.code]: spaceMotions,
 };
 
