@@ -43,7 +43,21 @@
       },
       "answer": "a / c",
       "tolerance": {},
-      "decimals": 2
+      "decimals": 2,
+      "lab": {
+        "code": "triangle",
+        "values": {
+          "a": "a",
+          "c": "c"
+        },
+        "ask": "sinA",
+        "options": {
+          "right": true
+        },
+        "tolerance": {
+          "abs": 0.005
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -97,7 +111,21 @@
       },
       "answer": "b / c",
       "tolerance": {},
-      "decimals": 2
+      "decimals": 2,
+      "lab": {
+        "code": "triangle",
+        "values": {
+          "b": "b",
+          "c": "c"
+        },
+        "ask": "cosA",
+        "options": {
+          "right": true
+        },
+        "tolerance": {
+          "abs": 0.005
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -151,7 +179,21 @@
       },
       "answer": "a / b",
       "tolerance": {},
-      "decimals": 2
+      "decimals": 2,
+      "lab": {
+        "code": "triangle",
+        "values": {
+          "a": "a",
+          "b": "b"
+        },
+        "ask": "tgA",
+        "options": {
+          "right": true
+        },
+        "tolerance": {
+          "abs": 0.005
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -222,6 +264,20 @@
             "s": "30°"
           }
         ]
+      },
+      "lab": {
+        "code": "triangle",
+        "values": {
+          "c": "h",
+          "A": "30"
+        },
+        "ask": "a",
+        "options": {
+          "right": true
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
       }
     },
     "texts": {
@@ -293,6 +349,20 @@
             "s": "45°"
           }
         ]
+      },
+      "lab": {
+        "code": "triangle",
+        "values": {
+          "b": "b",
+          "A": "45"
+        },
+        "ask": "a",
+        "options": {
+          "right": true
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
       }
     },
     "texts": {
@@ -538,6 +608,20 @@
             "to": "B"
           }
         ]
+      },
+      "lab": {
+        "code": "triangle",
+        "values": {
+          "c": "h",
+          "A": "asin(p / 10) * 180 / pi"
+        },
+        "ask": "a",
+        "options": {
+          "right": true
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
       }
     },
     "texts": {
@@ -665,6 +749,20 @@
             "s": "{{u}}°"
           }
         ]
+      },
+      "lab": {
+        "code": "triangle",
+        "values": {
+          "b": "b",
+          "A": "u"
+        },
+        "ask": "c",
+        "options": {
+          "right": true
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
       }
     },
     "texts": {
@@ -742,6 +840,20 @@
             "s": "{{u}}°"
           }
         ]
+      },
+      "lab": {
+        "code": "triangle",
+        "values": {
+          "c": "h",
+          "A": "u"
+        },
+        "ask": "b",
+        "options": {
+          "right": true
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
       }
     },
     "texts": {
@@ -819,6 +931,20 @@
             "s": "{{u}}°"
           }
         ]
+      },
+      "lab": {
+        "code": "triangle",
+        "values": {
+          "b": "b",
+          "A": "u"
+        },
+        "ask": "a",
+        "options": {
+          "right": true
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
       }
     },
     "texts": {
@@ -968,7 +1094,21 @@
       },
       "answer": "a / c",
       "tolerance": {},
-      "decimals": 2
+      "decimals": 2,
+      "lab": {
+        "code": "triangle",
+        "values": {
+          "a": "a",
+          "b": "b"
+        },
+        "ask": "cosB",
+        "options": {
+          "right": true
+        },
+        "tolerance": {
+          "abs": 0.005
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -1153,6 +1293,21 @@
             "s": "60°"
           }
         ]
+      },
+      "lab": {
+        "code": "triangle",
+        "values": {
+          "c": "l",
+          "A": "60"
+        },
+        "ask": "a",
+        "options": {
+          "right": true,
+          "story": "ladder"
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
       }
     },
     "texts": {
@@ -1564,6 +1719,21 @@
             "s": "45°"
           }
         ]
+      },
+      "lab": {
+        "code": "triangle",
+        "values": {
+          "b": "d",
+          "A": "45"
+        },
+        "ask": "a",
+        "options": {
+          "right": true,
+          "story": "tower"
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
       }
     },
     "texts": {
@@ -1868,6 +2038,20 @@
             "s": "30°"
           }
         ]
+      },
+      "lab": {
+        "code": "triangle",
+        "values": {
+          "c": "l",
+          "A": "30"
+        },
+        "ask": "a",
+        "options": {
+          "right": true
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
       }
     },
     "texts": {
@@ -1976,6 +2160,20 @@
             "right": true
           }
         ]
+      },
+      "lab": {
+        "code": "triangle",
+        "values": {
+          "b": "b",
+          "A": "30"
+        },
+        "ask": "hC",
+        "options": {
+          "right": true
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
       }
     },
     "texts": {
@@ -2136,6 +2334,20 @@
             "s": "30°"
           }
         ]
+      },
+      "lab": {
+        "code": "triangle",
+        "values": {
+          "a": "h",
+          "A": "30"
+        },
+        "ask": "b",
+        "options": {
+          "right": true
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
       }
     },
     "texts": {
@@ -2420,6 +2632,18 @@
             "s": "30°"
           }
         ]
+      },
+      "lab": {
+        "code": "triangle",
+        "values": {
+          "a": "a",
+          "b": "b",
+          "C": "30"
+        },
+        "ask": "area",
+        "tolerance": {
+          "rel": 0.005
+        }
       }
     },
     "texts": {
@@ -2500,6 +2724,20 @@
             "to": "B"
           }
         ]
+      },
+      "lab": {
+        "code": "triangle",
+        "values": {
+          "c": "c",
+          "A": "atan(p / q) * 180 / pi"
+        },
+        "ask": "a",
+        "options": {
+          "right": true
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
       }
     },
     "texts": {

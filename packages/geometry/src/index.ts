@@ -7,3 +7,4 @@ export * from './lab.ts';
 export * from './view3d.ts';
 export * from './motions.ts';
 export * from './planimetry.ts';
+export * from './trig-triangle.ts';

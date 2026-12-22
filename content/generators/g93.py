@@ -147,4 +147,19 @@ labs(T, {
     56: G('area', TR, b='b', c='c', A='u'),
 })
 
+# «Проверить в лаборатории» М-09 (ADR-0017).
+TT = lambda ask, opts, tol=GTOL, **v: lab('triangle', ask, tol=tol, options=opts, **v)
+HUND = {'abs': 0.005}  # ответ «до сотых»
+labs(T, {
+    3: TT('R', {}, a='a', A=90),
+    11: TT('b', {}, a='a', A=30, B=90),
+    15: TT('cosA', {}, a='a', b='b', c='c', tol=HUND),
+    16: TT('b', {}, a='a', A=30, B=45),
+    41: TT('a', {'story': 'ships'}, b='b', c='c', A=60),
+    43: TT('B', {}, a='a', A=30, b='a * sqrt(2)'),
+    45: TT('R', {}, a=13, b=14, c=15),
+    47: TT('R', {}, a=7, b=8, c=5),
+    58: TT('hA', {}, b='b', c='c', A=60),
+})
+
 write('geometry', 'law-sines-cosines', T, topic=topic)

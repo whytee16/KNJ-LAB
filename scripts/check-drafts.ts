@@ -11,6 +11,7 @@ import { labExpected } from '../packages/lab-kit/src/task-check.ts';
 import { PHYSICS_KIT_LABS } from '../packages/physics/src/kit/index.ts';
 import { geometryLab } from '../packages/geometry/src/lab.ts';
 import { planimetry } from '../packages/geometry/src/planimetry.ts';
+import { triangleLab } from '../packages/geometry/src/trig-triangle.ts';
 import { trig } from '../packages/algebra/src/trig.ts';
 import { graphs } from '../packages/algebra/src/graphs.ts';
 import { quadratic } from '../packages/algebra/src/quadratic.ts';
@@ -22,6 +23,7 @@ const KIT_LABS: Record<string, Parameters<typeof labExpected>[0]> = {
   ...PHYSICS_KIT_LABS,
   [geometryLab.code]: geometryLab as Parameters<typeof labExpected>[0],
   [planimetry.code]: planimetry as Parameters<typeof labExpected>[0],
+  [triangleLab.code]: triangleLab as Parameters<typeof labExpected>[0],
   [trig.code]: trig as Parameters<typeof labExpected>[0],
   [graphs.code]: graphs as Parameters<typeof labExpected>[0],
   [quadratic.code]: quadratic as Parameters<typeof labExpected>[0],

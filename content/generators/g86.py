@@ -129,4 +129,28 @@ topic = {"slug": "right-triangle-trig", "subject": "geometry", "locale": "ru",
  "objectives": ["находить синус, косинус и тангенс по сторонам", "решать прямоугольные треугольники", "применять тригонометрию к задачам на высоты и расстояния"],
  "theory": "## Определения\n\nВ прямоугольном треугольнике с острым углом $A$:\n\n$$\n\\sin A = \\frac{\\text{противолежащий}}{\\text{гипотенуза}}, \\quad \\cos A = \\frac{\\text{прилежащий}}{\\text{гипотенуза}}, \\quad \\operatorname{tg} A = \\frac{\\text{противолежащий}}{\\text{прилежащий}}.\n$$\n\n## Таблица\n\n| | 30° | 45° | 60° |\n|---|---|---|---|\n| $\\sin$ | $\\frac{1}{2}$ | $\\frac{\\sqrt2}{2}$ | $\\frac{\\sqrt3}{2}$ |\n| $\\cos$ | $\\frac{\\sqrt3}{2}$ | $\\frac{\\sqrt2}{2}$ | $\\frac{1}{2}$ |\n| $\\operatorname{tg}$ | $\\frac{\\sqrt3}{3}$ | 1 | $\\sqrt3$ |\n\n## Тождество\n\n$\\sin^2 A + \\cos^2 A = 1$.\n\n**Пример.** Гипотенуза 10, угол 30°: противолежащий катет $10 \\cdot \\frac{1}{2} = 5$.",
  "mistakes": ["путают противолежащий и прилежащий катеты", "делят гипотенузу на катет вместо катета на гипотенузу", "путают значения синуса 30° и 60°"]}
+# «Проверить в лаборатории» М-09 (ADR-0017): прямой угол — C.
+RT = {'right': True}
+TT = lambda ask, opts, tol=GTOL, **v: lab('triangle', ask, tol=tol, options=opts, **v)
+HUND = {'abs': 0.005}  # ответ «до сотых»
+labs(T, {
+    0: TT('sinA', RT, a='a', c='c', tol=HUND),
+    1: TT('cosA', RT, b='b', c='c', tol=HUND),
+    2: TT('tgA', RT, a='a', b='b', tol=HUND),
+    3: TT('a', RT, c='h', A=30),
+    4: TT('a', RT, b='b', A=45),
+    14: TT('a', RT, c='h', A='asin(p / 10) * 180 / pi'),
+    17: TT('c', RT, b='b', A='u'),
+    18: TT('b', RT, c='h', A='u'),
+    19: TT('a', RT, b='b', A='u'),
+    25: TT('cosB', RT, a='a', b='b', tol=HUND),
+    28: TT('a', {'right': True, 'story': 'ladder'}, c='l', A=60),
+    34: TT('a', {'right': True, 'story': 'tower'}, b='d', A=45),
+    43: TT('a', RT, c='l', A=30),
+    45: TT('hC', RT, b='b', A=30),
+    47: TT('b', RT, a='h', A=30),
+    55: TT('area', {}, a='a', b='b', C=30),
+    56: TT('a', RT, c='c', A='atan(p / q) * 180 / pi'),
+})
+
 write('geometry', 'right-triangle-trig', T, topic=topic)

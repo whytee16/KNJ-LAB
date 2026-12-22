@@ -259,6 +259,17 @@
             "right": true
           }
         ]
+      },
+      "lab": {
+        "code": "triangle",
+        "values": {
+          "a": "a",
+          "A": "90"
+        },
+        "ask": "R",
+        "tolerance": {
+          "rel": 0.005
+        }
       }
     },
     "texts": {
@@ -465,6 +476,18 @@
             "s": "30°"
           }
         ]
+      },
+      "lab": {
+        "code": "triangle",
+        "values": {
+          "a": "a",
+          "A": "30",
+          "B": "90"
+        },
+        "ask": "b",
+        "tolerance": {
+          "rel": 0.005
+        }
       }
     },
     "texts": {
@@ -566,7 +589,19 @@
       },
       "answer": "(b^2 + c^2 - a^2) / (2 * b * c)",
       "tolerance": {},
-      "decimals": 2
+      "decimals": 2,
+      "lab": {
+        "code": "triangle",
+        "values": {
+          "a": "a",
+          "b": "b",
+          "c": "c"
+        },
+        "ask": "cosA",
+        "tolerance": {
+          "abs": 0.005
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -638,6 +673,18 @@
             "s": "45°"
           }
         ]
+      },
+      "lab": {
+        "code": "triangle",
+        "values": {
+          "a": "a",
+          "A": "30",
+          "B": "45"
+        },
+        "ask": "b",
+        "tolerance": {
+          "rel": 0.005
+        }
       }
     },
     "texts": {
@@ -1930,6 +1977,21 @@
             "s": "60°"
           }
         ]
+      },
+      "lab": {
+        "code": "triangle",
+        "values": {
+          "b": "b",
+          "c": "c",
+          "A": "60"
+        },
+        "ask": "a",
+        "options": {
+          "story": "ships"
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
       }
     },
     "texts": {
@@ -1973,7 +2035,19 @@
       "constraints": [],
       "answer": "45",
       "tolerance": {},
-      "unit": "°"
+      "unit": "°",
+      "lab": {
+        "code": "triangle",
+        "values": {
+          "a": "a",
+          "A": "30",
+          "b": "a * sqrt(2)"
+        },
+        "ask": "B",
+        "tolerance": {
+          "rel": 0.005
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -2061,6 +2135,18 @@
             "r": 8.125
           }
         ]
+      },
+      "lab": {
+        "code": "triangle",
+        "values": {
+          "a": "13",
+          "b": "14",
+          "c": "15"
+        },
+        "ask": "R",
+        "tolerance": {
+          "rel": 0.005
+        }
       }
     },
     "texts": {
@@ -2211,6 +2297,18 @@
             "r": 4.0415
           }
         ]
+      },
+      "lab": {
+        "code": "triangle",
+        "values": {
+          "a": "7",
+          "b": "8",
+          "c": "5"
+        },
+        "ask": "R",
+        "tolerance": {
+          "rel": 0.005
+        }
       }
     },
     "texts": {
@@ -2649,6 +2747,18 @@
             "s": "60°"
           }
         ]
+      },
+      "lab": {
+        "code": "triangle",
+        "values": {
+          "b": "b",
+          "c": "c",
+          "A": "60"
+        },
+        "ask": "hA",
+        "tolerance": {
+          "rel": 0.005
+        }
       }
     },
     "texts": {
