@@ -8,7 +8,7 @@ import {
   type Tri,
   type TriState,
 } from '@knj/geometry';
-import { fmtNum } from '@knj/ui/game';
+import { fmtNum, useMeasuredWidth } from '@knj/ui/game';
 import { useTranslations } from 'next-intl';
 import { Readout, ToolButton } from './geometry/shared';
 import { KitFrame, type KitViewProps } from './kit-frame';
@@ -298,9 +298,7 @@ function Scene({
   );
 }
 
-const W = 560;
-const H = 340;
-const PAD = 36;
+const PAD = 48;
 type P = readonly [number, number];
 
 function Drawing({
@@ -316,6 +314,9 @@ function Drawing({
   hid: (k: string) => boolean;
   t: T;
 }) {
+  // The drawing is laid out in screen pixels: texts keep their size on a phone and on a desktop.
+  const [ref, W] = useMeasuredWidth<HTMLDivElement>(560);
+  const H = Math.round(Math.min(420, Math.max(260, W * 0.62)));
   if (!tri)
     return (
       <div
@@ -351,8 +352,10 @@ function Drawing({
   const xs = box.map((p) => p[0]);
   const ys = box.map((p) => p[1]);
   const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
+  // Side labels stand to the left and right of the triangle: room for them.
+  const padX = Math.min(96, Math.max(PAD, W * 0.16));
   const k = Math.min(
-    (W - 2 * PAD) / Math.max(x1 - x0, 1e-9),
+    (W - 2 * padX) / Math.max(x1 - x0, 1e-9),
     (H - 2 * PAD) / Math.max(y1 - y0, 1e-9),
   );
   const ox = (W - (x1 - x0) * k) / 2;
@@ -380,7 +383,7 @@ function Drawing({
           : null;
 
   return (
-    <div className="overflow-hidden rounded-md border border-border bg-surface">
+    <div ref={ref} className="overflow-hidden rounded-md border border-border bg-surface">
       <svg
         viewBox={`0 0 ${W} ${H}`}
         className="block w-full"
@@ -497,13 +500,24 @@ function Drawing({
         {SIDES.map((s) => {
           const [u, w] = ends[s].map((x) => pts[x]);
           const m: P = [(u![0] + w![0]) / 2, (u![1] + w![1]) / 2];
-          const [lx, ly] = out(m, 16);
+          // Outward normal of the side on the screen (away from the opposite vertex).
+          const dx = X(w!) - X(u!);
+          const dy = Y(w!) - Y(u!);
+          const l = Math.hypot(dx, dy) || 1;
+          let nx = -dy / l;
+          let ny = dx / l;
+          if ((X(cen) - X(m)) * nx + (Y(cen) - Y(m)) * ny > 0) {
+            nx = -nx;
+            ny = -ny;
+          }
+          const lx = X(m) + nx * 12;
+          const ly = Y(m) + ny * 12;
           return (
             <text
               key={s}
               x={lx}
-              y={ly + 4}
-              textAnchor="middle"
+              y={ly + (ny > 0.3 ? 12 : ny < -0.3 ? -2 : 5)}
+              textAnchor={nx > 0.3 ? 'start' : nx < -0.3 ? 'end' : 'middle'}
               className={`text-sm ${isGiven(s) ? 'fill-accent font-semibold' : 'fill-text'}`}
               data-testid={`tri-side-${s}`}
             >
@@ -512,7 +526,7 @@ function Drawing({
           );
         })}
         {ANGLES.map((V) => {
-          const [lx, ly] = out(pts[V], 18);
+          const [lx, ly] = out(pts[V], 16);
           return (
             <text
               key={V}
