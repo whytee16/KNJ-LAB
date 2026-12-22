@@ -60,9 +60,13 @@ function resultKeys(state: WordState): string[] {
     return ['vDown', 'vUp', 'tDown', 'tUp', 'tRound', 'vAvg'];
   }
   if (state.scene === 'work')
-    return state.work.head > 0
-      ? ['rJoint', 'tRest', 'tTotal', 'part1', 'done']
-      : ['rJoint', 'tJoint', 'part1', 'done'];
+    // With a drain the «share of the first» exceeds 100 %: it is not shown.
+    return [
+      'rJoint',
+      ...(state.work.head > 0 ? ['tRest', 'tTotal'] : ['tJoint']),
+      ...(state.work.drain ? [] : ['part1']),
+      'done',
+    ];
   if (state.scene === 'mixture')
     return ['substance', 'mass', 'q', 'addWater', 'evapNeed', 'addPure'];
   const m = state.percent.mode;
@@ -122,7 +126,10 @@ function Scene({
   // gives another away (the meeting time and the meeting point).
   const show = (k: string) =>
     hidden !== null ? '?' : values[k] === undefined ? '—' : fmtNum(values[k]!, 4);
-  const field = (k: string) => `${state.scene}.${k}` as Parameters<T>[0];
+  const field = (k: string) =>
+    (state.scene === 'work' && state.work.mode === 'rates' && (k === 'a' || k === 'b')
+      ? `workRates.${k}`
+      : `${state.scene}.${k}`) as Parameters<T>[0];
   const presetOf = Object.entries(PRESETS[state.scene]).find(
     ([, p]) => JSON.stringify(p[state.scene]) === JSON.stringify(sub),
   )?.[0];
@@ -455,7 +462,7 @@ function MotionView({
           <text x={W - 14} y={H - 10} textAnchor="end" className="fill-text text-xs">
             {t('axisT')}
           </text>
-          <text x={48} y={20} className="fill-text text-xs">
+          <text x={40} y={20} textAnchor="end" className="fill-text text-xs">
             {t('axisX')}
           </text>
           <path d={path(0)} fill="none" className={ACC} strokeWidth={2.5} />

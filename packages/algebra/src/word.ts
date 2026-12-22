@@ -170,7 +170,7 @@ function motion(m: WordState['motion'], out: WordSolved) {
     v.dist = Math.abs(s - v1 * m.t - v2 * on2(m.t));
     out.pos = (x) => [Math.min(s, v1 * x), Math.max(0, s - v2 * on2(x))];
     out.tEnd = t * 1.25;
-    ex.push(`v_{сбл} = v_1 + v_2 = ${f(v1)} + ${f(v2)} = ${f(v1 + v2)}`);
+    ex.push(`v_{\\text{сбл}} = v_1 + v_2 = ${f(v1)} + ${f(v2)} = ${f(v1 + v2)}`);
     ex.push(
       d > 0
         ? `t = \\dfrac{s + v_2 \\cdot ${f(d)}}{v_1 + v_2} = \\dfrac{${f(s)} + ${f(v2)} \\cdot ${f(d)}}{${f(v1 + v2)}} = ${f(t)}`
@@ -211,7 +211,7 @@ function motion(m: WordState['motion'], out: WordSolved) {
     // A boat with own speed v1 on a river with current u: A → B downstream and back.
     v.vDown = v1 + u;
     v.vUp = v1 - u;
-    ex.push(`v_{по} = v + u = ${f(v1 + u)},\\quad v_{пр} = v - u = ${f(v1 - u)}`);
+    ex.push(`v_{\\text{по}} = v + u = ${f(v1 + u)},\\quad v_{\\text{пр}} = v - u = ${f(v1 - u)}`);
     if (v1 + u <= 0) {
       out.issues.push(issue('impossible', 'word.standing'));
       return;
@@ -235,7 +235,7 @@ function motion(m: WordState['motion'], out: WordSolved) {
     ex.push(
       `t = \\dfrac{s}{v + u} + \\dfrac{s}{v - u} = ${f(v.tDown)} + ${f(v.tUp)} = ${f(v.tRound)}`,
     );
-    ex.push(`v_{ср} = \\dfrac{2s}{t} = ${f(v.vAvg)}`);
+    ex.push(`v_{\\text{ср}} = \\dfrac{2s}{t} = ${f(v.vAvg)}`);
   }
 }
 
@@ -305,7 +305,7 @@ function mixture(m: WordState['mixture'], out: WordSolved) {
   v.mass = M;
   v.q = (100 * sub) / M;
   ex.push(
-    `m_в = ${f(m.m1)} \\cdot ${f(m.p1 / 100)} + ${f(m.m2)} \\cdot ${f(m.p2 / 100)} = ${f(sub)}`,
+    `m_{\\text{в}} = ${f(m.m1)} \\cdot ${f(m.p1 / 100)} + ${f(m.m2)} \\cdot ${f(m.p2 / 100)} = ${f(sub)}`,
   );
   ex.push(`q = \\dfrac{${f(sub)}}{${f(M)}} \\cdot 100\\% = ${f(v.q)}\\%`);
   const T = m.target;
