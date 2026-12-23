@@ -501,7 +501,7 @@ function Track({
   const side = (m: number) => 26 + 34 * Math.cbrt(m / mMax);
   // Speeds to pixels: the fastest body crosses a third of the track in half the animation.
   const vMax = Math.max(1e-9, ...bodies.flatMap((b) => [Math.abs(b.v), Math.abs(b.u)]));
-  const k = (W * 0.32) / (vMax * HALF);
+  const k = (W * 0.26) / (vMax * HALF);
   const cx = W / 2;
   const dtau = tau - HALF;
   const after = dtau > 0;
@@ -528,7 +528,12 @@ function Track({
           strokeWidth={3}
           markerEnd="url(#coll-arrow)"
         />
-        <text x={(x + x2) / 2} y={y - 6} textAnchor="middle" className="fill-text text-xs">
+        <text
+          x={Math.min(Math.max((x + x2) / 2, 34), W - 34)}
+          y={y - 8}
+          textAnchor="middle"
+          className="fill-text text-xs"
+        >
           {text}
         </text>
       </g>
@@ -554,6 +559,9 @@ function Track({
       const x = xOf(b) + touch;
       const vel = after ? b.u : b.v;
       const known = !after || (whole !== null && i === 0);
+      // Coupled bodies move as one: one arrow over the pair.
+      const coupled =
+        after && state.scene === 'collide' && state.collide.kind === 'inelastic' && !wall;
       draw.push(
         <g key={b.label} data-testid={`collisions-body-${b.label}`}>
           <rect x={x - s / 2} y={ground - s} width={s} height={s} rx={5} fill={b.color} />
@@ -565,7 +573,15 @@ function Track({
           >
             {b.label}
           </text>
-          {arrow(x, ground - s - 12, vel, b.color, speedText(vel, known))}
+          {coupled && i === 0
+            ? null
+            : arrow(
+                coupled ? x - s / 2 : x,
+                ground - s - 12,
+                vel,
+                coupled ? '#334155' : b.color,
+                speedText(vel, known),
+              )}
         </g>,
       );
     });
