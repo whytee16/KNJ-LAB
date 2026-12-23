@@ -254,8 +254,13 @@ function energySolve(s: EnergyState, out: EnergySolved, path: EnergyPoint[]) {
         `Q = E - \\left(mgh_1 + \\dfrac{mv^2}{2}\\right) = ${f(v.E)} - ${f(v.Ep1 + EkReal)} = ${f(v.loss)}\\ \\text{Дж}`,
       );
     }
+    // Thrown up: to the top and down to h₁ (the speeds do not depend on the direction).
+    const up = v.hmax - P.h0;
+    const down = v.hmax - P.h1;
+    const route = up + down;
     for (let i = 0; i <= N; i++) {
-      const y = P.h0 + ((P.h1 - P.h0) * i) / N;
+      const d = route > 0 ? (route * i) / N : 0;
+      const y = route > 0 ? (d <= up ? P.h0 + d : v.hmax - (d - up)) : P.h0;
       const Q = (Qend * i) / N;
       path.push({ x: i / N, y, Ep: m * g * y, Ek: Math.max(0, v.E - m * g * y - Q), Q });
     }

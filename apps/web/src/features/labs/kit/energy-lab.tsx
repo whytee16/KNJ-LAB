@@ -574,20 +574,24 @@ function PathPicture({
                 className="stroke-text"
                 strokeWidth={2}
               />
-              <line
-                x1={x - 60}
-                x2={x - 60}
-                y1={Y(P.h0)}
-                y2={ground}
-                className="stroke-text-muted"
-                strokeDasharray="4 3"
-              />
-              <text
-                x={x - 66}
-                y={(Y(P.h0) + ground) / 2}
-                textAnchor="end"
-                className="fill-text text-xs"
-              >{`h₀ = ${fmtNum(P.h0, 3)}`}</text>
+              {P.h0 > 0 ? (
+                <>
+                  <line
+                    x1={x - 60}
+                    x2={x - 60}
+                    y1={Y(P.h0)}
+                    y2={ground}
+                    className="stroke-text-muted"
+                    strokeDasharray="4 3"
+                  />
+                  <text
+                    x={x - 66}
+                    y={(Y(P.h0) + ground) / 2}
+                    textAnchor="end"
+                    className="fill-text text-xs"
+                  >{`h₀ = ${fmtNum(P.h0, 3)}`}</text>
+                </>
+              ) : null}
               {free && values.hmax !== undefined && values.hmax > P.h0 + 1e-9 ? (
                 <g data-testid="energy-hmax">
                   <line
@@ -625,9 +629,9 @@ function PathPicture({
           const span = Math.max(1e-9, base + run);
           const sx = (W - 60) / span;
           const sy = (ground - 40) / Math.max(P.h, 1e-9);
-          const s = Math.min(sx, sy * 2.5);
+          const s = Math.min(sx, sy);
           const X = (d: number) => 30 + d * s;
-          const Y = (y: number) => ground - y * Math.min(sy, s * 2);
+          const Y = (y: number) => ground - y * s;
           const qx = free || q.x <= base ? q.x : base;
           return (
             <>
