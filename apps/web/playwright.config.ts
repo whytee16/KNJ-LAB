@@ -25,13 +25,14 @@ export default defineConfig({
     ...viewports.map((v) => ({
       name: v.name,
       testIgnore:
-        /(auth|content|practice|labs|labs3d|labs-scenarios|labs-optics|figures)\.spec\.ts/,
+        /(auth|content|practice|labs|labs3d|labs-scenarios|labs-optics|figures|progress|billing)\.spec\.ts/,
       use: { ...devices['Desktop Chrome'], viewport: { width: v.width, height: v.height } },
     })),
     // Account and content lifecycles need the local Supabase stack (pnpm db:start); one viewport is enough.
     {
       name: 'accounts',
-      testMatch: /(auth|content|practice|labs|labs3d|labs-scenarios|labs-optics|figures)\.spec\.ts/,
+      testMatch:
+        /(auth|content|practice|labs|labs3d|labs-scenarios|labs-optics|figures|progress|billing)\.spec\.ts/,
       use: { ...devices['Desktop Chrome'], viewport: { width: 1280, height: 900 } },
     },
   ],
@@ -42,6 +43,13 @@ export default defineConfig({
     reuseExistingServer: false,
     timeout: 60_000,
     // Links in auth e-mails must point back at this server.
-    env: { APP_URL: `http://127.0.0.1:${PORT}` },
+    env: {
+      APP_URL: `http://127.0.0.1:${PORT}`,
+      // Local Mailpit of `supabase start`; the secret is for the test server only.
+      SMTP_HOST: '127.0.0.1',
+      SMTP_PORT: '54325',
+      MAIL_FROM: 'KNJ LAB <noreply@example.test>',
+      CRON_SECRET: 'e2e-only-cron-secret',
+    },
   },
 });

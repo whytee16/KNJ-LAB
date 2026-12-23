@@ -1,5 +1,7 @@
 import {
   BookOpen,
+  CreditCard,
+  Scale,
   ClipboardCheck,
   FileText,
   FlaskConical,
@@ -15,7 +17,16 @@ import {
 import { REVIEW_ROLES, STUDIO_ROLES, type AppRole } from '@/server/redirects';
 
 type StudioSection =
-  'topics' | 'tasks' | 'tests' | 'labs' | 'reports' | 'formulas' | 'curriculum' | 'users';
+  | 'topics'
+  | 'tasks'
+  | 'tests'
+  | 'labs'
+  | 'reports'
+  | 'formulas'
+  | 'curriculum'
+  | 'users'
+  | 'billing'
+  | 'legal';
 
 export interface ShellNavItem {
   href: string;
@@ -27,6 +38,7 @@ export interface ShellNavItem {
     | 'shell.dashboard'
     | 'shell.tests'
     | 'shell.account'
+    | 'shell.billing'
     | `studio.nav.${StudioSection}`;
   icon: LucideIcon;
 }
@@ -66,7 +78,11 @@ export function shellNav(role: AppRole): ShellNavSection[] {
     return [
       {
         key: 'main',
-        items: [{ href: '/parent', label: 'shell.dashboard', icon: House }, ...learning],
+        items: [
+          { href: '/parent', label: 'shell.dashboard', icon: House },
+          { href: '/parent/billing', label: 'shell.billing', icon: CreditCard },
+          ...learning,
+        ],
       },
       personal,
     ];
@@ -86,7 +102,11 @@ export function shellNav(role: AppRole): ShellNavSection[] {
             ? [{ href: '/studio/curriculum', label: 'studio.nav.curriculum', icon: Map } as const]
             : []),
           ...(role === 'admin'
-            ? [{ href: '/studio/users', label: 'studio.nav.users', icon: Users } as const]
+            ? [
+                { href: '/studio/users', label: 'studio.nav.users', icon: Users } as const,
+                { href: '/studio/billing', label: 'studio.nav.billing', icon: CreditCard } as const,
+                { href: '/studio/legal', label: 'studio.nav.legal', icon: Scale } as const,
+              ]
             : []),
         ],
       },

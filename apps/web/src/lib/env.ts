@@ -41,6 +41,20 @@ export const envSchema = z.object({
     .string()
     .regex(/^[a-z0-9.-]+\.invalid$/, 'must end with .invalid')
     .default('student.knj.invalid'),
+
+  /** Code of a payment adapter (server/payments/registry.ts); empty = transfers only. */
+  PAYMENT_PROVIDER: optionalString,
+
+  SMTP_HOST: optionalString,
+  SMTP_PORT: z.preprocess((v) => (v === '' ? undefined : v), z.coerce.number().int().default(587)),
+  SMTP_USER: optionalString,
+  SMTP_PASSWORD: optionalString,
+  MAIL_FROM: optionalString,
+
+  /** Shared with the scheduler that calls /api/cron/daily. */
+  CRON_SECRET: optionalString.refine((v) => v === undefined || v.length >= 16, {
+    message: 'must be at least 16 characters',
+  }),
 });
 
 export type Env = z.infer<typeof envSchema>;

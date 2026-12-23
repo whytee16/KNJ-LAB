@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 import { AddChildForm } from '@/features/parent/add-child-form';
 import { ChildCard } from '@/features/parent/child-card';
+import { accessUntil } from '@/features/billing/queries';
 import { listChildren } from '@/features/parent/queries';
 import { childStats } from '@/features/parent/stats';
 import { pageLocale } from '@/features/shell/page-locale';
@@ -20,6 +21,7 @@ export default async function ParentPage({ params }: PageProps<'/[locale]/parent
   const user = await requireParent(locale, `/${locale}/parent`);
   const t = await getTranslations('parent');
   const children = await listChildren(user.id);
+  const access = await accessUntil(children.map((c) => c.id));
   const stats = await Promise.all(children.map((c) => childStats(c.id, locale)));
 
   return (
@@ -36,7 +38,12 @@ export default async function ParentPage({ params }: PageProps<'/[locale]/parent
             <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
               {children.map((child, i) => (
                 <li key={child.id}>
-                  <ChildCard child={child} locale={locale} stats={stats[i]} />
+                  <ChildCard
+                    child={child}
+                    locale={locale}
+                    stats={stats[i]}
+                    accessUntil={access[child.id]}
+                  />
                 </li>
               ))}
             </ul>

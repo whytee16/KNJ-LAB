@@ -21,6 +21,7 @@ export const limits = {
   childPassword: { max: 20, windowSeconds: 3600 },
   mfa: { max: 10, windowSeconds: 600 },
   answer: { max: 60, windowSeconds: 60 },
+  order: { max: 20, windowSeconds: 3600 },
   report: { max: 10, windowSeconds: 3600 },
   labSave: { max: 120, windowSeconds: 600 },
   labCheck: { max: 30, windowSeconds: 600 },

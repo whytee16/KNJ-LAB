@@ -14,6 +14,18 @@ export function isPastDeadline(deadline: string | null): boolean {
   return deadline !== null && Date.now() > new Date(deadline).getTime() + GRACE_MS;
 }
 
+/** Id of the student's unfinished attempt of this test, if any. */
+export async function openAttempt(studentId: string, testId: string): Promise<string | null> {
+  const { data } = await createAdminClient()
+    .from('attempts')
+    .select('id')
+    .eq('student_id', studentId)
+    .eq('test_id', testId)
+    .is('finished_at', null)
+    .maybeSingle();
+  return data?.id ?? null;
+}
+
 /** Unfinished attempt of this test for the student, or a new one with all items issued. */
 export async function startOrResumeTest(
   studentId: string,
@@ -21,14 +33,8 @@ export async function startOrResumeTest(
   locale: Locale,
 ): Promise<string> {
   const admin = createAdminClient();
-  const { data: existing } = await admin
-    .from('attempts')
-    .select('id')
-    .eq('student_id', studentId)
-    .eq('test_id', testId)
-    .is('finished_at', null)
-    .maybeSingle();
-  if (existing) return existing.id;
+  const existing = await openAttempt(studentId, testId);
+  if (existing) return existing;
 
   const { data: test, error } = await admin
     .from('tests')

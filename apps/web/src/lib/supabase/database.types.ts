@@ -214,6 +214,31 @@ export type Database = {
         };
         Relationships: [];
       };
+      billing_settings: {
+        Row: {
+          free_tests_per_day: number;
+          id: boolean;
+          manual_enabled: boolean;
+          manual_instructions: string;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          free_tests_per_day?: number;
+          id?: boolean;
+          manual_enabled?: boolean;
+          manual_instructions?: string;
+          updated_at?: string;
+        };
+        Update: {
+          free_tests_per_day?: number;
+          id?: boolean;
+          manual_enabled?: boolean;
+          manual_instructions?: string;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
       consents: {
         Row: {
           document_version: string;
@@ -616,12 +641,40 @@ export type Database = {
           },
         ];
       };
+      entitlement_reminders: {
+        Row: {
+          entitlement_id: string;
+          kind: string;
+          sent_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          entitlement_id: string;
+          kind: string;
+          sent_at?: string;
+        };
+        Update: {
+          entitlement_id?: string;
+          kind?: string;
+          sent_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'entitlement_reminders_entitlement_id_fkey';
+            columns: ['entitlement_id'];
+            isOneToOne: false;
+            referencedRelation: 'entitlements';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       entitlements: {
         Row: {
           created_at: string;
           ends_at: string;
           granted_by: string | null;
           id: string;
+          order_id: string | null;
           reason: string | null;
           revoked_at: string | null;
           source: string;
@@ -634,6 +687,7 @@ export type Database = {
           ends_at: string;
           granted_by?: string | null;
           id?: string;
+          order_id?: string | null;
           reason?: string | null;
           revoked_at?: string | null;
           source?: string;
@@ -645,6 +699,7 @@ export type Database = {
           ends_at?: string;
           granted_by?: string | null;
           id?: string;
+          order_id?: string | null;
           reason?: string | null;
           revoked_at?: string | null;
           source?: string;
@@ -657,6 +712,13 @@ export type Database = {
             columns: ['granted_by'];
             isOneToOne: false;
             referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'entitlements_order_id_fkey';
+            columns: ['order_id'];
+            isOneToOne: true;
+            referencedRelation: 'orders';
             referencedColumns: ['id'];
           },
           {
@@ -1123,6 +1185,89 @@ export type Database = {
         };
         Relationships: [];
       };
+      orders: {
+        Row: {
+          amount_kzt: number;
+          closed_at: string | null;
+          created_at: string;
+          duration_days: number;
+          id: string;
+          method: string;
+          number: number;
+          offer_version: string;
+          paid_at: string | null;
+          parent_id: string | null;
+          plan_id: string;
+          problem: string | null;
+          provider_payment_id: string | null;
+          reference: string | null;
+          refunded_kzt: number;
+          status: Database['public']['Enums']['payment_status'];
+          student_id: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          amount_kzt: number;
+          closed_at?: string | null;
+          created_at?: string;
+          duration_days: number;
+          id?: string;
+          method: string;
+          number?: never;
+          offer_version: string;
+          paid_at?: string | null;
+          parent_id?: string | null;
+          plan_id: string;
+          problem?: string | null;
+          provider_payment_id?: string | null;
+          reference?: string | null;
+          refunded_kzt?: number;
+          status?: Database['public']['Enums']['payment_status'];
+          student_id?: string | null;
+        };
+        Update: {
+          amount_kzt?: number;
+          closed_at?: string | null;
+          created_at?: string;
+          duration_days?: number;
+          id?: string;
+          method?: string;
+          number?: never;
+          offer_version?: string;
+          paid_at?: string | null;
+          parent_id?: string | null;
+          plan_id?: string;
+          problem?: string | null;
+          provider_payment_id?: string | null;
+          reference?: string | null;
+          refunded_kzt?: number;
+          status?: Database['public']['Enums']['payment_status'];
+          student_id?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'orders_parent_id_fkey';
+            columns: ['parent_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'orders_plan_id_fkey';
+            columns: ['plan_id'];
+            isOneToOne: false;
+            referencedRelation: 'plans';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'orders_student_id_fkey';
+            columns: ['student_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       parent_reports: {
         Row: {
           created_at: string;
@@ -1202,6 +1347,106 @@ export type Database = {
           },
         ];
       };
+      payment_events: {
+        Row: {
+          amount_kzt: number | null;
+          error: string | null;
+          event_id: string;
+          id: number;
+          order_id: string | null;
+          provider: string;
+          received_at: string;
+          status: Database['public']['Enums']['payment_status'];
+        };
+        ComputedFields: never;
+        Insert: {
+          amount_kzt?: number | null;
+          error?: string | null;
+          event_id: string;
+          id?: never;
+          order_id?: string | null;
+          provider: string;
+          received_at?: string;
+          status: Database['public']['Enums']['payment_status'];
+        };
+        Update: {
+          amount_kzt?: number | null;
+          error?: string | null;
+          event_id?: string;
+          id?: never;
+          order_id?: string | null;
+          provider?: string;
+          received_at?: string;
+          status?: Database['public']['Enums']['payment_status'];
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'payment_events_order_id_fkey';
+            columns: ['order_id'];
+            isOneToOne: false;
+            referencedRelation: 'orders';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      plan_translations: {
+        Row: {
+          locale: Database['public']['Enums']['app_locale'];
+          name: string;
+          plan_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          locale: Database['public']['Enums']['app_locale'];
+          name: string;
+          plan_id: string;
+        };
+        Update: {
+          locale?: Database['public']['Enums']['app_locale'];
+          name?: string;
+          plan_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'plan_translations_plan_id_fkey';
+            columns: ['plan_id'];
+            isOneToOne: false;
+            referencedRelation: 'plans';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      plans: {
+        Row: {
+          amount_kzt: number | null;
+          code: string;
+          duration_days: number;
+          id: string;
+          is_active: boolean;
+          sort: number;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          amount_kzt?: number | null;
+          code: string;
+          duration_days: number;
+          id?: string;
+          is_active?: boolean;
+          sort?: number;
+          updated_at?: string;
+        };
+        Update: {
+          amount_kzt?: number | null;
+          code?: string;
+          duration_days?: number;
+          id?: string;
+          is_active?: boolean;
+          sort?: number;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
       profiles: {
         Row: {
           created_at: string;
@@ -1260,6 +1505,48 @@ export type Database = {
           updated_at?: string;
         };
         Relationships: [];
+      };
+      refunds: {
+        Row: {
+          amount_kzt: number | null;
+          created_at: string;
+          id: string;
+          note: string | null;
+          order_id: string;
+          reason: string;
+          resolved_at: string | null;
+          status: Database['public']['Enums']['refund_status'];
+        };
+        ComputedFields: never;
+        Insert: {
+          amount_kzt?: number | null;
+          created_at?: string;
+          id?: string;
+          note?: string | null;
+          order_id: string;
+          reason: string;
+          resolved_at?: string | null;
+          status?: Database['public']['Enums']['refund_status'];
+        };
+        Update: {
+          amount_kzt?: number | null;
+          created_at?: string;
+          id?: string;
+          note?: string | null;
+          order_id?: string;
+          reason?: string;
+          resolved_at?: string | null;
+          status?: Database['public']['Enums']['refund_status'];
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'refunds_order_id_fkey';
+            columns: ['order_id'];
+            isOneToOne: false;
+            referencedRelation: 'orders';
+            referencedColumns: ['id'];
+          },
+        ];
       };
       student_profiles: {
         Row: {
@@ -1991,6 +2278,17 @@ export type Database = {
       [_ in never]: never;
     };
     Functions: {
+      apply_payment_event: {
+        Args: {
+          p_amount: number;
+          p_event_id: string;
+          p_order: string;
+          p_payment: string;
+          p_provider: string;
+          p_status: Database['public']['Enums']['payment_status'];
+        };
+        Returns: string;
+      };
       approve_topic_bundle: {
         Args: {
           p_autocheck: string;
@@ -2000,6 +2298,9 @@ export type Database = {
         };
         Returns: number;
       };
+      attach_provider_payment: { Args: { p_order: string; p_payment: string }; Returns: undefined };
+      cancel_order: { Args: { p_order: string }; Returns: undefined };
+      confirm_manual_order: { Args: { p_order: string; p_reference: string }; Returns: string };
       content_review_status: {
         Args: {
           p_id: string;
@@ -2016,6 +2317,50 @@ export type Database = {
           pedagogy_ok: boolean;
         }[];
       };
+      create_order: {
+        Args: {
+          p_ip_hash?: string;
+          p_method: string;
+          p_offer_version: string;
+          p_parent: string;
+          p_plan: string;
+          p_student: string;
+        };
+        Returns: {
+          amount_kzt: number;
+          closed_at: string | null;
+          created_at: string;
+          duration_days: number;
+          id: string;
+          method: string;
+          number: number;
+          offer_version: string;
+          paid_at: string | null;
+          parent_id: string | null;
+          plan_id: string;
+          problem: string | null;
+          provider_payment_id: string | null;
+          reference: string | null;
+          refunded_kzt: number;
+          status: Database['public']['Enums']['payment_status'];
+          student_id: string | null;
+        };
+        SetofOptions: {
+          from: '*';
+          to: 'orders';
+          isOneToOne: true;
+          isSetofReturn: false;
+        };
+      };
+      current_offer_version: { Args: Record<PropertyKey, never>; Returns: string };
+      due_pass_reminders: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          entitlement_id: string;
+          kind: string;
+          student_id: string;
+        }[];
+      };
       find_user_by_email: {
         Args: { p_email: string };
         Returns: {
@@ -2029,6 +2374,17 @@ export type Database = {
       grant_entitlement: {
         Args: { p_days: number; p_reason: string; p_student: string };
         Returns: string;
+      };
+      publish_legal_document: {
+        Args: {
+          p_kk_body?: string;
+          p_kk_title?: string;
+          p_ru_body: string;
+          p_ru_title: string;
+          p_type: Database['public']['Enums']['legal_document_type'];
+          p_version: string;
+        };
+        Returns: undefined;
       };
       publish_topic: {
         Args: { p_locale: Database['public']['Enums']['app_locale']; p_topic: string };
@@ -2085,12 +2441,17 @@ export type Database = {
         Returns: undefined;
       };
       reject_content_report: { Args: { p_report: string }; Returns: boolean };
+      request_refund: { Args: { p_order: string; p_reason: string }; Returns: string };
       request_topic_changes: {
         Args: {
           p_locale: Database['public']['Enums']['app_locale'];
           p_note: string;
           p_topic: string;
         };
+        Returns: undefined;
+      };
+      resolve_refund: {
+        Args: { p_amount: number; p_approve: boolean; p_note: string; p_refund: string };
         Returns: undefined;
       };
       review_content: {
@@ -2106,6 +2467,14 @@ export type Database = {
         Returns: string;
       };
       revoke_entitlement: { Args: { p_id: string }; Returns: undefined };
+      save_billing_settings: {
+        Args: { p_free_tests: number; p_instructions: string; p_manual: boolean };
+        Returns: undefined;
+      };
+      save_plan: {
+        Args: { p_active: boolean; p_amount: number; p_plan: string };
+        Returns: undefined;
+      };
       set_formula_status: {
         Args: { p_formula: string; p_status: Database['public']['Enums']['formula_status'] };
         Returns: undefined;
@@ -2166,6 +2535,9 @@ export type Database = {
       lab_kind: 'physics' | 'geometry2d' | 'geometry3d';
       legal_document_type: 'pd_processing' | 'child_pd_processing' | 'offer' | 'terms';
       link_status: 'active' | 'revoked';
+      payment_status:
+        'pending' | 'succeeded' | 'failed' | 'canceled' | 'refunded' | 'partially_refunded';
+      refund_status: 'requested' | 'approved' | 'rejected';
       report_status: 'open' | 'resolved' | 'rejected';
       task_type:
         | 'single_choice'
@@ -2302,6 +2674,15 @@ export const Constants = {
       lab_kind: ['physics', 'geometry2d', 'geometry3d'],
       legal_document_type: ['pd_processing', 'child_pd_processing', 'offer', 'terms'],
       link_status: ['active', 'revoked'],
+      payment_status: [
+        'pending',
+        'succeeded',
+        'failed',
+        'canceled',
+        'refunded',
+        'partially_refunded',
+      ],
+      refund_status: ['requested', 'approved', 'rejected'],
       report_status: ['open', 'resolved', 'rejected'],
       task_type: [
         'single_choice',

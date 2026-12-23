@@ -5,6 +5,7 @@ import { Card, TextField } from '@knj/ui';
 import { useTranslations } from 'next-intl';
 import { useActionState } from 'react';
 import { Link } from '@/i18n/navigation';
+import { dateOf } from '@/features/billing/format';
 import type { ChildStats } from './stats';
 import { FormAlert } from '@/features/forms/form-alert';
 import { idle } from '@/features/forms/form-state';
@@ -23,10 +24,13 @@ export function ChildCard({
   child,
   locale,
   stats,
+  accessUntil,
 }: {
   child: ChildSummary;
   locale: Locale;
   stats?: ChildStats;
+  /** End of the paid access, if there is one. */
+  accessUntil?: string;
 }) {
   const t = useTranslations('parent');
   const m = useMessage();
@@ -44,6 +48,14 @@ export function ChildCard({
       <dl className="grid grid-cols-[auto_1fr] gap-x-4 text-sm">
         <dt className="text-text-muted">{t('children.username')}</dt>
         <dd className="font-mono">{child.username}</dd>
+        <dt className="text-text-muted">{t('child.access')}</dt>
+        <dd>
+          <Link href="/parent/billing" className="underline underline-offset-4">
+            {accessUntil
+              ? t('child.accessUntil', { date: dateOf(accessUntil, locale) })
+              : t('child.accessFree')}
+          </Link>
+        </dd>
       </dl>
 
       {stats ? (

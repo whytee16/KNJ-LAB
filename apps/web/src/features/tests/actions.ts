@@ -5,8 +5,8 @@ import { redirect } from 'next/navigation';
 import { z } from 'zod';
 import { createAdminClient } from '@/lib/supabase/admin';
 import { getCurrentUser } from '@/server/authz';
-import { activePass } from '@/server/entitlements';
-import { finishTest, startOrResumeTest } from './attempt-server';
+import { activePass, freeTestsLeft } from '@/server/entitlements';
+import { finishTest, openAttempt, startOrResumeTest } from './attempt-server';
 import { needsPass, parseCounts } from './scope';
 
 function localeOf(form: FormData): Locale {
@@ -29,6 +29,9 @@ export async function startTest(form: FormData): Promise<void> {
   if (!test) redirect(`/${locale}/app/tests`);
   if (needsPass(parseCounts(test.counts)) && !(await activePass(user.id)))
     redirect(`/${locale}/app/tests?locked=1`);
+  // An unfinished test can always be continued: the limit is for new ones.
+  if (!(await openAttempt(user.id, testId.data)) && (await freeTestsLeft(user.id)) === 0)
+    redirect(`/${locale}/app/tests?limit=1`);
   const attemptId = await startOrResumeTest(user.id, testId.data, locale);
   redirect(`/${locale}/app/tests/run/${attemptId}`);
 }
