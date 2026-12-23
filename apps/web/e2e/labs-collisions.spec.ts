@@ -1,5 +1,6 @@
 import { expect, test, type Browser, type BrowserContext, type Page } from '@playwright/test';
 import postgres from 'postgres';
+import { checkWidths } from './page-checks';
 import { createFamily, createPublishedTopic, signIn } from './staff';
 
 // «Импульс и столкновения» (ADR-0017): a task about two carts that couple shows the track up to the
@@ -151,6 +152,8 @@ test('free mode: collisions, a wall, a recoil, the impulse of a force', async ({
   const page = await newPage(browser);
   val = (id) => page.getByTestId(id).locator('div').nth(1);
   await page.goto('/ru/labs/collisions');
+  await expect(page.getByTestId('kit-lab')).toBeVisible();
+  await checkWidths(page);
   await expect(page.getByTestId('collisions-track')).toBeVisible();
 
   await page.getByTestId('collisions-preset-couple').click();

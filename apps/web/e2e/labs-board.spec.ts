@@ -1,6 +1,6 @@
 import { expect, test, type Browser, type BrowserContext, type Page } from '@playwright/test';
 import postgres from 'postgres';
-import { createFamily, createPublishedTopic, signIn } from './staff';
+import { createFamily, createPublishedTopic, hydrated, signIn } from './staff';
 
 // Ф-30 «Свободная плата» (ADR-0017): a full-circuit task opens with its board; the ammeter and
 // the source current stay hidden until the server accepts the answer; in free mode wires added
@@ -228,7 +228,9 @@ test('free mode: a capacitor charges through a resistor and discharges through t
 }) => {
   const page = await newPage(browser);
   await page.goto('/ru/labs/board');
-  await page.getByRole('button', { name: '2D', exact: true }).click();
+  const flat = page.getByRole('button', { name: '2D', exact: true });
+  await hydrated(flat);
+  await flat.click();
   await page.getByTestId('board-rc').click();
   const vm = page.locator('[data-kind="voltmeter"]');
   await expect(vm).toContainText('0 В');

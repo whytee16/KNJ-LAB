@@ -1,5 +1,6 @@
 import { expect, test, type Browser, type BrowserContext, type Page } from '@playwright/test';
 import postgres from 'postgres';
+import { checkWidths } from './page-checks';
 import { createFamily, createPublishedTopic, signIn } from './staff';
 
 // «Работа, энергия, мощность» (ADR-0017): a task about the speed of a falling stone shows the path
@@ -12,7 +13,10 @@ const DB =
   process.env.E2E_DATABASE_URL ?? 'postgresql://postgres:postgres@127.0.0.1:54322/postgres';
 const run = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 const password = 'EnergyLab2026pass';
-const topic = { slug: `energy-lab-${run}`, title: `Энергия ${run}` };
+const topic = {
+  slug: `energy-lab-${run}`,
+  title: `Механическая работа и энергия: закон сохранения энергии ${run}`,
+};
 const sssTopic = { slug: `energy-miss-${run}`, title: `Энергия 2 ${run}` };
 let family: Awaited<ReturnType<typeof createFamily>>;
 
@@ -46,6 +50,8 @@ test.beforeAll(async ({}, testInfo) => {
               on conflict (lab_id, locale) do nothing`;
     await sql`update public.labs set status = 'published', published_at = now(), is_free_demo = true
               where id = ${lab!.id}`;
+    // A long topic title: its link under the lab has to wrap on a phone.
+    await sql`insert into public.lab_topics (lab_id, topic_id) values (${lab!.id}, ${topicId})`;
     // A stone falls from 20 m: v = 20 m/s.
     await insert(
       topicId,
@@ -150,6 +156,9 @@ test('free mode: the energy bar, a slope, a pendulum, a force at an angle, braki
   const page = await newPage(browser);
   val = (id) => page.getByTestId(id).locator('div').nth(1);
   await page.goto('/ru/labs/energy');
+  await expect(page.getByTestId('kit-lab')).toBeVisible();
+  await expect(page.getByRole('link', { name: topic.title })).toBeVisible();
+  await checkWidths(page);
   await expect(page.getByTestId('energy-path')).toBeVisible();
 
   await page.getByTestId('energy-preset-fall').click();

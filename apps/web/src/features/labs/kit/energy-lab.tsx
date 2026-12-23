@@ -96,6 +96,7 @@ export default function EnergyLab(props: KitViewProps<EnergyState>) {
   const k = useTranslations('labs.kit');
   return (
     <KitFrame
+      framed={false}
       lab={energy}
       {...props}
       render={({ state, setState, solution, hidden }) => (

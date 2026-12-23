@@ -25,7 +25,6 @@ export function LabsSection() {
           <Link href="/labs" className={buttonVariants({ variant: 'primary' })}>
             {t('openCatalog')}
           </Link>
-          <p className="text-sm text-text-muted">{t('soon')}</p>
         </div>
       </Container>
     </section>

@@ -65,6 +65,7 @@ export default function CollisionsLab(props: KitViewProps<CollisionsState>) {
   const k = useTranslations('labs.kit');
   return (
     <KitFrame
+      framed={false}
       lab={collisions}
       {...props}
       render={({ state, setState, solution, hidden }) => (

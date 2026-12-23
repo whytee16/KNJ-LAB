@@ -155,7 +155,9 @@ export function AutocheckPanel({
           ) : null}
           <p className="text-xs text-text-muted">{t('approveHint')}</p>
           <FormAlert state={approveState} />
-          <SubmitButton size="sm">{t('approve', { count: pendingPublish })}</SubmitButton>
+          <SubmitButton size="sm" className="py-2 whitespace-normal">
+            {t('approve', { count: pendingPublish })}
+          </SubmitButton>
         </form>
       ) : null}
       {canApprove && latest?.is_current && latest.errors > 0 ? (

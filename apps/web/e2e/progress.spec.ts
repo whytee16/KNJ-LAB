@@ -77,6 +77,15 @@ test('a new student starts at level 1 with nothing earned', async ({ browser }) 
   );
 });
 
+test('the account page shows a student the login, not the technical address', async () => {
+  await studentPage.goto('/ru/account');
+  const main = studentPage.getByRole('main');
+  await expect(main).toContainText(family.username);
+  await expect(main).not.toContainText('@');
+  await expect(main).toContainText('Пароль меняет родитель');
+  await checkPage(studentPage);
+});
+
 test('a correct answer moves XP, the streak and the tenth-task achievement', async () => {
   await history(9, 4, 1);
   await studentPage.goto(`/ru/topics/${topic.slug}`);
@@ -128,6 +137,10 @@ test('the parent gets the 14-day report and a letter without the child’s data'
   const page = await newPage(browser);
   await signIn(page, family.parentEmail, password);
   await expect(page).toHaveURL(/\/ru\/parent$/);
+  await page.goto('/ru/account');
+  await expect(page.getByRole('main')).toContainText(family.parentEmail);
+  await expect(page.getByRole('link', { name: 'Сменить пароль' })).toBeVisible();
+  await page.goto('/ru/parent');
   await page.getByRole('link', { name: 'Успехи и отчёты' }).click();
   await expect(page.getByTestId('reports').getByRole('link')).toHaveCount(1);
   await expect(page.getByTestId('weak-topics')).toContainText(topic.title);

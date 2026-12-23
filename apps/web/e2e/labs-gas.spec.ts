@@ -1,5 +1,6 @@
 import { expect, test, type Browser, type BrowserContext, type Page } from '@playwright/test';
 import postgres from 'postgres';
+import { checkWidths } from './page-checks';
 import { createFamily, createPublishedTopic, hydrated, signIn } from './staff';
 
 // Ф-21 «Газовые законы» (ADR-0017): a task «isothermal compression → p₂» opens with the gas in
@@ -120,6 +121,8 @@ test('a task about an isotherm opens with the gas under the piston, p₂ is hidd
 test('free mode: isobar, isotherm, the stop, a burst cylinder, a mixture', async ({ browser }) => {
   const page = await newPage(browser);
   await page.goto('/ru/labs/gas-laws');
+  await expect(page.getByTestId('kit-lab')).toBeVisible();
+  await checkWidths(page);
   const scene = page.getByTestId('gas-scene');
   await expect(scene).toBeVisible();
   const setField = async (id: string, value: string) => {

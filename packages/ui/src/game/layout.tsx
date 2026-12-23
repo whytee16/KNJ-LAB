@@ -165,7 +165,10 @@ export function GameHints({ title, hints }: { title: string; hints: string[] }) 
 
 export function GameNavigation({ children }: { children: ReactNode }) {
   return (
-    <nav className="flex flex-wrap gap-3 border-t border-border pt-6" aria-label="lab">
+    <nav
+      className="flex flex-wrap gap-3 border-t border-border pt-6 [&>a]:max-w-full [&>a]:py-2 [&>a]:whitespace-normal"
+      aria-label="lab"
+    >
       {children}
     </nav>
   );

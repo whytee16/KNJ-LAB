@@ -1,5 +1,6 @@
 import { expect, test, type Browser, type BrowserContext, type Page } from '@playwright/test';
 import postgres from 'postgres';
+import { checkWidths } from './page-checks';
 import { createFamily, createPublishedTopic, signIn } from './staff';
 
 // Ф-08 «Блоки» (ADR-0017): an Atwood task opens with its masses, the acceleration stays hidden
@@ -114,6 +115,8 @@ test('an Atwood task opens with its masses, the acceleration is hidden until it 
 test('free mode: a polyspast divides the force, a weak rope breaks', async ({ browser }) => {
   const page = await newPage(browser);
   await page.goto('/ru/labs/pulleys');
+  await expect(page.getByTestId('kit-lab')).toBeVisible();
+  await checkWidths(page);
   await expect(page.getByTestId('pulley-scene')).toBeVisible();
 
   // 10 kg on 4 segments: F = 100 / 4 = 25 N; lifting 0,5 m takes 2 m of rope, A = 50 J.

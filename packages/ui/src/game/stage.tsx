@@ -67,7 +67,7 @@ export function LabStage({
         <LabStageContext.Provider value={true}>
           <div
             className={cn(
-              'grid gap-4 lg:items-start',
+              'grid grid-cols-[minmax(0,1fr)] gap-4 lg:items-start',
               panel
                 ? 'lg:grid-cols-[minmax(0,1fr)_20rem] xl:grid-cols-[17rem_minmax(0,1fr)_20rem]'
                 : 'xl:grid-cols-[17rem_minmax(0,1fr)]',
@@ -208,7 +208,7 @@ export function LabCards({ children }: { children: ReactNode }) {
   return (
     <div
       className={cn(
-        'grid gap-4 lg:items-stretch',
+        'grid grid-cols-[minmax(0,1fr)] gap-4 lg:items-stretch',
         count >= 3 && 'lg:grid-cols-[minmax(0,1fr)_minmax(0,1.45fr)_minmax(0,1fr)]',
         count === 2 && 'lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)]',
       )}

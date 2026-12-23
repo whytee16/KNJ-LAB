@@ -1,5 +1,6 @@
 import { expect, test, type Browser, type BrowserContext, type Page } from '@playwright/test';
 import postgres from 'postgres';
+import { checkWidths } from './page-checks';
 import { createFamily, createPublishedTopic, signIn } from './staff';
 
 // Ф-02 «Равноускоренное движение» (ADR-0017): a braking task opens with its car; the tape and the
@@ -111,6 +112,8 @@ test('a braking task opens with its car, the distance is hidden until it is righ
 test('free mode: the stop line, a turn back, a crash', async ({ browser }) => {
   const page = await newPage(browser);
   await page.goto('/ru/labs/accel');
+  await expect(page.getByTestId('kit-lab')).toBeVisible();
+  await checkWidths(page);
   await expect(page.getByTestId('accel-road')).toBeVisible();
   // 20 m/s braking at 4 m/s²: it stops after 5 s and 50 m, 10 m before the line at 60 m.
   await expect(page.getByTestId('readout-brakeDist')).toContainText('50');
