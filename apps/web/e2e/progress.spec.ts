@@ -1,6 +1,7 @@
 import { expect, test, type Browser, type BrowserContext, type Page } from '@playwright/test';
 import postgres from 'postgres';
 import { waitForLink } from './mailpit';
+import { checkPage } from './page-checks';
 import { createFamily, createPublishedNumberTemplate, createPublishedTopic, signIn } from './staff';
 
 // Progress: a solved task moves XP, streak and the achievement; the topic shows what mastery needs;
@@ -96,6 +97,7 @@ test('a correct answer moves XP, the streak and the tenth-task achievement', asy
     'data-earned',
     'true',
   );
+  await checkPage(studentPage);
   // 5 of 10 are wrong: the topic is offered for repetition.
   await expect(studentPage.getByTestId('weak-topics')).toContainText(topic.title);
 });
@@ -129,12 +131,15 @@ test('the parent gets the 14-day report and a letter without the child’s data'
   await page.getByRole('link', { name: 'Успехи и отчёты' }).click();
   await expect(page.getByTestId('reports').getByRole('link')).toHaveCount(1);
   await expect(page.getByTestId('weak-topics')).toContainText(topic.title);
+  await checkPage(page);
   await page.getByTestId('reports').getByRole('link').click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Отчёт за 14 дней');
   expect(new URL(link).pathname).toBe(new URL(page.url()).pathname);
   // Only the answers of the period: 8 solved 10 days ago, the newer ones belong to the next report.
   await expect(page.getByTestId('period-figures')).toContainText('8');
   await expect(page.getByTestId('period-figures')).toContainText('75%');
+
+  await checkPage(page);
 
   // Another run creates nothing new.
   await request.get('/api/cron/daily', { headers });

@@ -14,6 +14,7 @@ const ACCOUNTS = {
   student: { login: 'demo.uchenik', name: 'Тестовый ученик', grade: 9 },
   parent: { email: 'roditel@demo.local', name: 'Тестовый родитель' },
   reviewer: { email: 'metodist@demo.local', name: 'Тестовый методист' },
+  admin: { email: 'admin@demo.local', name: 'Тестовый администратор' },
 };
 
 const say = (msg) => console.log(`\n▶ ${msg}`);
@@ -78,6 +79,11 @@ writeFileSync(
     `SUPABASE_SERVICE_ROLE_KEY=${status.SERVICE_ROLE_KEY}`,
     'IP_HASH_SALT=local-demo-salt-not-a-secret',
     'REGISTRATION_ENABLED=true',
+    '# Letters go to the local mailbox: http://127.0.0.1:54324',
+    'SMTP_HOST=127.0.0.1',
+    'SMTP_PORT=54325',
+    'MAIL_FROM=KNJ LAB <noreply@demo.local>',
+    'CRON_SECRET=local-demo-cron-not-a-secret',
     '',
   ].join('\n'),
 );
@@ -122,6 +128,8 @@ if (fresh) {
     await sql`insert into public.entitlements (student_id, ends_at, reason) values (${studentId}, now() + interval '365 days', 'Демо-доступ')`;
     const reviewerId = await createUser(ACCOUNTS.reviewer.email, ACCOUNTS.reviewer.name);
     await sql`update public.profiles set role = 'reviewer' where id = ${reviewerId}`;
+    const adminId = await createUser(ACCOUNTS.admin.email, ACCOUNTS.admin.name);
+    await sql`update public.profiles set role = 'admin' where id = ${adminId}`;
   } finally {
     await sql.end();
   }
@@ -132,6 +140,7 @@ if (fresh) {
     '',
     `- Ученик (с пропуском на год): логин \`${ACCOUNTS.student.login}\`, пароль \`${PASSWORD}\``,
     `- Методист (студия): \`${ACCOUNTS.reviewer.email}\`, пароль \`${PASSWORD}\` — при первом входе подключите Google Authenticator`,
+    `- Администратор (продажи, документы): \`${ACCOUNTS.admin.email}\`, пароль \`${PASSWORD}\` — тоже с Google Authenticator`,
     `- Родитель ученика: \`${ACCOUNTS.parent.email}\`, пароль \`${PASSWORD}\``,
     '',
     'Письма (сброс пароля и т. п.) приходят в локальный почтовый ящик: http://127.0.0.1:54324',
@@ -147,6 +156,8 @@ console.log(`
 ✔ Готово. Откройте в браузере: http://localhost:3000
   Ученик:   ${ACCOUNTS.student.login} / ${PASSWORD}
   Методист: ${ACCOUNTS.reviewer.email} / ${PASSWORD}
+  Родитель: ${ACCOUNTS.parent.email} / ${PASSWORD}
+  Админ:    ${ACCOUNTS.admin.email} / ${PASSWORD}
   ${existsSync(join(root, 'DEMO-ACCOUNTS.md')) ? 'Аккаунты записаны в DEMO-ACCOUNTS.md.' : ''}
   Остановить сайт — Ctrl+C. Остановить базу — pnpm db:stop.
 `);

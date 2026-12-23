@@ -1,6 +1,7 @@
 import { expect, test, type Browser, type BrowserContext, type Page } from '@playwright/test';
 import postgres from 'postgres';
 import { waitForLink } from './mailpit';
+import { checkPage } from './page-checks';
 import { createFamily, createStaff, enrollTotp, signIn } from './staff';
 
 // Selling access without a payment provider: the admin opens the sale (price, offer, transfer
@@ -95,6 +96,7 @@ test('the admin sets a price, publishes the offer and switches transfers on', as
 
   await adminPage.goto('/ru/studio/legal');
   await expect(adminPage.getByTestId('legal-offer')).toContainText('Без оферты продажа закрыта.');
+  await checkPage(adminPage);
   await adminPage.getByLabel('Документ', { exact: true }).selectOption('offer');
   await adminPage.getByLabel('Версия').fill(`e2e-${run}`);
   await adminPage.getByLabel('Название на русском').fill('Публичная оферта (тест)');
@@ -129,6 +131,7 @@ test('the parent orders; the order itself opens nothing', async () => {
   await expect(form.getByText('Заказ оформлен.', { exact: false })).toBeVisible();
   const order = parentPage.locator('[data-testid^="order-"]').filter({ hasText: 'Ждёт оплаты' });
   await expect(order).toContainText('счёт KZ00TEST');
+  await checkPage(parentPage);
   number = (await order.getAttribute('data-testid'))!.replace('order-', '');
   await expect(parentPage.getByTestId(`access-${family.username}`)).toContainText('бесплатный');
 });
@@ -136,6 +139,7 @@ test('the parent orders; the order itself opens nothing', async () => {
 test('the admin confirms the transfer and the pass opens', async () => {
   await adminPage.goto('/ru/studio/billing');
   const order = adminPage.getByTestId(`pending-${number}`);
+  await checkPage(adminPage);
   await order.getByRole('button', { name: 'Деньги пришли, открыть доступ' }).click();
   await expect(order.getByText('Укажите номер или дату перевода.')).toBeVisible();
   await order.getByLabel('Номер или дата перевода').fill('выписка 15');
