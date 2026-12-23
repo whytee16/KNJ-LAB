@@ -12,7 +12,7 @@
 [Облако в РК · Docker Compose (MVP) → Kubernetes (рост)]
   ├─ web: Next.js (App Router, RSC, Server Actions, Route Handlers)  ← бизнес-логика
   ├─ supabase: Postgres 17 + RLS · GoTrue (Auth) · PostgREST · Storage (S3) · Kong
-  ├─ worker: pg-boss (очереди и cron на Postgres)
+  ├─ cron: раз в час GET /api/cron/daily (ADR-0020)
   ├─ (redis — при росте: кэш каталога; rate limiting на MVP в Postgres, ADR-0005)
   ├─ observability: GlitchTip/Sentry self-hosted, Uptime Kuma, логи без ПДн
   └─ backups: WAL-G → S3-совместимое хранилище в РК (+ ежедневный restore-тест)
@@ -45,7 +45,7 @@
 | 2D геометрия   | собственный SVG-движок + JSXGraph                                            | GeoGebra — только с лицензией ([ADR-0003](docs/adr/0003-geometry-libs-licensing.md))         |
 | 3D             | three + @react-three/fiber + @react-three/drei                               | MIT                                                                                          |
 | Физика         | собственные модели в `packages/physics` (аналитика + фиксированный шаг)      | контролируемая корректность                                                                  |
-| Фоновые задачи | pg-boss                                                                      | без отдельного брокера                                                                       |
+| Фоновые задачи | один идемпотентный адрес `/api/cron/daily` + планировщик                     | без брокера и отдельного процесса (ADR-0020)                                                 |
 | Rate limiting  | Postgres-функция `rate_limit_hit`                                            | без отдельной инфраструктуры на MVP ([ADR-0005](docs/adr/0005-rate-limiting-in-postgres.md)) |
 | Тесты          | Vitest, Playwright, pgTAP, @axe-core/playwright, k6                          |                                                                                              |
 | Монорепо       | pnpm workspaces + Turborepo                                                  | кэш сборок, изоляция пакетов                                                                 |
@@ -85,7 +85,7 @@ supabase/
   migrations/             только через миграции
   tests/                  pgTAP (RLS)
   seed/                   dev-данные (не попадают в production)
-workers/                  pg-boss: reports, subscription-expiry, emails, tts
+infra/                    Dockerfile, docker-compose, Caddy, backup.sh, restore.sh
 infra/                    docker-compose, конфиги, скрипты бэкапа (без секретов)
 docs/adr/
 ```
@@ -101,15 +101,17 @@ docs/adr/
 
 ### 4.2 Оплата
 
-1. Родитель выбирает план → `createOrder(planId, studentId)` (цена берётся из БД, не из клиента).
-2. Адаптер провайдера создаёт платёж → redirect на страницу провайдера.
-3. Возврат пользователя на `/parent/billing/return` **ничего не активирует** — только показывает статус.
-4. Webhook `POST /api/webhooks/payments/{provider}` → проверка подписи → запись в `payment_events` (UNIQUE `provider, event_id`) → транзакция: `payments.status`, создание/продление `entitlements` → чек через кассу (очередь) → `audit_logs`.
-5. Если webhook не пришёл — worker опрашивает статус платежа у провайдера (reconciliation) каждые 5 минут в течение 24 ч.
+1. Родитель выбирает тариф и принимает оферту → `createOrder` (цена из БД).
+2. Перевод: заказ ждёт, администратор сверяет поступление и подтверждает. Провайдер: адаптер создаёт платёж и отдаёт адрес страницы оплаты.
+3. Возврат пользователя с оплаты ничего не активирует.
+4. Webhook `POST /api/webhooks/payments/{provider}` → подпись → `apply_payment_event` в одной транзакции: событие (UNIQUE), сверка суммы, статус заказа, пропуск, аудит.
+5. Пропущенные уведомления добирает сверка в `/api/cron/daily`.
+
+Подключение провайдера — [docs/payments.md](docs/payments.md).
 
 ### 4.3 Отчёт родителю
 
-pg-boss cron (ежедневно 03:00 Asia/Almaty) выбирает детей, у которых прошло ≥ 14 дней с последнего отчёта → `packages/reports` агрегирует → `parent_reports` → e-mail на языке родителя.
+`/api/cron/daily` → `generate_parent_reports()` создаёт отчёт за последние полные 14 дней со дня привязки ребёнка → письмо со ссылкой, без данных ребёнка. Письмо помечается отправленным только после успеха.
 
 ### 4.4 Истечение доступа
 
@@ -126,7 +128,7 @@ pg-boss cron (ежедневно 03:00 Asia/Almaty) выбирает детей,
 
 ## 6. Масштабирование
 
-- MVP: 1 VM (8 vCPU/16 GB) для web+worker, отдельная VM/managed Postgres; ~5 000 одновременных при кэше каталога.
+- MVP: 1 VM (8 vCPU/16 GB) для web, отдельная VM/managed Postgres; ~5 000 одновременных при кэше каталога.
 - Рост: горизонтально web (stateless), read-replica Postgres для аналитики, партиционирование `attempt_answers`/`audit_logs` по месяцам, материализованные агрегаты прогресса.
 - Статика и бандлы лабораторий — CDN (без ПДн).
 

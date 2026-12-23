@@ -62,10 +62,12 @@ export async function createOrder(_prev: FormState, form: FormData): Promise<For
         webhookUrl: `${env().APP_URL}/api/webhooks/payments/${provider.code}`,
         locale,
       });
-      await admin.rpc('attach_provider_payment', {
+      const { error: attachError } = await admin.rpc('attach_provider_payment', {
         p_order: order.id,
         p_payment: payment.providerPaymentId,
       });
+      // Without the number the payment could not be reconciled: do not send the parent to pay.
+      if (attachError) throw new Error('attach failed');
       redirectUrl = payment.redirectUrl;
     } catch (e) {
       console.error(`payment create failed: ${e instanceof Error ? e.name : 'unknown error'}`);

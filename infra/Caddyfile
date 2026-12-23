@@ -1,0 +1,18 @@
+{$SITE_DOMAIN} {
+	encode zstd gzip
+	reverse_proxy web:3000 {
+		# The client address is taken from the connection, never from the visitor's own header.
+		header_up X-Forwarded-For {remote_host}
+	}
+}
+
+# The site itself and the links in e-mails use these two services. The admin UI and the rest stay closed.
+{$API_DOMAIN} {
+	@public path /auth/v1/* /rest/v1/*
+	handle @public {
+		reverse_proxy {$SUPABASE_UPSTREAM}
+	}
+	handle {
+		respond 404
+	}
+}

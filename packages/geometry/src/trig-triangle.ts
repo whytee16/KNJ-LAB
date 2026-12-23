@@ -116,9 +116,7 @@ function steps(t: Tri, right: boolean, used: TriKey[], two: boolean): string[] {
         `\\sin ${Ot} = \\dfrac{${other} \\sin ${O}}{${opp}} = \\dfrac{${f(t[other])} \\cdot \\sin ${f(t[O])}^\\circ}{${f(t[opp])}} = ${f(Math.sin(rad(t[Ot])))}`,
       );
       if (two)
-        ex.push(
-          `\\angle ${Ot} = ${f(t[Ot])}^\\circ \\text{ или } 180^\\circ - ${f(t[Ot])}^\\circ`,
-        );
+        ex.push(`\\angle ${Ot} = ${f(t[Ot])}^\\circ \\text{ или } 180^\\circ - ${f(t[Ot])}^\\circ`);
     }
   } else if (angles.length >= 2 || sides.length === 1) {
     ex.push(`\\angle A + \\angle B + \\angle C = 180^\\circ`);
@@ -173,7 +171,9 @@ export function solveTri(state: TriState): TriSolved {
 }
 
 const near = (answer: number, x: number | undefined) =>
-  x !== undefined && Number.isFinite(x) && Math.abs(answer - x) <= 0.005 * Math.max(Math.abs(x), 1e-9);
+  x !== undefined &&
+  Number.isFinite(x) &&
+  Math.abs(answer - x) <= 0.005 * Math.max(Math.abs(x), 1e-9);
 
 export const triangleLab: KitLab<TriState> = {
   code: 'triangle',

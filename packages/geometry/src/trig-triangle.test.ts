@@ -53,10 +53,7 @@ describe('М-09 triangle and trigonometry', () => {
     expect(s0.variants).toHaveLength(2);
     expect(s0.values.B).toBeCloseTo(45, 9);
     expect(keys(st({ a: 2, A: 30, b: 2 * Math.SQRT2 }))).toContain('geo.twoTriangles');
-    expect(solveTri(st({ a: 2, A: 30, b: 2 * Math.SQRT2 }, false, 1)).values.B).toBeCloseTo(
-      135,
-      9,
-    );
+    expect(solveTri(st({ a: 2, A: 30, b: 2 * Math.SQRT2 }, false, 1)).values.B).toBeCloseTo(135, 9);
   });
 
   it('what cannot be: inequality, angle sum, sin > 1, hypotenuse, conflict', () => {
@@ -70,7 +67,10 @@ describe('М-09 triangle and trigonometry', () => {
     for (const [s, k] of cases) {
       const sol = solveTri(s);
       expect(isBlocked(sol.issues), k).toBe(true);
-      expect(sol.issues.map((i) => i.key), k).toContain(k);
+      expect(
+        sol.issues.map((i) => i.key),
+        k,
+      ).toContain(k);
       expect(sol.values.a ?? sol.values.c, k).toBeUndefined();
     }
   });

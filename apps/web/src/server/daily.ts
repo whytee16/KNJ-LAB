@@ -53,6 +53,8 @@ export async function runDaily(): Promise<DailyResult> {
 
   const { data: created, error } = await admin.rpc('generate_parent_reports');
   if (error) throw new Error(`report generation failed: ${error.message}`);
+  const { error: purgeError } = await admin.rpc('purge_rate_limits');
+  if (purgeError) console.error(`rate limit cleanup failed: ${purgeError.message}`);
   result.reports = created ?? 0;
 
   if (mailConfigured()) {

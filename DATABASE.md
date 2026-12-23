@@ -100,9 +100,13 @@ link_status:     pending | active | revoked
 - `record_trainer_answer(run, correct)` — атомарное обновление счётчиков серии (только service role).
 - Любое изменение шаблона или его текстов увеличивает `version`; выданные задачи хранят свою версию.
 
-## 6. Прогресс и геймификация
+## 6. Прогресс и геймификация (реализовано, этап 6)
 
-`topic_mastery` (`student_id`, `topic_id`, `accuracy_by_level jsonb`, `test_best`, `mastered_at`, PK(student_id, topic_id)), `activity_days` (`student_id`, `day date`, `seconds`, `tasks`), `xp_events` (`student_id`, `source`, `amount`, `ref`), `user_levels` (`student_id`, `xp`, `level`), `streaks` (`student_id`, `current`, `best`, `last_day`), `achievements` (`code`, `rule jsonb`, `xp`, `icon`), `achievement_translations`, `user_achievements` (`student_id`, `achievement_id`, `earned_at`, UNIQUE).
+Миграция `20270113090000_progress.sql`, тесты `10_progress.test.sql`, решения — [ADR-0020](docs/adr/0020-progress-from-answers.md).
+
+- `progress_settings` — одна строка порогов освоения. `topic_mastery`, `user_achievements` — подтверждённые факты, пишутся только `refresh_progress(student, …)` (service role). `achievements` + переводы — справочник из 10 наград.
+- `student_progress(student)`, `topic_progress(topic, student)` — чтение для самого ученика и его родителя; чужой получает отказ. XP, уровень, серия и время нигде не хранятся.
+- `parent_reports` (`student_id`, `period_start`, `period_end`, `data`, `notified_at`) — UNIQUE по ученику и периоду; создаёт `generate_parent_reports()`.
 
 ## 7. Лаборатории
 
@@ -147,24 +151,25 @@ link_status:     pending | active | revoked
 - `topic_contents.checked_method` (`manual` / `bundle`) заполняется при публикации; на сайте «автопроверка и методист, <дата>».
 - Жалоба ученика (`content_reports`) на опубликованный шаблон переводит его в `in_review` (`task_templates.suspended_report_id`, `content_reports.suspended_version`), задача перестаёт выдаваться. `reject_content_report(report)` (reviewer/admin с aal2) возвращает шаблон в показ, если его версия не менялась.
 
-## 8. Монетизация
+## 8. Монетизация (реализовано, этап 7)
 
-| Таблица             | Ключевые поля                                                                                                                                             |
-| ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `plans`             | `code` (pass_15d, pass_1m, pass_1y), `duration_days`, `amount_kzt`, `is_active`, `features jsonb`                                                         |
-| `plan_translations` | `plan_id`, `locale`, `name`, `description`                                                                                                                |
-| `orders`            | `parent_id`, `student_id`, `plan_id`, `amount_kzt` (снимок цены), `status`, `offer_consent_id`                                                            |
-| `payments`          | `order_id`, `provider`, `provider_payment_id`, `status payment_status`, `amount_kzt`, `raw_last jsonb` — UNIQUE(provider, provider_payment_id)            |
-| `payment_events`    | `provider`, `event_id`, `payload jsonb`, `signature_valid`, `processed_at`, `error` — UNIQUE(provider, event_id)                                          |
-| `entitlements`      | `student_id`, `starts_at`, `ends_at`, `source_order_id`, `revoked_at` — EXCLUDE пересечения не нужен: новый пропуск начинается с `max(now, last ends_at)` |
-| `refunds`           | `payment_id`, `amount_kzt`, `reason`, `requested_by`, `approved_by`, `status`                                                                             |
-| `receipts`          | `payment_id`, `provider`, `fiscal_id`, `url`, `status`                                                                                                    |
+Миграция `20270114090000_billing.sql`, тесты `11_billing.test.sql`, решения — [ADR-0021](docs/adr/0021-orders-and-transfers.md).
 
-Карточные данные **не хранятся**.
+| Таблица                 | Назначение                                                                                                      |
+| ----------------------- | --------------------------------------------------------------------------------------------------------------- |
+| `plans`, переводы       | срок и цена; без цены включить нельзя; по умолчанию всё выключено                                               |
+| `billing_settings`      | приём переводов, реквизиты, число бесплатных тестов в день                                                      |
+| `orders`                | номер, плательщик, ученик, снимок цены и срока, версия оферты, способ, статус; UNIQUE(провайдер, номер платежа) |
+| `payment_events`        | проверенные события провайдера; UNIQUE(`provider`, `event_id`); `error` при расхождении                         |
+| `entitlements.order_id` | пропуск по заказу; новый начинается после действующего                                                          |
+| `refunds`               | заявка, сумма, решение администратора                                                                           |
+| `entitlement_reminders` | какие напоминания уже отправлены                                                                                |
+
+Запись — только функциями: `create_order`, `cancel_order`, `request_refund`, `attach_provider_payment`, `apply_payment_event`, `due_pass_reminders` (service role после проверки прав), `confirm_manual_order`, `resolve_refund`, `save_plan`, `save_billing_settings`, `publish_legal_document` (администратор со вторым фактором; пишут `audit_logs`). Карточные данные **не хранятся**. Таблицы чеков нет: касса не выбрана.
 
 ## 9. Отчёты, уведомления, аудит
 
-`parent_reports` (`parent_id`, `student_id`, `period_start`, `period_end`, `locale`, `data jsonb`, `sent_at`), `notifications` (`profile_id`, `type`, `payload`, `read_at`), `audit_logs` (`actor_id`, `action`, `entity`, `entity_id`, `diff jsonb`, `ip_hash`, `at`) — append-only (REVOKE UPDATE/DELETE), `tts_assets` (`entity`, `entity_id`, `locale`, `voice`, `provider`, `storage_path`, `text_hash`), `feature_flags`.
+`parent_reports` — см. §6. Не реализованы: `notifications` (`profile_id`, `type`, `payload`, `read_at`), реализовано: `audit_logs` (`actor_id`, `action`, `entity`, `entity_id`, `diff jsonb`, `ip_hash`, `at`) — append-only (REVOKE UPDATE/DELETE), `tts_assets` (`entity`, `entity_id`, `locale`, `voice`, `provider`, `storage_path`, `text_hash`), `feature_flags`.
 
 ## 10. ЕНТ (этап 9, отдельно)
 

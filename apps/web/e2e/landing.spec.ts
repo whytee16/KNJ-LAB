@@ -99,3 +99,9 @@ test('security headers are set', async ({ request }) => {
   expect(h['x-frame-options']).toBe('DENY');
   expect(h['x-powered-by']).toBeUndefined();
 });
+
+test('readiness checks the database', async ({ request }) => {
+  const res = await request.get('/api/health?ready');
+  expect(res.status()).toBe(200);
+  expect(await res.json()).toEqual({ status: 'ok' });
+});

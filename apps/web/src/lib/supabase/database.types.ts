@@ -2390,6 +2390,7 @@ export type Database = {
         Args: { p_locale: Database['public']['Enums']['app_locale']; p_topic: string };
         Returns: number;
       };
+      purge_rate_limits: { Args: Record<PropertyKey, never>; Returns: number };
       rate_limit_hit: {
         Args: { p_key: string; p_max: number; p_window_seconds: number };
         Returns: boolean;

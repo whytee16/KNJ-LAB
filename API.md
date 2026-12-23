@@ -52,16 +52,15 @@
 
 ### parent
 
-`listChildren()`, `getChildOverview({studentId, period})`, `listReports({studentId})`, `getReport({reportId})`.
+Чтение — серверные компоненты через `features/progress/queries.ts`: `studentProgress`, `studentReports`, `reportById` (RLS: только свой ребёнок).
 
-### billing
+### billing (реализовано, этап 7)
 
-| Действие                                               | Роль   | Описание                                        |
-| ------------------------------------------------------ | ------ | ----------------------------------------------- |
-| `listPlans({locale})`                                  | все    | только `is_active`                              |
-| `createOrder({planId, studentId, offerConsent: true})` | parent | цена из БД; возвращает `redirectUrl` провайдера |
-| `getOrderStatus({orderId})`                            | parent | для страницы возврата (ничего не активирует)    |
-| `requestRefund({paymentId, reason})`                   | parent | создаёт заявку                                  |
+| Действие                                          | Роль        | Описание                                                     |
+| ------------------------------------------------- | ----------- | ------------------------------------------------------------ |
+| `createOrder`, `cancelOrder`, `requestRefund`     | parent      | цена и срок из БД; без согласия с офертой заказа нет         |
+| `confirmOrder`, `resolveRefund`                   | admin, aal2 | номер перевода обязателен; возврат закрывает доступ          |
+| `savePlan`, `saveBillingSettings`, `publishLegal` | admin, aal2 | цены, реквизиты, тексты юриста; опубликованная версия вечная |
 
 ### studio (реализовано, этап 3)
 
@@ -100,52 +99,20 @@ Server Actions в `apps/web/src/features/studio/*`. Каждое действи�
 
 Студия: `saveTaskTemplate` (сохранение + прогон 50 вариантов), `setTaskTemplateStatus` (отправка и публикация только при успешном прогоне), `deleteTaskTemplate`, `saveTest`, `setTestStatus` (нужны опубликованные шаблоны для каждого уровня области), `setReportStatus`; admin: `grantPass`, `revokePass`.
 
-### admin (позже)
-
-Платежи, тарифы, аналитика — этапы 6–7.
-
 ## 3. Route Handlers
 
-| Метод и путь                                   | Назначение                              |
-| ---------------------------------------------- | --------------------------------------- |
-| `POST /api/webhooks/payments/[provider]`       | приём уведомлений провайдера            |
-| `GET /api/health`                              | liveness/readiness (без деталей наружу) |
-| `GET /api/reference/search?q=&subject=&grade=` | поиск по справочнику (кэшируемый)       |
+| Метод и путь                                   | Назначение                        |
+| ---------------------------------------------- | --------------------------------- |
+| `POST /api/webhooks/payments/[provider]`       | приём уведомлений провайдера      |
+| `GET /api/health`, `GET /api/health?ready`     | процесс жив; доступна ли база     |
+| `GET /api/cron/daily`                          | Bearer `CRON_SECRET`, иначе 404   |
+| `GET /api/reference/search?q=&subject=&grade=` | поиск по справочнику (кэшируемый) |
 
 ## 4. Контракт платёжного провайдера
 
-```ts
-interface PaymentProvider {
-  code: string; // 'freedompay' | 'cloudpayments' | ...
-  createPayment(o: {
-    orderId: string;
-    amountKzt: number;
-    description: string;
-    returnUrl: string;
-    locale: 'ru' | 'kk';
-  }): Promise<{ providerPaymentId: string; redirectUrl: string }>;
-  verifyWebhook(req: { headers: Headers; rawBody: string }): Promise<VerifiedEvent | null>; // null → 401
-  fetchStatus(providerPaymentId: string): Promise<PaymentStatus>; // reconciliation
-  refund(providerPaymentId: string, amountKzt: number): Promise<{ status: PaymentStatus }>;
-}
-type VerifiedEvent = {
-  eventId: string;
-  providerPaymentId: string;
-  status: PaymentStatus;
-  amountKzt: number;
-  raw: unknown;
-};
-```
+Интерфейс — `apps/web/src/server/payments/provider.ts` (`createPayment`, `verifyWebhook`, `fetchStatus`), порядок подключения — [docs/payments.md](docs/payments.md).
 
-Обработка webhook:
-
-1. Сырой body → `verifyWebhook`; неверная подпись → 401 + лог (без payload ПДн).
-2. `INSERT payment_events … ON CONFLICT DO NOTHING`; если дубликат → 200.
-3. Сверка суммы и заказа; расхождение → статус `failed` + алерт.
-4. Транзакция: обновить `payments`, при `succeeded` — создать `entitlements` (`starts_at = greatest(now(), max(ends_at))`), записать `audit_logs`.
-5. Поставить задачу «выпустить чек» в очередь. Ответ 200.
-
-Тестовая среда: адаптер `sandbox` провайдера (реальный sandbox, не имитация в коде) + локальный `fake` адаптер **только** для unit/e2e, недоступный в production (проверка `NODE_ENV` и feature flag при старте).
+Webhook: сырое тело (до 64 КБ) → проверка подписи, иначе 401 → `apply_payment_event`. Повтор → 200 без действий; неверная сумма → доступ не открыт, ошибка видна администратору; ошибка БД → 500, провайдер повторит. Незнакомый провайдер → 404. Поддельного адаптера в коде нет: события в тестах подаются напрямую.
 
 ## 5. Интерфейсы прочих провайдеров
 

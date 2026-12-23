@@ -1,0 +1,63 @@
+# The site, HTTPS, the hourly job and backups on one server. Supabase is installed separately
+# from its official docker bundle (docs/deploy.md). Values come from infra/.env (not in Git).
+services:
+  web:
+    build:
+      context: ..
+      dockerfile: infra/Dockerfile
+      args:
+        APP_URL: ${APP_URL}
+        NEXT_PUBLIC_SUPABASE_URL: ${NEXT_PUBLIC_SUPABASE_URL}
+        NEXT_PUBLIC_SUPABASE_ANON_KEY: ${NEXT_PUBLIC_SUPABASE_ANON_KEY}
+        NEXT_PUBLIC_CONTACT_EMAIL: ${NEXT_PUBLIC_CONTACT_EMAIL:-}
+    env_file: .env
+    restart: unless-stopped
+
+  caddy:
+    image: caddy:2-alpine
+    environment:
+      SITE_DOMAIN: ${SITE_DOMAIN}
+      API_DOMAIN: ${API_DOMAIN}
+      SUPABASE_UPSTREAM: ${SUPABASE_UPSTREAM:-host.docker.internal:8000}
+    extra_hosts: ['host.docker.internal:host-gateway']
+    ports: ['80:80', '443:443']
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+    depends_on: [web]
+    restart: unless-stopped
+
+  # Reports, letters, reminders, payment reconciliation. Safe to run at any time.
+  cron:
+    image: node:22-bookworm-slim
+    environment:
+      CRON_SECRET: ${CRON_SECRET}
+    command:
+      - node
+      - -e
+      - |
+        const run = () => fetch('http://web:3000/api/cron/daily', {
+          headers: { Authorization: 'Bearer ' + process.env.CRON_SECRET },
+        }).then(async (r) => console.log(new Date().toISOString(), r.status, await r.text()))
+          .catch((e) => console.error(new Date().toISOString(), 'cron failed', e.message));
+        setTimeout(run, 60_000);
+        setInterval(run, 3_600_000);
+    depends_on: [web]
+    restart: unless-stopped
+
+  # Daily dump, restored into a scratch database to prove that it works.
+  backup:
+    image: postgres:17-alpine
+    environment:
+      DATABASE_URL: ${DATABASE_URL}
+      BACKUP_KEEP_DAYS: ${BACKUP_KEEP_DAYS:-30}
+    extra_hosts: ['host.docker.internal:host-gateway']
+    volumes:
+      - ./backup.sh:/backup.sh:ro
+      - ${BACKUP_DIR:-./backups}:/backups
+    entrypoint:
+      ['/bin/sh', '-c', 'while true; do sh /backup.sh || echo "BACKUP FAILED"; sleep 86400; done']
+    restart: unless-stopped
+
+volumes:
+  caddy_data:
