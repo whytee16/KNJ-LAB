@@ -18,6 +18,7 @@ const VIEWS: Record<string, ComponentType<KitViewProps<any>>> = {
   'spring-oscillator': dynamic(() => import('./oscillator-lab')),
   'gas-laws': dynamic(() => import('./gas-lab')),
   thermo: dynamic(() => import('./thermo-lab')),
+  collisions: dynamic(() => import('./collisions-lab')),
   lenses: dynamic(() => import('./lenses-lab')),
   pendulum: dynamic(() => import('./pendulum-lab')),
   calorimeter: dynamic(() => import('./calorimeter-lab')),

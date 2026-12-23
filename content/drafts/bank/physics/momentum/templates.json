@@ -19,7 +19,25 @@
       "constraints": [],
       "answer": "m * v",
       "tolerance": {},
-      "unit": "кг·м/с"
+      "unit": "кг·м/с",
+      "lab": {
+        "code": "collisions",
+        "values": {
+          "m1": "m",
+          "v1": "v",
+          "m2": "1",
+          "v2": "0"
+        },
+        "ask": "p1",
+        "options": {
+          "scene": "collide",
+          "kind": "inelastic",
+          "wall": false
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -283,7 +301,24 @@
       "constraints": [],
       "answer": "m * (v2 - v1)",
       "tolerance": {},
-      "unit": "кг·м/с"
+      "unit": "кг·м/с",
+      "lab": {
+        "code": "collisions",
+        "values": {
+          "m": "m",
+          "v0": "v1",
+          "v": "v2",
+          "t": "1"
+        },
+        "ask": "dp",
+        "options": {
+          "scene": "push",
+          "ramp": false
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -455,6 +490,22 @@
             "row": 1
           }
         ]
+      },
+      "lab": {
+        "code": "collisions",
+        "values": {
+          "m1": "m / 1000",
+          "m2": "qm",
+          "v": "0",
+          "u1": "v"
+        },
+        "ask": "speed2",
+        "options": {
+          "scene": "split"
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
       }
     },
     "texts": {
@@ -515,6 +566,24 @@
             "row": 0
           }
         ]
+      },
+      "lab": {
+        "code": "collisions",
+        "values": {
+          "m1": "m1",
+          "v1": "v",
+          "m2": "m2",
+          "v2": "0"
+        },
+        "ask": "u",
+        "options": {
+          "scene": "collide",
+          "kind": "inelastic",
+          "wall": false
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
       }
     },
     "texts": {
@@ -581,6 +650,22 @@
             "row": 1
           }
         ]
+      },
+      "lab": {
+        "code": "collisions",
+        "values": {
+          "m1": "m",
+          "m2": "qm",
+          "v": "0",
+          "u1": "v"
+        },
+        "ask": "speed2",
+        "options": {
+          "scene": "split"
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
       }
     },
     "texts": {
@@ -612,7 +697,23 @@
       "answer": "2 * m / 1000 * v",
       "tolerance": {},
       "decimals": 1,
-      "unit": "кг·м/с"
+      "unit": "кг·м/с",
+      "lab": {
+        "code": "collisions",
+        "values": {
+          "m1": "m / 1000",
+          "v1": "v"
+        },
+        "ask": "dp1Abs",
+        "options": {
+          "scene": "collide",
+          "kind": "elastic",
+          "wall": true
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -661,7 +762,24 @@
       "answer": "f * t",
       "tolerance": {},
       "decimals": 1,
-      "unit": "кг·м/с"
+      "unit": "кг·м/с",
+      "lab": {
+        "code": "collisions",
+        "values": {
+          "m": "1",
+          "v0": "0",
+          "F": "f",
+          "t": "t"
+        },
+        "ask": "dp",
+        "options": {
+          "scene": "push",
+          "ramp": false
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -756,6 +874,24 @@
             "row": 1
           }
         ]
+      },
+      "lab": {
+        "code": "collisions",
+        "values": {
+          "m1": "m1",
+          "v1": "v1",
+          "m2": "m2",
+          "v2": "-v2"
+        },
+        "ask": "speedU",
+        "options": {
+          "scene": "collide",
+          "kind": "inelastic",
+          "wall": false
+        },
+        "tolerance": {
+          "abs": 0.005
+        }
       }
     },
     "texts": {
@@ -867,7 +1003,24 @@
       "answer": "m / 1000 * v / t",
       "tolerance": {},
       "decimals": 0,
-      "unit": "Н"
+      "unit": "Н",
+      "lab": {
+        "code": "collisions",
+        "values": {
+          "m": "m / 1000",
+          "v0": "v",
+          "v": "0",
+          "t": "t"
+        },
+        "ask": "FAbs",
+        "options": {
+          "scene": "push",
+          "ramp": false
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -945,7 +1098,23 @@
       "constraints": [],
       "answer": "2 * v - v1",
       "tolerance": {},
-      "unit": "м/с"
+      "unit": "м/с",
+      "lab": {
+        "code": "collisions",
+        "values": {
+          "m1": "m / 2",
+          "m2": "m / 2",
+          "v": "v",
+          "u1": "v1"
+        },
+        "ask": "u2",
+        "options": {
+          "scene": "split"
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -1005,6 +1174,24 @@
             "row": 0
           }
         ]
+      },
+      "lab": {
+        "code": "collisions",
+        "values": {
+          "m1": "m",
+          "v1": "v",
+          "m2": "qm",
+          "v2": "0"
+        },
+        "ask": "u",
+        "options": {
+          "scene": "collide",
+          "kind": "inelastic",
+          "wall": false
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
       }
     },
     "texts": {
@@ -1065,6 +1252,24 @@
             "row": 0
           }
         ]
+      },
+      "lab": {
+        "code": "collisions",
+        "values": {
+          "m1": "m / 1000",
+          "v1": "v",
+          "m2": "qm",
+          "v2": "0"
+        },
+        "ask": "u",
+        "options": {
+          "scene": "collide",
+          "kind": "inelastic",
+          "wall": false
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
       }
     },
     "texts": {
@@ -1124,7 +1329,23 @@
       "answer": "m * u / (qm - m)",
       "tolerance": {},
       "decimals": 1,
-      "unit": "м/с"
+      "unit": "м/с",
+      "lab": {
+        "code": "collisions",
+        "values": {
+          "m1": "m",
+          "m2": "qm - m",
+          "v": "0",
+          "u1": "-u"
+        },
+        "ask": "speed2",
+        "options": {
+          "scene": "split"
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -1179,7 +1400,23 @@
       "answer": "2 * m / 1000 * sqrt(20 * h)",
       "tolerance": {},
       "decimals": 2,
-      "unit": "кг·м/с"
+      "unit": "кг·м/с",
+      "lab": {
+        "code": "collisions",
+        "values": {
+          "m1": "m / 1000",
+          "v1": "sqrt(20 * h)"
+        },
+        "ask": "dp1Abs",
+        "options": {
+          "scene": "collide",
+          "kind": "elastic",
+          "wall": true
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -1282,7 +1519,24 @@
       "answer": "v0 - f * t / m",
       "tolerance": {},
       "decimals": 1,
-      "unit": "м/с"
+      "unit": "м/с",
+      "lab": {
+        "code": "collisions",
+        "values": {
+          "m": "m",
+          "v0": "v0",
+          "F": "-f",
+          "t": "t"
+        },
+        "ask": "v",
+        "options": {
+          "scene": "push",
+          "ramp": false
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -1475,6 +1729,24 @@
             "row": 0
           }
         ]
+      },
+      "lab": {
+        "code": "collisions",
+        "values": {
+          "m1": "m1",
+          "v1": "v",
+          "m2": "m2",
+          "v2": "0"
+        },
+        "ask": "u2",
+        "options": {
+          "scene": "collide",
+          "kind": "elastic",
+          "wall": false
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
       }
     },
     "texts": {
@@ -1535,6 +1807,24 @@
             "row": 0
           }
         ]
+      },
+      "lab": {
+        "code": "collisions",
+        "values": {
+          "m1": "m1",
+          "v1": "v",
+          "m2": "m2",
+          "v2": "0"
+        },
+        "ask": "u1",
+        "options": {
+          "scene": "collide",
+          "kind": "elastic",
+          "wall": false
+        },
+        "tolerance": {
+          "abs": 0.005
+        }
       }
     },
     "texts": {
@@ -1648,7 +1938,23 @@
       "constraints": [],
       "answer": "2 * v",
       "tolerance": {},
-      "unit": "м/с"
+      "unit": "м/с",
+      "lab": {
+        "code": "collisions",
+        "values": {
+          "m1": "m / 2",
+          "m2": "m / 2",
+          "v": "v",
+          "u1": "0"
+        },
+        "ask": "u2",
+        "options": {
+          "scene": "split"
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -1736,7 +2042,25 @@
       "answer": "m2 / (m1 + m2) * 100",
       "tolerance": {},
       "decimals": 0,
-      "unit": "%"
+      "unit": "%",
+      "lab": {
+        "code": "collisions",
+        "values": {
+          "m1": "m1",
+          "v1": "1",
+          "m2": "m2",
+          "v2": "0"
+        },
+        "ask": "lossShare",
+        "options": {
+          "scene": "collide",
+          "kind": "inelastic",
+          "wall": false
+        },
+        "tolerance": {
+          "abs": 0.5
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -1800,7 +2124,23 @@
       "answer": "((qm + m) * v + m * u) / qm",
       "tolerance": {},
       "decimals": 2,
-      "unit": "м/с"
+      "unit": "м/с",
+      "lab": {
+        "code": "collisions",
+        "values": {
+          "m1": "m",
+          "m2": "qm",
+          "v": "v",
+          "u1": "-u"
+        },
+        "ask": "u2",
+        "options": {
+          "scene": "split"
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
+      }
     },
     "texts": {
       "ru": {

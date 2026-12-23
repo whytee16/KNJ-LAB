@@ -94,4 +94,31 @@ topic = {"slug": "momentum", "subject": "physics", "locale": "ru",
  "objectives": ["вычислять импульс и изменение импульса", "применять закон сохранения импульса к ударам и выстрелам", "объяснять реактивное движение"],
  "theory": "## Импульс\n\n$$\n\\vec{p} = m\\vec{v}\\ (\\text{кг·м/с}).\n$$\n\nИмпульс силы равен изменению импульса тела: $\\vec{F}t = \\Delta\\vec{p}$.\n\n## Закон сохранения импульса\n\nВ замкнутой системе геометрическая сумма импульсов тел постоянна:\n\n$$\nm_1\\vec{v}_1 + m_2\\vec{v}_2 = m_1\\vec{u}_1 + m_2\\vec{u}_2.\n$$\n\n## Удары\n\n- **Неупругий:** тела движутся вместе, $m_1v_1 + m_2v_2 = (m_1 + m_2)u$; часть энергии переходит во внутреннюю.\n- **Упругий:** сохраняются импульс и кинетическая энергия.\n\n## Реактивное движение\n\nТело движется за счёт выброса части своей массы (ракета, кальмар). Многоступенчатые ракеты — идея К. Э. Циолковского.",
  "mistakes": ["забывают, что импульс — вектор, и складывают модули встречных импульсов", "применяют закон сохранения к незамкнутым системам", "считают, что при неупругом ударе сохраняется кинетическая энергия"]}
+# «Импульс и столкновения»: collisions, splits and the impulse of a force in the lab.
+CO = lambda kind='inelastic', wall=False: {'scene': 'collide', 'kind': kind, 'wall': wall}
+SP = {'scene': 'split'}
+PU = lambda ramp=False: {'scene': 'push', 'ramp': ramp}
+labs(T, {
+    0: lab('collisions', 'p1', tol=GTOL, options=CO(), m1='m', v1='v', m2='1', v2='0'),
+    11: lab('collisions', 'dp', tol=GTOL, options=PU(), m='m', v0='v1', v='v2', t='1'),
+    15: lab('collisions', 'speed2', tol=GTOL, options=SP, m1='m / 1000', m2='qm', v='0', u1='v'),
+    16: lab('collisions', 'u', tol=GTOL, options=CO(), m1='m1', v1='v', m2='m2', v2='0'),
+    17: lab('collisions', 'speed2', tol=GTOL, options=SP, m1='m', m2='qm', v='0', u1='v'),
+    18: lab('collisions', 'dp1Abs', tol=GTOL, options=CO('elastic', True), m1='m / 1000', v1='v'),
+    20: lab('collisions', 'dp', tol=GTOL, options=PU(), m='1', v0='0', F='f', t='t'),
+    22: lab('collisions', 'speedU', tol={'abs': 0.005}, options=CO(), m1='m1', v1='v1', m2='m2', v2='-v2'),
+    27: lab('collisions', 'FAbs', tol=GTOL, options=PU(), m='m / 1000', v0='v', v='0', t='t'),
+    30: lab('collisions', 'u2', tol=GTOL, options=SP, m1='m / 2', m2='m / 2', v='v', u1='v1'),
+    31: lab('collisions', 'u', tol=GTOL, options=CO(), m1='m', v1='v', m2='qm', v2='0'),
+    32: lab('collisions', 'u', tol=GTOL, options=CO(), m1='m / 1000', v1='v', m2='qm', v2='0'),
+    34: lab('collisions', 'speed2', tol=GTOL, options=SP, m1='m', m2='qm - m', v='0', u1='-u'),
+    36: lab('collisions', 'dp1Abs', tol=GTOL, options=CO('elastic', True), m1='m / 1000', v1='sqrt(20 * h)'),
+    40: lab('collisions', 'v', tol=GTOL, options=PU(), m='m', v0='v0', F='-f', t='t'),
+    46: lab('collisions', 'u2', tol=GTOL, options=CO('elastic'), m1='m1', v1='v', m2='m2', v2='0'),
+    47: lab('collisions', 'u1', tol={'abs': 0.005}, options=CO('elastic'), m1='m1', v1='v', m2='m2', v2='0'),
+    51: lab('collisions', 'u2', tol=GTOL, options=SP, m1='m / 2', m2='m / 2', v='v', u1='0'),
+    55: lab('collisions', 'lossShare', tol={'abs': 0.5}, options=CO(), m1='m1', v1='1', m2='m2', v2='0'),
+    57: lab('collisions', 'u2', tol=GTOL, options=SP, m1='m', m2='qm', v='v', u1='-u'),
+})
+
 write('physics', 'momentum', T, topic=topic)
