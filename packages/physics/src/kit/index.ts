@@ -15,6 +15,7 @@ import { archimedes } from './archimedes.ts';
 import { oscillator } from './oscillator.ts';
 import { gas } from './gas.ts';
 import { lenses } from './lenses.ts';
+import { thermo } from './thermo.ts';
 
 export * from './accel.ts';
 export * from './average-speed.ts';
@@ -32,6 +33,7 @@ export * from './archimedes.ts';
 export * from './oscillator.ts';
 export * from './gas.ts';
 export * from './lenses.ts';
+export * from './thermo.ts';
 
 /** Physics labs of the specification (ADR-0017), by `labs.code`. */
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -52,4 +54,5 @@ export const PHYSICS_KIT_LABS: Record<string, KitLab<any>> = {
   [oscillator.code]: oscillator,
   [gas.code]: gas,
   [lenses.code]: lenses,
+  [thermo.code]: thermo,
 };
