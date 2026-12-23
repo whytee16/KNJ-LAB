@@ -80,4 +80,31 @@ topic = {"slug": "mechanical-energy", "subject": "physics", "locale": "ru",
  "objectives": ["вычислять $E_к = mv^2/2$ и $E_п = mgh$", "применять закон сохранения механической энергии", "оценивать потери энергии на трение"],
  "theory": "## Энергия\n\n**Энергия** — физическая величина, показывающая, какую работу может совершить тело. Единица — джоуль.\n\n## Кинетическая энергия\n\n$$\nE_к = \\frac{mv^2}{2}.\n$$\n\n## Потенциальная энергия\n\nТела, поднятого на высоту $h$: $E_п = mgh$. Упруго деформированной пружины: $E_п = \\dfrac{kx^2}{2}$.\n\n## Закон сохранения механической энергии\n\nЕсли нет трения и сопротивления, полная механическая энергия сохраняется:\n\n$$\nE_к + E_п = \\text{const}.\n$$\n\nНапример, при падении с высоты $h$: $v = \\sqrt{2gh}$.\n\nПри трении часть механической энергии переходит во внутреннюю; работа сил трения равна изменению механической энергии.",
  "mistakes": ["забывают возвести скорость в квадрат", "не переводят граммы и км/ч в СИ", "считают, что скорость падения зависит от массы (без сопротивления воздуха)"]}
+# «Работа, энергия, мощность»: the work of a force, conservation of energy, the work–energy theorem.
+WF = lambda g=10: {'scene': 'work', 'mode': 'force', 'g': g}
+WL = lambda g=10: {'scene': 'work', 'mode': 'lift', 'g': g}
+EN = lambda path='throw', up=False: {'scene': 'energy', 'path': path, 'up': up}
+BR = {'scene': 'brake'}
+labs(T, {
+    0: lab('energy', 'Ep0', tol=GTOL, options=EN(), m='m', h0='h', v0='0'),
+    1: lab('energy', 'Ek0', tol=GTOL, options=EN(), m='m', h0='0', v0='v'),
+    8: lab('energy', 'Ep0', tol=GTOL, options=EN(), m='m / 1000', h0='h', v0='0'),
+    15: lab('energy', 'v1', tol=GTOL, options=EN(), m='m', h0='h', v0='0', h1='0'),
+    16: lab('energy', 'hmax', tol=GTOL, options=EN(), m='1', h0='0', v0='v'),
+    17: lab('energy', 'E', tol=GTOL, options=EN(), m='m', h0='h', v0='v'),
+    19: lab('energy', 'Ek1', tol=GTOL, options=EN(), m='m', h0='h', v0='0', h1='0'),
+    21: lab('energy', 'A', tol=GTOL, options=BR, m='m', v1='v1', v2='v2'),
+    25: lab('energy', 'loss', tol=GTOL, options=EN(), m='m', h0='h', v0='0', h1='0', vReal='v'),
+    30: lab('energy', 'v1', tol=GTOL, options=EN(), m='1', h0='h', v0='v0', h1='0'),
+    31: lab('energy', 'hEqual', tol=GTOL, options=EN(), m='1', h0='0', v0='v'),
+    32: lab('energy', 'Ares', tol=GTOL, options=EN(), m='m', h0='h', v0='0', h1='0', vReal='v'),
+    33: lab('energy', 'v1', tol=GTOL, options=EN('pendulum'), m='1', L='1', hBob='h / 100'),
+    36: lab('energy', 'Ek1', tol=GTOL, options=EN(), m='m', h0='h', v0='0', h1='h1'),
+    38: lab('energy', 'A', tol=GTOL, options=BR, m='m / 1000', v1='v', v2='v2'),
+    40: lab('energy', 'hmax', tol=GTOL, options=EN(), m='m', h0='h0', v0='v'),
+    45: lab('energy', 'hUp', tol=GTOL, options=EN('spring', True), k='k', x='x / 100', m='m / 1000'),
+    46: lab('energy', 'v1', tol=GTOL, options=EN('pendulum'), m='1', L='l', angle='90'),
+    53: lab('energy', 's', tol=GTOL, options=BR, m='m * 1000', v1='v / 3.6', v2='0', F='f * 1000'),
+})
+
 write('physics', 'mechanical-energy', T, topic=topic)

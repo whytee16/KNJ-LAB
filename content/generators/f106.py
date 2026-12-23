@@ -108,4 +108,31 @@ labs(T, {
  3: lab('springs', 'E', k='k', dl='x / 100'),
  18: lab('springs', 'E', options={'kUnknown': True, 'load': 'force'}, F='f', dl='x / 100'),
 })
+# «Работа, энергия, мощность»: the work of a force, conservation of energy, the work–energy theorem.
+WF = lambda g=10: {'scene': 'work', 'mode': 'force', 'g': g}
+WL = lambda g=10: {'scene': 'work', 'mode': 'lift', 'g': g}
+EN = lambda path='throw', up=False: {'scene': 'energy', 'path': path, 'up': up}
+BR = {'scene': 'brake'}
+labs(T, {
+    0: lab('energy', 'A', tol=GTOL, options=WF(), F='f', s='s'),
+    1: lab('energy', 'Ek0', tol=GTOL, options=EN(), m='m', h0='0', v0='v'),
+    2: lab('energy', 'Ep0', tol=GTOL, options=EN(), m='m', h0='h', v0='0'),
+    11: lab('energy', 'v1', tol=GTOL, options=EN(), m='1', h0='h', v0='0', h1='0'),
+    14: lab('energy', 'P', tol=GTOL, options=WF(), F='f', s='1', v='v'),
+    15: lab('energy', 'A', tol=GTOL, options=WF(), F='f', alpha='60', s='s'),
+    16: lab('energy', 'hmax', tol=GTOL, options=EN(), m='m', h0='0', v0='v'),
+    17: lab('energy', 'v1', tol=GTOL, options=EN(), m='1', h0='h', v0='v', h1='0'),
+    20: lab('energy', 'P', tol=GTOL, options=WL(), m='m', h='1', v='v'),
+    21: lab('energy', 't', tol=GTOL, options=WL(), m='m', h='h', P='p * 1000'),
+    28: lab('energy', 'A', tol=GTOL, options=BR, m='m', v1='v', v2='0'),
+    30: lab('energy', 'loss', tol=GTOL, options=EN(), m='m', h0='h', v0='0', h1='0', vReal='v'),
+    31: lab('energy', 'v1', tol=GTOL, options=EN('spring'), k='k', x='x / 100', m='m / 1000'),
+    32: lab('energy', 'v1', tol=GTOL, options=EN('pendulum'), m='1', L='l', angle='90'),
+    33: lab('energy', 'T', tol=GTOL, options=EN('pendulum'), m='m', L='1', angle='90'),
+    41: lab('energy', 'vLift', tol=GTOL, options=WL(), m='m', h='1', P='p * 1000', eta='eta'),
+    43: lab('energy', 'P', tol=GTOL, options=WL(), m='m', h='3 * (n - 1)', t='t'),
+    45: lab('energy', 'F', tol=GTOL, options=BR, m='m / 1000', v1='v', v2='u', s='d / 100'),
+    57: lab('energy', 'sStop', tol=GTOL, options=EN('slope'), m='1', h='h', l='2 * h', mu='0', v0='0', muFlat='mu'),
+})
+
 write('physics', 'energy-10', T, topic=topic)

@@ -19,7 +19,24 @@
       "constraints": [],
       "answer": "m * 10 * h",
       "tolerance": {},
-      "unit": "Дж"
+      "unit": "Дж",
+      "lab": {
+        "code": "energy",
+        "values": {
+          "m": "m",
+          "h0": "h",
+          "v0": "0"
+        },
+        "ask": "Ep0",
+        "options": {
+          "scene": "energy",
+          "path": "throw",
+          "up": false
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -49,7 +66,24 @@
       "constraints": [],
       "answer": "m * v^2 / 2",
       "tolerance": {},
-      "unit": "Дж"
+      "unit": "Дж",
+      "lab": {
+        "code": "energy",
+        "values": {
+          "m": "m",
+          "h0": "0",
+          "v0": "v"
+        },
+        "ask": "Ek0",
+        "options": {
+          "scene": "energy",
+          "path": "throw",
+          "up": false
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -203,7 +237,24 @@
       "answer": "m / 1000 * 10 * h",
       "tolerance": {},
       "decimals": 1,
-      "unit": "Дж"
+      "unit": "Дж",
+      "lab": {
+        "code": "energy",
+        "values": {
+          "m": "m / 1000",
+          "h0": "h",
+          "v0": "0"
+        },
+        "ask": "Ep0",
+        "options": {
+          "scene": "energy",
+          "path": "throw",
+          "up": false
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -367,7 +418,25 @@
       "constraints": [],
       "answer": "sqrt(2 * 10 * h)",
       "tolerance": {},
-      "unit": "м/с"
+      "unit": "м/с",
+      "lab": {
+        "code": "energy",
+        "values": {
+          "m": "m",
+          "h0": "h",
+          "v0": "0",
+          "h1": "0"
+        },
+        "ask": "v1",
+        "options": {
+          "scene": "energy",
+          "path": "throw",
+          "up": false
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -392,7 +461,24 @@
       "constraints": [],
       "answer": "v^2 / 20",
       "tolerance": {},
-      "unit": "м"
+      "unit": "м",
+      "lab": {
+        "code": "energy",
+        "values": {
+          "m": "1",
+          "h0": "0",
+          "v0": "v"
+        },
+        "ask": "hmax",
+        "options": {
+          "scene": "energy",
+          "path": "throw",
+          "up": false
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -427,7 +513,24 @@
       "constraints": [],
       "answer": "m * 10 * h + m * v^2 / 2",
       "tolerance": {},
-      "unit": "Дж"
+      "unit": "Дж",
+      "lab": {
+        "code": "energy",
+        "values": {
+          "m": "m",
+          "h0": "h",
+          "v0": "v"
+        },
+        "ask": "E",
+        "options": {
+          "scene": "energy",
+          "path": "throw",
+          "up": false
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -488,7 +591,25 @@
       "constraints": [],
       "answer": "m * 10 * h",
       "tolerance": {},
-      "unit": "Дж"
+      "unit": "Дж",
+      "lab": {
+        "code": "energy",
+        "values": {
+          "m": "m",
+          "h0": "h",
+          "v0": "0",
+          "h1": "0"
+        },
+        "ask": "Ek1",
+        "options": {
+          "scene": "energy",
+          "path": "throw",
+          "up": false
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -541,7 +662,22 @@
       "constraints": [],
       "answer": "m * (v2^2 - v1^2) / 2",
       "tolerance": {},
-      "unit": "Дж"
+      "unit": "Дж",
+      "lab": {
+        "code": "energy",
+        "values": {
+          "m": "m",
+          "v1": "v1",
+          "v2": "v2"
+        },
+        "ask": "A",
+        "options": {
+          "scene": "brake"
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -654,7 +790,26 @@
       "constraints": [],
       "answer": "m * 10 * h - m * v^2 / 2",
       "tolerance": {},
-      "unit": "Дж"
+      "unit": "Дж",
+      "lab": {
+        "code": "energy",
+        "values": {
+          "m": "m",
+          "h0": "h",
+          "v0": "0",
+          "h1": "0",
+          "vReal": "v"
+        },
+        "ask": "loss",
+        "options": {
+          "scene": "energy",
+          "path": "throw",
+          "up": false
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -767,7 +922,25 @@
       "answer": "sqrt(v0^2 + 2 * 10 * h)",
       "tolerance": {},
       "decimals": 1,
-      "unit": "м/с"
+      "unit": "м/с",
+      "lab": {
+        "code": "energy",
+        "values": {
+          "m": "1",
+          "h0": "h",
+          "v0": "v0",
+          "h1": "0"
+        },
+        "ask": "v1",
+        "options": {
+          "scene": "energy",
+          "path": "throw",
+          "up": false
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -793,7 +966,24 @@
       "answer": "v^2 / 40",
       "tolerance": {},
       "decimals": 1,
-      "unit": "м"
+      "unit": "м",
+      "lab": {
+        "code": "energy",
+        "values": {
+          "m": "1",
+          "h0": "0",
+          "v0": "v"
+        },
+        "ask": "hEqual",
+        "options": {
+          "scene": "energy",
+          "path": "throw",
+          "up": false
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -828,7 +1018,26 @@
       "constraints": [],
       "answer": "m * v^2 / 2 - m * 10 * h",
       "tolerance": {},
-      "unit": "Дж"
+      "unit": "Дж",
+      "lab": {
+        "code": "energy",
+        "values": {
+          "m": "m",
+          "h0": "h",
+          "v0": "0",
+          "h1": "0",
+          "vReal": "v"
+        },
+        "ask": "Ares",
+        "options": {
+          "scene": "energy",
+          "path": "throw",
+          "up": false
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -854,7 +1063,24 @@
       "answer": "sqrt(2 * 10 * h / 100)",
       "tolerance": {},
       "decimals": 1,
-      "unit": "м/с"
+      "unit": "м/с",
+      "lab": {
+        "code": "energy",
+        "values": {
+          "m": "1",
+          "L": "1",
+          "hBob": "h / 100"
+        },
+        "ask": "v1",
+        "options": {
+          "scene": "energy",
+          "path": "pendulum",
+          "up": false
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -938,7 +1164,25 @@
       "constraints": [],
       "answer": "m * 10 * (h - h1)",
       "tolerance": {},
-      "unit": "Дж"
+      "unit": "Дж",
+      "lab": {
+        "code": "energy",
+        "values": {
+          "m": "m",
+          "h0": "h",
+          "v0": "0",
+          "h1": "h1"
+        },
+        "ask": "Ek1",
+        "options": {
+          "scene": "energy",
+          "path": "throw",
+          "up": false
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -997,7 +1241,22 @@
       "constraints": [],
       "answer": "m / 1000 * (v2^2 - v^2) / 2",
       "tolerance": {},
-      "unit": "Дж"
+      "unit": "Дж",
+      "lab": {
+        "code": "energy",
+        "values": {
+          "m": "m / 1000",
+          "v1": "v",
+          "v2": "v2"
+        },
+        "ask": "A",
+        "options": {
+          "scene": "brake"
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -1055,7 +1314,24 @@
       "constraints": [],
       "answer": "h0 + v^2 / 20",
       "tolerance": {},
-      "unit": "м"
+      "unit": "м",
+      "lab": {
+        "code": "energy",
+        "values": {
+          "m": "m",
+          "h0": "h0",
+          "v0": "v"
+        },
+        "ask": "hmax",
+        "options": {
+          "scene": "energy",
+          "path": "throw",
+          "up": false
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -1172,7 +1448,24 @@
       "answer": "k * (x / 100)^2 / 2 / (m / 1000 * 10)",
       "tolerance": {},
       "decimals": 2,
-      "unit": "м"
+      "unit": "м",
+      "lab": {
+        "code": "energy",
+        "values": {
+          "k": "k",
+          "x": "x / 100",
+          "m": "m / 1000"
+        },
+        "ask": "hUp",
+        "options": {
+          "scene": "energy",
+          "path": "spring",
+          "up": true
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -1198,7 +1491,24 @@
       "answer": "sqrt(2 * 10 * l)",
       "tolerance": {},
       "decimals": 1,
-      "unit": "м/с"
+      "unit": "м/с",
+      "lab": {
+        "code": "energy",
+        "values": {
+          "m": "1",
+          "L": "l",
+          "angle": "90"
+        },
+        "ask": "v1",
+        "options": {
+          "scene": "energy",
+          "path": "pendulum",
+          "up": false
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -1414,7 +1724,23 @@
       "answer": "m * 1000 * (v / 3.6)^2 / 2 / (f * 1000)",
       "tolerance": {},
       "decimals": 1,
-      "unit": "м"
+      "unit": "м",
+      "lab": {
+        "code": "energy",
+        "values": {
+          "m": "m * 1000",
+          "v1": "v / 3.6",
+          "v2": "0",
+          "F": "f * 1000"
+        },
+        "ask": "s",
+        "options": {
+          "scene": "brake"
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
+      }
     },
     "texts": {
       "ru": {

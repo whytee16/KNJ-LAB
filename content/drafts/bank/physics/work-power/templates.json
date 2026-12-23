@@ -31,6 +31,22 @@
             "label": "F = {{f}} Н"
           }
         ]
+      },
+      "lab": {
+        "code": "energy",
+        "values": {
+          "F": "f",
+          "s": "s"
+        },
+        "ask": "A",
+        "options": {
+          "scene": "work",
+          "mode": "force",
+          "g": 10
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
       }
     },
     "texts": {
@@ -78,6 +94,22 @@
             "label": "mg"
           }
         ]
+      },
+      "lab": {
+        "code": "energy",
+        "values": {
+          "m": "m",
+          "h": "h"
+        },
+        "ask": "A",
+        "options": {
+          "scene": "work",
+          "mode": "lift",
+          "g": 10
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
       }
     },
     "texts": {
@@ -317,7 +349,23 @@
       },
       "answer": "f * s",
       "tolerance": {},
-      "unit": "Дж"
+      "unit": "Дж",
+      "lab": {
+        "code": "energy",
+        "values": {
+          "F": "f",
+          "s": "s"
+        },
+        "ask": "A",
+        "options": {
+          "scene": "work",
+          "mode": "force",
+          "g": 10
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -466,7 +514,24 @@
       "answer": "m * 10 * h / (n * 1000)",
       "tolerance": {},
       "decimals": 1,
-      "unit": "с"
+      "unit": "с",
+      "lab": {
+        "code": "energy",
+        "values": {
+          "m": "m",
+          "h": "h",
+          "P": "n * 1000"
+        },
+        "ask": "t",
+        "options": {
+          "scene": "work",
+          "mode": "lift",
+          "g": 10
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -533,7 +598,24 @@
       "answer": "m * 10 * h / t",
       "tolerance": {},
       "decimals": 0,
-      "unit": "Вт"
+      "unit": "Вт",
+      "lab": {
+        "code": "energy",
+        "values": {
+          "m": "m",
+          "h": "h",
+          "t": "t"
+        },
+        "ask": "P",
+        "options": {
+          "scene": "work",
+          "mode": "lift",
+          "g": 10
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -708,7 +790,23 @@
       "constraints": [],
       "answer": "m * 10 * 3 * (n - 1)",
       "tolerance": {},
-      "unit": "Дж"
+      "unit": "Дж",
+      "lab": {
+        "code": "energy",
+        "values": {
+          "m": "m",
+          "h": "3 * (n - 1)"
+        },
+        "ask": "A",
+        "options": {
+          "scene": "work",
+          "mode": "lift",
+          "g": 10
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -779,7 +877,24 @@
       "answer": "f * v / 3.6",
       "tolerance": {},
       "decimals": 0,
-      "unit": "Вт"
+      "unit": "Вт",
+      "lab": {
+        "code": "energy",
+        "values": {
+          "F": "f",
+          "s": "1",
+          "v": "v / 3.6"
+        },
+        "ask": "P",
+        "options": {
+          "scene": "work",
+          "mode": "force",
+          "g": 10
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -862,6 +977,23 @@
             "label": "F = {{f}} Н"
           }
         ]
+      },
+      "lab": {
+        "code": "energy",
+        "values": {
+          "F": "f",
+          "alpha": "60",
+          "s": "s"
+        },
+        "ask": "A",
+        "options": {
+          "scene": "work",
+          "mode": "force",
+          "g": 10
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
       }
     },
     "texts": {
@@ -904,6 +1036,23 @@
             "label": "F тр = {{f}} Н"
           }
         ]
+      },
+      "lab": {
+        "code": "energy",
+        "values": {
+          "F": "f",
+          "alpha": "180",
+          "s": "s"
+        },
+        "ask": "A",
+        "options": {
+          "scene": "work",
+          "mode": "force",
+          "g": 10
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
       }
     },
     "texts": {
@@ -976,7 +1125,23 @@
       },
       "answer": "mu * m * 10 * s",
       "tolerance": {},
-      "unit": "Дж"
+      "unit": "Дж",
+      "lab": {
+        "code": "energy",
+        "values": {
+          "F": "mu * m * 10",
+          "s": "s"
+        },
+        "ask": "A",
+        "options": {
+          "scene": "work",
+          "mode": "force",
+          "g": 10
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -1023,7 +1188,23 @@
       },
       "answer": "f * s",
       "tolerance": {},
-      "unit": "Дж"
+      "unit": "Дж",
+      "lab": {
+        "code": "energy",
+        "values": {
+          "F": "f",
+          "s": "s"
+        },
+        "ask": "A",
+        "options": {
+          "scene": "work",
+          "mode": "force",
+          "g": 10
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -1149,7 +1330,24 @@
       "answer": "9.8 * m * h / t",
       "tolerance": {},
       "decimals": 0,
-      "unit": "Вт"
+      "unit": "Вт",
+      "lab": {
+        "code": "energy",
+        "values": {
+          "m": "m",
+          "h": "h",
+          "t": "t"
+        },
+        "ask": "P",
+        "options": {
+          "scene": "work",
+          "mode": "lift",
+          "g": 9.8
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -1253,7 +1451,24 @@
       "answer": "m * 10 * h / t",
       "tolerance": {},
       "decimals": 1,
-      "unit": "Вт"
+      "unit": "Вт",
+      "lab": {
+        "code": "energy",
+        "values": {
+          "m": "m",
+          "h": "h",
+          "t": "t"
+        },
+        "ask": "P",
+        "options": {
+          "scene": "work",
+          "mode": "lift",
+          "g": 10
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -1663,7 +1878,24 @@
       "answer": "m * 10 * h / 100 * n / t",
       "tolerance": {},
       "decimals": 0,
-      "unit": "Вт"
+      "unit": "Вт",
+      "lab": {
+        "code": "energy",
+        "values": {
+          "m": "m",
+          "h": "h / 100 * n",
+          "t": "t"
+        },
+        "ask": "P",
+        "options": {
+          "scene": "work",
+          "mode": "lift",
+          "g": 10
+        },
+        "tolerance": {
+          "abs": 0.5
+        }
+      }
     },
     "texts": {
       "ru": {

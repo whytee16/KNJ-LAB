@@ -95,4 +95,26 @@ topic = {"slug": "work-power", "subject": "physics", "locale": "ru",
 labs(T, {
  52: lab('slope', 'Fup', L='l', h='h', m='m', mu=0),
 })
+# «Работа, энергия, мощность»: the work of a force, conservation of energy, the work–energy theorem.
+WF = lambda g=10: {'scene': 'work', 'mode': 'force', 'g': g}
+WL = lambda g=10: {'scene': 'work', 'mode': 'lift', 'g': g}
+EN = lambda path='throw', up=False: {'scene': 'energy', 'path': path, 'up': up}
+BR = {'scene': 'brake'}
+labs(T, {
+    0: lab('energy', 'A', tol=GTOL, options=WF(), F='f', s='s'),
+    1: lab('energy', 'A', tol=GTOL, options=WL(), m='m', h='h'),
+    10: lab('energy', 'A', tol=GTOL, options=WF(), F='f', s='s'),
+    16: lab('energy', 't', tol=GTOL, options=WL(), m='m', h='h', P='n * 1000'),
+    18: lab('energy', 'P', tol=GTOL, options=WL(), m='m', h='h', t='t'),
+    24: lab('energy', 'A', tol=GTOL, options=WL(), m='m', h='3 * (n - 1)'),
+    27: lab('energy', 'P', tol=GTOL, options=WF(), F='f', s='1', v='v / 3.6'),
+    30: lab('energy', 'A', tol=GTOL, options=WF(), F='f', alpha='60', s='s'),
+    31: lab('energy', 'A', tol=GTOL, options=WF(), F='f', alpha='180', s='s'),
+    32: lab('energy', 'A', tol=GTOL, options=WF(), F='mu * m * 10', s='s'),
+    33: lab('energy', 'A', tol=GTOL, options=WF(), F='f', s='s'),
+    37: lab('energy', 'P', tol=GTOL, options=WL(9.8), m='m', h='h', t='t'),
+    41: lab('energy', 'P', tol=GTOL, options=WL(), m='m', h='h', t='t'),
+    53: lab('energy', 'P', tol={'abs': 0.5}, options=WL(), m='m', h='h / 100 * n', t='t'),
+})
+
 write('physics', 'work-power', T, topic=topic)

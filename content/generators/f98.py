@@ -104,4 +104,28 @@ labs(T, {
  14: lab('springs', 'k1', options={'kUnknown': True}, E='e', dl='x'),
  36: lab('springs', 'W', k='k', dl='x2 / 100', dl0='x1 / 100'),
 })
+# «Работа, энергия, мощность»: the work of a force, conservation of energy, the work–energy theorem.
+WF = lambda g=10: {'scene': 'work', 'mode': 'force', 'g': g}
+WL = lambda g=10: {'scene': 'work', 'mode': 'lift', 'g': g}
+EN = lambda path='throw', up=False: {'scene': 'energy', 'path': path, 'up': up}
+BR = {'scene': 'brake'}
+labs(T, {
+    0: lab('energy', 'Ek0', tol=GTOL, options=EN(), m='m', h0='0', v0='v'),
+    1: lab('energy', 'Ep0', tol=GTOL, options=EN(), m='m', h0='h', v0='0'),
+    3: lab('energy', 'A', tol=GTOL, options=WF(), F='f', alpha='60', s='s'),
+    12: lab('energy', 'Ek1', tol=GTOL, options=EN(), m='m', h0='h', v0='0', h1='0'),
+    15: lab('energy', 'A', tol=GTOL, options=BR, m='m', v1='v', v2='0'),
+    16: lab('energy', 'hmax', tol=GTOL, options=EN(), m='1', h0='0', v0='v'),
+    17: lab('energy', 'v1', tol=GTOL, options=EN('pendulum'), m='1', L='1', hBob='h / 100'),
+    18: lab('energy', 'v1', tol={'abs': 0.05}, options=EN('spring'), k='k', x='x / 100', m='m / 1000'),
+    22: lab('energy', 'P', tol=GTOL, options=WL(), m='m', h='1', v='v'),
+    26: lab('energy', 'Ares', tol=GTOL, options=EN(), m='m', h0='h', v0='0', h1='0', vReal='v'),
+    30: lab('energy', 'T', tol=GTOL, options=EN('pendulum'), m='m', L='l', angle='90'),
+    31: lab('energy', 'A', tol=GTOL, options=WL(), m='m', h='h', a='a'),
+    32: lab('energy', 'v1', tol=GTOL, options=EN(), m='1', h0='h', v0='v', h1='0'),
+    33: lab('energy', 'F', tol=GTOL, options=BR, m='m / 1000', v1='v1', v2='v2', s='d / 100'),
+    40: lab('energy', 'mu', tol={'abs': 0.0006}, options=BR, m='1', v1='v', v2='0', s='s'),
+    47: lab('energy', 'v1', tol=GTOL, options=EN('pendulum'), m='1', L='l', angle='60'),
+})
+
 write('physics', 'work-energy', T, topic=topic)

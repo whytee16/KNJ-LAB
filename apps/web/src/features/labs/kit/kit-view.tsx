@@ -19,6 +19,7 @@ const VIEWS: Record<string, ComponentType<KitViewProps<any>>> = {
   'gas-laws': dynamic(() => import('./gas-lab')),
   thermo: dynamic(() => import('./thermo-lab')),
   collisions: dynamic(() => import('./collisions-lab')),
+  energy: dynamic(() => import('./energy-lab')),
   lenses: dynamic(() => import('./lenses-lab')),
   pendulum: dynamic(() => import('./pendulum-lab')),
   calorimeter: dynamic(() => import('./calorimeter-lab')),
