@@ -17,6 +17,7 @@ import { gas } from './gas.ts';
 import { lenses } from './lenses.ts';
 import { thermo } from './thermo.ts';
 import { collisions } from './collisions.ts';
+import { energy } from './energy.ts';
 
 export * from './accel.ts';
 export * from './average-speed.ts';
@@ -36,6 +37,7 @@ export * from './gas.ts';
 export * from './lenses.ts';
 export * from './thermo.ts';
 export * from './collisions.ts';
+export * from './energy.ts';
 
 /** Physics labs of the specification (ADR-0017), by `labs.code`. */
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -58,4 +60,5 @@ export const PHYSICS_KIT_LABS: Record<string, KitLab<any>> = {
   [lenses.code]: lenses,
   [thermo.code]: thermo,
   [collisions.code]: collisions,
+  [energy.code]: energy,
 };
