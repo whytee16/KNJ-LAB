@@ -693,7 +693,22 @@
       ],
       "answer": "q1 - a",
       "tolerance": {},
-      "unit": "кДж"
+      "unit": "кДж",
+      "lab": {
+        "code": "thermo",
+        "values": {
+          "Q1": "q1",
+          "A": "a"
+        },
+        "ask": "Q2",
+        "options": {
+          "scene": "engine",
+          "machine": "engine"
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -966,7 +981,22 @@
       "answer": "(1 - (tx + 273) / (tn + 273)) * 100",
       "tolerance": {},
       "decimals": 0,
-      "unit": "%"
+      "unit": "%",
+      "lab": {
+        "code": "thermo",
+        "values": {
+          "Th": "tn + 273",
+          "Tc": "tx + 273"
+        },
+        "ask": "etaMax",
+        "options": {
+          "scene": "engine",
+          "ideal": true
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -1277,7 +1307,23 @@
       "answer": "q1 * (1 - (tx + 273) / (tn + 273))",
       "tolerance": {},
       "decimals": 1,
-      "unit": "кДж"
+      "unit": "кДж",
+      "lab": {
+        "code": "thermo",
+        "values": {
+          "Th": "tn + 273",
+          "Tc": "tx + 273",
+          "Q1": "q1"
+        },
+        "ask": "W",
+        "options": {
+          "scene": "engine",
+          "ideal": true
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
+      }
     },
     "texts": {
       "ru": {

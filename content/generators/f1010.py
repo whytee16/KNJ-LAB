@@ -96,4 +96,34 @@ topic = {"slug": "thermodynamics", "subject": "physics", "locale": "ru",
  "objectives": ["вычислять работу газа по графику $p(V)$", "применять первый закон термодинамики к изопроцессам", "находить КПД тепловых машин и циклов"],
  "theory": "## Внутренняя энергия и работа\n\nДля одноатомного идеального газа $U = \\dfrac32\\nu RT$. Работа газа $A = p\\Delta V$ (изобарно); в общем случае — площадь под графиком $p(V)$. Удобно: кПа · л = Дж.\n\n## Первый закон\n\n$Q = \\Delta U + A$.\n\n- изотермический: $Q = A$;\n- изохорный: $Q = \\Delta U$;\n- изобарный: $Q = \\dfrac52\\nu R\\Delta T$ (одноатомный газ);\n- адиабатный: $Q = 0$, $A = -\\Delta U$.\n\n## Тепловые машины\n\n$\\eta = \\dfrac{A}{Q_1} = \\dfrac{Q_1 - Q_2}{Q_1}$. Цикл Карно даёт наибольший КПД: $\\eta = \\dfrac{T_1 - T_2}{T_1}$.\n\nРабота за цикл равна площади цикла на графике $p(V)$.\n\n**Второй закон:** теплота самопроизвольно не переходит от холодного тела к горячему.",
  "mistakes": ["считают теплоту за цикл как сумму со всех участков, включая отданную", "подставляют температуры Цельсия в формулу Карно", "забывают, что при изохорном процессе работа равна нулю", "путают работу газа и работу над газом"]}
+# Ф-22 «Первый закон термодинамики»: the process, the cycle or the machine in the lab.
+PR = lambda kind, by='pV': {'scene': 'process', 'kind': kind, 'by': by}
+CY = {'scene': 'cycle'}
+EN = lambda machine='engine', ideal=False: {'scene': 'engine', 'machine': machine, 'ideal': ideal}
+labs(T, {
+    0: lab('thermo', 'A', tol=GTOL, options=PR('isobaric'), p1='p', V1='v1', V2='v2'),
+    2: lab('thermo', 'U1', tol=GTOL, options=PR('isochoric', 'nuT'), nu='nu', T1='t', dT='0'),
+    3: lab('thermo', 'eta', tol=GTOL, options=EN(), Q1='q1', Q2='q2'),
+    4: lab('thermo', 'etaMax', tol=GTOL, options=EN(ideal=True), Th='t1', Tc='t2'),
+    11: lab('thermo', 'eta', tol=GTOL, options=EN(), Q1='q1', A='a'),
+    15: lab('thermo', 'Q', tol=GTOL, options=PR('isochoric', 'nuT'), nu='nu', dT='dt'),
+    16: lab('thermo', 'A', tol=GTOL, options=PR('isobaric', 'nuT'), nu='nu', dT='dt'),
+    17: lab('thermo', 'Q', tol=GTOL, options=PR('isobaric', 'nuT'), nu='nu', dT='dt'),
+    18: lab('thermo', 'Acycle', tol=GTOL, options=CY, p1='p1', p2='p2', V1='v1', V2='v2'),
+    21: lab('thermo', 'Q2', tol=GTOL, options=EN(), eta='eta', A='a'),
+    28: lab('thermo', 'Qgiven', tol=GTOL, options=PR('isothermal'), Aon='a'),
+    31: lab('thermo', 'dU', tol=GTOL, options=PR('isobaric'), p1='p', V1='v1', V2='v2'),
+    32: lab('thermo', 'Q', tol=GTOL, options=PR('isobaric'), p1='p', V1='v1', V2='v2'),
+    33: lab('thermo', 'Q', tol=GTOL, options=PR('isochoric'), V1='v', p1='100', p2='100 + dp'),
+    41: lab('thermo', 'Q1', tol=GTOL, options=EN('fridge'), Q2='q', A='a'),
+    43: lab('thermo', 'T2', tol=GTOL, options=PR('adiabatic', 'nuT'), nu='nu', T1='t', Aon='a'),
+    45: lab('thermo', 'Qin', tol=GTOL, options=CY, p1='p1', p2='p2', V1='v1', V2='v2'),
+    46: lab('thermo', 'etaCycle', tol=GTOL, options=CY, p1='p1', p2='p2', V1='v1', V2='v2'),
+    48: lab('thermo', 'A', tol=GTOL, options=PR('isobaric', 'nuT'), nu='nu', T1='t1', T2='t2'),
+    49: lab('thermo', 'A', tol=GTOL, options=PR('linear'), p1='p1', V1='v1', p2='p2', V2='v2'),
+    51: lab('thermo', 'copMax', tol=GTOL, options=EN('pump', True), Th='t1', Tc='t2'),
+    57: lab('thermo', 'A', tol=GTOL, options=PR('linear'), p1='p1', V1='v1', V2='v2', p2='p1 * v2 / v1'),
+    58: lab('thermo', 'Q', tol=GTOL, options=PR('linear'), p1='p1', V1='v1', V2='v2', p2='p1 * v2 / v1'),
+})
+
 write('physics', 'thermodynamics', T, topic=topic)

@@ -66,7 +66,24 @@
       },
       "answer": "p * (v2 - v1)",
       "tolerance": {},
-      "unit": "Дж"
+      "unit": "Дж",
+      "lab": {
+        "code": "thermo",
+        "values": {
+          "p1": "p",
+          "V1": "v1",
+          "V2": "v2"
+        },
+        "ask": "A",
+        "options": {
+          "scene": "process",
+          "kind": "isobaric",
+          "by": "pV"
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -127,7 +144,24 @@
       "answer": "1.5 * nu * 8.31 * t",
       "tolerance": {},
       "decimals": 0,
-      "unit": "Дж"
+      "unit": "Дж",
+      "lab": {
+        "code": "thermo",
+        "values": {
+          "nu": "nu",
+          "T1": "t",
+          "dT": "0"
+        },
+        "ask": "U1",
+        "options": {
+          "scene": "process",
+          "kind": "isochoric",
+          "by": "nuT"
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -158,7 +192,23 @@
       "answer": "100 * (q1 - q2) / q1",
       "tolerance": {},
       "decimals": 1,
-      "unit": "%"
+      "unit": "%",
+      "lab": {
+        "code": "thermo",
+        "values": {
+          "Q1": "q1",
+          "Q2": "q2"
+        },
+        "ask": "eta",
+        "options": {
+          "scene": "engine",
+          "machine": "engine",
+          "ideal": false
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -189,7 +239,23 @@
       "answer": "100 * (t1 - t2) / t1",
       "tolerance": {},
       "decimals": 1,
-      "unit": "%"
+      "unit": "%",
+      "lab": {
+        "code": "thermo",
+        "values": {
+          "Th": "t1",
+          "Tc": "t2"
+        },
+        "ask": "etaMax",
+        "options": {
+          "scene": "engine",
+          "machine": "engine",
+          "ideal": true
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -342,7 +408,23 @@
       "answer": "100 * a / q1",
       "tolerance": {},
       "decimals": 1,
-      "unit": "%"
+      "unit": "%",
+      "lab": {
+        "code": "thermo",
+        "values": {
+          "Q1": "q1",
+          "A": "a"
+        },
+        "ask": "eta",
+        "options": {
+          "scene": "engine",
+          "machine": "engine",
+          "ideal": false
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -437,7 +519,23 @@
       "answer": "1.5 * nu * 8.31 * dt",
       "tolerance": {},
       "decimals": 0,
-      "unit": "Дж"
+      "unit": "Дж",
+      "lab": {
+        "code": "thermo",
+        "values": {
+          "nu": "nu",
+          "dT": "dt"
+        },
+        "ask": "Q",
+        "options": {
+          "scene": "process",
+          "kind": "isochoric",
+          "by": "nuT"
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -468,7 +566,23 @@
       "answer": "nu * 8.31 * dt",
       "tolerance": {},
       "decimals": 0,
-      "unit": "Дж"
+      "unit": "Дж",
+      "lab": {
+        "code": "thermo",
+        "values": {
+          "nu": "nu",
+          "dT": "dt"
+        },
+        "ask": "A",
+        "options": {
+          "scene": "process",
+          "kind": "isobaric",
+          "by": "nuT"
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -499,7 +613,23 @@
       "answer": "2.5 * nu * 8.31 * dt",
       "tolerance": {},
       "decimals": 0,
-      "unit": "Дж"
+      "unit": "Дж",
+      "lab": {
+        "code": "thermo",
+        "values": {
+          "nu": "nu",
+          "dT": "dt"
+        },
+        "ask": "Q",
+        "options": {
+          "scene": "process",
+          "kind": "isobaric",
+          "by": "nuT"
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -581,7 +711,23 @@
       },
       "answer": "(p2 - p1) * (v2 - v1)",
       "tolerance": {},
-      "unit": "Дж"
+      "unit": "Дж",
+      "lab": {
+        "code": "thermo",
+        "values": {
+          "p1": "p1",
+          "p2": "p2",
+          "V1": "v1",
+          "V2": "v2"
+        },
+        "ask": "Acycle",
+        "options": {
+          "scene": "cycle"
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -674,7 +820,23 @@
       "answer": "a * 100 / eta - a",
       "tolerance": {},
       "decimals": 1,
-      "unit": "кДж"
+      "unit": "кДж",
+      "lab": {
+        "code": "thermo",
+        "values": {
+          "eta": "eta",
+          "A": "a"
+        },
+        "ask": "Q2",
+        "options": {
+          "scene": "engine",
+          "machine": "engine",
+          "ideal": false
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -826,7 +988,22 @@
       "constraints": [],
       "answer": "a",
       "tolerance": {},
-      "unit": "Дж"
+      "unit": "Дж",
+      "lab": {
+        "code": "thermo",
+        "values": {
+          "Aon": "a"
+        },
+        "ask": "Qgiven",
+        "options": {
+          "scene": "process",
+          "kind": "isothermal",
+          "by": "pV"
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -963,7 +1140,24 @@
       "constraints": [],
       "answer": "1.5 * p * (v2 - v1)",
       "tolerance": {},
-      "unit": "Дж"
+      "unit": "Дж",
+      "lab": {
+        "code": "thermo",
+        "values": {
+          "p1": "p",
+          "V1": "v1",
+          "V2": "v2"
+        },
+        "ask": "dU",
+        "options": {
+          "scene": "process",
+          "kind": "isobaric",
+          "by": "pV"
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -998,7 +1192,24 @@
       "constraints": [],
       "answer": "2.5 * p * (v2 - v1)",
       "tolerance": {},
-      "unit": "Дж"
+      "unit": "Дж",
+      "lab": {
+        "code": "thermo",
+        "values": {
+          "p1": "p",
+          "V1": "v1",
+          "V2": "v2"
+        },
+        "ask": "Q",
+        "options": {
+          "scene": "process",
+          "kind": "isobaric",
+          "by": "pV"
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -1028,7 +1239,24 @@
       "constraints": [],
       "answer": "1.5 * v * dp",
       "tolerance": {},
-      "unit": "Дж"
+      "unit": "Дж",
+      "lab": {
+        "code": "thermo",
+        "values": {
+          "V1": "v",
+          "p1": "100",
+          "p2": "100 + dp"
+        },
+        "ask": "Q",
+        "options": {
+          "scene": "process",
+          "kind": "isochoric",
+          "by": "pV"
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -1287,7 +1515,23 @@
       "constraints": [],
       "answer": "q + a",
       "tolerance": {},
-      "unit": "кДж"
+      "unit": "кДж",
+      "lab": {
+        "code": "thermo",
+        "values": {
+          "Q2": "q",
+          "A": "a"
+        },
+        "ask": "Q1",
+        "options": {
+          "scene": "engine",
+          "machine": "fridge",
+          "ideal": false
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -1359,7 +1603,24 @@
       "answer": "t + a / (1.5 * nu * 8.31)",
       "tolerance": {},
       "decimals": 0,
-      "unit": "К"
+      "unit": "К",
+      "lab": {
+        "code": "thermo",
+        "values": {
+          "nu": "nu",
+          "T1": "t",
+          "Aon": "a"
+        },
+        "ask": "T2",
+        "options": {
+          "scene": "process",
+          "kind": "adiabatic",
+          "by": "nuT"
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -1460,7 +1721,23 @@
       },
       "answer": "1.5 * v1 * (p2 - p1) + 2.5 * p2 * (v2 - v1)",
       "tolerance": {},
-      "unit": "Дж"
+      "unit": "Дж",
+      "lab": {
+        "code": "thermo",
+        "values": {
+          "p1": "p1",
+          "p2": "p2",
+          "V1": "v1",
+          "V2": "v2"
+        },
+        "ask": "Qin",
+        "options": {
+          "scene": "cycle"
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -1543,7 +1820,23 @@
       "answer": "100 * (p2 - p1) * (v2 - v1) / (1.5 * v1 * (p2 - p1) + 2.5 * p2 * (v2 - v1))",
       "tolerance": {},
       "decimals": 1,
-      "unit": "%"
+      "unit": "%",
+      "lab": {
+        "code": "thermo",
+        "values": {
+          "p1": "p1",
+          "p2": "p2",
+          "V1": "v1",
+          "V2": "v2"
+        },
+        "ask": "etaCycle",
+        "options": {
+          "scene": "cycle"
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -1615,7 +1908,24 @@
       "answer": "nu * 8.31 * (t2 - t1)",
       "tolerance": {},
       "decimals": 0,
-      "unit": "Дж"
+      "unit": "Дж",
+      "lab": {
+        "code": "thermo",
+        "values": {
+          "nu": "nu",
+          "T1": "t1",
+          "T2": "t2"
+        },
+        "ask": "A",
+        "options": {
+          "scene": "process",
+          "kind": "isobaric",
+          "by": "nuT"
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -1655,7 +1965,25 @@
       "constraints": [],
       "answer": "(p1 + p2) / 2 * (v2 - v1)",
       "tolerance": {},
-      "unit": "Дж"
+      "unit": "Дж",
+      "lab": {
+        "code": "thermo",
+        "values": {
+          "p1": "p1",
+          "V1": "v1",
+          "p2": "p2",
+          "V2": "v2"
+        },
+        "ask": "A",
+        "options": {
+          "scene": "process",
+          "kind": "linear",
+          "by": "pV"
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -1721,7 +2049,23 @@
       "constraints": [],
       "answer": "t1 / (t1 - t2)",
       "tolerance": {},
-      "decimals": 2
+      "decimals": 2,
+      "lab": {
+        "code": "thermo",
+        "values": {
+          "Th": "t1",
+          "Tc": "t2"
+        },
+        "ask": "copMax",
+        "options": {
+          "scene": "engine",
+          "machine": "pump",
+          "ideal": true
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -1866,7 +2210,25 @@
       "answer": "p1 / v1 * (v2^2 - v1^2) / 2",
       "tolerance": {},
       "decimals": 0,
-      "unit": "Дж"
+      "unit": "Дж",
+      "lab": {
+        "code": "thermo",
+        "values": {
+          "p1": "p1",
+          "V1": "v1",
+          "V2": "v2",
+          "p2": "p1 * v2 / v1"
+        },
+        "ask": "A",
+        "options": {
+          "scene": "process",
+          "kind": "linear",
+          "by": "pV"
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
+      }
     },
     "texts": {
       "ru": {
@@ -1902,7 +2264,25 @@
       "answer": "2 * p1 / v1 * (v2^2 - v1^2)",
       "tolerance": {},
       "decimals": 0,
-      "unit": "Дж"
+      "unit": "Дж",
+      "lab": {
+        "code": "thermo",
+        "values": {
+          "p1": "p1",
+          "V1": "v1",
+          "V2": "v2",
+          "p2": "p1 * v2 / v1"
+        },
+        "ask": "Q",
+        "options": {
+          "scene": "process",
+          "kind": "linear",
+          "by": "pV"
+        },
+        "tolerance": {
+          "rel": 0.005
+        }
+      }
     },
     "texts": {
       "ru": {

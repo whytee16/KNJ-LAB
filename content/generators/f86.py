@@ -89,4 +89,11 @@ labs(T, {
          options={'heat': 'fuel', 'fuel': 'gas', 'content': 'water', 'target': 'temp'}, eta='e / 100', m='mw', t0='t1', tTarget=100),
 })
 
+# Ф-22: heat engines in the lab.
+labs(T, {
+    25: lab('thermo', 'Q2', tol=GTOL, options={'scene': 'engine', 'machine': 'engine'}, Q1='q1', A='a'),
+    34: lab('thermo', 'etaMax', tol=GTOL, options={'scene': 'engine', 'ideal': True}, Th='tn + 273', Tc='tx + 273'),
+    45: lab('thermo', 'W', tol=GTOL, options={'scene': 'engine', 'ideal': True}, Th='tn + 273', Tc='tx + 273', Q1='q1'),
+})
+
 write('physics', 'fuel-heat-engines', T, topic=topic)

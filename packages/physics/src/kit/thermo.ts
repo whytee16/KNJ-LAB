@@ -91,6 +91,7 @@ export const THERMO_ASKS: Record<string, AskSpec> = {
   Aon: ask("A'"),
   dU: ask('ΔU'),
   Q: ask('Q'),
+  Qgiven: ask('Q_отд'),
   U1: ask('U₁'),
   U2: ask('U₂'),
   T2: ask('T₂'),
@@ -231,6 +232,7 @@ function processSolve(s: ThermoState, out: ThermoSolved) {
   v.Aon = -A;
   v.dU = dU;
   v.Q = dU + A;
+  v.Qgiven = -(dU + A);
   v.U2 = (i / 2) * p2 * V2;
   if (P.kind !== 'isothermal')
     ex.push(
@@ -342,7 +344,8 @@ function engineSolve(s: ThermoState, out: ThermoSolved) {
   if (e.ideal) r = e.machine === 'engine' ? carnot : v.copMax;
   const known = [Q1, Q2, A].filter(has).length + (r !== undefined ? 1 : 0);
   if (known < 2) {
-    out.issues.push(issue('impossible', 'thermo.needTwo'));
+    // The Carnot limit is still worth showing: «find the efficiency of an ideal engine».
+    out.issues.push(issue('note', 'thermo.needTwo'));
     return;
   }
   // Ratio relations for each machine.
@@ -469,7 +472,7 @@ export const thermo: KitLab<ThermoState> = {
     if (
       Math.abs(right) > 1e-9 &&
       near(answer, -right) &&
-      ['A', 'Aon', 'dU', 'Q', 'Q2', 'W'].includes(ask)
+      ['A', 'Aon', 'dU', 'Q', 'Qgiven', 'Q2', 'W'].includes(ask)
     )
       return 'thermoWorkSign';
     if (Math.abs(right) > 1e-9 && (near(answer, right * 1000) || near(answer, right / 1000)))
