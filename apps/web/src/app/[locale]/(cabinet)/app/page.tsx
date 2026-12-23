@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 import { isSubject, pickLocale } from '@/features/content/queries';
+import { studentProgress, topicTitles } from '@/features/progress/queries';
 import { StudentDashboard } from '@/features/student/student-dashboard';
 import { recentResults } from '@/features/tests/queries';
 import { pageLocale } from '@/features/shell/page-locale';
@@ -16,31 +17,37 @@ export default async function StudentPage({ params }: PageProps<'/[locale]/app'>
   const locale = await pageLocale(params);
   const user = await requireUser(locale, { roles: ['student'], next: `/${locale}/app` });
   const supabase = await createUserClient();
-  const [{ data: runRows, count: activeRuns }, results, { data: labRows }, { data: student }] =
-    await Promise.all([
-      supabase
-        .from('trainer_runs')
-        .select(
-          'id, difficulty, solved, target, topics(slug, subject_code, topic_contents(locale, title))',
-          { count: 'exact' },
-        )
-        .eq('student_id', user.id)
-        .eq('status', 'active')
-        .order('last_activity_at', { ascending: false })
-        .limit(4),
-      recentResults(user.id, locale),
-      supabase
-        .from('lab_sessions')
-        .select('id, lab_id, updated_at, labs(code, status, lab_translations(locale, title))')
-        .eq('student_id', user.id)
-        .order('updated_at', { ascending: false })
-        .limit(20),
-      supabase
-        .from('student_profiles')
-        .select('username, grade')
-        .eq('profile_id', user.id)
-        .single(),
-    ]);
+  const [
+    { data: runRows, count: activeRuns },
+    results,
+    { data: labRows },
+    { data: student },
+    progress,
+  ] = await Promise.all([
+    supabase
+      .from('trainer_runs')
+      .select(
+        'id, difficulty, solved, target, topics(slug, subject_code, topic_contents(locale, title))',
+        { count: 'exact' },
+      )
+      .eq('student_id', user.id)
+      .eq('status', 'active')
+      .order('last_activity_at', { ascending: false })
+      .limit(4),
+    recentResults(user.id, locale),
+    supabase
+      .from('lab_sessions')
+      .select('id, lab_id, updated_at, labs(code, status, lab_translations(locale, title))')
+      .eq('student_id', user.id)
+      .order('updated_at', { ascending: false })
+      .limit(20),
+    supabase.from('student_profiles').select('username, grade').eq('profile_id', user.id).single(),
+    studentProgress(user.id),
+  ]);
+  const titles = await topicTitles(
+    progress.month.weak.map((w) => w.topic),
+    locale,
+  );
   // Latest session per lab ("continue" opens the lab with the saved parameters).
   const seen = new Set<string>();
   const labs = (labRows ?? [])
@@ -77,6 +84,8 @@ export default async function StudentPage({ params }: PageProps<'/[locale]/app'>
       labs={labs}
       results={results.slice(0, 4)}
       today={new Date()}
+      progress={progress}
+      titles={titles}
     />
   );
 }

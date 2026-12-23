@@ -73,6 +73,13 @@ export function ChildCard({
         </div>
       ) : null}
 
+      <Link
+        href={`/parent/children/${child.id}`}
+        className="inline-flex min-h-11 items-center justify-center rounded-md border border-border px-4 text-sm font-medium hover:bg-surface-muted"
+      >
+        {t('child.open')}
+      </Link>
+
       <details className="rounded-md border border-border">
         <summary className="flex min-h-11 cursor-pointer items-center px-4 text-sm font-medium">
           {t('setPassword.title')}

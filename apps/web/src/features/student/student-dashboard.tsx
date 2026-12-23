@@ -4,6 +4,9 @@ import { ArrowRight, ArrowUpRight, FlaskConical, Plus } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
 import { SUBJECTS } from '@/features/content/queries';
 import { SubjectArt } from '@/features/content/subject-art';
+import { ProgressSection } from '@/features/progress/progress-section';
+import type { TopicTitles } from '@/features/progress/queries';
+import type { StudentProgress } from '@/features/progress/schema';
 import { Link } from '@/i18n/navigation';
 
 export interface DashboardRun {
@@ -37,6 +40,9 @@ export interface StudentDashboardProps {
   results: DashboardResult[];
   /** "Today" in the school's time zone; passed in so tests and previews are stable. */
   today: Date;
+  progress: StudentProgress;
+  /** Titles of the topics to repeat. */
+  titles: TopicTitles;
 }
 
 const subjectTone: Record<Subject, { tint: string; text: string; bar: Subject }> = {
@@ -78,6 +84,8 @@ export async function StudentDashboard({
   labs,
   results,
   today,
+  progress,
+  titles,
 }: StudentDashboardProps) {
   const t = await getTranslations('student');
   const h = await getTranslations('studentHome');
@@ -342,6 +350,8 @@ export async function StudentDashboard({
           </section>
         </div>
       </div>
+
+      <ProgressSection progress={progress} titles={titles} locale={locale} />
     </div>
   );
 }

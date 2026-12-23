@@ -3,6 +3,7 @@ import { checkAnswer, type Answer, type Difficulty, type Expected } from '@knj/t
 import type { Locale } from '@knj/i18n';
 import { createAdminClient } from '@/lib/supabase/admin';
 import { issueTask } from '@/features/practice/engine-server';
+import { refreshProgress } from '@/features/progress/queries';
 import { parseCounts, scopeTopicIds } from './scope';
 
 /** Grace period after the deadline for the auto-submit request to arrive. */
@@ -103,7 +104,7 @@ export async function finishTest(
 
   const { data: items } = await admin
     .from('task_instances')
-    .select('id, task_instance_keys(expected), attempt_answers(id)')
+    .select('id, task_instance_keys(expected), attempt_answers(id), task_templates(topic_id)')
     .eq('attempt_id', attemptId)
     .order('position');
   let score = 0;
@@ -135,5 +136,9 @@ export async function finishTest(
     .from('attempts')
     .update({ score: Math.round(score * 100) / 100, max_score: (items ?? []).length })
     .eq('id', attemptId);
+  await refreshProgress(
+    studentId,
+    (items ?? []).flatMap((i) => (i.task_templates ? [i.task_templates.topic_id] : [])),
+  );
   return 'finished';
 }

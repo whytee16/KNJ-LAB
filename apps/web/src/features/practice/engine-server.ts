@@ -159,6 +159,7 @@ export type AnswerOutcome =
       trainerRunId: string | null;
       /** Set when the task is a lab question (the attempt belongs to a lab). */
       labAttemptId: string | null;
+      topicId: string | null;
     };
 
 /**
@@ -177,7 +178,7 @@ export async function answerTask(opts: {
   const { data: instance } = await admin
     .from('task_instances')
     .select(
-      'id, student_id, attempt_id, prompt, attempts(finished_at, deadline_at, trainer_run_id, lab_id), task_instance_keys(expected, solution), attempt_answers(status, score)',
+      'id, student_id, attempt_id, prompt, task_templates(topic_id), attempts(finished_at, deadline_at, trainer_run_id, lab_id), task_instance_keys(expected, solution), attempt_answers(status, score)',
     )
     .eq('id', opts.instanceId)
     .maybeSingle();
@@ -195,6 +196,7 @@ export async function answerTask(opts: {
 
   const trainerRunId = instance.attempts?.trainer_run_id ?? null;
   const labAttemptId = instance.attempts?.lab_id ? instance.attempt_id : null;
+  const topicId = instance.task_templates?.topic_id ?? null;
   const previous = instance.attempt_answers;
   if (previous)
     return {
@@ -203,6 +205,7 @@ export async function answerTask(opts: {
       firstTime: false,
       trainerRunId,
       labAttemptId,
+      topicId,
     };
 
   const attempt = instance.attempts;
@@ -237,6 +240,7 @@ export async function answerTask(opts: {
           firstTime: false,
           trainerRunId,
           labAttemptId,
+          topicId,
         };
     }
     throw new Error(`answer insert failed: ${error.message}`);
@@ -247,6 +251,7 @@ export async function answerTask(opts: {
     firstTime: true,
     trainerRunId,
     labAttemptId,
+    topicId,
   };
 }
 

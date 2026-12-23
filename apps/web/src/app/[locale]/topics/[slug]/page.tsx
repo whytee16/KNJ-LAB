@@ -8,6 +8,9 @@ import { TopicContent } from '@/features/content/topic-content';
 import { TopicExamples } from '@/features/content/topic-examples';
 import { TopicProvenance } from '@/features/content/topic-provenance';
 import { TopicLabs } from '@/features/labs/topic-labs';
+import { TopicMastery } from '@/features/progress/topic-mastery';
+import { getCurrentUser } from '@/server/authz';
+import { isSupabaseConfigured } from '@/lib/env';
 import { PracticeBlock } from '@/features/practice/practice-block';
 import { TopicTests } from '@/features/tests/topic-tests';
 import { isStaffPreview } from '@/features/preview/server';
@@ -38,6 +41,7 @@ export default async function TopicPage({
   const staff = await isStaffPreview();
   const topic = await getTopicPage(slug, locale, { staff });
   if (!topic) notFound();
+  const student = isSupabaseConfigured() && (await getCurrentUser())?.role === 'student';
   const t = await getTranslations('topic');
   const pv = await getTranslations('preview');
   const learn = await getTranslations('learn');
@@ -105,6 +109,7 @@ export default async function TopicPage({
           <PracticeBlock topicId={topic.id} slug={topic.slug} locale={locale} level={level} />
         )}
         <TopicTests topicId={topic.id} locale={locale} />
+        {student ? <TopicMastery topicId={topic.id} /> : null}
       </Container>
     </PublicShell>
   );

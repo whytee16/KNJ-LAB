@@ -23,6 +23,42 @@ export type Database = {
   };
   public: {
     Tables: {
+      achievements: {
+        Row: {
+          code: string;
+          kind: string;
+          sort: number;
+          subject_code: string | null;
+          threshold: number;
+          xp: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          code: string;
+          kind: string;
+          sort: number;
+          subject_code?: string | null;
+          threshold: number;
+          xp: number;
+        };
+        Update: {
+          code?: string;
+          kind?: string;
+          sort?: number;
+          subject_code?: string | null;
+          threshold?: number;
+          xp?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'achievements_subject_code_fkey';
+            columns: ['subject_code'];
+            isOneToOne: false;
+            referencedRelation: 'subjects';
+            referencedColumns: ['code'];
+          },
+        ];
+      };
       attempt_answers: {
         Row: {
           answer: NonNullable<Json>;
@@ -231,12 +267,12 @@ export type Database = {
         Row: {
           created_at: string;
           errors: number;
-          flags: Json;
+          flags: NonNullable<Json>;
           id: string;
           locale: Database['public']['Enums']['app_locale'];
           ran_by: string | null;
           runs: number;
-          template_versions: Json;
+          template_versions: NonNullable<Json>;
           topic_id: string;
           topic_version: string | null;
           warnings: number;
@@ -245,12 +281,12 @@ export type Database = {
         Insert: {
           created_at?: string;
           errors: number;
-          flags: Json;
+          flags: NonNullable<Json>;
           id?: string;
           locale?: Database['public']['Enums']['app_locale'];
           ran_by?: string | null;
           runs: number;
-          template_versions: Json;
+          template_versions: NonNullable<Json>;
           topic_id: string;
           topic_version?: string | null;
           warnings: number;
@@ -258,21 +294,35 @@ export type Database = {
         Update: {
           created_at?: string;
           errors?: number;
-          flags?: Json;
+          flags?: NonNullable<Json>;
           id?: string;
           locale?: Database['public']['Enums']['app_locale'];
           ran_by?: string | null;
           runs?: number;
-          template_versions?: Json;
+          template_versions?: NonNullable<Json>;
           topic_id?: string;
           topic_version?: string | null;
           warnings?: number;
         };
-        Relationships: [];
+        Relationships: [
+          {
+            foreignKeyName: 'content_autochecks_ran_by_fkey';
+            columns: ['ran_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'content_autochecks_topic_id_fkey';
+            columns: ['topic_id'];
+            isOneToOne: false;
+            referencedRelation: 'topics';
+            referencedColumns: ['id'];
+          },
+        ];
       };
       content_reports: {
         Row: {
-          suspended_version: number | null;
           created_at: string;
           id: string;
           instance_id: string | null;
@@ -281,11 +331,11 @@ export type Database = {
           resolved_at: string | null;
           resolved_by: string | null;
           status: Database['public']['Enums']['report_status'];
+          suspended_version: number | null;
           template_id: string | null;
         };
         ComputedFields: never;
         Insert: {
-          suspended_version?: number | null;
           created_at?: string;
           id?: string;
           instance_id?: string | null;
@@ -294,10 +344,10 @@ export type Database = {
           resolved_at?: string | null;
           resolved_by?: string | null;
           status?: Database['public']['Enums']['report_status'];
+          suspended_version?: number | null;
           template_id?: string | null;
         };
         Update: {
-          suspended_version?: number | null;
           created_at?: string;
           id?: string;
           instance_id?: string | null;
@@ -306,6 +356,7 @@ export type Database = {
           resolved_at?: string | null;
           resolved_by?: string | null;
           status?: Database['public']['Enums']['report_status'];
+          suspended_version?: number | null;
           template_id?: string | null;
         };
         Relationships: [
@@ -342,13 +393,13 @@ export type Database = {
       content_reviews: {
         Row: {
           autocheck_id: string | null;
-          method: string;
           correctness_ok: boolean;
           created_at: string;
           difficulty_ok: boolean;
           id: string;
           kind: string;
           locale: Database['public']['Enums']['app_locale'];
+          method: string;
           note: string | null;
           passed: boolean | null;
           pedagogy_ok: boolean;
@@ -359,13 +410,13 @@ export type Database = {
         ComputedFields: never;
         Insert: {
           autocheck_id?: string | null;
-          method?: string;
           correctness_ok: boolean;
           created_at?: string;
           difficulty_ok: boolean;
           id?: string;
           kind: string;
           locale?: Database['public']['Enums']['app_locale'];
+          method?: string;
           note?: string | null;
           passed?: never;
           pedagogy_ok: boolean;
@@ -375,13 +426,13 @@ export type Database = {
         };
         Update: {
           autocheck_id?: string | null;
-          method?: string;
           correctness_ok?: boolean;
           created_at?: string;
           difficulty_ok?: boolean;
           id?: string;
           kind?: string;
           locale?: Database['public']['Enums']['app_locale'];
+          method?: string;
           note?: string | null;
           passed?: never;
           pedagogy_ok?: boolean;
@@ -390,6 +441,13 @@ export type Database = {
           target_version?: string;
         };
         Relationships: [
+          {
+            foreignKeyName: 'content_reviews_autocheck_id_fkey';
+            columns: ['autocheck_id'];
+            isOneToOne: false;
+            referencedRelation: 'content_autochecks';
+            referencedColumns: ['id'];
+          },
           {
             foreignKeyName: 'content_reviews_reviewer_id_fkey';
             columns: ['reviewer_id'];
@@ -1065,6 +1123,45 @@ export type Database = {
         };
         Relationships: [];
       };
+      parent_reports: {
+        Row: {
+          created_at: string;
+          data: NonNullable<Json>;
+          id: string;
+          notified_at: string | null;
+          period_end: string;
+          period_start: string;
+          student_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          data: NonNullable<Json>;
+          id?: string;
+          notified_at?: string | null;
+          period_end: string;
+          period_start: string;
+          student_id: string;
+        };
+        Update: {
+          created_at?: string;
+          data?: NonNullable<Json>;
+          id?: string;
+          notified_at?: string | null;
+          period_end?: string;
+          period_start?: string;
+          student_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'parent_reports_student_id_fkey';
+            columns: ['student_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       parent_student_links: {
         Row: {
           created_at: string;
@@ -1132,6 +1229,34 @@ export type Database = {
           locale?: Database['public']['Enums']['app_locale'];
           role?: Database['public']['Enums']['app_role'];
           timezone?: string;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
+      progress_settings: {
+        Row: {
+          id: boolean;
+          mastery_accuracy: number;
+          mastery_min_answers: number;
+          mastery_test: number;
+          mastery_window: number;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          id?: boolean;
+          mastery_accuracy?: number;
+          mastery_min_answers?: number;
+          mastery_test?: number;
+          mastery_window?: number;
+          updated_at?: string;
+        };
+        Update: {
+          id?: boolean;
+          mastery_accuracy?: number;
+          mastery_min_answers?: number;
+          mastery_test?: number;
+          mastery_window?: number;
           updated_at?: string;
         };
         Relationships: [];
@@ -1333,7 +1458,6 @@ export type Database = {
       };
       task_templates: {
         Row: {
-          suspended_report_id: string | null;
           content_origin: Database['public']['Enums']['content_origin'];
           created_at: string;
           created_by: string | null;
@@ -1345,6 +1469,7 @@ export type Database = {
           source: string | null;
           spec: NonNullable<Json>;
           status: Database['public']['Enums']['formula_status'];
+          suspended_report_id: string | null;
           topic_id: string;
           type: Database['public']['Enums']['task_type'];
           updated_at: string;
@@ -1352,7 +1477,6 @@ export type Database = {
         };
         ComputedFields: never;
         Insert: {
-          suspended_report_id?: string | null;
           content_origin?: Database['public']['Enums']['content_origin'];
           created_at?: string;
           created_by?: string | null;
@@ -1364,13 +1488,13 @@ export type Database = {
           source?: string | null;
           spec: NonNullable<Json>;
           status?: Database['public']['Enums']['formula_status'];
+          suspended_report_id?: string | null;
           topic_id: string;
           type: Database['public']['Enums']['task_type'];
           updated_at?: string;
           version?: number;
         };
         Update: {
-          suspended_report_id?: string | null;
           content_origin?: Database['public']['Enums']['content_origin'];
           created_at?: string;
           created_by?: string | null;
@@ -1382,6 +1506,7 @@ export type Database = {
           source?: string | null;
           spec?: NonNullable<Json>;
           status?: Database['public']['Enums']['formula_status'];
+          suspended_report_id?: string | null;
           topic_id?: string;
           type?: Database['public']['Enums']['task_type'];
           updated_at?: string;
@@ -1400,6 +1525,13 @@ export type Database = {
             columns: ['reviewed_by'];
             isOneToOne: false;
             referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'task_templates_suspended_report_id_fkey';
+            columns: ['suspended_report_id'];
+            isOneToOne: false;
+            referencedRelation: 'content_reports';
             referencedColumns: ['id'];
           },
           {
@@ -1534,8 +1666,8 @@ export type Database = {
       };
       topic_contents: {
         Row: {
-          checked_method: string | null;
           checked_at: string | null;
+          checked_method: string | null;
           locale: Database['public']['Enums']['app_locale'];
           mistakes: string[];
           objectives: string[];
@@ -1550,8 +1682,8 @@ export type Database = {
         };
         ComputedFields: never;
         Insert: {
-          checked_method?: string | null;
           checked_at?: string | null;
+          checked_method?: string | null;
           locale: Database['public']['Enums']['app_locale'];
           mistakes?: string[];
           objectives?: string[];
@@ -1565,8 +1697,8 @@ export type Database = {
           version?: number;
         };
         Update: {
-          checked_method?: string | null;
           checked_at?: string | null;
+          checked_method?: string | null;
           locale?: Database['public']['Enums']['app_locale'];
           mistakes?: string[];
           objectives?: string[];
@@ -1679,6 +1811,46 @@ export type Database = {
           },
         ];
       };
+      topic_mastery: {
+        Row: {
+          accuracy_by_level: NonNullable<Json>;
+          mastered_at: string;
+          student_id: string;
+          test_best: number;
+          topic_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          accuracy_by_level: NonNullable<Json>;
+          mastered_at?: string;
+          student_id: string;
+          test_best: number;
+          topic_id: string;
+        };
+        Update: {
+          accuracy_by_level?: NonNullable<Json>;
+          mastered_at?: string;
+          student_id?: string;
+          test_best?: number;
+          topic_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'topic_mastery_student_id_fkey';
+            columns: ['student_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'topic_mastery_topic_id_fkey';
+            columns: ['topic_id'];
+            isOneToOne: false;
+            referencedRelation: 'topics';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       topics: {
         Row: {
           created_at: string;
@@ -1780,6 +1952,40 @@ export type Database = {
           },
         ];
       };
+      user_achievements: {
+        Row: {
+          code: string;
+          earned_at: string;
+          student_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          code: string;
+          earned_at?: string;
+          student_id: string;
+        };
+        Update: {
+          code?: string;
+          earned_at?: string;
+          student_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'user_achievements_code_fkey';
+            columns: ['code'];
+            isOneToOne: false;
+            referencedRelation: 'achievements';
+            referencedColumns: ['code'];
+          },
+          {
+            foreignKeyName: 'user_achievements_student_id_fkey';
+            columns: ['student_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
     };
     Views: {
       [_ in never]: never;
@@ -1819,6 +2025,7 @@ export type Database = {
           role: Database['public']['Enums']['app_role'];
         }[];
       };
+      generate_parent_reports: { Args: { p_today?: string }; Returns: number };
       grant_entitlement: {
         Args: { p_days: number; p_reason: string; p_student: string };
         Returns: string;
@@ -1830,6 +2037,17 @@ export type Database = {
       rate_limit_hit: {
         Args: { p_key: string; p_max: number; p_window_seconds: number };
         Returns: boolean;
+      };
+      record_topic_autocheck: {
+        Args: {
+          p_flags: Json;
+          p_locale: Database['public']['Enums']['app_locale'];
+          p_runs: number;
+          p_template_versions: Json;
+          p_topic: string;
+          p_topic_version: string;
+        };
+        Returns: string;
       };
       record_trainer_answer: {
         Args: { p_correct: boolean; p_run: string };
@@ -1853,6 +2071,7 @@ export type Database = {
           isSetofReturn: false;
         };
       };
+      refresh_progress: { Args: { p_student: string; p_topics: string[] }; Returns: string[] };
       register_student: {
         Args: {
           p_consent_version: string;
@@ -1865,6 +2084,7 @@ export type Database = {
         };
         Returns: undefined;
       };
+      reject_content_report: { Args: { p_report: string }; Returns: boolean };
       request_topic_changes: {
         Args: {
           p_locale: Database['public']['Enums']['app_locale'];
@@ -1873,18 +2093,6 @@ export type Database = {
         };
         Returns: undefined;
       };
-      record_topic_autocheck: {
-        Args: {
-          p_flags: Json;
-          p_locale: Database['public']['Enums']['app_locale'];
-          p_runs: number;
-          p_template_versions: Json;
-          p_topic: string;
-          p_topic_version: string | null;
-        };
-        Returns: string;
-      };
-      reject_content_report: { Args: { p_report: string }; Returns: boolean };
       review_content: {
         Args: {
           p_correct: boolean;
@@ -1896,10 +2104,6 @@ export type Database = {
           p_pedagogy: boolean;
         };
         Returns: string;
-      };
-      topic_autocheck_state: {
-        Args: { p_locale?: Database['public']['Enums']['app_locale']; p_topic: string };
-        Returns: { template_versions: Json; topic_version: string | null }[];
       };
       revoke_entitlement: { Args: { p_id: string }; Returns: undefined };
       set_formula_status: {
@@ -1922,10 +2126,19 @@ export type Database = {
         Args: { p_role: Database['public']['Enums']['app_role']; p_user: string };
         Returns: undefined;
       };
+      student_progress: { Args: { p_student: string }; Returns: Json };
       submit_topic_draft: {
         Args: { p_locale: Database['public']['Enums']['app_locale']; p_topic: string };
         Returns: undefined;
       };
+      topic_autocheck_state: {
+        Args: { p_locale?: Database['public']['Enums']['app_locale']; p_topic: string };
+        Returns: {
+          template_versions: Json;
+          topic_version: string;
+        }[];
+      };
+      topic_progress: { Args: { p_topic: string }; Returns: Json };
       unpublish_topic: {
         Args: { p_locale: Database['public']['Enums']['app_locale']; p_topic: string };
         Returns: undefined;
