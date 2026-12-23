@@ -109,7 +109,7 @@ function Scene({
 }) {
   const sol = solveThermo(state);
   const free = hidden === null;
-  const show = (k: string, digits = 4) =>
+  const show = (k: string, digits = 3) =>
     !free ? '?' : values[k] === undefined ? '—' : fmtNum(values[k]!, digits);
   const sub = state[state.scene] as Record<string, unknown>;
   const setSub = (p: Record<string, unknown>) =>
@@ -728,10 +728,11 @@ function Flows({
         <marker
           id="thermo-flow-arrow"
           viewBox="0 0 10 10"
-          refX="5"
+          refX="8"
           refY="5"
-          markerWidth="3"
-          markerHeight="3"
+          markerWidth="14"
+          markerHeight="14"
+          markerUnits="userSpaceOnUse"
           orient="auto"
         >
           <path d="M0,0 L10,5 L0,10 z" className="fill-text" />
@@ -745,40 +746,34 @@ function Flows({
       <text x={160} y={227} textAnchor="middle" className="fill-white text-sm font-semibold">
         {`${t('cold')}${temp(e.Tc)}`}
       </text>
-      <circle
-        cx={160}
-        cy={125}
-        r={30}
-        className="fill-surface-sunken stroke-text"
-        strokeWidth={2}
-      />
-      <text x={160} y={130} textAnchor="middle" className="fill-text text-xs font-semibold">
+      <circle cx={160} cy={125} r={42} fill="#fff" className="stroke-text" strokeWidth={2} />
+      <text x={160} y={130} textAnchor="middle" className="fill-text font-semibold" fontSize={11}>
         {t(`machineShort.${e.machine}`)}
       </text>
       <line
         x1={160}
         x2={160}
-        y1={down ? 48 : 93}
-        y2={down ? 93 : 48}
+        y1={down ? 48 : 83}
+        y2={down ? 83 : 48}
         stroke={HOT}
         strokeWidth={w(Q1)}
         markerEnd="url(#thermo-flow-arrow)"
         data-testid="thermo-flow-Q1"
       />
-      <text x={170} y={72} className="fill-text text-xs">{`Q₁ = ${num(Q1)}`}</text>
+      <text x={190} y={68} className="fill-text text-xs">{`Q₁ = ${num(Q1)}`}</text>
       <line
         x1={160}
         x2={160}
-        y1={down ? 157 : 202}
-        y2={down ? 202 : 157}
+        y1={down ? 167 : 202}
+        y2={down ? 202 : 167}
         stroke={COLD}
         strokeWidth={w(Q2)}
         markerEnd="url(#thermo-flow-arrow)"
       />
-      <text x={170} y={184} className="fill-text text-xs">{`Q₂ = ${num(Q2)}`}</text>
+      <text x={190} y={188} className="fill-text text-xs">{`Q₂ = ${num(Q2)}`}</text>
       <line
-        x1={down ? 192 : 300}
-        x2={down ? 300 : 192}
+        x1={down ? 202 : 300}
+        x2={down ? 300 : 202}
         y1={125}
         y2={125}
         className="stroke-accent"
