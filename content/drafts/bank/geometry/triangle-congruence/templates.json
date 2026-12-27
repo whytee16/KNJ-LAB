@@ -960,7 +960,7 @@
         {
           "name": "p",
           "kind": "choice",
-          "values": [20, 25, 30]
+          "values": [20, 22, 25]
         },
         {
           "name": "a",
@@ -973,7 +973,7 @@
           "values": [5, 8]
         }
       ],
-      "constraints": [],
+      "constraints": ["p - a - c < a + c", "p - a - c > abs(a - c)"],
       "answer": "p - a - c",
       "tolerance": {}
     },
@@ -1822,7 +1822,7 @@
           "values": [2, 4]
         }
       ],
-      "constraints": [],
+      "constraints": ["p - 2 * a - d < 2 * a + d", "p - 2 * a - d > d"],
       "answer": "p - 2 * a - d",
       "tolerance": {}
     },

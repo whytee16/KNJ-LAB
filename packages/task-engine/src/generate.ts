@@ -14,6 +14,8 @@ export interface TaskPrompt {
   left?: { id: string; text: string }[];
   right?: { id: string; text: string }[];
   unit?: string;
+  /** Number answers: decimal places the answer is rounded to, so the student knows the rule. */
+  decimals?: number;
   variables?: string[];
   hints: string[];
   /** Laid-out drawing (plain primitives) when the template has a figure. */
@@ -153,6 +155,7 @@ export function generateTask(
         unit: spec.unit,
       };
       if (spec.unit) prompt.unit = spec.unit;
+      if (spec.decimals !== undefined) prompt.decimals = spec.decimals;
       break;
     }
     case 'formula': {
@@ -200,10 +203,13 @@ export function generateTask(
       const right = shuffle(
         texts.matches.map((text, index) => ({ index, text: sub(text) })),
         rand,
-      ).map((o, i) => ({ ...o, id: `r${i + 1}` }));
-      prompt.right = right.map(({ id, text }) => ({ id, text }));
+      );
+      // Equal right items are one item: the student cannot tell them apart.
+      const idOf = new Map<string, string>();
+      for (const r of right) if (!idOf.has(r.text)) idOf.set(r.text, `r${idOf.size + 1}`);
+      prompt.right = [...idOf].map(([text, id]) => ({ id, text }));
       const pairs: Record<string, string> = {};
-      for (const r of right) pairs[`l${r.index + 1}`] = r.id;
+      for (const r of right) pairs[`l${r.index + 1}`] = idOf.get(r.text)!;
       expected = { type: 'matching', pairs };
       break;
     }

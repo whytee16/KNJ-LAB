@@ -2360,8 +2360,8 @@
           "values": [5, 7]
         }
       ],
-      "constraints": [],
-      "answer": "sqrt(abs(p^2 + r^2 - q^2))",
+      "constraints": ["p^2 + r^2 > q^2"],
+      "answer": "sqrt(p^2 + r^2 - q^2)",
       "tolerance": {},
       "decimals": 2
     },

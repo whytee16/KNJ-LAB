@@ -665,7 +665,7 @@
     },
     "texts": {
       "ru": {
-        "statement": "Функция $y = \\log_a x$ обратна к функции $y = ___$ (запишите выражение).",
+        "statement": "Функция $y = \\log_a x$ обратна к функции $y$ = ___ (запишите выражение).",
         "hints": [],
         "solution": "Взаимно обратные функции.",
         "accepted": ["a^x", "aˣ"]
@@ -1145,31 +1145,20 @@
       "type": "number",
       "params": [
         {
-          "name": "a",
-          "kind": "choice",
-          "values": [2, 3]
-        },
-        {
-          "name": "b",
-          "kind": "choice",
-          "values": [5, 7]
-        },
-        {
           "name": "k",
           "kind": "choice",
-          "values": [0.25, 0.5, 2]
+          "values": [0.2, 0.25, 0.5, 2, 4]
         }
       ],
       "constraints": [],
       "answer": "1 / k",
-      "tolerance": {},
-      "decimals": 2
+      "tolerance": {}
     },
     "texts": {
       "ru": {
-        "statement": "Найдите $\\log_{ {{a}} } {{b}}$, если $\\log_{ {{b}} } {{a}} = {{k}}$ (до сотых).",
+        "statement": "Известно, что $\\log_b a = {{k}}$ ($a > 0$, $b > 0$, $a \\ne 1$, $b \\ne 1$). Найдите $\\log_a b$.",
         "hints": [],
-        "solution": "$\\log_a b = \\dfrac{1}{\\log_b a}$."
+        "solution": "$\\log_a b = \\dfrac{1}{\\log_b a} = \\dfrac{1}{ {{k}} }$."
       }
     }
   },
@@ -1428,7 +1417,7 @@
     },
     "texts": {
       "ru": {
-        "statement": "Если $\\log_a b > 0$ и $a > 1$, то $b ___ 1$ (впишите знак).",
+        "statement": "Если $\\log_a b > 0$ и $a > 1$, то $b$ ___ $1$ (впишите знак).",
         "hints": [],
         "solution": "Возрастание логарифма.",
         "accepted": [">"]

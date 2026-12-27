@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Loads automatically prepared drafts from content/drafts into the database, marked `ai_draft`.
-// Existing topics, lab texts and their templates are never overwritten; the one exception is a figure
-// added to a template that is still an untouched draft (see below). Publishing stays blocked
+// Existing topics, lab texts and their templates are never overwritten; the exceptions are
+// a figure added later and a corrected template (content/drafts/fixes), and only while the template
+// in the database is still an untouched draft (see below). Publishing stays blocked
 // until a reviewer confirms in the studio that a teacher checked the text (review_content, three criteria).
 //   DATABASE_URL=postgresql://... node --experimental-strip-types scripts/import-drafts.ts
 import { readdirSync, readFileSync, existsSync, statSync } from 'node:fs';
@@ -89,6 +90,16 @@ for (const dir of bundles) {
   }
 }
 
+// Corrected templates: content/drafts/fixes/<date>.json keeps the text and spec as imported earlier,
+// by draft key, so that a draft nobody has changed can be told from one a teacher has edited.
+type Fix = { spec: unknown; texts: unknown };
+const fixes = new Map<string, Fix[]>();
+const fixDir = join(root, 'fixes');
+for (const f of existsSync(fixDir) ? readdirSync(fixDir).sort() : [])
+  if (f.endsWith('.json'))
+    for (const [key, old] of Object.entries(read<Record<string, Fix>>(join(fixDir, f)) ?? {}))
+      fixes.set(key, [...(fixes.get(key) ?? []), old]);
+
 const sql = postgres(url, { max: 1, onnotice: () => {} });
 try {
   await sql.begin(async (tx) => {
@@ -160,6 +171,7 @@ try {
         // Every template has a stable key: a second run adds only templates that are new.
         let created = 0;
         let figures = 0;
+        let fixed = 0;
         const [maxPos] = labId
           ? await tx<
               { p: number }[]
@@ -174,6 +186,22 @@ try {
             on conflict (draft_key) do nothing
             returning id`;
           if (!tpl) {
+            // A correction replaces the draft only if spec and text are exactly the ones it corrects.
+            for (const old of fixes.get(key) ?? []) {
+              const was = tx.json(old.spec as never);
+              const [row] = await tx<{ id: string }[]>`
+                update public.task_templates t set spec = ${tx.json(t.spec as never)}
+                 where draft_key = ${key} and content_origin = 'ai_draft' and status = 'draft'
+                   and spec - 'figure' - 'lab' = ${was}::jsonb - 'figure' - 'lab'
+                   and exists (select 1 from public.task_template_texts x where x.template_id = t.id
+                                and x.locale = 'ru' and x.texts = ${tx.json(old.texts as never)}::jsonb)
+                returning id`;
+              if (!row) continue;
+              await tx`update public.task_template_texts set texts = ${tx.json(t.texts.ru as never)}
+                        where template_id = ${row.id} and locale = 'ru'`;
+              fixed++;
+              break;
+            }
             // A figure or a lab link added to the draft later reaches the database only while the
             // template is an untouched draft: still ai_draft, not published, and the rest of the spec
             // exactly as imported. Anything a teacher has edited or checked is left alone.
@@ -201,7 +229,8 @@ try {
         }
         console.log(
           `${name}: ${created} templates created (ai_draft, draft), ${templates.length - created} already there` +
-            (figures ? `, ${figures} figures or lab links added` : ''),
+            (figures ? `, ${figures} figures or lab links added` : '') +
+            (fixed ? `, ${fixed} corrected` : ''),
         );
       } else if (templates.length) console.log(`${name}: templates skipped (no topic)`);
     }

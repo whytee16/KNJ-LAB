@@ -2431,7 +2431,7 @@
           "values": [12, 15, 21]
         }
       ],
-      "constraints": [],
+      "constraints": ["p >= 3 * sqrt(3) * r"],
       "derived": [
         {
           "name": "s",
@@ -2663,7 +2663,7 @@
         {
           "name": "p",
           "kind": "choice",
-          "values": [2, 3]
+          "values": [3, 4]
         },
         {
           "name": "q",
@@ -2676,7 +2676,12 @@
           "values": [5, 8]
         }
       ],
-      "constraints": [],
+      "constraints": [
+        "p != q",
+        "1 / p < 1 / q + 1 / r",
+        "1 / q < 1 / p + 1 / r",
+        "1 / r < 1 / p + 1 / q"
+      ],
       "answer": "q / p",
       "tolerance": {},
       "decimals": 2

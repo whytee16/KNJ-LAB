@@ -71,6 +71,31 @@ describe('generation', () => {
     expect(right?.text).toBe('три');
   });
 
+  it('tells the student how to round a number answer', () => {
+    const third = { type: 'number', params: [], answer: '1 / 3' };
+    const texts = taskTextsSchema.parse({ statement: '1 : 3' });
+    const rounded = generateTask(taskSpecSchema.parse({ ...third, decimals: 2 }), texts, 1, 'ru');
+    expect(rounded.prompt.decimals).toBe(2);
+    expect(checkAnswer(rounded.expected, '0,33').status).toBe('correct');
+    const exact = generateTask(taskSpecSchema.parse(third), texts, 1, 'ru');
+    expect(exact.prompt).not.toHaveProperty('decimals');
+  });
+
+  it('shows equal matching items once, so either pair is right', () => {
+    const texts = taskTextsSchema.parse({
+      statement: 'Период',
+      options: ['Длина ×4', 'Масса ×4', 'Амплитуда ×2'],
+      matches: ['×2', 'не изменится', 'не изменится'],
+    });
+    for (let seed = 1; seed <= 20; seed++) {
+      const t = generateTask(taskSpecSchema.parse({ type: 'matching' }), texts, seed, 'ru');
+      expect(t.prompt.right!.map((r) => r.text).sort()).toEqual(['×2', 'не изменится']);
+      const id = (text: string) => t.prompt.right!.find((r) => r.text === text)!.id;
+      const answer = { l1: id('×2'), l2: id('не изменится'), l3: id('не изменится') };
+      expect(checkAnswer(t.expected, answer).status).toBe('correct');
+    }
+  });
+
   it('passes the task numbers to its lab, without the answer', () => {
     const speed = taskSpecSchema.parse({
       type: 'number',

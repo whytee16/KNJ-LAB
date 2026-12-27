@@ -2638,7 +2638,7 @@
         {
           "name": "r",
           "kind": "choice",
-          "values": [2, 3, 4]
+          "values": [1, 2, 3]
         },
         {
           "name": "p",
@@ -2646,7 +2646,7 @@
           "values": [24, 30, 36]
         }
       ],
-      "constraints": [],
+      "constraints": ["p >= 6 * sqrt(3) * r"],
       "answer": "p * r / 2",
       "tolerance": {}
     },

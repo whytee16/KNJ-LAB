@@ -2351,7 +2351,7 @@
           "values": [3, 5]
         }
       ],
-      "constraints": [],
+      "constraints": ["mod(b * q, p) == 0"],
       "answer": "b * q / p",
       "tolerance": {}
     },
@@ -2380,7 +2380,7 @@
           "values": [7, 9]
         }
       ],
-      "constraints": [],
+      "constraints": ["2 * h < a"],
       "answer": "2 * h",
       "tolerance": {}
     },

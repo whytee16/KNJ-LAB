@@ -254,10 +254,10 @@
         {
           "name": "k",
           "kind": "choice",
-          "values": [2, 4, 6]
+          "values": [2, 3, 4]
         }
       ],
-      "constraints": [],
+      "constraints": ["mod(p, k) == 0"],
       "answer": "p / k",
       "tolerance": {},
       "unit": "Н"
