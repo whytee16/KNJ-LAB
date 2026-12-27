@@ -1999,7 +1999,7 @@
           "values": [2, 5, 7]
         }
       ],
-      "constraints": [],
+      "constraints": ["m >= abs(p - q)", "m <= p + q"],
       "answer": "(p^2 + q^2 - m^2) / 2",
       "tolerance": {},
       "decimals": 1

@@ -49,6 +49,7 @@ export async function renderPrompt(
         )
       : undefined,
     unit: prompt.unit,
+    decimals: prompt.decimals,
     variables: prompt.variables,
     hintsHtml: await Promise.all(prompt.hints.map(md)),
     figure: prompt.figure,
