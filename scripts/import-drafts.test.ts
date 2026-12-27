@@ -82,6 +82,36 @@ test(
       write(true);
       assert.match(run(), /1 figures or lab links added/);
       assert.deepEqual(await figures(), [true, false, false]);
+      // A correction replaces only the draft that is still as imported (#1), once.
+      const now = [1, 2, 3].map((k) => template(k, fig));
+      mkdirSync(join(root, 'fixes'));
+      writeFileSync(
+        join(root, 'fixes', '2026-01-01.json'),
+        JSON.stringify(
+          Object.fromEntries(
+            now.map((t, i) => [
+              `bank/geometry/${slug}#${i + 1}`,
+              { spec: t.spec, texts: t.texts.ru },
+            ]),
+          ),
+        ),
+      );
+      writeFileSync(
+        join(dir, 'templates.json'),
+        JSON.stringify(
+          now.map((t) => ({ ...t, texts: { ru: { ...t.texts.ru, solution: 'fixed' } } })),
+        ),
+      );
+      assert.match(run(), /1 corrected/);
+      assert.doesNotMatch(run(), /corrected/);
+      const solutions = await sql<{ s: string }[]>`
+        select x.texts ->> 'solution' as s from public.task_templates t
+          join public.task_template_texts x on x.template_id = t.id
+         where t.draft_key like ${`bank/geometry/${slug}#%`} order by t.draft_key`;
+      assert.deepEqual(
+        solutions.map((r) => r.s),
+        ['fixed', 'x', 'x'],
+      );
       // A second run changes nothing.
       assert.doesNotMatch(run(), /figures added/);
       const [one] = await sql<{ n: number }[]>`
