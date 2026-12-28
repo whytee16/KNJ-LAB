@@ -20,6 +20,9 @@ import { FormAlert } from '@/features/forms/form-alert';
 import { idle } from '@/features/forms/form-state';
 import { SubmitButton } from '@/features/forms/submit-button';
 import { useMessage } from '@/features/forms/use-message';
+import { SignalsNotice } from '@/features/integrity/notice';
+import { NO_SIGNALS } from '@/features/integrity/signals';
+import { useSignals } from '@/features/integrity/use-signals';
 import { reportTaskError, submitAnswer, type AnswerState } from './actions';
 import { AnswerInput } from './answer-input';
 import type { RenderedPrompt } from './types';
@@ -31,7 +34,7 @@ function ReportForm({ instanceId, locale }: { instanceId: string; locale: Locale
   const [state, action] = useActionState(reportTaskError, idle);
   if (state.status === 'success') return <FormAlert state={state} />;
   return (
-    <details>
+    <details data-no-signals>
       <summary className="cursor-pointer text-sm text-text-muted">{t('open')}</summary>
       <form action={action} className="mt-2 flex flex-col gap-2">
         <input type="hidden" name="locale" value={locale} />
@@ -80,6 +83,9 @@ export function TaskView({
   const nextRef = useRef<HTMLButtonElement>(null);
   const timeRef = useRef<HTMLInputElement>(null);
   const answerRef = useRef<HTMLInputElement>(null);
+  const signalsRef = useRef<HTMLInputElement>(null);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const { leaves, collect, allowLeave } = useSignals(rootRef, prompt.instanceId, !feedback);
 
   useEffect(() => {
     started.current = Date.now(); // time spent counts from when the task is shown
@@ -90,7 +96,7 @@ export function TaskView({
   }, [feedback]);
 
   return (
-    <div className="flex flex-col gap-6">
+    <div ref={rootRef} className="flex flex-col gap-6" data-testid="task">
       <div className="prose-topic" dangerouslySetInnerHTML={{ __html: prompt.statementHtml }} />
       {prompt.figure ? <TaskFigure figure={prompt.figure} label={t('figure')} /> : null}
       {prompt.labHref ? (
@@ -99,6 +105,7 @@ export function TaskView({
           <Link
             href={prompt.labHref}
             target="_blank"
+            onClick={allowLeave}
             rel="noopener"
             className={cn(buttonVariants({ variant: 'secondary', size: 'sm' }), 'min-h-11')}
             data-testid="check-in-lab"
@@ -119,6 +126,8 @@ export function TaskView({
             'math-field',
           );
           if (field && answerRef.current) answerRef.current.value = JSON.stringify(field.value);
+          if (signalsRef.current)
+            signalsRef.current.value = JSON.stringify(collect()[prompt.instanceId] ?? NO_SIGNALS);
           const data = new FormData(e.currentTarget);
           startTransition(() => action(data));
         }}
@@ -129,6 +138,7 @@ export function TaskView({
         <input type="hidden" name="idempotencyKey" value={idempotencyKey} />
         <input type="hidden" name="answer" ref={answerRef} value={JSON.stringify(answer)} />
         <input type="hidden" name="timeMs" ref={timeRef} defaultValue="0" />
+        <input type="hidden" name="signals" ref={signalsRef} defaultValue="{}" />
         <AnswerInput prompt={prompt} disabled={Boolean(feedback)} onChange={onChange} />
         {!feedback ? <FormAlert state={state} /> : null}
         {!feedback ? (
@@ -139,6 +149,8 @@ export function TaskView({
           </div>
         ) : null}
       </form>
+
+      {!feedback ? <SignalsNotice leaves={leaves} /> : null}
 
       {prompt.hintsHtml.length && !feedback ? (
         <details>

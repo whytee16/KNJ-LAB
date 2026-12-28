@@ -6,6 +6,8 @@ import { z } from 'zod';
 import { createAdminClient } from '@/lib/supabase/admin';
 import { getCurrentUser } from '@/server/authz';
 import { activePass, freeTestsLeft } from '@/server/entitlements';
+import { saveTestSignals } from '@/features/integrity/server';
+import { parseJson, testSignalsSchema } from '@/features/integrity/signals';
 import { finishTest, openAttempt, startOrResumeTest } from './attempt-server';
 import { needsPass, parseCounts } from './scope';
 
@@ -58,5 +60,11 @@ export async function submitTest(form: FormData): Promise<void> {
   }
   const outcome = await finishTest(user.id, attemptId.data, answers);
   if (outcome === 'not_found') redirect(`/${locale}/app/tests`);
+  if (outcome === 'finished')
+    await saveTestSignals(
+      user.id,
+      attemptId.data,
+      testSignalsSchema.parse(parseJson(form.get('signals'))),
+    );
   redirect(`/${locale}/app/results/${attemptId.data}`);
 }
