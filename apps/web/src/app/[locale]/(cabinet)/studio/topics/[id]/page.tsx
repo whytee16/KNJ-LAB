@@ -112,9 +112,11 @@ export default async function TopicEditorPage({
               <p className="text-sm text-text-muted">
                 {published.checked_at
                   ? t(
-                      published.checked_method === 'bundle'
-                        ? 'publishedBundle'
-                        : 'publishedChecked',
+                      published.checked_method === 'auto'
+                        ? 'publishedAuto'
+                        : published.checked_method === 'bundle'
+                          ? 'publishedBundle'
+                          : 'publishedChecked',
                     )
                   : t('publishedUnchecked')}
               </p>

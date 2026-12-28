@@ -27,7 +27,8 @@ services:
     depends_on: [web]
     restart: unless-stopped
 
-  # Reports, letters, reminders, payment reconciliation. Safe to run at any time.
+  # Reports, letters, reminders, payment reconciliation; checking and publishing topics.
+  # Safe to run at any time.
   cron:
     image: node:22-bookworm-slim
     environment:
@@ -36,10 +37,11 @@ services:
       - node
       - -e
       - |
-        const run = () => fetch('http://web:3000/api/cron/daily', {
+        const call = (job) => fetch('http://web:3000/api/cron/' + job, {
           headers: { Authorization: 'Bearer ' + process.env.CRON_SECRET },
-        }).then(async (r) => console.log(new Date().toISOString(), r.status, await r.text()))
-          .catch((e) => console.error(new Date().toISOString(), 'cron failed', e.message));
+        }).then(async (r) => console.log(new Date().toISOString(), job, r.status, await r.text()))
+          .catch((e) => console.error(new Date().toISOString(), job, 'cron failed', e.message));
+        const run = () => call('daily').then(() => call('autopublish'));
         setTimeout(run, 60_000);
         setInterval(run, 3_600_000);
     depends_on: [web]

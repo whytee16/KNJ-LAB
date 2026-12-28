@@ -1,6 +1,6 @@
 'use server';
 
-import { autocheckTopic, AUTOCHECK_RUNS, type AutocheckFlag } from '@knj/task-engine';
+import { autocheckTopic, AUTOCHECK_RUNS, planAutopublish } from '@knj/task-engine';
 import { revalidatePath } from 'next/cache';
 import { z } from 'zod';
 import { createUserClient } from '@/lib/supabase/server';
@@ -8,9 +8,6 @@ import type { Json } from '@/lib/supabase/database.types';
 import { errorState, type FormState } from '@/features/forms/form-state';
 import { actingReviewer, actingStaff } from './guard';
 import { publishTopicBundle, type BundleState } from './review-actions';
-
-/** Flags kept per check: enough to read, bounded so one broken template cannot flood the table. */
-const MAX_FLAGS = 300;
 
 /**
  * Runs the automatic checks of a topic (ADR-0018) on the current versions of its RU text and of
@@ -50,10 +47,7 @@ export async function runTopicAutocheck(_prev: FormState, form: FormData): Promi
       texts: Object.fromEntries(t.task_template_texts.map((x) => [x.locale, x.texts])),
     })),
   );
-  const flags: AutocheckFlag[] = [
-    ...report.flags.filter((f) => f.level === 'error'),
-    ...report.flags.filter((f) => f.level !== 'error'),
-  ].slice(0, MAX_FLAGS);
+  const { flags } = planAutopublish(report);
 
   const { error } = await supabase.rpc('record_topic_autocheck', {
     p_topic: topicId,

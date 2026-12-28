@@ -1,9 +1,10 @@
 #!/usr/bin/env node
 // Loads automatically prepared drafts from content/drafts into the database, marked `ai_draft`.
 // Existing topics, lab texts and their templates are never overwritten; the exceptions are
-// a figure added later and a corrected template (content/drafts/fixes), and only while the template
-// in the database is still an untouched draft (see below). Publishing stays blocked
-// until a reviewer confirms in the studio that a teacher checked the text (review_content, three criteria).
+// a figure added later and a corrected template (content/drafts/fixes), and only while nobody has
+// edited or checked the template in the database (see below). Publishing is a separate step:
+// scripts/autopublish.ts or the hourly job (ADR-0022). A published task that gets a correction goes
+// back to draft (trigger) and returns after the automatic check.
 //   DATABASE_URL=postgresql://... node --experimental-strip-types scripts/import-drafts.ts
 import { readdirSync, readFileSync, existsSync, statSync } from 'node:fs';
 import { join, sep } from 'node:path';
@@ -190,8 +191,8 @@ try {
             for (const old of fixes.get(key) ?? []) {
               const was = tx.json(old.spec as never);
               const [row] = await tx<{ id: string }[]>`
-                update public.task_templates t set spec = ${tx.json(t.spec as never)}
-                 where draft_key = ${key} and content_origin = 'ai_draft' and status = 'draft'
+                update public.task_templates t set spec = ${tx.json(t.spec as never)}, reviewed_by = null
+                 where draft_key = ${key} and content_origin = 'ai_draft' and edited_by is null
                    and spec - 'figure' - 'lab' = ${was}::jsonb - 'figure' - 'lab'
                    and exists (select 1 from public.task_template_texts x where x.template_id = t.id
                                 and x.locale = 'ru' and x.texts = ${tx.json(old.texts as never)}::jsonb)
@@ -203,15 +204,15 @@ try {
               break;
             }
             // A figure or a lab link added to the draft later reaches the database only while the
-            // template is an untouched draft: still ai_draft, not published, and the rest of the spec
-            // exactly as imported. Anything a teacher has edited or checked is left alone.
+            // template is untouched: still ai_draft, not edited, and the rest of the spec exactly as
+            // imported. Anything a teacher has edited or checked is left alone.
             const spec = t.spec as { figure?: unknown; lab?: unknown };
             if (spec.figure || spec.lab) {
               const json = tx.json(t.spec as never);
               const done = await tx`
                 update public.task_templates
                    set spec = ${json}, updated_at = now()
-                 where draft_key = ${key} and content_origin = 'ai_draft' and status = 'draft'
+                 where draft_key = ${key} and content_origin = 'ai_draft' and edited_by is null
                    and spec - 'figure' - 'lab' = ${json}::jsonb - 'figure' - 'lab'
                    and (not spec ? 'figure' or spec -> 'figure' = ${json}::jsonb -> 'figure')
                    and (not spec ? 'lab' or spec -> 'lab' = ${json}::jsonb -> 'lab')

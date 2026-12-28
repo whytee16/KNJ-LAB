@@ -112,6 +112,31 @@ test(
         solutions.map((r) => r.s),
         ['fixed', 'x', 'x'],
       );
+      // A task published by the automatic check gets corrections too: it goes back to draft and
+      // waits for the next check (ADR-0022).
+      await sql.begin(async (tx) => {
+        await tx`select set_config('knj.autopublish', 'on', true)`;
+        await tx`update public.task_templates set status = 'published' where draft_key = ${`bank/geometry/${slug}#1`}`;
+      });
+      const live = now.map((t) => ({ ...t, texts: { ru: { ...t.texts.ru, solution: 'fixed' } } }));
+      writeFileSync(
+        join(root, 'fixes', '2026-01-02.json'),
+        JSON.stringify({
+          [`bank/geometry/${slug}#1`]: { spec: live[0]!.spec, texts: live[0]!.texts.ru },
+        }),
+      );
+      writeFileSync(
+        join(dir, 'templates.json'),
+        JSON.stringify(
+          live.map((t) => ({ ...t, texts: { ru: { ...t.texts.ru, solution: 'again' } } })),
+        ),
+      );
+      assert.match(run(), /1 corrected/);
+      const [corrected] = await sql<{ status: string; s: string }[]>`
+        select t.status, x.texts ->> 'solution' as s from public.task_templates t
+          join public.task_template_texts x on x.template_id = t.id
+         where t.draft_key = ${`bank/geometry/${slug}#1`}`;
+      assert.deepEqual({ ...corrected }, { status: 'draft', s: 'again' });
       // A second run changes nothing.
       assert.doesNotMatch(run(), /figures added/);
       const [one] = await sql<{ n: number }[]>`
