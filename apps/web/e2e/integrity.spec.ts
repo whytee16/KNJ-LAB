@@ -5,6 +5,8 @@ import {
   createFamily,
   createPublishedNumberTemplate,
   createPublishedTopic,
+  createStaff,
+  enrollTotp,
   hydrated,
   signIn,
 } from './staff';
@@ -90,7 +92,9 @@ test('the student is told what is noticed and an honest answer leaves no trace',
   await expect(studentPage).toHaveURL(/\/ru\/app$/);
   await studentPage.goto(`/ru/topics/${topic.slug}`);
   await studentPage.getByTestId('level-easy').getByRole('button', { name: 'Решать' }).click();
-  await expect(studentPage.getByTestId('signals-notice')).toContainText('родитель видит');
+  await expect(studentPage.getByTestId('signals-notice')).toContainText(
+    'родитель и администратор сайта видят',
+  );
   await hydrated(studentPage.getByLabel('Ответ', { exact: true }));
   // A glance at a notification is not an absence.
   await lookAway(studentPage, 1000);
@@ -164,4 +168,44 @@ test('the parent sees the facts on the child’s page', async ({ browser }) => {
   await expect(rows.nth(1)).toContainText('Выходов со страницы: 2, всего 2 мин');
   await expect(signals).toContainText('не доказательство');
   await checkPage(page);
+});
+
+test('the administrator sees the student in the studio, other staff and parents do not', async ({
+  browser,
+}) => {
+  const admin = `ia-${run}@example.test`;
+  const reviewer = `ir-${run}@example.test`;
+  await createStaff(admin, password, 'admin', 'Админ');
+  await createStaff(reviewer, password, 'reviewer', 'Методист');
+
+  const page = await newPage(browser);
+  await signIn(page, admin, password);
+  await enrollTotp(page);
+  await page.getByRole('link', { name: 'Списывание' }).first().click();
+  await expect(page).toHaveURL(/\/studio\/signals$/);
+  const student = page
+    .getByTestId('signal-students')
+    .locator('> li')
+    .filter({ hasText: family.username });
+  await expect(student).toContainText('Ерасыл · 8 класс');
+  await expect(student).toContainText('Признаки замечены: 2 раза');
+  await student.locator('summary').first().click();
+  await expect(student.getByText('Ответ вставлен сразу после возвращения')).toBeVisible();
+  // The result of the test stays with the family.
+  await expect(student.getByRole('link')).toHaveCount(0);
+  await checkPage(page);
+
+  const other = await newPage(browser);
+  await signIn(other, reviewer, password);
+  await enrollTotp(other);
+  await expect(other.getByRole('link', { name: 'Списывание' })).toHaveCount(0);
+  await other.goto('/ru/studio/signals');
+  await expect(other).toHaveURL(/\/ru\/studio$/);
+  await expect(other.getByTestId('signal-students')).toHaveCount(0);
+
+  const parent = await newPage(browser);
+  await signIn(parent, family.parentEmail, password);
+  await expect(parent).toHaveURL(/\/ru\/parent$/);
+  await parent.goto('/ru/studio/signals');
+  await expect(parent).toHaveURL(/\/ru\/parent$/);
 });

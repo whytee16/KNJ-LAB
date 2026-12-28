@@ -79,27 +79,43 @@ export interface SignalEntry extends Signals {
 
 const PERIOD_DAYS = 30;
 
-/**
- * Suspicious answers and tests of the last 30 days, newest first; a test is one entry.
- * RLS lets only the student and their parent read them.
- */
-export async function suspiciousAnswers(studentId: string, locale: Locale): Promise<SignalEntry[]> {
-  const supabase = await createUserClient();
-  const { data, error } = await supabase
-    .from('answer_signals')
-    .select(
-      `id, attempt_id, leaves, away_s, pastes, return_pastes, copies, created_at,
-       attempts(kind, tests(test_texts(locale, title))),
-       task_instances(attempt_answers(status), task_templates(difficulty, topics(slug, topic_contents(locale, title))))`,
-    )
-    .eq('student_id', studentId)
-    .gte('created_at', new Date(Date.now() - PERIOD_DAYS * 86_400_000).toISOString())
-    .order('created_at', { ascending: false })
-    .limit(1000);
-  if (error) throw new Error(`answer signals query failed: ${error.message}`);
+const ENTRY_COLUMNS =
+  `id, student_id, attempt_id, leaves, away_s, pastes, return_pastes, copies, created_at,
+  attempts(kind, tests(test_texts(locale, title))),
+  task_instances(attempt_answers(status), task_templates(difficulty, topics(slug, topic_contents(locale, title))))` as const;
 
+const PAGE = 1000;
+
+/** Rows of the last 30 days, newest first; read in pages, because the API returns 1000 at most. */
+async function signalRows(
+  client: Awaited<ReturnType<typeof createUserClient>> | ReturnType<typeof createAdminClient>,
+  studentId?: string,
+) {
+  const since = new Date(Date.now() - PERIOD_DAYS * 86_400_000).toISOString();
+  const page = async (from: number) => {
+    let query = client.from('answer_signals').select(ENTRY_COLUMNS).gte('created_at', since);
+    if (studentId) query = query.eq('student_id', studentId);
+    const { data, error } = await query
+      .order('created_at', { ascending: false })
+      .order('id')
+      .range(from, from + PAGE - 1);
+    if (error) throw new Error(`answer signals query failed: ${error.message}`);
+    return data;
+  };
+  const rows = await page(0);
+  for (let last = rows.length; last === PAGE;) {
+    const next = await page(rows.length);
+    rows.push(...next);
+    last = next.length;
+  }
+  return rows;
+}
+type SignalRow = Awaited<ReturnType<typeof signalRows>>[number];
+
+/** Suspicious answers and tests of one student in the order of `rows`; a test is one entry. */
+function toEntries(rows: SignalRow[], locale: Locale): SignalEntry[] {
   const entries = new Map<string, SignalEntry>();
-  for (const r of data ?? []) {
+  for (const r of rows) {
     const signals = {
       leaves: r.leaves,
       awayS: r.away_s,
@@ -135,6 +151,60 @@ export async function suspiciousAnswers(studentId: string, locale: Locale): Prom
     });
   }
   return [...entries.values()].filter(isSuspicious);
+}
+
+/** One student's list for their parent: RLS lets only the student and the parent read it. */
+export async function suspiciousAnswers(studentId: string, locale: Locale): Promise<SignalEntry[]> {
+  return toEntries(await signalRows(await createUserClient(), studentId), locale);
+}
+
+export interface StudentSignals {
+  id: string;
+  name: string;
+  username: string;
+  grade: number;
+  entries: SignalEntry[];
+}
+
+/**
+ * All students with suspicious answers, most signs first. Reads with the service role, past RLS:
+ * call it only after `requireStaff(…, ['admin'])`.
+ */
+export async function studentsWithSignals(locale: Locale): Promise<StudentSignals[]> {
+  const admin = createAdminClient();
+  const byStudent = new Map<string, SignalRow[]>();
+  for (const r of await signalRows(admin)) {
+    const known = byStudent.get(r.student_id);
+    if (known) known.push(r);
+    else byStudent.set(r.student_id, [r]);
+  }
+  const lists = [...byStudent]
+    .map(([id, rows]) => ({ id, entries: toEntries(rows, locale) }))
+    .filter((s) => s.entries.length > 0);
+  const people = new Map<string, { name: string; username: string; grade: number }>();
+  // Ids go into the address of the request: in portions, so it does not get too long.
+  for (let i = 0; i < lists.length; i += 100) {
+    const { data, error } = await admin
+      .from('student_profiles')
+      .select('profile_id, username, grade, profiles(display_name)')
+      .in(
+        'profile_id',
+        lists.slice(i, i + 100).map((s) => s.id),
+      );
+    if (error) throw new Error(`students query failed: ${error.message}`);
+    for (const p of data)
+      people.set(p.profile_id, {
+        name: p.profiles.display_name,
+        username: p.username,
+        grade: p.grade,
+      });
+  }
+  return lists
+    .flatMap((s) => {
+      const person = people.get(s.id);
+      return person ? [{ ...s, ...person }] : [];
+    })
+    .sort((a, b) => b.entries.length - a.entries.length);
 }
 
 /** Signals of one test for its result page: `''` is the whole test, other keys are tasks. */

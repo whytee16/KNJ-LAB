@@ -36,7 +36,7 @@ export function SignalFacts({ signals }: { signals: Signals }) {
 
 const VISIBLE = 10;
 
-function Entry({ entry }: { entry: SignalEntry }) {
+function Entry({ entry, linkTests }: { entry: SignalEntry; linkTests: boolean }) {
   const t = useTranslations('integrity');
   const levels = useTranslations('practice.levels');
   const format = useFormatter();
@@ -44,7 +44,7 @@ function Entry({ entry }: { entry: SignalEntry }) {
     <li className="flex flex-col gap-2 border-t border-border/70 py-3 first:border-t-0">
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 text-sm">
         <span>
-          {entry.attemptId ? (
+          {entry.attemptId && linkTests ? (
             <Link
               href={`/app/results/${entry.attemptId}`}
               className="font-medium underline underline-offset-4"
@@ -52,7 +52,9 @@ function Entry({ entry }: { entry: SignalEntry }) {
               {t('test', { title: entry.title })}
             </Link>
           ) : (
-            <span className="font-medium">{entry.title}</span>
+            <span className="font-medium">
+              {entry.attemptId ? t('test', { title: entry.title }) : entry.title}
+            </span>
           )}
           <span className="text-text-muted">
             {entry.difficulty ? ` · ${levels(entry.difficulty)}` : ''}
@@ -74,32 +76,48 @@ function Entry({ entry }: { entry: SignalEntry }) {
   );
 }
 
+/** The list itself. Only the family may open a test's result, so staff get no link to it. */
+export function SignalEntries({
+  entries,
+  linkTests,
+}: {
+  entries: SignalEntry[];
+  linkTests: boolean;
+}) {
+  const t = useTranslations('integrity');
+  const rest = entries.slice(VISIBLE);
+  return (
+    <>
+      <ul>
+        {entries.slice(0, VISIBLE).map((e) => (
+          <Entry key={e.id} entry={e} linkTests={linkTests} />
+        ))}
+      </ul>
+      {rest.length ? (
+        <details>
+          <summary className="cursor-pointer py-2 text-sm font-medium">
+            {t('more', { count: rest.length })}
+          </summary>
+          <ul>
+            {rest.map((e) => (
+              <Entry key={e.id} entry={e} linkTests={linkTests} />
+            ))}
+          </ul>
+        </details>
+      ) : null}
+    </>
+  );
+}
+
 /** Section of the child's page for the parent. */
 export function SignalList({ entries }: { entries: SignalEntry[] }) {
   const t = useTranslations('integrity');
-  const rest = entries.slice(VISIBLE);
   return (
     <Card className="p-5" data-testid="signals">
       {entries.length ? (
         <>
           <p className="mb-3 font-medium">{t('summary', { count: entries.length })}</p>
-          <ul>
-            {entries.slice(0, VISIBLE).map((e) => (
-              <Entry key={e.id} entry={e} />
-            ))}
-          </ul>
-          {rest.length ? (
-            <details>
-              <summary className="cursor-pointer py-2 text-sm font-medium">
-                {t('more', { count: rest.length })}
-              </summary>
-              <ul>
-                {rest.map((e) => (
-                  <Entry key={e.id} entry={e} />
-                ))}
-              </ul>
-            </details>
-          ) : null}
+          <SignalEntries entries={entries} linkTests />
         </>
       ) : (
         <p className="text-text-muted">{t('empty')}</p>
