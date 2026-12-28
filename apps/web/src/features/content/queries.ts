@@ -122,7 +122,7 @@ export interface TopicPageData {
   source: string | null;
   /** When a teacher passed this exact text; null — not checked. */
   checkedAt: string | null;
-  /** manual: three criteria by hand; bundle: automatic check + methodist (ADR-0018). */
+  /** manual: three criteria by hand; bundle: automatic check + methodist (ADR-0018); auto: ADR-0022. */
   checkedMethod: string | null;
 }
 

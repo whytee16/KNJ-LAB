@@ -151,6 +151,17 @@ link_status:     pending | active | revoked
 - `topic_contents.checked_method` (`manual` / `bundle`) заполняется при публикации; на сайте «автопроверка и методист, <дата>».
 - Жалоба ученика (`content_reports`) на опубликованный шаблон переводит его в `in_review` (`task_templates.suspended_report_id`, `content_reports.suspended_version`), задача перестаёт выдаваться. `reject_content_report(report)` (reviewer/admin с aal2) возвращает шаблон в показ, если его версия не менялась.
 
+### Автоматическая публикация (ADR-0022)
+
+Миграция `20270116090000_autopublish.sql`, тесты `13_autopublish.test.sql`. Функции публикации — только для service role.
+
+- `autopublish_queue(rules, limit)`: темы, где есть что публиковать, что-то изменилось после прошлой проверки или правила стали новее.
+- `autopublish_topic(...)`: сверяет версии, пишет `content_autochecks` (`auto_run`, `rules`, `held`, `text_held`), публикует текст темы и задачи без пометок, снимает свои задачи, не прошедшие новые правила. Аудит `topic.autopublished`.
+- `hold_low_success_templates(students, share)`: снимает `ai_draft`-задачи, которые почти никто не решает (`task_templates.held_version`). Аудит `template.held_low_success`.
+- `task_templates.edited_by`: кто правил задачу в студии. Исправленный черновик ИИ публикуется только после отправки на проверку. Любое изменение опубликованной `ai_draft`-задачи возвращает её в `draft`.
+- `ai_draft` публикуют только эти функции (и `reject_content_report`); `topic_contents.checked_method = 'auto'`.
+- `autopublish_overview()`: сводка по темам для студии.
+
 ## 8. Монетизация (реализовано, этап 7)
 
 Миграция `20270114090000_billing.sql`, тесты `11_billing.test.sql`, решения — [ADR-0021](docs/adr/0021-orders-and-transfers.md).

@@ -37,6 +37,12 @@ const KNOWN = [
   'theory_arithmetic',
   'table_mismatch',
   'same_statement_other_answer',
+  'gap_in_formula',
+  'option_sign',
+  'long_number',
+  'rounding_missing',
+  'rounding_mismatch',
+  'impossible_answer',
 ] as const;
 type KnownCode = (typeof KNOWN)[number];
 const isKnown = (code: string): code is KnownCode => (KNOWN as readonly string[]).includes(code);

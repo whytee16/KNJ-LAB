@@ -5,7 +5,8 @@
 import { readdirSync, readFileSync, existsSync, statSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 import { validateTemplate } from '../packages/task-engine/src/validate.ts';
-import { generateTask, type GeneratedTask } from '../packages/task-engine/src/generate.ts';
+import { generateTask } from '../packages/task-engine/src/generate.ts';
+import { shownProblems } from '../packages/task-engine/src/autocheck.ts';
 import { taskSpecSchema, taskTextsSchema } from '../packages/task-engine/src/spec.ts';
 import { labExpected } from '../packages/lab-kit/src/task-check.ts';
 import { PHYSICS_KIT_LABS } from '../packages/physics/src/kit/index.ts';
@@ -32,24 +33,6 @@ const KIT_LABS: Record<string, Parameters<typeof labExpected>[0]> = {
   [wordLab.code]: wordLab as Parameters<typeof labExpected>[0],
   [derivativeLab.code]: derivativeLab as Parameters<typeof labExpected>[0],
 };
-
-/** Defects a student would hit although the template itself is valid; null when fine. */
-function studentProblem({ prompt, expected }: GeneratedTask): string | null {
-  // KaTeX cannot draw a blank: `$x + ___$` shows raw red code instead of the formula.
-  if (prompt.statement.split('$').some((part, i) => i % 2 === 1 && part.includes('___')))
-    return 'a blank ___ inside a formula';
-  // A lone sign is read by Markdown as an empty list item; write it as `$+$`.
-  const sign = prompt.options?.find((o) => /^[-+*]$/.test(o.text.trim()));
-  if (sign) return `option «${sign.text}» would be shown as an empty list item`;
-  // Without `decimals` or a tolerance an endless fraction can never be typed exactly.
-  if (expected.type === 'number' && expected.decimals === undefined) {
-    const { abs, rel } = expected.tolerance;
-    const scaled = expected.value * 1e4;
-    if (!abs && !rel && Math.abs(scaled - Math.round(scaled)) > 1e-6)
-      return `answer ${expected.value} has no rounding rule`;
-  }
-  return null;
-}
 
 const RUNS = Number(process.env.CHECK_RUNS ?? 200);
 const root = join(import.meta.dirname, '..', 'content', 'drafts');
@@ -140,10 +123,12 @@ for (const bundle of bundles.sort()) {
           break;
         }
       }
-      const broken = studentProblem(task);
+      const broken = shownProblems(task)[0];
       if (broken) {
         errors++;
-        console.error(`${relative(root, file)} #${i + 1}: ${broken}`);
+        console.error(
+          `${relative(root, file)} #${i + 1}: ${broken.code} — ${broken.detail} (seed ${seed})`,
+        );
         break;
       }
       const shown = [task.prompt.statement, ...(task.prompt.options ?? []).map((o) => o.text)];

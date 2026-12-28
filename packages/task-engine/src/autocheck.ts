@@ -18,6 +18,8 @@ export interface AutocheckFlag {
   code: string;
   /** Template id (or key) the flag is about; absent for the topic text. */
   template?: string;
+  /** Another template the flag concerns (two tasks that contradict each other). */
+  related?: string;
   locale?: EngineLocale;
   seed?: number;
   /** Human-readable context: the numbers that disagree, the line of the theory… */
@@ -33,6 +35,12 @@ export interface AutocheckReport {
 }
 
 export const AUTOCHECK_RUNS = 200;
+
+/**
+ * Version of the rules. Raise it whenever a check is added or changed: the automatic publishing
+ * (ADR-0022) then checks every topic again.
+ */
+export const AUTOCHECK_RULES = 1;
 
 /** Errors from validateTemplate that make the template unusable. */
 const VALIDATION_ERRORS = new Set([
@@ -175,6 +183,102 @@ function numberTolerance(expected: GeneratedTask['expected']): number {
   );
 }
 
+// ---------------------------------------------------------------------------------------------
+// What a student would stumble on although the template itself is valid
+// ---------------------------------------------------------------------------------------------
+
+/** Defects of a generated variant as the student sees it. */
+export function shownProblems({
+  prompt,
+  expected,
+}: GeneratedTask): { code: string; detail: string }[] {
+  const out: { code: string; detail: string }[] = [];
+  // KaTeX cannot draw a blank: `$x + ___$` shows raw red code instead of the formula.
+  if (mathSegments(prompt.statement).some((m) => m.includes('___')))
+    out.push({ code: 'gap_in_formula', detail: prompt.statement.slice(0, 160) });
+  const shown = [...(prompt.options ?? []), ...(prompt.left ?? []), ...(prompt.right ?? [])];
+  // A lone sign is read by Markdown as an empty list item; it must be written as `$+$`.
+  const sign = shown.find((o) => /^[-+*]$/.test(o.text.trim()));
+  if (sign) out.push({ code: 'option_sign', detail: sign.text });
+  // Numbers a student reads must be short: a derived value like 55,384615385 is a defect.
+  const long = [prompt.statement, ...shown.map((o) => o.text)]
+    .join(' ')
+    .match(/\d+(?:\{,\}|[,.])\d{5,}/);
+  if (long) out.push({ code: 'long_number', detail: long[0] });
+  // Without `decimals` or a tolerance an endless fraction can never be typed exactly.
+  if (expected.type === 'number' && expected.decimals === undefined) {
+    const { abs, rel } = expected.tolerance;
+    const scaled = expected.value * 1e4;
+    if (!abs && !rel && Math.abs(scaled - Math.round(scaled)) > 1e-6)
+      out.push({ code: 'rounding_missing', detail: fmt(expected.value) });
+  }
+  return out;
+}
+
+const ROUNDING: [RegExp, number][] = [
+  [/до\s+тысячных/i, 3],
+  [/до\s+сотых/i, 2],
+  [/до\s+десятых/i, 1],
+  [/до\s+(целых|целого|единиц)/i, 0],
+];
+
+/**
+ * «(до сотых)» in the statement while the key keeps three digits: the student rounds as told and
+ * is marked wrong. Returns the digits asked for when the rounded answer would be rejected.
+ */
+function roundingAsked(statement: string, expected: GeneratedTask['expected']): number | null {
+  if (expected.type !== 'number') return null;
+  const asked = ROUNDING.filter(([re]) => re.test(statement));
+  if (asked.length !== 1) return null;
+  const digits = asked[0]![1];
+  const k = 10 ** digits;
+  // Half up away from zero, as at school.
+  const rounded = (Math.sign(expected.value) * Math.round(Math.abs(expected.value) * k + 1e-9)) / k;
+  return Math.abs(rounded - expected.value) > numberTolerance(expected) + 1e-9 ? digits : null;
+}
+
+/** The question of a statement: its last sentence with «найдите», «сколько», «каков»… */
+function questionOf(statement: string): string {
+  const sentences = statement.split(/(?<=[.?!…])\s+/);
+  return (
+    sentences
+      .filter((x) => /(найд|определ|вычисл|рассчита|сколько|како[вй]|какая|чему рав)/i.test(x))
+      .pop() ?? ''
+  );
+}
+
+const ASK = String.raw`(?:найдите|определите|вычислите|рассчитайте|каков[аы]?|чему равн[аоы]?)\s+(?:\S+\s+){0,2}?`;
+/** Quantities that cannot be zero or negative when a task asks for them. */
+const POSITIVE = new RegExp(
+  ASK +
+    String.raw`(?:площадь|периметр|длину|длина|радиус|диаметр|высоту|высота|массу|масса|плотность|объ[её]м|сопротивление|частоту|частота|период|диагональ|медиану|гипотенузу|катет|биссектрису|сторону|основание|температуру в кельвинах)(?![а-яё])`,
+  'i',
+);
+/** …unless the statement speaks about a change of the quantity. */
+const CHANGE = /(изменени|разност|на сколько|прирост|смещени|проекци|приращени|сдвиг|координат)/i;
+const EFFICIENCY = new RegExp(ASK + '(?:КПД|коэффициент полезного действия)', 'i');
+/** Things that are counted: a fractional answer means impossible numbers. */
+const COUNTED =
+  /сколько\s+(?:\S+\s+){0,2}?(человек|учеников|учащихся|рабочих|мальчиков|девочек|деталей|книг|тетрадей|кирпичей|автомобилей|машин|монет|шаров|билетов|способ|чисел|корней|вершин|р[её]бер|граней|диагоналей|сторон|электронов|протонов|нейтронов|витков|оборотов|членов)(?![а-яё])/i;
+
+/** An answer that cannot be true for the quantity asked: «площадь 0», «КПД 140 %», «2,5 человека». */
+function impossibleAnswer(statement: string, expected: GeneratedTask['expected']): string | null {
+  if (expected.type !== 'number') return null;
+  const v = expected.value;
+  const q = questionOf(statement);
+  if (!q) return null;
+  if (POSITIVE.test(q) && !CHANGE.test(q) && v <= 1e-9) return `${fmt(v)}: ${q.slice(0, 120)}`;
+  if (/(вероятность)(?![а-яё])/i.test(q) && !/процент|%/.test(q) && (v < -1e-9 || v > 1 + 1e-9))
+    return `вероятность ${fmt(v)}`;
+  if (EFFICIENCY.test(q) && (v <= 0 || v > 100)) return `КПД ${fmt(v)}`;
+  if (
+    COUNTED.test(q) &&
+    !/в (секунду|минуту|час)|в среднем|округл|до (целых|десятых|сотых)/i.test(statement)
+  )
+    if (Math.abs(v - Math.round(v)) > 1e-6 || v < 0) return `${fmt(v)}: ${q.slice(0, 120)}`;
+  return null;
+}
+
 /**
  * Checks one template on `runs` seeds per locale. `id` is copied into every flag.
  */
@@ -243,6 +347,18 @@ function checkLocale(
         });
       }
     }
+
+    for (const p of shownProblems(task)) once({ level: 'error', seed, ...p });
+    const asked = roundingAsked(task.prompt.statement, task.expected);
+    if (asked !== null && task.expected.type === 'number')
+      once({
+        level: 'error',
+        code: 'rounding_mismatch',
+        seed,
+        detail: `ответ ${fmt(task.expected.value)}, просим знаков после запятой: ${asked}`,
+      });
+    const impossible = impossibleAnswer(task.prompt.statement, task.expected);
+    if (impossible) once({ level: 'error', code: 'impossible_answer', seed, detail: impossible });
 
     if (task.expected.type === 'number') {
       const value = task.expected.value;
@@ -482,6 +598,7 @@ export function autocheckTopic(
               level: 'error',
               code: 'same_statement_other_answer',
               template: t.id,
+              related: prev.template,
               seed,
               detail: `то же условие, что в шаблоне ${prev.template}: ответ ${fmt(prev.value)}, здесь ${fmt(task.expected.value)}`,
             });

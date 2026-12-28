@@ -66,13 +66,19 @@ try {
     await sql.file(join(root, 'supabase/seed.sql'));
   }
 
-  // 3. Learning drafts (ai_draft: a reviewer confirms and publishes them in the studio)
+  // 3. Learning drafts (ai_draft; published by step 4 once they pass the checks)
   say('Загружаю учебные черновики…');
   run('node', ['--experimental-strip-types', '--no-warnings', 'scripts/import-drafts.ts'], {
     DATABASE_URL: DB_URL,
   });
 
-  // 4. Test accounts (created once)
+  // 4. Topics are checked and published without a person (ADR-0022)
+  say('Проверяю темы и публикую то, что прошло проверку…');
+  run('node', ['--experimental-strip-types', '--no-warnings', 'scripts/autopublish.ts'], {
+    DATABASE_URL: DB_URL,
+  });
+
+  // 5. Test accounts (created once)
   say('Проверяю тестовые аккаунты…');
   const existing = async (email) =>
     (await sql`select id from auth.users where email = ${email}`)[0]?.id;
