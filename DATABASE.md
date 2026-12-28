@@ -91,6 +91,7 @@ link_status:     pending | active | revoked
 | `attempt_answers`      | `instance_id` UNIQUE (один ответ на задачу), `answer`, `status`, `score` 0..1, `time_ms`, `idempotency_key` UNIQUE                                                                  | ученик/родитель читают; пишет сервер                                       |
 | `entitlements`         | `student_id`, `starts_at`, `ends_at`, `source` (manual сейчас, order с этапа 7), `granted_by`, `reason`, `revoked_at`                                                               | ученик/родитель/admin читают; выдача — функцией                            |
 | `content_reports`      | `reporter_id`, `instance_id`, `template_id`, `message`, `status`                                                                                                                    | сотрудники читают и закрывают                                              |
+| `answer_signals`       | признаки списывания (ADR-0024): `attempt_id`, `instance_id` (null = весь тест), `leaves`, `away_s`, `pastes`, `copies`; только числа, хранение 90 дней                              | ученик/родитель читают; пишет сервер                                       |
 
 Функции и триггеры:
 
@@ -110,7 +111,7 @@ link_status:     pending | active | revoked
 
 ### Персональные задания (ADR-0023)
 
-Миграции `20270118090000_personal_kind.sql`, `20270118100000_personal_practice.sql`, тесты `14_personal_practice.test.sql`.
+Миграции `20270120090000_personal_kind.sql`, `20270120100000_personal_practice.sql`, тесты `14_personal_practice.test.sql`.
 
 - `attempts.kind = 'personal'` — набор из 10 задач; незаконченный набор у ученика один (уникальный индекс).
 - `task_instances.reason` (`mistake` / `weak` / `new` / `review`) — почему выдана задача; на одно место набора выдаётся одна задача (уникальный индекс).

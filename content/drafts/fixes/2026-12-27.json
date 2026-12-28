@@ -1,0 +1,1838 @@
+{
+  "bank/algebra/abridged-multiplication#54": {
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "statement": "Неполный квадрат разности $a^2 + ab + b^2$ встречается в формуле разности ___.",
+      "hints": [],
+      "solution": "$a^3 - b^3 = (a - b)(a^2 + ab + b^2)$.",
+      "accepted": ["кубов"]
+    }
+  },
+  "bank/algebra/antiderivative#27": {
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "statement": "Если $F$ — первообразная для $f(x)$, то для $f(kx + b)$ первообразная равна $\\dfrac{1}{k}F(kx + ___)$ (впишите букву).",
+      "hints": [],
+      "solution": "Правило для линейного аргумента.",
+      "accepted": ["b"]
+    }
+  },
+  "bank/algebra/derivative#8": {
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "statement": "Производная $x^n$ равна $n x^{n - ___}$ (впишите число).",
+      "hints": [],
+      "solution": "Степенная функция.",
+      "accepted": ["1"]
+    }
+  },
+  "bank/algebra/derivative#24": {
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "statement": "Производная сложной функции $f(g(x))$ равна $f'(g(x)) \\cdot ___$.",
+      "hints": [],
+      "solution": "Правило цепочки.",
+      "accepted": ["g'(x)", "g'(x)"]
+    }
+  },
+  "bank/algebra/exponential-equations#27": {
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "statement": "В уравнении $9^x - 4 \\cdot 3^x + 3 = 0$ удобна замена $t = ___$ (запишите выражение).",
+      "hints": [],
+      "solution": "$9^x = (3^x)^2$.",
+      "accepted": ["3^x", "3ˣ"]
+    }
+  },
+  "bank/algebra/exponential-equations#42": {
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "statement": "Уравнение $a^{f(x)} = a^{g(x)}$ при $a > 0$, $a \\ne 1$ равносильно уравнению $f(x) ___ g(x)$ (впишите знак).",
+      "hints": [],
+      "solution": "Монотонность.",
+      "accepted": ["="]
+    }
+  },
+  "bank/algebra/exponential-function#34": {
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [1, 2, 3]
+        }
+      ],
+      "constraints": [],
+      "answer": "2^(-k)",
+      "tolerance": {},
+      "decimals": 3
+    },
+    "texts": {
+      "statement": "Найдите наименьшее значение $y = 2^{x^2 - {{k}}}$ (до сотых).",
+      "hints": [],
+      "solution": "Наименьшее при $x = 0$."
+    }
+  },
+  "bank/algebra/exponential-function#57": {
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "statement": "Если $a^x = a^y$, $a > 0$, $a \\ne 1$, то $x ___ y$ (впишите знак).",
+      "hints": [],
+      "solution": "Монотонность даёт равенство показателей.",
+      "accepted": ["="]
+    }
+  },
+  "bank/algebra/inverse-proportion#34": {
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [1, 2, -1]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [1, 3]
+        },
+        {
+          "name": "x",
+          "kind": "choice",
+          "values": [1, 2, -1]
+        }
+      ],
+      "constraints": [],
+      "answer": "x * (m * x + c)",
+      "tolerance": {}
+    },
+    "texts": {
+      "statement": "Гипербола $y = \\dfrac{k}{x}$ и прямая $y = {{m}}x + {{c}}$ пересекаются в точке с абсциссой ${{x}}$. Найдите $k$.",
+      "hints": [],
+      "solution": "$k = x \\cdot y$."
+    }
+  },
+  "bank/algebra/irrational-equations#42": {
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "statement": "Неравенство $\\sqrt{f(x)} < g(x)$ равносильно системе: $f(x) \\ge 0$, $g(x) > 0$, $f(x) < g(x)^{___}$ (впишите число).",
+      "hints": [],
+      "solution": "Обе части неотрицательны.",
+      "accepted": ["2"]
+    }
+  },
+  "bank/algebra/irrational-equations#57": {
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "statement": "При решении $\\sqrt{f} = g$ условие $g(x) ___ 0$ отсекает посторонние корни (впишите знак).",
+      "hints": [],
+      "solution": "Арифметический корень неотрицателен.",
+      "accepted": ["≥", ">="]
+    }
+  },
+  "bank/algebra/limits-continuity#29": {
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 4, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "1 / (2 * a)",
+      "tolerance": {},
+      "decimals": 3
+    },
+    "texts": {
+      "statement": "Найдите $\\lim\\limits_{x \\to {{a}}} \\dfrac{x - {{a}}}{x^2 - {{a}}^2}$ (до сотых).",
+      "hints": [],
+      "solution": "$\\dfrac{1}{x + {{a}}}$."
+    }
+  },
+  "bank/algebra/limits-continuity#50": {
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [1, 4, 9, 16]
+        }
+      ],
+      "constraints": [],
+      "answer": "1 / (2 * sqrt(a))",
+      "tolerance": {},
+      "decimals": 3
+    },
+    "texts": {
+      "statement": "Найдите $\\lim\\limits_{x \\to {{a}}} \\dfrac{\\sqrt{x} - \\sqrt{ {{a}} }}{x - {{a}}}$ (до сотых).",
+      "hints": [],
+      "solution": "$\\dfrac{1}{\\sqrt{x} + \\sqrt{ {{a}} }}$."
+    }
+  },
+  "bank/algebra/log-equations#27": {
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "statement": "В уравнении $\\lg^2 x - \\lg x - 2 = 0$ удобна замена $t = ___$ (запишите выражение).",
+      "hints": [],
+      "solution": "Сведение к квадратному.",
+      "accepted": ["lg x", "lgx", "\\lg x"]
+    }
+  },
+  "bank/algebra/log-equations#42": {
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "statement": "Неравенство $\\log_a f(x) > \\log_a g(x)$ при $0 < a < 1$ равносильно системе $f(x) ___ g(x)$, $f(x) > 0$ (впишите знак).",
+      "hints": [],
+      "solution": "Убывающая функция.",
+      "accepted": ["<"]
+    }
+  },
+  "bank/algebra/log-equations#57": {
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "statement": "Уравнение $\\log_a f(x) = \\log_a g(x)$ равносильно $f(x) = g(x)$ при условии $f(x) ___ 0$ (впишите знак).",
+      "hints": [],
+      "solution": "ОДЗ.",
+      "accepted": [">"]
+    }
+  },
+  "bank/algebra/logarithms#27": {
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "statement": "Функция $y = \\log_a x$ обратна к функции $y = ___$ (запишите выражение).",
+      "hints": [],
+      "solution": "Взаимно обратные функции.",
+      "accepted": ["a^x", "aˣ"]
+    }
+  },
+  "bank/algebra/logarithms#46": {
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [5, 7]
+        },
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [0.25, 0.5, 2]
+        }
+      ],
+      "constraints": [],
+      "answer": "1 / k",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "statement": "Найдите $\\log_{ {{a}} } {{b}}$, если $\\log_{ {{b}} } {{a}} = {{k}}$ (до сотых).",
+      "hints": [],
+      "solution": "$\\log_a b = \\dfrac{1}{\\log_b a}$."
+    }
+  },
+  "bank/algebra/logarithms#57": {
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "statement": "Если $\\log_a b > 0$ и $a > 1$, то $b ___ 1$ (впишите знак).",
+      "hints": [],
+      "solution": "Возрастание логарифма.",
+      "accepted": [">"]
+    }
+  },
+  "bank/algebra/radian-trig-functions#13": {
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "statement": "Знак $\\cos\\dfrac{4\\pi}{3}$:",
+      "hints": [],
+      "solution": "III четверть.",
+      "options": ["−", "+", "0", "не определён"]
+    }
+  },
+  "bank/algebra/radian-trig-functions#28": {
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "statement": "Какой знак у $\\sin 2$ (2 радиана)?",
+      "hints": [],
+      "solution": "$2 \\in (\\pi/2;\\ \\pi)$ — II четверть.",
+      "options": ["+", "−", "0", "не определён"]
+    }
+  },
+  "bank/algebra/random-variables#27": {
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "statement": "Для числа успехов в $n$ независимых испытаниях с вероятностью успеха $p$ математическое ожидание равно $n ___$ (впишите букву).",
+      "hints": [],
+      "solution": "Биномиальное распределение.",
+      "accepted": ["p"]
+    }
+  },
+  "bank/algebra/random-variables#42": {
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "statement": "Если все значения случайной величины умножить на $k$, дисперсия умножится на $k^{___}$ (впишите число).",
+      "hints": [],
+      "solution": "$D(kX) = k^2 D(X)$.",
+      "accepted": ["2"]
+    }
+  },
+  "bank/algebra/tangent-line#57": {
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "statement": "Мгновенная скорость — это предел средней скорости при $\\Delta t \\to ___$ (впишите число).",
+      "hints": [],
+      "solution": "Определение.",
+      "accepted": ["0"]
+    }
+  },
+  "bank/algebra/trig-equations#8": {
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "statement": "Уравнение $\\sin x = a$ не имеет решений при $|a| > ___$.",
+      "hints": [],
+      "solution": "Ограниченность синуса.",
+      "accepted": ["1"]
+    }
+  },
+  "bank/algebra/trig-equations#39": {
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "statement": "При решении уравнений с тангенсом нужно проверить, что $\\cos x \\ne ___$.",
+      "hints": [],
+      "solution": "ОДЗ.",
+      "accepted": ["0", "нулю"]
+    }
+  },
+  "bank/algebra/trig-functions#7": {
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "statement": "Какой знак у $\\cos 150°$?",
+      "hints": [],
+      "solution": "II четверть: $x < 0$.",
+      "options": ["−", "+", "0", "зависит от радиуса"]
+    }
+  },
+  "bank/algebra/trig-functions#15": {
+    "spec": {
+      "type": "single_choice",
+      "params": [],
+      "constraints": [],
+      "correct": 0
+    },
+    "texts": {
+      "statement": "Какой знак у $\\sin 200°$?",
+      "hints": [],
+      "solution": "III четверть.",
+      "options": ["−", "+", "0", "нельзя определить"]
+    }
+  },
+  "bank/algebra/trig-graphs#32": {
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [3, 6]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [4, 8]
+        }
+      ],
+      "constraints": [],
+      "answer": "sqrt(a^2 + b^2)",
+      "tolerance": {}
+    },
+    "texts": {
+      "statement": "Найдите наибольшее значение $y = {{a}}\\sin x + {{b}}\\cos x$.",
+      "hints": [],
+      "solution": "Амплитуда $\\sqrt{a^2 + b^2}$."
+    }
+  },
+  "bank/algebra/trig-graphs#57": {
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "statement": "Наименьший положительный период функции $y = \\sin x + \\sin 2x$ равен $___\\pi$ (впишите число).",
+      "hints": [],
+      "solution": "НОК периодов $2\\pi$ и $\\pi$.",
+      "accepted": ["2"]
+    }
+  },
+  "bank/algebra/trig-inequalities#27": {
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "statement": "Решения неравенства $\\operatorname{tg} x > a$ повторяются с периодом $___$ (впишите: pi или 2pi).",
+      "hints": [],
+      "solution": "Период тангенса.",
+      "accepted": ["pi", "π"]
+    }
+  },
+  "bank/algebra/trig-inequalities#41": {
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "statement": "Неравенство $\\sin x \\cos x > 0$ равносильно неравенству $\\sin ___x > 0$ (впишите число).",
+      "hints": [],
+      "solution": "$\\sin 2x = 2\\sin x\\cos x$.",
+      "accepted": ["2"]
+    }
+  },
+  "bank/algebra/trig-inequalities#57": {
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "statement": "Неравенство $\\cos^2 x < \\dfrac{1}{2}$ равносильно $\\cos ___x < 0$ (впишите число).",
+      "hints": [],
+      "solution": "$\\cos 2x = 2\\cos^2 x - 1$.",
+      "accepted": ["2"]
+    }
+  },
+  "bank/geometry/coordinate-method#47": {
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [1, 5]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [-1, 1, 6]
+        },
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [3, 4]
+        }
+      ],
+      "constraints": [],
+      "answer": "abs(a * d - b * c) / 2",
+      "tolerance": {},
+      "figure": {
+        "kind": "plot",
+        "x": [
+          "min(0, a, c) - 1",
+          "min(0, a, c) - 1 + max((max(0, a, c) + 1) - (min(0, a, c) - 1), ((max(0, b, d) + 1) - (min(0, b, d) - 1)) * 1.4)"
+        ],
+        "y": [
+          "min(0, b, d) - 1",
+          "min(0, b, d) - 1 + max((max(0, a, c) + 1) - (min(0, a, c) - 1), ((max(0, b, d) + 1) - (min(0, b, d) - 1)) * 1.4) / 1.4"
+        ],
+        "axes": {
+          "x": "x",
+          "y": "y"
+        },
+        "arrows": [],
+        "lines": [
+          {
+            "points": [
+              [0, 0],
+              ["a", "b"],
+              ["c", "d"],
+              [0, 0]
+            ]
+          }
+        ]
+      }
+    },
+    "texts": {
+      "statement": "Найдите площадь треугольника с вершинами $(0;0)$, $({{a}};{{b}})$, $({{c}};{{d}})$.",
+      "hints": [],
+      "solution": "$S = \\dfrac{1}{2}|x_1y_2 - x_2y_1|$."
+    }
+  },
+  "bank/geometry/law-sines-cosines#56": {
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [3, 6]
+        },
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [3, 6]
+        },
+        {
+          "name": "l",
+          "kind": "choice",
+          "values": [3, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "4 * (m^2 + n^2 + l^2) / 3",
+      "tolerance": {}
+    },
+    "texts": {
+      "statement": "Медианы треугольника {{m}}, {{n}}, {{l}}. Найдите сумму квадратов сторон.",
+      "hints": [],
+      "solution": "$m_a^2 + m_b^2 + m_c^2 = \\dfrac{3}{4}(a^2 + b^2 + c^2)$."
+    }
+  },
+  "bank/geometry/parallelograms#48": {
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [2, 3]
+        },
+        {
+          "name": "q",
+          "kind": "choice",
+          "values": [4, 6]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [3, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "b * q / p",
+      "tolerance": {}
+    },
+    "texts": {
+      "statement": "Высоты параллелограмма {{p}} и {{q}}, меньшая сторона {{b}}. Найдите большую сторону.",
+      "hints": [],
+      "solution": "$a \\cdot h_a = b \\cdot h_b$; к большей стороне — меньшая высота."
+    }
+  },
+  "bank/geometry/parallelograms#49": {
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        },
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [7, 9]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * h",
+      "tolerance": {}
+    },
+    "texts": {
+      "statement": "Расстояния от точки пересечения диагоналей ромба до его сторон {{h}}, сторона {{a}}. Найдите высоту ромба.",
+      "hints": [],
+      "solution": "Высота — удвоенное расстояние."
+    }
+  },
+  "bank/geometry/polygon-areas#56": {
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        },
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [24, 30, 36]
+        }
+      ],
+      "constraints": [],
+      "answer": "p * r / 2",
+      "tolerance": {}
+    },
+    "texts": {
+      "statement": "Радиус вписанной окружности треугольника {{r}}, периметр {{p}}. Найдите площадь.",
+      "hints": [],
+      "solution": "$S = \\dfrac{P}{2} r$."
+    }
+  },
+  "bank/geometry/prisms#47": {
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [3, 4]
+        },
+        {
+          "name": "q",
+          "kind": "choice",
+          "values": [5, 6]
+        },
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [7, 8]
+        },
+        {
+          "name": "l",
+          "kind": "choice",
+          "values": [5, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "(p + q + r) * l",
+      "tolerance": {},
+      "unit": "см²"
+    },
+    "texts": {
+      "statement": "Расстояния между боковыми рёбрами наклонной треугольной призмы {{p}}, {{q}} и {{r}} см, боковое ребро {{l}} см. Найдите площадь боковой поверхности.",
+      "hints": [],
+      "solution": "Расстояния — стороны перпендикулярного сечения."
+    }
+  },
+  "bank/geometry/pythagorean-theorem#48": {
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [3, 5]
+        },
+        {
+          "name": "q",
+          "kind": "choice",
+          "values": [4, 6]
+        },
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [5, 7]
+        }
+      ],
+      "constraints": [],
+      "answer": "sqrt(abs(p^2 + r^2 - q^2))",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "statement": "Точка внутри прямоугольника удалена от трёх вершин на {{p}}, {{q}}, {{r}} (по порядку обхода, $q$ — до вершины между двумя другими). Найдите расстояние до четвёртой (до сотых).",
+      "hints": [],
+      "solution": "Британский флаг: $PA^2 + PC^2 = PB^2 + PD^2$."
+    }
+  },
+  "bank/geometry/segments-angles#56": {
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "l",
+          "kind": "choice",
+          "values": [12, 20, 30]
+        },
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [3, 4, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "l - l / k",
+      "tolerance": {}
+    },
+    "texts": {
+      "statement": "Отрезок длиной {{l}} разделён на {{k}} равных частей. Найдите расстояние между серединами первой и последней части.",
+      "hints": [],
+      "solution": "От середины первой до середины последней — $l - \\dfrac{l}{k}$."
+    }
+  },
+  "bank/geometry/similar-triangles#59": {
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        },
+        {
+          "name": "q",
+          "kind": "choice",
+          "values": [9, 12]
+        },
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [3, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "p * q / r",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "statement": "Две секущие из точки: внешняя часть первой {{p}}, вся {{q}}; внешняя часть второй {{r}}. Найдите всю вторую.",
+      "hints": [],
+      "solution": "$p \\cdot q = r \\cdot x$."
+    }
+  },
+  "bank/geometry/space-coordinates#53": {
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [3, 4, 5]
+        },
+        {
+          "name": "q",
+          "kind": "choice",
+          "values": [4, 6]
+        },
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [2, 5, 7]
+        }
+      ],
+      "constraints": [],
+      "answer": "(p^2 + q^2 - m^2) / 2",
+      "tolerance": {},
+      "decimals": 1
+    },
+    "texts": {
+      "statement": "$|\\vec a| = {{p}}$, $|\\vec b| = {{q}}$, $|\\vec a - \\vec b| = {{m}}$. Найдите $\\vec a \\cdot \\vec b$.",
+      "hints": [],
+      "solution": "$|\\vec a - \\vec b|^2 = a^2 + b^2 - 2\\vec a \\cdot \\vec b$."
+    }
+  },
+  "bank/geometry/trapezoid#33": {
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [10, 12, 14, 16]
+        },
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [4, 6, 8]
+        },
+        {
+          "name": "h",
+          "kind": "choice",
+          "values": [4, 5]
+        }
+      ],
+      "constraints": [],
+      "answer": "a + 3 * t",
+      "tolerance": {}
+    },
+    "texts": {
+      "statement": "Диагональ равнобедренной трапеции — биссектриса острого угла, основания {{a}} и {{t}}. Найдите периметр.",
+      "hints": [],
+      "solution": "Меньшее основание равно боковой стороне."
+    }
+  },
+  "bank/geometry/triangle-angles#46": {
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [40, 50, 60, 70]
+        },
+        {
+          "name": "w",
+          "kind": "choice",
+          "values": [30, 45, 55, 75]
+        }
+      ],
+      "constraints": [],
+      "answer": "min(u + w, 180 - u - w)",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "statement": "В треугольнике $\\angle A = {{u}}°$, $\\angle B = {{w}}°$. Найдите угол между высотами из $A$ и $B$ (острый).",
+      "hints": [],
+      "solution": "Угол между высотами равен $\\angle C$ или $180° - \\angle C$."
+    }
+  },
+  "bank/geometry/triangle-area-sine#48": {
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [2, 3, 4]
+        },
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [12, 15, 21]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "s",
+          "expr": "p * r"
+        }
+      ],
+      "answer": "2 * s / r",
+      "tolerance": {}
+    },
+    "texts": {
+      "statement": "Площадь треугольника {{s}}, радиус вписанной окружности {{r}}. Найдите периметр.",
+      "hints": [],
+      "solution": "$S = pr$."
+    }
+  },
+  "bank/geometry/triangle-area-sine#57": {
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [2, 3]
+        },
+        {
+          "name": "q",
+          "kind": "choice",
+          "values": [4, 6]
+        },
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [5, 8]
+        }
+      ],
+      "constraints": [],
+      "answer": "q / p",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "statement": "Высоты треугольника {{p}}, {{q}}, {{r}}. Как относится сторона к высоте {{p}} к стороне к высоте {{q}}? Запишите отношение (до сотых).",
+      "hints": [],
+      "solution": "Стороны обратно пропорциональны высотам."
+    }
+  },
+  "bank/geometry/triangle-congruence#19": {
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [20, 25, 30]
+        },
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [6, 7]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [5, 8]
+        }
+      ],
+      "constraints": [],
+      "answer": "p - a - c",
+      "tolerance": {}
+    },
+    "texts": {
+      "statement": "Периметр равных треугольников $ABC$ и $KLM$ равен {{p}}, $AB = {{c}}$, $BC = {{a}}$. Найдите $KM$.",
+      "hints": [],
+      "solution": "$KM = AC = P - AB - BC$."
+    }
+  },
+  "bank/geometry/triangle-congruence#41": {
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [30, 40]
+        },
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [8, 10]
+        },
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [2, 4]
+        }
+      ],
+      "constraints": [],
+      "answer": "p - 2 * a - d",
+      "tolerance": {}
+    },
+    "texts": {
+      "statement": "Периметр треугольника {{p}}, одна сторона {{a}}, вторая на {{d}} больше. Найдите третью.",
+      "hints": [],
+      "solution": "$c = P - a - (a + d)$."
+    }
+  },
+  "bank/geometry/vectors#42": {
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [-3, -1, 2, 4]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [-2, 1, 3, 5]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [-4, 1, 2, 6]
+        },
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [-1, 2, 3, 4]
+        }
+      ],
+      "constraints": [],
+      "answer": "abs(a * d - b * c)",
+      "tolerance": {},
+      "figure": {
+        "kind": "plot",
+        "x": [
+          "min(0, a, c, a + c) - 1",
+          "min(0, a, c, a + c) - 1 + max((max(0, a, c, a + c) + 1) - (min(0, a, c, a + c) - 1), ((max(0, b, d, b + d) + 1) - (min(0, b, d, b + d) - 1)) * 1.4)"
+        ],
+        "y": [
+          "min(0, b, d, b + d) - 1",
+          "min(0, b, d, b + d) - 1 + max((max(0, a, c, a + c) + 1) - (min(0, a, c, a + c) - 1), ((max(0, b, d, b + d) + 1) - (min(0, b, d, b + d) - 1)) * 1.4) / 1.4"
+        ],
+        "axes": {
+          "x": "x",
+          "y": "y"
+        },
+        "arrows": [
+          {
+            "from": [0, 0],
+            "to": ["a", "b"]
+          },
+          {
+            "from": [0, 0],
+            "to": ["c", "d"]
+          }
+        ],
+        "lines": [
+          {
+            "points": [
+              ["a", "b"],
+              ["a + c", "b + d"],
+              ["c", "d"]
+            ]
+          }
+        ]
+      }
+    },
+    "texts": {
+      "statement": "Найдите площадь параллелограмма, построенного на векторах $({{a}};\\ {{b}})$ и $({{c}};\\ {{d}})$.",
+      "hints": [],
+      "solution": "$S = |x_1y_2 - x_2y_1|$."
+    }
+  },
+  "bank/geometry/vectors#46": {
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [-3, -1, 2, 4]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [-2, 1, 3, 5]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [-4, 1, 2, 6]
+        },
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [-1, 2, 3, 4]
+        }
+      ],
+      "constraints": [],
+      "answer": "sqrt(((a + c) / 2)^2 + ((b + d) / 2)^2)",
+      "tolerance": {},
+      "decimals": 2,
+      "figure": {
+        "kind": "plot",
+        "x": [
+          "min(0, a, c) - 1",
+          "min(0, a, c) - 1 + max((max(0, a, c) + 1) - (min(0, a, c) - 1), ((max(0, b, d) + 1) - (min(0, b, d) - 1)) * 1.4)"
+        ],
+        "y": [
+          "min(0, b, d) - 1",
+          "min(0, b, d) - 1 + max((max(0, a, c) + 1) - (min(0, a, c) - 1), ((max(0, b, d) + 1) - (min(0, b, d) - 1)) * 1.4) / 1.4"
+        ],
+        "axes": {
+          "x": "x",
+          "y": "y"
+        },
+        "arrows": [],
+        "lines": [
+          {
+            "points": [
+              [0, 0],
+              ["a", "b"],
+              ["c", "d"],
+              [0, 0]
+            ]
+          },
+          {
+            "points": [
+              [0, 0],
+              ["(a + c) / 2", "(b + d) / 2"]
+            ]
+          }
+        ],
+        "points": [
+          {
+            "x": 0,
+            "y": 0,
+            "label": "A"
+          },
+          {
+            "x": "a",
+            "y": "b",
+            "label": "B"
+          },
+          {
+            "x": "c",
+            "y": "d",
+            "label": "C"
+          },
+          {
+            "x": "(a + c) / 2",
+            "y": "(b + d) / 2",
+            "label": "M"
+          }
+        ]
+      }
+    },
+    "texts": {
+      "statement": "Медиана $AM$ треугольника $A(0;0)$, $B({{a}};{{b}})$, $C({{c}};{{d}})$. Найдите длину медианы (до сотых).",
+      "hints": [],
+      "solution": "$\\overrightarrow{AM} = \\dfrac{1}{2}(\\overrightarrow{AB} + \\overrightarrow{AC})$."
+    }
+  },
+  "bank/geometry/vectors#49": {
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [-3, -1, 2, 4]
+        },
+        {
+          "name": "b",
+          "kind": "choice",
+          "values": [-2, 1, 3, 5]
+        },
+        {
+          "name": "c",
+          "kind": "choice",
+          "values": [-4, 1, 2, 6]
+        },
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [-1, 2, 3, 4]
+        }
+      ],
+      "constraints": [],
+      "answer": "(a + c) / 3",
+      "tolerance": {},
+      "decimals": 2,
+      "figure": {
+        "kind": "plot",
+        "x": [
+          "min(0, a, c) - 1",
+          "min(0, a, c) - 1 + max((max(0, a, c) + 1) - (min(0, a, c) - 1), ((max(0, b, d) + 1) - (min(0, b, d) - 1)) * 1.4)"
+        ],
+        "y": [
+          "min(0, b, d) - 1",
+          "min(0, b, d) - 1 + max((max(0, a, c) + 1) - (min(0, a, c) - 1), ((max(0, b, d) + 1) - (min(0, b, d) - 1)) * 1.4) / 1.4"
+        ],
+        "axes": {
+          "x": "x",
+          "y": "y"
+        },
+        "arrows": [],
+        "lines": [
+          {
+            "points": [
+              [0, 0],
+              ["a", "b"],
+              ["c", "d"],
+              [0, 0]
+            ]
+          }
+        ]
+      }
+    },
+    "texts": {
+      "statement": "Точка $O$ — точка пересечения медиан треугольника с вершинами $(0;0)$, $({{a}};{{b}})$, $({{c}};{{d}})$. Найдите абсциссу $O$ (до сотых).",
+      "hints": [],
+      "solution": "$\\overrightarrow{O} = \\dfrac{1}{3}(\\vec A + \\vec B + \\vec C)$."
+    }
+  },
+  "bank/physics/accelerated-motion#56": {
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "statement": "Уравнение координаты при равноускоренном движении: $x = x_0 + v_0t + \\dfrac{a t^2}{___}$.",
+      "hints": [],
+      "solution": "$x = x_0 + v_0t + at^2/2$.",
+      "accepted": ["2"]
+    }
+  },
+  "bank/physics/archimedes-force#58": {
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "d",
+          "kind": "choice",
+          "values": [3, 4]
+        },
+        {
+          "name": "ss",
+          "kind": "choice",
+          "values": [25, 50, 100]
+        },
+        {
+          "name": "dd",
+          "kind": "choice",
+          "values": [1, 2]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "m",
+          "expr": "ss * dd"
+        }
+      ],
+      "answer": "m / dd",
+      "tolerance": {},
+      "unit": "см²"
+    },
+    "texts": {
+      "statement": "Кубик плавает в воде, погрузившись на {{d}} см. Если на него положить груз {{m}} г, он погрузится ещё на {{dd}} см. Найдите площадь грани кубика в см².",
+      "hints": [],
+      "solution": "Добавочный груз уравновешивается архимедовой силой добавочного объёма: $m = \\rho_в S \\Delta h$ (в г, см)."
+    }
+  },
+  "bank/physics/atom-nucleus#39": {
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "e",
+          "kind": "choice",
+          "values": [92, 492, 1784]
+        },
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [12, 56, 238]
+        }
+      ],
+      "constraints": [],
+      "answer": "e / a",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "МэВ"
+    },
+    "texts": {
+      "statement": "Энергия связи ядра {{e}} МэВ, массовое число {{a}}. Найдите удельную энергию связи (МэВ на нуклон).",
+      "hints": [],
+      "solution": "$\\varepsilon = E/A$."
+    }
+  },
+  "bank/physics/atom-nucleus#42": {
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [56, 208, 238]
+        },
+        {
+          "name": "z",
+          "kind": "choice",
+          "values": [26, 82, 92]
+        }
+      ],
+      "constraints": [],
+      "answer": "(a - z) / z",
+      "tolerance": {},
+      "decimals": 2
+    },
+    "texts": {
+      "statement": "Нуклонов в ядре {{a}}, протонов {{z}}. Каково отношение нейтронов к протонам?",
+      "hints": [],
+      "solution": "$N/Z$."
+    }
+  },
+  "bank/physics/average-speed#14": {
+    "spec": {
+      "type": "multi_choice",
+      "params": [],
+      "constraints": [],
+      "correct": [0, 1, 2]
+    },
+    "texts": {
+      "statement": "Что влияет на среднюю скорость автобуса на маршруте?",
+      "hints": [],
+      "solution": "Средняя скорость — весь путь, делённый на всё время, включая стоянки.",
+      "options": [
+        "Время стоянок на остановках",
+        "Скорость движения между остановками",
+        "Длина маршрута",
+        "Цвет автобуса",
+        "Число пассажиров, если оно не меняет скорость и время"
+      ]
+    }
+  },
+  "bank/physics/average-speed#15": {
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [2, 3, 4, 5]
+        },
+        {
+          "name": "l",
+          "kind": "choice",
+          "values": [400]
+        },
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [4, 5, 6]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "t",
+          "expr": "round(n * l / v, 1)"
+        }
+      ],
+      "answer": "n * l / t",
+      "tolerance": {},
+      "unit": "м/с"
+    },
+    "texts": {
+      "statement": "Бегун пробежал {{n}} кругов по стадиону длиной {{l}} м за {{t}} с. Найдите его среднюю скорость.",
+      "hints": [],
+      "solution": "$v_{ср} = \\dfrac{n l}{t} = \\dfrac{ {{n}} \\cdot {{l}} }{ {{t}} }$ м/с."
+    }
+  },
+  "bank/physics/circular-motion#25": {
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "statement": "Связь линейной и угловой скорости: $v = \\omega \\cdot ___$.",
+      "hints": [],
+      "solution": "$v = \\omega r$.",
+      "accepted": ["r", "R"]
+    }
+  },
+  "bank/physics/current-work-power#50": {
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [100, 500]
+        },
+        {
+          "name": "r",
+          "kind": "choice",
+          "values": [5, 10]
+        },
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [1, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "(p * 1000 / (u * 1000))^2 * r / 1000",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "кВт"
+    },
+    "texts": {
+      "statement": "Электростанция передаёт мощность {{p}} кВт по линии сопротивлением {{r}} Ом при напряжении {{u}} кВ. Найдите потери в линии (кВт).",
+      "hints": [],
+      "solution": "$I = P/U$, $P_п = I^2R$."
+    }
+  },
+  "bank/physics/dc-circuits-10#46": {
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "e",
+          "kind": "choice",
+          "values": [12, 24]
+        },
+        {
+          "name": "rr",
+          "kind": "choice",
+          "values": [4, 10]
+        },
+        {
+          "name": "i",
+          "kind": "choice",
+          "values": [2]
+        },
+        {
+          "name": "u",
+          "kind": "choice",
+          "values": [10, 20]
+        }
+      ],
+      "constraints": ["u < e"],
+      "answer": "(e - u) / i",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "Ом",
+      "figure": {
+        "kind": "circuit",
+        "mode": "series",
+        "resistors": ["{{rr}} Ом"],
+        "ammeter": true,
+        "voltmeter": "none",
+        "source": "ε"
+      }
+    },
+    "texts": {
+      "statement": "В цепь с источником ЭДС {{e}} В последовательно включены резистор {{rr}} Ом и амперметр, показавший {{i}} А. Вольтметр на зажимах показал {{u}} В. Найдите внутреннее сопротивление.",
+      "hints": [],
+      "solution": "$\\mathcal E - U = Ir$."
+    }
+  },
+  "bank/physics/dc-circuits-10#47": {
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "r1",
+          "kind": "choice",
+          "values": [1, 2, 4]
+        },
+        {
+          "name": "r2",
+          "kind": "choice",
+          "values": [4, 8, 9, 16]
+        }
+      ],
+      "constraints": [],
+      "answer": "sqrt(r1 * r2)",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "Ом"
+    },
+    "texts": {
+      "statement": "Мощность во внешней цепи одинакова при сопротивлениях {{r1}} Ом и {{r2}} Ом. Найдите внутреннее сопротивление источника.",
+      "hints": [],
+      "solution": "$\\dfrac{R_1}{(R_1 + r)^2} = \\dfrac{R_2}{(R_2 + r)^2}$ ⇒ $r^2 = R_1R_2$."
+    }
+  },
+  "bank/physics/free-fall#55": {
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "statement": "Если тело брошено вниз со скоростью $v_0$, то его путь за время $t$: $h = v_0t + \\dfrac{g t^2}{___}$.",
+      "hints": [],
+      "solution": "Формула пути.",
+      "accepted": ["2"]
+    }
+  },
+  "bank/physics/fuel-heat-engines#31": {
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "s",
+          "kind": "choice",
+          "values": [100, 200]
+        },
+        {
+          "name": "f",
+          "kind": "choice",
+          "values": [600, 800]
+        },
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [6, 8, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "f * s * 1000 / (46000000 * 0.71 * v) * 100",
+      "tolerance": {},
+      "decimals": 0,
+      "unit": "%"
+    },
+    "texts": {
+      "statement": "Автомобиль проехал {{s}} км, двигатель развивал силу тяги {{f}} Н. Израсходовано {{v}} л бензина (плотность 710 кг/м³, $q = 46$ МДж/кг). Найдите КПД двигателя.",
+      "hints": [],
+      "solution": "$A = Fs$, $m = \\rho V$, $\\eta = \\dfrac{Fs}{qm}$."
+    }
+  },
+  "bank/physics/gravitation#13": {
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [600, 800, 1200]
+        },
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 4, 6]
+        }
+      ],
+      "constraints": [],
+      "answer": "p / k",
+      "tolerance": {},
+      "unit": "Н"
+    },
+    "texts": {
+      "statement": "Тело весит на Земле {{p}} Н. Каков его вес на планете, где ускорение свободного падения в {{k}} раза меньше?",
+      "hints": [],
+      "solution": "Масса та же, $P = mg$."
+    }
+  },
+  "bank/physics/heat-balance#36": {
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "mw",
+          "kind": "choice",
+          "values": [1, 2]
+        },
+        {
+          "name": "mi",
+          "kind": "choice",
+          "values": [0.5, 1]
+        },
+        {
+          "name": "ti",
+          "kind": "choice",
+          "values": [10, 20]
+        }
+      ],
+      "constraints": [],
+      "answer": "2.1 * mi * ti",
+      "tolerance": {},
+      "decimals": 1,
+      "unit": "кДж"
+    },
+    "texts": {
+      "statement": "В воду массой {{mw}} кг при 20 °C положили лёд массой {{mi}} кг при −{{ti}} °C. Лёд нагревается, но не тает (конечная температура не выше 0 °C). Сколько теплоты получит лёд до 0 °C (в кДж)? $c_л = 2100$ Дж/(кг·°C).",
+      "hints": [],
+      "solution": "$Q = c_л m_л (0 - (-t_л))$."
+    }
+  },
+  "bank/physics/heat-quantity#47": {
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "v",
+          "kind": "choice",
+          "values": [200, 300, 400]
+        },
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [40, 50, 60]
+        }
+      ],
+      "constraints": [],
+      "answer": "p / 100 * v^2 / 2 / 140",
+      "tolerance": {},
+      "decimals": 0,
+      "unit": "°C"
+    },
+    "texts": {
+      "statement": "Пуля из свинца ($c = 140$ Дж/(кг·°C)) летит со скоростью {{v}} м/с и застревает в доске. На сколько градусов нагреется пуля, если на её нагрев идёт {{p}} % кинетической энергии?",
+      "hints": [],
+      "solution": "$\\dfrac{p}{100}\\cdot\\dfrac{mv^2}{2} = cm\\Delta t$ — масса сокращается."
+    }
+  },
+  "bank/physics/internal-energy#8": {
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "statement": "Установите соответствие между примером и видом теплопередачи.",
+      "hints": [],
+      "solution": "Три вида теплопередачи: теплопроводность, конвекция, излучение.",
+      "options": [
+        "Нагревается ложка в горячем чае",
+        "Тёплый воздух поднимается от батареи",
+        "Солнце греет Землю",
+        "Нагревается конец гвоздя в пламени"
+      ],
+      "matches": ["Теплопроводность", "Конвекция", "Излучение", "Теплопроводность (по металлу)"]
+    }
+  },
+  "bank/physics/kinematics-10#46": {
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "s",
+          "kind": "choice",
+          "values": [10, 20, 30]
+        },
+        {
+          "name": "t1",
+          "kind": "choice",
+          "values": [4, 5]
+        },
+        {
+          "name": "t2",
+          "kind": "choice",
+          "values": [2, 3]
+        }
+      ],
+      "constraints": [],
+      "answer": "2 * s * (t1 - t2) / (t1 * t2 * (t1 + t2))",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "м/с²"
+    },
+    "texts": {
+      "statement": "Тело, двигаясь равноускоренно, прошло два последовательных участка по {{s}} м за {{t1}} с и {{t2}} с. Найдите ускорение.",
+      "hints": [],
+      "solution": "Средние скорости на участках $s/t_1$ и $s/t_2$ — это мгновенные скорости в серединах интервалов; между ними $(t_1 + t_2)/2$."
+    }
+  },
+  "bank/physics/light-reflection-bank#31": {
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "a",
+          "kind": "choice",
+          "values": [60, 90, 120]
+        }
+      ],
+      "constraints": [],
+      "answer": "360 - 2 * a",
+      "tolerance": {},
+      "unit": "°"
+    },
+    "texts": {
+      "statement": "Луч отражается последовательно от двух зеркал, угол между которыми {{a}}°. На какой угол повернётся луч в итоге (отклонение от первоначального направления)?",
+      "hints": [],
+      "solution": "Отклонение после двух отражений $2(180° - \\alpha)$, то есть $360° - 2\\alpha$."
+    }
+  },
+  "bank/physics/solid-pressure#58": {
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "n",
+          "kind": "choice",
+          "values": [10, 12, 20]
+        },
+        {
+          "name": "p0",
+          "kind": "choice",
+          "values": [1000, 1500]
+        },
+        {
+          "name": "k",
+          "kind": "choice",
+          "values": [2, 4]
+        }
+      ],
+      "constraints": [],
+      "derived": [
+        {
+          "name": "p",
+          "expr": "n * p0"
+        },
+        {
+          "name": "p2",
+          "expr": "n * p0 / k"
+        }
+      ],
+      "answer": "n - n * p2 / p",
+      "tolerance": {},
+      "unit": "шт."
+    },
+    "texts": {
+      "statement": "Пирамида из {{n}} одинаковых кирпичей, сложенных стопкой, давит на опору с давлением {{p}} Па. Сколько кирпичей нужно убрать, чтобы давление стало {{p2}} Па?",
+      "hints": [],
+      "solution": "Давление пропорционально числу кирпичей: $n_2 = n \\dfrac{p_2}{p}$; убрать $n - n_2$."
+    }
+  },
+  "bank/physics/vaporization#8": {
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "statement": "Установите соответствие между процессом и направлением теплоты.",
+      "hints": [],
+      "solution": "Парообразование поглощает теплоту, конденсация выделяет.",
+      "options": ["Испарение", "Конденсация", "Кипение", "Выпадение росы"],
+      "matches": [
+        "Поглощается",
+        "Выделяется",
+        "Поглощается (при постоянной температуре)",
+        "Выделяется (пар конденсируется)"
+      ]
+    }
+  },
+  "bank/physics/vaporization#48": {
+    "spec": {
+      "type": "number",
+      "params": [
+        {
+          "name": "p",
+          "kind": "choice",
+          "values": [2000]
+        },
+        {
+          "name": "m",
+          "kind": "choice",
+          "values": [1, 1.5]
+        },
+        {
+          "name": "t",
+          "kind": "choice",
+          "values": [20]
+        },
+        {
+          "name": "t1",
+          "kind": "choice",
+          "values": [4, 5]
+        },
+        {
+          "name": "t2",
+          "kind": "choice",
+          "values": [5, 10]
+        }
+      ],
+      "constraints": [],
+      "answer": "m - (t2 / t1) * 4.2 * m * (100 - t) / 2300",
+      "tolerance": {},
+      "decimals": 2,
+      "unit": "кг"
+    },
+    "texts": {
+      "statement": "Электрочайник мощностью {{p}} Вт нагревает {{m}} кг воды от {{t}} °C до кипения за {{t1}} мин. Его забыли выключить. Сколько воды останется через {{t2}} мин после начала кипения (потери одинаковы)?",
+      "hints": [],
+      "solution": "Полезная мощность $\\dfrac{cm(100 - t)}{t_1}$; за $t_2$ испарится $\\dfrac{t_2}{t_1}\\cdot\\dfrac{cm(100 - t)}{L}$."
+    }
+  },
+  "bank/physics/work-energy#39": {
+    "spec": {
+      "type": "cloze_word",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "statement": "Работа силы упругости при деформации от $x_1$ до $x_2$ равна $-\\dfrac{k(x_2^2 - x_1^2)}{___}$.",
+      "hints": [],
+      "solution": "Убыль потенциальной энергии.",
+      "accepted": ["2"]
+    }
+  },
+  "bank/physics/work-energy#54": {
+    "spec": {
+      "type": "matching",
+      "params": [],
+      "constraints": []
+    },
+    "texts": {
+      "statement": "Установите соответствие: шарик на нити длиной 1 м, $g = 10$, отклонён на угол…",
+      "hints": [],
+      "solution": "$v = \\sqrt{2gl(1 - \\cos\\alpha)}$.",
+      "options": ["90°", "60°", "180° (вверх, без начальной скорости)", "0°"],
+      "matches": ["≈ 4,5 м/с", "≈ 3,2 м/с", "≈ 6,3 м/с", "0"]
+    }
+  }
+}

@@ -1435,15 +1435,16 @@
         {
           "name": "i",
           "kind": "choice",
-          "values": [2]
-        },
-        {
-          "name": "u",
-          "kind": "choice",
-          "values": [10, 20]
+          "values": [1, 2]
         }
       ],
       "constraints": ["u < e"],
+      "derived": [
+        {
+          "name": "u",
+          "expr": "i * rr"
+        }
+      ],
       "answer": "(e - u) / i",
       "tolerance": {},
       "decimals": 2,
@@ -1482,7 +1483,7 @@
           "values": [4, 8, 9, 16]
         }
       ],
-      "constraints": [],
+      "constraints": ["r1 != r2"],
       "answer": "sqrt(r1 * r2)",
       "tolerance": {},
       "decimals": 2,

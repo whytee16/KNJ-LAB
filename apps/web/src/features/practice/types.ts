@@ -9,6 +9,8 @@ export interface RenderedPrompt {
   left?: { id: string; html: string }[];
   right?: { id: string; html: string; text: string }[];
   unit?: string;
+  /** Decimal places a number answer is rounded to. */
+  decimals?: number;
   variables?: string[];
   hintsHtml: string[];
   /** Drawing laid out by the engine (plain data, no HTML). */

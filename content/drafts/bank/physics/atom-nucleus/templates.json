@@ -882,17 +882,18 @@
       "type": "number",
       "params": [
         {
-          "name": "e",
-          "kind": "choice",
-          "values": [92, 492, 1784]
-        },
-        {
           "name": "a",
           "kind": "choice",
           "values": [12, 56, 238]
         }
       ],
       "constraints": [],
+      "derived": [
+        {
+          "name": "e",
+          "expr": "a == 12 ? 92 : (a == 56 ? 492 : 1802)"
+        }
+      ],
       "answer": "e / a",
       "tolerance": {},
       "decimals": 2,
@@ -961,14 +962,15 @@
           "name": "a",
           "kind": "choice",
           "values": [56, 208, 238]
-        },
-        {
-          "name": "z",
-          "kind": "choice",
-          "values": [26, 82, 92]
         }
       ],
       "constraints": [],
+      "derived": [
+        {
+          "name": "z",
+          "expr": "a == 56 ? 26 : (a == 208 ? 82 : 92)"
+        }
+      ],
       "answer": "(a - z) / z",
       "tolerance": {},
       "decimals": 2

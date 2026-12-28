@@ -35,12 +35,13 @@ export function AnswerInput({
   switch (prompt.type) {
     case 'number':
       return (
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
           <label htmlFor={id} className="sr-only">
             {t('answer')}
           </label>
           <input
             id={id}
+            aria-describedby={prompt.decimals === undefined ? undefined : `${id}-rounding`}
             inputMode="decimal"
             autoComplete="off"
             disabled={disabled}
@@ -53,6 +54,11 @@ export function AnswerInput({
             className="min-h-11 w-48 rounded-md border border-border bg-surface px-3 text-lg"
           />
           {prompt.unit ? <span className="text-text-muted">{prompt.unit}</span> : null}
+          {prompt.decimals === undefined ? null : (
+            <p id={`${id}-rounding`} className="basis-full text-sm text-text-muted">
+              {t('rounding', { decimals: prompt.decimals })}
+            </p>
+          )}
         </div>
       );
     case 'cloze_word':
