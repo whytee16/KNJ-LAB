@@ -3,6 +3,7 @@ import {
   CreditCard,
   Scale,
   ClipboardCheck,
+  Eye,
   FileText,
   FlaskConical,
   House,
@@ -25,6 +26,7 @@ type StudioSection =
   | 'formulas'
   | 'curriculum'
   | 'users'
+  | 'signals'
   | 'billing'
   | 'legal';
 
@@ -104,6 +106,7 @@ export function shellNav(role: AppRole): ShellNavSection[] {
           ...(role === 'admin'
             ? [
                 { href: '/studio/users', label: 'studio.nav.users', icon: Users } as const,
+                { href: '/studio/signals', label: 'studio.nav.signals', icon: Eye } as const,
                 { href: '/studio/billing', label: 'studio.nav.billing', icon: CreditCard } as const,
                 { href: '/studio/legal', label: 'studio.nav.legal', icon: Scale } as const,
               ]

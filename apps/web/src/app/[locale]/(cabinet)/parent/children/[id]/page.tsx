@@ -2,6 +2,8 @@ import { Card, Container } from '@knj/ui';
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 import { notFound } from 'next/navigation';
+import { suspiciousAnswers } from '@/features/integrity/server';
+import { SignalList } from '@/features/integrity/signal-list';
 import { listChildren } from '@/features/parent/queries';
 import { Achievements } from '@/features/progress/achievements';
 import { ActivityChart } from '@/features/progress/activity-chart';
@@ -30,10 +32,12 @@ export default async function ChildPage({ params }: PageProps<'/[locale]/parent/
   if (!child) notFound();
   const t = await getTranslations('parent');
   const p = await getTranslations('progress');
-  const [progress, reports, results] = await Promise.all([
+  const i = await getTranslations('integrity');
+  const [progress, reports, results, signals] = await Promise.all([
     studentProgress(child.id),
     childReports(child.id),
     recentResults(child.id, locale, 10),
+    suspiciousAnswers(child.id, locale),
   ]);
   const titles = await topicTitles(periodTopicIds(progress.month), locale);
 
@@ -84,6 +88,14 @@ export default async function ChildPage({ params }: PageProps<'/[locale]/parent/
           <ActivityChart days={progress.days} locale={locale} />
         </Card>
         <PeriodSummary data={progress.month} titles={titles} />
+      </section>
+
+      <section aria-labelledby="integrity" className="mt-12">
+        <h2 id="integrity" className="type-h2">
+          {i('title')}
+        </h2>
+        <p className="mt-1 mb-5 text-sm text-text-muted">{i('subtitle')}</p>
+        <SignalList entries={signals} />
       </section>
 
       <div className="mt-12 grid gap-4 md:grid-cols-2">

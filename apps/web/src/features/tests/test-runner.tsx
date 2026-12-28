@@ -6,6 +6,9 @@ import { Button, Card } from '@knj/ui';
 import { useTranslations } from 'next-intl';
 import { TaskFigure } from '@/features/practice/figure';
 import { useEffect, useRef, useState } from 'react';
+import { SignalsNotice } from '@/features/integrity/notice';
+import { NO_SIGNALS } from '@/features/integrity/signals';
+import { useSignals } from '@/features/integrity/use-signals';
 import { AnswerInput } from '@/features/practice/answer-input';
 import type { RenderedPrompt } from '@/features/practice/types';
 import { submitTest } from './actions';
@@ -35,6 +38,8 @@ export function TestRunner({
   const answers = useRef<Record<string, Answer>>({});
   const [left, setLeft] = useState<number | null>(null);
   const submitted = useRef(false);
+  const signalsRef = useRef<HTMLInputElement>(null);
+  const { leaves, collect } = useSignals(formRef, attemptId, true);
 
   useEffect(() => {
     if (!deadline) return;
@@ -66,6 +71,10 @@ export function TestRunner({
           answers.current[id] = field.value;
         }
         if (answersRef.current) answersRef.current.value = JSON.stringify(answers.current);
+        if (signalsRef.current) {
+          const { [attemptId]: attempt = NO_SIGNALS, ...items } = collect();
+          signalsRef.current.value = JSON.stringify({ attempt, items });
+        }
         submitted.current = true;
       }}
       className="flex flex-col gap-6"
@@ -73,6 +82,8 @@ export function TestRunner({
       <input type="hidden" name="locale" value={locale} />
       <input type="hidden" name="attemptId" value={attemptId} />
       <input type="hidden" name="answers" ref={answersRef} defaultValue="{}" />
+      <input type="hidden" name="signals" ref={signalsRef} defaultValue="{}" />
+      <SignalsNotice leaves={leaves} />
       {left !== null ? (
         <div
           className="sticky top-16 z-30 self-end rounded-md border border-border bg-surface px-4 py-2 font-mono text-lg tabular-nums shadow-card"
