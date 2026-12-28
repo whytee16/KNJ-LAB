@@ -111,7 +111,7 @@ link_status:     pending | active | revoked
 
 ### Персональные задания (ADR-0023)
 
-Миграции `20270120090000_personal_kind.sql`, `20270120100000_personal_practice.sql`, тесты `14_personal_practice.test.sql`.
+Миграции `20270121090000_personal_kind.sql`, `20270121100000_personal_practice.sql`, тесты `14_personal_practice.test.sql`.
 
 - `attempts.kind = 'personal'` — набор из 10 задач; незаконченный набор у ученика один (уникальный индекс).
 - `task_instances.reason` (`mistake` / `weak` / `new` / `review`) — почему выдана задача; на одно место набора выдаётся одна задача (уникальный индекс).
