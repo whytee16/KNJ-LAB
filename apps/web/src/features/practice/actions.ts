@@ -10,6 +10,7 @@ import { canUseLevel } from '@/server/entitlements';
 import { hit } from '@/server/rate-limit';
 import { errorState, type FormState } from '@/features/forms/form-state';
 import { recordLabAnswer } from '@/features/labs/server';
+import { finishPersonal } from '@/features/personal/server';
 import { refreshProgress } from '@/features/progress/queries';
 import { answerTask, type Feedback } from './engine-server';
 
@@ -110,6 +111,8 @@ export async function submitAnswer(_prev: AnswerState, form: FormData): Promise<
         });
       }
       if (outcome.firstTime && outcome.labAttemptId) await recordLabAnswer(outcome.labAttemptId);
+      if (outcome.firstTime && outcome.personalAttemptId)
+        await finishPersonal(outcome.personalAttemptId);
       if (outcome.firstTime)
         await refreshProgress(user.id, outcome.topicId ? [outcome.topicId] : []);
       return { status: 'idle', feedback: outcome.feedback, instanceId };

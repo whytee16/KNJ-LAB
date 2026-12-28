@@ -6,11 +6,13 @@ import {
   formatNumber,
   generateTask,
   newSeed,
+  numberSlip,
   taskSpecSchema,
   taskTextsSchema,
   type Answer,
   type Difficulty,
   type Expected,
+  type NumberSlip,
   type TaskPrompt,
 } from '@knj/task-engine';
 import { renderMarkdown } from '@/lib/content/markdown';
@@ -19,6 +21,8 @@ import { createAdminClient } from '@/lib/supabase/admin';
 import type { Json } from '@/lib/supabase/database.types';
 
 export class NoTemplatesError extends Error {}
+/** Another request has already filled this place of a personal set. */
+export class PositionTakenError extends Error {}
 
 /** Where the next task comes from: a topic level (trainer, tests) or explicit templates (labs). */
 export type TemplateSource =
@@ -70,6 +74,8 @@ export async function issueTask(
     attemptId: string;
     locale: Locale;
     position: number;
+    /** Personal practice: why this task was chosen (ADR-0023). */
+    reason?: 'mistake' | 'weak' | 'new' | 'review';
   } & TemplateSource,
 ): Promise<string> {
   const template = await pickTemplate(opts, opts.attemptId);
@@ -91,6 +97,7 @@ export async function issueTask(
       student_id: opts.studentId,
       attempt_id: opts.attemptId,
       position: opts.position,
+      reason: opts.reason,
       seed,
       locale,
       params: task.params as never,
@@ -98,6 +105,7 @@ export async function issueTask(
     })
     .select('id')
     .single();
+  if (error?.code === '23505') throw new PositionTakenError();
   if (error) throw new Error(`issue failed: ${error.message}`);
   const { error: keyError } = await admin
     .from('task_instance_keys')
@@ -112,6 +120,8 @@ export interface Feedback {
   /** Correct answer, rendered (HTML, safe: from our renderers only). */
   expectedHtml: string;
   solutionHtml: string;
+  /** Likely cause of a wrong number (lost sign, power of ten, rounding). */
+  slip?: NumberSlip;
 }
 
 /** Correct answer for display, from the key and the prompt the student saw. */
@@ -159,6 +169,8 @@ export type AnswerOutcome =
       trainerRunId: string | null;
       /** Set when the task is a lab question (the attempt belongs to a lab). */
       labAttemptId: string | null;
+      /** Set when the task belongs to a personal set. */
+      personalAttemptId: string | null;
       topicId: string | null;
     };
 
@@ -178,7 +190,7 @@ export async function answerTask(opts: {
   const { data: instance } = await admin
     .from('task_instances')
     .select(
-      'id, student_id, attempt_id, prompt, task_templates(topic_id), attempts(finished_at, deadline_at, trainer_run_id, lab_id), task_instance_keys(expected, solution), attempt_answers(status, score)',
+      'id, student_id, attempt_id, prompt, task_templates(topic_id), attempts(kind, finished_at, deadline_at, trainer_run_id, lab_id), task_instance_keys(expected, solution), attempt_answers(status, score)',
     )
     .eq('id', opts.instanceId)
     .maybeSingle();
@@ -196,6 +208,7 @@ export async function answerTask(opts: {
 
   const trainerRunId = instance.attempts?.trainer_run_id ?? null;
   const labAttemptId = instance.attempts?.lab_id ? instance.attempt_id : null;
+  const personalAttemptId = instance.attempts?.kind === 'personal' ? instance.attempt_id : null;
   const topicId = instance.task_templates?.topic_id ?? null;
   const previous = instance.attempt_answers;
   if (previous)
@@ -205,6 +218,7 @@ export async function answerTask(opts: {
       firstTime: false,
       trainerRunId,
       labAttemptId,
+      personalAttemptId,
       topicId,
     };
 
@@ -215,6 +229,11 @@ export async function answerTask(opts: {
   const result = checkAnswer(expected, opts.answer);
   if (result.status === 'invalid')
     return { kind: 'invalid', reason: result.reason ?? 'unparseable' };
+
+  const slip =
+    result.status === 'wrong' && expected.type === 'number' && typeof opts.answer === 'string'
+      ? numberSlip(opts.answer, expected)
+      : null;
 
   const { error } = await admin.from('attempt_answers').insert({
     attempt_id: instance.attempt_id,
@@ -240,6 +259,7 @@ export async function answerTask(opts: {
           firstTime: false,
           trainerRunId,
           labAttemptId,
+          personalAttemptId,
           topicId,
         };
     }
@@ -247,10 +267,14 @@ export async function answerTask(opts: {
   }
   return {
     kind: 'answered',
-    feedback: await feedbackFor(result.status, result.score),
+    feedback: {
+      ...(await feedbackFor(result.status, result.score)),
+      ...(slip ? { slip } : {}),
+    },
     firstTime: true,
     trainerRunId,
     labAttemptId,
+    personalAttemptId,
     topicId,
   };
 }

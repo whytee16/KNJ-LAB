@@ -78,6 +78,7 @@ export default async function StudentPage({ params }: PageProps<'/[locale]/app'>
     <StudentDashboard
       locale={locale}
       name={user.displayName}
+      studentId={user.id}
       student={student}
       activeRuns={activeRuns ?? runs.length}
       runs={runs}

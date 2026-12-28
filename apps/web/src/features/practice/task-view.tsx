@@ -62,10 +62,13 @@ export function TaskView({
   prompt,
   locale,
   nextLabel,
+  afterMistake,
 }: {
   prompt: RenderedPrompt;
   locale: Locale;
   nextLabel: string;
+  /** Personal practice: what happens with a mistake and where to read the theory. */
+  afterMistake?: { note: string; href: string; linkLabel: string };
 }) {
   const t = useTranslations('practice');
   const common = useTranslations('common');
@@ -181,6 +184,11 @@ export function TaskView({
               />
             </div>
           ) : null}
+          {feedback.slip ? (
+            <p className="text-sm" data-testid="slip">
+              {t(`slip.${feedback.slip}`)}
+            </p>
+          ) : null}
           {feedback.solutionHtml ? (
             <details open={feedback.status !== 'correct'}>
               <summary className="cursor-pointer text-sm font-medium">{t('solution')}</summary>
@@ -189,6 +197,19 @@ export function TaskView({
                 dangerouslySetInnerHTML={{ __html: feedback.solutionHtml }}
               />
             </details>
+          ) : null}
+          {afterMistake && feedback.status !== 'correct' ? (
+            <p className="text-sm" data-testid="after-mistake">
+              {afterMistake.note}{' '}
+              <Link
+                href={afterMistake.href}
+                target="_blank"
+                rel="noopener"
+                className="underline underline-offset-4"
+              >
+                {afterMistake.linkLabel}
+              </Link>
+            </p>
           ) : null}
           <div>
             <Button ref={nextRef} onClick={() => router.refresh()}>
