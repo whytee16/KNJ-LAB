@@ -1463,6 +1463,40 @@ export type Database = {
           },
         ];
       };
+      personal_skips: {
+        Row: {
+          created_at: string;
+          student_id: string;
+          topic_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          student_id: string;
+          topic_id: string;
+        };
+        Update: {
+          created_at?: string;
+          student_id?: string;
+          topic_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'personal_skips_student_id_fkey';
+            columns: ['student_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'personal_skips_topic_id_fkey';
+            columns: ['topic_id'];
+            isOneToOne: false;
+            referencedRelation: 'topics';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       plan_translations: {
         Row: {
           locale: Database['public']['Enums']['app_locale'];
@@ -1734,6 +1768,7 @@ export type Database = {
           params: NonNullable<Json>;
           position: number;
           prompt: NonNullable<Json>;
+          reason: string | null;
           seed: number;
           student_id: string;
           template_id: string;
@@ -1748,6 +1783,7 @@ export type Database = {
           params?: NonNullable<Json>;
           position?: number;
           prompt: NonNullable<Json>;
+          reason?: string | null;
           seed: number;
           student_id: string;
           template_id: string;
@@ -1761,6 +1797,7 @@ export type Database = {
           params?: NonNullable<Json>;
           position?: number;
           prompt?: NonNullable<Json>;
+          reason?: string | null;
           seed?: number;
           student_id?: string;
           template_id?: string;
@@ -2480,6 +2517,10 @@ export type Database = {
           role: Database['public']['Enums']['app_role'];
         }[];
       };
+      finish_personal: {
+        Args: { p_attempt: string; p_force?: boolean; p_size: number };
+        Returns: boolean;
+      };
       generate_parent_reports: { Args: { p_today?: string }; Returns: number };
       grant_entitlement: {
         Args: { p_days: number; p_reason: string; p_student: string };
@@ -2543,6 +2584,7 @@ export type Database = {
           isSetofReturn: false;
         };
       };
+      personal_state: { Args: { p_student: string; p_today?: string }; Returns: Json };
       refresh_progress: { Args: { p_student: string; p_topics: string[] }; Returns: string[] };
       register_student: {
         Args: {
@@ -2643,7 +2685,7 @@ export type Database = {
       answer_status: 'correct' | 'wrong';
       app_locale: 'ru' | 'kk';
       app_role: 'student' | 'parent' | 'content_manager' | 'reviewer' | 'admin' | 'support';
-      attempt_kind: 'trainer' | 'test' | 'lab';
+      attempt_kind: 'trainer' | 'test' | 'lab' | 'personal';
       content_origin: 'human' | 'ai_draft' | 'ai_reviewed';
       difficulty: 'easy' | 'medium' | 'sufficient' | 'hard';
       draft_status: 'draft' | 'in_review' | 'approved';
@@ -2782,7 +2824,7 @@ export const Constants = {
       answer_status: ['correct', 'wrong'],
       app_locale: ['ru', 'kk'],
       app_role: ['student', 'parent', 'content_manager', 'reviewer', 'admin', 'support'],
-      attempt_kind: ['trainer', 'test', 'lab'],
+      attempt_kind: ['trainer', 'test', 'lab', 'personal'],
       content_origin: ['human', 'ai_draft', 'ai_reviewed'],
       difficulty: ['easy', 'medium', 'sufficient', 'hard'],
       draft_status: ['draft', 'in_review', 'approved'],

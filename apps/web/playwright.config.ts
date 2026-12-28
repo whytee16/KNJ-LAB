@@ -25,14 +25,14 @@ export default defineConfig({
     ...viewports.map((v) => ({
       name: v.name,
       testIgnore:
-        /(auth|content|practice|labs|labs3d|labs-scenarios|labs-optics|figures|progress|billing|autopublish|integrity)\.spec\.ts/,
+        /(auth|content|practice|labs|labs3d|labs-scenarios|labs-optics|figures|progress|billing|autopublish|integrity|personal)\.spec\.ts/,
       use: { ...devices['Desktop Chrome'], viewport: { width: v.width, height: v.height } },
     })),
     // Account and content lifecycles need the local Supabase stack (pnpm db:start); one viewport is enough.
     {
       name: 'accounts',
       testMatch:
-        /(auth|content|practice|labs|labs3d|labs-scenarios|labs-optics|figures|progress|billing|autopublish|integrity)\.spec\.ts/,
+        /(auth|content|practice|labs|labs3d|labs-scenarios|labs-optics|figures|progress|billing|autopublish|integrity|personal)\.spec\.ts/,
       use: { ...devices['Desktop Chrome'], viewport: { width: 1280, height: 900 } },
     },
   ],

@@ -12,6 +12,7 @@ import {
   Map,
   MessageSquareWarning,
   Sigma,
+  Target,
   UserRound,
   Users,
 } from 'lucide-react';
@@ -38,6 +39,7 @@ export interface ShellNavItem {
     | 'nav.labs'
     | 'nav.reference'
     | 'shell.dashboard'
+    | 'shell.practice'
     | 'shell.tests'
     | 'shell.account'
     | 'shell.billing'
@@ -69,6 +71,7 @@ export function shellNav(role: AppRole): ShellNavSection[] {
         key: 'main',
         items: [
           { href: '/app', label: 'shell.dashboard', icon: House },
+          { href: '/app/practice', label: 'shell.practice', icon: Target },
           ...learning,
           { href: '/app/tests', label: 'shell.tests', icon: ClipboardCheck },
         ],

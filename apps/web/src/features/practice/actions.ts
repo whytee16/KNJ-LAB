@@ -12,6 +12,7 @@ import { errorState, type FormState } from '@/features/forms/form-state';
 import { saveAnswerSignals } from '@/features/integrity/server';
 import { parseJson, signalsSchema } from '@/features/integrity/signals';
 import { recordLabAnswer } from '@/features/labs/server';
+import { finishPersonal } from '@/features/personal/server';
 import { refreshProgress } from '@/features/progress/queries';
 import { answerTask, type Feedback } from './engine-server';
 
@@ -112,6 +113,8 @@ export async function submitAnswer(_prev: AnswerState, form: FormData): Promise<
         });
       }
       if (outcome.firstTime && outcome.labAttemptId) await recordLabAnswer(outcome.labAttemptId);
+      if (outcome.firstTime && outcome.personalAttemptId)
+        await finishPersonal(outcome.personalAttemptId);
       if (outcome.firstTime) {
         await saveAnswerSignals(
           user.id,

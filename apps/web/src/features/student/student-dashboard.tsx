@@ -4,6 +4,7 @@ import { ArrowRight, ArrowUpRight, FlaskConical, Plus } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
 import { SUBJECTS } from '@/features/content/queries';
 import { SubjectArt } from '@/features/content/subject-art';
+import { PersonalCard } from '@/features/personal/personal-card';
 import { ProgressSection } from '@/features/progress/progress-section';
 import type { TopicTitles } from '@/features/progress/queries';
 import type { StudentProgress } from '@/features/progress/schema';
@@ -32,6 +33,7 @@ export interface DashboardResult {
 export interface StudentDashboardProps {
   locale: Locale;
   name: string;
+  studentId: string;
   student: { grade: number; username: string } | null;
   /** Exact number of active trainer runs (the list below is capped). */
   activeRuns: number;
@@ -78,6 +80,7 @@ function ScoreRing({ pct }: { pct: number | null }) {
 export async function StudentDashboard({
   locale,
   name,
+  studentId,
   student,
   activeRuns,
   runs,
@@ -170,6 +173,8 @@ export async function StudentDashboard({
           </div>
         </dl>
       </section>
+
+      <PersonalCard studentId={studentId} locale={locale} />
 
       {/* Subjects */}
       {student ? (

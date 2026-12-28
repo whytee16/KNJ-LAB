@@ -109,6 +109,15 @@ link_status:     pending | active | revoked
 - `student_progress(student)`, `topic_progress(topic, student)` — чтение для самого ученика и его родителя; чужой получает отказ. XP, уровень, серия и время нигде не хранятся.
 - `parent_reports` (`student_id`, `period_start`, `period_end`, `data`, `notified_at`) — UNIQUE по ученику и периоду; создаёт `generate_parent_reports()`.
 
+### Персональные задания (ADR-0023)
+
+Миграции `20270121090000_personal_kind.sql`, `20270121100000_personal_practice.sql`, тесты `14_personal_practice.test.sql`.
+
+- `attempts.kind = 'personal'` — набор из 10 задач; незаконченный набор у ученика один (уникальный индекс).
+- `task_instances.reason` (`mistake` / `weak` / `new` / `review`) — почему выдана задача; на одно место набора выдаётся одна задача (уникальный индекс).
+- `personal_skips` (`student_id`, `topic_id`, `created_at`) — «мы это ещё не проходили»; читают ученик и родитель, пишет сервер.
+- `personal_state(student)` — темы с последними 10 ответами и открытые ошибки; `finish_personal(attempt, size, force)` закрывает набор. Обе только для service role.
+
 ## 7. Лаборатории
 
 Миграция `20261124090000_labs.sql` (этап 5a, [ADR-0008](docs/adr/0008-labs-models-in-code.md)).

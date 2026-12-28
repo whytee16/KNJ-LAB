@@ -11,7 +11,7 @@ export {
   type Expected,
 } from './generate.ts';
 export { checkAnswer, type Answer, type CheckResult } from './check/index.ts';
-export { parseNumberInput } from './check/number.ts';
+export { numberSlip, parseNumberInput, type NumberSlip } from './check/number.ts';
 export { validateTemplate, type ValidationReport } from './validate.ts';
 export { expressionToTex } from './expr.ts';
 export * from './editor.ts';
