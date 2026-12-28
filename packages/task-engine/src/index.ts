@@ -26,3 +26,4 @@ export {
   type Tone,
 } from './figure.ts';
 export * from './autocheck.ts';
+export * from './autopublish.ts';

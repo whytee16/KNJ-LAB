@@ -61,7 +61,7 @@ docker compose -f infra/docker-compose.yml up -d --build
 
 - `web` — сайт;
 - `caddy` — HTTPS (сертификат получает сам) и доступ к входу и данным Supabase; панель Supabase наружу не открыта;
-- `cron` — раз в час вызывает `/api/cron/daily`: отчёты за 14 дней, письма, напоминания об окончании доступа, сверка платежей. Повторный запуск безопасен;
+- `cron` — раз в час вызывает `/api/cron/daily` (отчёты за 14 дней, письма, напоминания об окончании доступа, сверка платежей) и `/api/cron/autopublish` (проверка и публикация тем, [ADR-0022](adr/0022-autopublish.md)). Повторный запуск безопасен;
 - `backup` — раз в сутки снимает копию и тут же восстанавливает её в отдельной временной базе. Копия без строки `backup ok` в журнале считается несостоявшейся.
 
 ## 4. Первый администратор
@@ -78,7 +78,7 @@ pnpm admin:grant-role <e-mail> admin
 ## 5. Открыть регистрацию и продажу
 
 1. Студия → «Документы»: опубликуйте политику, согласие на данные ребёнка, оферту.
-2. Студия → «Темы»: проверьте и опубликуйте темы.
+2. Темы без замечаний публикуются сами в течение часа. Студия → «Темы» → «Ждут человека»: посмотрите придержанное.
 3. `REGISTRATION_ENABLED=true` в `infra/.env`, затем `docker compose -f infra/docker-compose.yml up -d`.
 4. Студия → «Продажи»: цены, реквизиты. Страница сама показывает, что ещё мешает открыть продажу.
 5. Пройдите путь целиком: регистрация → ребёнок → заказ → подтверждение → платный уровень → возврат.
@@ -112,7 +112,7 @@ docker run --rm --network=host -e DATABASE_URL="$ADMIN_DATABASE_URL" -e CONFIRM=
 
 ## Что смотреть каждый день
 
-- `docker compose -f infra/docker-compose.yml logs --since 24h backup cron` — `backup ok`, в ответах cron `mailErrors` и `reconcileErrors` равны 0;
+- `docker compose -f infra/docker-compose.yml logs --since 24h backup cron` — `backup ok`, в ответах cron `mailErrors`, `reconcileErrors` и `errors` равны 0;
 - журнал `web` — строки `payment mismatch`, `progress refresh failed`, `mail … failed`;
 - внешний монитор доступности на `/api/health?ready`.
 

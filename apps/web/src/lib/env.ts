@@ -51,6 +51,9 @@ export const envSchema = z.object({
   SMTP_PASSWORD: optionalString,
   MAIL_FROM: optionalString,
 
+  /** Stops the automatic publishing of topics (ADR-0022): `true` leaves publishing to people. */
+  AUTOPUBLISH_DISABLED: flag,
+
   /** Shared with the scheduler that calls /api/cron/daily. */
   CRON_SECRET: optionalString.refine((v) => v === undefined || v.length >= 16, {
     message: 'must be at least 16 characters',

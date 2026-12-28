@@ -11,8 +11,8 @@ import { ExpertReviewForm, ReviewCriteria } from './expert-review';
 import { markLabBundleReviewed, publishLabBundle, type BundleState } from './review-actions';
 
 /**
- * Shown on automatically prepared drafts: they cannot be published until a teacher passes them
- * on all three criteria (enforced by the database, ADR-0016).
+ * Shown on automatically prepared drafts. Lab texts cannot be published until a teacher passes
+ * them on all three criteria (ADR-0016); topics and tasks are published by the automatic check.
  */
 export function AiDraftNotice({
   locale,
@@ -31,12 +31,13 @@ export function AiDraftNotice({
   withForm?: boolean;
 }) {
   const t = useTranslations('studio.aiDraft');
+  // Topics and tasks go out after the automatic check (ADR-0022); lab texts wait for a teacher.
+  const auto = kind !== 'lab';
   return (
     <div className="flex flex-col gap-2" data-testid="ai-draft">
-      <Alert tone="warning">
-        <p className="font-semibold">{t('title')}</p>
-        <p className="mt-1">{t(canReview ? 'textReviewer' : 'textManager')}</p>
-        {kind === 'topic' && canReview ? <p className="mt-1">{t('topicPublishHint')}</p> : null}
+      <Alert tone={auto ? 'info' : 'warning'}>
+        <p className="font-semibold">{t(auto ? 'titleAuto' : 'title')}</p>
+        <p className="mt-1">{t(auto ? 'textAuto' : canReview ? 'textReviewer' : 'textManager')}</p>
       </Alert>
       {canReview && withForm ? (
         <ExpertReviewForm locale={locale} kind={kind} id={id} lang={lang} />

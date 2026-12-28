@@ -352,41 +352,53 @@ export type Database = {
       };
       content_autochecks: {
         Row: {
+          auto_run: boolean;
           created_at: string;
           errors: number;
           flags: NonNullable<Json>;
+          held: string[];
           id: string;
           locale: Database['public']['Enums']['app_locale'];
           ran_by: string | null;
+          rules: number | null;
           runs: number;
           template_versions: NonNullable<Json>;
+          text_held: boolean;
           topic_id: string;
           topic_version: string | null;
           warnings: number;
         };
         ComputedFields: never;
         Insert: {
+          auto_run?: boolean;
           created_at?: string;
           errors: number;
           flags: NonNullable<Json>;
+          held?: string[];
           id?: string;
           locale?: Database['public']['Enums']['app_locale'];
           ran_by?: string | null;
+          rules?: number | null;
           runs: number;
           template_versions: NonNullable<Json>;
+          text_held?: boolean;
           topic_id: string;
           topic_version?: string | null;
           warnings: number;
         };
         Update: {
+          auto_run?: boolean;
           created_at?: string;
           errors?: number;
           flags?: NonNullable<Json>;
+          held?: string[];
           id?: string;
           locale?: Database['public']['Enums']['app_locale'];
           ran_by?: string | null;
+          rules?: number | null;
           runs?: number;
           template_versions?: NonNullable<Json>;
+          text_held?: boolean;
           topic_id?: string;
           topic_version?: string | null;
           warnings?: number;
@@ -1849,6 +1861,8 @@ export type Database = {
           created_by: string | null;
           difficulty: Database['public']['Enums']['difficulty'];
           draft_key: string | null;
+          edited_by: string | null;
+          held_version: number | null;
           id: string;
           published_at: string | null;
           reviewed_by: string | null;
@@ -1868,6 +1882,8 @@ export type Database = {
           created_by?: string | null;
           difficulty: Database['public']['Enums']['difficulty'];
           draft_key?: string | null;
+          edited_by?: string | null;
+          held_version?: number | null;
           id?: string;
           published_at?: string | null;
           reviewed_by?: string | null;
@@ -1886,6 +1902,8 @@ export type Database = {
           created_by?: string | null;
           difficulty?: Database['public']['Enums']['difficulty'];
           draft_key?: string | null;
+          edited_by?: string | null;
+          held_version?: number | null;
           id?: string;
           published_at?: string | null;
           reviewed_by?: string | null;
@@ -2452,6 +2470,36 @@ export type Database = {
         };
       };
       current_offer_version: { Args: Record<PropertyKey, never>; Returns: string };
+      autopublish_overview: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          checked_at: string | null;
+          tasks: number;
+          tasks_held: number;
+          tasks_low_success: number;
+          tasks_published: number;
+          tasks_reported: number;
+          text_held: boolean;
+          topic_id: string;
+        }[];
+      };
+      autopublish_queue: {
+        Args: { p_limit?: number; p_rules: number };
+        Returns: { topic_id: string }[];
+      };
+      autopublish_topic: {
+        Args: {
+          p_flags: Json;
+          p_held: string[];
+          p_rules: number;
+          p_runs: number;
+          p_template_versions: Json;
+          p_text_ok: boolean;
+          p_topic: string;
+          p_topic_version: string | null;
+        };
+        Returns: Json;
+      };
       due_pass_reminders: {
         Args: Record<PropertyKey, never>;
         Returns: {
@@ -2491,6 +2539,10 @@ export type Database = {
       };
       publish_topic: {
         Args: { p_locale: Database['public']['Enums']['app_locale']; p_topic: string };
+        Returns: number;
+      };
+      hold_low_success_templates: {
+        Args: { p_share?: number; p_students?: number };
         Returns: number;
       };
       purge_answer_signals: { Args: Record<PropertyKey, never>; Returns: number };

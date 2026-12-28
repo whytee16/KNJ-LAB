@@ -66,6 +66,46 @@ export async function latestAutocheck(topicId: string): Promise<LatestAutocheck 
   };
 }
 
+export interface AutopublishTopic {
+  id: string;
+  textHeld: boolean;
+  held: number;
+  reported: number;
+  lowSuccess: number;
+}
+
+export interface AutopublishOverview {
+  lastRun: string | null;
+  tasks: number;
+  tasksPublished: number;
+  /** Topics with something that waits for a person. */
+  attention: AutopublishTopic[];
+}
+
+/** What the automatic check published and what it held back (ADR-0022). */
+export async function autopublishOverview(): Promise<AutopublishOverview> {
+  const supabase = await createUserClient();
+  const { data, error } = await supabase.rpc('autopublish_overview');
+  if (error) throw new Error(`autopublish overview failed: ${error.message}`);
+  return {
+    lastRun: data.reduce<string | null>(
+      (max, r) => (r.checked_at && (!max || r.checked_at > max) ? r.checked_at : max),
+      null,
+    ),
+    tasks: data.reduce((n, r) => n + r.tasks, 0),
+    tasksPublished: data.reduce((n, r) => n + r.tasks_published, 0),
+    attention: data
+      .map((r) => ({
+        id: r.topic_id,
+        textHeld: r.text_held,
+        held: r.tasks_held,
+        reported: r.tasks_reported,
+        lowSuccess: r.tasks_low_success,
+      }))
+      .filter((r) => r.textHeld || r.held || r.reported || r.lowSuccess),
+  };
+}
+
 function sortKeys(v: unknown): unknown {
   if (!v || typeof v !== 'object' || Array.isArray(v)) return v;
   return Object.fromEntries(Object.entries(v).sort(([a], [b]) => a.localeCompare(b)));

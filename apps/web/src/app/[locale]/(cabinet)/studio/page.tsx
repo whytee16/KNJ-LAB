@@ -1,6 +1,8 @@
 import { buttonVariants, Container } from '@knj/ui';
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
+import { AutopublishSummary } from '@/features/studio/autopublish-overview';
+import { autopublishOverview } from '@/features/studio/review-queries';
 import { StatusBadge } from '@/features/studio/status-badge';
 import { listStudioTopics } from '@/features/studio/queries';
 import { pageLocale } from '@/features/shell/page-locale';
@@ -22,7 +24,7 @@ export default async function StudioHome({ params }: PageProps<'/[locale]/studio
   await requireStaff(locale, `/${locale}/studio`);
   const t = await getTranslations('studio');
   const user = await getCurrentUser();
-  const topics = await listStudioTopics();
+  const [topics, overview] = await Promise.all([listStudioTopics(), autopublishOverview()]);
   const queue = topics.flatMap((tp) =>
     (['ru', 'kk'] as const)
       .filter((l) => tp.locales[l].draft === 'in_review')
@@ -38,6 +40,8 @@ export default async function StudioHome({ params }: PageProps<'/[locale]/studio
           {t('topics.new')}
         </Link>
       </div>
+
+      <AutopublishSummary overview={overview} topics={topics} />
 
       {canReview ? (
         <section aria-labelledby="queue">
