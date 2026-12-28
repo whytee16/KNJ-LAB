@@ -5,6 +5,7 @@ import {
   createStaff,
   enrollTotp,
   grantPass,
+  hydrated,
   resetDraftLabsAndImport,
   signIn,
   passAiDraftReview,
@@ -111,7 +112,10 @@ test('bundle review: one click confirms the lab texts and all questions, the nex
   await signIn(student, family.username, password);
   await expect(student).toHaveURL(/\/ru\/app$/);
   await student.goto('/ru/labs/atwood');
-  await student.getByRole('button', { name: 'Начать' }).click();
+  // The 3D scene loads with the page: a click before hydration posts the form and reloads it all.
+  const start = student.getByRole('button', { name: 'Начать' });
+  await hydrated(start);
+  await start.click();
   await expect(student.getByRole('progressbar', { name: 'Ответы на вопросы' })).toBeVisible();
   await expect(student.getByRole('button', { name: 'Проверить' })).toBeVisible();
 });

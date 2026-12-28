@@ -190,6 +190,9 @@ export async function resetDraftLabsAndImport(labs: { code: string; topic: strin
       await sql`delete from public.lab_translations where lab_id = (select id from public.labs where code = ${code})`;
     }
     for (const { code, topic } of labs) {
+      // Tasks already given to a student hold their template: without this a retry of the spec fails here.
+      await sql`delete from public.task_instances where template_id in (
+                  select tt.id from public.task_templates tt join public.topics t on t.id = tt.topic_id where t.slug = ${topic})`;
       await sql`delete from public.task_templates where topic_id = (select id from public.topics where slug = ${topic})`;
       await sql`delete from public.topics where slug = ${topic}`;
       await sql`update public.labs set status = 'draft', is_free_demo = false, published_at = null where code = ${code}`;
