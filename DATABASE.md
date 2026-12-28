@@ -91,6 +91,7 @@ link_status:     pending | active | revoked
 | `attempt_answers`      | `instance_id` UNIQUE (один ответ на задачу), `answer`, `status`, `score` 0..1, `time_ms`, `idempotency_key` UNIQUE                                                                  | ученик/родитель читают; пишет сервер                                       |
 | `entitlements`         | `student_id`, `starts_at`, `ends_at`, `source` (manual сейчас, order с этапа 7), `granted_by`, `reason`, `revoked_at`                                                               | ученик/родитель/admin читают; выдача — функцией                            |
 | `content_reports`      | `reporter_id`, `instance_id`, `template_id`, `message`, `status`                                                                                                                    | сотрудники читают и закрывают                                              |
+| `answer_signals`       | признаки списывания (ADR-0024): `attempt_id`, `instance_id` (null = весь тест), `leaves`, `away_s`, `pastes`, `copies`; только числа, хранение 90 дней                              | ученик/родитель читают; пишет сервер                                       |
 
 Функции и триггеры:
 

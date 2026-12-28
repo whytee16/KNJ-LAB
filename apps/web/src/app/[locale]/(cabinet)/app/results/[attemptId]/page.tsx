@@ -6,6 +6,8 @@ import { TaskFigure } from '@/features/practice/figure';
 import { notFound } from 'next/navigation';
 import { pickLocale } from '@/features/content/queries';
 import { expectedHtml, givenAnswerHtml } from '@/features/practice/engine-server';
+import { attemptSignals } from '@/features/integrity/server';
+import { SignalFacts } from '@/features/integrity/signal-list';
 import { pageLocale } from '@/features/shell/page-locale';
 import { Link } from '@/i18n/navigation';
 import { renderMarkdown } from '@/lib/content/markdown';
@@ -48,6 +50,7 @@ export default async function ResultPage({
     .eq('attempt_id', attemptId)
     .order('position');
   const t = await getTranslations('results');
+  const signals = await attemptSignals(attemptId);
   const title = pickLocale(attempt.tests?.test_texts, locale)?.title ?? '';
   const score = Number(attempt.score ?? 0);
   const max = Number(attempt.max_score ?? 0);
@@ -107,6 +110,8 @@ export default async function ResultPage({
         </span>
       </Card>
 
+      {signals[''] ? <SignalFacts signals={signals['']} /> : null}
+
       {weak.length ? (
         <section aria-labelledby="recommend">
           <h2 id="recommend" className="text-lg font-semibold">
@@ -150,6 +155,7 @@ export default async function ResultPage({
               </Badge>
             </div>
             <div className="prose-topic" dangerouslySetInnerHTML={{ __html: r.statementHtml }} />
+            {signals[r.id] ? <SignalFacts signals={signals[r.id]!} /> : null}
             {r.figure ? <TaskFigure figure={r.figure} label={t('figure')} /> : null}
             <div className="grid gap-3 sm:grid-cols-2">
               <div>

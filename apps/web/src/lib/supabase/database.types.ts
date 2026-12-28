@@ -59,6 +59,68 @@ export type Database = {
           },
         ];
       };
+      answer_signals: {
+        Row: {
+          attempt_id: string;
+          away_s: number;
+          copies: number;
+          created_at: string;
+          id: string;
+          instance_id: string | null;
+          leaves: number;
+          pastes: number;
+          return_pastes: number;
+          student_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          attempt_id: string;
+          away_s?: number;
+          copies?: number;
+          created_at?: string;
+          id?: string;
+          instance_id?: string | null;
+          leaves?: number;
+          pastes?: number;
+          return_pastes?: number;
+          student_id: string;
+        };
+        Update: {
+          attempt_id?: string;
+          away_s?: number;
+          copies?: number;
+          created_at?: string;
+          id?: string;
+          instance_id?: string | null;
+          leaves?: number;
+          pastes?: number;
+          return_pastes?: number;
+          student_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'answer_signals_attempt_id_fkey';
+            columns: ['attempt_id'];
+            isOneToOne: false;
+            referencedRelation: 'attempts';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'answer_signals_instance_id_fkey';
+            columns: ['instance_id'];
+            isOneToOne: false;
+            referencedRelation: 'task_instances';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'answer_signals_student_id_fkey';
+            columns: ['student_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       attempt_answers: {
         Row: {
           answer: NonNullable<Json>;
@@ -2442,6 +2504,7 @@ export type Database = {
         Args: { p_share?: number; p_students?: number };
         Returns: number;
       };
+      purge_answer_signals: { Args: Record<PropertyKey, never>; Returns: number };
       purge_rate_limits: { Args: Record<PropertyKey, never>; Returns: number };
       rate_limit_hit: {
         Args: { p_key: string; p_max: number; p_window_seconds: number };

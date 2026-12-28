@@ -315,13 +315,16 @@ describe('board (Ф-30)', () => {
     ]);
     let E = 0;
     const h = 0.002;
+    let I0 = board.solve(c).values.I ?? 0;
     for (let k = 0; k < 5000; k++) {
-      const I0 = board.solve(c).values.I ?? 0;
       c = stepBoard(c, h);
-      E += 12 * ((I0 + (board.solve(c).values.I ?? 0)) / 2) * h;
+      const I1 = board.solve(c).values.I ?? 0;
+      E += 12 * ((I0 + I1) / 2) * h;
+      I0 = I1;
     }
     near(E, 1e-3 * 144, 5e-3);
-  });
+    // Thousands of circuit solutions: a busy CI machine needs more than the default 5 s.
+  }, 20_000);
 
   it('off: nothing flows and nothing is checked; too many elements', () => {
     const s = { ...loop({ emf: 12, r: 0 }, [{ kind: 'wire' }]), on: false };

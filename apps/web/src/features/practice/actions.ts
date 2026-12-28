@@ -9,6 +9,8 @@ import { getCurrentUser } from '@/server/authz';
 import { canUseLevel } from '@/server/entitlements';
 import { hit } from '@/server/rate-limit';
 import { errorState, type FormState } from '@/features/forms/form-state';
+import { saveAnswerSignals } from '@/features/integrity/server';
+import { parseJson, signalsSchema } from '@/features/integrity/signals';
 import { recordLabAnswer } from '@/features/labs/server';
 import { refreshProgress } from '@/features/progress/queries';
 import { answerTask, type Feedback } from './engine-server';
@@ -110,8 +112,14 @@ export async function submitAnswer(_prev: AnswerState, form: FormData): Promise<
         });
       }
       if (outcome.firstTime && outcome.labAttemptId) await recordLabAnswer(outcome.labAttemptId);
-      if (outcome.firstTime)
+      if (outcome.firstTime) {
+        await saveAnswerSignals(
+          user.id,
+          instanceId,
+          signalsSchema.parse(parseJson(form.get('signals'))),
+        );
         await refreshProgress(user.id, outcome.topicId ? [outcome.topicId] : []);
+      }
       return { status: 'idle', feedback: outcome.feedback, instanceId };
     }
   }
