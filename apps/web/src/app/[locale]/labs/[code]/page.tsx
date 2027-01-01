@@ -8,7 +8,8 @@ import { Alert, Badge, buttonVariants, Container } from '@knj/ui';
 import { GameHints, GameInstructions, GameNavigation, LabIntro } from '@knj/ui/game';
 import { ArrowLeft } from 'lucide-react';
 import type { Metadata } from 'next';
-import { getTranslations } from 'next-intl/server';
+import { NextIntlClientProvider } from 'next-intl';
+import { getMessages, getTranslations } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { labAccess } from '@/features/labs/access';
 import { KitLabView } from '@/features/labs/kit/kit-view';
@@ -19,6 +20,7 @@ import { LabView } from '@/features/labs/lab-view';
 import { getLab } from '@/features/labs/queries';
 import { PublicShell } from '@/features/shell/public-shell';
 import { pageLocale } from '@/features/shell/page-locale';
+import { labMessages } from '@/i18n/client-messages';
 import { Link } from '@/i18n/navigation';
 import { isSupabaseConfigured } from '@/lib/env';
 import { createUserClient } from '@/lib/supabase/server';
@@ -41,12 +43,14 @@ export default async function LabPage({
   const model = labModel(code);
   // Labs of the specification (ADR-0017): a scene state instead of flat parameters.
   const kit = model ? null : kitLab(code);
-  const lab = model || kit ? await getLab(code, locale) : null;
+  const [lab, user] = await Promise.all([
+    model || kit ? getLab(code, locale) : null,
+    isSupabaseConfigured() ? getCurrentUser() : null,
+  ]);
   if ((!model && !kit) || !lab) notFound();
   const t = await getTranslations('labs');
   const s = await getTranslations('studio.subjects');
   const all = await getTranslations();
-  const user = isSupabaseConfigured() ? await getCurrentUser() : null;
   const access = await labAccess(lab, user);
 
   let initial = lab.defaultParams;
@@ -132,42 +136,44 @@ export default async function LabPage({
   return (
     <PublicShell>
       <Container className="max-w-[1480px] py-6 md:py-8">
-        {access.open && kit ? (
-          <KitLabView
-            code={code}
-            header={header}
-            initial={kitInitial!}
-            canSave={access.student}
-            task={task}
-          >
-            {below}
-            <LabQuestionsBlock lab={lab} user={user} access={access} locale={locale} />
-            {navigation}
-          </KitLabView>
-        ) : access.open ? (
-          <LabView
-            code={code}
-            locale={locale}
-            header={header}
-            defaults={lab.defaultParams}
-            initial={initial}
-            canSave={access.student}
-          >
-            {below}
-            <LabQuestionsBlock lab={lab} user={user} access={access} locale={locale} />
-            {navigation}
-          </LabView>
-        ) : (
-          <div className="flex flex-col gap-8">
-            {header}
-            <Alert tone="info" data-testid="lab-locked">
-              <p className="font-semibold">{t('lockedTitle')}</p>
-              <p className="mt-1">{t('lockedText')}</p>
-            </Alert>
-            {below}
-            {navigation}
-          </div>
-        )}
+        <NextIntlClientProvider messages={labMessages(await getMessages(), code)}>
+          {access.open && kit ? (
+            <KitLabView
+              code={code}
+              header={header}
+              initial={kitInitial!}
+              canSave={access.student}
+              task={task}
+            >
+              {below}
+              <LabQuestionsBlock lab={lab} user={user} access={access} locale={locale} />
+              {navigation}
+            </KitLabView>
+          ) : access.open ? (
+            <LabView
+              code={code}
+              locale={locale}
+              header={header}
+              defaults={lab.defaultParams}
+              initial={initial}
+              canSave={access.student}
+            >
+              {below}
+              <LabQuestionsBlock lab={lab} user={user} access={access} locale={locale} />
+              {navigation}
+            </LabView>
+          ) : (
+            <div className="flex flex-col gap-8">
+              {header}
+              <Alert tone="info" data-testid="lab-locked">
+                <p className="font-semibold">{t('lockedTitle')}</p>
+                <p className="mt-1">{t('lockedText')}</p>
+              </Alert>
+              {below}
+              {navigation}
+            </div>
+          )}
+        </NextIntlClientProvider>
       </Container>
     </PublicShell>
   );

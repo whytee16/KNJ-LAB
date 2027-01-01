@@ -26,10 +26,12 @@ export async function PracticeBlock({
   level?: Difficulty;
 }) {
   const t = await getTranslations('practice');
-  const counts = await levelCounts(topicId);
   const user = isSupabaseConfigured() ? await getCurrentUser() : null;
   const student = user?.role === 'student' ? user : null;
-  const pass = student ? await activePass(student.id) : null;
+  const [counts, pass] = await Promise.all([
+    levelCounts(topicId),
+    student ? activePass(student.id) : null,
+  ]);
 
   const heading = (
     <>
