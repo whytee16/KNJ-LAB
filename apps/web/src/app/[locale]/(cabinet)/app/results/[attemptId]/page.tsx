@@ -22,13 +22,16 @@ export async function generateMetadata({
   return { title: t('title'), robots: { index: false } };
 }
 
-/** Result of a test. Visible to the student and their parent (RLS read decides access). */
+/**
+ * Result of a test. Visible to the student and their parent (RLS read decides access). The right
+ * answers to unsolved tasks are for the parent only (ADR-0025).
+ */
 export default async function ResultPage({
   params,
 }: PageProps<'/[locale]/app/results/[attemptId]'>) {
   const locale = await pageLocale(params);
   const { attemptId } = await params;
-  await requireUser(locale, {
+  const user = await requireUser(locale, {
     roles: ['student', 'parent'],
     next: `/${locale}/app/results/${attemptId}`,
   });
@@ -60,23 +63,19 @@ export default async function ResultPage({
     (items ?? []).map(async (item) => {
       const prompt = item.prompt as unknown as TaskPrompt;
       const answer = item.attempt_answers;
+      const correct = answer?.status === 'correct';
+      const key = correct || user.role === 'parent' ? item.task_instance_keys : null;
       return {
         id: item.id,
         statementHtml: (await renderMarkdown(prompt.statement)).html,
         figure: prompt.figure,
         givenHtml: await givenAnswerHtml(answer?.answer, prompt),
-        correct: answer?.status === 'correct',
+        correct,
         score: Number(answer?.score ?? 0),
-        expectedHtml: item.task_instance_keys
-          ? await expectedHtml(
-              item.task_instance_keys.expected as unknown as Expected,
-              prompt,
-              locale,
-            )
+        expectedHtml: key
+          ? await expectedHtml(key.expected as unknown as Expected, prompt, locale)
           : '',
-        solutionHtml: item.task_instance_keys?.solution
-          ? (await renderMarkdown(item.task_instance_keys.solution)).html
-          : '',
+        solutionHtml: key?.solution ? (await renderMarkdown(key.solution)).html : '',
         topic: item.task_templates?.topics
           ? {
               slug: item.task_templates.topics.slug,
@@ -166,7 +165,7 @@ export default async function ResultPage({
                   <p className="text-text-muted">{t('noAnswer')}</p>
                 )}
               </div>
-              {!r.correct ? (
+              {!r.correct && r.expectedHtml ? (
                 <div>
                   <p className="text-sm font-medium">{t('rightAnswer')}</p>
                   <div
@@ -176,6 +175,11 @@ export default async function ResultPage({
                 </div>
               ) : null}
             </div>
+            {!r.correct && !r.expectedHtml ? (
+              <p className="text-sm text-text-muted" data-testid="answer-hidden">
+                {t('answerHidden')}
+              </p>
+            ) : null}
             {r.solutionHtml ? (
               <details>
                 <summary className="cursor-pointer text-sm font-medium">{t('solution')}</summary>

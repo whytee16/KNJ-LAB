@@ -60,7 +60,25 @@ function ReportForm({ instanceId, locale }: { instanceId: string; locale: Locale
   );
 }
 
-/** One task: statement, answer controls, server feedback, next. */
+interface TaskState extends AnswerState {
+  /** Wrong answers given to this task so far. */
+  misses: number;
+}
+
+/** Keeps the verdict on screen when a retry fails to be read or sent. */
+async function answerStep(prev: TaskState, form: FormData): Promise<TaskState> {
+  const next = await submitAnswer(idle, form);
+  return {
+    ...next,
+    feedback: next.feedback ?? prev.feedback,
+    misses: prev.misses + (next.feedback?.status === 'wrong' ? 1 : 0),
+  };
+}
+
+/**
+ * One task: statement, answer controls, server feedback, next. After a mistake the student can
+ * answer again; the right answer and the solution come from the server only with a right answer.
+ */
 export function TaskView({
   prompt,
   locale,
@@ -77,12 +95,16 @@ export function TaskView({
   const common = useTranslations('common');
   const router = useRouter();
   const [answer, setAnswer] = useState<Answer>('');
-  const [state, action, pending] = useActionState<AnswerState, FormData>(submitAnswer, idle);
+  const [state, action, pending] = useActionState<TaskState, FormData>(answerStep, {
+    ...idle,
+    misses: 0,
+  });
   const started = useRef(0);
   // Stable per task: a retried submission (double click, flaky network) is recognised by the server.
   const [idempotencyKey] = useState(() => crypto.randomUUID());
   const onChange = useCallback((a: Answer) => setAnswer(a), []);
-  const feedback = state.instanceId === prompt.instanceId ? state.feedback : undefined;
+  const feedback = state.feedback;
+  const solved = feedback?.status === 'correct';
   const nextRef = useRef<HTMLButtonElement>(null);
   const timeRef = useRef<HTMLInputElement>(null);
   const answerRef = useRef<HTMLInputElement>(null);
@@ -95,8 +117,8 @@ export function TaskView({
   }, []);
 
   useEffect(() => {
-    if (feedback) nextRef.current?.focus();
-  }, [feedback]);
+    if (solved) nextRef.current?.focus();
+  }, [solved]);
 
   return (
     <div ref={rootRef} className="flex flex-col gap-6" data-testid="task">
@@ -142,12 +164,12 @@ export function TaskView({
         <input type="hidden" name="answer" ref={answerRef} value={JSON.stringify(answer)} />
         <input type="hidden" name="timeMs" ref={timeRef} defaultValue="0" />
         <input type="hidden" name="signals" ref={signalsRef} defaultValue="{}" />
-        <AnswerInput prompt={prompt} disabled={Boolean(feedback)} onChange={onChange} />
-        {!feedback ? <FormAlert state={state} /> : null}
-        {!feedback ? (
+        <AnswerInput prompt={prompt} disabled={solved} onChange={onChange} />
+        {!solved ? <FormAlert state={state} /> : null}
+        {!solved ? (
           <div>
             <Button type="submit" disabled={pending} aria-disabled={pending}>
-              {pending ? common('pending') : t('check')}
+              {pending ? common('pending') : feedback ? t('checkAgain') : t('check')}
             </Button>
           </div>
         ) : null}
@@ -155,7 +177,7 @@ export function TaskView({
 
       {!feedback ? <SignalsNotice leaves={leaves} /> : null}
 
-      {prompt.hintsHtml.length && !feedback ? (
+      {prompt.hintsHtml.length && !solved ? (
         <details>
           <summary className="cursor-pointer text-sm font-medium">{t('hint')}</summary>
           <div
@@ -170,31 +192,25 @@ export function TaskView({
           aria-live="polite"
           className={cn(
             'flex flex-col gap-3 rounded-lg border p-4',
-            feedback.status === 'correct'
-              ? 'border-success/30 bg-success/10'
-              : 'border-danger/30 bg-danger/10',
+            solved ? 'border-success/30 bg-success/10' : 'border-danger/30 bg-danger/10',
           )}
         >
-          <p
-            className={cn(
-              'text-lg font-semibold',
-              feedback.status === 'correct' ? 'text-success' : 'text-danger',
-            )}
-          >
-            {feedback.status === 'correct'
+          <p className={cn('text-lg font-semibold', solved ? 'text-success' : 'text-danger')}>
+            {solved
               ? `✓ ${t('correct')}`
               : feedback.score > 0
                 ? `≈ ${t('partial', { percent: Math.round(feedback.score * 100) })}`
                 : `✗ ${t('wrong')}`}
           </p>
-          {feedback.status !== 'correct' ? (
-            <div>
-              <p className="text-sm font-medium">{t('rightAnswer')}</p>
-              <div
-                className="prose-topic"
-                dangerouslySetInnerHTML={{ __html: feedback.expectedHtml }}
-              />
-            </div>
+          {state.misses > 1 && !solved ? (
+            <p className="text-sm text-text-muted" data-testid="misses">
+              {t('misses', { count: state.misses })}
+            </p>
+          ) : null}
+          {!solved ? (
+            <p className="text-sm" data-testid="answer-hidden">
+              {t('answerHidden')}
+            </p>
           ) : null}
           {feedback.slip ? (
             <p className="text-sm" data-testid="slip">
@@ -202,7 +218,7 @@ export function TaskView({
             </p>
           ) : null}
           {feedback.solutionHtml ? (
-            <details open={feedback.status !== 'correct'}>
+            <details open={state.misses > 0}>
               <summary className="cursor-pointer text-sm font-medium">{t('solution')}</summary>
               <div
                 className="prose-topic mt-2"
@@ -210,7 +226,7 @@ export function TaskView({
               />
             </details>
           ) : null}
-          {afterMistake && feedback.status !== 'correct' ? (
+          {afterMistake && state.misses > 0 ? (
             <p className="text-sm" data-testid="after-mistake">
               {afterMistake.note}{' '}
               <Link
@@ -224,7 +240,11 @@ export function TaskView({
             </p>
           ) : null}
           <div>
-            <Button ref={nextRef} onClick={() => router.refresh()}>
+            <Button
+              ref={nextRef}
+              variant={solved ? 'primary' : 'secondary'}
+              onClick={() => router.refresh()}
+            >
               {nextLabel}
             </Button>
           </div>
