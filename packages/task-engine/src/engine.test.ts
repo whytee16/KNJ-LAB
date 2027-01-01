@@ -164,6 +164,7 @@ describe('formatting', () => {
 
   it('prints expected formulas as LaTeX', () => {
     expect(expressionToTex('2*(x+1)').replace(/\s/g, '')).toBe('2\\cdot\\left(x+1\\right)');
+    expect(expressionToTex('v^2 / (2 * g)')).not.toContain('mathrm');
   });
 });
 
@@ -243,6 +244,62 @@ describe('formula checker', () => {
   it('treats unreadable input as invalid, not wrong', () => {
     expect(checkAnswer(e('x+1'), 'x+').status).toBe('invalid');
     expect(checkAnswer(e('x+1'), '').status).toBe('invalid');
+  });
+  const status = (expected: Expected, latex: string) => checkAnswer(expected, latex).status;
+  const pos = (expression: string, variables: string[]): Expected => ({
+    type: 'formula',
+    expression,
+    variables,
+    range: [1, 9],
+  });
+  it('accepts the name of the quantity before or after the formula', () => {
+    const height = pos('v^2 / (2 * g)', ['v', 'g']);
+    for (const s of [
+      'h=\\frac{v^2}{2g}',
+      '\\frac{v^2}{2g}=h',
+      'h_{max}=\\frac{v^2}{2g}',
+      '\\Delta h=\\frac{v^2}{2g}',
+      'h=\\frac{mv^2}{2mg}=\\frac{v^2}{2g}',
+      '=\\frac{v^2}{2g}',
+    ])
+      expect([s, status(height, s)]).toEqual([s, 'correct']);
+    const shifted = e('sqrt(x) + 3');
+    for (const s of ['y=\\sqrt{x}+3', 'y\\left(x\\right)=\\sqrt{x}+3', "f'(x)=\\sqrt x+3"])
+      expect([s, status(shifted, s)]).toEqual([s, 'correct']);
+  });
+  it('still rejects a wrong formula after a name', () => {
+    const height = pos('v^2 / (2 * g)', ['v', 'g']);
+    expect(status(height, 'h=\\frac{v^2}{g}')).toBe('wrong');
+    expect(status(height, 'h=\\frac{v^2}{2g}=\\frac{v^2}{g}')).toBe('wrong');
+    expect(status(height, '2gh=v^2')).toBe('wrong');
+    expect(status(height, 'h=')).toBe('invalid');
+    // A false equation with the right formula in it is neither accepted nor counted as wrong.
+    expect(status(height, '2h=\\frac{v^2}{2g}')).toBe('invalid');
+  });
+  it('reads e, i, f and d as the variables of the task', () => {
+    expect(status(pos('e - i * r', ['e', 'i', 'r']), 'u=e-ir')).toBe('correct');
+    expect(status(pos('d * f / (d - f)', ['d', 'f']), '\\frac{df}{d-f}')).toBe('correct');
+    expect(status(pos('f * (a + b)', ['f', 'a', 'b']), 'f\\left(a+b\\right)')).toBe('correct');
+    expect(status(pos('d * x', ['d', 'x']), '\\differentialD x')).toBe('correct');
+    expect(status(e('exp(x)'), 'e^{x}')).toBe('correct');
+  });
+  it('does not let one answer change how the next one is read', () => {
+    const force = pos('m * (g + a)', ['m', 'g', 'a']);
+    checkAnswer(e('x'), 'm\\left(x\\right)+g\\left(x\\right)');
+    expect(status(force, 'm\\left(g+a\\right)')).toBe('correct');
+    expect(status(pos('sqrt(m / k)', ['m', 'k']), '\\sqrt{\\frac{m}{k}}')).toBe('correct');
+  });
+  it('accepts capitals unless the answer uses both cases of the letter', () => {
+    const force = pos('b * i * l', ['b', 'i', 'l']);
+    expect(status(force, 'F=BIl')).toBe('correct');
+    expect(status(pos('2 * r', ['r']), 'R+r')).toBe('wrong');
+  });
+  it('reads tg, division by a colon and the degree sign', () => {
+    expect(status(pos('tan(x)', ['x']), '\\operatorname{\\mathrm{tg}}x')).toBe('correct');
+    expect(status(pos('log(8) / log(x)', ['x']), '\\log_{x}8')).toBe('correct');
+    expect(status(pos('log(8) / log(x)', ['x']), '\\log_x8')).toBe('correct');
+    expect(status(e('x / 2'), 'x:2')).toBe('correct');
+    expect(status(pos('90 + x / 2', ['x']), '90^{\\circ}+\\frac{x}{2}')).toBe('correct');
   });
   it('bakes parameters into the expected expression', () => {
     const spec = taskSpecSchema.parse({

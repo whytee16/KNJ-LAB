@@ -63,7 +63,15 @@ export function tryEvalReal(expression: string, scope: Record<string, number>): 
   }
 }
 
-/** LaTeX of an expected expression, for showing the correct answer. */
+/**
+ * LaTeX of an expected expression, for showing the correct answer. Single letters are variables;
+ * mathjs would print those that are also units (g, m, l, b) upright.
+ */
 export function expressionToTex(expression: string): string {
-  return parseForTex(expression).toTex({ parenthesis: 'auto', implicit: 'hide' });
+  return parseForTex(expression).toTex({
+    parenthesis: 'auto',
+    implicit: 'hide',
+    handler: (node: { type: string; name?: string }) =>
+      node.type === 'SymbolNode' && node.name?.length === 1 ? ` ${node.name}` : undefined,
+  });
 }

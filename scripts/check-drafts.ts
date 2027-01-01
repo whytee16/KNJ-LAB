@@ -5,9 +5,11 @@
 import { readdirSync, readFileSync, existsSync, statSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 import { validateTemplate } from '../packages/task-engine/src/validate.ts';
-import { generateTask } from '../packages/task-engine/src/generate.ts';
+import { generateTask, type Expected } from '../packages/task-engine/src/generate.ts';
 import { shownProblems } from '../packages/task-engine/src/autocheck.ts';
 import { taskSpecSchema, taskTextsSchema } from '../packages/task-engine/src/spec.ts';
+import { checkAnswer } from '../packages/task-engine/src/check/index.ts';
+import { expressionToTex } from '../packages/task-engine/src/expr.ts';
 import { labExpected } from '../packages/lab-kit/src/task-check.ts';
 import { PHYSICS_KIT_LABS } from '../packages/physics/src/kit/index.ts';
 import { geometryLab } from '../packages/geometry/src/lab.ts';
@@ -33,6 +35,29 @@ const KIT_LABS: Record<string, Parameters<typeof labExpected>[0]> = {
   [wordLab.code]: wordLab as Parameters<typeof labExpected>[0],
   [derivativeLab.code]: derivativeLab as Parameters<typeof labExpected>[0],
 };
+
+/** Ways a student may write the key of a formula task; the checker must accept every one. */
+function rejectedForm(expected: Expected): string | null {
+  if (expected.type !== 'formula') return null;
+  const key = expressionToTex(expected.expression);
+  const capitals = key.replace(/\\[a-zA-Z]+|[a-z]/g, (m) =>
+    expected.variables.includes(m) ? m.toUpperCase() : m,
+  );
+  const noDots = key.replace(/([a-z}])\\cdot(?=\s*[a-z\\])/g, '$1 ');
+  const forms = [
+    key,
+    noDots,
+    `h=${key}`,
+    `f\\left(x\\right)=${key}`,
+    `${key}=Q`,
+    `F_{1}=${capitals}`,
+  ];
+  const bad = forms.find((f) => checkAnswer(expected, f).status !== 'correct');
+  if (bad) return `correct formula «${bad}» is not accepted`;
+  return checkAnswer(expected, `h=${key}+1`).status === 'correct'
+    ? `wrong formula «h=${key}+1» is accepted`
+    : null;
+}
 
 const RUNS = Number(process.env.CHECK_RUNS ?? 200);
 const root = join(import.meta.dirname, '..', 'content', 'drafts');
@@ -97,6 +122,12 @@ for (const bundle of bundles.sort()) {
     // Numbers a student reads must be short: a derived value like 55,384615385 is a defect.
     const spec = taskSpecSchema.parse(t.spec);
     const texts = taskTextsSchema.parse(t.texts.ru);
+    const rejected = rejectedForm(generateTask(spec, texts, 1, 'ru').expected);
+    if (rejected) {
+      errors++;
+      console.error(`${relative(root, file)} #${i + 1}: ${rejected}`);
+      return;
+    }
     for (let seed = 1; seed <= 60; seed++) {
       const task = generateTask(spec, texts, seed, 'ru');
       const link = task.prompt.lab;
