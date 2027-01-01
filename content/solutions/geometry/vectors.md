@@ -239,6 +239,7 @@ ${{a}} + {{(c)}} = {{ans}}$.
 
 ## 37
 Дано: $M$ — середина $AB$.
+Формула: $\overrightarrow{OM} = \overrightarrow{OA} + \overrightarrow{AM}$.
 Решение: $\overrightarrow{OM} = \overrightarrow{OA} + \dfrac{1}{2}\overrightarrow{AB}$, $\ \overrightarrow{AB} = \overrightarrow{OB} - \overrightarrow{OA}$. Подставляем: $\overrightarrow{OM} = \dfrac{1}{2}(\overrightarrow{OA} + \overrightarrow{OB})$.
 
 ## 38
