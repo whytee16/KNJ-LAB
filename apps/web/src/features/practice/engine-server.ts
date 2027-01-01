@@ -117,7 +117,10 @@ export async function issueTask(
 export interface Feedback {
   status: 'correct' | 'wrong';
   score: number;
-  /** Correct answer, rendered (HTML, safe: from our renderers only). */
+  /**
+   * Correct answer and solution, rendered (HTML, safe: from our renderers only). Empty for a
+   * student whose answer is wrong: they open only after the task is solved (ADR-0025).
+   */
   expectedHtml: string;
   solutionHtml: string;
   /** Likely cause of a wrong number (lost sign, power of ten, rounding). */
@@ -175,8 +178,9 @@ export type AnswerOutcome =
     };
 
 /**
- * Checks and records an answer. Idempotent: a repeated key (or a second answer to the same task)
- * returns the stored result instead of recording again.
+ * Checks an answer and records the first one. Later answers to the same task are checked but never
+ * recorded: after a mistake the student may retry until it is right, and only a right answer
+ * brings the solution (ADR-0025).
  */
 export async function answerTask(opts: {
   studentId: string;
@@ -199,84 +203,64 @@ export async function answerTask(opts: {
   if (!key) return { kind: 'not_found' };
   const expected = key.expected as unknown as Expected;
   const prompt = instance.prompt as unknown as TaskPrompt;
-  const feedbackFor = async (status: 'correct' | 'wrong', score: number): Promise<Feedback> => ({
-    status,
-    score,
-    expectedHtml: await expectedHtml(expected, prompt, opts.locale),
-    solutionHtml: key.solution ? (await renderMarkdown(key.solution)).html : '',
-  });
-
   const trainerRunId = instance.attempts?.trainer_run_id ?? null;
   const labAttemptId = instance.attempts?.lab_id ? instance.attempt_id : null;
   const personalAttemptId = instance.attempts?.kind === 'personal' ? instance.attempt_id : null;
   const topicId = instance.task_templates?.topic_id ?? null;
-  const previous = instance.attempt_answers;
-  if (previous)
+  const answered = async (
+    result: { status: 'correct' | 'wrong'; score: number },
+    firstTime: boolean,
+  ): Promise<AnswerOutcome> => {
+    const correct = result.status === 'correct';
+    const slip =
+      !correct && expected.type === 'number' && typeof opts.answer === 'string'
+        ? numberSlip(opts.answer, expected)
+        : null;
     return {
       kind: 'answered',
-      feedback: await feedbackFor(previous.status, Number(previous.score)),
-      firstTime: false,
+      feedback: {
+        status: result.status,
+        score: result.score,
+        expectedHtml: correct ? await expectedHtml(expected, prompt, opts.locale) : '',
+        solutionHtml: correct && key.solution ? (await renderMarkdown(key.solution)).html : '',
+        ...(slip ? { slip } : {}),
+      },
+      firstTime,
       trainerRunId,
       labAttemptId,
       personalAttemptId,
       topicId,
     };
+  };
+
+  const previous = instance.attempt_answers;
+  if (previous?.status === 'correct')
+    return answered({ status: 'correct', score: Number(previous.score) }, false);
 
   const attempt = instance.attempts;
-  if (attempt?.finished_at || (attempt?.deadline_at && new Date(attempt.deadline_at) < new Date()))
+  // A retry changes nothing, so it is allowed even when its mistake was the last task of the set.
+  if (
+    !previous &&
+    (attempt?.finished_at || (attempt?.deadline_at && new Date(attempt.deadline_at) < new Date()))
+  )
     return { kind: 'closed' };
 
-  const result = checkAnswer(expected, opts.answer);
-  if (result.status === 'invalid')
-    return { kind: 'invalid', reason: result.reason ?? 'unparseable' };
-
-  const slip =
-    result.status === 'wrong' && expected.type === 'number' && typeof opts.answer === 'string'
-      ? numberSlip(opts.answer, expected)
-      : null;
+  const { status, score, reason } = checkAnswer(expected, opts.answer);
+  if (status === 'invalid') return { kind: 'invalid', reason: reason ?? 'unparseable' };
+  if (previous) return answered({ status, score }, false);
 
   const { error } = await admin.from('attempt_answers').insert({
     attempt_id: instance.attempt_id,
     instance_id: instance.id,
     answer: opts.answer as never,
-    status: result.status,
-    score: Math.round(result.score * 1000) / 1000,
+    status,
+    score: Math.round(score * 1000) / 1000,
     time_ms: Math.min(Math.max(0, Math.round(opts.timeMs)), 86_400_000),
     idempotency_key: opts.idempotencyKey,
   });
-  if (error) {
-    // Lost a race with a duplicate submission: report the stored answer.
-    if (error.code === '23505') {
-      const { data: stored } = await admin
-        .from('attempt_answers')
-        .select('status, score')
-        .eq('instance_id', instance.id)
-        .single();
-      if (stored)
-        return {
-          kind: 'answered',
-          feedback: await feedbackFor(stored.status, Number(stored.score)),
-          firstTime: false,
-          trainerRunId,
-          labAttemptId,
-          personalAttemptId,
-          topicId,
-        };
-    }
-    throw new Error(`answer insert failed: ${error.message}`);
-  }
-  return {
-    kind: 'answered',
-    feedback: {
-      ...(await feedbackFor(result.status, result.score)),
-      ...(slip ? { slip } : {}),
-    },
-    firstTime: true,
-    trainerRunId,
-    labAttemptId,
-    personalAttemptId,
-    topicId,
-  };
+  // 23505: lost a race with a duplicate submission, which has already been recorded.
+  if (error && error.code !== '23505') throw new Error(`answer insert failed: ${error.message}`);
+  return answered({ status, score }, !error);
 }
 
 /** The student's own answer, rendered for result pages (no HTML from the student passes through). */

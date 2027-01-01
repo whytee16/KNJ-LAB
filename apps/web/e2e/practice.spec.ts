@@ -173,8 +173,21 @@ test('student solves the free level: right and wrong answers', async ({ browser 
   await studentPage.getByLabel('Ответ', { exact: true }).fill('1');
   await studentPage.getByRole('button', { name: 'Проверить' }).click();
   await expect(studentPage.getByText('✗ Неверно')).toBeVisible();
-  await expect(trainer.getByText('Правильный ответ:')).toBeVisible();
+  // The answer and the solution open only after the task is solved (ADR-0025).
+  await expect(trainer.getByTestId('answer-hidden')).toBeVisible();
+  await expect(trainer.getByText('Сложите:', { exact: false })).toHaveCount(0);
+  const retry = numbersIn(
+    (await trainer.locator('.prose-topic').first().innerText()).replace(run, ''),
+  );
+  await studentPage.getByLabel('Ответ', { exact: true }).fill('2');
+  await studentPage.getByRole('button', { name: 'Проверить ещё раз' }).click();
+  await expect(trainer.getByTestId('misses')).toHaveText('Неверных попыток: 2.');
+  await expect(trainer.getByText('Сложите:', { exact: false })).toHaveCount(0);
+  await studentPage.getByLabel('Ответ', { exact: true }).fill(String(retry[0]! + retry[1]!));
+  await studentPage.getByRole('button', { name: 'Проверить ещё раз' }).click();
+  await expect(studentPage.getByText('✓ Верно')).toBeVisible();
   await expect(trainer.getByText('Сложите:', { exact: false })).toBeVisible();
+  // Only the first attempt counts.
   await studentPage.getByRole('button', { name: 'Следующая задача' }).click();
   await expect(studentPage.getByTestId('run-progress')).toHaveText('Решено 2 из 100');
   await expect(studentPage.getByText('Точность 50%')).toBeVisible();
@@ -263,6 +276,7 @@ test('with a pass the student solves a choice task and a formula', async () => {
   await expect(studentPage.getByText('✓ Верно')).toBeVisible();
 });
 
+let examUrl: string;
 const testTitle = `Контрольная ${run}`;
 
 test('content manager builds an exam and the reviewer publishes it', async () => {
@@ -306,7 +320,9 @@ test('student takes the exam and sees a detailed result', async () => {
   await expect(studentPage.getByTestId('result-score')).toContainText('50%');
   await expect(studentPage.getByTestId('result-score')).toContainText('Верно 1 из 2');
   await expect(studentPage.getByTestId('result-item-2')).toContainText('Нет ответа');
-  await expect(studentPage.getByTestId('result-item-2')).toContainText('Правильный ответ');
+  await expect(studentPage.getByTestId('result-item-2').getByTestId('answer-hidden')).toBeVisible();
+  await expect(studentPage.getByTestId('result-item-2')).not.toContainText('Сложите:');
+  examUrl = studentPage.url();
   await expect(
     studentPage
       .locator('section[aria-labelledby="recommend"]')
@@ -356,4 +372,8 @@ test("parent sees the child's statistics and results", async ({ browser }) => {
   await expect(stats).toContainText('Решено задач:');
   await stats.getByRole('link', { name: testTitle }).first().click();
   await expect(page.getByTestId('result-score')).toBeVisible();
+  // Unlike the student, the parent sees the right answers to unsolved tasks.
+  await page.goto(examUrl);
+  await expect(page.getByTestId('result-item-2')).toContainText('Правильный ответ');
+  await expect(page.getByTestId('result-item-2')).toContainText('Сложите:');
 });

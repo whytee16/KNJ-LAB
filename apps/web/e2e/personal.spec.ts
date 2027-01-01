@@ -119,7 +119,7 @@ test('the set finds the weak topic and brings the mistake back', async () => {
   await checkPage(page);
 });
 
-test('the mistakes page shows the answer, the right one and when it comes back', async () => {
+test('the mistakes page shows the answer and when it comes back, not the right answer', async () => {
   await page.getByRole('link', { name: 'Все ошибки' }).click();
   await expect(page).toHaveURL(/\/ru\/app\/practice\/mistakes$/);
   await expect(page.getByTestId('mistakes-count')).toContainText('1 открытая ошибка');
@@ -127,6 +127,8 @@ test('the mistakes page shows the answer, the right one and when it comes back',
   await expect(card).toHaveCount(1);
   await expect(card).toContainText(title('Слабая'));
   await expect(card).toContainText('Вернётся в ближайших наборах');
+  await expect(card).not.toContainText('Правильный ответ');
+  await expect(card).not.toContainText('Решение');
   await checkPage(page);
 });
 

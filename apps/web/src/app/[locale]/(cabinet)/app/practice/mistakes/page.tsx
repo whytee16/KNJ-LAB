@@ -1,11 +1,11 @@
-import type { Expected, TaskPrompt } from '@knj/task-engine';
+import type { TaskPrompt } from '@knj/task-engine';
 import { Card, Container } from '@knj/ui';
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 import { pickLocale } from '@/features/content/queries';
 import { StartForm } from '@/features/personal/personal-panel';
 import { latestSet, personalState } from '@/features/personal/server';
-import { expectedHtml, givenAnswerHtml } from '@/features/practice/engine-server';
+import { givenAnswerHtml } from '@/features/practice/engine-server';
 import { TaskFigure } from '@/features/practice/figure';
 import { pageLocale } from '@/features/shell/page-locale';
 import { Link } from '@/i18n/navigation';
@@ -22,7 +22,8 @@ export async function generateMetadata({
   return { title: t('mistakesTitle'), robots: { index: false } };
 }
 
-/** The student's open mistakes: the task, their answer, the right one and when it comes back. */
+/** The student's open mistakes: the task, their answer and when it comes back. The right
+ * answer is not shown: the task is still to be solved (ADR-0025). */
 export default async function MistakesPage({
   params,
 }: PageProps<'/[locale]/app/practice/mistakes'>) {
@@ -33,11 +34,11 @@ export default async function MistakesPage({
   });
   const [state, set] = await Promise.all([personalState(user.id), latestSet(user.id)]);
   const open = state.mistakes.slice(0, SHOWN);
-  // Keys are read with the service role: only for this student's own answered tasks.
+  // Read with the service role: only this student's own answered tasks.
   const { data, error } = await createAdminClient()
     .from('task_instances')
     .select(
-      'id, prompt, task_instance_keys(expected, solution), attempt_answers!inner(answer), task_templates(topics(slug, topic_contents(locale, title)))',
+      'id, prompt, attempt_answers!inner(answer), task_templates(topics(slug, topic_contents(locale, title)))',
     )
     .eq('student_id', user.id)
     .in(
@@ -58,7 +59,6 @@ export default async function MistakesPage({
       const item = data.find((d) => d.id === m.instance);
       if (!item) return [];
       const prompt = item.prompt as unknown as TaskPrompt;
-      const key = item.task_instance_keys;
       const topic = item.task_templates?.topics;
       return [
         (async () => ({
@@ -70,10 +70,6 @@ export default async function MistakesPage({
           },
           statementHtml: (await renderMarkdown(prompt.statement)).html,
           givenHtml: await givenAnswerHtml(item.attempt_answers.answer, prompt),
-          expectedHtml: key
-            ? await expectedHtml(key.expected as unknown as Expected, prompt, locale)
-            : '',
-          solutionHtml: key?.solution ? (await renderMarkdown(key.solution)).html : '',
         }))(),
       ];
     }),
@@ -125,28 +121,10 @@ export default async function MistakesPage({
               </div>
               <div className="prose-topic" dangerouslySetInnerHTML={{ __html: m.statementHtml }} />
               {m.figure ? <TaskFigure figure={m.figure} label={r('figure')} /> : null}
-              <div className="grid gap-3 sm:grid-cols-2">
-                <div>
-                  <p className="text-sm font-medium">{t('yourAnswer')}</p>
-                  <div className="prose-topic" dangerouslySetInnerHTML={{ __html: m.givenHtml }} />
-                </div>
-                <div>
-                  <p className="text-sm font-medium">{r('rightAnswer')}</p>
-                  <div
-                    className="prose-topic"
-                    dangerouslySetInnerHTML={{ __html: m.expectedHtml }}
-                  />
-                </div>
+              <div>
+                <p className="text-sm font-medium">{t('yourAnswer')}</p>
+                <div className="prose-topic" dangerouslySetInnerHTML={{ __html: m.givenHtml }} />
               </div>
-              {m.solutionHtml ? (
-                <details>
-                  <summary className="cursor-pointer text-sm font-medium">{r('solution')}</summary>
-                  <div
-                    className="prose-topic mt-2"
-                    dangerouslySetInnerHTML={{ __html: m.solutionHtml }}
-                  />
-                </details>
-              ) : null}
             </Card>
           </li>
         ))}
