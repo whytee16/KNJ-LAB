@@ -13,7 +13,7 @@
       "ru": {
         "statement": "Вычислите $\\sin 15° \\cos 15°$.",
         "hints": [],
-        "solution": "$\\dfrac{1}{2}\\sin 30°$."
+        "solution": "**Дано:** $\\sin 15°\\cos 15°$.\n\n**Найти:** значение выражения.\n\n**Формула:** $\\sin 2\\alpha = 2\\sin\\alpha\\cos\\alpha$, отсюда $\\sin\\alpha\\cos\\alpha = \\dfrac{1}{2}\\sin 2\\alpha$.\n\n**Решение:** угол удваиваем и результат делим на 2.\n\n$\\dfrac{1}{2}\\sin 30° = \\dfrac{1}{2} \\cdot \\dfrac{1}{2} = 0{,}25$.\n\n**Ответ:** {{ans}}"
       }
     }
   },
@@ -32,7 +32,7 @@
       "ru": {
         "statement": "Вычислите $\\cos^2 22{,}5° - \\sin^2 22{,}5°$ (до сотых).",
         "hints": [],
-        "solution": "$\\cos 45°$."
+        "solution": "**Дано:** $\\cos^2 22{,}5° - \\sin^2 22{,}5°$.\n\n**Найти:** значение выражения.\n\n**Формула:** $\\cos 2\\alpha = \\cos^2\\alpha - \\sin^2\\alpha$.\n\n**Решение:** выражение совпадает с правой частью при $\\alpha = 22{,}5°$, поэтому угол удваиваем.\n\n$\\cos 45° = \\dfrac{\\sqrt 2}{2} \\approx 0{,}71$.\n\n**Ответ:** {{ans}}"
       }
     }
   },
@@ -50,7 +50,7 @@
       "ru": {
         "statement": "Вычислите $2\\sin 75° \\cos 75°$.",
         "hints": [],
-        "solution": "$\\sin 150°$."
+        "solution": "**Дано:** $2\\sin 75°\\cos 75°$.\n\n**Найти:** значение выражения.\n\n**Формула:** $\\sin 2\\alpha = 2\\sin\\alpha\\cos\\alpha$.\n\n**Решение:** удваиваем угол: $\\sin 150°$.\n\n$\\sin 150° = \\sin(180° - 30°) = \\sin 30° = 0{,}5$.\n\n**Ответ:** {{ans}}"
       }
     }
   },
@@ -69,7 +69,7 @@
       "ru": {
         "statement": "Вычислите $\\sin 40° \\cos 20° + \\cos 40° \\sin 20°$ (до сотых).",
         "hints": [],
-        "solution": "$\\sin 60°$."
+        "solution": "**Дано:** $\\sin 40°\\cos 20° + \\cos 40°\\sin 20°$.\n\n**Найти:** значение выражения.\n\n**Формула:** $\\sin(\\alpha + \\beta) = \\sin\\alpha\\cos\\beta + \\cos\\alpha\\sin\\beta$.\n\n**Решение:** выражение совпадает с правой частью при $\\alpha = 40°$, $\\beta = 20°$. Складываем углы.\n\n$\\sin 60° = \\dfrac{\\sqrt 3}{2} \\approx 0{,}87$.\n\n**Ответ:** {{ans}}"
       }
     }
   },
@@ -87,7 +87,7 @@
       "ru": {
         "statement": "Вычислите $\\cos 50° \\cos 10° - \\sin 50° \\sin 10°$.",
         "hints": [],
-        "solution": "$\\cos 60°$."
+        "solution": "**Дано:** $\\cos 50°\\cos 10° - \\sin 50°\\sin 10°$.\n\n**Найти:** значение выражения.\n\n**Формула:** $\\cos(\\alpha + \\beta) = \\cos\\alpha\\cos\\beta - \\sin\\alpha\\sin\\beta$.\n\n**Решение:** выражение совпадает с правой частью при $\\alpha = 50°$, $\\beta = 10°$. Складываем углы.\n\n$\\cos 60° = 0{,}5$.\n\n**Ответ:** {{ans}}"
       }
     }
   },
@@ -104,7 +104,7 @@
       "ru": {
         "statement": "Чему равно $\\sin 2\\alpha$?",
         "hints": [],
-        "solution": "Формула двойного угла.",
+        "solution": "**Формула:** $\\sin(\\alpha + \\beta) = \\sin\\alpha\\cos\\beta + \\cos\\alpha\\sin\\beta$.\n\n**Решение:** подставляем $\\beta = \\alpha$: $\\sin 2\\alpha = \\sin\\alpha\\cos\\alpha + \\cos\\alpha\\sin\\alpha = 2\\sin\\alpha\\cos\\alpha$.\n\n**Проверка:** $\\alpha = 45°$, $\\ 2 \\cdot \\dfrac{\\sqrt 2}{2} \\cdot \\dfrac{\\sqrt 2}{2} = 1 = \\sin 90°$.\n\n**Ответ:** $2\\sin\\alpha\\cos\\alpha$",
         "options": [
           "$2\\sin\\alpha\\cos\\alpha$",
           "$2\\sin\\alpha$",
@@ -127,7 +127,7 @@
       "ru": {
         "statement": "Чему равно $\\cos(\\alpha + \\beta)$?",
         "hints": [],
-        "solution": "Формула сложения.",
+        "solution": "**Формула:** $\\cos(\\alpha + \\beta) = \\cos\\alpha\\cos\\beta - \\sin\\alpha\\sin\\beta$.\n\n**Решение:** у косинуса суммы перемножаются одинаковые функции, а знак меняется на «минус».\n\nВариант с «плюсом» — это $\\cos(\\alpha - \\beta)$, а $\\sin\\alpha\\cos\\beta + \\cos\\alpha\\sin\\beta$ — это $\\sin(\\alpha + \\beta)$.\n\n**Ответ:** $\\cos\\alpha\\cos\\beta - \\sin\\alpha\\sin\\beta$",
         "options": [
           "$\\cos\\alpha\\cos\\beta - \\sin\\alpha\\sin\\beta$",
           "$\\cos\\alpha + \\cos\\beta$",
@@ -149,7 +149,7 @@
       "ru": {
         "statement": "Формула $\\cos 2\\alpha = \\cos^2\\alpha - \\sin^2\\alpha$ называется формулой ___ угла.",
         "hints": [],
-        "solution": "Название.",
+        "solution": "**Правило:** слева стоит функция угла $2\\alpha$, который вдвое больше $\\alpha$.\n\n**Решение:** такой угол называют двойным. Формула выражает косинус двойного угла через функции самого угла. Она получается из $\\cos(\\alpha + \\beta)$ при $\\beta = \\alpha$.\n\n**Ответ:** двойного",
         "accepted": ["двойного"]
       }
     }
@@ -166,7 +166,7 @@
       "ru": {
         "statement": "Установите соответствие.",
         "hints": [],
-        "solution": "Формулы приведения.",
+        "solution": "**Правило:** при $\\pi \\pm \\alpha$ функция сохраняется, при $\\dfrac{\\pi}{2} \\pm \\alpha$ синус меняется на косинус; знак берут у исходной функции, считая $\\alpha$ острым.\n\n**Решение:** определяем четверть и знак.\n\n- $\\pi - \\alpha$: II четверть, синус положителен, $\\sin\\alpha$.\n\n- $\\pi - \\alpha$: II четверть, косинус отрицателен, $-\\cos\\alpha$.\n\n- $\\dfrac{\\pi}{2} - \\alpha$: I четверть, функция меняется, $\\cos\\alpha$.\n\n- $\\pi + \\alpha$: III четверть, синус отрицателен, $-\\sin\\alpha$.\n\n**Ответ:** $\\sin(\\pi - \\alpha)$ — $\\sin\\alpha$; $\\cos(\\pi - \\alpha)$ — $-\\cos\\alpha$; $\\sin(\\pi/2 - \\alpha)$ — $\\cos\\alpha$; $\\sin(\\pi + \\alpha)$ — $-\\sin\\alpha$",
         "options": [
           "$\\sin(\\pi - \\alpha)$",
           "$\\cos(\\pi - \\alpha)$",
@@ -190,7 +190,7 @@
       "ru": {
         "statement": "Выберите верные формулы.",
         "hints": [],
-        "solution": "Двойной угол.",
+        "solution": "**Формула:** $\\cos 2\\alpha = \\cos^2\\alpha - \\sin^2\\alpha$, $\\ \\sin^2\\alpha + \\cos^2\\alpha = 1$.\n\n**Решение:** первая формула — синус двойного угла, верно.\n\n- Заменяем $\\cos^2\\alpha = 1 - \\sin^2\\alpha$: $1 - 2\\sin^2\\alpha$ — верно.\n\n- Заменяем $\\sin^2\\alpha = 1 - \\cos^2\\alpha$: $2\\cos^2\\alpha - 1$ — верно.\n\n- Множитель 2 из аргумента выносить нельзя: $\\sin 180°$ равен 0, а $2\\sin 90°$ равно 2 — последние две неверны.\n\n**Ответ:** $\\sin 2\\alpha = 2\\sin\\alpha\\cos\\alpha$; $\\cos 2\\alpha = 1 - 2\\sin^2\\alpha$; $\\cos 2\\alpha = 2\\cos^2\\alpha - 1$",
         "options": [
           "$\\sin 2\\alpha = 2\\sin\\alpha\\cos\\alpha$",
           "$\\cos 2\\alpha = 1 - 2\\sin^2\\alpha$",
@@ -213,7 +213,7 @@
       "ru": {
         "statement": "Расположите по возрастанию.",
         "hints": [],
-        "solution": "−1 < −0,5 < 0 < 0,5.",
+        "solution": "**Правило:** от 0° до 180° косинус убывает: чем больше угол, тем меньше косинус.\n\n**Решение:** вычисляем.\n\n- $\\cos 180° = -1$.\n\n- $\\cos 120° = -\\cos 60° = -0{,}5$.\n\n- $\\cos 90° = 0$.\n\n- $\\cos 60° = 0{,}5$.\n\n**Ответ:** $\\cos 180°$ → $\\cos 120°$ → $\\cos 90°$ → $\\cos 60°$",
         "options": ["$\\cos 180°$", "$\\cos 120°$", "$\\cos 90°$", "$\\cos 60°$"]
       }
     }
@@ -232,7 +232,7 @@
       "ru": {
         "statement": "Найдите $\\sin 2\\alpha$, если $\\sin\\alpha = 0{,}6$, $\\cos\\alpha = 0{,}8$.",
         "hints": [],
-        "solution": "$2 \\cdot 0{,}6 \\cdot 0{,}8$."
+        "solution": "**Дано:** $\\sin\\alpha = 0{,}6$, $\\cos\\alpha = 0{,}8$.\n\n**Найти:** $\\sin 2\\alpha$.\n\n**Формула:** $\\sin 2\\alpha = 2\\sin\\alpha\\cos\\alpha$.\n\n**Решение:** подставляем значения.\n\n$2 \\cdot 0{,}6 \\cdot 0{,}8 = 0{,}96$.\n\n**Ответ:** {{ans}}"
       }
     }
   },
@@ -249,7 +249,7 @@
       "ru": {
         "statement": "Чему равно $\\sin(\\pi + \\alpha)$?",
         "hints": [],
-        "solution": "III четверть, синус отрицателен.",
+        "solution": "**Правило:** при $\\pi \\pm \\alpha$ функция сохраняется, знак берут у исходной функции.\n\n**Решение:** угол $\\pi + \\alpha$ при остром $\\alpha$ лежит в III четверти, синус там отрицателен. Поэтому $\\sin(\\pi + \\alpha) = -\\sin\\alpha$. Пример: $\\sin 210° = -\\sin 30°$.\n\n**Ответ:** $-\\sin\\alpha$",
         "options": ["$-\\sin\\alpha$", "$\\sin\\alpha$", "$\\cos\\alpha$", "$-\\cos\\alpha$"]
       }
     }
@@ -266,7 +266,7 @@
       "ru": {
         "statement": "Формулы, сводящие функции углов $\\pi \\pm \\alpha$, $\\dfrac{\\pi}{2} \\pm \\alpha$ к функциям угла $\\alpha$, называются формулами ___.",
         "hints": [],
-        "solution": "Название.",
+        "solution": "**Правило:** сложный угол приводят к острому углу $\\alpha$.\n\n**Решение:** поэтому формулы и называют формулами приведения. Пример: $\\cos 120° = \\cos(180° - 60°) = -\\cos 60°$.\n\n**Ответ:** приведения",
         "accepted": ["приведения"]
       }
     }
@@ -292,7 +292,7 @@
       "ru": {
         "statement": "Вычислите $\\cos 2\\alpha$, если $\\cos\\alpha = 0{,}{{c}}$ (до сотых).",
         "hints": [],
-        "solution": "$2\\cos^2\\alpha - 1$."
+        "solution": "**Дано:** $\\cos\\alpha = {{= c / 10}}$.\n\n**Найти:** $\\cos 2\\alpha$.\n\n**Формула:** $\\cos 2\\alpha = 2\\cos^2\\alpha - 1$.\n\n**Решение:** известен косинус, поэтому берём формулу, где есть только он.\n\n$2 \\cdot {{= c / 10}}^2 - 1 = {{= 2 * (c / 10)^2}} - 1 = {{ans}}$.\n\n**Ответ:** {{ans}}"
       }
     }
   },
@@ -317,7 +317,7 @@
       "ru": {
         "statement": "Найдите $\\cos 2\\alpha$, если $\\sin\\alpha = {{s}}$.",
         "hints": [],
-        "solution": "$1 - 2\\sin^2\\alpha$."
+        "solution": "**Дано:** $\\sin\\alpha = {{s}}$.\n\n**Найти:** $\\cos 2\\alpha$.\n\n**Формула:** $\\cos 2\\alpha = 1 - 2\\sin^2\\alpha$.\n\n**Решение:** известен синус, поэтому берём формулу, где есть только он.\n\n$1 - 2 \\cdot {{s}}^2 = 1 - {{= 2 * s^2}} = {{ans}}$.\n\n**Ответ:** {{ans}}"
       }
     }
   },
@@ -342,7 +342,7 @@
       "ru": {
         "statement": "Найдите $\\sin 2\\alpha$, если $\\sin\\alpha = {{s}}$, $\\alpha$ — острый угол.",
         "hints": [],
-        "solution": "$\\cos\\alpha = \\sqrt{1 - s^2}$."
+        "solution": "**Дано:** $\\sin\\alpha = {{s}}$, $\\alpha$ — острый угол.\n\n**Найти:** $\\sin 2\\alpha$.\n\n**Формула:** $\\sin 2\\alpha = 2\\sin\\alpha\\cos\\alpha$, $\\ \\sin^2\\alpha + \\cos^2\\alpha = 1$.\n\n**Решение:** сначала находим косинус; у острого угла он положителен: $\\cos\\alpha = \\sqrt{1 - {{s}}^2} = {{= sqrt(1 - s^2) | 2}}$.\n\n$2 \\cdot {{s}} \\cdot {{= sqrt(1 - s^2) | 2}} {{~ ans}}$.\n\n**Ответ:** {{ans}}"
       }
     }
   },
@@ -361,7 +361,7 @@
       "ru": {
         "statement": "Вычислите $\\sin 75°$ (до сотых).",
         "hints": [],
-        "solution": "$\\sin(45° + 30°)$."
+        "solution": "**Дано:** угол 75°.\n\n**Найти:** $\\sin 75°$.\n\n**Формула:** $\\sin(\\alpha + \\beta) = \\sin\\alpha\\cos\\beta + \\cos\\alpha\\sin\\beta$.\n\n**Решение:** представляем угол суммой табличных: $75° = 45° + 30°$.\n\n$\\dfrac{\\sqrt 2}{2} \\cdot \\dfrac{\\sqrt 3}{2} + \\dfrac{\\sqrt 2}{2} \\cdot \\dfrac{1}{2} = \\dfrac{\\sqrt 6 + \\sqrt 2}{4} \\approx 0{,}97$.\n\n**Ответ:** {{ans}}"
       }
     }
   },
@@ -380,7 +380,7 @@
       "ru": {
         "statement": "Вычислите $\\cos 15°$ (до сотых).",
         "hints": [],
-        "solution": "$\\cos(45° - 30°)$."
+        "solution": "**Дано:** угол 15°.\n\n**Найти:** $\\cos 15°$.\n\n**Формула:** $\\cos(\\alpha - \\beta) = \\cos\\alpha\\cos\\beta + \\sin\\alpha\\sin\\beta$.\n\n**Решение:** представляем угол разностью табличных: $15° = 45° - 30°$.\n\n$\\dfrac{\\sqrt 2}{2} \\cdot \\dfrac{\\sqrt 3}{2} + \\dfrac{\\sqrt 2}{2} \\cdot \\dfrac{1}{2} = \\dfrac{\\sqrt 6 + \\sqrt 2}{4} \\approx 0{,}97$.\n\n**Ответ:** {{ans}}"
       }
     }
   },
@@ -399,7 +399,7 @@
       "ru": {
         "statement": "Вычислите $\\operatorname{tg} 15°$ (до сотых).",
         "hints": [],
-        "solution": "$\\operatorname{tg}(45° - 30°)$."
+        "solution": "**Дано:** угол 15°.\n\n**Найти:** $\\operatorname{tg} 15°$.\n\n**Формула:** $\\operatorname{tg}(\\alpha - \\beta) = \\dfrac{\\operatorname{tg}\\alpha - \\operatorname{tg}\\beta}{1 + \\operatorname{tg}\\alpha\\operatorname{tg}\\beta}$.\n\n**Решение:** $15° = 45° - 30°$, $\\ \\operatorname{tg} 45° = 1$, $\\ \\operatorname{tg} 30° = \\dfrac{1}{\\sqrt 3}$.\n\nУмножаем числитель и знаменатель на $\\sqrt 3$: $\\dfrac{1 - \\frac{1}{\\sqrt 3}}{1 + \\frac{1}{\\sqrt 3}} = \\dfrac{\\sqrt 3 - 1}{\\sqrt 3 + 1} = \\dfrac{(\\sqrt 3 - 1)^2}{2} = 2 - \\sqrt 3$.\n\n$2 - \\sqrt 3 \\approx 0{,}27$.\n\n**Ответ:** {{ans}}"
       }
     }
   },
@@ -416,7 +416,7 @@
       "ru": {
         "statement": "Выберите тождества.",
         "hints": [],
-        "solution": "Понижение степени.",
+        "solution": "**Формула:** $\\cos 2\\alpha = 1 - 2\\sin^2\\alpha = 2\\cos^2\\alpha - 1$.\n\n**Решение:** выражаем квадраты.\n\n- $2\\sin^2\\alpha = 1 - \\cos 2\\alpha$ — первое верно.\n\n- $2\\cos^2\\alpha = 1 + \\cos 2\\alpha$ — второе верно.\n\n- Третье — формула тангенса двойного угла, верно.\n\n- $\\sin^2\\alpha$ с «плюсом» — это уже $\\cos^2\\alpha$ — неверно.\n\n- При $\\alpha = 30°$: $\\operatorname{tg} 60° = \\sqrt 3$, а $2\\operatorname{tg} 30° = \\dfrac{2}{\\sqrt 3}$ — неверно.\n\n**Ответ:** $\\sin^2\\alpha = \\dfrac{1 - \\cos 2\\alpha}{2}$; $\\cos^2\\alpha = \\dfrac{1 + \\cos 2\\alpha}{2}$; $\\operatorname{tg} 2\\alpha = \\dfrac{2\\operatorname{tg}\\alpha}{1 - \\operatorname{tg}^2\\alpha}$",
         "options": [
           "$\\sin^2\\alpha = \\dfrac{1 - \\cos 2\\alpha}{2}$",
           "$\\cos^2\\alpha = \\dfrac{1 + \\cos 2\\alpha}{2}$",
@@ -440,7 +440,7 @@
       "ru": {
         "statement": "Упростите $\\dfrac{\\sin 2\\alpha}{\\sin\\alpha}$.",
         "hints": [],
-        "solution": "$\\dfrac{2\\sin\\alpha\\cos\\alpha}{\\sin\\alpha}$.",
+        "solution": "**Формула:** $\\sin 2\\alpha = 2\\sin\\alpha\\cos\\alpha$.\n\n**Решение:** раскрываем числитель и сокращаем на $\\sin\\alpha$: $\\dfrac{2\\sin\\alpha\\cos\\alpha}{\\sin\\alpha} = 2\\cos\\alpha$.\n\n**Ответ:** $2\\cos\\alpha$",
         "options": ["$2\\cos\\alpha$", "$2$", "$\\cos\\alpha$", "$2\\sin\\alpha$"]
       }
     }
@@ -457,7 +457,7 @@
       "ru": {
         "statement": "Установите соответствие.",
         "hints": [],
-        "solution": "Формулы сложения.",
+        "solution": "**Формула:** $75° = 45° + 30°$, $\\ 15° = 45° - 30°$.\n\n**Решение:** применяем формулы сложения.\n\n- $\\sin 75° = \\dfrac{\\sqrt 2}{2} \\cdot \\dfrac{\\sqrt 3}{2} + \\dfrac{\\sqrt 2}{2} \\cdot \\dfrac{1}{2} = \\dfrac{\\sqrt 6 + \\sqrt 2}{4}$.\n\n- $\\cos 75° = \\dfrac{\\sqrt 2}{2} \\cdot \\dfrac{\\sqrt 3}{2} - \\dfrac{\\sqrt 2}{2} \\cdot \\dfrac{1}{2} = \\dfrac{\\sqrt 6 - \\sqrt 2}{4}$.\n\n- $\\operatorname{tg} 15° = \\dfrac{\\sqrt 3 - 1}{\\sqrt 3 + 1} = 2 - \\sqrt 3$.\n\n- $\\operatorname{tg} 75° = \\dfrac{1}{\\operatorname{tg} 15°} = 2 + \\sqrt 3$.\n\n**Ответ:** $\\sin 75°$ — $\\dfrac{\\sqrt6 + \\sqrt2}{4}$; $\\cos 75°$ — $\\dfrac{\\sqrt6 - \\sqrt2}{4}$; $\\operatorname{tg} 15°$ — $2 - \\sqrt3$; $\\operatorname{tg} 75°$ — $2 + \\sqrt3$",
         "options": [
           "$\\sin 75°$",
           "$\\cos 75°$",
@@ -485,7 +485,7 @@
       "ru": {
         "statement": "Формулы $\\sin^2\\alpha = \\dfrac{1 - \\cos 2\\alpha}{2}$ называют формулами понижения ___.",
         "hints": [],
-        "solution": "Название.",
+        "solution": "**Правило:** слева стоит вторая степень синуса, справа — первая степень косинуса.\n\n**Решение:** формула заменяет квадрат выражением первой степени, то есть понижает степень. Угол при этом удваивается. Это помогает, например, при интегрировании $\\sin^2 x$.\n\n**Ответ:** степени",
         "accepted": ["степени"]
       }
     }
@@ -502,7 +502,7 @@
       "ru": {
         "statement": "Расположите по возрастанию.",
         "hints": [],
-        "solution": "0,26 < 0,71 < 0,97 < 1.",
+        "solution": "**Правило:** от 0° до 90° синус возрастает: чем больше угол, тем больше синус.\n\n**Решение:** сравниваем углы: $15° < 45° < 75° < 90°$. Синусы идут в том же порядке: примерно $0{,}26$; $0{,}71$; $0{,}97$; 1.\n\n**Ответ:** $\\sin 15°$ → $\\sin 45°$ → $\\sin 75°$ → $\\sin 90°$",
         "options": ["$\\sin 15°$", "$\\sin 45°$", "$\\sin 75°$", "$\\sin 90°$"]
       }
     }
@@ -533,7 +533,7 @@
       "ru": {
         "statement": "Найдите $\\operatorname{tg}(\\alpha + \\beta)$, если $\\operatorname{tg}\\alpha = {{a}}$, $\\operatorname{tg}\\beta = {{b}}$.",
         "hints": [],
-        "solution": "Формула тангенса суммы."
+        "solution": "**Дано:** $\\operatorname{tg}\\alpha = {{a}}$, $\\operatorname{tg}\\beta = {{b}}$.\n\n**Найти:** $\\operatorname{tg}(\\alpha + \\beta)$.\n\n**Формула:** $\\operatorname{tg}(\\alpha + \\beta) = \\dfrac{\\operatorname{tg}\\alpha + \\operatorname{tg}\\beta}{1 - \\operatorname{tg}\\alpha\\operatorname{tg}\\beta}$.\n\n**Решение:** в числителе сумма тангенсов, в знаменателе единица минус их произведение.\n\n$\\dfrac{ {{a}} + {{b}} }{1 - {{a}} \\cdot {{b}} } = \\dfrac{ {{= a + b}} }{ {{= 1 - a * b}} } {{~ ans}}$.\n\n**Ответ:** {{ans}}"
       }
     }
   },
@@ -558,7 +558,7 @@
       "ru": {
         "statement": "Найдите $\\operatorname{tg} 2\\alpha$, если $\\operatorname{tg}\\alpha = {{t}}$.",
         "hints": [],
-        "solution": "Двойной угол."
+        "solution": "**Дано:** $\\operatorname{tg}\\alpha = {{t}}$.\n\n**Найти:** $\\operatorname{tg} 2\\alpha$.\n\n**Формула:** $\\operatorname{tg} 2\\alpha = \\dfrac{2\\operatorname{tg}\\alpha}{1 - \\operatorname{tg}^2\\alpha}$.\n\n**Решение:** подставляем значение.\n\n$\\dfrac{2 \\cdot {{t}} }{1 - {{t}}^2} = \\dfrac{ {{= 2 * t}} }{ {{= 1 - t^2}} } {{~ ans}}$.\n\n**Ответ:** {{ans}}"
       }
     }
   },
@@ -575,7 +575,7 @@
       "ru": {
         "statement": "Чему равно $\\sin^2 15° + \\cos^2 15°$?",
         "hints": [],
-        "solution": "Основное тождество.",
+        "solution": "**Формула:** $\\sin^2\\alpha + \\cos^2\\alpha = 1$ для любого угла.\n\n**Решение:** угол в обоих слагаемых один и тот же, 15°, поэтому сумма равна 1. Если бы стояла разность $\\cos^2 15° - \\sin^2 15°$, получился бы $\\cos 30°$.\n\n**Ответ:** 1",
         "options": ["1", "0,5", "$\\cos 30°$", "2"]
       }
     }
@@ -594,7 +594,7 @@
       "ru": {
         "statement": "Вычислите $\\sin 18° \\cos 72° + \\cos 18° \\sin 72°$.",
         "hints": [],
-        "solution": "$\\sin 90°$."
+        "solution": "**Дано:** $\\sin 18°\\cos 72° + \\cos 18°\\sin 72°$.\n\n**Найти:** значение выражения.\n\n**Формула:** $\\sin(\\alpha + \\beta) = \\sin\\alpha\\cos\\beta + \\cos\\alpha\\sin\\beta$.\n\n**Решение:** складываем углы: $18° + 72° = 90°$.\n\n$\\sin 90° = 1$.\n\n**Ответ:** {{ans}}"
       }
     }
   },
@@ -613,7 +613,7 @@
       "ru": {
         "statement": "Упростите $2\\sin x\\cos x$ (через синус двойного аргумента).",
         "hints": [],
-        "solution": "Формула двойного угла."
+        "solution": "**Дано:** $2\\sin x\\cos x$.\n\n**Найти:** выражение через синус двойного аргумента.\n\n**Формула:** $\\sin 2\\alpha = 2\\sin\\alpha\\cos\\alpha$.\n\n**Решение:** читаем формулу справа налево при $\\alpha = x$.\n\n**Ответ:** $\\sin 2x$"
       }
     }
   },
@@ -632,7 +632,7 @@
       "ru": {
         "statement": "Вычислите $\\cos^4 15° - \\sin^4 15°$ (до сотых).",
         "hints": [],
-        "solution": "$(\\cos^2 - \\sin^2)(\\cos^2 + \\sin^2) = \\cos 30°$."
+        "solution": "**Дано:** $\\cos^4 15° - \\sin^4 15°$.\n\n**Найти:** значение выражения.\n\n**Формула:** $a^2 - b^2 = (a - b)(a + b)$, $\\ \\cos 2\\alpha = \\cos^2\\alpha - \\sin^2\\alpha$.\n\n**Решение:** четвёртая степень — квадрат квадрата: $(\\cos^2 15° - \\sin^2 15°)(\\cos^2 15° + \\sin^2 15°)$.\n\nВторая скобка равна 1, первая равна $\\cos 30°$.\n\n$\\cos 30° = \\dfrac{\\sqrt 3}{2} \\approx 0{,}87$.\n\n**Ответ:** {{ans}}"
       }
     }
   },
@@ -650,7 +650,7 @@
       "ru": {
         "statement": "Вычислите $\\cos 36° \\cos 72°$.",
         "hints": [],
-        "solution": "Домножьте на $\\sin 36°$ и примените двойной угол дважды."
+        "solution": "**Дано:** $\\cos 36°\\cos 72°$.\n\n**Найти:** значение произведения.\n\n**Формула:** $\\sin 2\\alpha = 2\\sin\\alpha\\cos\\alpha$.\n\n**Решение:** умножаем и делим на $\\sin 36°$, чтобы применить формулу дважды.\n\n$\\dfrac{\\sin 36°\\cos 36°\\cos 72°}{\\sin 36°} = \\dfrac{\\sin 72°\\cos 72°}{2\\sin 36°} = \\dfrac{\\sin 144°}{4\\sin 36°}$.\n\n$\\sin 144° = \\sin(180° - 36°) = \\sin 36°$, остаётся $\\dfrac{1}{4} = 0{,}25$.\n\n**Ответ:** {{ans}}"
       }
     }
   },
@@ -675,7 +675,7 @@
       "ru": {
         "statement": "Найдите $\\sin\\alpha\\cos\\alpha$, если $\\sin\\alpha + \\cos\\alpha = {{s}}$.",
         "hints": [],
-        "solution": "Возведите в квадрат."
+        "solution": "**Дано:** $\\sin\\alpha + \\cos\\alpha = {{s}}$.\n\n**Найти:** $\\sin\\alpha\\cos\\alpha$.\n\n**Формула:** $(\\sin\\alpha + \\cos\\alpha)^2 = 1 + 2\\sin\\alpha\\cos\\alpha$.\n\n**Решение:** возводим данное равенство в квадрат: $1 + 2\\sin\\alpha\\cos\\alpha = {{s}}^2 = {{= s^2}}$.\n\nВычитаем 1 и делим на 2: $({{= s^2}} - 1) : 2 = {{ans}}$.\n\n**Ответ:** {{ans}}"
       }
     }
   },
@@ -700,7 +700,7 @@
       "ru": {
         "statement": "Найдите $\\sin 2\\alpha$, если $\\operatorname{tg}\\alpha = {{t}}$.",
         "hints": [],
-        "solution": "Универсальная подстановка."
+        "solution": "**Дано:** $\\operatorname{tg}\\alpha = {{t}}$.\n\n**Найти:** $\\sin 2\\alpha$.\n\n**Формула:** $\\sin 2\\alpha = \\dfrac{2\\operatorname{tg}\\alpha}{1 + \\operatorname{tg}^2\\alpha}$.\n\n**Решение:** подставляем значение.\n\n$\\dfrac{2 \\cdot {{t}} }{1 + {{t}}^2} = \\dfrac{ {{= 2 * t}} }{ {{= 1 + t^2}} } {{~ ans}}$.\n\n**Ответ:** {{ans}}"
       }
     }
   },
@@ -725,7 +725,7 @@
       "ru": {
         "statement": "Найдите $\\cos 2\\alpha$, если $\\operatorname{tg}\\alpha = {{t}}$.",
         "hints": [],
-        "solution": "$\\cos 2\\alpha = \\dfrac{1 - \\operatorname{tg}^2\\alpha}{1 + \\operatorname{tg}^2\\alpha}$."
+        "solution": "**Дано:** $\\operatorname{tg}\\alpha = {{t}}$.\n\n**Найти:** $\\cos 2\\alpha$.\n\n**Формула:** $\\cos 2\\alpha = \\dfrac{1 - \\operatorname{tg}^2\\alpha}{1 + \\operatorname{tg}^2\\alpha}$.\n\n**Решение:** находим квадрат тангенса: ${{t}}^2 = {{= t^2}}$.\n\n$\\dfrac{1 - {{= t^2}} }{1 + {{= t^2}} } = \\dfrac{ {{= 1 - t^2}} }{ {{= 1 + t^2}} } {{~ ans}}$.\n\n**Ответ:** {{ans}}"
       }
     }
   },
@@ -742,7 +742,7 @@
       "ru": {
         "statement": "Выберите тождества.",
         "hints": [],
-        "solution": "Сумма в произведение.",
+        "solution": "**Правило:** сумму функций превращают в произведение с полусуммой и полуразностью углов.\n\n**Решение:** первые три равенства — стандартные формулы.\n\n- $\\alpha = \\beta = 90°$: слева $1 + 1$, справа $\\sin 180° = 0$ — неверно.\n\n- $\\alpha = \\beta = 0°$: слева 0, справа $\\cos 0° = 1$ — неверно.\n\n**Ответ:** $\\sin\\alpha + \\sin\\beta = 2\\sin\\dfrac{\\alpha + \\beta}{2}\\cos\\dfrac{\\alpha - \\beta}{2}$; $\\cos\\alpha + \\cos\\beta = 2\\cos\\dfrac{\\alpha + \\beta}{2}\\cos\\dfrac{\\alpha - \\beta}{2}$; $\\sin\\alpha\\sin\\beta = \\dfrac{1}{2}(\\cos(\\alpha - \\beta) - \\cos(\\alpha + \\beta))$",
         "options": [
           "$\\sin\\alpha + \\sin\\beta = 2\\sin\\dfrac{\\alpha + \\beta}{2}\\cos\\dfrac{\\alpha - \\beta}{2}$",
           "$\\cos\\alpha + \\cos\\beta = 2\\cos\\dfrac{\\alpha + \\beta}{2}\\cos\\dfrac{\\alpha - \\beta}{2}$",
@@ -766,7 +766,7 @@
       "ru": {
         "statement": "Упростите $\\dfrac{1 - \\cos 2\\alpha}{\\sin 2\\alpha}$.",
         "hints": [],
-        "solution": "$\\dfrac{2\\sin^2\\alpha}{2\\sin\\alpha\\cos\\alpha}$.",
+        "solution": "**Формула:** $1 - \\cos 2\\alpha = 2\\sin^2\\alpha$, $\\ \\sin 2\\alpha = 2\\sin\\alpha\\cos\\alpha$.\n\n**Решение:** $\\dfrac{2\\sin^2\\alpha}{2\\sin\\alpha\\cos\\alpha}$. Сокращаем на $2\\sin\\alpha$: $\\dfrac{\\sin\\alpha}{\\cos\\alpha} = \\operatorname{tg}\\alpha$.\n\n**Ответ:** $\\operatorname{tg}\\alpha$",
         "options": [
           "$\\operatorname{tg}\\alpha$",
           "$\\operatorname{ctg}\\alpha$",
@@ -788,7 +788,7 @@
       "ru": {
         "statement": "Установите соответствие.",
         "hints": [],
-        "solution": "Кратные углы.",
+        "solution": "**Формула:** $\\sin 3\\alpha = \\sin(2\\alpha + \\alpha)$, $\\ \\cos 3\\alpha = \\cos(2\\alpha + \\alpha)$.\n\n**Решение:** проверяем формулы тройного угла числами.\n\n- $\\sin 3\\alpha = 3\\sin\\alpha - 4\\sin^3\\alpha$: при 30° $\\ 1{,}5 - 0{,}5 = 1 = \\sin 90°$.\n\n- $\\cos 3\\alpha = 4\\cos^3\\alpha - 3\\cos\\alpha$: при 60° $\\ 0{,}5 - 1{,}5 = -1 = \\cos 180°$.\n\n- $\\sin 2\\alpha$ и $\\cos 2\\alpha$ — формулы двойного угла.\n\n**Ответ:** $\\sin 3\\alpha$ — $3\\sin\\alpha - 4\\sin^3\\alpha$; $\\cos 3\\alpha$ — $4\\cos^3\\alpha - 3\\cos\\alpha$; $\\sin 2\\alpha$ — $2\\sin\\alpha\\cos\\alpha$; $\\cos 2\\alpha$ — $\\cos^2\\alpha - \\sin^2\\alpha$",
         "options": ["$\\sin 3\\alpha$", "$\\cos 3\\alpha$", "$\\sin 2\\alpha$", "$\\cos 2\\alpha$"],
         "matches": [
           "$3\\sin\\alpha - 4\\sin^3\\alpha$",
@@ -811,7 +811,7 @@
       "ru": {
         "statement": "Выражение $a\\sin x + b\\cos x$ приводится к виду $\\sqrt{a^2 + b^2}\\sin(x + \\varphi)$ введением вспомогательного ___.",
         "hints": [],
-        "solution": "Метод вспомогательного угла.",
+        "solution": "**Формула:** $a\\sin x + b\\cos x = \\sqrt{a^2 + b^2}\\sin(x + \\varphi)$.\n\n**Решение:** выносим $\\sqrt{a^2 + b^2}$ за скобку. Оставшиеся коэффициенты в сумме квадратов дают 1, поэтому это косинус и синус некоторого угла $\\varphi$. Он помогает свернуть выражение, отсюда название «вспомогательный угол».\n\n**Ответ:** угла",
         "accepted": ["угла", "аргумента"]
       }
     }
@@ -828,7 +828,7 @@
       "ru": {
         "statement": "Расположите по возрастанию наибольшие значения выражений.",
         "hints": [],
-        "solution": "$\\sqrt2 < 5 < 13 < 17$.",
+        "solution": "**Формула:** наибольшее значение $a\\sin x + b\\cos x$ равно $\\sqrt{a^2 + b^2}$.\n\n**Решение:** вычисляем.\n\n- $\\sqrt{1 + 1} = \\sqrt 2$.\n\n- $\\sqrt{9 + 16} = 5$.\n\n- $\\sqrt{25 + 144} = 13$.\n\n- $\\sqrt{64 + 225} = 17$.\n\nСравниваем: $\\sqrt 2 < 5 < 13 < 17$.\n\n**Ответ:** $\\sin x + \\cos x$ → $3\\sin x + 4\\cos x$ → $5\\sin x + 12\\cos x$ → $8\\sin x + 15\\cos x$",
         "options": [
           "$\\sin x + \\cos x$",
           "$3\\sin x + 4\\cos x$",
@@ -868,7 +868,7 @@
       "ru": {
         "statement": "Найдите наибольшее значение $ {{a}}\\sin x + {{b}}\\cos x$.",
         "hints": [],
-        "solution": "Вспомогательный угол."
+        "solution": "**Дано:** ${{a}}\\sin x + {{b}}\\cos x$.\n\n**Найти:** наибольшее значение.\n\n**Формула:** $a\\sin x + b\\cos x = \\sqrt{a^2 + b^2}\\sin(x + \\varphi)$.\n\n**Решение:** синус не больше 1, поэтому наибольшее значение равно множителю перед ним.\n\n$\\sqrt{ {{a}}^2 + {{b}}^2 } = \\sqrt{ {{= a^2 + b^2}} } = {{ans}}$.\n\n**Ответ:** {{ans}}"
       }
     }
   },
@@ -892,7 +892,7 @@
       "ru": {
         "statement": "Найдите наименьшее значение выражения ${{k}}\\sin^2 x + 1$.",
         "hints": [],
-        "solution": "$\\sin^2 x \\ge 0$, наименьшее при $\\sin x = 0$."
+        "solution": "**Дано:** ${{k}}\\sin^2 x + 1$.\n\n**Найти:** наименьшее значение.\n\n**Правило:** $0 \\le \\sin^2 x \\le 1$.\n\n**Решение:** множитель ${{k}}$ положителен, поэтому выражение наименьшее при наименьшем $\\sin^2 x$, то есть при $\\sin x = 0$.\n\n${{k}} \\cdot 0 + 1 = 1$.\n\n**Ответ:** {{ans}}"
       }
     }
   },
@@ -909,7 +909,7 @@
       "ru": {
         "statement": "Чему равно $\\sin 18°$?",
         "hints": [],
-        "solution": "Из пятиугольника.",
+        "solution": "**Формула:** $\\sin 36° = \\cos 54°$, то есть $\\sin 2\\alpha = \\cos 3\\alpha$ при $\\alpha = 18°$.\n\n**Решение:** $2\\sin\\alpha\\cos\\alpha = 4\\cos^3\\alpha - 3\\cos\\alpha$. Делим на $\\cos\\alpha$ и заменяем $\\cos^2\\alpha = 1 - \\sin^2\\alpha$: $4\\sin^2\\alpha + 2\\sin\\alpha - 1 = 0$.\n\nПоложительный корень $\\dfrac{-2 + \\sqrt{20}}{8} = \\dfrac{\\sqrt 5 - 1}{4} \\approx 0{,}31$.\n\n**Ответ:** $\\dfrac{\\sqrt5 - 1}{4}$",
         "options": [
           "$\\dfrac{\\sqrt5 - 1}{4}$",
           "$\\dfrac{1}{2}$",
@@ -933,7 +933,7 @@
       "ru": {
         "statement": "Вычислите $\\sin 10° \\sin 50° \\sin 70°$.",
         "hints": [],
-        "solution": "Формула $\\sin x \\sin(60° - x)\\sin(60° + x) = \\dfrac{1}{4}\\sin 3x$."
+        "solution": "**Дано:** $\\sin 10°\\sin 50°\\sin 70°$.\n\n**Найти:** значение произведения.\n\n**Формула:** $\\sin x\\sin(60° - x)\\sin(60° + x) = \\dfrac{1}{4}\\sin 3x$.\n\n**Решение:** при $x = 10°$ углы $60° - 10° = 50°$ и $60° + 10° = 70°$ совпадают с данными.\n\n$\\dfrac{1}{4}\\sin 30° = \\dfrac{1}{4} \\cdot \\dfrac{1}{2} = 0{,}125$.\n\n**Ответ:** {{ans}}"
       }
     }
   },
@@ -952,7 +952,7 @@
       "ru": {
         "statement": "Запишите $\\cos^2 x$ через $\\cos 2x$ (переменная x).",
         "hints": [],
-        "solution": "Понижение степени."
+        "solution": "**Дано:** $\\cos^2 x$.\n\n**Найти:** выражение через $\\cos 2x$.\n\n**Формула:** $\\cos 2x = 2\\cos^2 x - 1$.\n\n**Решение:** прибавляем 1: $2\\cos^2 x = 1 + \\cos 2x$. Делим на 2.\n\n**Ответ:** $\\dfrac{1 + \\cos 2x}{2}$"
       }
     }
   },
@@ -971,7 +971,7 @@
       "ru": {
         "statement": "Вычислите $\\operatorname{tg} 20° \\operatorname{tg} 40° \\operatorname{tg} 80°$ (до сотых).",
         "hints": [],
-        "solution": "$\\operatorname{tg} x \\operatorname{tg}(60° - x)\\operatorname{tg}(60° + x) = \\operatorname{tg} 3x$."
+        "solution": "**Дано:** $\\operatorname{tg} 20°\\operatorname{tg} 40°\\operatorname{tg} 80°$.\n\n**Найти:** значение произведения.\n\n**Формула:** $\\operatorname{tg} x\\operatorname{tg}(60° - x)\\operatorname{tg}(60° + x) = \\operatorname{tg} 3x$.\n\n**Решение:** при $x = 20°$ углы $60° - 20° = 40°$ и $60° + 20° = 80°$ совпадают с данными.\n\n$\\operatorname{tg} 60° = \\sqrt 3 \\approx 1{,}73$.\n\n**Ответ:** {{ans}}"
       }
     }
   },
@@ -989,7 +989,7 @@
       "ru": {
         "statement": "Вычислите $\\cos\\dfrac{\\pi}{7}\\cos\\dfrac{2\\pi}{7}\\cos\\dfrac{4\\pi}{7}$.",
         "hints": [],
-        "solution": "Домножьте на $\\sin\\dfrac{\\pi}{7}$."
+        "solution": "**Дано:** $\\cos\\dfrac{\\pi}{7}\\cos\\dfrac{2\\pi}{7}\\cos\\dfrac{4\\pi}{7}$.\n\n**Найти:** значение произведения.\n\n**Формула:** $\\sin\\alpha\\cos\\alpha = \\dfrac{1}{2}\\sin 2\\alpha$.\n\n**Решение:** умножаем и делим на $\\sin\\dfrac{\\pi}{7}$ и применяем формулу три раза.\n\n$\\dfrac{\\frac{1}{2}\\sin\\frac{2\\pi}{7}\\cos\\frac{2\\pi}{7}\\cos\\frac{4\\pi}{7}}{\\sin\\frac{\\pi}{7}} = \\dfrac{\\frac{1}{4}\\sin\\frac{4\\pi}{7}\\cos\\frac{4\\pi}{7}}{\\sin\\frac{\\pi}{7}} = \\dfrac{\\frac{1}{8}\\sin\\frac{8\\pi}{7}}{\\sin\\frac{\\pi}{7}}$.\n\n$\\sin\\dfrac{8\\pi}{7} = \\sin\\left(\\pi + \\dfrac{\\pi}{7}\\right) = -\\sin\\dfrac{\\pi}{7}$, остаётся $-\\dfrac{1}{8} = -0{,}125$.\n\n**Ответ:** {{ans}}"
       }
     }
   },
@@ -1014,7 +1014,7 @@
       "ru": {
         "statement": "Найдите $\\sin^4\\alpha + \\cos^4\\alpha$, если $\\sin 2\\alpha = {{s}}$.",
         "hints": [],
-        "solution": "$1 - 2\\sin^2\\alpha\\cos^2\\alpha$."
+        "solution": "**Дано:** $\\sin 2\\alpha = {{s}}$.\n\n**Найти:** $\\sin^4\\alpha + \\cos^4\\alpha$.\n\n**Формула:** $a^2 + b^2 = (a + b)^2 - 2ab$ при $a = \\sin^2\\alpha$, $b = \\cos^2\\alpha$.\n\n**Решение:** сумма квадратов синуса и косинуса равна 1, получаем $1 - 2\\sin^2\\alpha\\cos^2\\alpha$.\n\n$\\sin\\alpha\\cos\\alpha = \\dfrac{1}{2}\\sin 2\\alpha = {{= s / 2}}$.\n\n$1 - 2 \\cdot {{= s / 2}}^2 = 1 - {{= s^2 / 2}} = {{ans}}$.\n\n**Ответ:** {{ans}}"
       }
     }
   },
@@ -1039,7 +1039,7 @@
       "ru": {
         "statement": "Найдите $\\sin^6\\alpha + \\cos^6\\alpha$, если $\\sin 2\\alpha = {{s}}$.",
         "hints": [],
-        "solution": "$1 - 3\\sin^2\\alpha\\cos^2\\alpha$."
+        "solution": "**Дано:** $\\sin 2\\alpha = {{s}}$.\n\n**Найти:** $\\sin^6\\alpha + \\cos^6\\alpha$.\n\n**Формула:** $a^3 + b^3 = (a + b)^3 - 3ab(a + b)$ при $a = \\sin^2\\alpha$, $b = \\cos^2\\alpha$.\n\n**Решение:** $a + b = 1$, получаем $1 - 3\\sin^2\\alpha\\cos^2\\alpha$.\n\n$\\sin\\alpha\\cos\\alpha = \\dfrac{1}{2}\\sin 2\\alpha = {{= s / 2}}$.\n\n$1 - 3 \\cdot {{= s / 2}}^2 = 1 - {{= 3 * s^2 / 4}} = {{ans}}$.\n\n**Ответ:** {{ans}}"
       }
     }
   },
@@ -1057,7 +1057,7 @@
       "ru": {
         "statement": "Найдите наибольшее значение $\\sin x\\cos x$.",
         "hints": [],
-        "solution": "$\\dfrac{1}{2}\\sin 2x$."
+        "solution": "**Дано:** $\\sin x\\cos x$.\n\n**Найти:** наибольшее значение.\n\n**Формула:** $\\sin x\\cos x = \\dfrac{1}{2}\\sin 2x$.\n\n**Решение:** наибольшее значение синуса — 1.\n\n$\\dfrac{1}{2} \\cdot 1 = 0{,}5$, достигается при $x = 45°$.\n\n**Ответ:** {{ans}}"
       }
     }
   },
@@ -1074,7 +1074,7 @@
       "ru": {
         "statement": "Выберите верные равенства.",
         "hints": [],
-        "solution": "Классические значения.",
+        "solution": "**Формула:** $\\cos x\\cos(60° - x)\\cos(60° + x) = \\dfrac{1}{4}\\cos 3x$; для синусов так же, $\\dfrac{1}{4}\\sin 3x$.\n\n**Решение:** в первых двух $x = 20°$.\n\n- $\\dfrac{1}{4}\\cos 60° = \\dfrac{1}{8}$ — верно.\n\n- $\\dfrac{1}{4}\\sin 60° = \\dfrac{\\sqrt 3}{8}$ — верно.\n\n- $(2 - \\sqrt 3) + (2 + \\sqrt 3) = 4$ — верно.\n\n- $\\sin 15° + \\cos 15° \\approx 0{,}26 + 0{,}97 = 1{,}23$ — неверно.\n\n- $0{,}5 + 0{,}87 = 1{,}37$, а $\\sin 90° = 1$ — неверно.\n\n**Ответ:** $\\cos 20° \\cos 40° \\cos 80° = \\dfrac{1}{8}$; $\\sin 20° \\sin 40° \\sin 80° = \\dfrac{\\sqrt3}{8}$; $\\operatorname{tg} 15° + \\operatorname{tg} 75° = 4$",
         "options": [
           "$\\cos 20° \\cos 40° \\cos 80° = \\dfrac{1}{8}$",
           "$\\sin 20° \\sin 40° \\sin 80° = \\dfrac{\\sqrt3}{8}$",
@@ -1098,7 +1098,7 @@
       "ru": {
         "statement": "Период функции $y = \\sin^2 x$:",
         "hints": [],
-        "solution": "$\\sin^2 x = \\dfrac{1 - \\cos 2x}{2}$.",
+        "solution": "**Формула:** $\\sin^2 x = \\dfrac{1 - \\cos 2x}{2}$.\n\n**Решение:** период $\\cos 2x$ равен $\\dfrac{2\\pi}{2} = \\pi$. Сдвиг и деление на 2 период не меняют. Проверка: $\\sin(x + \\pi) = -\\sin x$, а квадраты одинаковы.\n\n**Ответ:** $\\pi$",
         "options": ["$\\pi$", "$2\\pi$", "$\\dfrac{\\pi}{2}$", "$4\\pi$"]
       }
     }
@@ -1115,7 +1115,7 @@
       "ru": {
         "statement": "Установите соответствие: функция и наименьший положительный период.",
         "hints": [],
-        "solution": "Периоды.",
+        "solution": "**Формула:** период $\\sin kx$ и $\\cos kx$ равен $\\dfrac{2\\pi}{k}$, период $\\operatorname{tg} kx$ равен $\\dfrac{\\pi}{k}$.\n\n**Решение:** вычисляем.\n\n- $k = 2$: $\\dfrac{2\\pi}{2} = \\pi$.\n\n- $k = \\dfrac{1}{2}$: $2\\pi \\cdot 2 = 4\\pi$.\n\n- Тангенс, $k = 3$: $\\dfrac{\\pi}{3}$.\n\n- $k = 4$: $\\dfrac{2\\pi}{4} = \\dfrac{\\pi}{2}$.\n\n**Ответ:** $\\sin 2x$ — $\\pi$; $\\cos\\dfrac{x}{2}$ — $4\\pi$; $\\operatorname{tg} 3x$ — $\\dfrac{\\pi}{3}$; $\\cos 4x$ — $\\dfrac{\\pi}{2}$",
         "options": ["$\\sin 2x$", "$\\cos\\dfrac{x}{2}$", "$\\operatorname{tg} 3x$", "$\\cos 4x$"],
         "matches": ["$\\pi$", "$4\\pi$", "$\\dfrac{\\pi}{3}$", "$\\dfrac{\\pi}{2}$"]
       }
@@ -1133,7 +1133,7 @@
       "ru": {
         "statement": "Подстановка $t = \\operatorname{tg}\\dfrac{x}{2}$ называется ___ тригонометрической подстановкой.",
         "hints": [],
-        "solution": "Название.",
+        "solution": "**Формула:** $\\sin x = \\dfrac{2t}{1 + t^2}$, $\\ \\cos x = \\dfrac{1 - t^2}{1 + t^2}$, $\\ t = \\operatorname{tg}\\dfrac{x}{2}$.\n\n**Решение:** через одно $t$ выражаются сразу все функции, поэтому любое рациональное тригонометрическое уравнение становится алгебраическим. За это подстановку называют универсальной.\n\n**Ответ:** универсальной",
         "accepted": ["универсальной"]
       }
     }
@@ -1150,7 +1150,7 @@
       "ru": {
         "statement": "Расположите по возрастанию.",
         "hints": [],
-        "solution": "−1/8 < 0 < 1/4 < 1/2.",
+        "solution": "**Дано:** три произведения и число 0.\n\n**Найти:** порядок по возрастанию.\n\n**Правило:** произведения косинусов удвоенных углов вычисляют, умножая и деля на синус меньшего угла.\n\n**Решение:** находим значения.\n\n- $\\cos\\dfrac{\\pi}{7}\\cos\\dfrac{2\\pi}{7}\\cos\\dfrac{4\\pi}{7} = -\\dfrac{1}{8}$.\n\n- $\\cos 36°\\cos 72° = \\dfrac{1}{4}$.\n\n- $\\cos 20°\\cos 40°\\cos 80° = \\dfrac{1}{8}$, умножаем на 4: $\\dfrac{1}{2}$.\n\nСравниваем: $-\\dfrac{1}{8} < 0 < \\dfrac{1}{4} < \\dfrac{1}{2}$.\n\n**Ответ:** $\\cos\\dfrac{\\pi}{7}\\cos\\dfrac{2\\pi}{7}\\cos\\dfrac{4\\pi}{7}$ → $0$ → $\\cos 36°\\cos 72°$ → $\\cos 20°\\cos 40°\\cos 80°\\cdot 4$",
         "options": [
           "$\\cos\\dfrac{\\pi}{7}\\cos\\dfrac{2\\pi}{7}\\cos\\dfrac{4\\pi}{7}$",
           "$0$",
@@ -1186,7 +1186,7 @@
       "ru": {
         "statement": "Найдите $\\cos(\\alpha - \\beta)$, если $\\sin\\alpha + \\sin\\beta = {{a}}$, $\\cos\\alpha + \\cos\\beta = {{b}}$.",
         "hints": [],
-        "solution": "Сложите квадраты."
+        "solution": "**Дано:** $\\sin\\alpha + \\sin\\beta = {{a}}$, $\\cos\\alpha + \\cos\\beta = {{b}}$.\n\n**Найти:** $\\cos(\\alpha - \\beta)$.\n\n**Формула:** $\\cos(\\alpha - \\beta) = \\cos\\alpha\\cos\\beta + \\sin\\alpha\\sin\\beta$.\n\n**Решение:** возводим оба равенства в квадрат и складываем. Квадраты синуса и косинуса каждого угла дают по 1.\n\n$2 + 2\\cos(\\alpha - \\beta) = {{a}}^2 + {{b}}^2 = {{= a^2 + b^2}}$.\n\n$\\cos(\\alpha - \\beta) = ({{= a^2 + b^2}} - 2) : 2 = {{ans}}$.\n\n**Ответ:** {{ans}}"
       }
     }
   },
@@ -1211,7 +1211,7 @@
       "ru": {
         "statement": "Найдите $\\operatorname{tg}\\alpha$, если $\\operatorname{tg}\\left(\\alpha + \\dfrac{\\pi}{4}\\right) = {{t}}$.",
         "hints": [],
-        "solution": "Формула тангенса суммы."
+        "solution": "**Дано:** $\\operatorname{tg}\\left(\\alpha + \\dfrac{\\pi}{4}\\right) = {{t}}$.\n\n**Найти:** $\\operatorname{tg}\\alpha$.\n\n**Формула:** $\\operatorname{tg}(\\alpha + \\beta) = \\dfrac{\\operatorname{tg}\\alpha + \\operatorname{tg}\\beta}{1 - \\operatorname{tg}\\alpha\\operatorname{tg}\\beta}$.\n\n**Решение:** $\\operatorname{tg}\\dfrac{\\pi}{4} = 1$. Обозначаем $x = \\operatorname{tg}\\alpha$: $\\dfrac{x + 1}{1 - x} = {{t}}$.\n\n$x + 1 = {{t}} - {{t}}x$, $\\ {{= t + 1}}x = {{= t - 1}}$.\n\n$x = {{= t - 1}} : {{= t + 1}} {{~ ans}}$.\n\n**Ответ:** {{ans}}"
       }
     }
   },
@@ -1228,7 +1228,7 @@
       "ru": {
         "statement": "Чему равно $\\sin 1° + \\sin 2° + \\ldots + \\sin 359°$?",
         "hints": [],
-        "solution": "Слагаемые попарно противоположны.",
+        "solution": "**Формула:** $\\sin(360° - \\alpha) = -\\sin\\alpha$.\n\n**Решение:** складываем первое слагаемое с последним: $\\sin 1° + \\sin 359° = 0$, второе с предпоследним: $\\sin 2° + \\sin 358° = 0$ и так далее. Без пары остаётся $\\sin 180° = 0$. Вся сумма равна 0.\n\n**Ответ:** 0",
         "options": ["0", "1", "180", "−1"]
       }
     }
@@ -1247,7 +1247,7 @@
       "ru": {
         "statement": "Сумма $\\cos^2 1° + \\cos^2 2° + \\ldots + \\cos^2 89°$.",
         "hints": [],
-        "solution": "Пары $\\cos^2 x + \\cos^2(90° - x) = 1$: 44 пары и $\\cos^2 45° = 0{,}5$."
+        "solution": "**Дано:** $\\cos^2 1° + \\cos^2 2° + \\ldots + \\cos^2 89°$.\n\n**Найти:** сумму.\n\n**Формула:** $\\cos(90° - x) = \\sin x$, поэтому $\\cos^2 x + \\cos^2(90° - x) = 1$.\n\n**Решение:** объединяем в пары 1° и 89°, 2° и 88°, …, 44° и 46°. Пар 44, каждая равна 1.\n\nБез пары остаётся $\\cos^2 45° = 0{,}5$.\n\n$44 + 0{,}5 = 44{,}5$.\n\n**Ответ:** {{ans}}"
       }
     }
   },
@@ -1266,7 +1266,7 @@
       "ru": {
         "statement": "Запишите $\\sin 3x$ через $\\sin x$.",
         "hints": [],
-        "solution": "Тройной угол."
+        "solution": "**Дано:** $\\sin 3x$.\n\n**Найти:** выражение через $\\sin x$.\n\n**Формула:** $\\sin(\\alpha + \\beta) = \\sin\\alpha\\cos\\beta + \\cos\\alpha\\sin\\beta$.\n\n**Решение:** $\\sin(2x + x) = 2\\sin x\\cos x \\cdot \\cos x + (1 - 2\\sin^2 x)\\sin x$.\n\nЗаменяем $\\cos^2 x = 1 - \\sin^2 x$: $2\\sin x - 2\\sin^3 x + \\sin x - 2\\sin^3 x$.\n\n**Ответ:** $3\\sin x - 4\\sin^3 x$"
       }
     }
   }

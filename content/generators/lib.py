@@ -107,8 +107,8 @@ def apply_solutions(subject, folder, templates):
         seen.add(i)
         out = []
         for line in filter(None, (l.strip() for l in body.splitlines())):
-            m = _re.match(r'(\w+):\s+(.*)$', line)
-            out.append(f'**{m[1]}:** {m[2]}' if m and m[1] in _LABELS else line)
+            m = _re.match(r'(\w+)( \([^)]*\))?:\s+(.*)$', line)
+            out.append(f'**{m[1]}{m[2] or ""}:** {m[3]}' if m and m[1] in _LABELS else line)
         t = templates[i - 1]
         if not any(l.startswith('**Ответ:**') for l in out): out.append('**Ответ:** ' + _answer_line(t))
         t["texts"]["ru"]["solution"] = '\n\n'.join(out)
