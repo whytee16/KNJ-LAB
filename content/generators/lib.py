@@ -78,8 +78,46 @@ def _rename(t):
     t["texts"] = ft(t["texts"])
     return t
 
+SOLUTIONS = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'solutions')
+_LABELS = ('Дано', 'Найти', 'Формула', 'Правило', 'Решение', 'Проверка', 'Ответ')
+
+def _answer_line(t):
+    """«Ответ» of a worked solution, taken from the key so that the two can never disagree."""
+    sp, x = t["spec"], t["texts"]["ru"]
+    if t["type"] == "number":
+        u = sp.get("unit", "")
+        return '{{ans}}' + (u if u in ('%', '°') else ' ' + u if u else '')
+    if t["type"] == "single_choice": return x["options"][sp["correct"]]
+    if t["type"] == "multi_choice": return '; '.join(x["options"][i] for i in sp["correct"])
+    if t["type"] == "ordering": return ' → '.join(s.strip() for s in x["options"])
+    if t["type"] == "matching": return '; '.join(f'{a} — {b}' for a, b in zip(x["options"], x["matches"]))
+    if t["type"] == "cloze_word": return x["accepted"][0]
+    raise ValueError('formula task: write the line «Ответ:» by hand')
+
+def apply_solutions(subject, folder, templates):
+    """Worked solutions: content/solutions/<subject>/<folder>.md, sections «## <task number>»
+    (see content/solutions/README.md). They replace the short solutions of the generator."""
+    path = os.path.join(SOLUTIONS, subject, folder + '.md')
+    if not os.path.exists(path): return templates
+    parts = _re.split(r'(?m)^## (\d+)[ \t]*$', open(path, encoding='utf-8').read())
+    seen = set()
+    for n, body in zip(parts[1::2], parts[2::2]):
+        i = int(n)
+        assert i not in seen and 1 <= i <= len(templates), f'{folder}: section {i}'
+        seen.add(i)
+        out = []
+        for line in filter(None, (l.strip() for l in body.splitlines())):
+            m = _re.match(r'(\w+):\s+(.*)$', line)
+            out.append(f'**{m[1]}:** {m[2]}' if m and m[1] in _LABELS else line)
+        t = templates[i - 1]
+        if not any(l.startswith('**Ответ:**') for l in out): out.append('**Ответ:** ' + _answer_line(t))
+        t["texts"]["ru"]["solution"] = '\n\n'.join(out)
+    missing = [i for i in range(1, len(templates) + 1) if i not in seen]
+    assert not missing, f'{folder}: no worked solution for {missing}'
+    return templates
+
 def write(subject, folder, templates, topic=None, bank_topic=None):
-    templates = [_rename(t) for t in templates]
+    templates = apply_solutions(subject, folder, [_rename(t) for t in templates])
     d = os.path.join(ROOT, subject, folder)
     os.makedirs(d, exist_ok=True)
     levels = {}

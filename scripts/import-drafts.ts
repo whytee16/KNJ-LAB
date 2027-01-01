@@ -173,6 +173,7 @@ try {
         let created = 0;
         let figures = 0;
         let fixed = 0;
+        let solutions = 0;
         const [maxPos] = labId
           ? await tx<
               { p: number }[]
@@ -203,6 +204,19 @@ try {
               fixed++;
               break;
             }
+            // A rewritten solution (content/solutions) needs no copy of the old text: the statement,
+            // the options and the spec are the same, and nobody has edited or checked the task.
+            const ru = tx.json(t.texts.ru as never);
+            const spec0 = tx.json(t.spec as never);
+            const resolved = await tx`
+              update public.task_template_texts x set texts = ${ru}
+                from public.task_templates t
+               where t.id = x.template_id and x.locale = 'ru' and t.draft_key = ${key}
+                 and t.content_origin = 'ai_draft' and t.edited_by is null and t.reviewed_by is null
+                 and t.spec - 'figure' - 'lab' = ${spec0}::jsonb - 'figure' - 'lab'
+                 and x.texts - 'solution' = ${ru}::jsonb - 'solution'
+                 and x.texts <> ${ru}::jsonb`;
+            solutions += resolved.count;
             // A figure or a lab link added to the draft later reaches the database only while the
             // template is untouched: still ai_draft, not edited, and the rest of the spec exactly as
             // imported. Anything a teacher has edited or checked is left alone.
@@ -231,7 +245,8 @@ try {
         console.log(
           `${name}: ${created} templates created (ai_draft, draft), ${templates.length - created} already there` +
             (figures ? `, ${figures} figures or lab links added` : '') +
-            (fixed ? `, ${fixed} corrected` : ''),
+            (fixed ? `, ${fixed} corrected` : '') +
+            (solutions ? `, ${solutions} solutions rewritten` : ''),
         );
       } else if (templates.length) console.log(`${name}: templates skipped (no topic)`);
     }

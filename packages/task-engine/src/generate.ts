@@ -1,6 +1,6 @@
 import { evalCondition, evalNumber, tryEvalReal } from './expr.ts';
 import { buildFigure, FigureError, type FigureScene } from './figure.ts';
-import { substitute, type EngineLocale } from './format.ts';
+import { substitute, substituteSolution, type EngineLocale } from './format.ts';
 import { mulberry32, randomInt, shuffle } from './prng.ts';
 import type { ParamDef, TaskSpec, TaskTexts, TaskType } from './spec.ts';
 
@@ -217,5 +217,13 @@ export function generateTask(
       expected = { type: 'cloze_word', accepted: texts.accepted.map(sub) };
       break;
   }
-  return { params, prompt, expected, solution: sub(texts.solution) };
+  const solution = substituteSolution(
+    texts.solution,
+    params,
+    locale,
+    spec.type === 'number'
+      ? { exact: evalNumber(spec.answer, params), decimals: spec.decimals }
+      : undefined,
+  );
+  return { params, prompt, expected, solution };
 }

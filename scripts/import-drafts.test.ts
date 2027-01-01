@@ -112,6 +112,17 @@ test(
         solutions.map((r) => r.s),
         ['fixed', 'x', 'x'],
       );
+      // A rewritten solution needs no entry in fixes; edited and checked tasks keep theirs.
+      const solved = (solution: string) =>
+        writeFileSync(
+          join(dir, 'templates.json'),
+          JSON.stringify(now.map((t) => ({ ...t, texts: { ru: { ...t.texts.ru, solution } } }))),
+        );
+      solved('worked');
+      assert.match(run(), /1 solutions rewritten/);
+      assert.doesNotMatch(run(), /rewritten/);
+      solved('fixed');
+      assert.match(run(), /1 solutions rewritten/);
       // A task published by the automatic check gets corrections too: it goes back to draft and
       // waits for the next check (ADR-0022).
       await sql.begin(async (tx) => {

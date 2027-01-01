@@ -1,3 +1,5 @@
+import { evalNumber } from './expr.ts';
+
 export type EngineLocale = 'ru' | 'kk';
 
 /** Formats a number for display: decimal comma for ru/kk, no float noise. */
@@ -81,6 +83,65 @@ function withMathValue(out: string, v: number, next: string | undefined): string
     }
   }
   return out + s;
+}
+
+/** The key of a number task inside its solution: `{{ans}}`, and in expressions the exact value. */
+export interface SolutionAnswer {
+  exact: number;
+  decimals?: number;
+}
+
+const BRACKETED = /\{\{\s*\(([^{}|]+)\)\s*\}\}/g;
+const COMPUTED = /\{\{\s*([=~])\s*([^{}|]+?)\s*(?:\|\s*(\d)\s*)?\}\}/g;
+
+/**
+ * Text of a solution: besides `{{name}}` it may hold steps computed from the parameters, so that the
+ * worked numbers always belong to the variant the student got:
+ * - `{{= n - 1}}` — the value (rounded with `{{= x | 2}}`);
+ * - `{{~ u / r | 2}}` — inside math, the value with its sign: `= 2` when exact, `\\approx 1{,}33`
+ *   when rounded (2 decimals unless given);
+ * - `{{(a)}}` — the value, in brackets when it is negative: `8 - {{(a)}}` gives `8 - 3`, `8 - (-3)`;
+ * - `{{ans}}` and `{{~ ans}}` — the answer key, rounded as the task asks.
+ */
+export function substituteSolution(
+  text: string,
+  params: Record<string, number>,
+  locale: EngineLocale,
+  answer?: SolutionAnswer,
+): string {
+  const scope: Record<string, number> = { ...params };
+  if (answer) scope.ans = answer.exact;
+  const values: Record<string, number> = { ...params };
+  if (answer) values.ans = roundTo(answer.exact, answer.decimals ?? 9);
+  let n = 0;
+  const bracketed = text.replace(BRACKETED, (_, expr: string) => {
+    const name = `computed_${n++}`;
+    values[name] = evalNumber(expr, scope);
+    return values[name] < 0 ? `({{${name}}})` : `{{${name}}}`;
+  });
+  const prepared = bracketed.replace(COMPUTED, (_, kind: string, expr: string, digits?: string) => {
+    const exact = evalNumber(expr, scope);
+    const places =
+      digits !== undefined
+        ? Number(digits)
+        : expr === 'ans' && answer
+          ? (answer.decimals ?? 9)
+          : kind === '~'
+            ? 2
+            : 9;
+    const shown = roundTo(exact, places);
+    const name = `computed_${n++}`;
+    values[name] = shown;
+    if (kind === '=') return `{{${name}}}`;
+    const same = Math.abs(shown - exact) <= 1e-9 * Math.max(1, Math.abs(exact));
+    return `${same ? '=' : '\\approx'} {{${name}}}`;
+  });
+  return substitute(prepared, values, locale);
+}
+
+function roundTo(v: number, digits: number): number {
+  const f = 10 ** digits;
+  return Math.round(v * f) / f;
 }
 
 /** Names used as `{{name}}` in a text (for validation). */

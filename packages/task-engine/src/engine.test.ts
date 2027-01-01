@@ -168,6 +168,50 @@ describe('formatting', () => {
   });
 });
 
+describe('worked solutions', () => {
+  const solve = (solution: string, answer = 'u / r', decimals?: number) =>
+    generateTask(
+      taskSpecSchema.parse({
+        type: 'number',
+        params: [
+          { name: 'u', kind: 'choice', values: [4] },
+          { name: 'r', kind: 'choice', values: [3] },
+          { name: 'b', kind: 'choice', values: [-3] },
+        ],
+        answer,
+        ...(decimals === undefined ? {} : { decimals }),
+      }),
+      taskTextsSchema.parse({ statement: 'x', solution }),
+      1,
+      'ru',
+    ).solution;
+
+  it('computes steps from the parameters of the variant', () => {
+    expect(solve('{{= u - 1}}, $x = {{= u * b}}$')).toBe('3, $x = -12$');
+    expect(solve('$1 + {{= b * 2}}$')).toBe('$1 - 6$');
+    expect(solve('${{= u / r | 2}}$')).toBe('$1{,}33$');
+  });
+  it('writes = or ≈ depending on rounding', () => {
+    expect(solve('$I {{~ u / r}}$')).toBe('$I \\approx 1{,}33$');
+    expect(solve('$I {{~ u / 2}}$')).toBe('$I = 2$');
+  });
+  it('puts negative values in brackets on request', () => {
+    expect(solve('$8 - {{(b)}}$, $8 - {{(r)}}$')).toBe('$8 - (-3)$, $8 - 3$');
+  });
+  it('names the key, rounded as the task asks', () => {
+    expect(solve('$I {{~ ans}}$, {{ans}}', 'u / r', 1)).toBe('$I \\approx 1{,}3$, 1,3');
+    expect(solve('$I {{~ ans}}$', 'u * r', 1)).toBe('$I = 12$');
+  });
+  it('allows the key only in the solution', () => {
+    const spec = { type: 'number', params: [], answer: '2' };
+    const problems = (statement: string, solution: string) =>
+      validateTemplate(spec, { ru: { statement, solution } }, 2).problems.map((p) => p.code);
+    expect(problems('x', '{{ans}}')).toEqual([]);
+    expect(problems('{{ans}}', 'x')).toEqual(['unknown_placeholder']);
+    expect(problems('x', '{{= nope + 1}}')).toEqual(['generation_failed']);
+  });
+});
+
 describe('number checker', () => {
   const exp = (
     value: number,

@@ -123,7 +123,7 @@ export function PreviewTask({
             <details open>
               <summary className="cursor-pointer text-sm font-medium">{t('solution')}</summary>
               <div
-                className="prose-topic mt-2"
+                className="prose-topic prose-solution mt-2"
                 dangerouslySetInnerHTML={{ __html: feedback.solutionHtml }}
               />
             </details>

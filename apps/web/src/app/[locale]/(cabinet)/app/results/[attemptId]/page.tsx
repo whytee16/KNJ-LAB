@@ -184,7 +184,7 @@ export default async function ResultPage({
               <details>
                 <summary className="cursor-pointer text-sm font-medium">{t('solution')}</summary>
                 <div
-                  className="prose-topic mt-2"
+                  className="prose-topic prose-solution mt-2"
                   dangerouslySetInnerHTML={{ __html: r.solutionHtml }}
                 />
               </details>
