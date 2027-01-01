@@ -46,7 +46,6 @@ export function validateTemplate(
     const texts = parsed.data;
     const all = [
       texts.statement,
-      texts.solution,
       ...texts.options,
       ...texts.matches,
       ...texts.accepted,
@@ -54,6 +53,11 @@ export function validateTemplate(
     ];
     for (const name of all.flatMap(placeholders)) {
       if (!names.has(name)) problems.push({ code: 'unknown_placeholder', locale, detail: name });
+    }
+    // The key may be named only in the solution: anywhere else it would give the answer away.
+    for (const name of placeholders(texts.solution)) {
+      if (!names.has(name) && !(name === 'ans' && spec.data.type === 'number'))
+        problems.push({ code: 'unknown_placeholder', locale, detail: name });
     }
     problems.push(...structural(spec.data, texts).map((code) => ({ code, locale })));
     if (problems.length) continue;

@@ -8,3 +8,5 @@ cd content/generators && python3 f75.py
 ```
 
 После правки запустите `pnpm content:check-drafts`. Тексты — черновики `ai_draft`: публикует учитель после проверки в студии.
+
+Подробные решения лежат отдельно, в [content/solutions](../solutions/README.md): генератор подставляет их сам.

@@ -6,10 +6,10 @@ import { readdirSync, readFileSync, existsSync, statSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 import { validateTemplate } from '../packages/task-engine/src/validate.ts';
 import { generateTask, type Expected } from '../packages/task-engine/src/generate.ts';
-import { shownProblems } from '../packages/task-engine/src/autocheck.ts';
+import { plainMath, shownProblems } from '../packages/task-engine/src/autocheck.ts';
 import { taskSpecSchema, taskTextsSchema } from '../packages/task-engine/src/spec.ts';
 import { checkAnswer } from '../packages/task-engine/src/check/index.ts';
-import { expressionToTex } from '../packages/task-engine/src/expr.ts';
+import { expressionToTex, tryEvalReal } from '../packages/task-engine/src/expr.ts';
 import { labExpected } from '../packages/lab-kit/src/task-check.ts';
 import { PHYSICS_KIT_LABS } from '../packages/physics/src/kit/index.ts';
 import { geometryLab } from '../packages/geometry/src/lab.ts';
@@ -59,6 +59,37 @@ function rejectedForm(expected: Expected): string | null {
     : null;
 }
 
+/**
+ * A step of a worked solution that does not add up: in every formula the neighbours around `=`, `≈`
+ * and `<` that are pure arithmetic ("10 + 4 \\cdot 3 = 10 + 12 = 22") are computed and compared.
+ */
+function wrongStep(solution: string): string | null {
+  for (const [, math] of solution.matchAll(/\$([^$]+)\$/g)) {
+    const s = plainMath(math!.replace(/\{,\}/g, '.'))
+      .replace(/\\sqrt\s*\{([^{}]*)\}/g, 'sqrt($1)')
+      .replace(/:/g, '/')
+      // Units after a number.
+      .replace(/°C?/g, '');
+    const parts = s.split(/(=|≈|<)/);
+    for (let i = 0; i + 2 < parts.length; i += 2) {
+      const [l, sign, r] = [parts[i]!, parts[i + 1]!, parts[i + 2]!].map((x) => x.trim());
+      if (!/^(sqrt|[\d.\s+\-*/()^])+$/.test(l!) || !/^(sqrt|[\d.\s+\-*/()^])+$/.test(r!)) continue;
+      const a = tryEvalReal(l!, {});
+      const b = tryEvalReal(r!, {});
+      if (a === null || b === null) continue;
+      const digits = Math.max(0, ...[...r!.matchAll(/\.(\d+)/g)].map((m) => m[1]!.length));
+      const ok =
+        sign === '<'
+          ? a < b
+          : sign === '='
+            ? Math.abs(a - b) <= 1e-6 * Math.max(1, Math.abs(a))
+            : Math.abs(a - b) <= Math.max(0.5 * 10 ** -digits, Math.abs(a) * 0.01) + 1e-9;
+      if (!ok) return `${l} ${sign} ${r}`;
+    }
+  }
+  return null;
+}
+
 const RUNS = Number(process.env.CHECK_RUNS ?? 200);
 const root = join(import.meta.dirname, '..', 'content', 'drafts');
 
@@ -76,7 +107,12 @@ const subdirs = (d: string) =>
     .filter((x) => statSync(x).isDirectory());
 const bundles = subdirs(root)
   .flatMap((s) => (s.endsWith(`${sep}bank`) ? subdirs(s).flatMap(subdirs) : subdirs(s)))
-  .filter((d) => existsSync(join(d, 'templates.json')));
+  .filter((d) => existsSync(join(d, 'templates.json')))
+  // CHECK_BUNDLES=bank/physics/ohms-law — check only these while writing.
+  .filter((d) => {
+    const only = process.env.CHECK_BUNDLES?.split(',').filter(Boolean);
+    return !only?.length || only.includes(relative(root, d).replaceAll(sep, '/'));
+  });
 const LEVELS = ['easy', 'medium', 'sufficient', 'hard'];
 const PER_LEVEL = 15;
 const warnings: string[] = [];
@@ -161,6 +197,17 @@ for (const bundle of bundles.sort()) {
           `${relative(root, file)} #${i + 1}: ${broken.code} — ${broken.detail} (seed ${seed})`,
         );
         break;
+      }
+      // Worked solutions: every computed step is recounted, numbers stay short.
+      if (/\*\*Ответ:\*\*/.test(task.solution)) {
+        const wrong =
+          wrongStep(task.solution) ??
+          task.solution.match(/\d+(?:\{,\}|,)\d{5,}|NaN|undefined/)?.[0];
+        if (wrong) {
+          errors++;
+          console.error(`${relative(root, file)} #${i + 1}: solution — ${wrong} (seed ${seed})`);
+          break;
+        }
       }
       const shown = [task.prompt.statement, ...(task.prompt.options ?? []).map((o) => o.text)];
       const long = shown.join(' ').match(/\d+[,.{}]+\d{4,}/);

@@ -114,7 +114,7 @@ export async function TopicExamples({
                 </summary>
                 <div className="mt-3 flex flex-col gap-3">
                   <div
-                    className="prose-topic"
+                    className="prose-topic prose-solution"
                     dangerouslySetInnerHTML={{ __html: ex.solutionHtml }}
                   />
                   <div className="flex flex-wrap items-baseline gap-2">
