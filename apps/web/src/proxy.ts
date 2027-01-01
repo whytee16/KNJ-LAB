@@ -30,7 +30,10 @@ async function refreshSession(request: NextRequest): Promise<CookieToSet[]> {
       },
     },
   });
-  await supabase.auth.getUser();
+  // Reads the session from the cookie and goes to the auth server only when the token has expired.
+  // Nothing is trusted here: pages verify the token themselves (authz.ts). This runs for every
+  // link prefetch too, so a network call here would be paid dozens of times per page.
+  await supabase.auth.getSession();
   return toSet;
 }
 

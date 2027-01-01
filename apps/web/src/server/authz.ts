@@ -16,6 +16,19 @@ export interface CurrentUser {
   locale: Locale;
 }
 
+/** `sub` of a token that is not verified yet; null for anything that is not a JWT. */
+function tokenSubject(token: string): string | null {
+  try {
+    const claims: unknown = JSON.parse(
+      Buffer.from(token.split('.')[1] ?? '', 'base64url').toString('utf8'),
+    );
+    const sub = (claims as { sub?: unknown } | null)?.sub;
+    return typeof sub === 'string' ? sub : null;
+  } catch {
+    return null;
+  }
+}
+
 /**
  * The signed-in user with their profile, or null. `getUser()` validates the token with the
  * auth server, so a forged cookie cannot pass. Cached per request.
@@ -23,15 +36,22 @@ export interface CurrentUser {
 export const getCurrentUser = cache(async (): Promise<CurrentUser | null> => {
   const supabase = await createUserClient();
   const {
-    data: { user },
-  } = await supabase.auth.getUser();
-  if (!user) return null;
-  const { data: profile } = await supabase
-    .from('profiles')
-    .select('role, display_name, locale')
-    .eq('id', user.id)
-    .single();
-  if (!profile) return null;
+    data: { session },
+  } = await supabase.auth.getSession();
+  const claimed = session && tokenSubject(session.access_token);
+  if (!claimed) return null;
+  // Both at once to save a round trip. The id is only a claim until getUser() confirms the token;
+  // the profile query carries the same token, so the database checks it on its own (RLS).
+  const [
+    {
+      data: { user },
+    },
+    { data: profile },
+  ] = await Promise.all([
+    supabase.auth.getUser(),
+    supabase.from('profiles').select('role, display_name, locale').eq('id', claimed).maybeSingle(),
+  ]);
+  if (!user || user.id !== claimed || !profile) return null;
   return {
     id: user.id,
     email: user.email ?? null,

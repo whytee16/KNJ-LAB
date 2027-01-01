@@ -5,12 +5,14 @@ import '../globals.css';
 import { localeTags } from '@knj/i18n';
 import type { Metadata, Viewport } from 'next';
 import { hasLocale, NextIntlClientProvider } from 'next-intl';
-import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server';
 import { cookies } from 'next/headers';
 import { connection } from 'next/server';
 import { notFound } from 'next/navigation';
-import type { ReactNode } from 'react';
+import { Suspense, type ReactNode } from 'react';
 import { routing } from '@/i18n/routing';
+import { coreMessages } from '@/i18n/client-messages';
+import { NavProgress } from '@/features/navigation/nav-progress';
 import { LAB_THEME_COOKIE, parseLabTheme } from '@/features/labs/lab-theme-cookie';
 import { env } from '@/lib/env';
 
@@ -53,7 +55,12 @@ export default async function LocaleLayout({ children, params }: LayoutProps<'/[
   return (
     <html lang={localeTags[locale]} data-lab-theme={theme}>
       <body className="min-h-dvh antialiased">
-        <NextIntlClientProvider>{children as ReactNode}</NextIntlClientProvider>
+        <Suspense>
+          <NavProgress />
+        </Suspense>
+        <NextIntlClientProvider messages={coreMessages(await getMessages())}>
+          {children as ReactNode}
+        </NextIntlClientProvider>
       </body>
     </html>
   );

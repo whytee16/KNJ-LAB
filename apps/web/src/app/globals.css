@@ -94,3 +94,17 @@
     padding: 0.25rem 0;
   }
 }
+
+/* Line at the top while the next page loads (features/navigation/nav-progress.tsx). It waits a
+   moment, so quick pages do not flash, then slows down and never reaches the end by itself. */
+.nav-progress {
+  animation: nav-progress 8s cubic-bezier(0.05, 0.7, 0.1, 1) 120ms both;
+}
+@keyframes nav-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(0.92);
+  }
+}

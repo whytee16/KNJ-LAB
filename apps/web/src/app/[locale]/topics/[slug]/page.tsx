@@ -38,8 +38,8 @@ export default async function TopicPage({
   const level = (DIFFICULTIES as readonly string[]).includes(levelParam)
     ? (levelParam as Difficulty)
     : undefined;
-  const staff = await isStaffPreview();
-  const topic = await getTopicPage(slug, locale, { staff });
+  const [staff, published] = await Promise.all([isStaffPreview(), getTopicPage(slug, locale)]);
+  const topic = published ?? (staff ? await getTopicPage(slug, locale, { staff }) : null);
   if (!topic) notFound();
   const student = isSupabaseConfigured() && (await getCurrentUser())?.role === 'student';
   const t = await getTranslations('topic');
